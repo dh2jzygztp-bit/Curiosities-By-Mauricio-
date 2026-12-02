@@ -21,7 +21,7 @@ const CH = {
   folkW:    {kind:'gen', skin:'#F6D0B4', hair:'#B5652E', cheek:'#F09A8A', brow:'#8A4A20', coat:'#7A2E3A', coatL:'#94404E', legs:'#3A2A22', collar:'shawl', shawl:'#E0C9A0', hat:'bonnet', skirt:'#5A3A2A', apron:true, hairStyle:'long', sw:60, hw:62, legW:22, nose:true},
   folkW2:   {kind:'gen', skin:'#E7B48E', hair:'#2E1E14', cheek:'#E3907A', brow:'#2E1E14', coat:'#2F5E4A', coatL:'#3F7A60', legs:'#3A2A22', collar:'shawl', shawl:'#C9473A', skirt:'#3E3A5A', hairStyle:'bun', sw:60, hw:62, legW:22, nose:true},
   kid:      {kind:'gen', skin:'#F7D2B6', hair:'#D9A441', cheek:'#F29A8A', brow:'#A8772A', coat:'#C8553D', coatL:'#E06B50', legs:'#4A3B2A', collar:'shirt', scarf:'#F2C230', hat:'cap', capCol:'#2E5E8E', hairStyle:'short', sw:56, hw:56, legW:20, nose:false},
-  shopkeep: {kind:'gen', skin:'#EDBE98', hair:'#5A5A5A', cheek:'#E5937E', brow:'#3A3A3A', coat:'#5E4A36', coatL:'#76604A', legs:'#33291E', collar:'shirt', apron:true, hairStyle:'bald', sw:78, hw:84, legW:28, nose:true, mustache:true},
+  shopkeep: {kind:'gen', skin:'#EDBE98', hair:'#5A5A5A', cheek:'#E5937E', brow:'#3A3A3A', coat:'#5E4A36', coatL:'#76604A', legs:'#33291E', collar:'shirt', apron:true, hairStyle:'short', sw:78, hw:84, legW:28, nose:true, mustache:true},
   king:     {kind:'gen', skin:'#E9BD97', hair:'#141010', cheek:'#E5937E', brow:'#141010', coat:'#9E1B2A', coatL:'#C22A3C', legs:'#1E1A2A', collar:'king', hat:'crown', hairStyle:'wig', sw:74, hw:80, legW:26, nose:true, mustache:true, thin:true},
   scot:     {kind:'gen', skin:'#F2C7A8', hair:'#C2552A', cheek:'#EE9282', brow:'#A3431E', coat:'#3C4A38', coatL:'#526650', legs:'#E9E2D0', collar:'shirt', hat:'tam', kilt:true, hairStyle:'short', beard:'#C2552A', sw:72, hw:70, legW:24, nose:true},
   sailor2:  {kind:'sailor', skin:'#E2A97E', hair:'#1C1410', cheek:'#D98870', brow:'#1C1410', stripes:'#22307A', pants:'#2C3550', sw:70, hw:66, legW:26, nose:true},
@@ -373,11 +373,11 @@ function backHair(c, S){
 function frontHair(c, S){
   c.fillStyle = S.hair; c.strokeStyle = OUTLINE; c.lineWidth = 5;
   const st = S.hairStyle;
-  if (st === 'bald'){ c.beginPath(); c.moveTo(-84, -6); c.quadraticCurveTo(-92, -36, -70, -50); c.lineTo(-64, -10); c.closePath(); c.fill(); c.beginPath(); c.moveTo(84, -6); c.quadraticCurveTo(92, -36, 70, -50); c.lineTo(64, -10); c.closePath(); c.fill(); return; }
-  if (st === 'wig'){ c.beginPath(); c.moveTo(-86, 0); c.bezierCurveTo(-96, -110, 96, -110, 86, 0); c.bezierCurveTo(70, -50, 30, -64, 0, -58); c.bezierCurveTo(-30, -64, -70, -50, -86, 0); c.closePath(); c.fill(); c.stroke(); return; }
+  if (st === 'bald_disabled'){ c.beginPath(); c.moveTo(-84, -6); c.quadraticCurveTo(-92, -36, -70, -50); c.lineTo(-64, -10); c.closePath(); c.fill(); c.beginPath(); c.moveTo(84, -6); c.quadraticCurveTo(92, -36, 70, -50); c.lineTo(64, -10); c.closePath(); c.fill(); return; }
+  if (st === 'wig'){ c.beginPath(); c.moveTo(-86, 0); c.bezierCurveTo(-104, -132, 104, -132, 86, 0); c.bezierCurveTo(70, -50, 30, -64, 0, -58); c.bezierCurveTo(-30, -64, -70, -50, -86, 0); c.closePath(); c.fill(); c.stroke(); return; }
   // short / long / bob / bun: a fringe with a parting, follows the skull
-  c.beginPath(); c.moveTo(-86, -4);
-  c.bezierCurveTo(-96, -96, 96, -100, 86, -4);
+  c.beginPath(); c.moveTo(-88, -2);
+  c.bezierCurveTo(-104, -134, 104, -138, 88, -2);
   c.bezierCurveTo(78, -40, 50, -58, 22, -56);
   c.quadraticCurveTo(8, -40, -6, -54);
   c.bezierCurveTo(-40, -58, -76, -44, -86, -4);

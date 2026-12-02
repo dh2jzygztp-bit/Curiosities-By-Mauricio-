@@ -101,7 +101,7 @@ def chop(): t = T(int(.3*SR)); return filt(noise(.3), lo=300, hi=3000) * np.exp(
 def pipes(notes, start, beat=.22, g=.08):  # bagpipe: drone + chanter
     L = len(notes) * beat + .5; t = T(int(L*SR))
     drone = sum(np.sin(2*np.pi*f*k*t)/k for f in (hz('A2'), hz('A3')) for k in range(1, 12))
-    add(bed, start, fade(filt(drone, hi=2500), .3, .4), g * .35)
+    add(bed, start, fade(filt(drone, hi=2500), .3, .4), g * .22)
     for i, n in enumerate(notes):
         if n: add(music, start + i*beat, fade(filt(sum(np.sin(2*np.pi*hz(n)*k*T(int(beat*SR)))/k**.7 for k in range(1, 14)), hi=4000), .005, .02), g)
 
@@ -115,13 +115,44 @@ def melody(inst, seq, start, beat, g, buf=None, dur=1.0):
 # ---------- melodies (public domain) ----------
 GOD_REST = [('E4', 1), ('E4', 1), ('B4', 1), ('B4', 1), ('A4', 1), ('G4', 1), ('F#4', 1), ('E4', 1), ('D4', 1), ('E4', 1), ('F#4', 1), ('G4', 1), ('A4', 1), ('B4', 2)]
 DECK = [('G4', 1.5), ('F4', .5), ('E4', 1), ('D4', 1), ('C4', 1), ('D4', 1), ('E4', 1), ('C4', 1), ('D4', .5), ('E4', .5), ('F4', .5), ('D4', .5), ('E4', 1.5), ('D4', .5), ('C4', 1), ('B3', 1), ('C4', 2)]
+WE_WISH = [('D4', 1), ('G4', 1), ('G4', .5), ('A4', .5), ('G4', .5), ('F#4', .5), ('E4', 1), ('E4', 1), ('E4', 1), ('A4', 1), ('A4', .5), ('B4', .5), ('A4', .5), ('G4', .5), ('F#4', 1), ('D4', 1), ('D4', 1),
+           ('B4', 1), ('B4', .5), ('C5', .5), ('B4', .5), ('A4', .5), ('G4', 1), ('E4', 1), ('D4', .5), ('D4', .5), ('E4', 1), ('A4', 1), ('F#4', 1), ('G4', 2)]
+SILENT = [('G4', 1.5), ('A4', .5), ('G4', 1), ('E4', 3), ('G4', 1.5), ('A4', .5), ('G4', 1), ('E4', 3), ('D5', 2), ('D5', 1), ('B4', 3), ('C5', 2), ('C5', 1), ('G4', 3)]
+JINGLE = [('E4', 1), ('E4', 1), ('E4', 2), ('E4', 1), ('E4', 1), ('E4', 2), ('E4', 1), ('G4', 1), ('C4', 1.5), ('D4', .5), ('E4', 4),
+          ('F4', 1), ('F4', 1), ('F4', 1.5), ('F4', .5), ('F4', 1), ('E4', 1), ('E4', 1), ('E4', .5), ('E4', .5), ('E4', 1), ('D4', 1), ('D4', 1), ('E4', 1), ('D4', 2), ('G4', 2)]
+JINGLE_END = [('E4', 1), ('E4', 1), ('E4', 2), ('E4', 1), ('E4', 1), ('E4', 2), ('E4', 1), ('G4', 1), ('C4', 1.5), ('D4', .5), ('E4', 4),
+          ('F4', 1), ('F4', 1), ('F4', 1.5), ('F4', .5), ('F4', 1), ('E4', 1), ('E4', 1), ('E4', .5), ('E4', .5), ('G4', 1), ('G4', 1), ('F4', 1), ('D4', 1), ('C4', 4)]
+JOY = [('C5', 1.5), ('B4', .5), ('A4', 1.5), ('G4', .5), ('F4', 1), ('E4', 1), ('D4', 1), ('C4', 2.5), ('G4', .5), ('A4', 1.5), ('A4', .5), ('B4', 1.5), ('B4', .5), ('C5', 3)]
+AULD = [('E4', 1), ('A4', 1.5), ('A4', .5), ('A4', 1), ('C#5', 1), ('B4', 1.5), ('A4', .5), ('B4', 1), ('C#5', 1), ('A4', 1.5), ('A4', .5), ('C#5', 1), ('E5', 1), ('F#5', 3),
+        ('F#5', 1), ('E5', 1.5), ('C#5', .5), ('C#5', 1), ('A4', 1), ('B4', 1.5), ('A4', .5), ('B4', 1), ('C#5', 1), ('A4', 1.5), ('F#4', .5), ('F#4', 1), ('E4', 1), ('A4', 3)]
+def tr(seq, semis):  # transpose
+    names = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']; out = []
+    for n, b in seq:
+        if not n: out.append((n, b)); continue
+        i = names.index(n[:-1]) + int(n[-1])*12 + semis; out.append((names[i % 12] + str(i//12), b))
+    return out
+def minor_g(seq):  # G major -> G minor (B->Bb, E->Eb), keeps the tune recognisable but sad
+    return [((n.replace('B', 'A#') if n and n[0] == 'B' else n.replace('E', 'D#') if n and n[0] == 'E' else n), b) for n, b in seq]
+def glock(f, L=.8):
+    t = T(int(L*SR)); return (np.sin(2*np.pi*f*2*t) + .3*np.sin(2*np.pi*f*5.9*t)*np.exp(-t/.05)) * env(len(t), .001, .3)
+def strings(f, L=1.0):
+    t = T(int(L*SR)); vib = 1 + .004*np.sin(2*np.pi*5.5*t); ph = 2*np.pi*np.cumsum(f*vib)/SR
+    s2 = sum(np.sin(k*ph)/k for k in range(1, 10)); return filt(s2, hi=2200) * fade(np.ones(len(t)), min(.12, L*.3), min(.2, L*.4)) * .5
+def pad(root, start, L, g, third=4):  # soft sustained chord under a carol
+    t = T(int(L*SR)); f0 = hz(root)
+    s2 = sum(np.sin(2*np.pi*f*t + k) * a for k, (f, a) in enumerate([(f0/2, .6), (f0, .5), (f0*2**(third/12), .35), (f0*1.5, .4)]))
+    add(music, start, fade(s2*(.8 + .2*np.sin(2*np.pi*.25*t)), .6, .8), g)
+def sleigh(start, L, beat, g):
+    k = 0
+    while k*beat < L: add(hits, start + k*beat, jingle(), g*(1 if k % 2 == 0 else .6)); k += 1
 JIG = [('D5', 1), ('A4', 1), ('F#4', 1), ('A4', 1), ('D5', 1), ('F#5', 1), ('E5', 1), ('C#5', 1), ('A4', 1), ('C#5', 1), ('E5', 1), ('A5', 1)]
 
 # ================= TIMELINE (seconds match index.html beats) =================
 STAMP, MEANT = 1.93, 3.75
 # HOOK: carol on music box + sleigh bells + crowd humming, then the stamp kills it
-melody(musicbox, GOD_REST[:9], 0.0, .21, .2)
-for k in range(9): add(hits, .05 + k*.21, jingle(), .12)
+melody(musicbox, WE_WISH[:9], 0.0, .2, .26); melody(glock, WE_WISH[:9], 0.0, .2, .08)
+pad('G3', 0, 2.0, .05)
+sleigh(0.0, 1.9, .2, .1)
 add(bed, 0, fade(crowd(2.0, .6), .1, .1), .05)
 add(bed, 0, fade(filt(noise(2.0), lo=2000, hi=6000) * .3, .1, .1), .05)  # fire crackle
 for k in range(25): add(hits, rng.uniform(0, 1.9), filt(noise(.02), lo=1500) * np.exp(-T(int(.02*SR))/.003), .25)
@@ -144,15 +175,16 @@ add(hits, 7.0, filt(noise(.35), lo=700, hi=5000) * np.exp(-T(int(.35*SR))/.1), .
 add(hits, 8.22, filt(noise(.3), lo=300, hi=1500) * np.exp(-T(int(.3*SR))/.08), .35)  # candle pinch
 add(hits, 8.22, braam(36.7, 1.6), .25)
 # 1640s: war drums, distant cannons, wind
-for k in range(18): add(hits, 9.1 + k*.25, drum(), .28 if k % 4 else .4)
-for tb in (11.3, 12.6, 13.0): add(hits, tb, boom(2.0, 220, 40), .55)
+for k in range(18): add(hits, 9.1 + k*.25, drum(), .16 if k % 4 else .24)
+for tb in (11.3, 12.6, 13.0): add(hits, tb, boom(2.0, 220, 40), .4)
 add(bed, 9.0, fade(wind(4.6), .3, .4), .15)
 # Parliament: murmur + low strings drone
 add(bed, 13.55, fade(crowd(3.6, .35), .4, .4), .07)
 t3 = T(int(3.6*SR)); add(music, 13.55, fade(filt(sum(np.sin(2*np.pi*f*k*t3)/k for f in (hz('E2'), hz('B2')) for k in range(1, 8)), hi=900), .6, .5), .07)
 add(hits, 16.25, thump(160, 80, .06, .3), .25)
 # tavern: jig + crowd, clink
-melody(fiddle, JIG + JIG[:6], 17.1, .16, .1)
+melody(fiddle, DECK, 17.1, .15, .13); melody(fiddle, tr(DECK, -12), 17.1, .15, .06)
+sleigh(17.1, 2.7, .3, .07)
 add(bed, 17.1, fade(crowd(2.8, .8), .1, .1), .12)
 for k in range(8): add(hits, 17.1 + k*.32, thump(110, 60, .05, .2), .25)  # foot stomps
 add(hits, 17.8, sum(np.sin(2*np.pi*f*T(int(.6*SR)))*np.exp(-T(int(.6*SR))/.15) for f in (2400, 3150, 4200)), .2)
@@ -177,7 +209,7 @@ add(bed, 26.5, fade(wind(6), .4, .5), .12)
 for k in range(8): add(hits, 30.4 + k*.45, filt(noise(.3), lo=1500, hi=6000)*np.sin(np.pi*T(int(.3*SR))/.3)**2, .12)  # sweeping
 # night whisper: almost silence, soft bell, heartbeat-like pulse
 add(bed, 32.4, fade(wind(2.4), .3, .3), .1)
-add(music, 32.6, bell(hz('E5'), 2.5), .06)
+melody(musicbox, SILENT[:4], 32.5, .36, .13); pad('C4', 32.4, 2.4, .025)
 add(hits, 33.5, filt(noise(.3), lo=500, hi=3000)*np.exp(-T(int(.3*SR))/.08), .2)  # wreath rustle
 # RIOT: crowd roar builds, glass, hammer, kick
 add(bed, 34.7, fade(crowd(7.7, 1.0), .6, .4), .16)
@@ -188,7 +220,7 @@ add(hits, 40.55, thump(110, 55, .08, .35), .8); add(hits, 40.6, whoosh(.55, True
 add(hits, 41.15, boom(.8, 600, 80), .35)
 # whole city: chant + Canterbury bells
 add(bed, 42.4, fade(crowd(2.5, 1.0), .2, .4), .2)
-for k, n in enumerate(['E5', 'C#5', 'A4', 'E4', 'E5', 'C#5']): add(music, 42.45 + k*.4, bell(hz(n), 2.2), .09)
+for k, n in enumerate(['C6', 'B5', 'A5', 'G5', 'F5', 'E5', 'D5', 'C5', 'G5', 'E5', 'C5']): add(music, 42.45 + k*.21, bell(hz(n)/2, 2.0), .06)
 # map: pins pop, drums for Kent
 for tb in (44.9, 46.2, 46.63, 47.37): add(hits, tb, thump(180, 90, .08, .4), .45); add(hits, tb, filt(noise(.4), lo=2000)*np.exp(-T(int(.4*SR))/.1), .1)
 add(hits, 49.1, braam(49, 2.6), .45)
@@ -202,26 +234,52 @@ melody(brass, fan, 55.2, .2, .22, dur=.6)
 add(hits, 56.4, crowd(1.5, .6), .07)
 for i in range(13): add(hits, 57.8 + i*.06, sum(np.sin(2*np.pi*f*T(int(.15*SR)))*np.exp(-T(int(.15*SR))/.05) for f in (1800 + i*60,)), .05)  # lights "pling"
 add(hits, 57.8, whoosh(.5, False), .15)
-melody(musicbox, DECK, 57.8, .2, .2)
+melody(brass, JOY, 56.4, .21, .1, dur=.8); melody(glock, JOY, 56.4, .21, .07); pad('C4', 56.4, 3.2, .05)
+sleigh(57.8, 1.6, .21, .1)
 for k in range(8): add(hits, 57.8 + k*.2, jingle(), .1)
 add(bed, 57.8, fade(crowd(1.8, 1.0), .1, .4), .1)
 # twist: mischievous pizzicato, then bagpipes in Scotland, axe chops, 1958 stamp
 for k, n in enumerate(['E4', 'G4', 'B4', None, 'A4', 'F#4', 'D#4']):
     if n: add(music, 59.5 + k*.16, pluck(hz(n)), .4)
 add(hits, 60.9, whoosh(.45), .45)
-pipes(['A4', 'B4', 'C#5', 'E5', 'C#5', 'B4', 'A4', None, 'E5', 'F#5', 'E5', 'C#5', 'B4', 'A4', 'B4', 'C#5', 'A4', None] * 1, 61.2, .26, .055)
-for k in range(7): add(hits, 61.4 + (k + .7)/2.2, chop(), .45)
-add(bed, 61.2, fade(wind(4.5), .3, .3), .1)
+auld_notes = []
+for n, b in AULD:
+    auld_notes += [n] + [n]*(int(b*2) - 1) if b >= 1 else [n]
+pipes(auld_notes[:34], 61.2, .14, .045)
+for k in range(7): add(hits, 61.4 + (k + .7)/2.2, chop(), .28)
+add(bed, 61.2, fade(wind(4.5), .3, .3), .05)
 add(hits, 65.2, whoosh(.12), .4); add(hits, 65.3, boom(1.6, 450, 55), .85)
 add(hits, 65.45, pluck(hz('E3'), 1.0), .4)
 # outro: soft carol + bells under the question
-melody(musicbox, GOD_REST, 66.1, .3, .16)
+melody(musicbox, WE_WISH, 66.1, .185, .2); melody(glock, WE_WISH, 66.1, .185, .06); pad('G3', 66.1, 5.3, .04)
+sleigh(66.1, 5.0, .37, .07)
 for k in range(4): add(hits, 66.1 + k*1.2, jingle(.5), .15)
 add(hits, 69.5, thump(80, 40, .2, .6), .5)
 
+# ---- carol bed through the ban (minor, slow) ----
+melody(musicbox, GOD_REST, 4.65, .3, .13); pad('E3', 4.62, 4.4, .035, third=3)
+melody(brass, tr(GOD_REST, -12), 9.1, .3, .07, dur=.9); pad('E3', 9.05, 4.5, .04, third=3)
+melody(strings, tr(GOD_REST, -12), 13.6, .25, .07, dur=1.1); pad('E3', 13.55, 3.5, .03, third=3)
+pad('E3', 19.85, 2.7, .03, third=3)
+melody(strings, tr(GOD_REST[:8], -12), 22.6, .28, .06, dur=1.1); pad('E3', 22.6, 3.9, .04, third=3)
+melody(musicbox, minor_g(WE_WISH[:17]), 26.6, .34, .14); pad('G3', 26.5, 5.9, .035, third=3)
+# ---- riot: Jingle Bells, fast, fiddle + brass + sleigh bells ----
+melody(fiddle, JINGLE + JINGLE_END, 34.8, .145, .12); melody(brass, tr(JINGLE + JINGLE_END, -12), 34.8, .145, .05, dur=.5)
+sleigh(34.8, 7.5, .29, .08); pad('C3', 34.7, 7.7, .03)
+# ---- map: God Rest Ye as a war march ----
+melody(brass, tr(GOD_REST + GOD_REST, -12), 44.9, .24, .07, dur=.9); pad('E3', 44.85, 7.2, .035, third=3)
+# ---- years passing: Silent Night, faint ----
+melody(musicbox, SILENT[4:10], 52.2, .26, .12)
+
 # ================= MIX =================
 e = np.convolve(np.abs(voice), np.ones(int(.08*SR))/int(.08*SR), mode='same'); vk = np.clip(e/.05, 0, 1)
-mix = voice*1.0 + bed*(1 - .6*vk) + music*(1 - .45*vk) + hits*(1 - .3*vk)
+mix = voice*1.0 + bed*(1 - .75*vk) + music*(1 - .72*vk) + hits*(1 - .35*vk)
+acc = bed*(1 - .75*vk) + music*(1 - .72*vk) + hits*(1 - .35*vk)
+if '--report' in sys.argv:
+    for a0, b0, nm in [(0, 1.9, 'hook'), (4.6, 9, 'nofeast'), (9, 13.5, 'war'), (17.1, 19.8, 'tavern'), (26.5, 32.4, 'street'), (32.4, 34.7, 'silent'), (34.7, 42.4, 'riot'), (44.9, 52, 'map'), (56.4, 59.4, 'joy'), (61.2, 66, 'auld'), (66.1, 70.7, 'outro')]:
+        i0, i1 = int(a0*SR), int(b0*SR); m = vk[i0:i1] > .5
+        db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
+        print(f'{nm:8s} voice {db(voice[i0:i1][m]):6.1f}  bed-under-voice {db(acc[i0:i1][m]):6.1f}  bed-in-gaps {db(acc[i0:i1][~m]) if (~m).any() else 0:6.1f}')
 mix = np.tanh(mix*1.05); mix = mix/np.max(np.abs(mix))*.93
 pcm = (mix*32767).astype(np.int16)
 with wave.open(out_path, 'wb') as w:
