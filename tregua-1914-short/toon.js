@@ -168,6 +168,8 @@ function toon(c, sp, x, y, s, p = {}){
   }
   for (const A of [AL, AR]){ c.fillStyle = handC; c.lineWidth = 5; c.strokeStyle = OUTLINE; c.beginPath(); c.arc(A.hx, A.hy, off ? 17 : 15, 0, Math.PI*2); c.fill(); c.stroke(); }
   if (p.hold) for (const [side, A] of [['L', AL], ['R', AR]]){ const it = p.hold[side]; if (it){ const sgn = side === 'L' ? -1 : 1; item(c, it, A.hx, A.hy - 8, p.flip ? -sgn : sgn, p.t || 0); } }
+  if (S.kind === 'sold' && p.snow !== false){ c.fillStyle = '#FFFFFF'; c.strokeStyle = 'rgba(120,140,170,.8)'; c.lineWidth = 2.5;
+    for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*(sw-30), shY+2); c.quadraticCurveTo(sx*(sw-8), shY-14, sx*(sw+2), shY+14); c.quadraticCurveTo(sx*(sw-18), shY+6, sx*(sw-30), shY+2); c.fill(); c.stroke(); } c.strokeStyle = OUTLINE; }
   if (S.scarf){ c.fillStyle = S.scarf; c.strokeStyle = OUTLINE; c.lineWidth = 4;
     c.beginPath(); c.ellipse(0, shY-6, 40, 16, 0, 0, Math.PI*2); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(14, shY+2); c.lineTo(34, shY+70); c.lineTo(14, shY+74); c.lineTo(4, shY+6); c.closePath(); c.fill(); c.stroke(); }
@@ -206,8 +208,10 @@ function head(c, S, E, p){
     c.fillStyle = S.stripes; c.beginPath(); c.moveTo(-70, -56); c.lineTo(70, -56); c.lineTo(52, -96); c.quadraticCurveTo(0, -84, -52, -96); c.closePath(); c.fill(); c.stroke();
     c.fillStyle = '#C0392B'; c.beginPath(); c.arc(0, -72, 7, 0, Math.PI*2); c.fill();
   } else if (S.kind === 'sold'){
-    c.fillStyle = S.hair; c.beginPath(); c.moveTo(-88, -4); c.bezierCurveTo(-104, -128, 104, -128, 88, -4); c.bezierCurveTo(74, -50, 30, -58, 0, -50); c.bezierCurveTo(-30, -58, -74, -50, -88, -4); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = S.hair; c.beginPath(); c.moveTo(-90, 0); c.bezierCurveTo(-112, -140, 112, -150, 92, 0);
+    c.bezierCurveTo(82, -36, 66, -52, 48, -48); c.quadraticCurveTo(34, -30, 22, -50); c.quadraticCurveTo(4, -30, -10, -52); c.quadraticCurveTo(-28, -32, -40, -52); c.bezierCurveTo(-66, -54, -84, -36, -90, 0); c.closePath(); c.fill(); c.stroke();
     for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*84, -40); c.quadraticCurveTo(sx*92, -10, sx*82, 10); c.lineTo(sx*72, -40); c.closePath(); c.fill(); }
+    c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 6; c.beginPath(); c.moveTo(-50, -96); c.quadraticCurveTo(0, -116, 46, -100); c.stroke(); c.strokeStyle = OUTLINE;
   } else {
     c.fillStyle = S.hair; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*84, -40); c.quadraticCurveTo(sx*92, -10, sx*80, 8); c.lineTo(sx*70, -40); c.closePath(); c.fill(); }
   }
@@ -330,6 +334,9 @@ function hat(c, S, p){
     for (const [r, col] of [[10, '#111'], [7, '#FFF'], [4, '#C0392B']]){ c.fillStyle = col; c.beginPath(); c.arc(0, -69, r, 0, Math.PI*2); c.fill(); }
     c.fillStyle = '#111'; c.beginPath(); c.arc(0, -98, 5, 0, Math.PI*2); c.fill();
   }
+  if (p && p.snow !== false){ c.fillStyle = '#FFFFFF'; c.strokeStyle = 'rgba(120,140,170,.9)'; c.lineWidth = 3;
+    const top = S.hat === 'pickel' ? -126 : (S.hat === 'cap' ? -136 : -116), w = S.hat === 'cap' ? 70 : 56;
+    c.beginPath(); c.moveTo(-w, top + 20); c.quadraticCurveTo(-w*.6, top - 10, -w*.2, top - 2); c.quadraticCurveTo(0, top - 14, w*.3, top - 4); c.quadraticCurveTo(w*.7, top - 8, w, top + 18); c.quadraticCurveTo(0, top + 10, -w, top + 20); c.fill(); c.stroke(); }
   c.restore();
 }
 function xmasHat(c, t){

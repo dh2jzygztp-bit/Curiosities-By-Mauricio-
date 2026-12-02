@@ -2,6 +2,6 @@
 <script src="../toon.js"></script><script>
 const c=document.getElementById('c').getContext('2d');
 const P=[['tommy',{expr:'talk',talk:.5,rifle:-.3,armR:'fwd',armL:'fwd'}],['tommy2',{expr:'haha',hold:{R:'choc'},armR:'fwd'}],['tommy3',{expr:'wow',hold:{L:'pudding'},armL:'fwd'}],['fritz',{expr:'relief',talk:.6,hold:{R:'tree'},armR:'fwd'}],['fritz2',{expr:'happy',hold:{R:'ball'},armR:'fwd'}],
- ['fritz3',{expr:'uhoh'}],['general',{expr:'angry',talk:.6}],['mauricio',{expr:'talk',talk:.6,xmas:true,pointer:true,armR:'pointHi'}],['tommy',{expr:'determined',noHat:true,hold:{R:'cap'},armR:'up'}],['fritz2',{expr:'blown',walk:1.2,armL:[1.1,-.6],armR:[-.6,-.3]}]];
+ ['fritz3',{expr:'uhoh'}],['general',{expr:'angry',talk:.6}],['mauricio',{expr:'talk',talk:.6,xmas:true,pointer:true,armR:'pointHi'}],['tommy',{expr:'determined',noHat:true,hold:{R:'cap'},armR:'up'}],['fritz2',{expr:'blown',walk:1.2,armL:[.9,-.9],armR:[.2,-.9]}]];
 P.forEach(([k,p],i)=>{const x=200+(i%5)*400,y=i<5?700:1450;toon(c,k,x,y,1,{...p,t:1});});
 window.done=true;</script></body></html>
