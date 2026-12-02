@@ -99,3 +99,33 @@ Si las bocas se ven atrasadas, sube `--lead` a `0.05`; si se adelantan, bájalo 
 | 1 | 0–5 | {gancho} | [curious] | | | pantalla completa, `wow` | golpe grave |
 | … | | | | | | | |
 | 8 | 55–60 | Ahora dime tú… | [curious] | | | pantalla completa, `huh` → `trust` | piano |
+
+## 7. Referencia externa: viral-claude-shorts
+
+Repositorio: https://github.com/hans1801/viral-claude-shorts (público, **sin licencia**: úsalo como referencia, no copies su código en este repo).
+
+Qué es: un pipeline que convierte el audio de una narración en un vídeo vertical 9:16 animado y sincronizado, renderizado en local con código TypeScript.
+
+| Paso | Qué hace | Archivo |
+|---|---|---|
+| 1. Transcribir | cada palabra con su tiempo (faster-whisper, local) | `core/transcribe.py` |
+| 2. Analizar | frases, pausas, números | `core/analyze.ts` |
+| 3. Mundo | personajes, decorados y planos de cámara, probados sin escenas | `world-cartoon.ts` → `world.png` |
+| 4. Escenas | corta el audio en `scenes.json` apuntando a **palabras**, no a segundos | `core/scenes.ts` |
+| 5. Storyboard | un fotograma por escena para revisar | `core/storyboard.ts` |
+| 6. Render | vídeo final | `core/render.ts` |
+| 7. Revisión | sincronía, volumen, textos, cortes | `core/review.ts` |
+
+Estilos: Flat 2D, 3D y **2.5D cartoon** (personajes planos en un mundo 3D pintado, línea de tinta, desenfoque de lente). El 2.5D cartoon es el más parecido a Curiosities By Mauricio; ver `styles/2.5d_cartoon/USAGE.md` en el repo.
+
+Ideas para aplicar aquí:
+- **Tiempos por palabra:** transcribir `voice.mp3` con faster-whisper y anclar subtítulos y cortes de `SCENES` a palabras exactas, en vez de repartir el tiempo de cada frase como hace ahora `CAP_SRC`.
+- **Mundo antes que escenas:** diseñar y probar primero los personajes (Sansón, Dalila, filisteo) y decorados en una hoja aparte, y luego montar las escenas sobre el audio.
+- **Storyboard previo:** renderizar un fotograma por escena (como `tools/stills.js`) antes del render completo.
+- **Revisión final:** comprobar sincronía, −14 LUFS y que ningún corte caiga a mitad de palabra.
+
+Para consultarlo en local:
+
+```bash
+git clone --depth 1 https://github.com/hans1801/viral-claude-shorts
+```
