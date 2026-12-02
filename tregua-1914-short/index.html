@@ -764,6 +764,34 @@ function renderAt(t){
   if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade})`;ctx.fillRect(0,0,W,H);}
 }
 window.renderAt=renderAt; window.TOTAL=TOTAL;
+// ---------- thumbnail (vertical 1080x1920) ----------
+function renderThumb(){
+  const t=21.3, c=ctx; c.save(); c.setTransform(1,0,0,1,0,0);
+  setCam(orbit(0,330,1250,1150,-.18,150,{f:1050,hy:.6,pitch:-.05,ox:80})); PALC=PAL.night;
+  world(c,t,{stars:1,night:true,trees:1});
+  actor('tommy2',-215,1250,{expr:'haha',armR:[1.55,.05],blink:false},1.08);
+  actor('fritz',215,1250,{expr:'haha',armR:[1.55,.05],flip:true,blink:false},1.08);
+  prop(0,38,1100,c=>{c.scale(2.6,2.6);item(c,'ball',0,10,1,t);},-200);
+  for(const [x,sp] of [[-900,'tommy3'],[-560,'tommy']]) actor(sp,x,ZB-110,{expr:'wow',blink:false},1);
+  for(const [x,sp] of [[-500,'fritz2'],[600,'fritz3']]) actor(sp,x,ZG+110,{expr:'relief',talk:.5,blink:false},1);
+  flushQ(c); light(0,600,1250,1100,'rgba(255,200,120,.35)',1); lightPass(c,'#C4CCEE'); snow(c,t,.8);
+  const v=c.createRadialGradient(540,1000,500,540,1000,1300); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.55)'); c.fillStyle=v; c.fillRect(0,0,W,H);
+  // Mauricio bottom-left, pointing at the handshake
+  toon(c,'mauricio',230,1900,1.15,{expr:'blown',xmas:true,t,pointer:true,armR:[2.2,-.1],armL:'hips',look:[.4,-.3]});
+  // title
+  c.save(); c.translate(540,300); c.rotate(-.04);
+  txt(c,'ENEMIES',0,-60,170,{color:'#FFFFFF',stroke:'#000',strokeW:20,ls:6});
+  txt(c,'PLAYED',0,110,170,{color:'#FFFFFF',stroke:'#000',strokeW:20,ls:6});
+  c.restore();
+  c.save(); c.translate(540,600); c.rotate(.03);
+  c.fillStyle='#000'; rrect(c,-395,-112,790,224,26); c.fill(); c.fillStyle='#FFD43B'; rrect(c,-385,-102,770,204,22); c.fill();
+  txt(c,'FOOTBALL?!',0,8,160,{color:'#C4161C',ls:4}); c.restore();
+  c.save(); c.translate(820,1560); c.rotate(-.08); c.strokeStyle='#3DDC6A'; c.lineWidth=10; c.fillStyle='rgba(10,40,20,.85)'; rrect(c,-150,-52,300,104,14); c.fill(); c.stroke();
+  txt(c,'XMAS 1914',0,4,58,{color:'#3DDC6A',ls:3}); c.restore();
+  c.restore();
+}
+window.renderThumb=renderThumb;
+
 
 Promise.all([document.fonts.load('100px Anton'),document.fonts.load('40px "Special Elite"'),document.fonts.load('900 40px Playfair'),document.fonts.load(`900 40px ${FC}`)]).then(()=>{
   window.ready=true;
