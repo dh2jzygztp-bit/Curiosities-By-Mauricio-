@@ -363,7 +363,7 @@ const GL_FACE_AT: GLV = glAdd(GL_MR, [0, 1.62, 0]);
 const glClose = (T: number, t0: number, push = 0.45, d = 2.8): GLCam => ({ p: glAdd(GL_MR, [0.9, 1.9, d + 2.6 - push * glE((T - t0) / 4)]), g: glAdd(GL_MR, [0.2, 1.3, 0]), f: 36, r: 2, dof: 3, focus: GL_FACE_AT });
 const glBoardCam = (T: number, t0: number): GLCam => ({ p: glAdd(GL_MR, [1.2, 2.7, 10.6 - 0.5 * glC((T - t0) / 3)]), g: glAdd(GL_MR, [0.7, 1.2, -1]), f: 36, r: 0, dof: 2, focus: glAdd(GL_MR, [0.5, 1.6, 0]) });
 /** the opening: a wide diagonal look down the pier, refugees streaming past behind Mauricio */
-const glHook = (T: number): GLCam => ({ p: glAdd(GL_MR, [6.2 - 0.5 * glE(T / 4), 2.9, 9.6 - 1.0 * glE(T / 4)]), g: glAdd(GL_MR, [-1.6, 1.3, -4]), f: 38, r: 1.5, dof: 0 });
+const glHook = (T: number): GLCam => ({ p: glAdd(GL_MR, [8.6 - 0.8 * glE(T / 4), 3.0, 6.8 - 0.6 * glE(T / 4)]), g: glAdd(GL_MR, [-3.5, 1.4, -4.2]), f: 38, r: 1.5, dof: 0 });
 /** the camera rail: one function of the story time for the whole video */
 const glCam = (T: number): GLCam => {
   const W1 = (T: number): GLCam => ({ p: [50 - 1.0 * glC((T - 7.9) / 1.5), 15, 40 - 1.2 * glC((T - 7.9) / 1.5)], g: [-1, 9, -17], f: 40, r: 0, dof: 0 });
@@ -381,7 +381,7 @@ const glCam = (T: number): GLCam => {
   if (T < 30.38) { const x = glShipX(T); return { p: [x - 14 + 0.6 * (T - 25.51), 6.5, 44 - 0.8 * (T - 25.51)], g: [x + 4, 8.5, -17], f: 38, r: 0, dof: 0 }; }
   if (T < 31.6) return { ...glClose(T, 30.38, 0.3, 3.2), r: -3 };
   const xh = glShipX(99);
-  if (T < 33.93) return { p: [GL_SUB[0] + 12, 5.2, 46 - 0.5 * (T - 31.6)], g: [526, 5, -15], f: 40, r: 0, dof: 0 };
+  if (T < 33.93) return { p: [GL_SUB[0] + 15, 7.5, 52 - 0.6 * (T - 31.6)], g: [532, 2.5, 2], f: 40, r: 0, dof: 0 };
   if (T < 36.81) return { p: [xh + 30 - 1.2 * (T - 33.93), 8.5 + 1.5 * glE((T - 35.2) / 1.6), 44], g: [xh - 3, 5.5 - 1.5 * glE((T - 35.2) / 1.6), -14], f: 40 - 5 * glE((T - glK('hit', 34.54)) / 0.15) + 5 * glE((T - glK('hit', 34.54) - 0.8) / 1.2), r: 0, dof: 0 };
   const S10 = (T: number): GLCam => ({ p: [xh - 12 + 0.8 * (T - 36.81), 6, 56], g: [xh - 2, 3, -17], f: 40, r: 0, dof: 0 });
   if (T < 39.59) return S10(T);
@@ -444,7 +444,7 @@ const glFireball = (st: GLWorld['st'], at: GLV, size: number, u: number, seed: n
 const glFlash = (st: GLWorld['st'], cam: GLCam, k: number) => {
   const d = [cam.g[0] - cam.p[0], cam.g[1] - cam.p[1], cam.g[2] - cam.p[2]], n = Math.hypot(d[0], d[1], d[2]) || 1, q = Math.round(k * 6) / 6;
   st.card({ key: `gl-flash|${q}`, cw: 64, ch: 64, soft: true, at: [cam.p[0] + d[0] / n * 1.2, cam.p[1] + d[1] / n * 1.2, cam.p[2] + d[2] / n * 1.2], w: 4, h: 4, draw: (p) => {
-    p.g.fillStyle = `rgba(255,214,150,${(0.7 * q).toFixed(3)})`; p.g.fillRect(0, 0, 64, 64);
+    p.g.fillStyle = `rgba(255,214,150,${(0.32 * q).toFixed(3)})`; p.g.fillRect(0, 0, 64, 64);
   } });
 };
 /** the whole story at story time T (t = the real frame time, for blinks) */
@@ -492,7 +492,7 @@ const glStory = (T: number, t: number, o: { mrSay?: GLMouth | null; mr?: GLPose;
     if (atSea && h >= 0 && h < 1.1) glFireball(st, [hx, 4.5, -11.2], 15 + 3 * i, h / 1.1, i);
     if (atSea && h >= 0 && h < 0.45) st.effect('burst', [hx, 5.5, -10.8], 20, h / 0.45);
     if (atSea && h >= 0.08 && h < 0.5) st.effect('burst', [hx + 3, 8, -11], 11, (h - 0.08) / 0.42);
-    for (let k = 0; k < 3; k++) { const hk = h - 0.25 - 0.3 * k; if (atSea && hk >= 0 && T < sink0 + 3.2) st.effect('puff', [hx + 1.2 * hk + 2 * (k - 1), 9 + 3 * glC(hk / 2) + 2 * k, -12.8 - k], 9 + 3 * k, glC(hk / 3.2)); }
+    for (let k = 0; k < 3; k++) { const hk = h - 0.25 - 0.3 * k; if (atSea && hk >= 0 && hk < 1.6) st.effect('puff', [hx + 1.2 * hk + 2 * (k - 1), 9 + 3 * glC(hk / 2) + 2 * k, -12.8 - k], 8 + 2 * k, glC(hk / 1.6)); }
     if (atSea && h >= 0 && h < 0.25 && !o.cam && i === 0) glFlash(st, cam, 1 - h / 0.25);
   });
   // after the sinking: rings and floating debris
@@ -504,7 +504,7 @@ const glStory = (T: number, t: number, o: { mrSay?: GLMouth | null; mr?: GLPose;
   });
   if (atSea && after > 0) for (let i = 0; i < 3; i++) st.effect('ring', [xh - 2 + i * 3, 0.05, -15 + i * 1.5], 10 + 6 * i, ((T * 0.35 + i / 3) % 1));
   // the board: only in the golden scenes on the pier
-  W.board.visible = T >= 42.11; W.board.position.set(GL_MR[0] + 1.25, GL_MR[1], GL_MR[2] - 0.35);
+  W.board.visible = T >= 42.11 && T < 52.41; W.board.position.set(GL_MR[0] + 1.25, GL_MR[1], GL_MR[2] - 0.35);
   if (W.board.visible) glBoardCard(st, T, [GL_MR[0] + 1.25, GL_MR[1] + 1.75, GL_MR[2] - 0.2]);
   // refugees on the pier and the gangway (until the ship leaves)
   if (T < 25.51) for (let i = 0; i < 48; i++) {
