@@ -1,0 +1,7 @@
+<!doctype html><html><body style="margin:0;background:#F2EEE6"><canvas id="c" width="1600" height="420"></canvas>
+<script src="../toon.js"></script><script>
+const c=document.getElementById('c').getContext('2d');
+const P=[['mauricio',{expr:'talk',talk:.35}],['mauricio',{expr:'talk',talk:.9}],['mauricio',{expr:'wow'}],['mauricio',{expr:'blown'}],
+ ['arkhipov',{expr:'talk',talk:.5}],['arkhipov',{expr:'no',talk:.6}],['captain',{expr:'angry',talk:.8}],['arkhipov',{expr:'haha'}]];
+P.forEach(([k,p],i)=>{c.save();c.beginPath();c.rect(i*200,0,200,420);c.clip();toon(c,k,100+i*200,1180,2.2,{...p,noShadow:true});c.restore();});
+window.done=true;</script></body></html>

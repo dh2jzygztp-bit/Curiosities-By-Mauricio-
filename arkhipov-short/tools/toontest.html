@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0;background:#F2EEE6"><canvas id="c" width="2000" height="1500"></canvas>
+<script src="../toon.js"></script><script>
+const c=document.getElementById('c').getContext('2d');
+toon(c,'mauricio',150,650,.95,{expr:'happy',pointer:true,armR:'point'});
+toon(c,'mauricio',450,650,.95,{expr:'talk',talk:.8,book:true,armL:'book',armR:'book',look:[0,.7]});
+toon(c,'arkhipov',780,650,.95,{expr:'determined'});
+toon(c,'captain',1110,650,.95,{expr:'angry',armR:'fwd',talk:.7});
+toon(c,'politruk',1430,650,.95,{expr:'think',armR:'chin'});
+toon(c,'sailor',1750,650,.95,{expr:'ohno',sweat:.3,armR:'wipe'});
+const ex=['wow','blown','nope','haha','uhoh','ohno','trust','huh','no','relief','sad','calm'];
+ex.forEach((e,i)=>{toon(c,i%2?'arkhipov':'mauricio',90+i*165,1450,.55,{expr:e,noShadow:true});});
+window.done=true;
+</script></body></html>
