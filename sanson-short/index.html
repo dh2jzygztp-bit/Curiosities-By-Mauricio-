@@ -165,13 +165,13 @@ function S3(c,lt,t){
   scatter(17,16,1300,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>jar(c,s*.7),{}),0,700,900);
   // villagers in a ring, cheering on "strength"
   const cheer=prog(t,16.5,16.8);
-  for(let i=0;i<9;i++){ const a=Math.PI*.15+i/8*Math.PI*.7+Math.PI, d=900; const x=Math.sin(a+Math.PI)*d, z=Math.cos(a+Math.PI)*d*-1+200;
+  for(let i=0;i<9;i++){ const a=-1.35+i/8*2.7, d=950; const x=Math.sin(a)*d, z=Math.cos(a)*d+250;
     actor(i%4===3?'delilah':'villager',x,z,{expr:cheer>0?'blown':(t>13?'happy':'neutral'),armR:cheer>0?mixArm('down','up',cheer):'relax',armL:cheer>0&&i%2?'up':'relax',headY:cheer>0?Math.sin(t*14+i)*5:0,blink:blinkAt(t+i),look:[x>0?-.6:.6,0]},{size:.92}); }
   // Samson: hair grows during 12.4–13.4, flexes on "strength", lifts a stone block
   const hl=t<12.3?.12:lerp(.12,1,easeOut(prog(t,12.4,13.4))), lift=easeBack(prog(t,16.5,17.0));
   const m=mouthAt(t);
   actor('samson',0,0,{expr:lift>0?'determined':(t<14.3?'happy':'calm'),hairLen:hl,armL:lift>0?mixArm('down','up',lift):'hips',armR:lift>0?mixArm('down','up',lift):'hips',blink:blinkAt(t+.4),sway:t*2,headY:lift>0?-4:0,look:t>14.3&&t<16.4?[.3,-.2]:[0,0]},{size:1.05});
-  if(lift>0) flat(0,0,(c,s)=>{c.scale(s,s*.35);c.globalAlpha=1-prog(t,16.5,17.6);c.strokeStyle='#FFD43B';c.lineWidth=18;c.beginPath();c.arc(0,0,200+prog(t,16.5,17.6)*900,0,TAU);c.stroke();});
+  if(t>16.5) flat(0,0,(c,s)=>{c.scale(s,s*.35);c.globalAlpha=1-prog(t,16.5,17.6);c.strokeStyle='#FFD43B';c.lineWidth=18;c.beginPath();c.arc(0,0,200+prog(t,16.5,17.6)*900,0,TAU);c.stroke();});
   render3D(c,cam,{...ENV.day,t});
   const sp=pop(t,12.4); txt(c,'SAMSON',540,300,150,{alpha:Math.min(1,sp)*(1-prog(t,14.1,14.3)),scale:sp,color:'#FFD43B'});
   const ra=pop(t,14.3); if(ra>0&&t<16.45) card(c,540,360,820,300,{scale:ra,rot:.02,draw:c=>{txt(c,'THE ONE RULE',0,-90,56,{color:'#2F7D55',stroke:false});txt(c,'NEVER CUT',0,0,96,{color:'#111',stroke:false});txt(c,'HIS HAIR',0,90,96,{color:'#B5432F',stroke:false});}});
