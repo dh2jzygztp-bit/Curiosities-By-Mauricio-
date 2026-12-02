@@ -83,12 +83,69 @@ def caption(text, nums):
     return text
 
 
+def norm(w):
+    return re.sub(r"[^a-z0-9áéíóúñ']", '', w.lower())
+
+
+def whisper_words(audio_path, lang):
+    """Palabras con tiempos (faster-whisper). Devuelve None si no esta instalado."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return None
+    a = load_audio(audio_path).astype(np.float32)
+    m = WhisperModel('small.en' if lang == 'en' else 'small', device='cpu', compute_type='int8')
+    segs, _ = m.transcribe(a, word_timestamps=True, beam_size=5, language=lang)
+    return [[w.start, w.end, w.word.strip()] for s in segs for w in s.words]
+
+
+def align(segs, ww, gaps_):
+    """Alinea las palabras del guion con las de whisper; numeros y diferencias se interpolan."""
+    import difflib
+    toks = [(k, w) for k, s in enumerate(segs) for w in s['text'].split()]
+    a = [norm(w) for _, w in toks]
+    b = [norm(w[2]) for w in ww]
+    t = [None] * len(toks)
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for i in range(blk.size):
+            t[blk.a + i] = [ww[blk.b + i][0], ww[blk.b + i][1]]
+    known = [i for i, v in enumerate(t) if v]
+    for i in range(len(t)):
+        if t[i] is None:
+            p = max([j for j in known if j < i], default=None)
+            n = min([j for j in known if j > i], default=None)
+            s0 = t[p][1] if p is not None else 0.0
+            e0 = t[n][0] if n is not None else s0 + 0.4
+            run = [j for j in range(len(t)) if (p is None or j > p) and (n is None or j < n)]
+            k = run.index(i)
+            d = (e0 - s0) / len(run)
+            t[i] = [s0 + k * d, s0 + (k + 1) * d]
+    # whisper a veces arranca la palabra antes de tiempo: si cae dentro de un silencio, se ajusta a su final
+    for v in t:
+        for g0, g1 in gaps_:
+            if g0 - 0.05 <= v[0] < g1:
+                v[0] = min(g1, v[1] - 0.08)
+            elif v[0] < g1 < v[1] and g1 - max(v[0], g0) > 0.5 * (v[1] - v[0]):
+                v[0] = g1
+    for i, v in enumerate(t):   # palabras de duracion cero: se les da tiempo desde la anterior
+        if v[1] - v[0] < 0.05:
+            v[0] = max(t[i - 1][1] if i else 0.0, v[0] - 0.3)
+    words = [[round(v[0], 2), round(v[1], 2), w, k] for (k, w), v in zip(toks, t)]
+    for k, s in enumerate(segs):
+        ws = [w for w in words if w[3] == k]
+        s['s'], s['e'] = ws[0][0], ws[-1][1]
+    return words
+
+
 def main():
     audio, script = sys.argv[1], sys.argv[2]
     x = load_audio(audio)
     env, rms = envelope(x)
     segs = segments_from_script(script)
     first, last, gs = gaps(rms)
+    lang = 'es' if re.search(r'[áéíóúñ¿¡]', open(script, encoding='utf-8').read()) else 'en'
+    ww = whisper_words(audio, lang)
+    words = align(segs, ww, gaps(rms, min_len=0.1)[2]) if ww else None
     need = len(segs) - 1
     if len(gs) < need:
         print(f'AVISO: {len(gs)} silencios para {len(segs)} frases; revisa el audio o une frases.')
@@ -96,7 +153,8 @@ def main():
     bounds = [first] + [v for g in cut for v in g] + [last]
     nums = NUM_ES if re.search(r'[áéíóúñ¿¡]', open(script, encoding='utf-8').read()) else NUM_EN
     for k, s in enumerate(segs):
-        s['s'], s['e'] = round(bounds[2 * k], 2), round(bounds[2 * k + 1], 2)
+        if not words:
+            s['s'], s['e'] = round(bounds[2 * k], 2), round(bounds[2 * k + 1], 2)
         s['cap'] = caption(s['text'], nums)
     with open('voice_env.js', 'w') as f:
         f.write('window.VOICE_ENV=' + json.dumps(env.tolist()) + ';')
@@ -106,8 +164,9 @@ def main():
         f.write('window.CAP_SRC=' + json.dumps(cap, ensure_ascii=False) + ';\n')
         f.write('window.NARR=' + json.dumps(narr) + ';\n')
         f.write('window.SEGMENTS=' + json.dumps(segs, ensure_ascii=False) + ';\n')
+        f.write('window.WORDS=' + json.dumps(words, ensure_ascii=False) + ';\n')
         f.write(f'window.TOTAL={round(len(x) / SR + 0.8, 2)};\n')
-    json.dump({'total': round(len(x) / SR, 2), 'segments': segs}, open('timeline.json', 'w', encoding='utf-8'),
+    json.dump({'total': round(len(x) / SR, 2), 'segments': segs, 'words': words}, open('timeline.json', 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     for k, s in enumerate(segs):
         print(f"{k:2d} {s['s']:6.2f}-{s['e']:6.2f} [{s['tag']:>9}] {s['expr']:<10} {s['text'][:60]}")
