@@ -1,0 +1,8 @@
+<!doctype html><html><body style="margin:0;background:#F2EEE6"><canvas id="c" width="1600" height="900"></canvas>
+<script src="../toon.js"></script><script>
+const c=document.getElementById('c').getContext('2d');
+const V={X:[20,0,0,.6,0,0],M:[17,0,1,.6,0,0],A:[22,30,0,.75,.22,0],E:[28,17,-2,.5,.34,.14],O:[16,25,1,1,.08,0],U:[11,12,1,1,0,0],S:[25,8,-1,.5,.5,.45],'A sad':[22,26,0,.75,.2,0]};
+Object.entries(V).forEach(([k,m],i)=>{const x=(i%4)*400,y=Math.floor(i/4)*450;c.save();c.beginPath();c.rect(x,y,400,450);c.clip();
+ toon(c,'mauricio',x+200,y+1450,2.6,{expr:k==='A sad'?'sad':'talk',mouth:m,talk:k==='X'||k==='M'?.3:0,noShadow:true});
+ c.font='bold 40px sans-serif';c.fillStyle='#111';c.fillText(k,x+20,y+50);c.restore();});
+window.done=true;</script></body></html>

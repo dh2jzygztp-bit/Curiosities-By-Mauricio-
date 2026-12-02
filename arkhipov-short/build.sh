@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p out
+python3 tools/lipsync.py voice.mp3 voice_env.js --phrases out/phrases.json
 python3 tools/sfx.py voice.mp3 out/mix.wav
 FRAMES=1905; WORKERS=${WORKERS:-4}; STEP=$(( (FRAMES + WORKERS - 1) / WORKERS ))
 rm -f out/seg_*.mp4 out/segs.txt

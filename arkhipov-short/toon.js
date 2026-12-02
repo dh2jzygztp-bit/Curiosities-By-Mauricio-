@@ -44,6 +44,13 @@ const EXPR = {
   calm:      {brow:[.08,.08,0],  eyes:'n', mouth:'flat'},
 };
 
+// how each expression colours the talking mouth (corner lift, width, height, roundness, teeth)
+const MOUTH_BIAS = {
+  smile:{w:1,h:1,c:-4,r:0}, smirk:{w:1,h:.9,c:-3,r:0}, flat:{w:1,h:.95,c:0,r:0}, side:{w:.95,h:.9,c:-1,r:0},
+  frown:{w:.95,h:.9,c:5,r:0}, wavy:{w:.95,h:.95,c:3,r:0}, squig:{w:.95,h:.9,c:1,r:0},
+  o:{w:.85,h:1.15,c:1,r:.3}, no:{w:.9,h:1.15,c:2,r:.2}, grin:{w:1.15,h:1.05,c:-7,r:-.1,tT:.25},
+  shout:{w:1.15,h:1.3,c:2,r:-.05,tT:.3}, teeth:{w:1.1,h:.9,c:1,r:-.1,tT:.4,tB:.35},
+};
 function ln(c, pts, w, col){ c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.lineWidth=w; c.strokeStyle=col; c.lineCap='round'; c.lineJoin='round'; c.stroke(); }
 function limb(c, pts, w, col){ ln(c, pts, w+10, OUTLINE); ln(c, pts, w, col); }
 
@@ -200,7 +207,7 @@ function head(c, S, E, p){
   if (S.nose){ c.strokeStyle = 'rgba(120,60,40,.75)'; c.lineWidth = 4; c.beginPath(); c.moveTo(2, 4); c.quadraticCurveTo(-10, 26, 6, 28); c.stroke(); c.strokeStyle = OUTLINE; }
   if (S.mustache){ c.fillStyle = '#1b1b1b'; c.beginPath(); c.moveTo(-34, 44); c.quadraticCurveTo(0, 26, 34, 44); c.quadraticCurveTo(0, 38, -34, 44); c.fill(); }
   // mouth
-  const my = 50, k = p.talk || 0;
+  const my = 50, k = p.talk || (p.mouth ? Math.min(1, p.mouth[1]/26) : 0);
   let m = E.mouth;
   if (k > 0.05 && !['grin', 'teeth', 'shout', 'o'].includes(m)) m = 'talk';
   c.lineWidth = 5; c.strokeStyle = OUTLINE;
@@ -219,6 +226,34 @@ function head(c, S, E, p){
     pathFn(); c.lineWidth = 5; c.strokeStyle = OUTLINE; c.stroke();
   };
   const ell = (rx, ry, cy) => () => { c.beginPath(); c.ellipse(0, cy, rx, ry, 0, 0, Math.PI*2); };
+  // ---- viseme lip sync: parametric lips [w,h,c,r,tT,tB] (from tools/lipsync.py) tinted by the expression ----
+  let V = p.mouth;
+  if (!V && k > 0.05 && !['grin', 'teeth', 'shout', 'o'].includes(E.mouth)) V = [18 + k*5, k*28, 0, .7, k > .55 ? .25 : 0, 0];
+  if (V && V[1] > 1.6){
+    const b = MOUTH_BIAS[E.mouth] || MOUTH_BIAS.smile;
+    const w = V[0]*b.w, h = V[1]*b.h, cy = my + 2, cc = V[2] + b.c, r = Math.max(.4, Math.min(1.1, V[3] + b.r));
+    const top = cy - h*.42, bot = cy + h*.58, av = .55*r, ah = .55 + (1 - r)*.4;
+    const path = () => { c.beginPath(); c.moveTo(-w, cy + cc);
+      c.bezierCurveTo(-w, cy + cc - av*(cy + cc - top), -ah*w, top, 0, top);
+      c.bezierCurveTo(ah*w, top, w, cy + cc - av*(cy + cc - top), w, cy + cc);
+      c.bezierCurveTo(w, cy + cc + av*(bot - cy - cc), ah*w, bot, 0, bot);
+      c.bezierCurveTo(-ah*w, bot, -w, cy + cc + av*(bot - cy - cc), -w, cy + cc); c.closePath(); };
+    path(); c.fillStyle = dark; c.fill();
+    c.save(); path(); c.clip();
+    if (h > 10){ const tw = w*.6, th = Math.min(h*.38, 14); c.fillStyle = tongueC; c.beginPath(); c.ellipse(0, bot - th*.2, tw, th, 0, Math.PI, 0); c.lineTo(tw, bot + 4); c.lineTo(-tw, bot + 4); c.closePath(); c.fill(); }
+    const tT = Math.max(V[4], b.tT || 0), tB = Math.max(V[5], b.tB || 0);
+    c.fillStyle = '#FFFFFF';
+    if (tT > 0.02) c.fillRect(-w, top - 2, w*2, h*tT + 2);
+    if (tB > 0.02) c.fillRect(-w, bot - h*tB, w*2, h*tB + 2);
+    c.restore();
+    path(); c.lineWidth = 5; c.strokeStyle = OUTLINE; c.stroke();
+    // corner dimples make the lips read as soft, not a hole
+    if (b.c < 0){ c.lineWidth = 3; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*(w - 1), cy + cc - 1); c.lineTo(sx*(w + 3), cy + cc - 4); c.stroke(); } }
+    m = null;
+  } else if (V && p.mouth && V[1] <= 1.6 && V[0] < 18.5){
+    // pressed lips (M/B/P)
+    c.lineWidth = 6; c.beginPath(); c.moveTo(-V[0], my + 1); c.quadraticCurveTo(0, my + 4, V[0], my + 1); c.stroke(); m = null;
+  }
   switch (m){
     case 'smile': c.beginPath(); c.arc(0, my-26, 30, Math.PI*.2, Math.PI*.8); c.stroke(); break;
     case 'smirk': c.beginPath(); c.moveTo(-22, my); c.quadraticCurveTo(6, my+12, 26, my-6); c.stroke(); break;
@@ -260,4 +295,17 @@ function head(c, S, E, p){
     c.restore();
   }
 }
-window.toon = toon; window.CH = CH;
+// lip-sync lookup: mouthAt(t) -> [w,h,c,r,tT,tB] interpolated between analysis frames (null if no data)
+function mouthAt(t, M = window.VOICE_MOUTH){
+  if (!M || !M.f.length) return null;
+  const x = t*M.fps, i = Math.floor(x), f = x - i, A = M.f[Math.max(0, Math.min(M.f.length-1, i))], B = M.f[Math.max(0, Math.min(M.f.length-1, i+1))];
+  return A.map((v, j) => v + (B[j] - v)*f);
+}
+// natural blinking: irregular gaps (2.2–5.5 s), 4-frame blink, occasional double blink
+function blinkAt(t, seed = 1){
+  let s = 0, n = seed*7919;
+  const rnd = () => { n = (n*16807) % 2147483647; return n/2147483647; };
+  while (s < t + 1){ const gap = 2.2 + rnd()*3.3; s += gap; if (t >= s && t < s + .13) return true; if (rnd() < .2 && t >= s + .3 && t < s + .43) return true; }
+  return false;
+}
+window.toon = toon; window.CH = CH; window.mouthAt = mouthAt; window.blinkAt = blinkAt;

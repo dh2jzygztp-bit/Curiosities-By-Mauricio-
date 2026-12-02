@@ -8,3 +8,4 @@ Vertical (1080×1920, 30 fps, ~63 s) 2.5D parallax animation about Vasili Arkhip
 - `build.sh` — full build → `out/arkhipov_short_2.5D.mp4` (loudness-normalized to −14 LUFS).
 
 Scene timings follow the narration's phrase boundaries (pauses detected in the audio); see `SCENES` and `CAP_SRC` in `index.html` to retime.
+- `tools/lipsync.py` — audio-driven viseme lip sync: `python3 tools/lipsync.py voice.mp3 voice_env.js --phrases out/phrases.json` writes `VOICE_MOUTH` (mouth shapes at 60 fps) + `VOICE_ENV` and prints the phrase boundaries for `SCENES`/`CAP_SRC`. Preview shapes in `tools/visemetest.html`.
