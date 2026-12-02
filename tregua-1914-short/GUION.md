@@ -1,52 +1,14 @@
 # La Tregua de Navidad (1914): guion para ElevenLabs v4
 
-**Duración:** unos 50 a 52 s (139 palabras en ES y 147 en EN, al ritmo del short de Arkhipov).
+**Duración:** unos 50 a 52 s (147 palabras en inglés, al ritmo del short de Arkhipov).
 **Narrador:** Mauricio. **Formato:** short vertical, personajes 2D en un mundo 3D (parallax 2.5D).
 **Estructura:** gancho → contexto → giro 1 (canciones) → giro 2 (nadie dispara) → clímax (fútbol) → giro final (lo prohíben) → pregunta.
 
-Pega **solo el bloque de código** en ElevenLabs. Los mismos textos están en `voz_es.txt` y `voz_en.txt`, y `tools/voice_sync.py` los lee para sincronizar las bocas.
+Pega **solo el bloque de código** en ElevenLabs. El texto principal está en `voz_en.txt` (y la referencia en español, en `voz_es.txt`), y `tools/voice_sync.py` los lee para sincronizar las bocas.
 
 ---
 
-## Versión en español (pegar tal cual)
-
-```text
-[surprised] Esto suena inventado... pero pasó de verdad.
-
-[dramatic] En plena guerra, dos ejércitos enemigos dejaron de dispararse... para jugar al fútbol.
-
-[pause]
-
-[serious] Nochebuena de mil novecientos catorce. Bélgica.
-
-[calm] Británicos y alemanes, a cien metros. En medio: tierra de nadie... y silencio.
-
-[curious] De pronto, del lado alemán, se encienden velas en arbolitos de Navidad.
-
-[warm] Y alguien empieza a cantar... Noche de paz.
-
-[surprised] ¡Y los británicos responden con sus propios villancicos!
-
-[pause]
-
-[hopeful] Al amanecer, un soldado sale de la trinchera. Sin arma.
-
-[tense] Y nadie dispara.
-
-[happy] Se dan la mano. Cambian chocolate, cigarrillos... y alguien saca un balón.
-
-[excited] Partidos en el barro, con gorras como porterías. Dicen que los alemanes ganaron tres a dos.
-
-[pause]
-
-[sad] Pero los generales lo prohibieron... y la guerra siguió casi cuatro años más.
-
-[pause]
-
-[curious] Ahora dime tú: si hubieras estado en esa trinchera... ¿habrías sido el primero en salir... sin tu arma?
-```
-
-## English version (for the channel, same structure and timing)
+## English version (MAIN: paste this one)
 
 ```text
 [surprised] This sounds made up... but it really happened.
@@ -84,6 +46,44 @@ Pega **solo el bloque de código** en ElevenLabs. Los mismos textos están en `v
 [curious] Now you tell me: if you'd been in that trench... would you have been the first to climb out... without your rifle?
 ```
 
+## Versión en español (referencia)
+
+```text
+[surprised] Esto suena inventado... pero pasó de verdad.
+
+[dramatic] En plena guerra, dos ejércitos enemigos dejaron de dispararse... para jugar al fútbol.
+
+[pause]
+
+[serious] Nochebuena de mil novecientos catorce. Bélgica.
+
+[calm] Británicos y alemanes, a cien metros. En medio: tierra de nadie... y silencio.
+
+[curious] De pronto, del lado alemán, se encienden velas en arbolitos de Navidad.
+
+[warm] Y alguien empieza a cantar... Noche de paz.
+
+[surprised] ¡Y los británicos responden con sus propios villancicos!
+
+[pause]
+
+[hopeful] Al amanecer, un soldado sale de la trinchera. Sin arma.
+
+[tense] Y nadie dispara.
+
+[happy] Se dan la mano. Cambian chocolate, cigarrillos... y alguien saca un balón.
+
+[excited] Partidos en el barro, con gorras como porterías. Dicen que los alemanes ganaron tres a dos.
+
+[pause]
+
+[sad] Pero los generales lo prohibieron... y la guerra siguió casi cuatro años más.
+
+[pause]
+
+[curious] Ahora dime tú: si hubieras estado en esa trinchera... ¿habrías sido el primero en salir... sin tu arma?
+```
+
 ---
 
 ## El gancho
@@ -92,8 +92,8 @@ Usa el patrón de shorts de historia que más se repite ahora: **"Esto suena inv
 
 Si quieres hacer pruebas A/B, cambia solo la primera línea:
 
-- `[surprised] En mil novecientos catorce, una guerra se detuvo... por un balón.`
-- `[dramatic] Nadie te contó esto en el colegio... y es la historia más increíble de la Primera Guerra Mundial.`
+- `[surprised] In nineteen fourteen, a war stopped... because of a football.`
+- `[dramatic] Nobody taught you this in school... and it's the most unbelievable story of World War One.`
 
 ## Datos (verificados y con matices)
 

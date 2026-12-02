@@ -1,7 +1,7 @@
 """Musica navidena + efectos + mezcla con ducking, en los tiempos REALES de la voz.
 
 Uso:
-  python3 tools/voice_sync.py voice.mp3 voz_es.txt     # primero (crea timeline.json)
+  python3 tools/voice_sync.py voice.mp3 voz_en.txt     # primero (crea timeline.json)
   python3 tools/carols.py voice.mp3 out/mix.wav
 
 Villancicos de dominio publico, sintetizados aqui (sin samples, sin copyright de grabacion):

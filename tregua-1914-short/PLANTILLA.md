@@ -9,7 +9,7 @@ Este documento sirve para la Tregua de Navidad de 1914 y para los próximos shor
 | Modelo | Eleven v3 (el que acepta etiquetas `[audio tags]`) |
 | Voz | La misma de Mauricio que en Arkhipov, para que el canal sea reconocible |
 | Stability | **Natural** (con Creative exagera las etiquetas; con Robust las ignora) |
-| Texto | Pega `voz_es.txt` o `voz_en.txt` **entero, en un solo bloque** |
+| Texto | Pega `voz_en.txt` (inglés) **entero, en un solo bloque** |
 | Generaciones | Genera 3 o 4 tomas y quédate con la que tenga el gancho más rápido (menos de 3 s) |
 | Exportar | MP3 44.1 kHz y guárdalo como `voice.mp3` |
 
@@ -24,7 +24,7 @@ Reglas del guion para que v4 suene bien (ya aplicadas):
 ## 2. Acoplar la voz con Mauricio (bocas, expresiones y subtítulos)
 
 ```bash
-python3 tools/voice_sync.py voice.mp3 voz_es.txt
+python3 tools/voice_sync.py voice.mp3 voz_en.txt
 ```
 
 - Crea `voice_env.js`, con la apertura de boca frame a frame (30 fps) en el mismo formato `window.VOICE_ENV` que ya usa `narrator()`. La boca se cierra sola en los silencios y se suaviza para que no parpadee.
@@ -69,7 +69,7 @@ Las 13 frases son iguales en ES y EN, así que los índices sirven para los dos 
 | 10 | 9 "Se dan la mano…" | 31.3–34.7 | Apretón de manos en el centro, regalos que pasan de mano en mano, ¡el balón! | `haha` | arranca **O Tannenbaum** alegre |
 | 11 | 10 "Partidos en el barro…" | 35.1–39.9 | Partido con cámara en órbita 3D, gorras como porterías, marcador de tiza "3-2" | `blown` | cascabeles, patadas, **ovación** en "3-2" |
 | 12 | 11 "Pero los generales…" | 40.5–44.1 | **Corte seco**: el balón queda solo en el barro, cae la nieve, el humo vuelve a cubrir el campo | `sad` | explosión + Noche de paz lenta |
-| 13 | 12 "Ahora dime tú…" | 44.9–51.0 | **Mauricio de cuerpo entero** junto al balón en la nieve, señalando a cámara; texto final "¿Saldrías tú?" | `think` → `trust` en la última palabra | final de Noche de paz |
+| 13 | 12 "Ahora dime tú…" | 44.9–51.0 | **Mauricio de cuerpo entero** junto al balón en la nieve, señalando a cámara; texto final "WOULD YOU?" | `think` → `trust` en la última palabra | final de Noche de paz |
 
 Reglas visuales del canal: contorno negro en todo, la cabeza ocupa 1/3 de la altura del personaje, paleta fría (azul noche y gris barro) en la guerra y cálida (velas y amanecer) en la tregua. Los soldados pueden reutilizar los tipos `off` y `sailor` de `toon.js` cambiando colores (caqui británico `#8B7D4B`, gris campo alemán `#6E7464` y gorra `#4B4F45`).
 
