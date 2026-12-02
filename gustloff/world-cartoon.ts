@@ -548,12 +548,22 @@ const GL_TEST_SAY: (GLMouth | null)[] = [null, { open: 1, wide: 0.55, round: 0, 
 const GL_TEST_STORY = [1, 3.5, 6, 10.5, 15, 19.5, 22.5, 28, 30.9, 32.8, 34.3, 34.6, 34.95, 35.5, 37.5, 40.5, 43.8, 46.5, 50, 53, 56.8];
 const glFaceCam: GLCam = { p: glAdd(GL_MR, [0.2, 1.62, 2.1]), g: glAdd(GL_MR, [0, 1.52, 0]), f: 34, r: 0, dof: 12, focus: GL_FACE_AT };
 const glBodyCam: GLCam = { p: glAdd(GL_MR, [0.2, 1.4, 4.4]), g: glAdd(GL_MR, [0, 1.15, 0]), f: 36, r: 0, dof: 8, focus: GL_FACE_AT };
+const st0 = (W: NonNullable<typeof GL.w>, hits: [number, number, number][]) => {
+  for (const [dx, u, k] of hits) { glFireball(W.st, [-8 + dx, 5, -81.5], 15 + 3 * k, u, k); W.st.effect('splash', [-8 + dx, 6, -82], 16, 0.3 + 0.1 * k); W.st.effect('burst', [-8 + dx + 2, 7, -81], 12, 0.25); }
+};
 CT.shots([
+  { id: 'thumb' },
   { id: 'test-mr-faces' }, { id: 'test-mr-poses' }, { id: 'test-mr-visemes' }, { id: 'test-story' },
 ], glInit, (t, u, shot, s) => {
   const lt = t - s.t0;
   if (shot.id === 'test-mr-faces') glStory(2, t, { cam: glFaceCam, mrSay: null, mr: { expr: GL_TEST_EXPR[Math.min(10, Math.floor(lt / 0.5))], arms: 'rest' } });
   else if (shot.id === 'test-mr-poses') glStory(2, t, { cam: glBodyCam, mrSay: null, mr: { expr: 'smile', arms: GL_TEST_ARMS[Math.min(6, Math.floor(lt / 0.5))] } });
   else if (shot.id === 'test-mr-visemes') glStory(2, t, { cam: glFaceCam, mrSay: GL_TEST_SAY[Math.min(7, Math.floor(lt / 0.5))], mr: { expr: 'talk', arms: 'rest' } });
+  else if (shot.id === 'thumb') {
+    glStory(35.0, t, { mrSay: null, mr: { expr: 'wow', arms: 'whoa' }, cam: { p: [-2.6, 2.1, 4.8], g: [-6, 3.8, -30], f: 40, r: -3, dof: 0 } });
+    const W = GL.w!, sh = W.ship; sh.visible = true; sh.position.set(-8, 0, -88); sh.rotation.set(0.05, 0, -0.07);
+    W.lights.forEach((g) => g.forEach((m) => { m.visible = true; })); W.dark.forEach((m) => { m.visible = false; });
+    st0(W, [[-16, 0.35, 0], [-3, 0.25, 1], [9, 0.5, 2]]);
+  }
   else { const T = GL_TEST_STORY[Math.min(GL_TEST_STORY.length - 1, Math.floor(lt / 0.5))]; glStory(T, t, { mrSay: null }); }
 });
