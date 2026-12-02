@@ -229,7 +229,7 @@ function world(c,t,o={}){
   for(const ob of OBJS){
     const cx=ob.x0!==undefined?(ob.x0+ob.x1)/2:ob.x; const z=depth(cx,0,ob.z); ob._z=z;
     if(z>60000) continue;
-    if(ob.k==='wire'||ob.k==='cross'||ob.k==='stump'||ob.k==='tree'){ if(z<(o.near||(ob.k==='wire'?750:450))) continue; }
+    if(ob.k==='wire'||ob.k==='cross'||ob.k==='stump'||ob.k==='tree'){ if(z<(o.near||(ob.k==='wire'?750:(ob.k==='cross'||ob.k==='stump'?1100:450)))) continue; }
     else if(ob.k==='wall'){ if(z<(o.wallNear??260)) continue; }
     else if(z<NEAR) continue;
     if(ob.k==='wall'&&o.hideWalls) continue;
