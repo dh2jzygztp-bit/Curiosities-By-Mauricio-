@@ -1,7 +1,10 @@
 # England Banned Christmas — short animado 2D en mundo 3D (~60–65 s)
 
-- **Guion listo para ElevenLabs:** `script_elevenlabs.txt` (pegar tal cual).
-- **Plantilla de producción y lip-sync:** `../short-template/` (ver su README).
+- **Vídeo final:** `out/england_banned_christmas.mp4` (1080×1920, 30 fps, ~71 s, −14 LUFS).
+- **Guion de ElevenLabs:** `script_elevenlabs.txt`. Voz usada: `voice.mp3` (Daniel, v4).
+- **Animación:** `index.html` (15 escenas, cámara 2.5D sin blur), `world.js` (pueblo Tudor, iglesia, catedral, farolillos, hoguera, nieve, mapa), `toon.js` (Mauricio + reparto de 1640: puritanos, vecinos, tendero, Carlos II, escocés).
+- **Sonido:** `tools/sfx.py`, todo procedural: villancicos de dominio público (*God Rest Ye Merry Gentlemen*, *Deck the Hall*), jiga, gaita, multitud, cristales, sellos, mazo.
+- **Reconstruir:** `./build.sh` (o `./build.sh stills 2 25 41` para revisar fotogramas). Abre `index.html` y haz clic para previsualizar con sonido.
 
 ## Ajustes recomendados en ElevenLabs
 | Ajuste | Valor |

@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>England Banned Christmas</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton.ttf)}
+@font-face{font-family:'Playfair';src:url(fonts/PlayfairBlack.ttf);font-weight:900}
+@font-face{font-family:'Special Elite';src:url(fonts/SpecialElite.ttf)}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+canvas{display:block;width:1080px;height:1920px}
+body.preview canvas{width:auto;height:100vh;margin:0 auto}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="toon.js"></script>
+<script src="world.js"></script>
+<script src="voice_sync.js"></script>
+<script>
+'use strict';
+// ============================================================
+//  "England Banned Christmas" — 2D characters in a 3D (parallax) world
+//  Mauricio narrates; mouth/face/captions come from voice_sync.js
+// ============================================================
+const V = window.VOICE, LINES = V.lines;
+const W = 1080, H = 1920, TOTAL = V.dur + .7, TR = .4;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const off = document.createElement('canvas'); off.width = W; off.height = H; const octx = off.getContext('2d');
+const FC = '"Inter Display", Inter, sans-serif';
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp = (a,b,t)=>a+(b-a)*t, prog = (t,a,b)=>clamp((t-a)/(b-a));
+const ease = t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}, easeOut = t=>1-Math.pow(1-clamp(t),3), easeIn = t=>Math.pow(clamp(t),3);
+const easeBack = t=>{t=clamp(t);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const win = (t,a,b,fi=.25,fo=.25)=>Math.min(prog(t,a,a+fi),1-prog(t,b-fo,b));
+// keyframed value: kf(t, [[t0,v0],[t1,v1],...]) with ease between keys
+function kf(t, keys, e = ease){ if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++){ const [t1, v1] = keys[i], [t0, v0] = keys[i-1]; if (t <= t1) return lerp(v0, v1, e((t - t0)/(t1 - t0))); } return keys[keys.length-1][1]; }
+
+// ---------- story beats (seconds, from the voice) ----------
+const B = {stamp:1.93, meant:3.75, feast:4.95, church:6.0, decor:7.0, nothing:8.2, y1640:10.0, war:11.3, apart:13.0, puritans:14.07, problem:16.2,
+  drink:17.8, party:19.0, worst:19.85, bible:22.0, y1647:23.4, banned:24.3, completely:25.55, shut:27.1, shops:27.9, xday:29.6, working:31.4,
+  people:33.0, canter:34.97, smashed:37.13, holly:38.8, kicked:40.55, streets:41.9, city:42.6, london:46.2, norwich:46.63, ipswich:47.37, kent:49.1,
+  rebellion:50.3, years:54.05, y1660:55.3, king:56.37, back:57.8, twist:60.2, scotland:61.2, y1958:65.3, outro:66.1};
+
+// ---------- Mauricio ----------
+const TAG_EXPR = {curious:'huh', mischievously:'trust', calm:'talk', serious:'determined', dramatic:'ohno', surprised:'wow', whispers:'trust', excited:'blown', amazed:'wow', happy:'happy'};
+function exprAt(t){ let i = -1; for (let k = 0; k < LINES.length; k++) if (t >= LINES[k].s - .15) i = k; if (i < 0) return 'happy';
+  const L = LINES[i]; if (t > L.e + .5 && i < LINES.length - 1 && t < LINES[i+1].s - .15) return 'neutral'; return TAG_EXPR[L.tag] || 'talk'; }
+function mauPose(t, extra = {}){ const v = voiceAt(V, t);
+  return {expr:exprAt(t), vis:v, headY:-v.nod*9 - v.open*3, tilt:Math.sin(t*1.9)*.03*(.3 + v.open) + v.nod*.02, blink:blinkAt(t, 1), look:[Math.sin(t*.37)*.15, 0], ...extra}; }
+// singing / shouting mouth for crowd characters
+const sing = (t, ph = 0, amt = 1) => ({open: clamp((.35 + .35*Math.sin(t*7 + ph) + .2*Math.sin(t*11.3 + ph*2))*amt), round:.5 + .3*Math.sin(t*3 + ph), wide:.2});
+
+// ---------- camera / layers (no blur, ever) ----------
+function layer(c, cam, depth, draw){
+  c.save(); const z = 1 + (cam.z - 1)*depth; c.translate(W/2, H/2); if (cam.r) c.rotate(cam.r*Math.min(1, .35 + depth*.65)); c.scale(z, z);
+  c.translate(-W/2 + (cam.x||0)*depth, -H/2 + (cam.y||0)*depth); draw(c); c.restore();
+}
+function sky(c, cam, fn){ layer(c, cam, .08, fn); }
+function txt(c,s,x,y,size,o={}){
+  if((o.alpha??1)<=.001) return; c.save(); c.globalAlpha*=o.alpha??1; c.translate(x,y); if(o.rot) c.rotate(o.rot); if(o.scale) c.scale(o.scale,o.scale);
+  c.font=`${o.weight||''} ${size}px ${o.font||'Anton'}`.trim(); c.textAlign='center'; c.textBaseline='middle'; if(o.ls) c.letterSpacing=o.ls+'px';
+  if(o.stroke){c.lineJoin='round';c.lineWidth=o.strokeW||12;c.strokeStyle=o.stroke;c.strokeText(s,0,0);} c.fillStyle=o.color||'#fff'; c.fillText(s,0,0); c.restore();
+}
+function shakeAt(t){ let x = 0, y = 0, r = 0; for (const [t0, a, d] of [[B.stamp, 30, .6], [B.y1647, 18, .4], [B.completely, 34, .7], [B.smashed, 16, .4], [41.12, 22, .5], [B.y1958, 26, .6], [B.meant + .1, 10, .4]]){
+  const k = t - t0; if (k >= 0 && k < d){ const e = (1 - k/d)**2*a; x += Math.sin(k*93)*e; y += Math.cos(k*71)*e; r += Math.sin(k*57)*e*.0015; } } return {x, y, r}; }
+function speedLines(c, k, t, dir = 1){ if (k <= 0) return; c.save(); c.globalAlpha = k*.8; c.strokeStyle = '#FFFFFF'; c.lineCap = 'round';
+  const r = rng(Math.floor(t*30)); for (let i = 0; i < 26; i++){ const y = r()*H, l = 200 + r()*500, x = r()*W; c.lineWidth = 2 + r()*5; c.beginPath(); c.moveTo(x, y); c.lineTo(x - dir*l, y); c.stroke(); } c.restore(); }
+
+// black Puritan sleeve + hand reaching in (x0,y0 = shoulder off-screen; x1,y1 = hand)
+function sleeveArm(c, x0, y0, x1, y1, o = {}){
+  const w = o.w || 70, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+  c.save(); c.translate(x0, y0); c.rotate(a); c.lineCap = 'round';
+  c.strokeStyle = OL; c.lineWidth = w + 10; c.beginPath(); c.moveTo(-40, 0); c.lineTo(L - 40, 0); c.stroke();
+  c.strokeStyle = '#23232A'; c.lineWidth = w; c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = w*.25; c.beginPath(); c.moveTo(-40, -w*.22); c.lineTo(L - 50, -w*.22); c.stroke();
+  c.beginPath(); c.rect(L - 52, -w*.62, 26, w*1.24); sfill(c, '#FAFAF5', 5);
+  c.beginPath(); c.ellipse(L, 0, w*.55, w*.48, 0, 0, TAU); sfill(c, '#F1C9A5', 5);
+  if (o.pinch){ c.beginPath(); c.ellipse(L + w*.5, -w*.12, w*.32, w*.13, -.2, 0, TAU); sfill(c, '#F1C9A5', 4); c.beginPath(); c.ellipse(L + w*.5, w*.14, w*.32, w*.13, .2, 0, TAU); sfill(c, '#F1C9A5', 4); }
+  else for (const k of [-.3, -.1, .1, .3]){ c.beginPath(); c.ellipse(L + w*.48, k*w, w*.26, w*.1, 0, 0, TAU); sfill(c, '#F1C9A5', 3); }
+  c.restore();
+}
+
+// ============================================================
+//  SCENES
+// ============================================================
+// shared: the village square (hook + King's return)
+function square(c, cam, t, o){
+  const lamp = o.lamp, fire = o.fire;
+  sky(c, cam, c => nightSky(c, t, {mx: 820, my: 300}));
+  layer(c, cam, .25, c => { church(c, 900, 1180, .55, {lit: lamp > .5}); for (let i = 0; i < 4; i++) house(c, -40 + i*230, 1200, 180, 300, {seed: 20 + i, lit: lamp, t}); });
+  layer(c, cam, .55, c => { for (let i = 0; i < 5; i++) house(c, -120 + i*330, 1380, 250, 430, {seed: 3 + i, lit: lamp, t, holly: o.holly ?? 1, garland: o.holly ?? 1}); });
+  layer(c, cam, .75, c => {
+    garland(c, -80, 760, 1160, 820, 150, t, i => typeof lamp === 'function' ? lamp(i) : (o.lampFn ? o.lampFn(i) : lamp), 7);
+    garland(c, -80, 980, 1160, 930, 110, t + 3, i => o.lampFn ? o.lampFn(i + 7) : lamp, 6);
+  });
+  layer(c, cam, 1, c => { snowGround(c, 1440); c.translate(0, -170); bonfire(c, 540, 1560, .9, t, fire); if (o.people) o.people(c); });
+  layer(c, cam, 1.35, c => { snowfall(c, t, SNOW_FRONT, 40, .95); });
+}
+function S1(c, lt, t){
+  const out = i => 1 - prog(t, B.stamp + .04 + i*.045, B.stamp + .12 + i*.045);
+  const lampAll = 1 - prog(t, B.stamp + .1, B.stamp + .5);
+  const cam = {x: kf(t, [[0, 120], [1.7, 0], [3.6, -20], [4.6, -90]]), y: kf(t, [[0, 640], [1.7, 0]], easeOut), z: kf(t, [[0, 2.5], [1.75, 1.02], [3.6, 1.0], [4.6, 1.22]], easeOut), r: kf(t, [[0, -.16], [1.75, .02], [3.5, 0], [4.6, .07]])};
+  const sh = t > B.stamp;
+  const people = c => {
+    const scared = t > B.stamp + .15, look = t > B.meant ? [.8, 0] : [0, 0];
+    const P = [['folkW', 230, 1560, .78, 0], ['kid', 360, 1580, .55, 1.3], ['folkW2', 700, 1545, .7, 2.1], ['folkM', 830, 1575, .8, .7], ['folkM2', 120, 1600, .82, 2.8]];
+    for (const [k, x, y, s, ph] of P){ const bob = scared ? 0 : Math.sin(t*4 + ph)*6;
+      toon(c, k, x, y + bob, s, {expr: scared ? (t > B.meant ? 'ohno' : 'wow') : 'happy', vis: scared ? {open: t < B.stamp + .6 ? .5 : 0, round: 1} : sing(t, ph), look, blink: blinkAt(t, ph*3),
+        armL: scared ? 'relax' : (ph > 2 ? 'wave' : 'relax'), armR: k === 'folkM' && !scared ? [2.3 + Math.sin(t*4)*.2, .4] : 'relax', tilt: scared ? -.05 : Math.sin(t*2 + ph)*.05}); }
+  };
+  square(c, cam, t, {lamp: lampAll, lampFn: i => out(i), fire: 1 - prog(t, B.stamp + .05, B.stamp + .45), people});
+  // darkness after the stamp
+  if (sh){ c.fillStyle = `rgba(6,10,28,${.45*prog(t, B.stamp, B.stamp + .5)})`; c.fillRect(0, 0, W, H); }
+  // Puritan steps into frame on "and meant it?"
+  const pa = easeOut(prog(t, B.meant - .45, B.meant + .1));
+  if (pa > 0) layer(c, {...cam, z: cam.z*1.0}, 1.15, c => toon(c, 'puritan', lerp(1350, 760, pa), 1990, 1.6, {expr: 'nope', armR: [1.75, -.35], look: [-.8, .1], tilt: -.06 + Math.sin(t*3)*.01,
+      holdR: (c, d) => { c.save(); c.rotate(Math.atan2(d[1], d[0]) - Math.PI/2); c.beginPath(); c.roundRect(-6, -10, 12, 230, 4); sfill(c, '#3A2A20', 4); poly(c, [[-28, 230], [28, 230], [0, 280]]); sfill(c, '#8A8F99', 4); c.restore(); }}));
+  // titles
+  const ta = easeBack(prog(t, .15, .5));
+  txt(c, 'CHRISTMAS', 540, 380, 170, {alpha: ta*(1 - .55*prog(t, B.stamp, B.stamp + .2)), scale: lerp(.6, 1, ta), color: '#FFD86B', stroke: '#5A1010', strokeW: 16, ls: 6});
+  stampMark(c, 'CANCELLED', 540, 560, 132, prog(t, B.stamp - .1, B.stamp + .12), -.1, '#E01A1A');
+  txt(c, '1647', 540, 720, 70, {alpha: prog(t, B.meant - .2, B.meant + .1), color: '#FFFFFF', stroke: '#000', ls: 14});
+  // white flash on the stamp
+  const fl = Math.max(0, 1 - (t - B.stamp)/.25); if (t >= B.stamp && fl > 0){ c.fillStyle = `rgba(255,255,255,${.55*fl})`; c.fillRect(0, 0, W, H); }
+}
+
+// "No feasts. No church. No decorations. Nothing." — 4 panels, whip pans between them
+function S2(c, lt, t){
+  const px = kf(t, [[4.62, 0], [5.5, 0], [5.72, 1], [6.55, 1], [6.77, 2], [7.85, 2], [8.05, 3]], t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2);
+  const whip = Math.max(...[5.5, 6.55, 7.85].map(a => 1 - Math.abs((t - (a + .11))/.13))), z = 1 + .05*Math.sin(lt*.8) + (t > 7.95 ? .25*easeOut(prog(t, 8.0, 9.0)) : 0);
+  c.save(); c.translate(W/2, H/2); c.rotate(Math.sin(px*Math.PI)*.05); c.scale(z, z); c.translate(-W/2 - px*W, -H/2 + (t > 7.95 ? 120*easeOut(prog(t, 8, 9)) : 0));
+  for (let i = Math.max(0, Math.floor(px) - 1); i <= Math.min(3, Math.floor(px) + 1); i++){ c.save(); c.translate(i*W, 0); c.beginPath(); c.rect(0, 0, W, H); c.clip(); PANELS[i](c, t); c.restore(); }
+  c.restore();
+  speedLines(c, clamp(whip), t);
+}
+function interiorWall(c, col = '#6B3E2A', beam = '#3B2A20'){ c.fillStyle = col; c.fillRect(-100, -100, W + 200, H + 200); c.fillStyle = 'rgba(0,0,0,.12)'; for (let y = 0; y < H; y += 90) c.fillRect(-100, y, W + 200, 4);
+  c.strokeStyle = beam; c.lineWidth = 30; for (const x of [80, 1000]){ c.beginPath(); c.moveTo(x, -100); c.lineTo(x, H); c.stroke(); } c.beginPath(); c.moveTo(-100, 260); c.lineTo(W + 100, 260); c.stroke(); }
+const PANELS = [
+  (c, t) => { // NO FEASTS: arm yanks the roast goose platter away
+    interiorWall(c); c.translate(0, -300);
+    c.beginPath(); c.rect(620, 420, 300, 360); sfill(c, '#1C2F5A', 8); c.save(); c.beginPath(); c.rect(620, 420, 300, 360); c.clip(); snowfall(c, t, SNOW_MID, 20, .9, .5); c.restore(); c.lineWidth = 10; c.strokeStyle = '#3B2A20'; c.beginPath(); c.moveTo(770, 420); c.lineTo(770, 780); c.moveTo(620, 600); c.lineTo(920, 600); c.stroke();
+    c.beginPath(); c.rect(80, 600, 380, 560); sfill(c, '#7A7468'); c.beginPath(); c.rect(140, 760, 260, 400); sfill(c, '#1A1410'); bonfire(c, 270, 1130, .55, t, 1);
+    radGlow(c, 540, 1250, 700, 'rgba(255,180,90,.28)');
+    // table
+    c.beginPath(); c.rect(60, 1290, 960, 60); sfill(c, '#F2EBDD'); c.beginPath(); c.rect(60, 1350, 960, 180); sfill(c, '#F7F1E4'); c.beginPath(); c.rect(120, 1530, 40, 300); sfill(c, '#5A3A24'); c.beginPath(); c.rect(920, 1530, 40, 300); sfill(c, '#5A3A24');
+    for (const x of [160, 910]){ c.fillStyle = '#FFF4D0'; c.beginPath(); c.rect(x - 12, 1180, 24, 110); sfill(c, '#FFF4D0', 4); flame(c, x, 1180, .35, t + x); }
+    for (const [x, y] of [[250, 1285], [330, 1290], [760, 1290], [830, 1285]]){ c.beginPath(); c.ellipse(x, y - 14, 34, 18, 0, 0, TAU); sfill(c, '#C98A4A', 4); c.beginPath(); c.ellipse(x, y - 22, 26, 10, 0, 0, TAU); sfill(c, '#E3B06A', 3); c.fillStyle = '#7A2E2E'; c.beginPath(); c.arc(x, y - 23, 5, 0, TAU); c.fill(); }
+    const grab = B.feast, k = easeIn(prog(t, grab + .05, grab + .45)), px = 540 + k*900, tilt = k*.4;
+    const reach = easeOut(prog(t, grab - .3, grab));
+    c.save(); c.translate(px, 1270); c.rotate(tilt);
+    c.beginPath(); c.ellipse(0, 0, 200, 46, 0, 0, TAU); sfill(c, '#D8D2C4'); c.beginPath(); c.ellipse(0, -6, 170, 34, 0, 0, TAU); sfill(c, '#EDE7DA', 3);
+    c.beginPath(); c.ellipse(0, -60, 130, 76, 0, 0, TAU); sfill(c, '#B8662E'); c.fillStyle = 'rgba(255,230,160,.45)'; c.beginPath(); c.ellipse(-40, -96, 50, 20, -.3, 0, TAU); c.fill();
+    for (const sx of [-1, 1]){ c.save(); c.translate(sx*100, -30); c.rotate(sx*.7); c.beginPath(); c.ellipse(0, 0, 50, 26, 0, 0, TAU); sfill(c, '#A85A28'); c.beginPath(); c.rect(sx*40 - 8, -6, 30, 12); sfill(c, '#F5EFE2', 3); c.restore(); }
+    for (let i = 0; i < 3; i++){ c.strokeStyle = `rgba(255,255,255,${.5 - k*.5})`; c.lineWidth = 6; const ph = (t*.8 + i/3) % 1; c.beginPath(); c.moveTo(-30 + i*30, -150 - ph*80); c.quadraticCurveTo(-10 + i*30, -180 - ph*80, -30 + i*30, -210 - ph*80); c.stroke(); }
+    c.restore();
+    if (reach > 0) sleeveArm(c, 1300, 900, lerp(1250, 700, reach) + k*900, lerp(1000, 1230, reach), {w: 80});
+  },
+  (c, t) => { // NO CHURCH: doors slam, planks nailed across
+    nightSky(c, t, {mx: 200, my: 260});
+    for (let i = 0; i < 3; i++) house(c, 60 + i*480, 1250, 200, 330, {seed: 40 + i, lit: .8, t});
+    snowGround(c, 1560);
+    church(c, 470, 1600, 1.0, {lit: t < B.church + .1, door: 1 - easeIn(prog(t, B.church - .15, B.church + .05)), planks: prog(t, B.church + .15, B.church + .55)});
+    toon(c, 'folkW2', 860, 1700, .7, {expr: t < B.church ? 'happy' : 'sad', look: [-.8, 0], blink: blinkAt(t, 4), armL: 'relax'});
+    snowfall(c, t, SNOW_MID, 30, .9);
+    const sl = 1 - (t - B.church)/.3; if (t > B.church && sl > 0){ c.fillStyle = `rgba(255,255,255,${.3*sl})`; c.fillRect(0, 0, W, H); }
+  },
+  (c, t) => { // NO DECORATIONS: wreath + garland ripped off the door
+    nightSky(c, t, {moon: false});
+    const d = house(c, 560, 1500, 680, 1000, {seed: 7, lit: 1, t, holly: 0, smoke: false}); snowGround(c, 1500);
+    const g = prog(t, B.decor + .05, B.decor + .7), rip = easeIn(prog(t, B.decor, B.decor + .35));
+    c.save(); c.translate(0, g*g*900); c.rotate(g*.5); doorGarland(c, d.doorX, d.doorY - 230, 300, 1); c.restore();
+    const wx = d.doorX + rip*900, wy = d.doorY - rip*400;
+    c.save(); c.translate(wx, wy); c.rotate(rip*2); wreath(c, 0, 0, 52, 1); c.restore();
+    const reach = easeOut(prog(t, B.decor - .35, B.decor - .02));
+    if (reach > 0) sleeveArm(c, 1300, 200, lerp(1200, d.doorX + 40, reach) + rip*900, lerp(300, d.doorY - 20, reach) - rip*400, {w: 76});
+    for (let i = 0; i < 8; i++){ const k = prog(t, B.decor + .05, B.decor + 1.2); if (k <= 0) break; hollyLeaf(c, d.doorX + Math.sin(i*3)*120*k + i*10, d.doorY + k*k*700 + i*20, 14); }
+    snowfall(c, t, SNOW_MID, 30, .9, .7);
+  },
+  (c, t) => { // NOTHING: the last candle is pinched out
+    const out = t > B.nothing + .05;
+    interiorWall(c, '#2A1E18', '#1A120C'); c.translate(0, -280);
+    c.beginPath(); c.rect(120, 1290, 840, 60); sfill(c, '#4A3222');
+    const cx = 540, cy = 1290;
+    if (!out){ radGlow(c, cx, cy - 160, 700, 'rgba(255,170,80,.45)'); }
+    c.beginPath(); c.ellipse(cx, cy - 4, 70, 16, 0, 0, TAU); sfill(c, '#8A8F99', 4); c.beginPath(); c.rect(cx - 22, cy - 190, 44, 186); sfill(c, '#F5EFE0', 4); c.strokeStyle = OL; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy - 190); c.lineTo(cx, cy - 212); c.stroke();
+    if (!out) flame(c, cx, cy - 210, .55, t); else for (let i = 0; i < 3; i++) smokePuff(c, cx, cy - 212, prog(t, B.nothing + .05 + i*.25, B.nothing + 1.4 + i*.25), .9);
+    const reach = easeOut(prog(t, B.nothing - .4, B.nothing)), back = easeIn(prog(t, B.nothing + .25, B.nothing + .6));
+    if (reach > 0) sleeveArm(c, 1250, 300, lerp(1150, cx + 64, reach) + back*500, lerp(350, cy - 224, reach) - back*300, {w: 64, pinch: true});
+    if (out){ c.fillStyle = `rgba(0,0,0,${.45*prog(t, B.nothing, B.nothing + .3)})`; c.fillRect(-200, -200, W + 400, H + 800); }
+  },
+];
+
+// 1640s — civil war
+function S3(c, lt, t){
+  const cam = {x: kf(lt, [[0, 80], [4.5, -80]], t => t), y: kf(lt, [[0, -380], [1.6, 0]], easeOut), z: kf(lt, [[0, 1.25], [4.5, 1.02]]), r: kf(lt, [[0, .06], [4.5, -.04]])};
+  sky(c, cam, c => { const g = c.createLinearGradient(0, -300, 0, 1500); g.addColorStop(0, '#3E4A66'); g.addColorStop(.7, '#9A8A86'); g.addColorStop(1, '#D9A27A'); c.fillStyle = g; c.fillRect(-900, -900, 2900, 3800); cloudBank(c, 420, 'rgba(60,64,80,.55)', 3, t, 14); });
+  layer(c, cam, .2, c => { // London skyline: Old St Paul's + war smoke
+    c.fillStyle = '#4A4E62'; c.beginPath(); c.rect(380, 760, 320, 300); c.fill(); c.beginPath(); c.rect(470, 560, 140, 220); c.fill(); for (let i = 0; i < 12; i++){ c.beginPath(); c.rect(-200 + i*120, 900 - (i*37 % 90), 100, 300); c.fill(); poly(c, [[-210 + i*120, 900 - (i*37 % 90)], [-150 + i*120, 840 - (i*37 % 90)], [-90 + i*120, 900 - (i*37 % 90)]]); c.fill(); }
+    for (const [sx, t0] of [[120, 0], [880, 1.3], [300, 2.4]]){ for (let k = 0; k < 6; k++){ const ph = ((t + t0)*.12 + k/6) % 1; c.fillStyle = `rgba(40,40,50,${.35*(1 - ph)})`; c.beginPath(); c.arc(sx + ph*120, 900 - ph*700, 40 + ph*110, 0, TAU); c.fill(); } }
+    for (const [ft, fx] of [[B.war, 820], [12.6, 160], [B.apart, 640]]){ const k = 1 - (t - ft)/.6; if (t > ft && k > 0){ radGlow(c, fx, 880, 380*k + 60, `rgba(255,170,80,${.8*k})`); smokePuff(c, fx, 900, 1 - k, 2); } }
+  });
+  layer(c, cam, .5, c => { c.translate(0, -200); for (let i = 0; i < 6; i++) house(c, -160 + i*250, 1290, 210, 360, {seed: 60 + i, lit: .25, t, smoke: i % 2 === 0}); });
+  layer(c, cam, .75, c => { // two armies marching toward each other
+    c.translate(0, -220); c.fillStyle = '#D8DDE8'; c.fillRect(-600, 1350, 2400, 160);
+    const meet = prog(t, 9.1, B.apart), clash = t > B.apart;
+    for (const side of [-1, 1]) for (let i = 0; i < 7; i++){
+      const x = 540 + side*(80 + i*90 + (1 - meet)*420), y = 1460 + (i % 2)*16, bob = Math.abs(Math.sin(t*6 + i))*8, col = side < 0 ? '#7A1E1E' : '#1E3A7A';
+      c.save(); c.translate(x, y - bob); c.scale(-side, 1);
+      c.strokeStyle = OL; c.lineWidth = 5; c.beginPath(); c.moveTo(-10, 0); c.lineTo(-14 + Math.sin(t*6 + i)*8, 60); c.moveTo(10, 0); c.lineTo(14 - Math.sin(t*6 + i)*8, 60); c.stroke();
+      c.beginPath(); c.roundRect(-24, -90, 48, 96, 10); sfill(c, col, 4); c.beginPath(); c.arc(0, -112, 22, 0, TAU); sfill(c, '#F0C29C', 4);
+      c.beginPath(); c.ellipse(0, -124, 30, 14, 0, Math.PI, 0); c.lineTo(30, -118); c.lineTo(-30, -118); c.closePath(); sfill(c, '#9AA0AA', 4);
+      c.strokeStyle = '#5A3A24'; c.lineWidth = 6; c.beginPath(); c.moveTo(20, -60); c.lineTo(clash ? 120 : 40, clash ? -150 : -320); c.stroke(); c.restore();
+      if (i === 3){ c.save(); c.translate(x, y - 330 - bob); c.strokeStyle = '#3A2A20'; c.lineWidth = 7; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 260); c.stroke(); c.beginPath(); c.moveTo(0, 0); for (let k = 0; k <= 6; k++) c.lineTo(-side*k*20, 8*Math.sin(t*5 + k) + k*2); c.lineTo(-side*120, 80); for (let k = 6; k >= 0; k--) c.lineTo(-side*k*20, 80 + 8*Math.sin(t*5 + k)); c.closePath(); sfill(c, col, 4); c.restore(); }
+    }
+    if (clash){ const k = prog(t, B.apart, B.apart + .4); radGlow(c, 540, 1380, 300, `rgba(255,240,200,${.7*(1 - k)})`); for (let i = 0; i < 10; i++){ c.fillStyle = '#FFE07A'; c.fillRect(540 + Math.cos(i*.63)*k*220, 1380 + Math.sin(i*.63)*k*160, 8, 8); } }
+  });
+  layer(c, cam, 1, c => { snowGround(c, 1600, {top: '#E2E6EE', bot: '#9AA4B8'}); house(c, -40, 1700, 300, 760, {seed: 9, lit: .2, t}); house(c, 1130, 1720, 300, 800, {seed: 12, lit: .2, t}); });
+  layer(c, cam, 1.3, c => snowfall(c, t, SNOW_FRONT, 60, .85, .7));
+  plaque(c, '1640s', 540, 360, 120, easeBack(prog(t, B.y1640 - .2, B.y1640 + .2)), {rot: -.03});
+  txt(c, 'CIVIL WAR', 540, 500, 70, {alpha: prog(t, B.war, B.war + .3), color: '#FFE0C0', stroke: '#2A0A0A', ls: 10});
+}
+
+// Parliament chamber (used twice)
+function chamber(c, cam, t, o = {}){
+  layer(c, cam, .2, c => {
+    c.fillStyle = '#3E2A1E'; c.fillRect(-500, -500, 2100, 2900);
+    for (let i = 0; i < 5; i++){ const x = 100 + i*220; c.beginPath(); c.moveTo(x - 60, 900); c.lineTo(x - 60, 420); c.quadraticCurveTo(x, 340, x + 60, 420); c.lineTo(x + 60, 900); c.closePath(); sfill(c, '#8FA3BF', 6);
+      c.strokeStyle = 'rgba(40,40,60,.5)'; c.lineWidth = 3; for (let k = 1; k < 4; k++){ c.beginPath(); c.moveTo(x - 60, 420 + k*120); c.lineTo(x + 60, 420 + k*120); c.stroke(); } c.beginPath(); c.moveTo(x, 360); c.lineTo(x, 900); c.stroke(); }
+    c.fillStyle = '#5A3E2A'; for (let x = -200; x < 1300; x += 60) c.fillRect(x, 960, 30, 400);
+    c.beginPath(); c.rect(-300, 940, 1700, 30); sfill(c, '#2A1A12');
+    // Speaker's chair
+    c.beginPath(); c.moveTo(430, 1300); c.lineTo(430, 820); c.quadraticCurveTo(540, 700, 650, 820); c.lineTo(650, 1300); c.closePath(); sfill(c, '#4A2E1E', 6);
+    c.fillStyle = '#C9A040'; c.beginPath(); c.arc(540, 820, 30, 0, TAU); c.fill(); c.lineWidth = 4; c.stroke();
+  });
+  layer(c, cam, .45, c => { // green benches, MPs nodding
+    for (const side of [-1, 1]) for (let row = 0; row < 3; row++){
+      const y = 1180 + row*120, x0 = 540 + side*(150 + row*40);
+      for (let i = 0; i < 4; i++){ const x = x0 + side*(i*120 + 60); toon(c, i % 2 ? 'puritan2' : 'puritan', x, y + 40, .32 + row*.04, {expr: o.mpExpr || 'calm', headY: Math.sin(t*3 + i + row)*4*(o.nod ?? 1), noShadow: true, blink: blinkAt(t, i + row*5), look: [-side*.5, 0]}); }
+      c.beginPath(); c.moveTo(540 + side*(130 + row*40), y + 40); c.lineTo(540 + side*(700), y + 40); c.lineTo(540 + side*(700), y + 110); c.lineTo(540 + side*(130 + row*40), y + 110); c.closePath(); sfill(c, '#2E6B4A', 5);
+    }
+    c.fillStyle = '#7A4A30'; c.beginPath(); c.rect(430, 1300, 220, 120); sfill(c, '#6B3E26');
+    c.beginPath(); c.moveTo(280, 1900); c.lineTo(470, 1300); c.lineTo(610, 1300); c.lineTo(800, 1900); c.closePath(); c.fillStyle = '#7A2E2E'; c.fill();
+  });
+}
+function S4(c, lt, t){
+  const cam = {x: kf(lt, [[0, -60], [3.5, 40]]), y: kf(lt, [[0, 60], [3.5, -40]]), z: kf(lt, [[0, 1.0], [3.5, 1.2]]), r: kf(lt, [[0, -.05], [3.5, .03]])};
+  chamber(c, cam, t, {nod: 1});
+  const drop = prog(t, B.problem + .1, B.problem + .7);
+  layer(c, cam, 1.05, c => toon(c, 'puritan', 600, 1960, 1.35, {expr: t < B.puritans + .3 ? 'calm' : (t < B.problem ? 'think' : 'nope'), armR: t < B.problem ? [1.4, -.6] : [1.2, -.2], armL: 'hips', look: [.5, -.2], blink: blinkAt(t, 9), tilt: Math.sin(t)*.02,
+    holdR: drop > 0 ? null : (c, d) => { c.save(); c.rotate(Math.atan2(d[1], d[0]) - Math.PI/2); c.strokeStyle = '#8A8F99'; c.lineWidth = 8; c.beginPath(); c.moveTo(-6, 0); c.lineTo(-4, 120); c.moveTo(6, 0); c.lineTo(4, 120); c.stroke(); c.translate(0, 135); for (const [a, s] of [[-.5, 22], [.4, 20], [1.4, 18]]){ c.save(); c.rotate(a); hollyLeaf(c, 18, 0, s); c.restore(); } c.fillStyle = '#D42A2A'; for (const [x, y] of [[0, 0], [10, 8], [-8, 9]]){ c.beginPath(); c.arc(x, y, 6, 0, TAU); c.fill(); } c.restore(); }}));
+  if (drop > 0) layer(c, cam, 1.05, c => { c.save(); c.translate(800, 1250 + drop*drop*700); c.rotate(drop*3); for (const [a, s] of [[-.5, 34], [.4, 30], [1.4, 28]]){ c.save(); c.rotate(a); hollyLeaf(c, 28, 0, s); c.restore(); } c.restore(); });
+  plaque(c, 'THE PURITANS', 540, 360, 84, easeBack(prog(t, B.puritans - .1, B.puritans + .3)), {bg: '#14161C', col: '#F5EFE2'});
+}
+
+// tavern: drinking & partying, Puritan glaring through the window
+function tankard(c, d, t, spill){ c.save(); c.rotate(Math.atan2(d[1], d[0]) - Math.PI/2 + Math.PI); c.translate(0, -20);
+  c.beginPath(); c.roundRect(-30, -90, 60, 90, 8); sfill(c, '#8A5A34', 5); c.strokeStyle = '#5A3A20'; c.lineWidth = 6; for (const y of [-70, -20]){ c.beginPath(); c.moveTo(-30, y); c.lineTo(30, y); c.stroke(); }
+  c.beginPath(); c.arc(38, -46, 18, -Math.PI/2, Math.PI/2); c.lineWidth = 9; c.strokeStyle = OL; c.stroke();
+  c.fillStyle = '#FFFDF2'; c.beginPath(); c.ellipse(0, -92, 34, 14, 0, 0, TAU); c.fill(); c.lineWidth = 4; c.strokeStyle = OL; c.stroke();
+  if (spill > 0) for (let i = 0; i < 6; i++){ const k = (spill + i*.15) % 1; c.fillStyle = `rgba(255,253,242,${1 - k})`; c.beginPath(); c.arc(-20 + i*8 + k*30, -100 - Math.sin(k*Math.PI)*60 + k*k*80, 7 - k*4, 0, TAU); c.fill(); }
+  c.restore(); }
+function S5(c, lt, t){
+  const cam = {x: kf(lt, [[0, -90], [2.7, 90]], t => t), y: 0, z: kf(lt, [[0, 1.12], [2.7, 1.04]]), r: kf(lt, [[0, -.06], [2.7, .05]], t => t)};
+  layer(c, cam, .25, c => { interiorWall(c, '#7A4A2E', '#3B2A20'); c.beginPath(); c.rect(760, 500, 260, 320); sfill(c, '#1C2F5A', 8); c.save(); c.beginPath(); c.rect(760, 500, 260, 320); c.clip(); snowfall(c, t, SNOW_MID, 20, .9, .4);
+      const pk = easeOut(prog(t, 18.5, 18.9)); if (pk > 0) toon(c, 'puritan', 890, 1270 - pk*180, .9, {expr: 'nope', noShadow: true, look: [-.6, .2], blink: blinkAt(t, 3)}); c.restore();
+      c.lineWidth = 10; c.strokeStyle = '#3B2A20'; c.beginPath(); c.moveTo(890, 500); c.lineTo(890, 820); c.moveTo(760, 660); c.lineTo(1020, 660); c.stroke();
+      for (let i = 0; i < 4; i++){ c.beginPath(); c.ellipse(60 + i*150, 1180, 70, 90, 0, 0, TAU); sfill(c, '#8A5A34'); c.strokeStyle = '#3A2A20'; c.lineWidth = 7; for (const y of [1130, 1230]){ c.beginPath(); c.ellipse(60 + i*150, y, 70, 14, 0, 0, Math.PI); c.stroke(); } } });
+  layer(c, cam, .5, c => { for (const x of [200, 540, 880]) lantern(c, x, 200, 1.6, 1, t + x); radGlow(c, 540, 900, 900, 'rgba(255,170,80,.25)'); });
+  layer(c, cam, .85, c => {
+    c.translate(0, -230); c.beginPath(); c.rect(-200, 1500, 1500, 800); sfill(c, '#5A3A24');
+    const party = t > B.party - .3;
+    toon(c, 'folkW', 170 + Math.sin(t*5)*30, 1580 - Math.abs(Math.sin(t*5))*30*party, .8, {expr: 'haha', armL: party ? [2.6 + Math.sin(t*5)*.3, .3] : 'relax', armR: party ? [2.2 - Math.sin(t*5)*.3, .4] : 'relax', tilt: Math.sin(t*5)*.12*party, vis: sing(t, 1, .7), blink: blinkAt(t, 2)});
+    toon(c, 'folkW2', 930 - Math.sin(t*5)*30, 1580 - Math.abs(Math.cos(t*5))*30*party, .78, {expr: 'happy', armL: party ? [2.3, .5] : 'relax', armR: party ? [2.6, .3] : 'relax', tilt: -Math.sin(t*5)*.12*party, vis: sing(t, 2, .6), blink: blinkAt(t, 5)});
+  });
+  layer(c, cam, 1, c => {
+    c.translate(0, -300);
+    const clink = prog(t, B.drink - .35, B.drink), sep = 1 - easeOut(clink) + easeIn(prog(t, B.drink + .15, B.drink + .6))*.6;
+    toon(c, 'folkM', 330 - (1 - sep)*20, 1900, 1.15, {expr: 'haha', armR: [lerp(2.0, 1.75, 1 - sep), -.3], armL: 'hips', holdR: (c, d) => tankard(c, d, t, prog(t, B.drink, B.drink + .8)), vis: sing(t, 0), tilt: .05, blink: blinkAt(t, 7)});
+    toon(c, 'folkM2', 760 + (1 - sep)*20, 1910, 1.12, {flip: true, expr: 'blown', armR: [lerp(2.0, 1.75, 1 - sep), -.3], armL: 'relax', holdR: (c, d) => tankard(c, d, t + 1, prog(t, B.drink, B.drink + .8)), vis: sing(t, 2), tilt: -.05, blink: blinkAt(t, 8)});
+    toon(c, 'kid', 540, 1960 - Math.abs(Math.sin(t*7))*40*(t > B.party - .3), .62, {expr: 'blown', armL: 'up', armR: 'up', vis: sing(t, 3), blink: blinkAt(t, 6)});
+    if (t > B.drink - .02 && t < B.drink + .3){ c.save(); c.translate(540, 1270); for (let i = 0; i < 8; i++){ c.rotate(TAU/8); c.strokeStyle = '#FFE07A'; c.lineWidth = 8; c.beginPath(); c.moveTo(60, 0); c.lineTo(110, 0); c.stroke(); } c.restore(); }
+  });
+  txt(c, 'TOO MUCH DRINKING', 540, 330, 86, {alpha: win(t, B.drink - .4, B.party - .3), color: '#FFD86B', stroke: '#3A1A0A', rot: -.04});
+  txt(c, 'TOO MUCH PARTYING', 540, 330, 86, {alpha: win(t, B.party - .3, 19.9), color: '#FFD86B', stroke: '#3A1A0A', rot: .04});
+}
+
+// Puritan searches the Bible for Christmas
+function S6(c, lt, t){
+  const cam = {x: kf(lt, [[0, 0], [1.4, -60], [2.8, 60]]), y: kf(lt, [[0, -80], [1.4, -200], [2.8, 40]]), z: kf(lt, [[0, 1.0], [1.4, 1.35], [2.2, 1.35], [2.8, 1.12]]), r: kf(lt, [[0, .05], [1.4, -.03], [2.8, .02]])};
+  layer(c, cam, .3, c => { interiorWall(c, '#2E241E', '#1A120C'); c.beginPath(); c.rect(120, 300, 260, 420); sfill(c, '#14203A', 8); radGlow(c, 540, 1100, 900, 'rgba(255,170,80,.3)'); for (let i = 0; i < 6; i++){ c.beginPath(); c.rect(620 + i*60, 400 + (i % 2)*20, 46, 260 - (i % 2)*20); sfill(c, ['#6B2E2E', '#2E4A6B', '#4A6B2E'][i % 3], 4); } c.beginPath(); c.rect(600, 660, 420, 24); sfill(c, '#4A3222'); });
+  layer(c, cam, .8, c => {
+    // lectern + giant Bible
+    poly(c, [[400, 1900], [460, 1330], [800, 1330], [860, 1900]]); sfill(c, '#4A3222');
+    c.save(); c.translate(630, 1250); c.rotate(-.12);
+    c.beginPath(); c.rect(-300, -150, 600, 280); sfill(c, '#5A1E1E', 6);
+    const page = (sx, lines) => { c.beginPath(); c.moveTo(0, -140); c.quadraticCurveTo(sx*140, -170, sx*285, -138); c.lineTo(sx*285, 118); c.quadraticCurveTo(sx*140, 92, 0, 120); c.closePath(); sfill(c, '#FBF3DE', 4);
+      c.strokeStyle = 'rgba(60,40,30,.55)'; c.lineWidth = 4; for (let k = 0; k < lines; k++){ const y = -100 + k*22; c.beginPath(); c.moveTo(sx*30, y); c.lineTo(sx*(240 - (k*37 % 60)), y + 2); c.stroke(); } };
+    page(-1, 10); page(1, 10);
+    for (const ft of [20.35, 20.75, 21.1, 21.45]){ const k = prog(t, ft, ft + .32); if (k > 0 && k < 1){ const sx = Math.cos(k*Math.PI); c.save(); c.scale(sx, 1); c.beginPath(); c.moveTo(0, -140); c.quadraticCurveTo(140, -175 - Math.sin(k*Math.PI)*30, 285, -138); c.lineTo(285, 118); c.quadraticCurveTo(140, 92, 0, 120); c.closePath(); sfill(c, sx > 0 ? '#FBF3DE' : '#EDE2C6', 4); c.restore(); } }
+    c.font = '34px Playfair'; c.fillStyle = '#7A1E1E'; c.textAlign = 'center'; c.fillText('HOLY BIBLE', 150, -110);
+    c.restore();
+    flame(c, 960, 1180, .45, t); c.beginPath(); c.rect(945, 1180, 30, 120); sfill(c, '#F5EFE0', 4);
+  });
+  layer(c, cam, 1.0, c => {
+    const shrug = t > B.bible - .1;
+    toon(c, 'puritan2', 330, 1640, 1.15, {expr: shrug ? 'huh' : 'think', armR: shrug ? [1.9, -1.6] : [1.6, -.4], armL: shrug ? [1.9, -1.6] : 'relax', look: shrug ? [.2, -.3] : [.8, .5], blink: blinkAt(t, 2), headY: shrug ? -8 : 0,
+      holdR: shrug ? null : (c, d) => { c.save(); c.rotate(Math.atan2(d[1], d[0]) - Math.PI/2); c.beginPath(); c.roundRect(-8, -10, 16, 90, 5); sfill(c, '#5A3A24', 4); c.beginPath(); c.arc(0, 130, 52, 0, TAU); c.fillStyle = 'rgba(200,230,255,.35)'; c.fill(); c.lineWidth = 10; c.strokeStyle = '#C9A040'; c.stroke(); c.restore(); }});
+    const q = easeBack(prog(t, B.bible, B.bible + .3)); if (q > 0) txt(c, '?', 520, 860, 220, {scale: q, color: '#FFD86B', stroke: '#14161C', strokeW: 14, rot: .15});
+  });
+  txt(c, 'WORST OF ALL…', 540, 330, 86, {alpha: win(t, B.worst, 21.1), color: '#FFFFFF', stroke: '#000'});
+  stampMark(c, 'NOT IN THE BIBLE', 540, 400, 70, prog(t, B.bible - .05, B.bible + .15), -.06, '#E01A1A');
+}
+
+// 1647 ordinance: gavel, scroll, BANNED
+function S7(c, lt, t){
+  const kick = easeOut(prog(t, B.completely - .05, B.completely + .2));
+  const cam = {x: 0, y: kf(lt, [[0, 160], [3.9, 40]]), z: kf(lt, [[0, 1.05], [2.9, 1.22]]) + kick*.15, r: kf(lt, [[0, .07], [2.9, -.04]]) + kick*.05};
+  chamber(c, cam, t, {mpExpr: t > B.y1647 ? 'determined' : 'calm', nod: .5});
+  const up = easeOut(prog(t, B.y1647 - .5, B.y1647 - .15)), down = easeIn(prog(t, B.y1647 - .15, B.y1647));
+  const ang = 1.2 + up*1.5 - down*1.6;
+  layer(c, cam, .7, c => { c.translate(0, -260); c.beginPath(); c.rect(360, 1460, 360, 50); sfill(c, '#4A2E1E');
+    toon(c, 'puritan2', 540, 1700, .78, {expr: t < B.y1647 ? 'determined' : 'nope', armR: [ang, -.5], armL: 'hips', look: [0, .4], blink: blinkAt(t, 3), headY: down*6,
+      holdR: (c, d) => { c.save(); c.rotate(Math.atan2(d[1], d[0]) - Math.PI/2); c.beginPath(); c.roundRect(-7, 0, 14, 110, 5); sfill(c, '#5A3A24', 4); c.beginPath(); c.roundRect(-40, 100, 80, 42, 10); sfill(c, '#6B4228', 4); c.restore(); }});
+    if (t > B.y1647 && t < B.y1647 + .25){ c.save(); c.translate(600, 1460); for (let i = 0; i < 7; i++){ c.rotate(Math.PI/7); c.strokeStyle = '#FFE07A'; c.lineWidth = 7; c.beginPath(); c.moveTo(40, 0); c.lineTo(90, 0); c.stroke(); } c.restore(); } });
+  // scroll unrolling toward camera
+  const u = easeOut(prog(t, B.y1647 + .1, B.y1647 + .8));
+  if (u > 0){ c.save(); c.translate(540, 980 + shakeAt(t).y*.3); c.rotate(-.04); const h = 980*u;
+    c.beginPath(); c.rect(-330, -h/2, 660, h); sfill(c, '#F3E6C4', 6); c.save(); c.beginPath(); c.rect(-330, -h/2, 660, h); c.clip();
+    c.fillStyle = '#4A2A1A'; c.textAlign = 'center'; c.font = '62px Playfair'; c.fillText('ORDINANCE', 0, -320); c.font = '120px Anton'; c.fillStyle = '#7A1E1E'; c.fillText('1647', 0, -170);
+    c.font = '40px "Special Elite"'; c.fillStyle = '#3A2A1A'; ['THE FEAST OF', 'CHRISTMAS', 'IS HEREBY', 'ABOLISHED'].forEach((s, i) => c.fillText(s, 0, -60 + i*60));
+    c.strokeStyle = 'rgba(80,50,30,.4)'; c.lineWidth = 4; for (let k = 0; k < 4; k++){ c.beginPath(); c.moveTo(-240, 210 + k*34); c.lineTo(240 - k*40, 210 + k*34); c.stroke(); } c.restore();
+    for (const sy of [-1, 1]){ c.beginPath(); c.roundRect(-360, sy*h/2 - 26, 720, 52, 26); sfill(c, '#E2D0A4', 5); }
+    const sk = easeBack(prog(t, B.banned - .1, B.banned + .15)); if (sk > 0){ c.save(); c.translate(200, 360); c.scale(lerp(2, 1, sk), lerp(2, 1, sk)); c.globalAlpha = Math.min(1, sk*2); c.beginPath(); for (let i = 0; i < 16; i++){ const a = i/16*TAU, r = i % 2 ? 70 : 80; i ? c.lineTo(Math.cos(a)*r, Math.sin(a)*r) : c.moveTo(Math.cos(a)*r, Math.sin(a)*r); } c.closePath(); sfill(c, '#B01E1E', 5); c.beginPath(); c.arc(0, 0, 50, 0, TAU); c.lineWidth = 4; c.strokeStyle = '#7A0E0E'; c.stroke(); c.fillStyle = '#7A0E0E'; c.font = '40px Anton'; c.fillText('P', 0, 14); c.restore(); }
+    c.restore(); }
+  stampMark(c, 'BANNED', 540, 960, 230, prog(t, B.completely - .1, B.completely + .12), -.14, '#E01A1A');
+  const fl = 1 - (t - B.completely)/.4; if (t > B.completely && fl > 0){ c.fillStyle = `rgba(255,40,30,${.3*fl})`; c.fillRect(0, 0, W, H); }
+}
+
+// churches shut, shops open, 25 Dec is a working day
+function S8(c, lt, t){
+  const cam = {x: kf(t, [[26.5, 300], [27.6, 300], [28.2, -620], [29.4, -620], [29.9, -1160], [30.7, -1160], [31.4, -640]]),
+    y: kf(t, [[26.5, 900], [27.05, 0], [29.4, 0], [29.9, 30], [30.7, 30], [31.4, 0]]), z: kf(t, [[26.5, 1.0], [27.6, 1.08], [28.2, 1.0], [29.4, 1.08], [29.9, 2.1], [30.6, 2.1], [31.4, 1.05]]),
+    r: kf(t, [[26.5, -.05], [27.6, .02], [28.2, -.03], [29.4, .0], [30.0, .05], [31.4, -.02]])};
+  sky(c, cam, c => { daySky(c, {top: '#7D8AA3', bot: '#D3D8E2'}); cloudBank(c, 300, 'rgba(255,255,255,.35)', 2, t, 8); });
+  layer(c, cam, .35, c => { for (let i = 0; i < 7; i++) house(c, -300 + i*260, 1250, 200, 320, {seed: 80 + i, lit: 0, t, smoke: false}); });
+  layer(c, cam, 1, c => {
+    c.translate(0, -320); snowGround(c, 1560, {top: '#E9EDF4', bot: '#AEB8CA'});
+    church(c, 240, 1600, .95, {door: 1 - easeIn(prog(t, B.shut - .2, B.shut)), chain: prog(t, B.shut + .15, B.shut + .5)});
+    const hs = house(c, 1500, 1640, 640, 860, {seed: 4, lit: .0, t, shop: true, shutter: easeOut(prog(t, B.shops, B.shops + .7)), smoke: false});
+    // posted notice
+    c.save(); c.translate(1260, 1150); c.rotate(.04); c.beginPath(); c.rect(-80, -100, 160, 200); sfill(c, '#F5EFE2', 4); c.fillStyle = '#3A2A1A'; c.textAlign = 'center'; c.font = '26px Anton'; ['BY ORDER', 'OF', 'PARLIAMENT', 'SHOPS OPEN', '25 DEC'].forEach((s, i) => c.fillText(s, 0, -64 + i*34)); c.restore();
+    // calendar
+    c.save(); c.translate(1700, 1250); c.beginPath(); c.rect(-70, -90, 140, 180); sfill(c, '#FFFFFF', 4); c.beginPath(); c.rect(-70, -90, 140, 44); sfill(c, '#B01E1E', 4);
+    c.fillStyle = '#FFF'; c.textAlign = 'center'; c.font = '28px Anton'; c.fillText('DEC', 0, -58); c.fillStyle = '#14161C'; c.font = '90px Anton';
+    const flip = prog(t, B.xday, B.xday + .3); c.save(); c.scale(1, Math.max(.05, Math.abs(Math.cos(flip*Math.PI)))); c.fillText(flip < .5 ? '24' : '25', 0, 42); c.restore();
+    if (t > B.xday + .3) { c.font = '17px Anton'; c.fillStyle = '#B01E1E'; c.fillText('WORKING DAY', 0, 74); }
+    c.restore();
+    // shopkeeper: unlock -> sweep
+    const sweep = t > 30.3, swx = Math.sin(t*5);
+    toon(c, 'shopkeep', sweep ? 1380 + swx*20 : 1380, 1720, .9, {expr: 'sad', armR: sweep ? [.9 + swx*.4, -.5] : [lerp(.3, 2.5, easeOut(prog(t, B.shops - .1, B.shops + .6))), -.2], armL: sweep ? [.6 + swx*.4, -.8] : 'relax', look: [-.3, .3], blink: blinkAt(t, 5), tilt: sweep ? swx*.04 : 0,
+      holdR: sweep ? (c, d) => { c.save(); c.rotate(Math.atan2(d[1], d[0]) - Math.PI/2); c.beginPath(); c.roundRect(-6, -40, 12, 250, 4); sfill(c, '#7A5434', 4); poly(c, [[-40, 210], [40, 210], [56, 290], [-56, 290]]); sfill(c, '#C9A050', 4); c.restore(); } : null});
+    if (sweep) for (let i = 0; i < 10; i++){ const k = (t*1.5 + i/10) % 1; c.fillStyle = `rgba(255,255,255,${1 - k})`; c.beginPath(); c.arc(1300 - k*120 + i*6, 1700 - Math.sin(k*Math.PI)*60, 6, 0, TAU); c.fill(); }
+    const br = prog(t, B.working + .1, B.working + 1.2); if (br > 0 && br < 1){ c.fillStyle = `rgba(255,255,255,${.8*(1 - br)})`; c.beginPath(); c.arc(1440 + br*40, 1260 - br*40, 14 + br*30, 0, TAU); c.fill(); }
+    toon(c, 'folkM2', lerp(700, 1050, prog(t, 30.5, 32.4)), 1760, .8, {expr: 'sad', walk: t*7, armL: [.4, -1.6], armR: [.4, -1.6], blink: blinkAt(t, 2), look: [.5, .2],
+      holdL: (c) => { c.beginPath(); c.ellipse(30, -10, 70, 50, 0, 0, TAU); sfill(c, '#C2A574', 4); }});
+    toon(c, 'puritan', 820, 1700, .72, {expr: 'determined', armL: 'hips', armR: 'hips', blink: blinkAt(t, 7), look: [.6, 0]});
+  });
+  layer(c, cam, 1.3, c => snowfall(c, t, SNOW_FRONT, 30, .85, .6));
+  txt(c, 'CHURCHES SHUT', 540, 330, 92, {alpha: win(t, B.shut - .2, 27.75), color: '#FFFFFF', stroke: '#14161C'});
+  txt(c, 'SHOPS OPEN', 540, 330, 92, {alpha: win(t, 27.75, 29.5), color: '#FFD86B', stroke: '#14161C'});
+}
+
+// "But the people had other plans" — a wreath hung in secret
+function S9(c, lt, t){
+  const cam = {x: kf(lt, [[0, -40], [2.3, 30]]), y: 0, z: kf(lt, [[0, 1.0], [2.3, 1.16]]), r: kf(lt, [[0, .04], [2.3, -.03]])};
+  sky(c, cam, c => nightSky(c, t, {top: '#050A1A', mid: '#0E1A36', bot: '#1C2A4A', mx: 260, my: 240}));
+  layer(c, cam, .4, c => { for (let i = 0; i < 5; i++) house(c, -200 + i*340, 1200, 240, 360, {seed: 30 + i, lit: 0, t, smoke: false}); });
+  layer(c, cam, 1, c => {
+    c.translate(0, -330); const d = house(c, 480, 1820, 760, 1180, {seed: 5, lit: 0, lits: [0, 0, 0], t, smoke: false});
+    const open = easeOut(prog(t, 32.8, 33.3)) * (1 - easeIn(prog(t, 34.2, 34.6)));
+    if (open > 0){ c.save(); c.globalCompositeOperation = 'lighter'; radGlow(c, d.doorX + 30, d.doorY + 60, 260*open, 'rgba(255,170,70,.45)'); c.restore();
+      c.fillStyle = '#FFB850'; c.fillRect(d.doorX + 32 - 20*open, d.doorY - 210, 20*open, 420); }
+    const hang = easeBack(prog(t, B.people + .5, B.people + .9));
+    if (hang > 0) wreath(c, d.doorX, d.doorY - 40, 44*hang, 1);
+    snowGround(c, 1830, {top: '#C9D3E6', bot: '#7A88A6'});
+    const reach = easeOut(prog(t, B.people, B.people + .5)) * (1 - easeIn(prog(t, B.people + 1.0, B.people + 1.4)));
+    radGlow(c, d.doorX + 200, 1500, 300, `rgba(255,170,70,${.25*open})`);
+    toon(c, 'folkW', d.doorX + 190, 1835, 1.05, {expr: t > B.people + .9 ? 'trust' : 'think', armL: [lerp(.3, 2.25, reach), -.15], armR: 'relax', look: [-.7, -.3], blink: blinkAt(t, 6), tilt: -.04});
+
+  });
+  layer(c, cam, 1.3, c => snowfall(c, t, SNOW_FRONT, 20, .8, .6));
+  layer(c, cam, .7, c => snowfall(c, t, SNOW_MID, 20, .7));
+  txt(c, 'BUT…', 540, 380, 120, {alpha: win(t, 32.5, 34.6, .3, .3), color: '#FFD86B', stroke: '#000', ls: 12});
+}
+
+// Canterbury riot
+const CROWD = (() => { const r = rng(77); const keys = ['folkM', 'folkW', 'folkM2', 'folkW2', 'kid', 'shopkeep']; return Array.from({length: 14}, (_, i) => ({k: keys[i % keys.length], x: -260 + i*120 + r()*60, s: .55 + r()*.18, ph: r()*6, torch: i % 3 === 0, y: 1500 + r()*60})); })();
+function crowdDraw(c, t, o = {}){
+  const run = o.run || 0;
+  for (const P of [...CROWD].sort((a, b) => a.y - b.y)){
+    const x = P.x + run*(200 + P.ph*30), cheer = Math.sin(t*6 + P.ph);
+    toon(c, P.k, x, P.y - Math.abs(cheer)*14, P.s, {expr: P.ph > 3 ? 'blown' : 'haha', vis: sing(t*1.3, P.ph), walk: run > 0 ? t*9 + P.ph : 0, blink: blinkAt(t, P.ph*2),
+      armR: P.torch ? [2.4 + cheer*.15, .2] : [2.5 + cheer*.3, .3], armL: P.torch ? 'relax' : [2.3 - cheer*.3, .4], holdR: P.torch ? torchProp(t, P.ph) : null, tilt: cheer*.05, look: o.look || [0, -.3]});
+  }
+}
+function S10(c, lt, t){
+  const ballT = prog(t, B.kicked, B.kicked + .62);
+  const cam = {x: kf(t, [[34.7, 0], [36.4, 0], [37.0, -300], [38.3, -300], [38.7, 260], [40.1, 260], [40.5, 0], [41.2, 0], [42.4, -120]]),
+    y: kf(t, [[34.7, -760], [36.3, 0], [42.4, 30]]), z: kf(t, [[34.7, 1.3], [36.3, 1.0], [37.0, 1.18], [38.3, 1.18], [38.7, 1.16], [40.1, 1.12], [40.5, 1.0], [41.2, 1.05], [42.4, .98]]),
+    r: kf(t, [[34.7, .1], [36.3, 0], [37.0, -.04], [38.3, -.02], [38.7, .04], [40.4, 0], [41.2, .14], [42.4, .03]])};
+  sky(c, cam, c => nightSky(c, t, {top: '#1A1030', mid: '#5A2A4A', bot: '#D9764A', moon: false}));
+  layer(c, cam, .25, c => cathedral(c, 540, 1230, .62, {glow: .8 + .2*Math.sin(t*3), lit: true}));
+  layer(c, cam, .55, c => { for (let i = 0; i < 6; i++) house(c, -380 + i*370, 1440, 260, 470, {seed: 50 + i, lit: 1, t, holly: t > B.holly + i*.08 ? 1 : 0, garland: t > B.holly + .2 + i*.08 ? 1 : 0});
+    garland(c, -300, 900, 1400, 960, 90, t, 1, 9); });
+  layer(c, cam, .8, c => { c.translate(0, -170); crowdDraw(c, t, {run: easeIn(prog(t, B.streets - .3, 42.6))*1.5}); });
+  layer(c, cam, 1, c => {
+    c.translate(0, -300); snowGround(c, 1680, {top: '#EADFD8', bot: '#A99AA6'});
+    // shop window at right (smash)
+    const sm = t > B.smashed;
+    house(c, 1260, 1760, 560, 760, {seed: 15, lit: 1, t, smoke: false});
+    c.save(); c.translate(1150, 1350); c.beginPath(); c.rect(-120, -110, 240, 220); c.fillStyle = sm ? '#3A2A20' : '#F2C060'; c.fill(); c.lineWidth = 8; c.strokeStyle = OL; c.stroke();
+    if (sm){ c.strokeStyle = '#DDE8F5'; c.lineWidth = 4; for (const [a, b, d, e] of [[-120, -110, -40, -20], [120, -110, 30, 0], [-120, 110, -10, 30], [120, 110, 40, 60], [-40, -20, 30, 0]]){ c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); } }
+    c.restore();
+    if (sm) for (let i = 0; i < 22; i++){ const k = prog(t, B.smashed, B.smashed + .9), r = rng(i + 5); const a = r()*TAU, sp = 200 + r()*700; c.save(); c.translate(1150 + Math.cos(a)*sp*k, 1350 + Math.sin(a)*sp*k*.6 + k*k*500); c.rotate(k*8 + i); c.globalAlpha = 1 - k*.6; poly(c, [[0, -16], [12, 8], [-10, 10]]); sfill(c, '#DDEEFF', 3); c.restore(); }
+    // rioter swinging a stick at the window
+    const sw = easeIn(prog(t, B.smashed - .25, B.smashed));
+    toon(c, 'folkM', 920, 1760, .95, {expr: t > B.smashed ? 'blown' : 'angry', armR: [lerp(3.0, 1.4, sw), -.2], armL: 'fist', look: [.8, -.2], vis: sing(t, 1), blink: blinkAt(t, 3),
+      holdR: (c, d) => { c.save(); c.rotate(Math.atan2(d[1], d[0]) - Math.PI/2); c.beginPath(); c.roundRect(-9, -20, 18, 220, 6); sfill(c, '#6B4228', 4); c.restore(); }});
+    // holly over the door at left
+    const hk = easeBack(prog(t, B.holly - .1, B.holly + .3));
+    house(c, -160, 1760, 520, 760, {seed: 16, lit: 1, t, smoke: false, holly: hk, garland: prog(t, B.holly + .2, B.holly + .5)});
+    toon(c, 'folkW', 160, 1770, .92, {expr: 'haha', armR: t < B.holly + .2 ? [lerp(.3, 2.6, easeOut(prog(t, B.holly - .6, B.holly))), .2] : 'wave', armL: 'relax', look: [-.7, -.4], vis: sing(t, 2, .6), blink: blinkAt(t, 6)});
+    // the kick
+    const kk = easeOut(prog(t, B.kicked - .25, B.kicked)), back = 1 - easeOut(prog(t, B.kicked, B.kicked + .4));
+    toon(c, 'kid', 540, 1800, .8, {expr: t > B.kicked ? 'blown' : 'determined', armL: [1.2*kk, .3], armR: [1.0*kk, .3], look: [0, -.5*kk], vis: t > B.kicked ? {open: .7, round: .6} : null, blink: blinkAt(t, 9), tilt: -.08*kk*back});
+    if (ballT <= 0) football(c, 600, 1780, 30, t*0);
+  });
+  // football flying toward the lens (screen space)
+  if (ballT > 0 && ballT < 1){ const s = 30 + Math.pow(ballT, 2.6)*1400; football(c, lerp(600, 520, ballT), lerp(1300, 900, ballT) - Math.sin(ballT*Math.PI)*300, s, ballT*12); }
+  layer(c, cam, 1.3, c => snowfall(c, t, SNOW_FRONT, 50, .85, .7));
+  plaque(c, 'CANTERBURY, 1647', 540, 330, 76, easeBack(prog(t, B.canter - .1, B.canter + .3))*(1 - prog(t, 37.0, 37.3)), {bg: '#14161C', col: '#FFD86B'});
+}
+function football(c, x, y, r, rot){ c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); c.ellipse(0, 0, r*1.1, r, 0, 0, TAU); sfill(c, '#8A5A34', Math.max(3, r*.08));
+  c.strokeStyle = '#4A2E1A'; c.lineWidth = Math.max(2, r*.06); c.beginPath(); c.moveTo(-r*1.1, 0); c.quadraticCurveTo(0, -r*.5, r*1.1, 0); c.stroke(); c.beginPath(); c.moveTo(0, -r); c.lineTo(0, r); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.2)'; c.beginPath(); c.ellipse(-r*.4, -r*.45, r*.35, r*.18, -.4, 0, TAU); c.fill(); c.restore(); }
+
+// whole city taken — aerial orbit
+function S11(c, lt, t){
+  const cam = {x: 0, y: 0, z: kf(lt, [[0, 1.45], [2.45, 1.0]], easeOut), r: kf(lt, [[0, -.28], [2.45, .12]], t => t)};
+  layer(c, cam, 1, c => {
+    c.fillStyle = '#16203A'; c.fillRect(-800, -800, 2700, 3500);
+    c.fillStyle = '#E6EBF4'; c.beginPath(); c.ellipse(540, 960, 900, 1100, 0, 0, TAU); c.fill();
+    const r = rng(9);
+    c.beginPath(); c.ellipse(540, 960, 520, 640, 0, 0, TAU); c.lineWidth = 40; c.strokeStyle = '#8D877A'; c.stroke(); c.lineWidth = 6; c.strokeStyle = OL; c.stroke();
+    for (let i = 0; i < 16; i++){ const a = i/16*TAU; c.beginPath(); c.arc(540 + Math.cos(a)*520, 960 + Math.sin(a)*640, 30, 0, TAU); sfill(c, '#9A9486', 5); }
+    for (let i = 0; i < 90; i++){ const a = r()*TAU, d = Math.sqrt(r())*.9, x = 540 + Math.cos(a)*d*480, y = 960 + Math.sin(a)*d*600; if (Math.hypot(x - 540, y - 900) < 180) continue;
+      c.save(); c.translate(x, y); c.rotate(r()*.6 - .3); c.beginPath(); c.rect(-34, -22, 68, 44); sfill(c, '#6A4A3A', 3); c.fillStyle = '#F7FAFF'; c.fillRect(-30, -18, 60, 20); c.restore();
+      if (r() < .4){ const fl = .7 + .3*Math.sin(t*9 + i); radGlow(c, x + 20, y + 20, 50, `rgba(255,150,60,${.6*fl})`); } }
+    c.save(); c.translate(540, 900); c.scale(.3, .3); c.translate(-540, 0); cathedral(c, 540, 300, 1, {glow: 1, lit: true}); c.restore();
+    for (let i = 0; i < 24; i++){ const a = i/24*TAU + t*.25*(i % 2 ? 1 : -1), rr = 260 + (i % 3)*90; const x = 540 + Math.cos(a)*rr, y = 960 + Math.sin(a)*rr*1.2; radGlow(c, x, y, 40, 'rgba(255,170,60,.9)'); c.fillStyle = '#FFE07A'; c.beginPath(); c.arc(x, y, 6, 0, TAU); c.fill(); }
+    // gate flag with holly
+    c.save(); c.translate(540, 960 + 640); c.strokeStyle = OL; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -260); c.stroke();
+    c.beginPath(); c.moveTo(0, -260); for (let k = 0; k <= 8; k++) c.lineTo(k*22, -260 + Math.sin(t*6 - k*.7)*10); c.lineTo(176, -150 + Math.sin(t*6 - 5.6)*10); for (let k = 8; k >= 0; k--) c.lineTo(k*22, -150 + Math.sin(t*6 - k*.7)*10); c.closePath(); sfill(c, '#C0392B', 5); hollyLeaf(c, 80, -205 + Math.sin(t*6 - 3)*10, 30); c.restore();
+  });
+  snowfall(c, t, SNOW_MID, 30, .8);
+  plaque(c, 'THE WHOLE CITY', 540, 330, 92, easeBack(prog(t, 42.7, 43.1)), {bg: '#14161C', col: '#FFD86B'});
+}
+
+// map: the riots spread, Kent rises
+function S12(c, lt, t){
+  const focus = (lon, lat) => { const [x, y] = MP(lon, lat); return [x, y]; };
+  const [lx, ly] = focus(.5, 51.6);
+  const cam = {z: kf(t, [[44.85, 2.4], [45.9, 1.55], [47.8, 1.55], [48.6, 2.3], [52.1, 2.6]]), r: kf(t, [[44.85, -.1], [47.8, .04], [52.1, -.03]]),
+    fx: kf(t, [[44.85, 0], [45.9, 0], [47.8, 1], [48.6, 0]]), };
+  c.fillStyle = '#5A3A24'; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 4; for (let y = 0; y < H; y += 70){ c.beginPath(); c.moveTo(0, y + Math.sin(y)*8); c.lineTo(W, y); c.stroke(); }
+  c.save(); c.translate(W/2, H/2 - 60); c.rotate(cam.r); c.scale(cam.z, cam.z);
+  const [cx, cy] = MP(lerp(.55, 1.0, cam.fx), lerp(51.4, 52.2, cam.fx)); c.translate(-cx, -cy);
+  // parchment
+  const [px0, py0] = MP(-6, 56.2), [px1, py1] = MP(2.4, 49.6); c.beginPath(); c.rect(px0, py0, px1 - px0, py1 - py0); sfill(c, '#F1E3C2', 8);
+  c.fillStyle = '#9CC1D6'; c.fillRect(px0 + 10, py0 + 10, px1 - px0 - 20, py1 - py0 - 20);
+  c.save(); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 3; for (let k = 0; k < 30; k++){ c.beginPath(); const yy = py0 + k*60; c.moveTo(px0, yy); for (let x = px0; x < px1; x += 40) c.lineTo(x, yy + Math.sin(x*.05 + t + k)*6); c.stroke(); } c.restore();
+  poly(c, ENG.map(p => MP(p[0], p[1]))); sfill(c, '#E8DDB8', 6);
+  // Kent fills red
+  const kk = easeOut(prog(t, B.kent - .1, B.kent + .4)); if (kk > 0){ c.save(); c.globalAlpha = .85*kk; poly(c, KENT.map(p => MP(p[0], p[1]))); sfill(c, '#C0392B', 4); c.restore(); }
+  const pin = (name, lon, lat, t0) => { const [x, y] = MP(lon, lat), k = easeBack(prog(t, t0 - .05, t0 + .25)); if (k <= .001) return;
+    const ring = prog(t, t0, t0 + .9); c.beginPath(); c.arc(x, y, 10 + ring*60, 0, TAU); c.lineWidth = 6*(1 - ring); c.strokeStyle = '#E01A1A'; c.stroke();
+    c.save(); c.translate(x, y); c.scale(k, k); flame(c, 0, 0, .35, t + lon); c.beginPath(); c.arc(0, 0, 9, 0, TAU); sfill(c, '#14161C', 3);
+    c.font = '34px Anton'; c.textAlign = 'center'; c.lineWidth = 8; c.strokeStyle = '#F1E3C2'; c.strokeText(name.toUpperCase(), 0, 46); c.fillStyle = '#14161C'; c.fillText(name.toUpperCase(), 0, 46); c.restore(); };
+  pin('Canterbury', 1.08, 51.28, 44.9); pin('London', -.12, 51.5, B.london); pin('Norwich', 1.3, 52.63, B.norwich); pin('Ipswich', 1.15, 52.06, B.ipswich);
+  // rebels marching from Kent toward London
+  const mk = prog(t, B.kent + .2, 51.9);
+  if (mk > 0){ const [ax, ay] = MP(.9, 51.2), [bx, by] = MP(-.05, 51.45);
+    c.strokeStyle = '#7A0E0E'; c.lineWidth = 9; c.setLineDash([18, 12]); c.beginPath(); c.moveTo(ax, ay); c.lineTo(lerp(ax, bx, mk), lerp(ay, by, mk)); c.stroke(); c.setLineDash([]);
+    for (let i = 0; i < 6; i++){ const u = clamp(mk - i*.05), x = lerp(ax, bx, u) + (i % 2)*14, y = lerp(ay, by, u) + (i % 3)*12 - 10; c.save(); c.translate(x, y); c.beginPath(); c.arc(0, -16, 6, 0, TAU); sfill(c, '#F0C29C', 2); c.beginPath(); c.rect(-6, -10, 12, 16); sfill(c, '#7A1E1E', 2); c.strokeStyle = '#3A2A20'; c.lineWidth = 2; c.beginPath(); c.moveTo(6, -6); c.lineTo(10, -32); c.stroke(); c.restore(); } }
+  const sw = easeBack(prog(t, B.rebellion - .05, B.rebellion + .3)); if (sw > 0){ const [x, y] = MP(.6, 51.25); c.save(); c.translate(x, y - 60); c.scale(sw, sw); for (const a of [-.7, .7]){ c.save(); c.rotate(a); c.beginPath(); c.rect(-5, -50, 10, 90); sfill(c, '#C9CED6', 3); c.beginPath(); c.rect(-16, 30, 32, 8); sfill(c, '#C9A040', 3); c.restore(); } c.restore(); }
+  c.restore();
+  plaque(c, 'THE RIOTS SPREAD', 540, 300, 86, win(t, 45.0, 48.0, .3, .3), {bg: '#14161C', col: '#FFD86B'});
+  plaque(c, 'KENT REBELS — 1648', 540, 300, 86, win(t, B.kent - .1, 52.1, .3, .2), {bg: '#7A0E0E', col: '#FFFFFF'});
+}
+
+// 13 years... the King returns, lights come back
+function S13(c, lt, t){
+  const relight = i => prog(t, B.back + i*.06, B.back + .1 + i*.06);
+  const fire = prog(t, B.back, B.back + .5);
+  const cam = {x: kf(t, [[52.1, 0], [55.2, 0], [56.0, 60], [57.7, 0], [59.4, -40]]), y: kf(t, [[52.1, 0], [55.2, 0], [55.9, 0], [57.7, 0], [59.4, 520]]),
+    z: kf(t, [[52.1, 1.15], [55.0, 1.2], [55.9, 1.0], [57.7, 1.04], [59.4, 1.55]]), r: kf(t, [[52.1, -.03], [55.0, .02], [55.9, 0], [57.7, -.02], [59.4, .14]])};
+  const kingX = lerp(-250, 430, easeOut(prog(t, 55.2, 56.6)));
+  const people = c => {
+    const cheer = t > B.back;
+    const P = [['folkW', 160, 1600, .78, 0], ['kid', 300, 1620, .55, 1.3], ['folkM', 760, 1590, .8, .7], ['folkW2', 900, 1570, .7, 2.1], ['folkM2', 1040, 1610, .82, 2.8]];
+    for (const [k, x, y, s, ph] of P){ const j = cheer ? Math.abs(Math.sin(t*6 + ph))*24 : 0;
+      toon(c, k, x, y - j, s, {expr: cheer ? 'haha' : (t > B.king - .3 ? 'wow' : 'sad'), vis: cheer ? sing(t, ph) : null, look: t > 55.2 && !cheer ? [-.8, 0] : [0, -.2], blink: blinkAt(t, ph*3), armL: cheer ? [2.5 + Math.sin(t*6 + ph)*.2, .3] : 'relax', armR: cheer ? [2.4 - Math.sin(t*6 + ph)*.2, .3] : 'relax', tilt: cheer ? Math.sin(t*6 + ph)*.06 : 0}); }
+    if (t > 55.1) toon(c, 'king', kingX, 1660, .95, {expr: t > B.king ? 'happy' : 'trust', walk: t < 56.6 ? t*8 : 0, armR: t > B.king - .1 ? [2.4 + Math.sin(t*7)*.25, .5] : 'relax', armL: 'hips', look: [.5, -.1], blink: blinkAt(t, 8), tilt: Math.sin(t*4)*.02});
+  };
+  square(c, cam, t, {lamp: t < B.back ? 0 : 1, lampFn: i => relight(i), fire, holly: 1, people});
+  if (t < B.back){ c.fillStyle = 'rgba(6,10,28,.45)'; c.fillRect(0, 0, W, H); }
+  // sparkles when Christmas comes back
+  if (t > B.back) for (let i = 0; i < 40; i++){ const r = rng(i + 99), k = ((t - B.back)*.5 + r()) % 1; c.fillStyle = ['#FFD86B', '#FF6B6B', '#FFFFFF', '#7CE38B'][i % 4]; c.save(); c.translate(r()*W, -40 + k*(H + 80)); c.rotate(k*10 + i); c.fillRect(-7, -4, 14, 8); c.restore(); }
+  // year counter
+  const yrs = Math.min(1660, 1647 + Math.floor(prog(t, 52.3, 55.0)*13.999));
+  const ya = win(t, 52.1, 55.4, .25, .3);
+  if (ya > 0){ c.save(); c.globalAlpha = ya; c.translate(540, 820); c.rotate(-.03); c.beginPath(); c.roundRect(-260, -300, 520, 560, 24); sfill(c, '#FFFFFF', 8); c.beginPath(); c.roundRect(-260, -300, 520, 130, [24, 24, 0, 0]); sfill(c, '#B01E1E', 8);
+    c.fillStyle = '#FFFFFF'; c.font = '64px Anton'; c.textAlign = 'center'; c.fillText('YEAR', 0, -212); c.fillStyle = yrs === 1660 ? '#B01E1E' : '#14161C'; c.font = '200px Anton'; const pk = 1 + .12*Math.max(0, 1 - ((t - 52.3)*13/2.7 % 1)*4); c.save(); c.scale(pk, pk); c.fillText(String(yrs), 0, 80); c.restore();
+    c.restore(); }
+  plaque(c, '13 YEARS', 540, 1260, 110, win(t, B.years - .2, 55.4, .25, .3), {bg: '#14161C', col: '#FFD86B', rot: .03});
+  plaque(c, '1660: THE KING IS BACK', 540, 330, 72, win(t, B.y1660 - .1, 57.6, .3, .3), {bg: '#1E3A7A', col: '#FFD86B'});
+  txt(c, 'CHRISTMAS IS BACK!', 540, 330, 104, {alpha: prog(t, B.back, B.back + .3), scale: lerp(1.4, 1, easeBack(prog(t, B.back, B.back + .3))), color: '#FFD86B', stroke: '#5A1010', strokeW: 14});
+}
+
+// Scotland twist
+function S14(c, lt, t){
+  const cam = {x: kf(t, [[59.4, 520], [60.9, 520], [61.35, -40], [65.2, 0], [66.1, 0]]), y: kf(t, [[59.4, 0], [66.1, -60]]), z: kf(t, [[59.4, 1.25], [60.9, 1.1], [61.35, 1.0], [65.2, 1.12], [65.5, 1.22], [66.1, 1.2]]),
+    r: kf(t, [[59.4, -.08], [60.9, .03], [61.35, -.12], [62.2, 0], [66.1, .02]])};
+  sky(c, cam, c => { daySky(c, {top: '#6F86B0', bot: '#E3E7EE'}); cloudBank(c, 360, 'rgba(255,255,255,.55)', 5, t, 10); });
+  layer(c, cam, .2, c => { for (const [x, h, w] of [[0, 760, 700], [520, 900, 760], [1000, 700, 700]]){ poly(c, [[x - w/2, 1300], [x, 1300 - h], [x + w/2, 1300]]); sfill(c, '#7C8AA6', 5); poly(c, [[x - w*.17, 1300 - h*.66], [x, 1300 - h], [x + w*.17, 1300 - h*.66], [x + w*.08, 1300 - h*.6], [x, 1300 - h*.68], [x - w*.08, 1300 - h*.6]]); sfill(c, '#F7FAFF', 4); } });
+  layer(c, cam, .5, c => { c.fillStyle = '#E8EDF5'; c.beginPath(); c.moveTo(-600, 1420); c.quadraticCurveTo(300, 1250, 1700, 1400); c.lineTo(1700, 2000); c.lineTo(-600, 2000); c.closePath(); c.fill(); c.lineWidth = 5; c.strokeStyle = 'rgba(20,22,28,.3)'; c.stroke();
+    for (let i = 0; i < 9; i++){ const x = -400 + i*230; poly(c, [[x - 50, 1420], [x, 1240], [x + 50, 1420]]); sfill(c, '#2E5A3E', 4); snowCap(c, x - 20, x + 20, 1290, 8, i); } });
+  layer(c, cam, 1, c => {
+    snowGround(c, 1660);
+    // border signpost (left part of world)
+    c.save(); c.translate(-80 + 0, 1700); c.beginPath(); c.rect(-12, -380, 24, 380); sfill(c, '#6B4A2E'); c.save(); c.translate(0, -330); c.rotate(-.05); poly(c, [[-150, -50], [140, -50], [200, 0], [140, 50], [-150, 50]]); sfill(c, '#F5EFE2', 5); c.fillStyle = '#1E3A7A'; c.font = '62px Anton'; c.textAlign = 'center'; c.fillText('SCOTLAND', 10, 22); c.restore(); snowCap(c, -150, 140, -380, 10, 2); c.restore();
+    // stone cottage
+    c.save(); c.translate(820, 1660); c.beginPath(); c.rect(-260, -320, 520, 320); sfill(c, '#A8A296'); for (let k = 0; k < 18; k++){ c.beginPath(); c.ellipse(-230 + (k % 6)*92, -280 + Math.floor(k/6)*100, 36, 22, 0, 0, TAU); c.lineWidth = 3; c.strokeStyle = 'rgba(0,0,0,.25)'; c.stroke(); }
+    poly(c, [[-300, -310], [0, -520], [300, -310]]); sfill(c, '#C9B074'); snowCap(c, -280, 280, -330, 16, 6);
+    c.beginPath(); c.rect(-60, -200, 120, 200); sfill(c, '#3A5A8A'); c.restore();
+    // "working day" sign
+    c.save(); c.translate(1040, 1500); c.rotate(.05); c.beginPath(); c.rect(-110, -70, 220, 140); sfill(c, '#F5EFE2', 5); c.fillStyle = '#B01E1E'; c.font = '44px Anton'; c.textAlign = 'center'; c.fillText('25 DEC', 0, -12); c.fillStyle = '#14161C'; c.font = '30px Anton'; c.fillText('WORKING DAY', 0, 40); c.restore();
+    // Scot chopping wood
+    const chop = t > 61.4 && t < B.y1958 - .2, ph = (t*2.2) % 1, down = chop ? (ph < .7 ? easeIn(ph/.7) : 1) : 0;
+    c.beginPath(); c.ellipse(560, 1700, 90, 28, 0, 0, TAU); sfill(c, '#8A5A34'); c.beginPath(); c.rect(470, 1640, 180, 60); sfill(c, '#8A5A34'); c.beginPath(); c.ellipse(560, 1640, 90, 26, 0, 0, TAU); sfill(c, '#C9A57A');
+    if (chop && ph > .7) for (let i = 0; i < 5; i++){ const k = (ph - .7)/.3; c.fillStyle = '#C9A57A'; c.fillRect(560 + (i - 2)*30*k*3, 1620 - Math.sin(k*Math.PI)*80 - i*6, 10, 10); }
+    const shrug = t > B.y1958;
+    toon(c, 'scot', 380, 1760, 1.0, {expr: shrug ? 'huh' : (chop ? 'determined' : 'happy'), armR: shrug ? [1.9, -1.6] : [lerp(2.9, 1.3, down), -.3], armL: shrug ? [1.9, -1.6] : [lerp(2.6, 1.2, down), -.5], look: shrug ? [-.2, -.2] : [.6, .5], blink: blinkAt(t, 4), headY: shrug ? -8 : 0,
+      holdR: shrug ? null : (c, d) => { c.save(); c.rotate(Math.atan2(d[1], d[0]) - Math.PI/2); c.beginPath(); c.roundRect(-8, -30, 16, 230, 5); sfill(c, '#7A5434', 4); poly(c, [[-10, 170], [70, 150], [80, 230], [-10, 210]]); sfill(c, '#B9C0CC', 4); c.restore(); }});
+    // saltire flag on the cottage
+    c.save(); c.translate(1000, 1150); c.strokeStyle = OL; c.lineWidth = 7; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 300); c.stroke();
+    c.beginPath(); c.rect(0, 0, 180, 120); c.fillStyle = '#1E5AB4'; c.fill(); c.save(); c.clip(); c.strokeStyle = '#FFFFFF'; c.lineWidth = 22; c.beginPath(); c.moveTo(0, 0); c.lineTo(180, 120); c.moveTo(180, 0); c.lineTo(0, 120); c.stroke(); c.restore(); c.lineWidth = 5; c.strokeStyle = OL; c.strokeRect(0, 0, 180, 120); c.restore();
+  });
+  layer(c, cam, 1.3, c => snowfall(c, t, SNOW_FRONT, 40, .85, .8));
+  txt(c, "HERE'S THE TWIST…", 540, 330, 90, {alpha: win(t, 59.5, 61.0), color: '#FFD86B', stroke: '#14161C', rot: -.05});
+  stampMark(c, '1958', 540, 640, 210, prog(t, B.y1958 - .1, B.y1958 + .12), -.1, '#E01A1A', 'PUBLIC HOLIDAY');
+}
+
+// outro: Mauricio in today's snowy square
+function christmasTree(c, x, gy, s, t){
+  c.save(); c.translate(x, gy); c.scale(s, s);
+  c.beginPath(); c.rect(-30, -80, 60, 80); sfill(c, '#5A3A24');
+  for (const [y, w] of [[-80, 300], [-300, 240], [-500, 170]]){ poly(c, [[-w, y], [0, y - 330], [w, y]]); sfill(c, '#1F6B3A'); snowCap(c, -w*.9, w*.9, y - 4, 10, y); }
+  const cols = ['#FFD86B', '#FF5B5B', '#7CC8FF', '#FFFFFF'];
+  for (let i = 0; i < 26; i++){ const r = rng(i + 3), yy = -120 - r()*640, ww = (1 - (-yy)/860)*260, xx = (r()*2 - 1)*ww*.8; const on = .5 + .5*Math.sin(t*4 + i); radGlow(c, xx, yy, 30, cols[i % 4].replace(')', '') && `rgba(255,220,120,${.35*on})`); c.fillStyle = cols[i % 4]; c.beginPath(); c.arc(xx, yy, 9, 0, TAU); c.fill(); c.lineWidth = 3; c.strokeStyle = OL; c.stroke(); }
+  c.save(); c.translate(0, -840); c.rotate(Math.sin(t)*.05); radGlow(c, 0, 0, 140, 'rgba(255,220,100,.6)'); c.beginPath(); for (let i = 0; i < 10; i++){ const a = i/10*TAU - Math.PI/2, r = i % 2 ? 26 : 60; i ? c.lineTo(Math.cos(a)*r, Math.sin(a)*r) : c.moveTo(Math.cos(a)*r, Math.sin(a)*r); } c.closePath(); sfill(c, '#FFD86B', 5); c.restore();
+  c.restore();
+}
+function S15(c, lt, t){
+  const cam = {x: kf(lt, [[0, 80], [5, -60]]), y: kf(lt, [[0, -200], [1.2, 0]], easeOut), z: kf(lt, [[0, 1.2], [1.2, 1.0], [5, 1.06]]), r: kf(lt, [[0, -.06], [1.2, 0], [5, .02]])};
+  sky(c, cam, c => nightSky(c, t, {mx: 200, my: 280}));
+  layer(c, cam, .35, c => { for (let i = 0; i < 5; i++) house(c, -120 + i*330, 1300, 250, 420, {seed: 3 + i, lit: 1, t, holly: 1, garland: 1}); });
+  layer(c, cam, .6, c => { christmasTree(c, 760, 1500, 1.05, t); garland(c, -80, 760, 1160, 820, 150, t, 1, 7); });
+  layer(c, cam, 1, c => { snowGround(c, 1560); glowFloor(c);
+    const ma = easeOut(prog(lt, .05, .6));
+    toon(c, 'mauricio', 420, lerp(2700, 1880, ma), 1.4, mauPose(t, {pointer: true, armR: mixArm('down', 'pointHi', ease(prog(lt, .6, 1.1))), armL: 'hips', look: [.1, -.4]}));
+  });
+  layer(c, cam, 1.3, c => snowfall(c, t, SNOW_FRONT, 30, .9, .8));
+  txt(c, 'NOW YOU TELL ME…', 540, 300, 84, {alpha: prog(lt, .2, .5), color: '#A3E635', stroke: '#0A140A', ls: 3});
+  const q = easeBack(prog(t, 69.5, 69.9));
+  if (q > 0){ txt(c, 'WOULD YOU RIOT?', 540, 430, 108, {scale: q, color: '#FFD86B', stroke: '#5A1010', strokeW: 14});
+    for (const [x, lab, col, rot] of [[330, 'YES', '#C0392B', -.08], [750, 'NO', '#1F6B3A', .08]]){ const k = easeBack(prog(t, 69.9 + (x > 500 ? .15 : 0), 70.3 + (x > 500 ? .15 : 0))); if (k <= 0) continue;
+      c.save(); c.translate(x, 600); c.rotate(rot); c.scale(k, k); c.beginPath(); c.roundRect(-150, -60, 300, 120, 22); sfill(c, col, 8); txt(c, lab, 0, 4, 80, {color: '#FFFFFF'}); c.restore(); } }
+}
+function glowFloor(c){ radGlow(c, 540, 1600, 600, 'rgba(255,200,120,.18)'); }
+
+const SCENES = [
+  {s: 0, e: 4.62, f: S1}, {s: 4.62, e: 9.05, f: S2, cut: true}, {s: 9.05, e: 13.55, f: S3, cut: true}, {s: 13.55, e: 17.1, f: S4},
+  {s: 17.1, e: 19.8, f: S5}, {s: 19.8, e: 22.6, f: S6, cut: true}, {s: 22.6, e: 26.5, f: S7, cut: true}, {s: 26.5, e: 32.4, f: S8, cut: true},
+  {s: 32.4, e: 34.7, f: S9}, {s: 34.7, e: 42.4, f: S10, cut: true}, {s: 42.4, e: 44.85, f: S11}, {s: 44.85, e: 52.1, f: S12},
+  {s: 52.1, e: 59.4, f: S13}, {s: 59.4, e: 66.0, f: S14, cut: true}, {s: 66.0, e: TOTAL, f: S15},
+];
+
+// ---------- narrator bubble ----------
+function rrect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
+function narrator(c, t){
+  const a = Math.min(easeBack(prog(t, 4.7, 5.1)), 1 - prog(t, 65.7, 66.0)); if (a <= 0) return;
+  const x = 150, y = 1335, r = 112;
+  c.save(); c.translate(x, y); c.scale(a, a);
+  c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.arc(4, 8, r, 0, TAU); c.fill(); c.fillStyle = '#F2EEE6'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
+  c.save(); c.beginPath(); c.arc(0, 0, r - 4, 0, TAU); c.clip();
+  c.fillStyle = '#DDE6F2'; c.fillRect(-r, -r, r*2, r*2); snowfall(c, t, SNOW_BACK, 10, .9, .25);
+  const v = voiceAt(V, t), reading = (t % 6) < 1.4 && v.open < .2;
+  toon(c, 'mauricio', 0, 262, .62, mauPose(t, {book: true, armL: 'book', armR: 'book', noShadow: true, look: reading ? [0, .8] : [0, 0]}));
+  c.restore();
+  c.lineWidth = 10; c.strokeStyle = '#12291F'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke();
+  c.lineWidth = 4; c.strokeStyle = '#A3E635'; c.beginPath(); c.arc(0, 0, r - 8, 0, TAU); c.stroke();
+  c.fillStyle = '#12291F'; rrect(c, -66, -r - 18, 132, 34, 17); c.fill();
+  txt(c, 'MAURICIO', 0, -r - 1, 21, {font: FC, weight: 900, color: '#A3E635', ls: 2});
+  c.restore();
+}
+
+// ---------- captions ----------
+const CHUNKS = (() => {
+  const out = []; const voiced = f => (V.open[f] || 0) > .06;
+  for (const L of LINES){
+    const words = (L.cap || L.text).split(' ').filter(Boolean); const fs = Math.round(L.s*V.fps), fe = Math.round(L.e*V.fps);
+    const vf = []; for (let f = fs; f < fe; f++) if (voiced(f)) vf.push(f); if (!vf.length) for (let f = fs; f < fe; f++) vf.push(f);
+    const wl = words.map(w => w.replace(/[^A-Za-z0-9]/g, '').length + 2), tot = wl.reduce((a, b) => a + b, 0);
+    let acc = 0; const toks = words.map((d, i) => { const a = vf[Math.min(vf.length - 1, Math.floor(acc/tot*vf.length))]; acc += wl[i]; const b = vf[Math.min(vf.length - 1, Math.ceil(acc/tot*vf.length) - 1)]; return {d, s: a/V.fps, e: (b + 1)/V.fps}; });
+    let cur = []; const flush = () => { if (cur.length){ out.push({words: cur, s: cur[0].s, e: cur[cur.length - 1].e}); cur = []; } };
+    for (const k of toks){ const len = cur.reduce((a, b) => a + b.d.length + 1, 0) + k.d.length; if (cur.length >= 3 || (cur.length && len > 17)) flush(); cur.push(k); if (/[.,:?!…]$/.test(k.d) && cur.length >= 2) flush(); }
+    flush();
+  }
+  out.forEach((ch, i) => { const n = out[i + 1]; ch.vis = n ? Math.min(n.s, ch.e + .45) : ch.e + .6; }); return out;
+})();
+const HOT = /^(CANCELLED|CHRISTMAS|BANNED|COMPLETELY|NOTHING|BIBLE|CANTERBURY|SMASHED|FOOTBALLS|RIOT|SCOTLAND|KING|REBELLION|HOLLY)/;
+function captions(c, t){
+  const ch = CHUNKS.find(k => t >= k.s - .02 && t < k.vis); if (!ch) return;
+  const size = 78; c.save(); c.font = `900 ${size}px ${FC}`; c.textBaseline = 'middle'; c.textAlign = 'left';
+  const sp = c.measureText(' ').width, ws = ch.words.map(w => c.measureText(w.d.toUpperCase()).width), total = ws.reduce((a, b) => a + b, 0) + sp*(ws.length - 1);
+  const pop = easeBack(prog(t, ch.s, ch.s + .12)), y = 1520; c.translate(540, y); c.scale(lerp(.82, 1, pop), lerp(.82, 1, pop)); c.translate(-540, -y);
+  let x = 540 - total/2;
+  ch.words.forEach((w, i) => { const word = w.d.toUpperCase(), active = t >= w.s && t < w.e + .05;
+    c.lineJoin = 'round'; c.lineWidth = 16; c.strokeStyle = '#000'; c.strokeText(word, x, y);
+    c.fillStyle = active ? '#FFD43B' : (/^\d/.test(w.d) || HOT.test(word.replace(/[^A-Z]/g, '')) ? '#FF4B3E' : '#FFFFFF'); c.fillText(word, x, y); x += ws[i] + sp; });
+  c.restore();
+}
+
+// ---------- compositing ----------
+function drawScene(c, sc, t){ c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.clearRect(0, 0, W, H);
+  const s = shakeAt(t); c.translate(W/2 + s.x, H/2 + s.y); c.rotate(s.r); c.translate(-W/2, -H/2); sc.f(c, t - sc.s, t); c.restore(); }
+function renderAt(t){
+  let i = SCENES.findIndex(s => t < s.e); if (i < 0) i = SCENES.length - 1;
+  const sc = SCENES[i]; let A = null, Bs = null, al = 0;
+  if (i > 0 && t < sc.s + TR/2 && !sc.cut){ A = SCENES[i - 1]; Bs = sc; al = (t - (sc.s - TR/2))/TR; }
+  else if (i < SCENES.length - 1 && t > sc.e - TR/2 && !SCENES[i + 1].cut){ A = sc; Bs = SCENES[i + 1]; al = (t - (sc.e - TR/2))/TR; }
+  if (A){ drawScene(ctx, A, t); drawScene(octx, Bs, t); ctx.save(); ctx.globalAlpha = ease(al); ctx.drawImage(off, 0, 0); ctx.restore(); } else drawScene(ctx, sc, t);
+  const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  narrator(ctx, t);
+  captions(ctx, t);
+  const fade = Math.max(1 - prog(t, 0, .12), prog(t, TOTAL - .45, TOTAL)); if (fade > 0){ ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0, 0, W, H); }
+}
+window.renderAt = renderAt; window.TOTAL = TOTAL; window.FRAMES = Math.ceil(TOTAL*30);
+
+Promise.all([document.fonts.load('100px Anton'), document.fonts.load('900 40px Playfair'), document.fonts.load('40px "Special Elite"'), document.fonts.load(`900 40px ${FC}`)]).then(() => {
+  window.ready = true;
+  if (!/render/.test(location.search)){
+    document.body.classList.add('preview'); const au = new Audio('out/mix.wav'); let t0 = null; renderAt(0);
+    document.body.onclick = () => { au.currentTime = 0; au.play(); t0 = 1; };
+    (function loop(){ if (t0 !== null) renderAt(Math.min(au.currentTime, TOTAL)); requestAnimationFrame(loop); })();
+  }
+});
+</script>
+</body>
+</html>

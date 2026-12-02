@@ -1,0 +1,3 @@
+out/*
+!out/england_banned_christmas.mp4
+__pycache__/
