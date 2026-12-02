@@ -16,13 +16,18 @@ body.preview canvas{width:auto;height:100vh;margin:0 auto}
 <script src="toon.js"></script>
 <script src="engine.js"></script>
 <script src="voice_env.js"></script>
+<script src="timing.js"></script>
 <script>
 'use strict';
 // ============================================================
 //  "Samson and the Philistines" — 2D characters in a 3D world (Curiosities By Mauricio)
 //  Deterministic: window.renderAt(seconds). Timings come from the narration's word timestamps.
 // ============================================================
-const TOTAL = 72.1;
+const OLD_TOTAL = 72.1, TOTAL = window.TIMING.total;
+// time warp: animation is authored on the original phrase timeline; map the narration's real time onto it
+const KNOTS = (()=>{ const k=[[0,0]]; window.TIMING.caps.forEach((c,i)=>{ const o=window.TIMING.old[i]; k.push([c[0],o[0]],[c[1],o[1]]); }); k.push([TOTAL,OLD_TOTAL]); return k; })();
+function oldT(t){ for(let i=0;i<KNOTS.length-1;i++){ const [a0,b0]=KNOTS[i],[a1,b1]=KNOTS[i+1]; if(t<=a1) return b0+(b1-b0)*clamp((t-a0)/Math.max(1e-6,a1-a0)); } return OLD_TOTAL; }
+let CUR_T = 0; // real (audio) time, for lip sync
 const cv = document.getElementById('c'); cv.width = W; cv.height = H;
 const ctx = cv.getContext('2d');
 const FT = 'Anton', FC = 'Anton';
@@ -89,7 +94,7 @@ const NARR=[[7.5,'talk'],[17.9,'wow'],[24.7,'uhoh'],[26.6,'think'],[30.6,'happy'
 function narrExpr(t){let e='talk';for(const [s0,x] of NARR) if(t>=s0) e=x; return e;}
 function narrator(c,t){
   const a=Math.min(easeBack(prog(t,7.55,7.95)),1-prog(t,65.35,65.65)); if(a<=0) return;
-  const x=150,y=1330,r=112,m=mouthAt(t),k=m?Math.min(1,m[1]/26):0,reading=(t%6)<1.4&&k<.4;
+  const x=150,y=1330,r=112,m=mouthAt(CUR_T),k=m?Math.min(1,m[1]/26):0,reading=(t%6)<1.4&&k<.4;
   c.save(); c.translate(x,y); c.scale(a,a);
   c.fillStyle='rgba(0,0,0,.35)'; c.beginPath(); c.arc(8,10,r,0,TAU); c.fill();
   c.fillStyle='#F2EEE6'; c.beginPath(); c.arc(0,0,r,0,TAU); c.fill();
@@ -104,7 +109,7 @@ function narrator(c,t){
   c.restore();
 }
 // big Mauricio inside a 3D scene (hook + question)
-function bigMau(x,z,t,expr,o={}){ const m=mouthAt(t),k=m?Math.min(1,m[1]/26):0;
+function bigMau(x,z,t,expr,o={}){ const m=mouthAt(CUR_T),k=m?Math.min(1,m[1]/26):0;
   actor('mauricio',x,z,{expr,mouth:m,pointer:true,armR:o.armR||'pointHi',armL:o.armL||'hips',tilt:Math.sin(t*2.5)*.04*k+(o.tilt||0),headY:-k*6,blink:blinkAt(t),look:o.look||[0,0],flip:o.flip},{size:o.size||1}); }
 
 // ============================================================
@@ -113,22 +118,19 @@ function bigMau(x,z,t,expr,o={}){ const m=mouthAt(t),k=m?Math.min(1,m[1]/26):0;
 // 1 — HOOK (0 – 7.6): dusk desert, Mauricio, army of 1000 on the dunes, the jawbone, the haircut
 function S1(c,lt,t){
   const cam=makeCam({...camPath(t,[[0,{tx:0,ty:360,tz:0,dist:1400,yaw:-.55,pitch:.02,roll:-.03,f:1100}],[4.6,{dist:1250,yaw:.12,pitch:.05,roll:.02}],[5.1,{dist:1100,yaw:.55,pitch:.03,roll:-.02,snap:true}],[7.6,{dist:950,yaw:.7,pitch:.05,roll:0}]]),...shake(t,[6.55],14,.4)});
-  scatter(11,26,7000,(x,z,Rr)=>sprite(x,0,z,(c,s)=>rock(c,s*(.6+Rr()*0),'#A05A48',Math.floor(x)),{}),0,0,1400);
+  scatter(11,22,7000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>bush(c,s*.9,'#7A6A3A'),{}),0,0,1400);
   scatter(12,14,6000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,.9+(i%3)*.15,t*.8+i),{}),0,0,1800);
   // army line on the dune behind
   for(let i=0;i<34;i++){ const a=-.9+i/33*1.8, d=3200+(i%3)*180; const x=Math.sin(a)*d, z=Math.cos(a)*d; const march=Math.sin(t*5+i)*.4;
     actor(i%2?'soldier':'soldier2',x,z,{expr:'angry',hold:'spear',armR:'fwd',walk:t*5+i,tilt:march*.03},{size:.9}); }
-  // giant floating jawbone
-  const ja=pop(t,2.9,.5); if(ja>0) sprite(-520,520+Math.sin(t*2)*30,350,(c,s)=>{c.scale(s*2.4*ja,s*2.4*ja);c.rotate(.5+Math.sin(t*1.6)*.15);PROPS.jaw(c);},{});
-  // giant scissors + falling lock
-  const sa=pop(t,4.9,.4); if(sa>0&&t<7.6){ const cut=prog(t,6.3,6.6); sprite(420,560,250,(c,s)=>{c.scale(s*2.6*sa,s*2.6*sa);c.rotate(-2.3);c.save();c.rotate(-.25*(1-cut));PROPS.scissors(c);c.restore();},{});
-    if(t>6.5){ const f=prog(t,6.5,7.5); sprite(330,520-f*420,240,(c,s)=>{c.scale(s,s);c.rotate(f*5);ln(c,[[-40,-10],[0,10],[40,-6],[70,14]],22,OUTLINE);ln(c,[[-40,-10],[0,10],[40,-6],[70,14]],13,'#2A1A10');},{}); } }
   const ex=t<2.8?'wow':(t<4.8?'talk':(t<6.5?'trust':'blown'));
   bigMau(0,0,t,ex,{armR:t<4.8?'pointHi':mixArm('pointHi','point',ease(prog(t,4.8,5.2))),look:t>4.9?[.5,-.3]:[0,0]});
   render3D(c,cam,{...ENV.dusk,t});
   // titles
   const a1=pop(t,1.55); txt(c,'1 MAN',540,300,150,{alpha:Math.min(1,a1)*(1-prog(t,4.6,4.9)),scale:a1,color:'#FFD43B'});
   const a2=pop(t,1.95); txt(c,'VS 1,000',540,450,130,{alpha:Math.min(1,a2)*(1-prog(t,4.6,4.9)),scale:a2,color:'#FF5A4E'});
+  const ja=pop(t,2.9,.4); if(ja>0&&t<4.7) card(c,240,860,300,300,{scale:ja,rot:-.05,draw:c=>{c.save();c.translate(-10,-110);c.scale(1.3,1.3);PROPS.jaw(c);c.restore();}});
+  const sa=pop(t,4.9,.4); if(sa>0) card(c,240,860,280,280,{scale:sa,rot:.05,bg:'#FFE3E0',draw:c=>{const cut=prog(t,6.3,6.6);c.save();c.translate(0,-60);c.scale(1.4,1.4);c.rotate(Math.PI*.75);c.save();c.rotate(-.25*(1-cut));PROPS.scissors(c);c.restore();c.restore();}});
   const a3=pop(t,6.5,.3); txt(c,'A HAIRCUT?!',540,450,140,{alpha:Math.min(1,a3),scale:a3,rot:-.05,color:'#FFFFFF'});
   c.fillStyle=`rgba(255,255,255,${flashA(t,[6.55],.25,.5)})`; c.fillRect(0,0,W,H);
 }
@@ -169,7 +171,7 @@ function S3(c,lt,t){
   const hl=t<12.3?.12:lerp(.12,1,easeOut(prog(t,12.4,13.4))), lift=easeBack(prog(t,16.5,17.0));
   const m=mouthAt(t);
   actor('samson',0,0,{expr:lift>0?'determined':(t<14.3?'happy':'calm'),hairLen:hl,armL:lift>0?mixArm('down','up',lift):'hips',armR:lift>0?mixArm('down','up',lift):'hips',blink:blinkAt(t+.4),sway:t*2,headY:lift>0?-4:0,look:t>14.3&&t<16.4?[.3,-.2]:[0,0]},{size:1.05});
-  if(lift>0) box(0,650*lift+60,0,420,180,260,'#A9927A',{rot:Math.sin(t*3)*.03});
+  if(lift>0) flat(0,0,(c,s)=>{c.scale(s,s*.35);c.globalAlpha=1-prog(t,16.5,17.6);c.strokeStyle='#FFD43B';c.lineWidth=18;c.beginPath();c.arc(0,0,200+prog(t,16.5,17.6)*900,0,TAU);c.stroke();});
   render3D(c,cam,{...ENV.day,t});
   const sp=pop(t,12.4); txt(c,'SAMSON',540,300,150,{alpha:Math.min(1,sp)*(1-prog(t,14.1,14.3)),scale:sp,color:'#FFD43B'});
   const ra=pop(t,14.3); if(ra>0&&t<16.45) card(c,540,360,820,300,{scale:ra,rot:.02,draw:c=>{txt(c,'THE ONE RULE',0,-90,56,{color:'#2F7D55',stroke:false});txt(c,'NEVER CUT',0,0,96,{color:'#111',stroke:false});txt(c,'HIS HAIR',0,90,96,{color:'#B5432F',stroke:false});}});
@@ -198,7 +200,7 @@ function S4(c,lt,t){
 function S5(c,lt,t){
   const fall=24.85;
   const cam=makeCam({...camPath(t,[[20.7,{tx:0,ty:200,tz:0,dist:3800,yaw:0,pitch:1.05,roll:0,f:1100}],[23.4,{dist:3000,yaw:1.4,pitch:.9,roll:.04}],[24.5,{dist:1700,yaw:1.9,pitch:.04,roll:-.04,snap:true}],[26.55,{dist:2600,yaw:2.5,pitch:.42,roll:0}]]),...shake(t,[fall,fall+.4],22,.6)});
-  scatter(19,30,8000,(x,z,Rr)=>sprite(x,0,z,(c,s)=>rock(c,s*.7,'#BFA078',Math.floor(x*3)),{}),0,0,2600);
+  scatter(19,24,8000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>bush(c,s*.8,'#8FA55A'),{}),0,0,2600);
   scatter(20,12,8000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,.9,t+i),{}),0,0,3500);
   const close=easeIO(prog(t,20.9,22.3));
   for(const [ring,n,r0] of [[0,22,1250],[1,30,1650],[2,38,2050]]){
@@ -344,7 +346,7 @@ function temple(t,camY=9999){
     const R2=mulberry32(77); for(let i=0;i<46;i++){ const x=-1500+R2()*3000, z=0+R2()*1500; const key=['soldier','soldier2','lord','villager'][i%4]; const fk=clamp(out*1.6-R2()*.3);
       actor(key,x,z,{expr:t<TP.push?(i%3?'haha':'blown'):'wow',armR:t<TP.push?(i%2?'up':'wave'):'up',armL:t<TP.push?'relax':'up',headY:t<TP.push?Math.sin(t*12+i)*6:0,blink:blinkAt(t+i*.3)},{y:ry+90-fk*900+x*Math.sin(rr)*.6,size:.62,shadow:0,bias:camY<ry+90?-9e5:0}); } }
   // falling blocks + dust
-  if(fall>0){ const R3=mulberry32(88); for(let i=0;i<16;i++){ const x=-1400+R3()*2800, z=R3()*1800, d=R3()*.3, k=easeIn(clamp((fall-d)/.6)); box(x,lerp(1200,0,k),z,240+R3()*160,160,240,'#CFA06E',{rot:k*(R3()-.5)*2,ry:R3()*3}); }
+  if(fall>0){ const R3=mulberry32(88); for(let i=0;i<16;i++){ const x=-1400+R3()*2800, z=R3()*1800, d=R3()*.3, k=easeIn(clamp((fall-d)/.6)); box(x,lerp(1200,0,k),z,240+R3()*160,160,240,'#CFA06E',{rot:(R3()-.5)*.3*k,ry:R3()*3}); }
     for(let i=0;i<10;i++){ const R4=mulberry32(990+i); const k=prog(t,TP.fall+.6+R4()*.6,TP.fall+3.8+R4()); if(k>0&&k<1) sprite(-1400+R4()*2800,0,R4()*1800-200,(c,s)=>dust(c,s*3.2,k,'#E2CC9E',i),{bias:300}); } }
 }
 function S11(c,lt,t){
@@ -404,17 +406,7 @@ const SCENES=[
   {s:50.7,e:54.45,f:S11},{s:54.45,e:60.2,f:S12},{s:60.2,e:65.6,f:S13},{s:65.6,e:TOTAL,f:S14},
 ];
 // ---------- English captions, timed to the Spanish narration's phrases ----------
-const CAP_SRC=[
- [0.00,2.85,"Did you know one man beat 1,000 soldiers..."],[3.10,4.25,"with a DONKEY'S bone?"],[4.80,7.45,"And what beat him... was a HAIRCUT."],
- [7.88,11.10,"3,000 years ago, the Philistines ruled Israel."],[11.50,13.15,"Then Samson was born"],[13.37,15.95,"with one rule: never cut his hair."],[16.46,17.80,"That was his STRENGTH."],
- [18.20,20.45,"He tore a LION apart with his bare hands."],[20.80,24.40,"When the Philistines surrounded him, he grabbed a donkey's jawbone..."],[24.80,26.45,"and 1,000 MEN fell."],
- [26.70,30.30,"They couldn't beat him, so they went to the woman he loved:"],[30.65,31.30,"DELILAH."],[31.70,35.10,"Each Philistine lord promised her 1,100 silver coins."],
- [35.44,37.40,"3 times she asked his secret."],[37.70,39.10,"3 times he LIED."],[40.00,41.95,"The 4th time... he told the TRUTH."],
- [42.56,44.90,"While he slept, they cut his hair."],[45.24,47.62,"They blinded him and chained him in Gaza."],[47.94,50.50,"But his hair... began to GROW back."],
- [50.92,54.40,"At their god's feast, 3,000 Philistines mocked him."],[54.54,57.40,"Samson touched the temple's 2 pillars..."],[57.86,59.95,"and PUSHED with all his strength!"],
- [60.34,61.70,"The temple COLLAPSED."],[62.10,65.40,"In death, he defeated more enemies than in his whole life."],
- [65.80,66.70,"Now you tell me:"],[67.10,68.60,"what really brought him down..."],[68.78,71.95,"his HAIR... or trusting the WRONG person?"],
-];
+const CAP_SRC=window.TIMING.caps;
 const CHUNKS=(()=>{const out=[];for(const [s,e,line] of CAP_SRC){
   const toks=line.split(' ').map(d=>({d,w:d.replace(/[^A-Za-z0-9]/g,'').length+2}));
   const tot=toks.reduce((a,b)=>a+b.w,0);let acc=s;toks.forEach(k=>{k.s=acc;acc+=(e-s)*k.w/tot;k.e=acc;});
@@ -427,7 +419,7 @@ function captions(c,t){
   const size=78; c.save(); c.font=`${size}px ${FT}`; c.textBaseline='middle';
   const sp=c.measureText(' ').width; const ws=ch.words.map(w=>c.measureText(w.d.toUpperCase()).width);
   const total=ws.reduce((a,b)=>a+b,0)+sp*(ws.length-1);
-  const pp=easeBack(prog(t,ch.s,ch.s+.12)); const y=t>65.6?1420:1520;
+  const pp=easeBack(prog(t,ch.s,ch.s+.12)); const y=oldT(t)>65.6?1420:1520;
   c.translate(540,y); c.scale(lerp(.82,1,pp),lerp(.82,1,pp)); c.translate(-540,-y);
   let x=540-total/2;
   ch.words.forEach((w,i)=>{ const word=w.d.toUpperCase(); const active=t>=w.s&&t<w.e+.05;
@@ -438,7 +430,8 @@ function captions(c,t){
 }
 
 // ---------- compositing (hard cuts with a quick white/black wipe; no blur) ----------
-function renderAt(t){
+function renderAt(tr){
+  CUR_T=tr; const t=oldT(tr);
   let i=SCENES.findIndex(s=>t<s.e); if(i<0) i=SCENES.length-1;
   const sc=SCENES[i];
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W,H); sc.f(ctx,t-sc.s,t); ctx.restore();
@@ -447,8 +440,8 @@ function renderAt(t){
   // gentle vignette (flat, no blur)
   const v=ctx.createRadialGradient(540,960,700,540,960,1300); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.35)'); ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
   narrator(ctx,t);
-  captions(ctx,t);
-  const fade=Math.max(1-prog(t,0,.3),prog(t,TOTAL-.4,TOTAL)); if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade})`;ctx.fillRect(0,0,W,H);}
+  captions(ctx,tr);
+  const fade=Math.max(1-prog(tr,0,.3),prog(tr,TOTAL-.4,TOTAL)); if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade})`;ctx.fillRect(0,0,W,H);}
 }
 window.renderAt=renderAt; window.TOTAL=TOTAL;
 

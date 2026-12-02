@@ -214,14 +214,21 @@ function head(c, S, E, p){
         ln(c, pts, 30, OUTLINE); ln(c, pts, 21, S.hair); c.strokeStyle = S.hairL; c.lineWidth = 4; for (let yy = 6; yy < len - 8; yy += 16){ const xx = sx*(90 + yy*.08); c.beginPath(); c.moveTo(xx - 8, yy); c.lineTo(xx + 8, yy + 8); c.stroke(); }
         c.fillStyle = '#E8B931'; c.strokeStyle = OUTLINE; c.lineWidth = 3; c.beginPath(); c.rect(sx*(90 + len*.08) - 10, len - 4, 20, 10); c.fill(); c.stroke(); }
       c.lineWidth = 5; c.strokeStyle = OUTLINE; }
-    if (S.style !== 'lord'){
+    if (S.style === 'delilah'){
+      // full head of hair with a centre part and side bangs, veil draped over the crown
+      c.fillStyle = S.hair; c.beginPath(); c.moveTo(-90, 10); c.bezierCurveTo(-104, -110, 104, -110, 90, 10);
+      c.bezierCurveTo(80, -44, 44, -62, 6, -66); c.lineTo(0, -58); c.lineTo(-6, -66); c.bezierCurveTo(-44, -62, -80, -44, -90, 10); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = S.hairL; c.lineWidth = 5; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*10, -70); c.quadraticCurveTo(sx*60, -66, sx*80, -20); c.stroke(); }
+      c.strokeStyle = OUTLINE; c.lineWidth = 5;
+      c.fillStyle = S.veil; c.beginPath(); c.moveTo(-112, -20); c.bezierCurveTo(-120, -128, 120, -128, 112, -20); c.bezierCurveTo(96, -76, -96, -76, -112, -20); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = S.belt; for (let i = -4; i <= 4; i++){ c.beginPath(); c.arc(i*22, -66 + Math.abs(i)*i*0 + Math.abs(i)*3.2, 5, 0, Math.PI*2); c.fill(); }
+    } else if (S.style !== 'lord'){
       // fringe / crown of hair
       c.fillStyle = S.hair; c.beginPath(); c.moveTo(-88, -4); c.bezierCurveTo(-96, -96, 96, -96, 88, -4);
       if (S.style === 'samson' && L > .05){ c.bezierCurveTo(70, -46, 30, -52, 0, -40); c.bezierCurveTo(-30, -52, -70, -46, -88, -4); }
       else c.bezierCurveTo(56, -52, -56, -52, -88, -4);
       c.closePath(); c.fill(); c.stroke();
       if (S.style === 'samson' && L <= .05){ c.fillStyle = 'rgba(42,26,16,.35)'; c.beginPath(); c.ellipse(0, -50, 70, 34, 0, 0, Math.PI*2); c.fill(); }
-      if (S.style === 'delilah'){ c.fillStyle = S.belt; for (let i = -3; i <= 3; i++){ c.beginPath(); c.arc(i*20, -66 + Math.abs(i)*4, 5, 0, Math.PI*2); c.fill(); } }
     }
     if (S.style === 'soldier'){
       // Philistine feathered crown
