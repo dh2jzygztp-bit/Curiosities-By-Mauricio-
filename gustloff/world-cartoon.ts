@@ -327,17 +327,20 @@ const glInit = (w: World) => {
 // ---------------- the story: every piece posed from the story time T ----------------
 const glShipX = (T: number) => GL_SEA_X + 3 * (Math.min(T, glK('hit', 34.54)) - 25.51);
 const GL_GANG: GLV[] = [[40, 1.2, -5], [9.5, 1.2, -6.9], [9.5, 1.3, -7.6], [9.5, 9.0, -12.2]];
+const GL_GANG_L: GLV[] = [[-38, 1.2, -6.3], [9.5, 1.2, -6.9], [9.5, 1.3, -7.6], [9.5, 9.0, -12.2]];
 /** one refugee on the path pier -> gangway -> deck: position and walking direction for path distance d */
-const glCrowdAt = (d: number): { at: GLV; dir: [number, number] } | null => {
+const glCrowdAt = (d: number, path: GLV[] = GL_GANG): { at: GLV; dir: [number, number] } | null => {
   let left = d;
-  for (let i = 0; i < GL_GANG.length - 1; i++) {
-    const a = GL_GANG[i], b = GL_GANG[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i], b = path[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
     if (left <= l) return { at: glMix(a, b, left / l), dir: [b[0] - a[0], b[2] - a[2]] };
     left -= l;
   }
   return null;
 };
-const GL_PATH_LEN = 31.6 + 0.7 + 9.0;
+const GL_PATH_LEN = 31.6 + 0.7 + 9.0, GL_PATH_LEN_L = 47.5 + 0.7 + 9.0;
+/** worried faces, each refugee keeps its own */
+const GL_WORRY = ['nervous', 'stern', 'pained', 'shock', 'dazed', 'nervous', 'relief_open', 'stern', 'pained', 'neutral', 'shock', 'dazed'];
 /** Mauricio's pose in the story */
 const glMrPose = (T: number): GLPose => {
   const k = (id: string, fb: number) => glK(id, fb);
@@ -357,35 +360,37 @@ const glMrPose = (T: number): GLPose => {
 interface GLCam { p: GLV; g: GLV; f: number; r: number; dof: number; focus?: GLV }
 const glCamBlend = (a: GLCam, b: GLCam, k: number): GLCam => ({ p: glMix(a.p, b.p, k), g: glMix(a.g, b.g, k), f: glLerp(a.f, b.f, k), r: glLerp(a.r, b.r, k), dof: glLerp(a.dof, b.dof, k), focus: k < 0.5 ? a.focus : b.focus });
 const GL_FACE_AT: GLV = glAdd(GL_MR, [0, 1.62, 0]);
-const glClose = (T: number, t0: number, push = 0.45, d = 2.8): GLCam => ({ p: glAdd(GL_MR, [0.35, 1.5, d - push * glE((T - t0) / 4)]), g: glAdd(GL_MR, [0, 1.5, 0]), f: 34, r: 2, dof: 13, focus: GL_FACE_AT });
-const glBoardCam = (T: number, t0: number): GLCam => ({ p: glAdd(GL_MR, [0.5, 2.2, 7.4 - 0.3 * glC((T - t0) / 3)]), g: glAdd(GL_MR, [0.5, 1.15, 0]), f: 36, r: 0, dof: 6, focus: glAdd(GL_MR, [0.5, 1.6, 0]) });
+const glClose = (T: number, t0: number, push = 0.45, d = 2.8): GLCam => ({ p: glAdd(GL_MR, [0.9, 1.9, d + 2.6 - push * glE((T - t0) / 4)]), g: glAdd(GL_MR, [0.2, 1.3, 0]), f: 36, r: 2, dof: 3, focus: GL_FACE_AT });
+const glBoardCam = (T: number, t0: number): GLCam => ({ p: glAdd(GL_MR, [1.2, 2.7, 10.6 - 0.5 * glC((T - t0) / 3)]), g: glAdd(GL_MR, [0.7, 1.2, -1]), f: 36, r: 0, dof: 2, focus: glAdd(GL_MR, [0.5, 1.6, 0]) });
+/** the opening: a wide diagonal look down the pier, refugees streaming past behind Mauricio */
+const glHook = (T: number): GLCam => ({ p: glAdd(GL_MR, [6.2 - 0.5 * glE(T / 4), 2.9, 9.6 - 1.0 * glE(T / 4)]), g: glAdd(GL_MR, [-1.6, 1.3, -4]), f: 38, r: 1.5, dof: 0 });
 /** the camera rail: one function of the story time for the whole video */
 const glCam = (T: number): GLCam => {
   const W1 = (T: number): GLCam => ({ p: [50 - 1.0 * glC((T - 7.9) / 1.5), 15, 40 - 1.2 * glC((T - 7.9) / 1.5)], g: [-1, 9, -17], f: 40, r: 0, dof: 0 });
-  const W2 = (T: number): GLCam => ({ p: [36 - 0.8 * glC((T - 11.2) / 2), 21, 16], g: [12, 1.2, -5], f: 40, r: 0, dof: 0 });
+  const W2 = (T: number): GLCam => ({ p: [-22 + 1.2 * glC((T - 9.11) / 3.9), 19, 20], g: [2, 1.2, -6], f: 40, r: 0, dof: 0 });
   const D = (T: number): GLCam => ({ p: [25 - 1.2 * (T - 13.3), 3.4, 7.5], g: [15 - 1.2 * (T - 13.3), 2.2, -5], f: 36, r: 1.5, dof: 0 });
-  const E = (T: number): GLCam => ({ p: glAdd(GL_MR, [0.35, 1.7, 4.8 - 0.12 * (T - 18)]), g: glAdd(GL_MR, [0.2, 1.75, -2]), f: 38, r: 2, dof: 8, focus: GL_FACE_AT });
+  const E = (T: number): GLCam => ({ p: glAdd(GL_MR, [3.2, 2.6, 9.2 - 0.25 * (T - 18)]), g: glAdd(GL_MR, [0.6, 1.4, -3]), f: 38, r: 2, dof: 2, focus: GL_FACE_AT });
   const F = (T: number): GLCam => ({ p: [26 - 0.4 * glC((T - 22.4) / 1.5), 5, 14], g: [3, 8, -13], f: 40, r: 0, dof: 0 });
   const G = (T: number): GLCam => ({ p: [16.5, 5.6, 1.2 - 0.3 * glC((T - 24.9) / 0.9)], g: [9.5, 5.0, -10], f: 38, r: 2, dof: 6, focus: [9.5, 4.5, -9.5] });
-  if (T < 4.11) return glClose(T, 0, 0.45, 3.0);
-  if (T < 9.11) return glCamBlend(glClose(4.11, 0, 0.45, 3.0), W1(T), glE((T - 4.5) / 3.4));
-  if (T < 13.01) return glCamBlend(W1(9.11), W2(T), glE((T - 9.4) / 1.8));
-  if (T < 17.75) return glCamBlend(W2(13.01), D(T), glE((T - 13.3) / 1.4));
+  if (T < 4.11) return glHook(T);
+  if (T < 9.11) return glCamBlend(glHook(4.11), W1(T), glE((T - 4.4) / 3.4));
+  if (T < 13.01) return W2(T);
+  if (T < 17.75) return D(T + 0.3);
   if (T < 20.78) return E(T);
   if (T < 25.51) return glCamBlend(glCamBlend(E(20.78), F(T), glE((T - 20.9) / 1.5)), G(T), glE((T - 23.9) / 1.0));
   if (T < 30.38) { const x = glShipX(T); return { p: [x - 14 + 0.6 * (T - 25.51), 6.5, 44 - 0.8 * (T - 25.51)], g: [x + 4, 8.5, -17], f: 38, r: 0, dof: 0 }; }
   if (T < 31.6) return { ...glClose(T, 30.38, 0.3, 3.2), r: -3 };
-  if (T < 36.81) return { p: [GL_SUB[0] + 11, 3.0 + 2.5 * glE((T - 34.3) / 2.4), 44 - 0.5 * (T - 31.6)], g: [524, 5.5 - 1.5 * glE((T - 34.3) / 2.4), -15], f: 40, r: 0, dof: 0 };
   const xh = glShipX(99);
-  const S10 = (T: number): GLCam => ({ p: [xh - 12 + 0.8 * (T - 36.81), 3.2, 52], g: [xh - 2, 4, -17], f: 40, r: 0, dof: 0 });
+  if (T < 33.93) return { p: [GL_SUB[0] + 12, 5.2, 46 - 0.5 * (T - 31.6)], g: [526, 5, -15], f: 40, r: 0, dof: 0 };
+  if (T < 36.81) return { p: [xh + 30 - 1.2 * (T - 33.93), 8.5 + 1.5 * glE((T - 35.2) / 1.6), 44], g: [xh - 3, 5.5 - 1.5 * glE((T - 35.2) / 1.6), -14], f: 40 - 5 * glE((T - glK('hit', 34.54)) / 0.15) + 5 * glE((T - glK('hit', 34.54) - 0.8) / 1.2), r: 0, dof: 0 };
+  const S10 = (T: number): GLCam => ({ p: [xh - 12 + 0.8 * (T - 36.81), 6, 56], g: [xh - 2, 3, -17], f: 40, r: 0, dof: 0 });
   if (T < 39.59) return S10(T);
-  if (T < 42.11) return glCamBlend(S10(39.59), { p: [xh - 8, 17, 40], g: [xh - 2, 0, -14], f: 40, r: 0, dof: 0 }, glE((T - 39.9) / 1.9));
+  if (T < 42.11) return { p: [xh + 14 - 3 * glE((T - 39.59) / 2.5), 9 + 11 * glE((T - 39.59) / 2.5), 30 + 6 * glE((T - 39.59) / 2.5)], g: [xh - 2, 0, -14], f: 40, r: 0, dof: 0 };
   if (T < 44.93) return glBoardCam(T, 42.11);
   if (T < 47.59) return glCamBlend(glBoardCam(44.93, 42.11), glClose(T, 44.93, 0.2, 2.9), glE((T - 45.2) / 1.1));
   if (T < 52.41) return glCamBlend(glClose(47.59, 44.93, 0.2, 2.9), glBoardCam(T, 47.9), glE((T - 47.9) / 1.1));
-  const close = glClose(T, 52.41, 0.3, 2.9);
-  return glCamBlend(glCamBlend(glBoardCam(52.41, 47.9), close, glE((T - 52.7) / 1.1)),
-    { p: glAdd(GL_MR, [2.5, 4.5, 11]), g: glAdd(GL_MR, [-0.5, 2.2, -6]), f: 38, r: 0, dof: 0 }, glE((T - 54.6) / 2.6));
+  const low: GLCam = { p: glAdd(GL_MR, [-3.6, 1.7, 7.4 - 0.4 * glE((T - 52.41) / 2)]), g: glAdd(GL_MR, [0.6, 1.5, -2]), f: 38, r: -2, dof: 0 };
+  return glCamBlend(low, { p: glAdd(GL_MR, [2.5, 5.5, 14]), g: glAdd(GL_MR, [-0.5, 2.0, -6]), f: 38, r: 0, dof: 0 }, glE((T - 54.6) / 2.6));
 };
 /** the board's picture this frame */
 const glBoardCard = (st: GLWorld['st'], T: number, at: GLV) => {
@@ -421,10 +426,36 @@ const glBoardCard = (st: GLWorld['st'], T: number, at: GLV) => {
     }
   } });
 };
+/** a hand-drawn fireball: hot core, orange lobes, then dark smoke as it grows */
+const glFireball = (st: GLWorld['st'], at: GLV, size: number, u: number, seed: number) => {
+  const q = Math.round(u * 12) / 12;
+  st.card({ key: `gl-fire|${seed}|${q}`, cw: 512, ch: 512, at, w: size * (0.45 + 0.75 * q), h: size * (0.45 + 0.75 * q), draw: (p) => {
+    const g = p.g, a = 1 - glE((q - 0.55) / 0.45);
+    const lobes = (r: number, col: string, k: number) => { g.fillStyle = col; g.beginPath();
+      for (let s = 0; s <= 48; s++) { const an = (s / 48) * Math.PI * 2, rr = r * (1 + 0.16 * Math.sin(an * 7 + seed * 2 + k) + 0.08 * Math.sin(an * 13 + k)); g.lineTo(256 + rr * Math.cos(an), 256 + rr * Math.sin(an) * 0.9); }
+      g.closePath(); g.fill(); };
+    g.globalAlpha = a;
+    lobes(230, `rgba(${Math.round(70 - 30 * q)},${Math.round(55 - 25 * q)},${Math.round(50 - 20 * q)},0.85)`, 1);
+    if (q < 0.8) { lobes(190 * (1 - 0.4 * q), '#e2421f', 2); lobes(140 * (1 - 0.5 * q), '#f58a1f', 3); lobes(85 * (1 - 0.6 * q), '#ffd54a', 4); lobes(40 * (1 - 0.7 * q), '#fff8d0', 5); }
+    g.globalAlpha = 1;
+  } });
+};
+/** a warm screen flash in front of the camera */
+const glFlash = (st: GLWorld['st'], cam: GLCam, k: number) => {
+  const d = [cam.g[0] - cam.p[0], cam.g[1] - cam.p[1], cam.g[2] - cam.p[2]], n = Math.hypot(d[0], d[1], d[2]) || 1, q = Math.round(k * 6) / 6;
+  st.card({ key: `gl-flash|${q}`, cw: 64, ch: 64, soft: true, at: [cam.p[0] + d[0] / n * 1.2, cam.p[1] + d[1] / n * 1.2, cam.p[2] + d[2] / n * 1.2], w: 4, h: 4, draw: (p) => {
+    p.g.fillStyle = `rgba(255,214,150,${(0.7 * q).toFixed(3)})`; p.g.fillRect(0, 0, 64, 64);
+  } });
+};
 /** the whole story at story time T (t = the real frame time, for blinks) */
 const glStory = (T: number, t: number, o: { mrSay?: GLMouth | null; mr?: GLPose; cam?: GLCam } = {}) => {
   const W = GL.w!, st = W.st, golden = T >= 25.51;
-  const cam = o.cam ?? glCam(T);
+  const cam0 = o.cam ?? glCam(T);
+  // camera shake on each torpedo hit: 9 frames, sign flips every frame
+  let shk = 0;
+  for (let i = 0; i < 3; i++) { const h = T - (glK('hit', 34.54) + 0.36 * i); if (h >= 0 && h < 0.3) shk = Math.max(shk, (i === 0 ? 0.9 : 0.6) * (1 - h / 0.3)); }
+  const sg = Math.round(T * 30) % 2 ? 1 : -1, sv: GLV = [shk * sg, shk * 0.6 * -sg, 0];
+  const cam: GLCam = shk > 0 && !o.cam ? { ...cam0, p: glAdd(cam0.p, sv), g: glAdd(cam0.g, [sv[0] * 0.5, sv[1] * 0.5, 0]) } : cam0;
   st.light(golden ? 'golden' : 'day', golden ? { view: [0, -1], az: 22, el: 7 } : { view: [-0.25, -1] });
   st.look(cam.p, cam.g, cam.f, cam.r);
   if (cam.dof > 0) st.dof(cam.dof, cam.focus);
@@ -457,9 +488,12 @@ const glStory = (T: number, t: number, o: { mrSay?: GLMouth | null; mr?: GLPose;
       for (let k = 1; k <= 5; k++) st.effect('puff', [glLerp(xs, xe, Math.max(0, f - k * 0.035)), 0.25, glLerp(GL_SUB[2] - 14, -12.2, Math.max(0, f - k * 0.035))], 1.6 - k * 0.15, glC(0.35 + k * 0.12));
     }
     const h = T - (hit0 + 0.36 * i), hx = glShipX(99) + offs[i];
-    if (atSea && h >= 0 && h < 1.0) st.effect('splash', [hx, 3.5, -11.8], 13, h / 1.0);
-    if (atSea && h >= 0 && h < 0.5) st.effect('burst', [hx, 6, -11.5], 9, h / 0.5);
-    if (atSea && h >= 0.2 && T < sink0 + 2.5) st.effect('puff', [hx + 0.8 * h, 8 + 2.2 * glC(h / 2), -12.5], 6, glC((h - 0.2) / 2.5));
+    if (atSea && h >= 0 && h < 1.3) st.effect('splash', [hx, 6, -11.6], 24, h / 1.3);
+    if (atSea && h >= 0 && h < 1.1) glFireball(st, [hx, 4.5, -11.2], 15 + 3 * i, h / 1.1, i);
+    if (atSea && h >= 0 && h < 0.45) st.effect('burst', [hx, 5.5, -10.8], 20, h / 0.45);
+    if (atSea && h >= 0.08 && h < 0.5) st.effect('burst', [hx + 3, 8, -11], 11, (h - 0.08) / 0.42);
+    for (let k = 0; k < 3; k++) { const hk = h - 0.25 - 0.3 * k; if (atSea && hk >= 0 && T < sink0 + 3.2) st.effect('puff', [hx + 1.2 * hk + 2 * (k - 1), 9 + 3 * glC(hk / 2) + 2 * k, -12.8 - k], 9 + 3 * k, glC(hk / 3.2)); }
+    if (atSea && h >= 0 && h < 0.25 && !o.cam && i === 0) glFlash(st, cam, 1 - h / 0.25);
   });
   // after the sinking: rings and floating debris
   const xh = glShipX(99), after = T - (sink0 + 2.8);
@@ -473,13 +507,21 @@ const glStory = (T: number, t: number, o: { mrSay?: GLMouth | null; mr?: GLPose;
   W.board.visible = T >= 42.11; W.board.position.set(GL_MR[0] + 1.25, GL_MR[1], GL_MR[2] - 0.35);
   if (W.board.visible) glBoardCard(st, T, [GL_MR[0] + 1.25, GL_MR[1] + 1.75, GL_MR[2] - 0.2]);
   // refugees on the pier and the gangway (until the ship leaves)
-  if (T >= 4.11 && T < 25.51) for (let i = 0; i < 24; i++) {
-    const d = ((T - 4.11) * 1.05 + i * 1.72) % GL_PATH_LEN, c = glCrowdAt(d);
+  if (T < 25.51) for (let i = 0; i < 48; i++) {
+    const L = i >= 24, j = i % 24, sp = (j * 7) % 5 * 0.04;
+    const d = (T * (1.0 + sp) + j * (L ? 2.4 : 1.72) + (L ? 30 : 0)) % (L ? GL_PATH_LEN_L : GL_PATH_LEN), c = glCrowdAt(d, L ? GL_GANG_L : GL_GANG);
     if (!c) continue;
-    const lane = ((i * 5) % 3 - 1) * 0.6, kid = i % 3 === 0;
-    st.person({ id: 20 + i, who: kid ? CT.KID : i % 4 === 1 ? CT.PARENT : CT.townsfolk(i), at: [c.at[0], c.at[1], c.at[2] + (c.at[1] < 1.3 ? lane : 0)], walk: c.dir,
-      side: { mode: 'march', phase: CT.walkPhase(T + i * 0.37, 1.05), expr: kid ? 'nervous' : 'stern' },
-      front: { mode: 'stroll', phase: CT.walkPhase(T + i * 0.37, 1.05), expr: 'nervous' } });
+    const lane = L ? ((j * 5) % 3 - 1) * 0.35 : ((j * 5) % 3 - 1) * 0.6, kid = (j + (L ? 1 : 0)) % 3 === 0;
+    const ex = (kid ? ['nervous', 'shock', 'pained', 'dazed'][j % 4] : GL_WORRY[(j * 5 + (L ? 3 : 0)) % GL_WORRY.length]) as any;
+    st.person({ id: 200 + i, who: kid ? CT.KID : j % 4 === 1 ? CT.PARENT : CT.townsfolk(j + (L ? 11 : 0)), at: [c.at[0], c.at[1], c.at[2] + (c.at[1] < 1.3 ? lane : 0)], walk: c.dir,
+      side: { mode: 'march', phase: CT.walkPhase(T + i * 0.37, 1.0 + sp), expr: ex },
+      front: { mode: 'stroll', phase: CT.walkPhase(T + i * 0.37, 1.0 + sp), expr: ex, look: ((i % 3) - 1) } });
+  }
+  // on the golden pier: a few people staring at the sea, faces following the story
+  if (golden && T >= 30.38 && (T < 31.6 || T >= 42.11)) {
+    const spots: GLV[] = [[-8.2, 1.2, -6.4], [-6.9, 1.2, -6.9], [-0.8, 1.2, -6.6], [0.6, 1.2, -6.2], [2.2, 1.2, -6.8], [-10.5, 1.2, -5.8], [-2.4, 1.2, -7.1]];
+    const beat = T < 31.6 ? ['nervous', 'dazed', 'nervous', 'shock', 'stern', 'nervous', 'dazed'] : T < 44.93 ? ['shock', 'pained', 'shock', 'dazed', 'pained', 'shock', 'relief_open'] : T < 47.59 ? ['dazed', 'neutral', 'stern', 'dazed', 'nervous', 'neutral', 'stern'] : ['pained', 'stern', 'dazed', 'pained', 'neutral', 'stern', 'pained'];
+    spots.forEach((at, i) => st.person({ id: 130 + i, who: i === 3 || i === 6 ? CT.KID : i === 1 ? CT.PARENT : CT.townsfolk(30 + i), at, front: { mode: 'stand', expr: beat[i] as any, look: i % 2 ? 1 : -1 } }));
   }
   // people on deck: the ship fills up while they climb aboard; a few still on deck at sea
   if (!atSea || T < sink0) {
@@ -489,7 +531,7 @@ const glStory = (T: number, t: number, o: { mrSay?: GLMouth | null; mr?: GLPose;
     for (let i = 0; i < n; i++) {
       v.set(-28 + ((i * 23) % 44) * 1.2 + ((i * 7) % 3) * 0.2, 9.0, 3.6 + ((i * 3) % 2) * 0.35).applyMatrix4(sh.matrixWorld);
       st.person({ id: 60 + i, who: i % 5 === 0 ? CT.KID : CT.townsfolk(i), at: [v.x, v.y, v.z], blink: false, shadow: false,
-        front: { mode: 'stand', expr: i % 5 === 0 ? 'nervous' : 'neutral', look: ((i % 3) - 1) } });
+        front: { mode: 'stand', expr: (T >= hit0 ? ['shock', 'pained', 'shock', 'dazed'][i % 4] : atSea ? ['relief', 'smile_closed', 'nervous', 'neutral', 'relief_open', 'dazed'][i % 6] : GL_WORRY[(i * 7) % GL_WORRY.length]) as any, look: ((i % 3) - 1) } });
     }
   }
   // Mauricio on the pier (he narrates: lip sync from the voice)
@@ -503,7 +545,7 @@ const GL_TEST_ARMS: GLArms[] = ['rest', 'explain', 'pointer', 'hello', 'shrug', 
 const GL_TEST_SAY: (GLMouth | null)[] = [null, { open: 1, wide: 0.55, round: 0, smile: 0 }, { open: 0.65, wide: 0.85, round: 0, smile: 0 },
   { open: 0.5, wide: 0.95, round: 0, smile: 0 }, { open: 0.85, wide: 0.1, round: 0.85, smile: 0 }, { open: 0.55, wide: 0, round: 1, smile: 0 },
   { open: 0.2, wide: 0.5, round: 0, smile: 0, fv: true }, { open: 0.02, wide: 0.55, round: 0, smile: 0 }];
-const GL_TEST_STORY = [1, 6, 8.5, 12, 15, 19.5, 22.5, 25, 28, 30, 31, 33.5, 34.8, 35.6, 38, 41, 43.8, 46.5, 50, 52, 56.8];
+const GL_TEST_STORY = [1, 3.5, 6, 10.5, 15, 19.5, 22.5, 28, 30.9, 32.8, 34.3, 34.6, 34.95, 35.5, 37.5, 40.5, 43.8, 46.5, 50, 53, 56.8];
 const glFaceCam: GLCam = { p: glAdd(GL_MR, [0.2, 1.62, 2.1]), g: glAdd(GL_MR, [0, 1.52, 0]), f: 34, r: 0, dof: 12, focus: GL_FACE_AT };
 const glBodyCam: GLCam = { p: glAdd(GL_MR, [0.2, 1.4, 4.4]), g: glAdd(GL_MR, [0, 1.15, 0]), f: 36, r: 0, dof: 8, focus: GL_FACE_AT };
 CT.shots([
