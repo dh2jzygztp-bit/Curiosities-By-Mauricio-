@@ -167,68 +167,64 @@ add(bed, STAMP + .2, fade(wind(4.6), .6, .3), .22)
 add(hits, MEANT - .45, whoosh(.45), .35)
 add(hits, MEANT, braam(41, 2.4), .55)
 add(hits, MEANT, thump(60, 32, .3, .8), .6)
-# NO FEASTS / CHURCH / DECORATIONS / NOTHING
-add(hits, 4.95, whoosh(.25), .5); add(hits, 5.05, filt(noise(.3), lo=400, hi=3000) * np.exp(-T(int(.3*SR))/.06), .35)  # platter yank
-for w in (5.5, 6.55, 7.85): add(hits, w, whoosh(.24, True), .55)
-add(hits, 6.0, boom(.9, 900, 70), .7); add(hits, 6.2, thump(200, 90, .05, .3), .5); add(hits, 6.42, thump(220, 100, .05, .3), .5)  # door slam + planks nailed
-add(hits, 7.0, filt(noise(.35), lo=700, hi=5000) * np.exp(-T(int(.35*SR))/.1), .45)  # rip
+# NO FEASTS / CHURCH / DECORATIONS / NOTHING  (one sound per beat, silence between)
+add(hits, 5.0, filt(noise(.3), lo=400, hi=3000) * np.exp(-T(int(.3*SR))/.06), .4)  # platter yank
+for w in (5.5, 6.55, 7.85): add(hits, w, whoosh(.24, True), .4)
+add(hits, 6.0, boom(.9, 900, 70), .65); add(hits, 6.4, thump(220, 100, .05, .3), .45)  # door slam, plank
+add(hits, 7.0, filt(noise(.35), lo=700, hi=5000) * np.exp(-T(int(.35*SR))/.1), .4)  # rip
 add(hits, 8.22, filt(noise(.3), lo=300, hi=1500) * np.exp(-T(int(.3*SR))/.08), .35)  # candle pinch
-add(hits, 8.22, braam(36.7, 1.6), .25)
-# 1640s: war drums, distant cannons, wind
-for k in range(18): add(hits, 9.1 + k*.25, drum(), .16 if k % 4 else .24)
-for tb in (11.3, 12.6, 13.0): add(hits, tb, boom(2.0, 220, 40), .4)
-add(bed, 9.0, fade(wind(4.6), .3, .4), .15)
-# Parliament: murmur + low strings drone
-add(bed, 13.55, fade(crowd(3.6, .35), .4, .4), .07)
-t3 = T(int(3.6*SR)); add(music, 13.55, fade(filt(sum(np.sin(2*np.pi*f*k*t3)/k for f in (hz('E2'), hz('B2')) for k in range(1, 8)), hi=900), .6, .5), .07)
-add(hits, 16.25, thump(160, 80, .06, .3), .25)
-# tavern: jig + crowd, clink
-melody(fiddle, DECK, 17.1, .15, .13); melody(fiddle, tr(DECK, -12), 17.1, .15, .06)
-sleigh(17.1, 2.7, .3, .07)
-add(bed, 17.1, fade(crowd(2.8, .8), .1, .1), .12)
-for k in range(8): add(hits, 17.1 + k*.32, thump(110, 60, .05, .2), .25)  # foot stomps
-add(hits, 17.8, sum(np.sin(2*np.pi*f*T(int(.6*SR)))*np.exp(-T(int(.6*SR))/.15) for f in (2400, 3150, 4200)), .2)
-# worst of all: record stop, then pages
-tt = T(int(.35*SR)); f = 600*np.exp(-tt*6); add(hits, 19.82, np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt/.2)*.5 + filt(noise(.35), lo=1500)[:len(tt)]*np.exp(-tt/.1)*.3, .45)
-for ft in (20.35, 20.75, 21.1, 21.45): add(hits, ft, page(), .5)
-add(hits, 22.0, pluck(hz('C5')), .3); add(hits, 22.15, pluck(hz('A4')), .3)   # "huh?" pluck
-# 1647: gavel, scroll, seal, BANNED
-add(hits, 23.4, thump(240, 110, .06, .4), .8); add(hits, 23.4, filt(noise(.1), lo=1500)*np.exp(-T(int(.1*SR))/.01), .3)
-add(hits, 23.5, filt(noise(.7), lo=800, hi=4000) * np.sin(np.pi*T(int(.7*SR))/.7), .3)
-add(hits, 24.3, thump(120, 60, .1, .4), .6)
-add(hits, 25.45, whoosh(.12), .4); add(hits, 25.55, boom(2.2, 400, 45), 1.0); add(hits, 25.55, braam(32.7, 2.6), .45)
+melody(musicbox, GOD_REST[:8], 4.65, .3, .12)
+# 1640s: a few slow drum beats, two cannons, a short sad carol
+for k in range(7): add(hits, 9.2 + k*.55, drum(), .2 if k % 2 else .26)
+for tb in (11.3, 13.0): add(hits, tb, boom(2.0, 220, 40), .4)
+melody(brass, tr(GOD_REST[:7], -12), 9.3, .34, .06, dur=.9)
+# Parliament: just a short murmur and the holly falling
+add(bed, 13.7, fade(crowd(1.8, .3), .4, .6), .06)
+add(hits, 16.3, thump(160, 80, .06, .3), .25)
+# tavern: Deck the Hall, a few stomps, one clink
+melody(fiddle, DECK, 17.1, .15, .12); melody(fiddle, tr(DECK, -12), 17.1, .15, .05)
+add(bed, 17.1, fade(crowd(2.6, .6), .2, .3), .07)
+for k in range(4): add(hits, 17.2 + k*.64, thump(110, 60, .05, .2), .22)
+add(hits, 17.8, sum(np.sin(2*np.pi*f*T(int(.6*SR)))*np.exp(-T(int(.6*SR))/.15) for f in (2400, 3150, 4200)), .18)
+# worst of all: record stop, two page turns, "huh?"
+tt = T(int(.35*SR)); f = 600*np.exp(-tt*6); add(hits, 19.82, np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt/.2)*.5, .4)
+for ft in (20.35, 21.1): add(hits, ft, page(), .45)
+add(hits, 22.0, pluck(hz('C5')), .28); add(hits, 22.15, pluck(hz('A4')), .28)
+# 1647: gavel, seal, BANNED
+add(hits, 23.4, thump(240, 110, .06, .4), .75)
+add(hits, 23.55, filt(noise(.6), lo=800, hi=4000) * np.sin(np.pi*T(int(.6*SR))/.6), .22)  # scroll
+add(hits, 24.3, thump(120, 60, .1, .4), .5)
+add(hits, 25.55, boom(2.2, 400, 45), .95); add(hits, 25.55, braam(32.7, 2.2), .35)
 # churches shut / shops open / working day
-add(hits, 26.5, whoosh(.4), .3)
-add(hits, 27.1, boom(.8, 900, 80), .55)
-for k in range(7): add(hits, 27.3 + k*.05, filt(noise(.05), lo=2500)*np.exp(-T(int(.05*SR))/.01), .25)  # chain
-add(hits, 27.62, thump(300, 200, .03, .2), .4)   # padlock click
-for k in range(10): add(hits, 27.95 + k*.065, filt(noise(.04), lo=800, hi=4000)*np.exp(-T(int(.04*SR))/.01), .3)  # shutter ratchet
-add(hits, 29.6, page(), .6)
-for k in range(9): add(hits, 29.7 + k*.5, tick(), .35)   # clock
-add(bed, 26.5, fade(wind(6), .4, .5), .12)
-for k in range(8): add(hits, 30.4 + k*.45, filt(noise(.3), lo=1500, hi=6000)*np.sin(np.pi*T(int(.3*SR))/.3)**2, .12)  # sweeping
-# night whisper: almost silence, soft bell, heartbeat-like pulse
-add(bed, 32.4, fade(wind(2.4), .3, .3), .1)
-melody(musicbox, SILENT[:4], 32.5, .36, .13); pad('C4', 32.4, 2.4, .025)
-add(hits, 33.5, filt(noise(.3), lo=500, hi=3000)*np.exp(-T(int(.3*SR))/.08), .2)  # wreath rustle
-# RIOT: crowd roar builds, glass, hammer, kick
-add(bed, 34.7, fade(crowd(7.7, 1.0), .6, .4), .16)
-for k in range(30): add(hits, 34.7 + k*.25, drum(.2), .22)
-add(hits, 37.13, glass(), .8); add(hits, 37.1, thump(150, 70, .06, .3), .5)
-for k in range(3): add(hits, 38.8 + k*.16, thump(400, 220, .02, .15), .35)
-add(hits, 40.55, thump(110, 55, .08, .35), .8); add(hits, 40.6, whoosh(.55, True), .55); add(hits, 41.12, whoosh(.3, False), .5)
-add(hits, 41.15, boom(.8, 600, 80), .35)
-# whole city: chant + Canterbury bells
-add(bed, 42.4, fade(crowd(2.5, 1.0), .2, .4), .2)
-for k, n in enumerate(['C6', 'B5', 'A5', 'G5', 'F5', 'E5', 'D5', 'C5', 'G5', 'E5', 'C5']): add(music, 42.45 + k*.21, bell(hz(n)/2, 2.0), .06)
-# map: pins pop, drums for Kent
-for tb in (44.9, 46.2, 46.63, 47.37): add(hits, tb, thump(180, 90, .08, .4), .45); add(hits, tb, filt(noise(.4), lo=2000)*np.exp(-T(int(.4*SR))/.1), .1)
-add(hits, 49.1, braam(49, 2.6), .45)
-for k in range(12): add(hits, 49.2 + k*.24, drum(), .3 if k % 2 else .45)
-add(hits, 50.3, sum(np.sin(2*np.pi*f*T(int(.8*SR)))*np.exp(-T(int(.8*SR))/.2) for f in (1800, 2650, 3900)), .2)  # sword clang
-add(bed, 44.85, fade(wind(7.2), .3, .3), .08)
-# 13 years: calendar flips, then fanfare, then Christmas returns (Deck the Hall)
-for k in range(19): add(hits, 52.3 + k*.145, page(), .25)
+add(hits, 27.1, boom(.8, 900, 80), .5)
+for k in range(4): add(hits, 27.32 + k*.07, filt(noise(.05), lo=2500)*np.exp(-T(int(.05*SR))/.01), .2)  # chain
+add(hits, 27.62, thump(300, 200, .03, .2), .35)   # padlock
+for k in range(6): add(hits, 28.0 + k*.09, filt(noise(.04), lo=800, hi=4000)*np.exp(-T(int(.04*SR))/.01), .25)  # shutter
+add(hits, 29.6, page(), .5)
+for k in range(3): add(hits, 30.6 + k*.6, tick(), .3)
+for k in range(3): add(hits, 31.0 + k*.5, filt(noise(.3), lo=1500, hi=6000)*np.sin(np.pi*T(int(.3*SR))/.3)**2, .1)  # sweeping
+melody(musicbox, minor_g(WE_WISH[:9]), 29.7, .32, .12)
+# night whisper: Silent Night alone
+melody(musicbox, SILENT[:4], 32.5, .36, .13)
+add(hits, 33.5, filt(noise(.3), lo=500, hi=3000)*np.exp(-T(int(.3*SR))/.08), .18)  # wreath rustle
+# RIOT: drums build up to the smash, then Jingle Bells
+for k in range(5): add(hits, 35.0 + k*.42, drum(.2), .2)
+add(bed, 34.9, fade(crowd(7.4, .9), .8, .6), .1)
+add(hits, 37.13, glass(), .75); add(hits, 37.1, thump(150, 70, .06, .3), .45)
+for k in range(2): add(hits, 38.8 + k*.2, thump(400, 220, .02, .15), .3)
+melody(fiddle, JINGLE_END, 38.3, .15, .11); melody(brass, tr(JINGLE_END, -12), 38.3, .15, .04, dur=.5)
+sleigh(38.3, 3.8, .3, .06)
+add(hits, 40.55, thump(110, 55, .08, .35), .75); add(hits, 40.6, whoosh(.55, True), .5); add(hits, 41.12, whoosh(.3, False), .45)
+# whole city: Canterbury bells
+add(bed, 42.5, fade(crowd(2.2, .8), .4, .6), .08)
+for k, n in enumerate(['C6', 'B5', 'A5', 'G5', 'F5', 'E5', 'D5', 'C5']): add(music, 42.5 + k*.26, bell(hz(n)/2, 2.0), .06)
+# map: one pop per city, then Kent drums
+for tb in (44.9, 46.2, 46.63, 47.37): add(hits, tb, thump(180, 90, .08, .4), .4)
+add(hits, 49.1, braam(49, 2.4), .4)
+for k in range(5): add(hits, 49.3 + k*.42, drum(), .25)
+add(hits, 50.3, sum(np.sin(2*np.pi*f*T(int(.8*SR)))*np.exp(-T(int(.8*SR))/.2) for f in (1800, 2650, 3900)), .18)  # sword clang
+# 13 years: calendar flips
+for k in range(13): add(hits, 52.35 + k*.2, page(), .2)
 fan = [('C4', .5), ('E4', .5), ('G4', .5), ('C5', 1.5), ('G4', .5), ('C5', 2.0)]
 melody(brass, fan, 55.2, .2, .22, dur=.6)
 add(hits, 56.4, crowd(1.5, .6), .07)
@@ -256,20 +252,14 @@ sleigh(66.1, 5.0, .37, .07)
 for k in range(4): add(hits, 66.1 + k*1.2, jingle(.5), .15)
 add(hits, 69.5, thump(80, 40, .2, .6), .5)
 
-# ---- carol bed through the ban (minor, slow) ----
-melody(musicbox, GOD_REST, 4.65, .3, .13); pad('E3', 4.62, 4.4, .035, third=3)
-melody(brass, tr(GOD_REST, -12), 9.1, .3, .07, dur=.9); pad('E3', 9.05, 4.5, .04, third=3)
-melody(strings, tr(GOD_REST, -12), 13.6, .25, .07, dur=1.1); pad('E3', 13.55, 3.5, .03, third=3)
-pad('E3', 19.85, 2.7, .03, third=3)
-melody(strings, tr(GOD_REST[:8], -12), 22.6, .28, .06, dur=1.1); pad('E3', 22.6, 3.9, .04, third=3)
-melody(musicbox, minor_g(WE_WISH[:17]), 26.6, .34, .14); pad('G3', 26.5, 5.9, .035, third=3)
-# ---- riot: Jingle Bells, fast, fiddle + brass + sleigh bells ----
-melody(fiddle, JINGLE + JINGLE_END, 34.8, .145, .12); melody(brass, tr(JINGLE + JINGLE_END, -12), 34.8, .145, .05, dur=.5)
-sleigh(34.8, 7.5, .29, .08); pad('C3', 34.7, 7.7, .03)
-# ---- map: God Rest Ye as a war march ----
-melody(brass, tr(GOD_REST + GOD_REST, -12), 44.9, .24, .07, dur=.9); pad('E3', 44.85, 7.2, .035, third=3)
 # ---- years passing: Silent Night, faint ----
 melody(musicbox, SILENT[4:10], 52.2, .26, .12)
+
+# breathing room: dip music + beds to silence just before each middle cut
+for cut in (9.05, 13.55, 19.8, 22.6, 26.5, 32.4, 34.7, 44.85, 52.1):
+    i0, i1, i2 = int((cut - .35)*SR), int((cut - .1)*SR), int((cut + .15)*SR)
+    for buf in (bed, music):
+        buf[i0:i1] *= np.linspace(1, 0, i1 - i0); buf[i1:i2] = 0
 
 # ================= MIX =================
 e = np.convolve(np.abs(voice), np.ones(int(.08*SR))/int(.08*SR), mode='same'); vk = np.clip(e/.05, 0, 1)

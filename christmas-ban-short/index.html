@@ -601,8 +601,8 @@ const SCENES = [
 function rrect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
 function narrator(c, t){
   const a = Math.min(easeBack(prog(t, 4.7, 5.1)), 1 - prog(t, 65.7, 66.0)); if (a <= 0) return;
-  const x = 150, y = 1335, r = 112;
-  c.save(); c.translate(x, y); c.scale(a, a);
+  const x = 118, y = 1760, r = 112;
+  c.save(); c.translate(x, y); c.scale(a*.86, a*.86);
   c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.arc(4, 8, r, 0, TAU); c.fill(); c.fillStyle = '#F2EEE6'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
   c.save(); c.beginPath(); c.arc(0, 0, r - 4, 0, TAU); c.clip();
   c.fillStyle = '#DDE6F2'; c.fillRect(-r, -r, r*2, r*2); snowfall(c, t, SNOW_BACK, 10, .9, .25);
