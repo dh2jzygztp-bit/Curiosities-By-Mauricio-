@@ -1,7 +1,7 @@
 """Acopla la voz de ElevenLabs con Mauricio (bocas + expresiones + subtitulos).
 
 Uso:
-  python3 tools/voice_sync.py voice.mp3 voz_es.txt
+  python3 tools/voice_sync.py voice.mp3 voz_en.txt
 
 Genera:
   voice_env.js   -> window.VOICE_ENV  (apertura de boca 0..1 por frame a 30 fps; la lee
