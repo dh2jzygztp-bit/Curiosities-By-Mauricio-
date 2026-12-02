@@ -1,2 +1,3 @@
 out/*
 !out/samson_short_en.mp4
+!out/thumbnail_*.png

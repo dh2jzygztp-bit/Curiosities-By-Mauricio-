@@ -216,7 +216,7 @@ function head(c, S, E, p){
       c.lineWidth = 5; c.strokeStyle = OUTLINE; }
     if (S.style === 'delilah'){
       // full head of hair with a centre part and side bangs, veil draped over the crown
-      c.fillStyle = S.hair; c.beginPath(); c.moveTo(-90, 10); c.bezierCurveTo(-104, -110, 104, -110, 90, 10);
+      c.fillStyle = S.hair; c.beginPath(); c.moveTo(-90, 10); c.bezierCurveTo(-104, -130, 104, -130, 90, 10);
       c.bezierCurveTo(80, -44, 44, -62, 6, -66); c.lineTo(0, -58); c.lineTo(-6, -66); c.bezierCurveTo(-44, -62, -80, -44, -90, 10); c.closePath(); c.fill(); c.stroke();
       c.strokeStyle = S.hairL; c.lineWidth = 5; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*10, -70); c.quadraticCurveTo(sx*60, -66, sx*80, -20); c.stroke(); }
       c.strokeStyle = OUTLINE; c.lineWidth = 5;
@@ -224,9 +224,9 @@ function head(c, S, E, p){
       c.fillStyle = S.belt; for (let i = -4; i <= 4; i++){ c.beginPath(); c.arc(i*22, -66 + Math.abs(i)*i*0 + Math.abs(i)*3.2, 5, 0, Math.PI*2); c.fill(); }
     } else if (S.style !== 'lord'){
       // fringe / crown of hair
-      c.fillStyle = S.hair; c.beginPath(); c.moveTo(-88, -4); c.bezierCurveTo(-96, -96, 96, -96, 88, -4);
-      if (S.style === 'samson' && L > .05){ c.bezierCurveTo(70, -46, 30, -52, 0, -40); c.bezierCurveTo(-30, -52, -70, -46, -88, -4); }
-      else c.bezierCurveTo(56, -52, -56, -52, -88, -4);
+      c.fillStyle = S.hair; c.beginPath(); c.moveTo(-90, -4); c.bezierCurveTo(-100, -128, 100, -128, 90, -4);
+      if (S.style === 'samson' && L > .05){ c.bezierCurveTo(82, -40, 50, -64, 8, -68); c.lineTo(0, -60); c.lineTo(-8, -68); c.bezierCurveTo(-50, -64, -82, -40, -88, -4); }
+      else c.bezierCurveTo(70, -58, -70, -58, -88, -4);
       c.closePath(); c.fill(); c.stroke();
       if (S.style === 'samson' && L <= .05){ c.fillStyle = 'rgba(42,26,16,.35)'; c.beginPath(); c.ellipse(0, -50, 70, 34, 0, 0, Math.PI*2); c.fill(); }
     }
