@@ -302,7 +302,7 @@ function prisonSet(t,light=1){
   for(let i=0;i<3;i++) sprite(-1300+i*1300,0,1300,(c,s)=>{c.scale(s,s);ln(c,[[0,-700],[0,-560]],8,OUTLINE);c.fillStyle='#FFB84D';c.beginPath();c.moveTo(-14,-560);c.quadraticCurveTo(0,-640+Math.sin(t*12+i)*10,14,-560);c.fill();},{});
 }
 function S9(c,lt,t){
-  const cam=makeCam(camPath(t,[[45.1,{tx:0,ty:300,tz:0,dist:2600,yaw:-1.0,pitch:.22,roll:-.03,f:1050}],[47.75,{dist:2100,yaw:-.25,pitch:.14,roll:.02}]]));
+  const cam=makeCam(camPath(t,[[45.1,{tx:0,ty:300,tz:0,dist:1400,yaw:-1.0,pitch:.2,roll:-.03,f:950}],[47.75,{dist:1250,yaw:-.25,pitch:.12,roll:.02}]]));
   prisonSet(t);
   const a=t*.9; const x=Math.sin(a)*480, z=Math.cos(a)*480;
   limb; // (chains drawn as a sprite)
@@ -316,7 +316,7 @@ function S9(c,lt,t){
 
 // 10 — THE HAIR GROWS (47.75 – 50.7)
 function S10(c,lt,t){
-  const cam=makeCam(camPath(t,[[47.75,{tx:0,ty:420,tz:0,dist:1900,yaw:.6,pitch:.05,roll:.04,f:1100}],[50.7,{dist:900,yaw:-.1,pitch:-.02,roll:-.03}]]));
+  const cam=makeCam(camPath(t,[[47.75,{tx:0,ty:420,tz:0,dist:1450,yaw:.6,pitch:.05,roll:.04,f:1100}],[50.7,{dist:900,yaw:-.1,pitch:-.02,roll:-.03}]]));
   prisonSet(t,1+prog(t,48.6,50)*.6);
   const g=easeIO(prog(t,48.3,50.2));
   actor('samson',0,-420,{expr:t<49.2?'sad':'determined',hairLen:g*.85,blind:true,armL:'fist',armR:'fist',sway:t*1.5,headY:-g*4},{size:1.05});
