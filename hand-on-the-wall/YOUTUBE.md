@@ -50,7 +50,7 @@ Mine would say: "Started 100 projects, finished… this one." 😅 What would YO
 
 ## Thumbnail
 
-`thumbnail/thumb.js` draws it with the kit (the palace with the glowing words, the ghost hand, the terrified king and Mauricio). To change it and render again:
+`thumbnail/thumb.js` draws it with the kit: two words only, **DEATH SENTENCE**, in one yellow and centred over a dark band, then the palace wall with the glowing words, the ghost hand, the terrified king and Mauricio. To change it and render again:
 
 ```bash
 cd ../Mauricio-New-Plantels

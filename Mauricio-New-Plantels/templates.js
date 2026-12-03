@@ -354,7 +354,10 @@ function prop(c, p, lt, X){
   if (p.glow) glow(c, 0, 0, 300, p.glow);
   if (p.circle){ c.fillStyle = p.circle === true ? '#FFFFFF' : p.circle; c.strokeStyle = OL; c.lineWidth = 10; c.beginPath(); c.arc(0, 0, 150, 0, TAU); c.fill(); c.stroke(); }
   if (p.write) writeOn(c, p, lt, X);
-  else if (p.text) text(c, p.text, 0, 0, p.size || 90, {font:p.font === 'title' ? FONT_T : FONT, weight:p.font === 'title' ? 400 : 900, color:p.color || '#FFFFFF', stroke:OL, strokeW:(p.size || 90)*.18});
+  else if (p.text){ // text prop: size, font:'title', color, shadow (offset colour under it), maxW (shrink to fit), ls (letter spacing)
+    const font = p.font === 'title' ? FONT_T : FONT, weight = p.font === 'title' ? 400 : 900;
+    const size = p.maxW ? fitSize(c, p.text, p.size || 90, p.maxW, font, weight) : (p.size || 90);
+    text(c, p.text, 0, 0, size, {font, weight, color:p.color || '#FFFFFF', stroke:OL, strokeW:size*(p.strokeK ?? .18), shadow:p.shadow, ls:p.ls}); }
   else icon(c, p.icon, 0, 0, 1, X.t, p.opt || {});
   c.restore();
 }

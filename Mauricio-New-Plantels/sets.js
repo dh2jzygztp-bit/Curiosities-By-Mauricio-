@@ -16,7 +16,7 @@
 //    mideast    stylised map: Mediterranean, Fertile Crescent, rivers, Arabia, Gulf
 //  Icons (icon:'...' or prop):
 //    ghosthand cup scales cylinder lampstand table spear torch shovel scroll
-//    tablet podium throne char ({who, expr}) crowd aura (eerie light on a wall) handicon
+//    tablet podium throne char ({who, expr}) crowd aura (eerie light on a wall) handicon shade (dark band behind text)
 // =====================================================================
 (function(){
 const {W, H, TAU, OL, FONT, FONT_T, clamp, lerp, prog, ease, easeOut, rng, glow, text, rr, BG, ICONS} = FX;
@@ -379,6 +379,15 @@ ICONS.aura = function(c, t, o){
   glow(c, 0, 0, r*.55*pulse, 'rgba(255,245,215,.7)');
   for (let i = 0; i < 14; i++){ const a = i*2.4 + t*(.6 + (i % 3)*.25), d = r*(.25 + ((i*37) % 10)/14) * (1 - ((t*.5 + i*.13) % 1)*.6);
     c.fillStyle = `rgba(255,236,180,${.75 - (i % 4)*.12})`; c.beginPath(); c.arc(Math.cos(a)*d, Math.sin(a)*d*1.1, 5 + (i % 3)*3, 0, TAU); c.fill(); }
+};
+// a soft dark band (to make big text readable over a busy set): {w, h, color, fade:'down'|'up'|'both'}
+ICONS.shade = function(c, t, o){
+  const w = o.w || 1400, h = o.h || 700, col = o.color || '0,0,0', a = o.alpha ?? .7, f = o.fade || 'down';
+  const g = c.createLinearGradient(0, -h/2, 0, h/2);
+  if (f === 'down'){ g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.6, `rgba(${col},${a*.75})`); g.addColorStop(1, `rgba(${col},0)`); }
+  else if (f === 'up'){ g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.4, `rgba(${col},${a*.75})`); g.addColorStop(1, `rgba(${col},${a})`); }
+  else { g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.3, `rgba(${col},${a})`); g.addColorStop(.7, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); }
+  c.fillStyle = g; c.fillRect(-w/2, -h/2, w, h);
 };
 ICONS.handicon = function(c, t, o){ ICONS.ghosthand(c, t, {alpha:1, writing:true}); };
 

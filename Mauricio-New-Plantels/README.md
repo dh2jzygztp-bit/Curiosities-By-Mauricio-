@@ -85,6 +85,7 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 - **props:** an `icon` or `text` at `x, y`, with:
   - `s` (size), `at` (pops in), `to:[x,y]` + `moveAt` + `moveDur` + `ease:'in'` (falls/slides), `bob`, `wobble`, `rot`, `flip`
   - `glow:'rgba(…)'`, `circle`, `back:true` (behind the cast), `opt` (icon options), `sfx:'whoosh'` (sound when it pops in at `at`; the default is a pop)
+  - text props: `size`, `font:'title'`, `color`, `maxW` (shrink to fit a width), `strokeK` (outline thickness), `shadow`, `ls` (letter spacing). Put an `icon:'shade'` prop behind big text to darken a busy set.
 - **on top:** `name` (banner: `nameAt`, `nameY`, `nameSize`), `word` (`wordAt`, `wordY`), `stamp` (`stampAt`, `stampX`, `stampY`, `stampSize`), and `tint:'rgba(0,0,0,.3)'`. With `cam` (or `hud:true`) these stay fixed on screen while the camera moves. `fg:[…]` are props drawn over the tint, and `flash:[0.6]` gives a warm light flash.
 - **narrator:** Mauricio's corner badge is on by default. `narr:'happy'` changes his expression, `narrBeats:[[0, 'wow'], [1.2, 'scream']]` changes it during the shot (with a little bump), `narrX`/`narrY`/`narrR` move and size him, and `narrator:false` hides him.
 - **writing:** a prop `{write:'MENE', x, y, size:250, at, writeAt, dur:1.9}` writes the word letter by letter with a glowing ghost hand (`hand:false` hides it, `handScale`, `handStay`, `color`, `ls` letter spacing).
