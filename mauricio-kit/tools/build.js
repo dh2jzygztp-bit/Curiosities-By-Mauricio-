@@ -1,0 +1,78 @@
+// Build a video script into MP4s.
+//   node tools/build.js videos/NAME.js [--workers 4] [--music song.mp3 --music-start 0 --music-vol 0.22] [--no-sfx]
+// Produces
+//   out/NAME.mp4             voice + sound effects, NO music  → upload this, add the song inside the app
+//   out/NAME_with_music.mp4  only with --music: the song mixed under the voice (preview / songs you have rights to)
+const { chromium } = require('playwright');
+const { spawn, execFileSync } = require('child_process');
+const path = require('path'), fs = require('fs');
+
+const ROOT = path.resolve(__dirname, '..');
+const args = process.argv.slice(2);
+const video = args.find(a => !a.startsWith('--') && /\.js$/.test(a));
+const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
+const has = k => args.includes('--' + k);
+if (!video) { console.log('usage: node tools/build.js videos/NAME.js [--workers 4] [--music song.mp3 --music-start 0 --music-vol 0.22] [--no-sfx]'); process.exit(1); }
+const name = path.basename(video, '.js');
+const OUT = path.join(ROOT, 'out'); fs.mkdirSync(OUT, { recursive: true });
+const WORKERS = +opt('workers', 4);
+const url = 'file://' + path.join(ROOT, 'player.html') + '?render=1&v=' + encodeURIComponent(video);
+
+async function openPage(browser) {
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  page.on('pageerror', e => console.error('PAGEERROR:', e.message));
+  await page.goto(url);
+  await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
+  return page;
+}
+async function renderRange(browser, a, b, file, fps) {
+  const page = await openPage(browser);
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(fps), file], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let f = a; f < b; f++) {
+    await page.evaluate(t => window.renderAt(t), f / fps);
+    const buf = await page.screenshot({ type: 'jpeg', quality: 94 });
+    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    if ((f - a) % 150 === 0) console.log(`  ${path.basename(file)}: frame ${f}/${b}`);
+  }
+  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await page.close();
+}
+
+(async () => {
+  const t0 = Date.now();
+  const browser = await chromium.launch();
+  const page = await openPage(browser);
+  const info = await page.evaluate(() => ({ total: window.TOTAL, fps: window.FPS, events: window.SFX_EVENTS, voice: CFG.voice || null, title: CFG.title || '' }));
+  await page.close();
+  const frames = Math.round(info.total * info.fps);
+  console.log(`${name}: "${info.title}" ${info.total.toFixed(2)} s, ${frames} frames, ${WORKERS} workers`);
+  const evFile = path.join(OUT, `${name}_events.json`);
+  fs.writeFileSync(evFile, JSON.stringify(has('no-sfx') ? [] : info.events));
+
+  // frames, in parallel
+  const step = Math.ceil(frames / WORKERS), segs = [];
+  const jobs = [];
+  for (let i = 0; i < WORKERS; i++) {
+    const a = i * step, b = Math.min(frames, (i + 1) * step); if (a >= b) break;
+    const f = path.join(OUT, `${name}_seg${i}.mp4`); segs.push(f); jobs.push(renderRange(browser, a, b, f, info.fps));
+  }
+  await Promise.all(jobs); await browser.close();
+  fs.writeFileSync(path.join(OUT, `${name}_segs.txt`), segs.map(s => `file '${s}'`).join('\n'));
+
+  // sound
+  const mix = path.join(OUT, `${name}_mix.wav`), mixM = path.join(OUT, `${name}_mix_music.wav`);
+  const py = ['tools/mix.py', '--events', evFile, '--total', String(info.total), '--out', mix];
+  if (info.voice) py.push('--voice', path.join(ROOT, info.voice));
+  const music = opt('music');
+  if (music) py.push('--music', path.resolve(music), '--music-start', opt('music-start', '0'), '--music-vol', opt('music-vol', '0.22'), '--out-music', mixM);
+  execFileSync('python3', py, { cwd: ROOT, stdio: 'inherit' });
+
+  const mux = (audio, out) => execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-i', audio,
+    '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',
+    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out], { stdio: 'inherit' });
+  const outClean = path.join(OUT, `${name}.mp4`); mux(mix, outClean); console.log('→', outClean);
+  if (music) { const outM = path.join(OUT, `${name}_with_music.mp4`); mux(mixM, outM); console.log('→', outM); }
+  for (const s of segs) fs.unlinkSync(s);
+  for (const f of [`${name}_segs.txt`, `${name}_mix.wav`, `${name}_mix_music.wav`]) { try { fs.unlinkSync(path.join(OUT, f)); } catch (e) {} }
+  console.log(`done in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+})();
