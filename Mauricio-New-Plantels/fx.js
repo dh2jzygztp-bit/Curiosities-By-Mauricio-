@@ -231,6 +231,8 @@ function grain(c, t, a = .05){ c.save(); c.globalAlpha = a; c.globalCompositeOpe
 
 // ---------------------------------------------------------------- icons
 // icon(c, name, x, y, s, t, o) — simple outlined props for bubbles, versus cards, charts...
+// extra icons registered by other files (sets.js): ICONS[name] = (c, t, o, F) => { ... }  drawn at the origin, ~200 px across
+const ICONS = {};
 function icon(c, name, x, y, s = 1, t = 0, o = {}){
   c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = OL; c.lineWidth = 9;
   const F = (col) => { c.fillStyle = col; c.fill(); c.stroke(); };
@@ -278,7 +280,7 @@ function icon(c, name, x, y, s = 1, t = 0, o = {}){
       text(c, o.month || 'OCT', 0, -74, 46, {color:'#FFFFFF'}); text(c, String(o.day ?? 27), 0, 34, 110, {color:OL}); for (const sx of [-1, 1]){ c.lineWidth = 12; c.beginPath(); c.moveTo(sx*55, -128); c.lineTo(sx*55, -92); c.stroke(); } break; }
     case 'ear': c.beginPath(); c.moveTo(20, -100); c.bezierCurveTo(120, -100, 110, 40, 40, 60); c.bezierCurveTo(10, 70, 20, 110, -20, 110); c.bezierCurveTo(-60, 110, -60, 60, -40, 40); c.bezierCurveTo(-90, 0, -60, -100, 20, -100); c.closePath(); F('#F2C4A0'); c.beginPath(); c.moveTo(0, -50); c.bezierCurveTo(60, -60, 60, 10, 20, 20); c.stroke(); break;
     case 'radio': c.beginPath(); c.roundRect(-120, -70, 240, 160, 20); F('#6B5B4B'); c.beginPath(); c.arc(-50, 10, 46, 0, TAU); F('#ADB5BD'); c.beginPath(); c.roundRect(20, -30, 80, 30, 6); F('#FFE14D'); c.lineWidth = 8; c.beginPath(); c.moveTo(80, -70); c.lineTo(120, -150); c.stroke(); if (o.dead){ c.strokeStyle = '#E03131'; c.lineWidth = 18; c.beginPath(); c.moveTo(-140, -110); c.lineTo(140, 120); c.stroke(); } break;
-    default: c.beginPath(); c.arc(0, 0, 90, 0, TAU); F('#ADB5BD'); text(c, String(name).slice(0, 2).toUpperCase(), 0, 6, 80, {color:OL});
+    default: if (ICONS[name]){ ICONS[name](c, t, o, F); break; } c.beginPath(); c.arc(0, 0, 90, 0, TAU); F('#ADB5BD'); text(c, String(name).slice(0, 2).toUpperCase(), 0, 6, 80, {color:OL});
   }
   c.restore();
 }
@@ -327,5 +329,5 @@ function drawCaptions(c, t, chunks, o = {}){
 
 window.FX = {W, H, TAU, OL, FONT, FONT_T, clamp, lerp, prog, ease, easeOut, easeIn, easeBack, elastic, pop, rng, kick, shakeXY, beatAt,
   rr, glow, text, fitSize, BG, bg, IMG, speedLines, burst, menacing, stamp, banner, bigWord, card, arrow, sparkles, vignette, halftoneFrame, grain, icon,
-  buildCaptions, drawCaptions};
+  buildCaptions, drawCaptions, ICONS};
 })();

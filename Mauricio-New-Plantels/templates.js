@@ -36,6 +36,29 @@ function camera(c, X, lt, o = {}){
   const z = (1 + (o.push ?? .06)*ease(lt/X.d))*(1 + .12*kick(lt, o.hits, .3));
   const sh = shakeXY(X.t, (o.shake || 0) + 24*kick(lt, o.hits, .45));
   c.translate(W/2 + sh[0], H/2 + sh[1]); c.scale(z, z); if (o.rot) c.rotate(o.rot); c.translate(-W/2, -H/2);
+  if (X.cam) camMove(c, X.cam, lt);
+}
+// camera keyframes for a shot: cam:[[time, zoom, x, y, rot, 'snap'?], ...]
+//   x, y = where the centre of the frame looks (offset from the middle, in frame pixels); zoom >= 1.
+//   Between keys the camera glides (eased); a key marked 'snap' cuts to the new angle with a small punch.
+function camState(K, lt){
+  const k = K.map(a => ({t:a[0], z:a[1] ?? 1, x:a[2] || 0, y:a[3] || 0, r:a[4] || 0, snap:a[5] === 'snap'}));
+  if (lt <= k[0].t) return {...k[0], punch:0};
+  for (let i = 1; i < k.length; i++){
+    if (lt < k[i].t){
+      if (k[i].snap) return {...k[i - 1], punch:0};
+      const u = ease(prog(lt, k[i - 1].t, k[i].t)); const a = k[i - 1], b = k[i];
+      return {z:lerp(a.z, b.z, u), x:lerp(a.x, b.x, u), y:lerp(a.y, b.y, u), r:lerp(a.r, b.r, u), punch:0};
+    }
+  }
+  const last = k[k.length - 1]; return {...last, punch:last.snap ? kick(lt, [last.t], .25) : 0};
+}
+function camMove(c, K, lt){
+  if (!K || !K.length) return;
+  let st = camState(K, lt);
+  for (const key of K) if (key[5] === 'snap' && lt >= key[0] && lt < key[0] + .25) st = {...st, punch:kick(lt, [key[0]], .25)};
+  const z = Math.max(1, st.z)*(1 + .06*st.punch);
+  c.translate(W/2, H/2); c.scale(z, z); if (st.r) c.rotate(st.r); c.translate(-W/2 - st.x, -H/2 - st.y);
 }
 function wrap(c, str, size, maxW, font = FONT, weight = 900){
   c.save(); c.font = `${weight} ${size}px ${font}`; const words = String(str).split(' '); const lines = []; let cur = '';
@@ -140,9 +163,9 @@ TPL.chart = {dur:3.6, draw(c, lt, s, X){
 TPL.map = {dur:3.6, draw(c, lt, s, X){
   camera(c, X, lt, {push:s.push ?? .08, hits:s.hits});
   bg(c, X.t, s.bg || {type:'solid', color:'#4DA3E0'});
-  c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 5; for (let y = -200; y < H + 200; y += 90){ c.beginPath(); for (let x = -100; x < W + 100; x += 30) c.lineTo(x, y + Math.sin(x*.02 + y + X.t)*6); c.stroke(); }
+  if (s.waves !== false){ c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 5; } if (s.waves !== false) for (let y = -200; y < H + 200; y += 90){ c.beginPath(); for (let x = -100; x < W + 100; x += 30) c.lineTo(x, y + Math.sin(x*.02 + y + X.t)*6); c.stroke(); }
   if (s.img) img(c, s.img, 540, 760, 1000, 1100, lt, X.d);
-  else {
+  else if (s.lands !== false){
     const r = rng(s.seed || 4); const lands = s.lands || [[560, 720, 420], [180, 260, 150], [900, 1250, 170]];
     for (const [lx, ly, lr] of lands){
       const pts = []; const m = 28; for (let i = 0; i < m; i++){ const a = i/m*TAU; const rr2 = lr*(.75 + r()*.4); pts.push([lx + Math.cos(a)*rr2, ly + Math.sin(a)*rr2*1.1]); }
@@ -154,7 +177,7 @@ TPL.map = {dur:3.6, draw(c, lt, s, X){
   }
   if (s.region){ const [rx, ry, rr2] = s.region; const k = easeOut(prog(lt, .2, .6)); c.save(); c.globalAlpha = .55*k; c.fillStyle = s.regionColor || '#E03131'; c.beginPath(); c.arc(rx, ry, rr2*k, 0, TAU); c.fill(); c.restore(); c.save(); c.setLineDash([24, 16]); c.lineDashOffset = -X.t*40; c.strokeStyle = s.regionColor || '#E03131'; c.lineWidth = 9; c.beginPath(); c.arc(rx, ry, rr2*k, 0, TAU); c.stroke(); c.restore(); }
   if (s.route){ const k = ease(prog(lt, s.routeAt ?? .6, (s.routeAt ?? .6) + (s.routeDur ?? 1.4))); arrow(c, s.route, k, {color:s.routeColor || '#E03131', width:22});
-    if (s.traveler && k > 0){ const P = s.route; const seg = (P.length - 1)*k, i = Math.min(P.length - 2, Math.floor(seg)), u = seg - i; const x = lerp(P[i][0], P[i + 1][0], u), y = lerp(P[i][1], P[i + 1][1], u); icon(c, s.traveler, x, y - 40, .55, X.t); } }
+    if (s.traveler && k > 0){ const P = s.route; const seg = (P.length - 1)*k, i = Math.min(P.length - 2, Math.floor(seg)), u = seg - i; const x = lerp(P[i][0], P[i + 1][0], u), y = lerp(P[i][1], P[i + 1][1], u); icon(c, s.traveler, x, y - 40, s.travelerScale ?? .55, X.t, s.travelerOpt || {}); } }
   (s.pins || []).forEach(([x, y, label, col], i) => {
     const t0 = (s.pinAt ?? .3) + i*.3, k = pop(lt, t0, .25); if (k <= 0) return;
     c.save(); c.translate(x, y - (1 - clamp(k))*200); c.scale(k, k);
@@ -308,11 +331,13 @@ TPL.outro = {dur:3.4, draw(c, lt, s, X){
 // ---------------------------------------------------------------- story scenes
 // Mauricio as a small narrator badge in the corner (used by `scene`)
 function narrator(c, lt, s, X){
-  const x = s.narrX ?? 150, y = s.narrY ?? 1500, r = 112, k = pop(lt, 0, .2);
+  const x = s.narrX ?? 150, y = s.narrY ?? 1500, r = s.narrR ?? 112, k = pop(lt, 0, .2);
   c.save(); c.translate(x, y); c.scale(k, k);
   c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 26; c.fillStyle = '#F2EEE6'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); c.shadowBlur = 0;
   c.save(); c.beginPath(); c.arc(0, 0, r - 5, 0, TAU); c.clip(); c.fillStyle = s.narrBg || '#7BD3F7'; c.fillRect(-r, -r, 2*r, 2*r);
-  MAU.mauBust(c, 0, -2, .62, {t:X.t, expr:s.narr || 'talk', talk:X.talk(lt), blink:X.blink(lt), pose:'idle'});
+  let ne = s.narr || 'talk', since = 9; if (s.narrBeats) for (const [bt, be] of s.narrBeats) if (lt >= bt){ ne = be; since = lt - bt; }
+  const bump = 1 - clamp(since/.14);
+  MAU.mauBust(c, 0, -2 - bump*10, .62, {t:X.t, expr:ne, talk:X.talk(lt), blink:X.blink(lt), pose:'idle', tilt:Math.sin(X.t*2.3)*.06, shake:['shock', 'scream'].includes(ne) ? .6 : 0});
   c.restore();
   c.lineWidth = 10; c.strokeStyle = OL; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke();
   c.lineWidth = 4; c.strokeStyle = '#A3E635'; c.beginPath(); c.arc(0, 0, r - 9, 0, TAU); c.stroke();
@@ -327,9 +352,41 @@ function prop(c, p, lt, X){
   c.rotate((p.rot || 0) + (p.wobble ? Math.sin(X.t*9)*p.wobble : 0)); const sc = k*(p.s || 1); c.scale(p.flip ? -sc : sc, sc);
   if (p.glow) glow(c, 0, 0, 300, p.glow);
   if (p.circle){ c.fillStyle = p.circle === true ? '#FFFFFF' : p.circle; c.strokeStyle = OL; c.lineWidth = 10; c.beginPath(); c.arc(0, 0, 150, 0, TAU); c.fill(); c.stroke(); }
-  if (p.text) text(c, p.text, 0, 0, p.size || 90, {font:p.font === 'title' ? FONT_T : FONT, weight:p.font === 'title' ? 400 : 900, color:p.color || '#FFFFFF', stroke:OL, strokeW:(p.size || 90)*.18});
+  if (p.write) writeOn(c, p, lt, X);
+  else if (p.text) text(c, p.text, 0, 0, p.size || 90, {font:p.font === 'title' ? FONT_T : FONT, weight:p.font === 'title' ? 400 : 900, color:p.color || '#FFFFFF', stroke:OL, strokeW:(p.size || 90)*.18});
   else icon(c, p.icon, 0, 0, 1, X.t, p.opt || {});
   c.restore();
+}
+// write-on text: {write:'MENE', at, dur, size, color, glow, hand:true}. Letters appear one by one, a glowing
+// hand (no arm) writes them; already written letters keep glowing like hot metal.
+function writeOn(c, p, lt, X){
+  const str = p.write, size = p.size || 150, t0 = p.writeAt ?? p.at ?? 0, d = p.dur ?? .9;
+  const k = clamp((lt - t0)/d); const n = str.length;
+  c.save(); c.font = `400 ${size}px ${FONT_T}`; c.textBaseline = 'middle'; c.textAlign = 'left'; if (p.ls) c.letterSpacing = p.ls + 'px';
+  const full = c.measureText(str).width; let x0 = -full/2;
+  const shown = k*n, col = p.color || '#FFB347';
+  let penX = x0, penY = 0;
+  for (let i = 0; i < n; i++){
+    const ch = str[i], w = c.measureText(ch).width; const kk = clamp(shown - i);
+    if (kk > 0){
+      const fresh = 1 - clamp((lt - t0 - (i + 1)*d/n)/1.2);
+      c.save(); c.translate(x0 + w/2, 0); c.rotate(((i*37) % 7 - 3)*.012);
+      c.beginPath(); c.rect(-w/2 - 10, -size, (w + 20)*kk, size*2); c.clip();
+      glow(c, 0, 0, size*.9, `rgba(255,170,60,${.28 + .3*fresh + .08*Math.sin(X.t*9 + i)})`);
+      c.lineJoin = 'round'; c.lineWidth = size*.2; c.strokeStyle = 'rgba(60,20,0,.85)'; c.strokeText(ch, -w/2, 0);
+      c.fillStyle = col; c.fillText(ch, -w/2, 0);
+      c.fillStyle = `rgba(255,250,220,${.5*fresh + .2})`; c.fillText(ch, -w/2 + size*.02, -size*.03);
+      c.restore();
+      if (kk < 1){ penX = x0 + w*kk; penY = -size*.25 + Math.sin(kk*TAU*2)*size*.18; }
+      else { penX = x0 + w; penY = size*.1; }
+    }
+    x0 += w;
+  }
+  c.restore();
+  if (p.hand !== false && lt > t0 - .4 && lt < t0 + d + (p.handStay ?? .6)){
+    const hk = Math.min(easeOut(prog(lt, t0 - .4, t0)), 1 - easeOut(prog(lt, t0 + d + (p.handStay ?? .6) - .35, t0 + d + (p.handStay ?? .6))));
+    FX.icon(c, 'ghosthand', penX + 20, penY - 10 + (1 - hk)*-120, (p.handScale ?? 1.25)*(.85 + .15*hk), X.t, {alpha:hk, writing:k > 0 && k < 1});
+  }
 }
 function actor(c, ch, lt, X, i){
   const k = ch.at != null ? pop(lt, ch.at, .25) : 1; if (k <= 0) return;
@@ -349,8 +406,11 @@ function actor(c, ch, lt, X, i){
   const shake = ch.shake ? Math.sin(X.t*70 + i)*ch.shake : 0;
   c.save(); if (ch.dim) c.filter = 'brightness(.45) saturate(.5)';
   c.translate(x + shake, y); c.scale(k, k); c.translate(-x - shake, -y);
-  if (isMau) MAU.mauFull(c, x + shake, y, sc, {t:X.t, expr, talk, blink, armL, armR, flip:ch.flip, tilt:ch.tilt, hop:ch.hop, noShadow:ch.noShadow});
-  else CAST.toon(c, ch.who, x + shake, y, sc, {expr, talk, blink, armL, armR, flip:ch.flip, tilt:(ch.tilt || 0) + Math.sin(X.t*2 + i)*.02, sweat:ch.sweat ? X.t : 0, medal:ch.medal, noShadow:ch.noShadow, look:ch.look, headY:ch.shout ? -talk*6 : 0});
+  if (isMau) MAU.mauFull(c, x + shake, y, sc, {t:X.t, expr, talk, blink, armL, armR, flip:ch.flip, tilt:(ch.tilt || 0) + Math.sin(X.t*2.2)*.04, hop:ch.hop, noShadow:ch.noShadow, pointer:ch.pointer, book:ch.book, look:ch.look, walk:ch.to && lt > (ch.moveAt ?? 0) && lt < (ch.moveAt ?? 0) + (ch.moveDur ?? 1) ? X.t*11 : 0});
+  else { const moving = ch.to && lt > (ch.moveAt ?? 0) && lt < (ch.moveAt ?? 0) + (ch.moveDur ?? 1);
+    const sway = ch.sway ? Math.sin(X.t*(ch.swaySpeed || 2.4) + i*1.7)*ch.sway : 0;
+    CAST.toon(c, ch.who, x + shake, y, sc, {expr, talk, blink, armL, armR, flip:ch.flip, tilt:(ch.tilt || 0) + Math.sin(X.t*2 + i)*.02 + sway, sweat:ch.sweat ? X.t : 0, medal:ch.medal, noShadow:ch.noShadow, look:ch.look,
+      headY:(ch.shout ? -talk*6 : 0) + (ch.bob ? -Math.abs(Math.sin(X.t*(ch.bobSpeed || 5) + i))*ch.bob : 0), hold:ch.hold, holdL:ch.holdL, holdS:ch.holdS, holdRot:ch.holdRot, armsFront:ch.armsFront, knock:ch.knock ? X.t : 0, walk:moving || ch.walking ? X.t*11 : 0, lean:ch.lean, t:X.t}); }
   c.restore();
   if (ch.badge){ const kb = pop(lt, ch.badge.at ?? .5, .22); if (kb > 0){ c.save(); c.translate(x, y - 700*sc + Math.sin(X.t*4 + i)*8); c.scale(kb*sc*.55, kb*sc*.55); icon(c, ch.badge.icon, 0, 0, 1, X.t, ch.badge.opt || {}); c.restore(); } }
   if (ch.label){ const kl = clamp((lt - (ch.labelAt ?? .3))*4); if (kl > 0){ c.save(); c.globalAlpha = kl; c.font = `900 40px ${FONT}`; const w = c.measureText(ch.label).width + 36; c.fillStyle = OL; rr(c, x - w/2, y + 24, w, 56, 28); c.fill(); text(c, ch.label, x, y + 52, 40, {color:'#FFFFFF'}); c.restore(); } }
@@ -369,10 +429,16 @@ TPL.scene = {dur:3, draw(c, lt, s, X){
   (s.cast || []).forEach((ch, i) => actor(c, ch, lt, X, i));
   props.filter(p => !p.back).forEach(p => prop(c, p, lt, X));
   if (s.tint){ c.fillStyle = s.tint; c.fillRect(-400, -400, W + 800, H + 800); }
+  (s.fg || []).forEach(p => prop(c, p, lt, X));
+  if (s.flash){ const f = kick(lt, s.flash, .35); if (f > 0){ c.fillStyle = `rgba(255,236,200,${f*.7})`; c.fillRect(-400, -400, W + 800, H + 800); } }
+  // name banner, big word and stamp: on screen (they stay put while the camera moves) when the shot has
+  // camera keys or hud:true; otherwise inside the scene, as before
+  const hud = s.hud ?? !!s.cam;
+  if (hud) c.restore();
   if (s.name) banner(c, s.name, 540, s.nameY ?? 300, prog(lt, s.nameAt ?? .15, (s.nameAt ?? .15) + .3), {size:s.nameSize || 104, from:-1, edge:s.nameEdge || '#E03131'});
   if (s.word) bigWord(c, s.word, W/2, s.wordY ?? 300, pop(lt, s.wordAt ?? .1, .22), {t:X.t, color:s.wordColor, wobble:s.wobble});
   if (s.stamp) stamp(c, s.stamp, s.stampX ?? 540, s.stampY ?? 820, prog(lt, s.stampAt ?? .4, (s.stampAt ?? .4) + .2), {size:s.stampSize || 170, color:s.stampColor || '#E03131'});
-  c.restore();
+  if (!hud) c.restore();
   if (s.narrator !== false) narrator(c, lt, s, X);
 }};
 

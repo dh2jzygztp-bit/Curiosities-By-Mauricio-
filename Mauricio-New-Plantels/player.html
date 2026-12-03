@@ -21,6 +21,7 @@ body.preview #hud{display:block}
 <script src="mauricio.js"></script>
 <script src="cast.js"></script>
 <script src="fx.js"></script>
+<script src="sets.js"></script>
 <script src="templates.js"></script>
 <script>
 'use strict';
@@ -64,7 +65,7 @@ function drawShot(c, sh, t){
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.clearRect(0, 0, W, H);
   const lt = t - sh.s;
   if ((sh.in || 'cut') === 'cut' && sh.i > 0 && lt >= 0 && lt < .16){ const z = 1 + .05*(1 - easeOut(lt/.16)); c.translate(W/2, H/2); c.scale(z, z); c.translate(-W/2, -H/2); }
-  const X = {t, d:sh.d, talk:l => talkAt(sh.s + l), blink:l => blinkAt(sh.s + l + sh.i*.9)};
+  const X = {t, d:sh.d, talk:l => talkAt(sh.s + l), blink:l => blinkAt(sh.s + l + sh.i*.9), cam:sh.cam};
   sh.tpl.draw(c, lt, sh, X);
   c.restore();
 }
@@ -82,15 +83,18 @@ function composite(t){
   const a = bufA.getContext('2d'), b = bufB.getContext('2d');
   drawShot(a, A, t); drawShot(b, B, t);
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  const put = (src, o = {}) => { ctx.save(); ctx.globalAlpha = o.alpha ?? 1; if (o.blur) ctx.filter = `blur(${o.blur}px)`; ctx.translate(W/2 + (o.x || 0), H/2 + (o.y || 0)); if (o.r) ctx.rotate(o.r); const z = o.z ?? 1; ctx.scale(z, z); ctx.drawImage(src, -W/2, -H/2); ctx.restore(); };
+  const NB = !!CFG.noBlur;
+  const put = (src, o = {}) => { if (NB && o.ghost) return; ctx.save(); ctx.globalAlpha = o.alpha ?? 1; if (o.blur && !NB) ctx.filter = `blur(${o.blur}px)`; ctx.translate(W/2 + (o.x || 0), H/2 + (o.y || 0)); if (o.r) ctx.rotate(o.r); const z = o.z ?? 1; ctx.scale(z, z); ctx.drawImage(src, -W/2, -H/2); ctx.restore(); };
   const ek = ease(k);
   switch (kind){
     case 'flash': put(k < .5 ? bufA : bufB); { const f = 1 - Math.abs(k - .5)*2; ctx.fillStyle = `rgba(255,255,255,${f*.95})`; ctx.fillRect(0, 0, W, H); } break;
-    case 'whip': { const bl = Math.sin(k*Math.PI)*38; put(bufA, {x:-ek*W*1.15, blur:bl}); put(bufB, {x:(1 - ek)*W*1.15, blur:bl}); break; }
+    case 'whip': { const bl = Math.sin(k*Math.PI)*38; put(bufA, {x:-ek*W*1.15, blur:bl}); put(bufB, {x:(1 - ek)*W*1.15, blur:bl});
+      if (NB){ const a = Math.sin(k*Math.PI); ctx.save(); ctx.fillStyle = `rgba(255,255,255,${.55*a})`; const r = FX.rng(Math.floor(k*20) + 7); for (let j = 0; j < 26; j++){ const y = r()*H, h = 4 + r()*16, x = r()*W - 300; ctx.fillRect(x, y, 300 + r()*700, h); } ctx.restore(); }
+      break; }
     case 'slide': put(bufA, {y:-ek*H}); put(bufB, {y:(1 - ek)*H}); break;
     case 'blur': put(bufA, {blur:ek*40, alpha:1 - ek}); put(bufB, {blur:(1 - ek)*40, alpha:ek}); break;
-    case 'zoom': if (k < .5){ const u = easeIn(k*2); for (let g = 0; g < 4; g++) put(bufA, {z:1 + u*(2 + g*.35), alpha:g ? .3 : 1, blur:u*16}); } else { const u = 1 - easeOut((k - .5)*2); for (let g = 0; g < 3; g++) put(bufB, {z:1 + u*(1.2 + g*.3), alpha:g ? .3 : 1, blur:u*16}); } { const f = 1 - Math.abs(k - .5)*2; ctx.fillStyle = `rgba(255,255,255,${f*.6})`; ctx.fillRect(0, 0, W, H); } break;
-    case 'swirl': if (k < .5){ const u = easeIn(k*2); for (let g = 3; g >= 0; g--) put(bufA, {r:u*(2.4 - g*.35), z:1 + u*.9, alpha:g ? .28 : 1, blur:u*10}); } else { const u = 1 - easeOut((k - .5)*2); for (let g = 3; g >= 0; g--) put(bufB, {r:-u*(2.4 - g*.35), z:1 + u*.9, alpha:g ? .28 : 1, blur:u*10}); } break;
+    case 'zoom': if (k < .5){ const u = easeIn(k*2); for (let g = 0; g < 4; g++) put(bufA, {z:1 + u*(2 + g*.35), alpha:g ? .3 : 1, blur:u*16, ghost:g > 0}); } else { const u = 1 - easeOut((k - .5)*2); for (let g = 0; g < 3; g++) put(bufB, {z:1 + u*(1.2 + g*.3), alpha:g ? .3 : 1, blur:u*16, ghost:g > 0}); } { const f = 1 - Math.abs(k - .5)*2; ctx.fillStyle = `rgba(255,255,255,${f*.6})`; ctx.fillRect(0, 0, W, H); } break;
+    case 'swirl': if (k < .5){ const u = easeIn(k*2); for (let g = 3; g >= 0; g--) put(bufA, {r:u*(2.4 - g*.35), z:1 + u*.9, alpha:g ? .28 : 1, blur:u*10, ghost:g > 0}); } else { const u = 1 - easeOut((k - .5)*2); for (let g = 3; g >= 0; g--) put(bufB, {r:-u*(2.4 - g*.35), z:1 + u*.9, alpha:g ? .28 : 1, blur:u*10, ghost:g > 0}); } break;
     case 'iris': put(bufA); ctx.save(); ctx.beginPath(); ctx.arc(W/2, H*.45, ek*1250, 0, Math.PI*2); ctx.clip(); put(bufB); ctx.restore(); ctx.save(); ctx.lineWidth = 16; ctx.strokeStyle = '#17120F'; ctx.beginPath(); ctx.arc(W/2, H*.45, ek*1250, 0, Math.PI*2); ctx.stroke(); ctx.restore(); break;
     default: put(t < B.s ? bufA : bufB);
   }
@@ -132,6 +136,7 @@ function sfxEvents(){
       (s.props || []).forEach(p => { if (p.at != null) add(T + p.at, p.sfx || 'pop', .8); if (p.to && p.sfx2) add(T + (p.moveAt ?? p.at ?? 0), p.sfx2, .8); });
       (s.cast || []).forEach(ch => { if (ch.badge) add(T + (ch.badge.at ?? .5), ch.badge.sfx || 'pop'); if (ch.at != null) add(T + ch.at, 'pop', .6); }); }
   });
+  (CFG.sfx || []).forEach(([t, kind, gain, dur]) => { if (t >= 0 && t < TOTAL) ev.push([+(+t).toFixed(3), kind, gain ?? 1, ...(dur ? [dur] : [])]); });
   return ev.sort((a, b) => a[0] - b[0]);
 }
 

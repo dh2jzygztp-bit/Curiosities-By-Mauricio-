@@ -118,14 +118,9 @@ Cada fila es un plano de `video.js`. Los tiempos son aproximados: los exactos sa
 
 **Sonido** (la plantilla ya pone *whoosh*, *pop* e impacto en cada `in` y cada `hits`): murmullo de banquete y una lira suave en los planos 6–7, cortados en seco en el plano 8 para que el silencio asuste, raspado sobre yeso cuando escribe la mano, un dron grave en los planos 8–13 y un "ding" brillante con el sello REAL!. Sin música en el MP4, como dice la plantilla: añádela luego en la app.
 
-### Piezas nuevas que hay que añadir al kit antes de renderizar
+### Piezas nuevas del kit
 
-El kit todavía no tiene personajes ni iconos bíblicos. Esto es lo que falta, todo en el mismo estilo (contorno negro y colores planos):
-
-- **`cast.js`:** `belshazzar` (túnica morada y dorada, corona, barba negra), `daniel` (anciano de barba blanca con túnica y manto) y `guest` (invitado con túnica simple, para el fondo).
-- **Iconos en `fx.js`:** `hand` (mano pálida que flota, sin brazo, con brillo), `cup` (copa de oro), `scales` (balanza) y `cylinder` (cilindro de barro con escritura cuneiforme).
-- **`scene`:** una opción `write` para que un texto aparezca letra a letra, como escrito a mano.
-- **Opcional:** el fondo `palace`, de ladrillo azul vidriado con leones como la Puerta de Ishtar, para los planos 6–7.
+Ya están hechas: el reparto bíblico en `cast.js` (tipo `robe`: belshazzar, nabonidus, daniel, nobles, damas, magos, persas y el explorador de 1854), los fondos e iconos de `sets.js` (palacio, pared de yeso, Babilonia de noche, desierto de Ur, mapa de Oriente Medio, mano fantasma, copa, balanza, cilindro, podio…), la escritura letra a letra (`write`) y los movimientos de cámara (`cam`). El video final usa 32 planos en vez de 22: el plan exacto, sincronizado palabra por palabra con la voz, está en `make_video.py`.
 
 ---
 
@@ -148,7 +143,6 @@ Referencias:
 
 ---
 
-## Siguiente paso
+## Estado
 
-1. Genera la voz en ElevenLabs con el bloque en inglés y guárdala aquí como `voice.mp3`.
-2. Con la voz, se hace `video.js` con estos 22 planos y las piezas nuevas, se sincronizan los tiempos con `tools/voice.py` y se renderiza a `out/hand-on-the-wall.mp4` (ver `../Mauricio-New-Plantels/README.md`).
+Terminado: `out/hand-on-the-wall.mp4` (69 s, voz + efectos, sin música). Ver `README.md`.

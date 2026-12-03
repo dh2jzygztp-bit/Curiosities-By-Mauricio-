@@ -1,0 +1,5 @@
+out/*_events.json
+out/*_seg*.mp4
+out/*_segs.txt
+out/*_mix*.wav
+__pycache__/
