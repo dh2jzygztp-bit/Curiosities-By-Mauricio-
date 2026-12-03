@@ -334,7 +334,7 @@ function S18(c, lt, t){ // by morning, over 100 boxes were empty
     qToon([-1.2, 0, z - 6.0], 'genius', {expr:'wow', armR:'fwd', armL:'hips', hold:holdGem, blink:blinkAt(t + 2)}, 1.75);
     for (let i = 0; i < 14; i++){ const u = ((papers*3 + i*.137) % 1); const p = [-4.8 + (i%3)*.2, 2.6 - u*2.6, z - 1 - i*.4]; qBB(p, c=>{ c.rotate(u*6 + i); c.fillStyle = '#F4F1E8'; c.strokeStyle = '#777'; c.lineWidth = 2; c.fillRect(-18, -12, 36, 24); c.strokeRect(-18, -12, 36, 24); }); }
   }});
-  counterTxt(c, Math.round(money(t, 44.42, 45.9, 100)), 540, 300, 160, '#FFD43B', {post:'+'});
+  if (t > 44.4) counterTxt(c, Math.round(money(t, 44.42, 45.9, 100)), 540, 300, 160, '#FFD43B', {post:'+', scale:easeBack(prog(t, 44.4, 44.6))});
   title(c, 'BOXES', 540, 96, 45.12, t); stamp(c, 'EMPTY', 540, 580, 110, 45.88, t);
 }
 function S19(c, lt, t){ // diamonds, gold, jewels... over 100 million dollars
@@ -349,7 +349,7 @@ function S19(c, lt, t){ // diamonds, gold, jewels... over 100 million dollars
   title(c, 'DIAMONDS', 230, 92, 46.94, t, {col:'#7FE3FF', x:-230, until:48.7});
   title(c, 'GOLD', 230, 92, 47.58, t, {col:'#FFD43B', x:150, until:48.7});
   title(c, 'JEWELS', 340, 92, 48.02, t, {col:'#FF8AC2', until:48.7});
-  if (t > 48.7) counterTxt(c, money(t, 48.9, 50.1, 100000000), 540, 300, 118, '#7CFC9A', {pre:'$', scale:1 + flashA(t, [50.1], .3, .25)});
+  if (t > 48.9) counterTxt(c, money(t, 48.9, 50.1, 100000000), 540, 300, 118, '#7CFC9A', {pre:'$', scale:easeBack(prog(t, 48.9, 49.1)) + flashA(t, [50.1], .3, .25)});
   if (t > 50.0) title(c, 'STOLEN', 540, 90, 50.1, t);
 }
 function carZ(t){ return -(t - 50.6)*18; }
