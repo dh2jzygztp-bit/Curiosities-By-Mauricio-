@@ -1,6 +1,8 @@
 # The Thieves Who Beat 10 Layers of Security… and Lost to a Sandwich
 
-YouTube Short (1080×1920, 30 fps, ~73 s) about the 2003 Antwerp Diamond Centre heist. Mauricio narrates.
+YouTube Short (1080×1920, 30 fps, ~73 s) about the 2003 Antwerp Diamond Centre heist. Mauricio narrates
+*from inside the story*, as in the Wilhelm Gustloff short: he walks, points, reacts and talks with lip sync in every shot
+(on the street, in the vault, inside the getaway car and in the forest), not in a corner badge.
 It uses 2D toon characters inside 3D sets, with no blur anywhere. The pacing follows the reels from
 @RicksClips3000:
 - a hook with sound and image in the first 3 seconds;
@@ -22,7 +24,7 @@ It uses 2D toon characters inside 3D sets, with no blur anywhere. The pacing fol
 | `rooms.js` | Lobby, office, vault antechamber (round door, sensors, lasers), vault with safe-deposit boxes, prison cell |
 | `outdoor.js` | E19 motorway at dawn, and the forest with the trash bags |
 | `scenes2d.js` | 2D inserts: sandwich macro (hook and evidence), building cross-section, close-up wink, calendar |
-| `index.html` | The 28 shots, the timeline, Mauricio's badge, captions and titles. `window.renderAt(t)` is deterministic. |
+| `index.html` | The 28 shots, the timeline, Mauricio inside every scene (`mau()`), captions and titles. `window.renderAt(t)` is deterministic. |
 | `tools/env.py` | Builds `voice_env.js` (lip sync) and `caps.js` (captions) from `voice.mp3` and `tools/words.json` |
 | `tools/sfx.py` | Procedural sound design (numpy) mixed under the voice |
 | `tools/render.js`, `build.sh` | Parallel render and final mix (loudnorm −14 LUFS) |

@@ -67,7 +67,7 @@ function captions(c, t){
   let g = null; for (let i = 0; i < CAPS.length; i++){ const s = CAPS[i][0][0], nx = CAPS[i+1] ? CAPS[i+1][0][0] : 99; const e = Math.min(nx, CAPS[i][CAPS[i].length-1][1] + .5); if (t >= s - .03 && t < e){ g = CAPS[i]; break; } }
   if (!g) return;
   const words = []; for (const w of g){ if (w[2][0] === '-' && words.length) words[words.length-1][0] += capWord(w[2]); else words.push([capWord(w[2]), w[3]]); }
-  const size = 100, y = 1185; c.save(); c.font = `900 ${size}px ${FC}`; c.textBaseline = 'middle';
+  const size = 100, y = 1420; c.save(); c.font = `900 ${size}px ${FC}`; c.textBaseline = 'middle';
   const sp = c.measureText(' ').width, ws = words.map(w=>c.measureText(w[0]).width), tot = ws.reduce((a,b)=>a+b,0) + sp*(words.length-1);
   const fit = Math.min(1, 1000/tot);
   const pop = easeBack(prog(t, g[0][0], g[0][0]+.1)); c.translate(540, y); c.scale(lerp(.7,1,pop)*fit, lerp(.7,1,pop)*fit); c.translate(-540, -y);
@@ -93,6 +93,10 @@ function money(t, t0, t1, max){ const k = prog(t, t0, t1); return max*easeOut(k)
 const fmtSec = s => String(Math.floor(s)).padStart(2, '0');
 function sirenEdges(c, t, a){ if (a <= 0) return; const on = Math.floor(t*6) % 2; c.fillStyle = on ? `rgba(40,90,255,${.35*a})` : `rgba(255,30,30,${.35*a})`; c.fillRect(0, 0, 60, H); c.fillRect(W-60, 0, 60, H); c.fillRect(0, 0, W, 40); }
 
+// ---------- Mauricio inside the story ----------
+let CUR_T = 0;
+function mauPose(t, pose){ const k = venv(t); return Object.assign({expr:narrExpr(t), talk:k, blink:blinkAt(t), headY:-k*5, tilt:Math.sin(t*2.7)*.04*k}, pose || {}); }
+function mau(p, pose, h = 1.75, zb = 0){ qToon(p, 'mauricio', mauPose(CUR_T, pose), h, zb); }
 // ---------- pose helpers ----------
 function walkP(t, ph = 0, sp = 7){ const w = t*sp + ph; return {walk:w, armL:[.2+Math.sin(w)*.28, -.2], armR:[.2-Math.sin(w)*.28, -.2]}; }
 const P = (o, more)=>Object.assign({}, o, more);
@@ -147,6 +151,7 @@ function S01(c, lt, t){ // HOOK: push-in to the vault, 10 layers light up and ge
   drawAnteWorld(c, {t, fx:{heat:prog(t,.5,.8), radar:prog(t,.62,.9), mag:prog(t,.75,1), laser:prog(t,.88,1.1), seis:prog(t,1,1.2), cctv:prog(t,1.1,1.3)}, objs:c=>{
     qToon(GUARD_WALK(t, -3.2), 'guard1', P(walkP(t, 0, 6), {expr:'determined', flip:Math.cos(t*.35) < 0, blink:blinkAt(t)}), 1.8);
     qToon([3.4, 0, -2.6], 'guard2', {expr:'calm', armL:'hips', armR:'hips', blink:blinkAt(t+1.3)}, 1.75);
+    mau([-.85, 0, -1.6], {armR:'pointHi', pointer:true, armL:'hips', expr:t < 1.0 ? 'wow' : 'determined', look:[.3, -.7]});
   }});
   layerRow(c, t, 330, .52, .13, 1.32, .07);
   title(c, '10 LAYERS', 640, 150, .52, t, {col:'#FFD43B'});
@@ -154,17 +159,17 @@ function S01(c, lt, t){ // HOOK: push-in to the vault, 10 layers light up and ge
 function S02(c, lt, t){ // whoosh to the sandwich macro, camera spinning
   const sk = shake(t, [3.82], 30);
   c.save(); c.translate(sk.x, sk.y);
-  sandwichMacro(c, t, lt, {spin0:-.5, spinV:.22, z0:.9, zV:.1});
+  sandwichMacro(c, t, lt, {spin0:-.5, spinV:.22, z0:.9, zV:.1, mau:c=>toon(c, 'mauricio', -130, -200, .55, mauPose(t, t < 3.8 ? {expr:'wow', armR:'point', pointer:true, armL:'hips'} : {expr:'blown', armL:'whoa', armR:'whoa'}))});
   c.restore();
   // crunch: crumbs fly at the bite
   const b = prog(t, 3.82, 4.5); if (b > 0 && b < 1) for (let i = 0; i < 18; i++){ const a = i*.7, r = 80 + b*500*(.5 + (i%5)*.12); c.fillStyle = '#E8C27A'; c.strokeStyle = '#6A4A1A'; c.lineWidth = 3; c.beginPath(); c.arc(860 + Math.cos(a)*r, 900 + Math.sin(a)*r + b*b*400, 12 - i%4*2, 0, TAU); c.fill(); c.stroke(); }
-  stamp(c, 'CAUGHT', 540, 330, 150, 3.08, t, {rot:-.06});
-  title(c, 'BY A SANDWICH', 520, 96, 3.66, t, {col:'#FFD43B'});
+  stamp(c, 'CAUGHT', 540, 250, 150, 3.08, t, {rot:-.06});
+  title(c, 'BY A SANDWICH', 410, 96, 3.66, t, {col:'#FFD43B'});
 }
 function S03(c, lt, t){ // the biggest diamond heist: orbit a giant diamond in the vault
   const yaw = 1.57 + lt*.34, d = 4.4 - lt*.25;
   camOrbit([0, 1.55, -10.6], d, yaw, .1 + lt*.03, {roll:Math.sin(lt*.8)*.05});
-  drawVaultWorld(c, {t, open:.18, loot:.35, gem:{p:[0, 1.75, -10.6], r:.8, spin:t*1.3, tilt:.3, beam:1}});
+  drawVaultWorld(c, {t, open:.18, loot:.35, gem:{p:[0, 1.75, -10.6], r:.8, spin:t*1.3, tilt:.3, beam:1}, objs:c=>mau([1.05, 0, -9.7], {armL:'up', armR:'up', expr:t < 6.5 ? 'wow' : 'blown', look:[-.5, -.6]})});
   for (let i = 0; i < 6; i++){ const a = t*1.1 + i; const q = proj([Math.cos(a*.7 + i)*1.6, 1.75 + Math.sin(a)*1.0, -10.6 + Math.sin(a*.7 + i)*1.6]); if (q) sparkle(c, q.x, q.y, Math.max(0, Math.sin(t*4 + i*1.7))**3*40); }
   title(c, 'THE BIGGEST', 250, 90, 5.16, t);
   title(c, 'DIAMOND HEIST', 380, 128, 5.6, t, {col:'#7FE3FF'});
@@ -172,18 +177,18 @@ function S03(c, lt, t){ // the biggest diamond heist: orbit a giant diamond in t
 }
 function S04(c, lt, t){ // Antwerp 2003: crane down into the living street
   const k = easeIO(prog(lt, 0, 2.0));
-  camLook([lerp(-1, -2.6, k), lerp(46, 2.2, k), lerp(70, 20, k)], [lerp(0, 4, k), lerp(0, 3.4, k), lerp(-20, 0, k)], {roll:lerp(.18, 0, k)});
-  drawStreetWorld(c, {t});
+  camLook([lerp(-1, 2.2, k), lerp(46, 1.7, k), lerp(70, 21.6, k)], [lerp(0, 5, k), lerp(0, 2.5, k), lerp(-20, 6, k)], {roll:lerp(.18, 0, k)});
+  drawStreetWorld(c, {t, objs:c=>mau([4.9, .12, 17.4], {armR:'pointHi', pointer:true, armL:'hips', expr:t < 8.8 ? 'talk' : 'wow'})});
   title(c, 'ANTWERP, BELGIUM', 270, 88, 8.4, t);
   const a = prog(t, 8.45, 8.6); if (a > 0){ c.save(); c.translate(540, 380); c.scale(easeBack(a), easeBack(a)); for (const [i, col] of [[0, '#111'], [1, '#FDDA24'], [2, '#EF3340']]){ c.fillStyle = col; c.fillRect(-90 + i*60, -40, 60, 80); } c.strokeStyle = '#FFF'; c.lineWidth = 6; c.strokeRect(-90, -40, 180, 80); c.restore(); }
   stamp(c, '2003', 540, 600, 210, 8.88, t, {col:'#FFD43B', rot:-.05});
 }
 function S05(c, lt, t){ // cross-section of the building, dive to floor -2
   const k = easeIO(prog(lt, .15, 3.1)); const FH = 260;
-  const s = lerp(.62, 1.75, k), wy = lerp(-760, FH + 130, k), wx = lerp(0, -40, k);
-  buildingSection(c, t, lt, {s, x:-wx*s, y:960 - wy*s});
+  const s = lerp(.62, 1.75, k), wy = lerp(-760, FH + 130, k), wx = lerp(0, 150, k);
+  buildingSection(c, t, lt, {s, x:-wx*s, y:960 - wy*s, lift:k, mau:(c, x, y)=>toon(c, 'mauricio', x, y, .32, mauPose(t, k < .92 ? {expr:k < .3 ? 'wow' : 'uhoh', armL:'whoa', armR:'whoa'} : {expr:'trust', armR:'point', pointer:true, armL:'hips', flip:true}))});
   // depth gauge
-  const g = prog(lt, .2, .5); if (g > 0){ c.save(); c.globalAlpha = g; c.fillStyle = '#12161C'; c.strokeStyle = '#FFF'; c.lineWidth = 6; rrect(c, 950, 560, 90, 760, 30); c.fill(); c.stroke(); const lv = lerp(0, 1, k); c.fillStyle = '#FFD43B'; rrect(c, 962, 572 + lv*600, 66, 136, 22); c.fill(); c.restore(); txt(c, k > .85 ? '-2' : k > .55 ? '-1' : '0', 995, 640 + lv*600, 54, {color:'#111', stroke:false, shadow:false}); }
+  const g = prog(lt, .2, .5); if (g > 0){ c.save(); c.globalAlpha = g; c.fillStyle = '#12161C'; c.strokeStyle = '#FFF'; c.lineWidth = 6; rrect(c, 40, 560, 90, 760, 30); c.fill(); c.stroke(); const lv = lerp(0, 1, k); c.fillStyle = '#FFD43B'; rrect(c, 52, 572 + lv*600, 66, 136, 22); c.fill(); c.restore(); txt(c, k > .85 ? '-2' : k > .55 ? '-1' : '0', 85, 640 + lv*600, 54, {color:'#111', stroke:false, shadow:false}); }
   title(c, '2 FLOORS', 260, 120, 10.44, t, {col:'#FFD43B', until:12.3});
   title(c, 'UNDERGROUND', 390, 96, 11.12, t, {until:12.3});
   title(c, 'THE SAFEST VAULT', 260, 100, 12.38, t);
@@ -194,6 +199,7 @@ function S06(c, lt, t){ // orbit the antechamber as each sensor switches on
   drawAnteWorld(c, {t, fx:{heat:easeOut(prog(t,14.44,14.7)), radar:easeOut(prog(t,15.56,15.8)), mag:easeOut(prog(t,16.36,16.6)), cctv:.6}, objs:c=>{
     qToon(GUARD_WALK(t, -2.2), 'guard1', P(walkP(t, 0, 6), {expr:'determined', flip:Math.cos(t*.35) < 0, blink:blinkAt(t)}), 1.8);
     qToon([3.6, 0, 1.2], 'guard2', {expr:'calm', armL:'hips', armR:'hips', blink:blinkAt(t+1.3)}, 1.75);
+    mau([-.9, 0, -2.9], {armR:'pointHi', pointer:true, armL:'hips', expr:t < 15.5 ? 'think' : 'wow', flip:t < 15.5});
   }});
   pin3(c, HEAT_S, 'HEAT SENSORS', 14.44, t, '#FF6B4A', 54);
   if (t > 15.5) pin3(c, RADAR_S, 'RADAR', 15.56, t, '#39FF88', 60);
@@ -202,8 +208,11 @@ function S06(c, lt, t){ // orbit the antechamber as each sensor switches on
 }
 function S07(c, lt, t){ // macro on the dial; 100,000,000 combinations
   const dc = [-.78, 2.2, -5.6];
-  camLook([dc[0] + lerp(.55, .15, lt/3.4), dc[1] + lerp(.25, .02, lt/3.4), dc[2] + lerp(1.6, .95, easeOut(lt/3.4))], dc, {roll:lerp(-.22, .12, lt/3.4)});
-  drawAnteWorld(c, {t, dial:t*1.7 + Math.sin(t*5)*.4, needle:Math.sin(t*3)*.5});
+  const e = lt/3.4;
+  camLook([lerp(1.5, .7, e), lerp(1.5, 1.85, e), lerp(-2.0, -3.0, easeOut(e))], [-.45, 1.75, -5.6], {roll:lerp(-.15, .08, e)});
+  drawAnteWorld(c, {t, dial:t*1.7 + Math.sin(t*5)*.4, needle:Math.sin(t*3)*.5, objs:c=>{
+    mau([.05, 0, -4.95], {armR:[2.35, -.2], armL:'hips', flip:true, expr:t < 19.2 ? 'think' : 'uhoh', sweat:t > 19.2 ? 1 + (t - 19.2) : 0, look:[-.6, -.3]});
+  }});
   title(c, 'A LOCK WITH', 250, 84, 17.66, t);
   const n = money(t, 18.32, 19.4, 100000000); if (t > 18.3) counterTxt(c, n, 540, 400, 130, '#FFD43B', {scale:1 + flashA(t, [19.4], .3, .25)});
   title(c, 'COMBINATIONS', 540, 96, 19.34, t, {col:'#FF6B4A'});
@@ -212,6 +221,7 @@ function S08(c, lt, t){ // So how do you get in? Low angle, tiny man vs giant do
   camLook([1.7 - lt*.3, .3, 1.6 - lt*.5], [0, 2.4, -6], {roll:.06 + lt*.02});
   drawAnteWorld(c, {t, objs:c=>{
     qToon([.5, 0, -4.7], 'leo', {expr:'think', armR:'chin', armL:'hips', look:[-.2, -.9], blink:blinkAt(t)}, 1.8);
+    mau([-.75, 0, -4.4], {armL:'shrug', armR:'shrug', expr:t < 21.5 ? 'huh' : 'think', look:[.3, -.5]});
   }});
   qmark(c, 700, 420, 190, 20.74, t); qmark(c, 380, 560, 130, 21.5, t, '#FFFFFF'); qmark(c, 820, 700, 110, 21.9, t, '#FF6B4A');
   title(c, 'HOW DO YOU', 230, 100, 21.12, t); title(c, 'GET IN?', 350, 130, 21.74, t, {col:'#FFD43B'});
@@ -224,6 +234,7 @@ function S09(c, lt, t){ // rent an office upstairs... and wait
   drawOfficeWorld(c, {t, clock:t*.06 + (t > 24.6 ? (t - 24.6)*9 : 0), cal:{month:'JAN', year:'2001'}, objs:c=>{
     officeChair(c);
     qToon([0, 0, -1.75], 'leo', {expr:t < 24.6 ? 'trust' : 'calm', armL:'hips', armR:t < 23.9 ? 'wave' : 'chin', look:t < 24.6 ? [0, 0] : [.6, -.6], blink:blinkAt(t), tilt:t > 24.6 ? Math.sin(t*2)*.04 : 0}, 1.75, .3);
+    mau([-1.35, 0, .15], {armR:t < 23.4 ? 'explain' : t < 24.6 ? 'pointHi' : 'shrug', pointer:t >= 23.4 && t < 24.6, armL:t < 24.6 ? 'hips' : 'shrug', expr:t < 24.6 ? 'trust' : 'calm'});
   }});
   title(c, 'RENT AN OFFICE', 250, 104, 22.82, t);
   title(c, 'UPSTAIRS ↑', 380, 84, 23.42, t, {col:'#FFD43B'});
@@ -237,6 +248,7 @@ function S10(c, lt, t){ // for two years: calendar pages flying, day/night flick
   drawOfficeWorld(c, {t, clock:t*4, cal:{month:MONTHS[mi%12], year:String(2001 + Math.floor(mi/12))}, objs:c=>{
     officeChair(c);
     qToon([0, 0, -1.75], 'leo', {expr:'calm', armL:'hips', armR:'chin', look:[.3, -.4], blink:blinkAt(t), tilt:Math.sin(t*1.3)*.05}, 1.75, .3);
+    mau([.85, 0, .0], {armR:'chin', armL:'hips', expr:'calm', look:[-.6, -.2], tilt:Math.sin(t*3)*.06});
   }});
   const night = Math.sin(lt*22) > .3 ? .28 : 0; if (night){ c.fillStyle = `rgba(10,20,60,${night})`; c.fillRect(0, 0, W, H); }
   const pages = []; for (let i = 0; i < 16; i++) pages.push([MONTHS[i%12], String(2001 + Math.floor(i/12))]);
@@ -246,11 +258,12 @@ function S10(c, lt, t){ // for two years: calendar pages flying, day/night flick
 function S11(c, lt, t){ // the lobby: Notarbartolo plays diamond dealer, tips his hat to the guard
   const lz = -.6 - lt*2.0, gate = prog(lz, -4.2, -5.0);
   camLook([-3.6, 1.55, lz + 3.2], [-.4, 1.35, lz - 2.4], {roll:Math.sin(lt*.9)*.03});
-  drawLobbyWorld(c, {t, gate:{k:2, v:gate > 0 && gate < 1 ? 1 : (lz < -5 && lz > -6.2 ? 1 - prog(lz, -5.2, -6.2) : 0)}, objs:c=>{
+  drawLobbyWorld(c, {t, gate:{k:2, k2:1, v:gate > 0 && gate < 1 ? 1 : (lz < -5 && lz > -6.2 ? 1 - prog(lz, -5.2, -6.2) : 0)}, objs:c=>{
     const greet = t > 28.0 && t < 29.4;
     qToon([-1.0, 0, lz], 'leo', P(walkP(t, 0, 7), {expr:greet ? 'trust' : 'happy', holdL:holdCase, armL:[.25, -.35], armR:greet ? 'wave' : walkP(t,0,7).armR, blink:blinkAt(t)}), 1.8);
     qToon([.9, 0, -6.2], 'guard1', {expr:greet ? 'happy' : 'calm', armR:greet ? 'wave' : 'hips', armL:'hips', blink:blinkAt(t+.7)}, 1.8);
     qToon([1.8, 0, -7.2], 'guard2', {expr:'calm', armL:'hips', armR:'hips', blink:blinkAt(t+2)}, 1.75);
+    mau([-2.6, 0, lz + .55], P(walkP(t, 2, 7), {expr:t > 28.1 ? 'trust' : 'talk', armR:t > 28.1 ? 'hush' : walkP(t, 2, 7).armR}));
   }});
   title(c, 'LEONARDO', 230, 96, 26.74, t, {col:'#FFD43B'});
   title(c, 'NOTARBARTOLO', 350, 112, 27.12, t);
@@ -264,6 +277,7 @@ function S12(c, lt, t){ // he hides a tiny camera above the vault door
     const look = t < 30.5 ? [Math.sin(t*4)*.9, 0] : [0, -.9];
     qToon([.45, .05 + Math.max(0, Math.sin(lt*3))*.04, -5.05], 'leo', {expr:t < 31.6 ? 'uhoh' : 'trust', armR:t < 30.3 ? 'down' : 'up', armL:'hips', hold:!placed && t > 30.3 ? holdCam : null, look, blink:blinkAt(t)}, 1.8);
     qToon(GUARD_WALK(t, 2.6), 'guard2', P(walkP(t, 1, 6), {expr:'calm', flip:Math.cos(t*.35) < 0}), 1.75);
+    mau([1.75, 0, -3.7], placed ? {armR:'pointHi', pointer:true, armL:'hips', expr:'trust'} : {armR:'hush', armL:'hips', expr:'uhoh', look:[Math.sin(t*3) > 0 ? .9 : -.9, 0]});
   }});
   if (placed) pin3(c, [.3, VD.cy + VD.r + .5, -5.85], 'CAMERA', 31.62, t, '#FF6B4A', 60);
   title(c, 'A TINY', 230, 100, 30.76, t); title(c, 'CAMERA', 350, 130, 31.02, t, {col:'#FF6B4A'});
@@ -272,6 +286,7 @@ function S13(c, lt, t){ // CCTV view from the hidden camera: the guard dials the
   camLook([.3, 4.0, -5.45], [-.55, 1.2, -3.5], {zoom:.78});
   drawAnteWorld(c, {t, dial:Math.floor(t*4)*.6, objs:c=>{
     qToon([-.85, 0, -4.55], 'guard1', {expr:'calm', armR:'fwd', armL:'down', look:[0, -.5], blink:blinkAt(t)}, 1.8);
+    mau([.9, 0, -4.0], {armR:'wave', armL:'hips', expr:'haha', look:[0, -.8]});
   }});
   cctvOverlay(c, t, [['4', 33.2], ['7', 33.6], ['1', 33.86], ['9', 34.25]]);
   title(c, 'IT FILMED THE CODE', 760, 80, 33.2, t, {col:'#FFD43B'});
@@ -281,15 +296,18 @@ function S14a(c, lt, t){ // one weekend night: the crew walks to the Diamond Cen
   camLook([1.6, 1.35, 14.5 - lt*1.4], [6.2, 1.5, 6.5 - lt*1.4], {roll:-.04});
   drawStreetWorld(c, {t, night:true, objs:c=>{
     CREW.forEach((w, i)=>{ const z = 11.2 - lt*1.5 - i*1.2; qToon([5.6 + (i%2)*.7, .12, z], w, P(walkP(t, i*1.7, 8), {expr:'determined', holdL:holdTorch, armL:[.9, -.3], blink:blinkAt(t + i)}), 1.75); });
+    mau([4.9, .12, 10.0 - lt*1.5], P(walkP(t, 3, 8), {expr:'uhoh', armR:'hush', holdL:holdTorch, armL:'torch'}));
   }});
   title(c, 'ONE WEEKEND', 240, 104, 34.76, t, {col:'#7FE3FF'}); title(c, 'NIGHT', 370, 130, 35.2, t);
 }
 function S14b(c, lt, t){ // ...his crew went down: into the dark antechamber with torches
   const k = ease(prog(lt, 0, 1.5));
   camLook([lerp(-3.2, -2.4, k), lerp(1.3, 1.6, k), lerp(4.2, 3.0, k)], [3.2, 1.2, 1.2], {roll:lerp(-.06, .02, k)});
+  const mu = clamp((lt - .45)/1.4), mp = [lerp(5.6, -.6, ease(mu)), 0, lerp(4.7, 2.6, ease(mu))];
   const pos = CREW.map((w, i)=>{ const u = clamp((lt - i*.25)/1.6); return [lerp(5.6, 1.6 - i*.6, ease(u)), 0, lerp(4.7, .4 + i*.5, ease(u))]; });
-  drawAnteWorld(c, {t, night:true, torches:pos.map((p, i)=>({from:[p[0] - .3, 1.2, p[2]], to:[p[0] - 2.6, 0, p[2] - 2.4 + Math.sin(t*2 + i)*.6], r:1.0})), objs:c=>{
+  drawAnteWorld(c, {t, night:true, torches:pos.map((p, i)=>({from:[p[0] - .3, 1.2, p[2]], to:[p[0] - 2.6, 0, p[2] - 2.4 + Math.sin(t*2 + i)*.6], r:1.0})).concat([{from:[mp[0] - .3, 1.2, mp[2]], to:[mp[0] - 2.4, 0, mp[2] - 2.2], r:.9}]), objs:c=>{
     CREW.forEach((w, i)=>qToon(pos[i], w, P(walkP(t, i*1.7, 8), {expr:'determined', holdL:holdTorch, armL:[.9, -.3], flip:true, blink:blinkAt(t + i)}), 1.75));
+    mau(mp, P(walkP(t, 5, 8), {expr:'uhoh', armR:'hush', holdL:holdTorch, armL:'torch', flip:true}));
   }});
   title(c, 'HIS CREW', 260, 120, 35.94, t, {col:'#FFD43B'}); title(c, 'WENT DOWN ↓', 390, 96, 36.24, t);
 }
@@ -298,9 +316,10 @@ function S15(c, lt, t){ // hairspray on the heat sensor
   const k = ease(prog(lt, 0, 1.6));
   camLook([lerp(-2.4, -2.9, k), lerp(1.7, 1.9, k), lerp(.2, -.6, k)], [-5.2, 1.9, -3.0], {roll:lerp(-.1, .05, k)});
   const spray = prog(t, 37.5, 38.3), off = t > 38.25;
-  drawAnteWorld(c, {t, night:true, fx:{heatOff:off, heat:off ? 0 : .7}, torches:[{from:[-4.3, 1.3, -1.6], to:[-5.9, 2.4, -3.4], r:.6}], objs:c=>{
+  drawAnteWorld(c, {t, night:true, fx:{heatOff:off, heat:off ? 0 : .7}, torches:[{from:[-4.3, 1.3, -1.6], to:[-5.9, 2.4, -3.4], r:.6}, {from:[-4.1, 1.35, -2.3], to:[-5.9, 2.6, -3.3], r:.5}], objs:c=>{
     qToon([-5.0, 0, -2.8], 'genius', {expr:'determined', armR:'up', armL:'hips', hold:holdSpray, look:[-.4, -.8], blink:blinkAt(t)}, 1.75);
     qToon([-4.4, 0, -3.9], 'monster', {expr:'uhoh', holdL:holdTorch, armL:'fwd', armR:'hips', blink:blinkAt(t + 1)}, 1.8, -.1);
+    mau([-3.85, 0, -2.3], {armR:'torch', hold:holdTorch, armL:'hush', expr:'uhoh', flip:true, look:[-.6, -.5]});
   }});
   if (spray > 0){ c.save(); for (const p of PINK){ const u = (spray*2 + p.a*.13) % 1; const q = proj([-5.1 - u*.65, 2.45 + p.y + Math.sin(p.a)*u*.18, -2.95 - u*.45 + Math.cos(p.a)*u*.15]); if (!q) continue; c.globalAlpha = (1 - u)*.75; c.fillStyle = p.a % 2 > 1 ? '#FF8AC2' : '#FFC2DE'; c.beginPath(); c.arc(q.x, q.y, (p.r*.55 + u*.07)*q.s, 0, TAU); c.fill(); } c.restore(); }
   stamp(c, 'HAIRSPRAY', 540, 300, 140, 37.36, t, {col:'#FF5FA2', rot:-.05});
@@ -313,7 +332,8 @@ function S16(c, lt, t){ // a metal plate fools the magnetic field; the door swin
   drawAnteWorld(c, {t, night:true, plate, doorOpen:op*.55, inside:{open:.0, night:true}, fx:{mag:1 - prog(t, 39.4, 39.9)}, torches:[{from:[-.7, 1.3, -3.8], to:[-2.0, 2.2, -5.8], r:.7}, {from:[.6, 1.3, -3.2], to:[.4, 1.4, -5.8], r:.8}], objs:c=>{
     qToon([-2.1, 0, -4.8], 'keys', {expr:t < 39.3 ? 'determined' : 'haha', armR:t < 39.3 ? 'up' : 'wave', armL:'hips', hold:t < 39.28 ? holdPlate : null, look:[-.3, -.8], blink:blinkAt(t)}, 1.75);
     qToon([.1, 0, -4.3], 'monster', {expr:op > .1 ? 'blown' : 'calm', holdL:holdTorch, armL:'fwd', armR:'hips', blink:blinkAt(t + 1)}, 1.8);
-    qToon([1.3, 0, -3.9], 'speedy', {expr:op > .1 ? 'wow' : 'uhoh', holdL:holdTorch, armL:'fwd', armR:'hips', blink:blinkAt(t + 2)}, 1.72);
+    qToon([1.8, 0, -4.4], 'speedy', {expr:op > .1 ? 'wow' : 'uhoh', holdL:holdTorch, armL:'fwd', armR:'hips', blink:blinkAt(t + 2)}, 1.72);
+    const ears = t > 39.2 && t < 39.95; mau([-.6, 0, -3.4], {armL:ears ? 'whoa' : 'hips', armR:ears ? 'whoa' : 'hips', expr:op > .1 ? 'blown' : ears ? 'ohno' : 'uhoh'});
   }});
   if (t > 39.26 && t < 39.6){ const q = proj(MAG_A); if (q) txt(c, 'CLACK!', q.x, q.y - 160, 90, {color:'#FFFFFF', scale:easeBack(prog(t, 39.26, 39.4)), rot:-.1}); }
   title(c, 'A METAL PLATE', 250, 104, 39.02, t, {col:'#FFD43B'});
@@ -322,17 +342,21 @@ function S16(c, lt, t){ // a metal plate fools the magnetic field; the door swin
 function S17(c, lt, t){ // close-up: "at least, that's how he tells it" — the wink
   faceCloseup(c, t, lt, 'leo', {pose:{expr:t < 42.3 ? 'calm' : 'trust', look:t < 42.3 ? [.5, 0] : [0, 0], tilt:Math.sin(t*1.4)*.03, armR:'down'}});
   title(c, 'HIS VERSION...', 260, 110, 41.7, t, {col:'#FFD43B'});
-  qmark(c, 880, 620, 150, 42.6, t, '#FFFFFF');
+}
+function S17b(c, lt, t){ // Mauricio's reaction close-up: "that's how he tells it"
+  faceCloseup(c, t, lt, 'mauricio', {dy:-60, pose:mauPose(t, {expr:t < 42.95 ? 'huh' : 'trust', armR:'chin', armL:'hips'})});
+  title(c, '...SO HE SAYS', 260, 110, 42.4, t, {col:'#A3E635'});
 }
 function S18(c, lt, t){ // by morning, over 100 boxes were empty
   const z = -7.6 - lt*1.3;
   camLook([-2.4, 1.55, z], [-5, 1.35, z - 3.3], {roll:Math.sin(lt*1.1)*.04});
   const papers = prog(t, 43.8, 46.8);
   drawVaultWorld(c, {t, open:.12 + easeOut(prog(t, 43.7, 46.2))*.8, loot:0, bags:[[-3.2, -12.5, '#2B2F33'], [-2.6, -9.0, '#3A2A1E']], objs:c=>{
-    qToon([-4.0, 0, z - 1.8], 'monster', {expr:'blown', armR:'fwd', armL:'fwd', hold:holdGem, blink:blinkAt(t)}, 1.8);
+    qToon([-4.3, 0, z - 1.4], 'monster', {expr:'blown', armR:'fwd', armL:'fwd', hold:holdGem, blink:blinkAt(t)}, 1.8);
     qToon([-3.4, 0, z - 4.2], 'speedy', {expr:'haha', armR:'up', armL:'hips', hold:holdDuffel, blink:blinkAt(t + 1)}, 1.72);
     qToon([-1.2, 0, z - 6.0], 'genius', {expr:'wow', armR:'fwd', armL:'hips', hold:holdGem, blink:blinkAt(t + 2)}, 1.75);
     for (let i = 0; i < 14; i++){ const u = ((papers*3 + i*.137) % 1); const p = [-4.8 + (i%3)*.2, 2.6 - u*2.6, z - 1 - i*.4]; qBB(p, c=>{ c.rotate(u*6 + i); c.fillStyle = '#F4F1E8'; c.strokeStyle = '#777'; c.lineWidth = 2; c.fillRect(-18, -12, 36, 24); c.strokeRect(-18, -12, 36, 24); }); }
+    mau([-3.6, 0, z - 3.0], {armR:'pointHi', pointer:true, armL:'hips', flip:true, expr:'blown'});
   }});
   if (t > 44.4) counterTxt(c, Math.round(money(t, 44.42, 45.9, 100)), 540, 300, 160, '#FFD43B', {post:'+', scale:easeBack(prog(t, 44.4, 44.6))});
   title(c, 'BOXES', 540, 96, 45.12, t); stamp(c, 'EMPTY', 540, 580, 110, 45.88, t);
@@ -345,6 +369,7 @@ function S19(c, lt, t){ // diamonds, gold, jewels... over 100 million dollars
     qToon([1.5, 0, -10.0], 'keys', {expr:'blown', armR:'fwd', hold:holdGem, armL:'hips', blink:blinkAt(t + 1)}, 1.75);
     qToon([.4, 0, -12.4], 'genius', {expr:'happy', armR:'fwd', hold:holdDuffel, armL:'hips', blink:blinkAt(t + 2)}, 1.75);
     qToon([-.6, 0, -8.6], 'speedy', {expr:'wow', armR:'wave', armL:'hips', blink:blinkAt(t + 3)}, 1.72);
+    mau([.6, 0, -8.9], {armR:'up', hold:holdGem, armL:'whoa', expr:'blown'});
   }});
   title(c, 'DIAMONDS', 230, 92, 46.94, t, {col:'#7FE3FF', x:-230, until:48.7});
   title(c, 'GOLD', 230, 92, 47.58, t, {col:'#FFD43B', x:150, until:48.7});
@@ -356,15 +381,16 @@ function carZ(t){ return -(t - 50.6)*18; }
 function S20a(c, lt, t){ // dawn on the E19 — the getaway car
   const z = carZ(t);
   camLook([3.5 + lerp(4.5, 2.2, lt/1.7), lerp(3.4, 2.2, lt/1.7), z + lerp(10, 7, lt/1.7)], [3.5, 1, z - 7], {roll:lerp(-.06, .04, lt/1.7)});
-  drawHighwayWorld(c, {t, clear:[3.5, z], gantryZ:-40, objs:c=>qFn([3.5, .8, z], c=>drawCar(c, [3.5, 0, z], Math.PI/2, '#2D4B6B', {spin:t*25}))});
+  drawHighwayWorld(c, {t, clear:[3.5, z], gantryZ:-40, objs:c=>qFn([3.5, .8, z], c=>drawCar(c, [3.5, 0, z], Math.PI/2, '#2D4B6B', {spin:t*25, inside:c=>{ bbToon(c, [3.85, .18, z - .35], 'speedy', {expr:'uhoh', armR:'fwd', armL:'fwd'}, 1.45); bbToon(c, [3.85, .18, z + .8], 'mauricio', mauPose(t, {expr:'talk', armR:'hips', armL:'hips'}), 1.45); }}))});
   title(c, 'ON THE WAY OUT', 250, 96, 51.26, t, {col:'#FFD43B'});
 }
 function S20b(c, lt, t){ // close on the car window: Speedy panics
   const z = carZ(t), jit = Math.sin(t*41)*.012;
-  camLook([3.5 + 2.4, 1.32, z + .8 + lt*.25], [3.5, 1.22 + jit, z + .1], {roll:Math.sin(t*9)*.015 + .03});
+  camLook([3.5 + 2.6, 1.7, z + .5 + lt*.25], [3.5, 1.3 + jit, z + .1], {roll:Math.sin(t*9)*.015 + .03});
   drawHighwayWorld(c, {t, clear:[3.5, z], gantryZ:-90, objs:c=>qFn([3.5, .8, z], c=>drawCar(c, [3.5, 0, z], Math.PI/2, '#2D4B6B', {spin:t*25, inside:c=>{
-    bbToon(c, [3.35, .18, z + .45 + jit], 'speedy', {expr:t < 52.7 ? 'uhoh' : 'ohno', sweat:1 + lt, look:[Math.sin(t*9) > 0 ? .9 : -.9, 0], armR:'fwd', armL:'fwd', blink:false, tilt:jit*4}, 1.45);
-    bbToon(c, [3.5, .14, z - .5], 'monster', {expr:'uhoh', armR:'hips', armL:'hips', look:[.6, 0], blink:blinkAt(t)}, 1.5);
+    bbToon(c, [3.85, .32, z - .35 + jit], 'speedy', {expr:t < 52.7 ? 'uhoh' : 'ohno', sweat:1 + lt, look:[Math.sin(t*9) > 0 ? .9 : -.9, 0], armR:'fwd', armL:'fwd', blink:false, tilt:jit*4}, 1.45);
+    bbToon(c, [3.85, .32, z + .8], 'mauricio', mauPose(t, {expr:t < 52.7 ? 'uhoh' : 'ohno', armL:'whoa', armR:'whoa', look:[-.8, 0]}), 1.45);
+    bbToon(c, [3.05, .14, z - .35], 'monster', {expr:'uhoh', armR:'hips', armL:'hips', look:[.6, 0], blink:blinkAt(t)}, 1.5);
   }}))});
   const a = prog(t, 52.76, 52.9); if (a > 0){ c.fillStyle = `rgba(255,30,30,${(Math.floor(t*6)%2 ? .14 : .05)})`; c.fillRect(0, 0, W, H); }
   stamp(c, 'PANIC!', 540, 330, 170, 52.76, t, {rot:-.08});
@@ -373,9 +399,10 @@ const BAG_LAND = [[-1.2, 0, 1.0], [.9, 0, 2.2], [2.1, 0, .2], [-2.4, 0, -.4]];
 function S21(c, lt, t){ // he dumps the trash in a forest
   const k = easeOut(prog(lt, 0, .9)); const cx = lerp(-14, .6, k);
   camLook([lerp(-5, -3.2, lt/2), 1.5, 12.5], [lerp(-2, .2, lt/2), 1.1, 3.6], {roll:lerp(.05, -.03, lt/2)});
-  drawForestWorld(c, {t, bags:BAG_LAND.map((p, i)=>{ const u = prog(t, 53.95 + i*.22, 54.5 + i*.22); if (u <= 0) return null; const from = [cx + .4, 1.2, 5.6]; return {p:[lerp(from[0], p[0], u), Math.sin(u*Math.PI)*1.6 + lerp(1.2, 0, u), lerp(from[2], p[2], u)], rot:u*6*(1 - u), s:1.0}; }).filter(Boolean), objs:c=>{
+  drawForestWorld(c, {t, bags:BAG_LAND.map((p, i)=>{ const u = prog(t, 53.95 + i*.22, 54.5 + i*.22); if (u <= 0) return null; const from = [cx + .4, 1.4, 7.2]; return {p:[lerp(from[0], p[0], u), Math.sin(u*Math.PI)*1.6 + lerp(1.2, 0, u), lerp(from[2], p[2], u)], rot:u*6*(1 - u), s:1.0}; }).filter(Boolean), objs:c=>{
     qFn([cx, .8, 6], c=>drawCar(c, [cx, 0, 6], 0, '#2D4B6B', {spin:k < 1 ? t*25 : 0, brake:k > .7}));
-    if (t > 53.85) qToon([cx + .3, 0, 4.7], 'speedy', {expr:'ohno', sweat:1, armR:t < 54.6 ? 'up' : 'fwd', armL:'up', hold:t < 54.0 ? holdBag : null, blink:false}, 1.72);
+    if (t > 53.85) mau([Math.max(cx, -.4) - 1.1, 0, 7.7], {armL:'whoa', armR:'whoa', expr:t > 54.0 ? 'ohno' : 'uhoh'});
+    if (t > 53.85) qToon([cx + .3, 0, 7.4], 'speedy', {expr:'ohno', sweat:1, armR:t < 54.6 ? 'up' : 'fwd', armL:'up', hold:t < 54.0 ? holdBag : null, blink:false}, 1.72);
   }});
   title(c, 'DUMPED THE TRASH', 250, 96, 53.68, t, {col:'#FFD43B'});
   title(c, 'IN A FOREST', 370, 84, 54.56, t);
@@ -386,6 +413,7 @@ function S22(c, lt, t){ // the owner hates litter and calls the police
   const angry = t > 55.92, phone = t > 57.38;
   drawForestWorld(c, {t, bags:BAG_LAND.map(p=>({p, s:1.0})), objs:c=>{
     qToon([fx, 0, 2.9], 'farmer', P(t < 56.5 ? walkP(t, 0, 7) : {}, {expr:phone ? 'angry' : angry ? 'nope' : 'huh', armR:phone ? 'chin' : t < 56.5 ? walkP(t).armR : 'point', armL:'hips', hold:phone ? holdPhone : null, flip:false, blink:blinkAt(t)}), 1.8);
+    mau([0, 0, 3.4], {armR:phone ? 'point' : 'explain', pointer:phone, armL:'hips', flip:true, expr:angry ? (phone ? 'haha' : 'nope') : 'talk'});
     const pc = lerp(-30, -4.5, easeOut(prog(t, 57.9, 58.8))); qFn([pc, .8, 6], c=>drawCar(c, [pc, 0, 6], 0, '#F4F4F4', {spin:t*20}));
   }});
   // steam puffs from the farmer's head
@@ -402,6 +430,7 @@ function S23(c, lt, t){ // inside: papers from the vault
   drawForestWorld(c, {t, bags:[{p:[-1.2, 0, 1.0], open:op, s:.9}, {p:[2.1, 0, .2]}, {p:[-2.4, 0, -.4]}], objs:c=>{
     qToon([.2, 0, 2.0], 'cop', {expr:op > .5 ? 'wow' : 'determined', armR:'fwd', armL:'hips', blink:blinkAt(t)}, 1.8);
     qFn([-4.5, .8, 6], c=>drawCar(c, [-4.5, 0, 6], 0, '#F4F4F4', {}));
+    mau([-1.9, 0, 2.5], {armR:'explain', armL:'whoa', expr:'wow', look:[.4, .3]});
   }});
   // papers flying out (2D, in front)
   const q = proj([-1.2, 1.0, 1.0]); if (q && op > 0) for (let i = 0; i < 9; i++){ const u = clamp((t - 59.3 - i*.08)/1.4); if (u <= 0) continue; const x = q.x + Math.cos(i*1.9)*u*420, y = q.y - u*520 + u*u*380; c.save(); c.translate(x, y); c.rotate(u*4 + i); c.fillStyle = '#F4F1E8'; c.strokeStyle = '#333'; c.lineWidth = 4; c.fillRect(-60, -80, 120, 160); c.strokeRect(-60, -80, 120, 160); c.fillStyle = '#1F3B5C'; c.font = '900 26px Anton'; c.textAlign = 'center'; c.fillText(i%2 ? 'A.D.C.' : 'VAULT', 0, -44); c.fillStyle = '#999'; for (let l = 0; l < 5; l++) c.fillRect(-44, -20 + l*18, 88 - (l%2)*20, 6); c.restore(); }
@@ -409,7 +438,7 @@ function S23(c, lt, t){ // inside: papers from the vault
   title(c, 'PAPERS', 240, 120, 59.56, t, {col:'#FFD43B'}); title(c, 'FROM THE VAULT', 370, 92, 59.88, t);
 }
 function S24(c, lt, t){ // the sandwich again — now as evidence, DNA
-  sandwichMacro(c, t, lt, {evidence:true, dnaT:63.32, spin0:.35, spinV:-.08, z0:1.12, zV:.03});
+  sandwichMacro(c, t, lt, {evidence:true, dnaT:63.32, spin0:.35, spinV:-.08, z0:1.12, zV:.03, mau:c=>toon(c, 'mauricio', -170, -200, .55, mauPose(t, {expr:t < 63.3 ? 'trust' : 'blown', armR:'point', pointer:true, armL:'hips'}))});
   title(c, 'HALF-EATEN', 230, 100, 61.04, t, {until:63.2}); title(c, 'SALAMI SANDWICH', 360, 96, 61.66, t, {col:'#FF6B4A', until:63.2});
   title(c, 'WITH DNA ON IT', 260, 104, 63.32, t, {col:'#3DDC97'});
 }
@@ -419,6 +448,7 @@ function S25(c, lt, t){ // ten years: the cell bars slam shut
   drawCellWorld(c, {t, slide:easeIn(prog(t, 65.0, 65.35)), objs:c=>{
     qToon([.35, 0, -1.6], 'leoJail', {expr:t < 65.4 ? 'uhoh' : 'sad', armL:'down', armR:'down', blink:blinkAt(t)}, 1.8);
     qToon([lerp(1.6, 4.5, prog(t, 65.4, 66.8)), 0, 1.6], 'guard1', P(t > 65.4 ? walkP(t, 0, 7) : {}, {expr:'calm', blink:blinkAt(t + 1)}), 1.8);
+    mau([-.55, 0, .7], {armR:'wave', armL:'hips', expr:t < 65.5 ? 'determined' : 'trust'});
   }});
   if (t > 65.35 && t < 65.7) txt(c, 'CLANG!', 540, 620, 120, {color:'#FFFFFF', scale:easeBack(prog(t, 65.35, 65.5)), rot:.08});
   stamp(c, '10 YEARS', 540, 330, 170, 65.82, t);
@@ -426,7 +456,7 @@ function S25(c, lt, t){ // ten years: the cell bars slam shut
 function S26(c, lt, t){ // but the diamonds were never found
   camLook([0, 1.45, -7.0 + lt*.5], [0, 1.15, -13.5], {roll:lerp(-.04, .03, lt/2.5)});
   const gone = t > 68.46;
-  drawVaultWorld(c, {t, open:1, loot:0, gem:gone ? null : {p:[0, 1.05, -10.6], r:.28, spin:t*1.5, tilt:.3, beam:1}});
+  drawVaultWorld(c, {t, open:1, loot:0, gem:gone ? null : {p:[0, 1.05, -10.6], r:.28, spin:t*1.5, tilt:.3, beam:1}, objs:c=>mau([-.95, 0, -9.7], {armL:'shrug', armR:'shrug', expr:t < 67.6 ? 'huh' : 'sad'})});
   if (gone){ const u = prog(t, 68.46, 69.0); const q = proj([0, 1.05, -10.6]); if (q && u < 1) for (let i = 0; i < 10; i++){ const a = i/10*TAU; sparkle(c, q.x + Math.cos(a)*u*260, q.y + Math.sin(a)*u*260, (1 - u)*40); } }
   c.fillStyle = 'rgba(10,14,30,.3)'; c.fillRect(0, 0, W, H);
   for (let i = 0; i < 40; i++){ const x = (i*173 + t*12) % W, y = (i*311 + t*20) % H; c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x, y, 4, 4); }
@@ -468,7 +498,8 @@ const SHOTS = [
   {s:35.86, e:37.3,  f:S14b},
   {s:37.3,  e:38.88, f:S15},
   {s:38.88, e:41.48, f:S16},
-  {s:41.48, e:43.64, f:S17},
+  {s:41.48, e:42.34, f:S17},
+  {s:42.34, e:43.64, f:S17b},
   {s:43.64, e:46.88, f:S18, flash:true},
   {s:46.88, e:50.62, f:S19},
   {s:50.62, e:52.28, f:S20a},
@@ -482,6 +513,7 @@ const SHOTS = [
   {s:69.36, e:TOTAL, f:S27, flash:true},
 ];
 function renderAt(t){
+  CUR_T = t;
   let i = SHOTS.findIndex(s=>t < s.e); if (i < 0) i = SHOTS.length-1;
   const sh = SHOTS[i];
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = 1; ctx.clearRect(0,0,W,H);
@@ -491,7 +523,6 @@ function renderAt(t){
   const v = ctx.createRadialGradient(540,960,700,540,960,1250); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.35)'); ctx.fillStyle = v; ctx.fillRect(0,0,W,H);
   // cut flash
   const fl = sh.flash ? Math.max(0, 1 - (t - sh.s)/.18) : 0; if (fl > 0){ ctx.fillStyle = `rgba(255,255,255,${fl*.7})`; ctx.fillRect(0,0,W,H); }
-  narrator(ctx, t);
   captions(ctx, t);
   const fade = Math.max(1-prog(t,0,.12), prog(t,TOTAL-.4,TOTAL));
   if (fade > 0){ ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0,0,W,H); }

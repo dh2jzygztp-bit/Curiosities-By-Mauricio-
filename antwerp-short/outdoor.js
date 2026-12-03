@@ -88,7 +88,7 @@ function drawForestWorld(c, st){
     qFn([3.6, 1.2, 4.0], c=>{ line3(c, [3.6, 0, 4.0], [3.6, 1.9, 4.0], .12, '#6B4A2E'); onPlane(c, [2.9, 2.2, 4.06], [1.4, 0, 0], [0, -.65, 0], 280, 130, c=>{ c.fillStyle = '#F4F1E8'; c.fillRect(0, 0, 280, 130); c.strokeStyle = '#C0392B'; c.lineWidth = 10; c.strokeRect(5, 5, 270, 120); c.font = '900 58px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#C0392B'; c.fillText('PRIVÉ', 140, 50); c.font = '900 26px Anton'; c.fillStyle = '#111'; c.fillText('VERBODEN TOEGANG', 140, 100); }); });
     // trees, ferns, bushes
     for (const T of FOR_TREES){ if (V3.len(V3.sub(T.p, CAM.p)) > 70 || depth(T.p) < 3.5) continue; qBB(T.p, c=>{ c.rotate(T.lean); T.pine ? drawPine(c, T.seed, T.s) : drawTree(c, T.seed, T.s*1.25, {leaf:T.seed%3 ? '#4E9A3A' : '#6AA83E'}); }); }
-    for (const F of FOR_FERNS) if (depth(F.p) > 2.6) qBB(F.p, c=>F.bush ? drawBush(c, F.seed, F.s*1.3, F.seed%2 ? '#3F8A3A' : '#5A9A3A') : drawFern(c, F.seed, F.s*1.4, t));
+    for (const F of FOR_FERNS) if (depth(F.p) > 4) qBB(F.p, c=>F.bush ? drawBush(c, F.seed, F.s*1.3, F.seed%2 ? '#3F8A3A' : '#5A9A3A') : drawFern(c, F.seed, F.s*1.4, t));
     // garbage bags
     for (const b of (st.bags || [])) qBB(b.p, c=>{ c.rotate(b.rot || 0); drawBag(c, b.col || '#1E1E1E', true, b.s || 1.1); if (b.open){ c.fillStyle = '#F4F1E8'; c.strokeStyle = '#555'; c.lineWidth = 2; for (let k = 0; k < 4; k++){ c.save(); c.translate(-30 + k*22, -110 - k*10 - b.open*40); c.rotate(-.3 + k*.25); c.fillRect(-16, -12, 32, 24); c.strokeRect(-16, -12, 32, 24); c.restore(); } } }, b.zb || 0);
     if (st.objs) st.objs(c);

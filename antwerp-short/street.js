@@ -128,7 +128,7 @@ function drawStreetWorld(c, st){
     // street-level life (queued)
     for (const [x, z] of LAMPS){ if (Math.abs(z - CAM.p[2]) > 120) continue; qFn([x, 2.5, z], c=>{ line3(c, [x, 0, z], [x, 5.2, z], .14, '#1E2226'); const lp = proj([x, 5.2, z]); if (lp) { c.save(); c.translate(lp.x, lp.y); c.scale(lp.s/100, lp.s/100); drawLamp(c, night); c.restore(); } if (night) pool(c, [x, .14, z], 3.4, 'rgba(255,214,140,.32)'); }); }
     for (const T of STREES){ if (Math.abs(T.p[2] - CAM.p[2]) > 110) continue; qFn(T.p, c=>{ box3(c, T.p, [1.2, .5, 1.2], ['#7A6A58', '#5E5244', '#6E5E4E'], {lw:.04}); bb(c, V3.add(T.p, [0, .5, 0]), c=>drawTree(c, T.seed, T.s, {leaf: night ? '#2E5A2A' : '#4E9A3A', trunk: night ? '#3E2C1C' : '#6B4A2E'})); }); }
-    for (const [x, z, col] of PARKED){ if (Math.abs(z - CAM.p[2]) > 120) continue; qFn([x, .8, z], c=>drawCar(c, [x, .12, z], Math.PI/2, col, {night})); }
+    for (const [x, z, col] of PARKED){ if (Math.abs(z - CAM.p[2]) > 120 || depth([x, .8, z]) < 4) continue; qFn([x, .8, z], c=>drawCar(c, [x, .12, z], Math.PI/2, col, {night})); }
     // tram
     const tz = wrapZ(-80 + t*9, -160, 160);
     if (!night || st.tram){ qFn([1.5, 1.8, tz], c=>{ box3(c, [1.5, .15, tz], [2.5, 3.2, 28], ['#E9E9E9', '#F4F4F4', '#F4F4F4'], {lw:.05}); for (const s of [-1, 1]){ const x = 1.5 + s*1.26; for (let k = -6; k <= 6; k++){ poly3(c, [[x, 1.5, tz+k*2-.8], [x, 1.5, tz+k*2+.8], [x, 2.7, tz+k*2+.8], [x, 2.7, tz+k*2-.8]], night ? '#FFE3A0' : '#2D4B6B', '#111', 1.5); } poly3(c, [[x, .5, tz-14], [x, .5, tz+14], [x, .9, tz+14], [x, .9, tz-14]], '#F4C430'); } line3(c, [1.5, 3.35, tz], [1.5, 4.6, tz+1], .06, '#222'); }); }

@@ -18,6 +18,7 @@ const CH = {
 const ARMS = {
   down:[.16,.04], relax:[.22,-.18], hips:[.75,-1.9], book:[.32,-2.05], point:[2.05,-.15], pointHi:[2.5,-.1],
   fwd:[1.62,.1], wipe:[2.8,1.5], fist:[.4,-.9], up:[2.75,.15], wave:[2.3,.45], chin:[.3,-2.5],
+  whoa:[2.35,1.35], shrug:[.8,1.3], explain:[.55,-1.6], hush:[.25,-2.75], torch:[1.35,-.25],
 };
 const armOf = a => (typeof a === 'string' ? ARMS[a] : a) || ARMS.down;
 function mixArm(a, b, k){ a = armOf(a); b = armOf(b); return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k]; }

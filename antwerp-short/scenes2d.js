@@ -43,32 +43,33 @@ function sandwichMacro(c, t, lt, o = {}){
   c.fillStyle = '#5E4A2A'; c.fillRect(0, 0, W, H);
   const spin = (o.spin0 || 0) + lt*(o.spinV ?? .18), zoom = (o.z0 || 1) + lt*(o.zV ?? .05);
   // ground layers (parallax)
-  c.translate(540, 900); c.rotate(spin);
+  const cy = o.cy ?? 1060; c.translate(540, cy); c.rotate(spin);
   for (const L of MAC_LEAVES){ if (L.z > 1.1) continue; c.save(); c.scale(zoom*L.z, zoom*L.z); drawLeaf(c, L); c.restore(); }
   // sun dapples: hard-edged soft-coloured ellipses
   for (let k = 0; k < 9; k++){ c.fillStyle = 'rgba(255,240,170,.16)'; c.beginPath(); c.ellipse(((k*317) % 1400) - 700 + Math.sin(t*.7 + k)*20, ((k*541) % 2000) - 1000, 160 + (k%3)*60, 80, k, 0, TAU); c.fill(); }
   c.save(); c.scale(zoom, zoom);
   for (const C of CRUMBS){ c.fillStyle = '#E8C27A'; c.strokeStyle = '#6A4A1A'; c.lineWidth = 2; c.beginPath(); c.ellipse(C.x, C.y + 160, C.r, C.r*.7, C.a, 0, TAU); c.fill(); c.stroke(); }
   drawSandwichBig(c, t, 1);
+  if (o.mau) o.mau(c);
   for (const A of ANTS){ const a = A.ph + t*A.v; drawAnt(c, Math.cos(a)*A.rad, Math.sin(a)*A.rad*.55 + 60, a + (A.v > 0 ? Math.PI/2 : -Math.PI/2), t); }
   c.restore();
-  for (const L of MAC_LEAVES){ if (L.z <= 1.1) continue; c.save(); c.scale(zoom*L.z, zoom*L.z); drawLeaf(c, L); c.restore(); }
+  for (const L of MAC_LEAVES){ if (L.z <= 1.1 || Math.hypot(L.x, L.y) < 520) continue; c.save(); c.scale(zoom*L.z, zoom*L.z); drawLeaf(c, L); c.restore(); }
   c.restore();
   // a fly buzzing around (screen space)
   const fx = 540 + Math.sin(t*3.1)*300 + Math.sin(t*7.3)*60, fy = 620 + Math.cos(t*2.3)*160;
   c.save(); c.translate(fx, fy); c.fillStyle = 'rgba(220,240,255,.7)'; c.strokeStyle = '#333'; c.lineWidth = 3; const wf = Math.sin(t*60)*.4; for (const s of [-1, 1]){ c.save(); c.rotate(s*(.5 + wf)); c.beginPath(); c.ellipse(s*16, -16, 18, 9, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); } c.fillStyle = '#1A1A1A'; c.beginPath(); c.ellipse(0, 0, 14, 10, 0, 0, TAU); c.fill(); c.fillStyle = '#B22'; c.beginPath(); c.arc(10, -3, 5, 0, TAU); c.fill(); c.restore();
-  if (o.evidence) evidenceFX(c, t, lt, o);
+  if (o.evidence) evidenceFX(c, t, lt, Object.assign({cy:1060}, o));
 }
 function evidenceFX(c, t, lt, o){
   // evidence tag
-  const a = easeBack(prog(lt, .2, .5)); if (a > 0){ c.save(); c.translate(250, 560); c.rotate(-.12); c.scale(a, a); c.fillStyle = '#F4D35E'; c.strokeStyle = '#111'; c.lineWidth = 8; rrect(c, -150, -60, 300, 120, 14); c.fill(); c.stroke(); c.fillStyle = '#111'; c.beginPath(); c.arc(-118, 0, 12, 0, TAU); c.fill(); txt(c, 'EVIDENCE', 20, -14, 48, {color:'#111', stroke:false, shadow:false}); txt(c, '#7', 20, 32, 36, {color:'#C0392B', stroke:false, shadow:false}); c.restore(); }
+  const a = easeBack(prog(lt, .2, .5)); if (a > 0){ c.save(); c.translate(250, 1640); c.rotate(-.12); c.scale(a, a); c.fillStyle = '#F4D35E'; c.strokeStyle = '#111'; c.lineWidth = 8; rrect(c, -150, -60, 300, 120, 14); c.fill(); c.stroke(); c.fillStyle = '#111'; c.beginPath(); c.arc(-118, 0, 12, 0, TAU); c.fill(); txt(c, 'EVIDENCE', 20, -14, 48, {color:'#111', stroke:false, shadow:false}); txt(c, '#7', 20, 32, 36, {color:'#C0392B', stroke:false, shadow:false}); c.restore(); }
   // magnifier sweeping over the bite
-  const m = easeOut(prog(lt, .6, 1.2)); if (m > 0){ const mx = lerp(1300, 760, m) + Math.sin(t*2)*12, my = 900 + Math.cos(t*1.6)*10, R = 210;
-    c.save(); c.beginPath(); c.arc(mx, my, R, 0, TAU); c.clip(); c.fillStyle = '#5E4A2A'; c.fillRect(mx - R, my - R, 2*R, 2*R); c.translate(mx, my); c.scale(2.0, 2.0); c.translate(-(mx - 540)/2 - 400*.9, -(my - 900)/2 - 20); drawSandwichBig(c, t, 1); c.restore();
+  const m = easeOut(prog(lt, .6, 1.2)); if (m > 0){ const mx = lerp(1300, 760, m) + Math.sin(t*2)*12, my = o.cy + Math.cos(t*1.6)*10, R = 210;
+    c.save(); c.beginPath(); c.arc(mx, my, R, 0, TAU); c.clip(); c.fillStyle = '#5E4A2A'; c.fillRect(mx - R, my - R, 2*R, 2*R); c.translate(mx, my); c.scale(2.0, 2.0); c.translate(-(mx - 540)/2 - 400*.9, -(my - o.cy)/2 - 20); drawSandwichBig(c, t, 1); c.restore();
     c.save(); c.translate(mx, my); c.strokeStyle = '#2B2F33'; c.lineWidth = 34; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.stroke(); c.strokeStyle = '#C9CED3'; c.lineWidth = 12; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 14; c.beginPath(); c.arc(0, 0, R - 40, -2.6, -1.9); c.stroke();
     c.rotate(.7); c.fillStyle = '#5A3A1E'; c.strokeStyle = '#111'; c.lineWidth = 8; rrect(c, R + 6, -30, 230, 60, 24); c.fill(); c.stroke(); c.restore(); }
   // DNA helix rising
-  const d = prog(t, o.dnaT || 1e9, (o.dnaT || 1e9) + .6); if (d > 0){ const x0 = 760, y0 = 980, Hh = 760*easeOut(d);
+  const d = prog(t, o.dnaT || 1e9, (o.dnaT || 1e9) + .6); if (d > 0){ const x0 = 760, y0 = o.cy + 60, Hh = 720*easeOut(d);
     c.save(); c.translate(x0, y0); for (let i = 0; i < 26; i++){ const y = -i*30; if (-y > Hh) break; const a = i*.5 + t*3; const x1 = Math.sin(a)*90, x2 = -x1, z = Math.cos(a);
       c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 6; c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.stroke();
       for (const [x, col] of [[x1, z > 0 ? '#3DDC97' : '#1E8E5A'], [x2, z > 0 ? '#2E86DE' : '#1B4F8A']]){ c.fillStyle = col; c.strokeStyle = '#111'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, 16, 0, TAU); c.fill(); c.stroke(); } }
@@ -104,7 +105,8 @@ function buildingSection(c, t, lt, cam){
     c.fillStyle = '#3F8A3A'; c.beginPath(); c.arc(-380, y + FH - 70, 34, 0, TAU); c.fill(); c.fillStyle = '#F4C430'; c.beginPath(); c.arc(-50, y + 50, 14, 0, TAU); c.fill(); }
   // stairs/elevator shaft on the right
   c.fillStyle = '#B9C1C7'; c.fillRect(290, -24 - FH*6 + 14, 130, FH*8 + 10); c.strokeStyle = '#1A1A1A'; c.lineWidth = 6; c.strokeRect(290, -24 - FH*6 + 14, 130, FH*8 + 10);
-  const ey = -24 - FH*6 + 14 + ((Math.sin(t*.8)*.5 + .5)*FH*7); c.fillStyle = '#E8B931'; c.fillRect(300, ey, 110, FH - 40); c.strokeRect(300, ey, 110, FH - 40); line2(c, 355, -24 - FH*6, 355, ey, 4, '#333');
+  const ey = cam.lift != null ? lerp(-24 - FH*6 + 24, FH + 24, cam.lift) : -24 - FH*6 + 14 + ((Math.sin(t*.8)*.5 + .5)*FH*7); line2(c, 355, -24 - FH*6, 355, ey, 4, '#333'); c.fillStyle = '#FFF3C4'; c.fillRect(300, ey, 110, FH - 40); c.strokeStyle = '#E8B931'; c.lineWidth = 10; c.strokeRect(300, ey, 110, FH - 40);
+  if (cam.mau) cam.mau(c, 355, ey + FH - 46);
   // people in the floors
   for (const P of BS_PEOPLE){ const y = -24 - FH*P.f - 22; let x = ((P.x + P.v*t + 360) % 700 + 700) % 700 - 400; toon(c, P.who, x, y, .32, {walk:t*8 + P.ph, flip:P.v < 0, expr:'happy', armL:[.2 + Math.sin(t*8 + P.ph)*.25, -.2], armR:[.2 - Math.sin(t*8 + P.ph)*.25, -.2], blink:(t + P.ph) % 3.6 > 3.45}); }
   // -1 : storage / parking

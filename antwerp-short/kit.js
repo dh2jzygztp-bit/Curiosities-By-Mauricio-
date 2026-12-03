@@ -149,9 +149,10 @@ function drawCar(c, pos, yaw, col, o = {}){
   if (o.inside) o.inside(c);
   box3(c, pos, [L, .75, Wd], [shade(col,.08), col, shade(col,-.12)], {y0:.32, yaw, lw:.05});
   const glass = o.night ? '#1C2A44' : '#9FD3F0';
-  if (o.inside){ const P = (x, y, z)=>xf([x, y, z], pos, yaw); const a = L*.26, b = Wd*.45, y0 = 1.07, y1 = 1.62;
-    box3(c, xf([-.25, 0, 0], pos, yaw), [L*.52, .07, Wd*.9], [shade(col,.1), col, col], {y0:y1-.07, yaw, lw:.04});
-    for (const [x, z] of [[a-.25, b], [-a-.25, b], [a-.25, -b], [-a-.25, -b], [-.25, b], [-.25, -b]]) line3(c, P(x, y0, z), P(x + (x > -.25 ? -.12 : .05), y1, z), .07, shade(col, -.2)); }
+  if (o.inside){ const P = (x, y, z)=>xf([x, y, z], pos, yaw); const a = L*.27, b = Wd*.44;
+    for (const z of [-b, b]) line3(c, P(a, 1.05, z), P(a - .25, 1.5, z), .06, shade(col, -.25));
+    line3(c, P(a - .25, 1.5, -b), P(a - .25, 1.5, b), .06, shade(col, -.25));
+    poly3(c, [P(a, 1.06, -b), P(a, 1.06, b), P(a - .25, 1.49, b), P(a - .25, 1.49, -b)], 'rgba(170,220,250,.25)'); }
   else box3(c, xf([-.25, 0, 0], pos, yaw), [L*.52, .55, Wd*.9], [shade(col,.1), glass, glass], {y0:1.07, yaw, lw:.05});
   for (const w of wheels) if (w.z <= cen) wheel(w);
   const hl = proj(xf([L/2+.01, .75, 0], pos, yaw)); if (hl && o.lights){ glow(c, hl.x, hl.y, hl.s*1.6, 'rgba(255,240,200,.7)'); }
