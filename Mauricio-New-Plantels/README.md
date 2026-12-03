@@ -68,7 +68,7 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 
 ## Story scenes (`scene` + cast)
 
-`scene` is for showing the story itself rather than Mauricio explaining it. The other characters come from `cast.js`: `arkhipov`, `captain`, `politruk` (commissar), `sailor`, `sailor2`, and an older full-body `mauricio`.
+`scene` is for showing the story itself rather than Mauricio explaining it. The other characters come from `cast.js`: `arkhipov`, `captain`, `politruk` (commissar), `sailor`, `sailor2`, and `mauricio` (the new full-body Mauricio).
 
 ```js
 {tpl:'scene', dur:3, bg:{type:'sub', alarm:true}, name:'THE CAPTAIN', capY:1480,

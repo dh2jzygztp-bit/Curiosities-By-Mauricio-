@@ -15,6 +15,7 @@ body.preview canvas{width:auto;height:100vh;margin:0 auto}
 <body>
 <canvas id="c"></canvas>
 <script src="toon.js"></script>
+<script src="../Mauricio-New-Plantels/mauricio.js"></script>
 <script src="voice_env.js"></script>
 <script>
 'use strict';
@@ -273,14 +274,17 @@ function venv(t){ const i = Math.floor(t*30); return Math.max(VENV[i]||0, (VENV[
 function blinkAt(t){ return (t % 3.7) > 3.58; }
 const NARR = [[0,'wow'],[4.4,'talk'],[12.2,'think'],[18.2,'uhoh'],[22.4,'wow'],[28.0,'think'],[31.6,'ohno'],[34.0,'uhoh'],[37.4,'wow'],[40.0,'think'],[44.4,'talk'],[46.75,'nope'],[47.6,'blown'],[49.9,'haha'],[51.4,'sad']];
 function narrExpr(t){ let e = 'talk'; for (const [s0, x] of NARR) if (t >= s0) e = x; return e; }
+// Mauricio is drawn with the new rig (Mauricio-New-Plantels/mauricio.js); old expression names map to the new ones
+const NEW_EXPR = {uhoh:'nervous', ohno:'shock', nope:'determined', blown:'starstruck', haha:'laugh', huh:'confused', trust:'smug'};
+const newExpr = e => NEW_EXPR[e] || e;
 function narrator(c,t){
   const a = Math.min(easeBack(prog(t,.35,.75)), 1-prog(t,57.3,57.6)); if (a <= 0) return;
-  const x = 150, y = 1335, r = 112, k = venv(t), reading = (t % 5) < 1.6 && k < .5;
+  const x = 150, y = 1335, r = 112, k = venv(t);
   c.save(); c.translate(x,y); c.scale(a,a);
   c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 30; c.fillStyle = '#F2EEE6'; c.beginPath(); c.arc(0,0,r,0,TAU); c.fill(); c.shadowBlur = 0;
   c.save(); c.beginPath(); c.arc(0,0,r-4,0,TAU); c.clip();
   c.fillStyle = '#E3ECD3'; for (let i=-4;i<5;i++) for (let j=-4;j<5;j++){ c.beginPath(); c.arc(i*32+(j%2)*16, j*28, 3, 0, TAU); c.fill(); }
-  toon(c,'mauricio',0,262,.62,{expr:narrExpr(t),talk:k,book:true,armL:'book',armR:'book',look:reading?[0,.8]:[0,0],tilt:Math.sin(t*2.7)*.05*k,headY:-k*5,noShadow:true,blink:blinkAt(t)});
+  MAU.mauBust(c,0,-2,.62,{t,expr:newExpr(narrExpr(t)),talk:k,pose:'idle',tilt:Math.sin(t*2.7)*.05*k,headY:-k*5,blink:blinkAt(t)});
   c.restore();
   c.lineWidth = 10; c.strokeStyle = '#12291F'; c.beginPath(); c.arc(0,0,r,0,TAU); c.stroke();
   c.lineWidth = 4; c.strokeStyle = '#A3E635'; c.beginPath(); c.arc(0,0,r-8,0,TAU); c.stroke();
@@ -327,7 +331,8 @@ function sceneSpace(c,lt,t,finalMode){
     const ma=easeOut(prog(lt,.05,.7)), k=venv(t);
     const ex = t<60.9 ? 'talk' : (t<62.9 ? 'huh' : 'trust');
     layer(c,cam,1.0,c=>{glow(c,560,1300,520,'rgba(163,230,53,.25)');
-      toon(c,'mauricio',560,lerp(2700,1890,ma),1.45,{expr:ex,talk:k,pointer:true,armR:mixArm('down','pointHi',ease(prog(lt,.7,1.2))),armL:'hips',tilt:Math.sin(t*2.5)*.04*k,headY:-k*6,blink:blinkAt(t),look:[.1,-.5]});});
+      const ra=ease(prog(lt,.7,1.2));
+      MAU.mauFull(c,560,lerp(2700,1890,ma),1.45,{t,expr:newExpr(ex),talk:k,pointer:true,armR:[lerp(.16,2.5,ra),lerp(.04,-.1,ra),'fist'],armL:'hips',tilt:Math.sin(t*2.5)*.04*k,headY:-k*6,blink:blinkAt(t),look:[.1,-.5]});});
   }
   // titles
   if(!finalMode){
