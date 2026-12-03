@@ -5,7 +5,7 @@
 VIDEO({
   title: 'The Great Emu War',
   labels: true,            // show "TEMPLATE · name" chips (turn off for real videos)
-  // voice: 'videos/emu_voice.mp3',  env: 'videos/emu_env.js',   // add these when there is a voiceover
+  // voice: 'emu_voice.mp3',  env: 'emu_env.js',   // add these when there is a voiceover (paths are relative to this file)
   shots: [
     {tpl:'title', dur:2.7, lines:['THE GREAT', 'EMU WAR', '1932'], say:'In *1932*, Australia went to war...'},
     {tpl:'react', dur:1.8, in:'flash', expr:'shock', word:'AGAINST BIRDS?!', say:'...against *birds*.'},

@@ -1,5 +1,6 @@
 // Build a video script into MP4s.
-//   node tools/build.js videos/NAME.js [--workers 4] [--music song.mp3 --music-start 0 --music-vol 0.22] [--no-sfx]
+//   node tools/build.js videos/NAME.js [--workers 4] [--music song.mp3 --music-start 0 --music-vol 0.22] [--no-sfx] [--name N] [--out DIR]
+//   node tools/build.js ../emu-war/video.js             (a video in its own folder → ../emu-war/out/emu-war.mp4)
 // Produces
 //   out/NAME.mp4             voice + sound effects, NO music  → upload this, add the song inside the app
 //   out/NAME_with_music.mp4  only with --music: the song mixed under the voice (preview / songs you have rights to)
@@ -13,10 +14,16 @@ const video = args.find(a => !a.startsWith('--') && /\.js$/.test(a));
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const has = k => args.includes('--' + k);
 if (!video) { console.log('usage: node tools/build.js videos/NAME.js [--workers 4] [--music song.mp3 --music-start 0 --music-vol 0.22] [--no-sfx]'); process.exit(1); }
-const name = path.basename(video, '.js');
-const OUT = path.join(ROOT, 'out'); fs.mkdirSync(OUT, { recursive: true });
+// a video can live anywhere (e.g. ../emu-war/video.js); its MP4 goes to an out/ folder next to it
+const absVideo = path.resolve(video);
+const relVideo = path.relative(ROOT, absVideo).split(path.sep).join('/');
+const inKit = absVideo.startsWith(path.join(ROOT, 'videos') + path.sep);
+const base = path.basename(absVideo, '.js');
+const name = opt('name') || (base === 'video' ? path.basename(path.dirname(absVideo)) : base);
+const OUT = opt('out') ? path.resolve(opt('out')) : (inKit ? path.join(ROOT, 'out') : path.join(path.dirname(absVideo), 'out'));
+fs.mkdirSync(OUT, { recursive: true });
 const WORKERS = +opt('workers', 4);
-const url = 'file://' + path.join(ROOT, 'player.html') + '?render=1&v=' + encodeURIComponent(video);
+const url = 'file://' + path.join(ROOT, 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo);
 
 async function openPage(browser) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });

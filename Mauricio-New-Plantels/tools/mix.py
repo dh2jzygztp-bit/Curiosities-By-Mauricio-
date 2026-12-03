@@ -1,4 +1,4 @@
-"""Sound for a Mauricio Kit video: procedural SFX on the timeline's cues, the voiceover,
+"""Sound for a Mauricio New Plantels video: procedural SFX on the timeline's cues, the voiceover,
 and (optionally) a music track ducked under the voice.
 
   python3 tools/mix.py --events out/NAME_events.json --total 44.0 --out out/NAME_mix.wav

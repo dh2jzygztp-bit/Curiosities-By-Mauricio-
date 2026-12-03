@@ -1,6 +1,6 @@
 'use strict';
 // =====================================================================
-//  MAURICIO KIT — character rig
+//  MAURICIO NEW PLANTELS — character rig
 //  Mauricio in two framings, same design as the Arkhipov short
 //  (white round head, swoopy dark hair, green jacket with "?" pin,
 //  orange trousers), pushed toward the punchy cut-out explainer style:

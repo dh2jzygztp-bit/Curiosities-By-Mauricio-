@@ -1,4 +1,4 @@
-"""Prepare a voiceover for a Mauricio Kit video.
+"""Prepare a voiceover for a Mauricio New Plantels video.
 
   python3 tools/voice.py videos/NAME_voice.mp3 videos/NAME_env.js
 

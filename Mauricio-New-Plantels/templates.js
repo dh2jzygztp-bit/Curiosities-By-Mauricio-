@@ -1,6 +1,6 @@
 'use strict';
 // =====================================================================
-//  MAURICIO KIT — shot templates
+//  MAURICIO NEW PLANTELS — shot templates
 //  Each template draws one full 1080x1920 shot as a function of local time.
 //    TPL[name].draw(c, lt, s, X)
 //      lt  seconds since the shot started
@@ -53,7 +53,7 @@ function sticker(c, s, X, lt){ // optional icon sticker popping in at a corner
   const [x, y] = s.iconPos || [210, 400];
   c.save(); c.translate(x, y + Math.sin(X.t*3)*10); c.rotate(-.12 + Math.sin(X.t*2)*.05); c.scale(k, k);
   c.fillStyle = '#FFFFFF'; c.strokeStyle = OL; c.lineWidth = 10; c.beginPath(); c.arc(0, 0, 150, 0, TAU); c.fill(); c.stroke();
-  icon(c, s.icon, 0, 0, 1.05, X.t, s.iconOpt || {}); c.restore();
+  icon(c, s.icon, 0, 0, s.iconScale ?? 1.05, X.t, s.iconOpt || {}); c.restore();
 }
 function img(c, src, x, y, w, h, lt, d, o = {}){ // image with a slow Ken-Burns drift, cover-fit
   const im = IMG(src); if (!im || !im.complete || !im.naturalWidth) return false;
@@ -302,6 +302,78 @@ TPL.outro = {dur:3.4, draw(c, lt, s, X){
     c.restore();
   });
   if (s.cta){ text(c, s.cta, 540, 1800, 48, {color:'#FFFFFF', stroke:OL, strokeW:12, alpha:clamp((lt - .8)*3)}); }
+}};
+
+
+// ---------------------------------------------------------------- story scenes
+// Mauricio as a small narrator badge in the corner (used by `scene`)
+function narrator(c, lt, s, X){
+  const x = s.narrX ?? 150, y = s.narrY ?? 1500, r = 112, k = pop(lt, 0, .2);
+  c.save(); c.translate(x, y); c.scale(k, k);
+  c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 26; c.fillStyle = '#F2EEE6'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); c.shadowBlur = 0;
+  c.save(); c.beginPath(); c.arc(0, 0, r - 5, 0, TAU); c.clip(); c.fillStyle = s.narrBg || '#7BD3F7'; c.fillRect(-r, -r, 2*r, 2*r);
+  MAU.mauBust(c, 0, -2, .62, {t:X.t, expr:s.narr || 'talk', talk:X.talk(lt), blink:X.blink(lt), pose:'idle'});
+  c.restore();
+  c.lineWidth = 10; c.strokeStyle = OL; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke();
+  c.lineWidth = 4; c.strokeStyle = '#A3E635'; c.beginPath(); c.arc(0, 0, r - 9, 0, TAU); c.stroke();
+  c.fillStyle = OL; rr(c, -70, r - 22, 140, 38, 19); c.fill(); text(c, 'MAURICIO', 0, r - 3, 22, {color:'#A3E635'});
+  c.restore();
+}
+function prop(c, p, lt, X){
+  const k = p.at != null ? pop(lt, p.at, .25) : 1; if (k <= 0) return;
+  let x = p.x ?? 540, y = p.y ?? 900;
+  if (p.to){ const t0 = p.moveAt ?? p.at ?? 0, m = (p.ease === 'in' ? FX.easeIn : ease)(prog(lt, t0, t0 + (p.moveDur ?? 1))); x = lerp(x, p.to[0], m); y = lerp(y, p.to[1], m); }
+  c.save(); c.translate(x, y + (p.bob ? Math.sin(X.t*3 + x)*p.bob : 0));
+  c.rotate((p.rot || 0) + (p.wobble ? Math.sin(X.t*9)*p.wobble : 0)); const sc = k*(p.s || 1); c.scale(p.flip ? -sc : sc, sc);
+  if (p.glow) glow(c, 0, 0, 300, p.glow);
+  if (p.circle){ c.fillStyle = p.circle === true ? '#FFFFFF' : p.circle; c.strokeStyle = OL; c.lineWidth = 10; c.beginPath(); c.arc(0, 0, 150, 0, TAU); c.fill(); c.stroke(); }
+  if (p.text) text(c, p.text, 0, 0, p.size || 90, {font:p.font === 'title' ? FONT_T : FONT, weight:p.font === 'title' ? 400 : 900, color:p.color || '#FFFFFF', stroke:OL, strokeW:(p.size || 90)*.18});
+  else icon(c, p.icon, 0, 0, 1, X.t, p.opt || {});
+  c.restore();
+}
+function actor(c, ch, lt, X, i){
+  const k = ch.at != null ? pop(lt, ch.at, .25) : 1; if (k <= 0) return;
+  const isMau = ch.who === 'mauricio';
+  let expr = ch.expr || (isMau ? 'talk' : 'neutral'), armL = ch.armL || 'down', armR = ch.armR || 'down';
+  if (ch.beats){
+    let e = expr, l = armL, r = armR; const B = ch.beats.map(b => { e = b[1] || e; l = b[2] || l; r = b[3] || r; return [b[0], e, l, r]; });
+    const b = beatAt(B, lt, .15); expr = b.cur[1];
+    if (isMau){ armL = b.cur[2]; armR = b.cur[3]; }
+    else { armL = CAST.mixArm(b.prev[2], b.cur[2], b.k); armR = CAST.mixArm(b.prev[3], b.cur[3], b.k); }
+  }
+  let x = ch.x ?? 540, y = ch.y ?? 1700;
+  if (ch.to){ const t0 = ch.moveAt ?? 0, m = ease(prog(lt, t0, t0 + (ch.moveDur ?? 1))); x = lerp(x, ch.to[0], m); y = lerp(y, ch.to[1], m); }
+  const sc = ch.s ?? 1.2;
+  const talk = ch.shout ? .45 + .55*Math.abs(Math.sin(X.t*12 + i*2)) : (ch.talk ? X.talk(lt) : 0);
+  const blink = ((X.t + i*1.3) % 3.7) > 3.58;
+  const shake = ch.shake ? Math.sin(X.t*70 + i)*ch.shake : 0;
+  c.save(); if (ch.dim) c.filter = 'brightness(.45) saturate(.5)';
+  c.translate(x + shake, y); c.scale(k, k); c.translate(-x - shake, -y);
+  if (isMau) MAU.mauFull(c, x + shake, y, sc, {t:X.t, expr, talk, blink, armL, armR, flip:ch.flip, tilt:ch.tilt, hop:ch.hop, noShadow:ch.noShadow});
+  else CAST.toon(c, ch.who, x + shake, y, sc, {expr, talk, blink, armL, armR, flip:ch.flip, tilt:(ch.tilt || 0) + Math.sin(X.t*2 + i)*.02, sweat:ch.sweat ? X.t : 0, medal:ch.medal, noShadow:ch.noShadow, look:ch.look, headY:ch.shout ? -talk*6 : 0});
+  c.restore();
+  if (ch.badge){ const kb = pop(lt, ch.badge.at ?? .5, .22); if (kb > 0){ c.save(); c.translate(x, y - 700*sc + Math.sin(X.t*4 + i)*8); c.scale(kb*sc*.55, kb*sc*.55); icon(c, ch.badge.icon, 0, 0, 1, X.t, ch.badge.opt || {}); c.restore(); } }
+  if (ch.label){ const kl = clamp((lt - (ch.labelAt ?? .3))*4); if (kl > 0){ c.save(); c.globalAlpha = kl; c.font = `900 40px ${FONT}`; const w = c.measureText(ch.label).width + 36; c.fillStyle = OL; rr(c, x - w/2, y + 24, w, 56, 28); c.fill(); text(c, ch.label, x, y + 52, 40, {color:'#FFFFFF'}); c.restore(); } }
+}
+
+// 15. SCENE — free layout for story moments: background, guest characters (CAST), props, words, stamp, name banner,
+//     with Mauricio narrating from a corner badge.
+//   cast:  [{who:'captain', x, y (feet), s, expr, armL, armR, beats:[[t, expr, armL, armR]], shout, talk, dim, at, to, badge:{icon, at}, label}]
+//   props: [{icon:'sub', x, y, s, at, to:[x,y], moveAt, moveDur, rot, wobble, bob, glow, circle, back, text}]
+TPL.scene = {dur:3, draw(c, lt, s, X){
+  c.save();
+  camera(c, X, lt, {push:s.push ?? .06, hits:s.hits, shake:s.shake});
+  bg(c, X.t, s.bg || {type:'sub'});
+  const props = s.props || [];
+  props.filter(p => p.back).forEach(p => prop(c, p, lt, X));
+  (s.cast || []).forEach((ch, i) => actor(c, ch, lt, X, i));
+  props.filter(p => !p.back).forEach(p => prop(c, p, lt, X));
+  if (s.tint){ c.fillStyle = s.tint; c.fillRect(-400, -400, W + 800, H + 800); }
+  if (s.name) banner(c, s.name, 540, s.nameY ?? 300, prog(lt, s.nameAt ?? .15, (s.nameAt ?? .15) + .3), {size:s.nameSize || 104, from:-1, edge:s.nameEdge || '#E03131'});
+  if (s.word) bigWord(c, s.word, W/2, s.wordY ?? 300, pop(lt, s.wordAt ?? .1, .22), {t:X.t, color:s.wordColor, wobble:s.wobble});
+  if (s.stamp) stamp(c, s.stamp, s.stampX ?? 540, s.stampY ?? 820, prog(lt, s.stampAt ?? .4, (s.stampAt ?? .4) + .2), {size:s.stampSize || 170, color:s.stampColor || '#E03131'});
+  c.restore();
+  if (s.narrator !== false) narrator(c, lt, s, X);
 }};
 
 window.TPL = TPL;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Mauricio Kit — player</title>
+<title>Mauricio New Plantels — player</title>
 <style>
 @font-face{font-family:'Inter Display';src:url(fonts/InterDisplay-Black.otf);font-weight:900}
 @font-face{font-family:'Inter Display';src:url(fonts/InterDisplay-ExtraBold.otf);font-weight:800}
@@ -17,8 +17,9 @@ body.preview #hud{display:block}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Mauricio Kit</b><br>Click / Space: play-pause · ←/→: ±1 s<br>Drag the mouse across the frame to scrub<br><span id="info"></span></div>
+<div id="hud"><b>Mauricio New Plantels</b><br>Click / Space: play-pause · ←/→: ±1 s<br>Drag the mouse across the frame to scrub<br><span id="info"></span></div>
 <script src="mauricio.js"></script>
+<script src="cast.js"></script>
 <script src="fx.js"></script>
 <script src="templates.js"></script>
 <script>
@@ -100,7 +101,7 @@ function renderAt(t){
   composite(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
   vignette(ctx, .35); grain(ctx, t, .045);
-  if (CFG.captions !== false) drawCaptions(ctx, t, CAPS, CFG.captionStyle || {});
+  if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
   const f = Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
   if (f > 0){ ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
@@ -127,6 +128,9 @@ function sfxEvents(){
     if (n === 'menacing') add(T, 'rumble');
     if (s.icon && ['talk', 'react'].includes(n)) add(T + (s.iconAt ?? .25), 'pop');
     if (s.word) add(T + (s.wordAt ?? .1), 'hit', .7);
+    if (n === 'scene'){ if (s.stamp) add(T + (s.stampAt ?? .4), 'stamp'); if (s.name) add(T + (s.nameAt ?? .15), 'whoosh', .6);
+      (s.props || []).forEach(p => { if (p.at != null) add(T + p.at, p.sfx || 'pop', .8); if (p.to && p.sfx2) add(T + (p.moveAt ?? p.at ?? 0), p.sfx2, .8); });
+      (s.cast || []).forEach(ch => { if (ch.badge) add(T + (ch.badge.at ?? .5), ch.badge.sfx || 'pop'); if (ch.at != null) add(T + ch.at, 'pop', .6); }); }
   });
   return ev.sort((a, b) => a[0] - b[0]);
 }
@@ -136,7 +140,16 @@ const params = new URLSearchParams(location.search);
 const vsrc = params.get('v') || 'videos/showreel.js';
 const sc = document.createElement('script'); sc.src = vsrc;
 sc.onerror = () => { document.body.innerHTML = '<p style="color:#fff;padding:20px">Could not load ' + vsrc + '</p>'; };
+// asset paths in a video script (voice, env, img…) are relative to the script's own folder
+const BASE = vsrc.includes('/') ? vsrc.slice(0, vsrc.lastIndexOf('/') + 1) : '';
+const rel = p => (!p || /^(https?:|file:|data:|\/)/.test(p)) ? p : BASE + p;
+function rebase(cfg){
+  for (const k of ['voice', 'env', 'preview']) if (cfg[k]) cfg[k] = rel(cfg[k]);
+  const fix = o => { if (!o) return; if (o.img) o.img = rel(o.img); if (o.src) o.src = rel(o.src); };
+  cfg.shots.forEach(s => { fix(s); fix(s.a); fix(s.b); fix(s.bg); fix(s.innerBg); });
+}
 sc.onload = () => {
+  rebase(CFG);
   const loadEnv = CFG.env ? new Promise(r => { const e = document.createElement('script'); e.src = CFG.env; e.onload = r; e.onerror = r; document.head.appendChild(e); }) : Promise.resolve();
   CFG.shots.forEach(s => { s.tpl_name = s.tpl; });
   const imgs = []; CFG.shots.forEach(s => { for (const k of ['img']) if (s[k]) imgs.push(s[k]); if (s.a?.img) imgs.push(s.a.img); if (s.b?.img) imgs.push(s.b.img); if (s.bg?.src) imgs.push(s.bg.src); });
