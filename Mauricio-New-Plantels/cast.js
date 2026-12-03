@@ -9,7 +9,7 @@
 //  Robe characters (Babylon): belshazzar, nabonidus, daniel, noble1-3, lady1-2, magus1-2, persian1-2, explorer.
 //    extra pose options: hold:'cup'|'spear'|'torch'|'scroll'|'cylinder'|'shovel' (holdL for the left hand), armsFront (arms over the head),
 //    knock (knees knocking), walk, lean.
-//  expr: neutral happy talk wow think blown nope haha uhoh ohno trust huh determined angry sad relief no calm
+//  expr: neutral happy talk wow think blown nope haha uhoh ohno trust huh determined angry sad relief no calm horror
 //  arms: down relax hips book point pointHi fwd wipe fist up wave chin
 // =====================================================================
 (function(){
@@ -92,6 +92,7 @@ const EXPR = {
   merry:     {brow:[-.12,-.12,-8], eyes:'c', mouth:'grin'},
   wise:      {brow:[-.08,-.08,-2], eyes:'h', mouth:'smile'},
   stern:     {brow:[.3,.3,4], eyes:'n', mouth:'flat'},
+  horror:    {brow:[-.55,-.55,-20], eyes:'w', mouth:'o'},
 };
 
 function ln(c, pts, w, col){ c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.lineWidth=w; c.strokeStyle=col; c.lineCap='round'; c.lineJoin='round'; c.stroke(); }

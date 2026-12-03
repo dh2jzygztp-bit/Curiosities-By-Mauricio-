@@ -26,6 +26,7 @@ The track is in `music/sneaky-snitch.mp3` (credit in `music/CREDITS.txt`). It pl
 - `voice.mp3`: the ElevenLabs voiceover. `voice_env.js`: its mouth envelope (from `tools/voice.py`).
 - `words.json`: word-by-word timings of the voice: `[start, end, word]`.
 - `music/`: the background track and its credit.
+- `YOUTUBE.md`: title, description (with the music credit), tags and pinned comment for publishing. `thumbnail/thumbnail.jpg`: the cover (made by `thumbnail/thumb.js`).
 - `GUION.md`: the script (English for ElevenLabs, Spanish reference), the first shot plan and the sources. `voz_en.txt` and `voz_es.txt`: the plain script.
 
 ## How it is built

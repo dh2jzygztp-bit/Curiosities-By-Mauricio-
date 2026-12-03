@@ -98,7 +98,7 @@ Full-frame backgrounds that over-fill the frame and keep moving (flames, dust, c
 - `cityNight`: Babylon at night with the Ishtar Gate (`army:true` for Persian torches). `desert`: sunset at the ruins of Ur with a dig site. `mideast`: drawn map of the Middle East (use with `map`, `waves:false`, `lands:false`).
 - Icons: `ghosthand cup scales cylinder table spear torch shovel scroll tablet throne podium char ({who, expr, bg}) crowd lampstand aura handicon`.
 
-Robe characters in `cast.js`: `belshazzar nabonidus daniel noble1 noble2 noble3 lady1 lady2 magus1 magus2 persian1 persian2 explorer`. Extra cast options: `hold:'cup'` (also spear, torch, scroll, cylinder, shovel; `holdL`, `holdS`, `holdRot`), `armsFront` (arms over the head, e.g. drinking), `knock` (knees knocking), `walking`, `lean`, `bob`/`bobSpeed`, `sway`. Extra expressions: `scared terror proud merry wise stern`.
+Robe characters in `cast.js`: `belshazzar nabonidus daniel noble1 noble2 noble3 lady1 lady2 magus1 magus2 persian1 persian2 explorer`. Extra cast options: `hold:'cup'` (also spear, torch, scroll, cylinder, shovel; `holdL`, `holdS`, `holdRot`), `armsFront` (arms over the head, e.g. drinking), `knock` (knees knocking), `walking`, `lean`, `bob`/`bobSpeed`, `sway`. Extra expressions: `scared terror horror proud merry wise stern`.
 
 ## Camera moves and no blur
 
