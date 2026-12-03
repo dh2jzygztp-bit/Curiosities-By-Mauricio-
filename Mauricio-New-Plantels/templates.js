@@ -263,6 +263,7 @@ TPL.board = {dur:3.6, draw(c, lt, s, X){
 // 11. VERSUS — top vs bottom with a VS badge
 TPL.versus = {dur:3, draw(c, lt, s, X){
   camera(c, X, lt, {push:.04, hits:[.55, ...(s.hits || [])]});
+  if (s.bg) bg(c, X.t, s.bg); // optional: what shows behind the panels while they slide in (black otherwise)
   const A = s.a || {label:'THIS', icon:'question', color:'#3A86FF'}, B = s.b || {label:'THAT', icon:'question', color:'#E03131'};
   const ka = easeOut(prog(lt, 0, .3)), kb = easeOut(prog(lt, .2, .5));
   c.save(); c.translate(-(1 - ka)*W, 0); c.fillStyle = A.color; c.beginPath(); c.moveTo(-300, -300); c.lineTo(W + 300, -300); c.lineTo(W + 300, 900); c.lineTo(-300, 1060); c.closePath(); c.fill(); c.restore();

@@ -59,7 +59,7 @@ A shot looks like this:
 | `menacing` | dark, evil grin, floating menacing symbols | `word`, `expr` |
 | `panic` | alarm lights, screaming, flying warning icons | `word`, `flyIcon` |
 | `board` | full-body Mauricio with a pointer at a chalkboard | `lines:[…]`, `bigLine`, `underline` |
-| `versus` | top vs bottom with a VS burst | `a:{label, icon, color, img}`, `b:{…}` |
+| `versus` | top vs bottom with a VS burst | `a:{label, icon, color, img}`, `b:{…}`, `bg` (behind the panels as they slide in) |
 | `year` | a big number rolls up (year, count, death toll) | `from`, `to`, `label`, `icon`, `prefix`, `suffix`, `plain` |
 | `frame` | a framed painting/photo on a wall, Mauricio reacts | `img` (your picture), `icon`, `label` |
 | `outro` | question to the audience with answer buttons | `question`, `options:[['YES','#2FB344'],['NO','#E03131']]`, `cta` |

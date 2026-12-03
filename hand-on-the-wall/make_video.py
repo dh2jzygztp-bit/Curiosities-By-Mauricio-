@@ -155,7 +155,7 @@ shot(31.80, tpl='scene', **{'in': 'iris'}, bg={'type': 'palace', 'writing': ['ME
 shot(33.90, tpl='nope', **{'in': 'whip'}, claim='KING BELSHAZZAR', icon='scales', stamp='WANTING!', stampAt=A(34.88) - 33.9,
      bg={'type': 'dots', 'color': '#5B2C83', 'dot': 'rgba(0,0,0,.18)'}, capY=1060)
 # 17. your kingdom goes to the Medes and Persians
-shot(35.60, tpl='versus', **{'in': 'swirl'},
+shot(35.60, tpl='versus', **{'in': 'zoom'}, bg={'type': 'sunburst', 'a': '#FFD43B', 'b': '#FAB005', 'spin': .6},
      a={'label': 'BABYLON', 'icon': 'char', 'iconOpt': {'who': 'belshazzar', 'expr': 'scared', 'bg': '#F3E6FF'}, 'color': '#6B2D90'},
      b={'label': 'MEDO-PERSIA', 'icon': 'char', 'iconOpt': {'who': 'persian1', 'expr': 'stern', 'bg': '#FFF3D6'}, 'color': '#C92A2A'},
      mauX=960, scale=.8, beats=[[0, 'wow', 'shrug'], [A(37.0), 'shock', 'cheeks']], capY=1200)
