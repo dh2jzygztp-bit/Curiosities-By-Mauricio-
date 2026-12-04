@@ -87,11 +87,12 @@ async function renderRange(browser, a, b, file, fps) {
   }
   execFileSync('python3', py, { cwd: ROOT, stdio: 'inherit' });
 
-  // loudness to -14 LUFS in two passes: measure, then one fixed (linear) gain, so the level never pumps or swells at the start
+  // loudness to about -14 LUFS: measure, apply ONE fixed gain (so the level never pumps or swells at the start),
+  // then a fast look-ahead limiter at -2 dBFS that only touches the loudest peaks (no clipping after AAC)
   const loud = audio => {
-    const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', audio, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
-    const m = JSON.parse(r.stderr.slice(r.stderr.lastIndexOf('{')));
-    return `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+    const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', audio, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' });
+    const I = parseFloat((r.stderr.match(/I:\s+(-?[\d.]+) LUFS/g) || []).pop().match(/-?[\d.]+/)[0]);
+    return `volume=${(-13.6 - I).toFixed(2)}dB,alimiter=limit=0.79:attack=4:release=60:level=disabled`;
   };
   const mux = (audio, out) => execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-i', audio,
     '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',

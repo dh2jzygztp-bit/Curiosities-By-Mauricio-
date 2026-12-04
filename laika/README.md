@@ -62,7 +62,7 @@ A 65-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - **The sound:**
   - The music plays from the first frame to the last, with no drop-outs and at its normal speed. It dips gently under the voice, with a slow attack and release so it never pumps.
   - There are only a few soft sound effects (whooshes, pops, stamps, the launch rumble, a piano note). The noisy ones (crowds, wind, alarms, record scratch) were taken out.
-  - The final loudness is set in two passes (-14 LUFS, one fixed gain), so the start is as clear as the rest.
+  - The loudness is -14 LUFS with one fixed gain, and the true peak is -1.7 dBFS. The start is as clear as the rest, and nothing clips.
 
 ## Render
 

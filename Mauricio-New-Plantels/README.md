@@ -55,7 +55,7 @@ These go at the top level of `VIDEO({...})`, next to `shots` (see `../no-pain/vi
 - `cutSfx:false`: no automatic whoosh on transitions, for when your shots place their own sounds. Each shot can also have `sfx:[[t, 'pop', gain]]`, with `t` in seconds from the shot start.
 - `music:{src:'music/song.mp3', start:1.6, vol:.2, tempo:1.08, duck:.5, cuts:[[8.1, 8.8]]}`: `build.js` mixes this in when you don't pass `--music`. The song starts `start` seconds in and plays at `tempo` speed. It dips under the voice by `duck` and stops for each `cuts` window (times in the video).
   - Optional: `fadeIn` and `fadeOut` (seconds, default 0.4 and 1.2), and `duckAttack` and `duckRelease` (seconds, default 0.03 and 0.4). Slower values, such as `duckAttack:.15, duckRelease:.9`, stop the music from pumping between phrases.
-  - The final mix is set to -14 LUFS in two passes, with one fixed gain, so the level never swells at the start.
+  - The final mix is measured, raised to about -14 LUFS with one fixed gain (so the level never swells at the start), and then a fast limiter at -2 dBFS catches the loudest peaks.
 - Captions can carry exact word times: `'What@0.00 would@0.26 *YOUR*@0.42'`.
 
 ## The 15 templates
