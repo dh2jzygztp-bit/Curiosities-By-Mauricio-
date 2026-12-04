@@ -323,8 +323,9 @@ function prop(c, p, lt, X){
   const k = p.at != null ? pop(lt, p.at, .25) : 1; if (k <= 0) return;
   let x = p.x ?? 540, y = p.y ?? 900;
   if (p.to){ const t0 = p.moveAt ?? p.at ?? 0, m = (p.ease === 'in' ? FX.easeIn : ease)(prog(lt, t0, t0 + (p.moveDur ?? 1))); x = lerp(x, p.to[0], m); y = lerp(y, p.to[1], m); }
+  let os = 1; if (p.orbit){ const [ox, oy, rx, ry, sp] = p.orbit, a = X.t*(sp ?? 1.5) + (p.phase || 0); x = ox + Math.cos(a)*rx; y = oy + Math.sin(a)*ry; os = .8 + .2*Math.sin(a); }
   c.save(); c.translate(x, y + (p.bob ? Math.sin(X.t*3 + x)*p.bob : 0));
-  c.rotate((p.rot || 0) + (p.wobble ? Math.sin(X.t*9)*p.wobble : 0)); const sc = k*(p.s || 1); c.scale(p.flip ? -sc : sc, sc);
+  c.rotate((p.rot || 0) + (p.wobble ? Math.sin(X.t*9)*p.wobble : 0)); const sc = k*(p.s || 1)*os; c.scale(p.flip ? -sc : sc, sc);
   if (p.glow) glow(c, 0, 0, 300, p.glow);
   if (p.circle){ c.fillStyle = p.circle === true ? '#FFFFFF' : p.circle; c.strokeStyle = OL; c.lineWidth = 10; c.beginPath(); c.arc(0, 0, 150, 0, TAU); c.fill(); c.stroke(); }
   if (p.text) text(c, p.text, 0, 0, p.size || 90, {font:p.font === 'title' ? FONT_T : FONT, weight:p.font === 'title' ? 400 : 900, color:p.color || '#FFFFFF', stroke:OL, strokeW:(p.size || 90)*.18});
@@ -359,7 +360,7 @@ function actor(c, ch, lt, X, i){
 // 15. SCENE — free layout for story moments: background, guest characters (CAST), props, words, stamp, name banner,
 //     with Mauricio narrating from a corner badge.
 //   cast:  [{who:'captain', x, y (feet), s, expr, armL, armR, beats:[[t, expr, armL, armR]], shout, talk, dim, at, to, badge:{icon, at}, label}]
-//   props: [{icon:'sub', x, y, s, at, to:[x,y], moveAt, moveDur, rot, wobble, bob, glow, circle, back, text}]
+//   props: [{icon:'sub', x, y, s, at, to:[x,y], moveAt, moveDur, orbit:[cx, cy, rx, ry, speed], phase, rot, wobble, bob, glow, circle, back, text}]
 TPL.scene = {dur:3, draw(c, lt, s, X){
   c.save();
   camera(c, X, lt, {push:s.push ?? .06, hits:s.hits, shake:s.shake});
