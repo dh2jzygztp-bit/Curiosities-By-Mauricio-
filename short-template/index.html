@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mauricio Short Template</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton.ttf)}
+@font-face{font-family:'Special Elite';src:url(fonts/SpecialElite.ttf)}
+@font-face{font-family:'Playfair';src:url(fonts/PlayfairBlack.ttf);font-weight:900}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+canvas{display:block;width:1080px;height:1920px}
+body.preview canvas{width:auto;height:100vh;margin:0 auto}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="toon.js"></script>
+<script src="voice_sync.js"></script>
+<script>
+'use strict';
+// ============================================================
+//  Curiosities By Mauricio — short template (1080x1920, 30 fps)
+//  Everything is timed from voice_sync.js (made by tools/voice_sync.py):
+//   - Mauricio's mouth  <- visemes (open/wide/round/teeth) per frame
+//   - Mauricio's face   <- the ElevenLabs tag of the current line (TAG_EXPR)
+//   - head nods         <- stressed syllables
+//   - captions          <- script lines aligned to the audio, words spread over voiced frames
+//  To make a new short: replace SCENE_FOR_LINE / scene functions. Timings never need retyping.
+// ============================================================
+const V = window.VOICE || {fps:30, dur:5, open:[], lines:[]};
+const W = 1080, H = 1920, TOTAL = V.dur + .6, TR = .4;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const off = document.createElement('canvas'); off.width = W; off.height = H; const octx = off.getContext('2d');
+const FT = 'Anton', FC = '"Inter Display", Inter, sans-serif', TAU = Math.PI*2;
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp = (a,b,t)=>a+(b-a)*t, prog = (t,a,b)=>clamp((t-a)/(b-a));
+const ease = t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}, easeOut = t=>1-Math.pow(1-clamp(t),3);
+const easeBack = t=>{t=clamp(t);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+
+// ---------- ElevenLabs tag -> Mauricio expression ----------
+const TAG_EXPR = {
+  curious:'huh', mischievously:'trust', mischievous:'trust', calm:'talk', serious:'determined', dramatic:'ohno',
+  surprised:'wow', whispers:'trust', excited:'blown', amazed:'wow', happy:'happy', sad:'sad', laughs:'haha',
+  upbeat:'happy', thoughtful:'think', worried:'uhoh', angry:'angry', sarcastic:'trust', shocked:'wow',
+};
+const LINES = V.lines || [];
+function lineAt(t){ let idx = -1; for (let i = 0; i < LINES.length; i++) if (t >= LINES[i].s - .15) idx = i; return idx; }
+function exprAt(t){
+  const i = lineAt(t); if (i < 0) return 'happy';
+  const L = LINES[i], e = TAG_EXPR[L.tag] || 'talk';
+  // listening face in long gaps after a line
+  if (t > L.e + .5 && i < LINES.length - 1 && t < LINES[i+1].s - .15) return 'neutral';
+  return e;
+}
+// Mauricio pose from the voice: mouth, nod on stressed syllables, tiny sway while talking
+function mauPose(t, extra = {}){
+  const v = voiceAt(V, t);
+  return {expr:exprAt(t), vis:v, headY:-v.nod*9 - v.open*3, tilt:Math.sin(t*1.9)*.03*(.3 + v.open) + v.nod*.02,
+    blink:blinkAt(t, 1), look:[Math.sin(t*.37)*.15, 0], ...extra};
+}
+
+// ---------- helpers ----------
+function fillBG(c,stops){const g=c.createLinearGradient(0,0,0,H);stops.forEach(([o,col])=>g.addColorStop(o,col));c.fillStyle=g;c.fillRect(-400,-400,W+800,H+800);}
+// 2D-in-3D: draw at a depth (0 = far, 1 = subject plane, >1 = foreground); camera = {x,y,z,r}
+function layer(c,cam,depth,draw,blur=0){
+  c.save(); if(blur>0) c.filter=`blur(${blur}px)`;
+  const z=1+(cam.z-1)*depth; c.translate(W/2,H/2); if(cam.r) c.rotate(cam.r*depth); c.scale(z,z);
+  c.translate(-W/2+(cam.x||0)*depth,-H/2+(cam.y||0)*depth); draw(c); c.restore();
+}
+function glow(c,x,y,r,col,a=1){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.save();c.globalAlpha*=a;c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore();}
+function txt(c,s,x,y,size,o={}){
+  if((o.alpha??1)<=0.001) return; c.save(); c.globalAlpha*=o.alpha??1; c.translate(x,y); if(o.rot) c.rotate(o.rot); if(o.scale) c.scale(o.scale,o.scale);
+  c.font=`${o.weight||''} ${size}px ${o.font||FT}`.trim(); c.textAlign='center'; c.textBaseline='middle'; if(o.ls) c.letterSpacing=o.ls+'px';
+  if(o.stroke){c.lineJoin='round';c.lineWidth=o.strokeW||10;c.strokeStyle=o.stroke;c.strokeText(s,0,0);}
+  c.fillStyle=o.color||'#fff'; c.fillText(s,0,0); c.restore();
+}
+function rrect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
+
+// ---------- narrator bubble (corner) ----------
+function narrator(c,t,hide){
+  const a = Math.min(easeBack(prog(t,.3,.7)), 1-hide); if (a <= 0) return;
+  const x = 150, y = 1335, r = 112;
+  c.save(); c.translate(x,y); c.scale(a,a);
+  c.shadowColor='rgba(0,0,0,.6)'; c.shadowBlur=30; c.fillStyle='#F2EEE6'; c.beginPath(); c.arc(0,0,r,0,TAU); c.fill(); c.shadowBlur=0;
+  c.save(); c.beginPath(); c.arc(0,0,r-4,0,TAU); c.clip();
+  c.fillStyle='#E3ECD3'; for(let i=-4;i<5;i++) for(let j=-4;j<5;j++){c.beginPath();c.arc(i*32+(j%2)*16,j*28,3,0,TAU);c.fill();}
+  const v = voiceAt(V,t), reading = (t % 6) < 1.4 && v.open < .2;
+  toon(c,'mauricio',0,262,.62,mauPose(t,{book:true,armL:'book',armR:'book',noShadow:true,look:reading?[0,.8]:[0,0]}));
+  c.restore();
+  c.lineWidth=10; c.strokeStyle='#12291F'; c.beginPath(); c.arc(0,0,r,0,TAU); c.stroke();
+  c.lineWidth=4; c.strokeStyle='#A3E635'; c.beginPath(); c.arc(0,0,r-8,0,TAU); c.stroke();
+  c.fillStyle='#12291F'; rrect(c,-66,-r-18,132,34,17); c.fill();
+  txt(c,'MAURICIO',0,-r-1,21,{font:FC,weight:900,color:'#A3E635',ls:2});
+  c.restore();
+}
+
+// ============================================================
+//  SCENES — replace these with the story's art.
+//  Default: one placeholder 2.5D card per script line + Mauricio full screen on the last line.
+// ============================================================
+function scenePlaceholder(c,lt,t,L,i){
+  const cam={x:Math.sin(t*.3)*30,y:0,z:lerp(1,1.12,ease(lt/6))};
+  const hue=(i*47)%360;
+  fillBG(c,[[0,`hsl(${hue},35%,14%)`],[1,`hsl(${hue+30},40%,6%)`]]);
+  layer(c,cam,.2,c=>{for(let k=0;k<40;k++){c.fillStyle=`hsla(${hue},40%,70%,.08)`;c.beginPath();c.arc((k*233)%1200-60,(k*577)%2000,30+(k*13)%90,0,TAU);c.fill();}});
+  layer(c,cam,.6,c=>{c.fillStyle=`hsla(${hue},30%,30%,.9)`;for(let k=0;k<7;k++){const w=120+(k*37)%120,h=380+(k*91)%420;c.fillRect(k*165-40,1500-h,w,h+600);}});
+  layer(c,cam,1,c=>{const a=easeOut(prog(lt,.1,.5));c.save();c.translate(540,820);c.rotate(-.03);c.scale(lerp(.8,1,easeBack(a)),lerp(.8,1,easeBack(a)));c.globalAlpha=a;
+    c.fillStyle='#F5EFE2';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=50;rrect(c,-400,-260,800,520,24);c.fill();c.shadowBlur=0;
+    txt(c,`SCENE ${i+1}`,0,-170,48,{color:'#7a2e2e',ls:6});
+    const words=(L.cap||L.text).toUpperCase().split(' ');let lines=[''];for(const w of words){if((lines[lines.length-1]+' '+w).length>18)lines.push(w);else lines[lines.length-1]+=(lines[lines.length-1]?' ':'')+w;}
+    lines.slice(0,4).forEach((ln,k)=>txt(c,ln,0,-70+k*80,70,{color:'#1d1d1d'}));
+    txt(c,`[${L.tag||'—'}]  →  ${TAG_EXPR[L.tag]||'talk'}`,0,220,30,{font:FC,weight:700,color:'#7a2e2e'});c.restore();});
+}
+function sceneOutro(c,lt,t){
+  const cam={x:Math.sin(t*.3)*15,y:0,z:lerp(1.08,1,ease(lt/4))};
+  fillBG(c,[[0,'#10261c'],[1,'#050c08']]);
+  layer(c,cam,.3,c=>glow(c,540,1250,700,'rgba(163,230,53,.22)'));
+  const ma=easeOut(prog(lt,.05,.6));
+  layer(c,cam,1,c=>toon(c,'mauricio',560,lerp(2700,1890,ma),1.45,mauPose(t,{pointer:true,armR:mixArm('down','pointHi',ease(prog(lt,.6,1.1))),armL:'hips',look:[.1,-.4]})));
+  txt(c,'NOW YOU TELL ME…',540,300,84,{alpha:prog(lt,.2,.5),color:'#A3E635',ls:3});
+}
+
+// one scene per script line by default; the last line (the question) is the outro
+const SCENES = (()=>{
+  if (!LINES.length) return [{s:0,e:TOTAL,f:(c,lt,t)=>scenePlaceholder(c,lt,t,{text:'Run tools/voice_sync.py first',tag:''},0)}];
+  const out = LINES.map((L,i)=>({s:i?LINES[i].s-.1:0, f:(c,lt,t)=>scenePlaceholder(c,lt,t,L,i)}));
+  // outro = Mauricio full screen from his catchphrase "Now you tell me" (or the last line)
+  let oi = LINES.findIndex(L=>/^now you tell me/i.test(L.text)); if (oi < 0) oi = LINES.length-1;
+  const res = out.slice(0, oi+1); res[oi].f = sceneOutro; res[oi].outro = true;
+  res.forEach((sc,i)=>sc.e = i<res.length-1 ? res[i+1].s : TOTAL);
+  return res;
+})();
+
+// ---------- captions: words spread over the line's VOICED frames (skips pauses) ----------
+const CHUNKS=(()=>{
+  const out=[]; const voiced=f=>(V.open[f]||0)>.06;
+  for(const L of LINES){
+    const words=(L.cap||L.text).split(' ').filter(Boolean); const fs=Math.round(L.s*V.fps), fe=Math.round(L.e*V.fps);
+    const vf=[]; for(let f=fs;f<fe;f++) if(voiced(f)) vf.push(f); if(!vf.length) for(let f=fs;f<fe;f++) vf.push(f);
+    const wl=words.map(w=>w.replace(/[^A-Za-z0-9]/g,'').length+2), tot=wl.reduce((a,b)=>a+b,0);
+    let acc=0; const toks=words.map((d,i)=>{const a=vf[Math.min(vf.length-1,Math.floor(acc/tot*vf.length))]; acc+=wl[i];
+      const b=vf[Math.min(vf.length-1,Math.ceil(acc/tot*vf.length)-1)]; return {d,s:a/V.fps,e:(b+1)/V.fps};});
+    let cur=[]; const flush=()=>{if(cur.length){out.push({words:cur,s:cur[0].s,e:cur[cur.length-1].e});cur=[];}};
+    for(const k of toks){const len=cur.reduce((a,b)=>a+b.d.length+1,0)+k.d.length; if(cur.length>=3||(cur.length&&len>17)) flush(); cur.push(k); if(/[.,:?!…]$/.test(k.d)&&cur.length>=2) flush();}
+    flush();
+  }
+  out.forEach((ch,i)=>{const n=out[i+1]; ch.vis=n?Math.min(n.s,ch.e+.45):ch.e+.6;}); return out;
+})();
+function captions(c,t){
+  const ch=CHUNKS.find(k=>t>=k.s-.02&&t<k.vis); if(!ch) return;
+  const size=78; c.save(); c.font=`900 ${size}px ${FC}`; c.textBaseline='middle';
+  const sp=c.measureText(' ').width, ws=ch.words.map(w=>c.measureText(w.d.toUpperCase()).width), total=ws.reduce((a,b)=>a+b,0)+sp*(ws.length-1);
+  const pop=easeBack(prog(t,ch.s,ch.s+.12)), y=1500; c.translate(540,y); c.scale(lerp(.82,1,pop),lerp(.82,1,pop)); c.translate(-540,-y);
+  let x=540-total/2;
+  ch.words.forEach((w,i)=>{const word=w.d.toUpperCase(), active=t>=w.s&&t<w.e+.05, loud=w.d.replace(/[^A-Za-z]/g,'').length>1&&w.d===w.d.toUpperCase()&&/[A-Z]/.test(w.d);
+    c.lineJoin='round'; c.lineWidth=16; c.strokeStyle='#000'; c.textAlign='left'; c.strokeText(word,x,y);
+    c.fillStyle=active?'#ffd43b':(/^\d/.test(w.d)||loud?'#ff4b3e':'#fff'); c.fillText(word,x,y); x+=ws[i]+sp;});
+  c.restore();
+}
+
+// ---------- compositing ----------
+function drawScene(c,sc,t){c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';c.clearRect(0,0,W,H);sc.f(c,t-sc.s,t);c.restore();}
+function renderAt(t){
+  let i=SCENES.findIndex(s=>t<s.e); if(i<0) i=SCENES.length-1;
+  const sc=SCENES[i]; let A=null,B=null,al=0;
+  if(i>0&&t<sc.s+TR/2){A=SCENES[i-1];B=sc;al=(t-(sc.s-TR/2))/TR;}
+  else if(i<SCENES.length-1&&t>sc.e-TR/2){A=sc;B=SCENES[i+1];al=(t-(sc.e-TR/2))/TR;}
+  if(A){drawScene(ctx,A,t);drawScene(octx,B,t);ctx.save();ctx.globalAlpha=ease(al);ctx.drawImage(off,0,0);ctx.restore();} else drawScene(ctx,sc,t);
+  const v=ctx.createRadialGradient(540,960,500,540,960,1250); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.55)'); ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
+  const outro=SCENES.find(s=>s.outro); narrator(ctx,t,outro?prog(t,outro.s-.3,outro.s):0);
+  captions(ctx,t);
+  const fade=Math.max(1-prog(t,0,.3),prog(t,TOTAL-.45,TOTAL)); if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade})`;ctx.fillRect(0,0,W,H);}
+}
+window.renderAt=renderAt; window.TOTAL=TOTAL; window.FRAMES=Math.ceil(TOTAL*30);
+
+Promise.all([document.fonts.load('100px Anton'),document.fonts.load(`900 40px ${FC}`)]).then(()=>{
+  window.ready=true;
+  if(!/render/.test(location.search)){
+    document.body.classList.add('preview'); const au=new Audio('voice.mp3'); let t0=null; renderAt(0);
+    document.body.onclick=()=>{au.currentTime=0;au.play();t0=performance.now();};
+    (function loop(){if(t0!==null) renderAt(Math.min(au.currentTime,TOTAL)); requestAnimationFrame(loop);})();
+  }
+});
+</script>
+</body>
+</html>
