@@ -45,6 +45,17 @@ A shot looks like this:
 - `cam:[[0, 1.3, 0, 300], [1.2, 1, 0, 0], [2, 1.6, -100, 500, 0, 'snap']]`: camera moves inside the shot (see *Camera moves* below).
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
 
+### Video-wide options
+
+These go at the top level of `VIDEO({...})`, next to `shots` (see `../no-pain/video.js` for a full example):
+
+- `include:['sets.js', 'shots.js']`: your own scripts, loaded in order before the video. Use them to add templates (`TPL.name = {dur, draw(c, lt, s, X), sfx(s)}`).
+- `noBlur:true`: no blur anywhere. Transitions stay sharp. A `whip` then butts the two shots together with an ink seam (add `noBlurWhip:'streaks'` for white speed streaks instead, as in `../hand-on-the-wall/`). `zoom` and `swirl` drop their ghost copies. See *Camera moves and no blur* below.
+- `fade:false`: no black fade in or out (use it for videos that loop). `vignette:.2` and `grain:.03` change those overlays; `0` turns them off.
+- `cutSfx:false`: no automatic whoosh on transitions, for when your shots place their own sounds. Each shot can also have `sfx:[[t, 'pop', gain]]`, with `t` in seconds from the shot start.
+- `music:{src:'music/song.mp3', start:1.6, vol:.2, tempo:1.08, duck:.5, cuts:[[8.1, 8.8]]}`: `build.js` mixes this in when you don't pass `--music`. The song starts `start` seconds in and plays at `tempo` speed. It dips under the voice by `duck` and stops for each `cuts` window (times in the video).
+- Captions can carry exact word times: `'What@0.00 would@0.26 *YOUR*@0.42'`.
+
 ## The 15 templates
 
 | template | what it is | main parameters |
@@ -104,8 +115,12 @@ Robe characters in `cast.js`: `belshazzar nabonidus daniel noble1 noble2 noble3 
 ## Camera moves and no blur
 
 - `cam:[[time, zoom, x, y, rot, 'snap'?], …]` on any shot: `x`, `y` are where the centre of the frame looks (offset from the middle, in frame pixels), `zoom` ≥ 1. The camera glides between keys; a key marked `'snap'` cuts to the new angle with a small punch.
-- `noBlur:true` at the top of the video script turns off the blur in transitions: whips use speed streaks instead, and zoom/swirl/blur transitions drop their blur and ghost copies. The `blur` background (the default of `title`) and `title` with `img` are still blurred, so give `title` shots another `bg` and don't use `img` there.
-- `sfx:[[time, kind, gain, seconds?], …]` at the top of the script adds sound cues on top of the automatic ones. Kinds: `whoosh pop tick hit boom stamp ding alarm rumble crowd lyre drone scratch knock clink thud sparkle gasp wind march` (the last ones with a length take `seconds`).
+- `noBlur:true` at the top of the video script turns off the blur in transitions: whips butt the shots together with an ink seam (or use white speed streaks with `noBlurWhip:'streaks'`), and zoom/swirl/blur transitions drop their blur and ghost copies. The `blur` background (the default of `title`) and `title` with `img` are still blurred, so give `title` shots another `bg` and don't use `img` there.
+- `sfx:[[time, kind, gain, seconds?], …]` at the top of the script adds sound cues on top of the automatic ones. Kinds (all in `tools/mix.py`):
+  - basics: `whoosh pop tick hit boom stamp ding alarm rumble`
+  - cartoon set (from `no-pain/`): `scratch` (record scratch) `bonk zap piano sizzle clink` (glass) `sparkle heart snap chain boing fall crowd` ("ooooh") `pills sting`
+  - story set (from `hand-on-the-wall/`): `murmur` (party crowd) `lyre drone scrape` (writing on plaster) `knock cup` (metal cup falling) `thud twinkle gasp wind march`
+  - `murmur lyre drone scrape wind march` take a length in `seconds`.
 
 **Expressions (`expr`):** neutral talk happy laugh wow shock scream cry sad angry rage smug evil think suspicious nervous oops deadpan dead dizzy starstruck love wink confused disgust determined calm
 
@@ -146,3 +161,8 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
 - `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
+- Voice and captions, in this order (see `../no-pain/` for a worked example):
+  1. `tools/words.py`: word-by-word timings of a voice (needs `pip install faster-whisper`).
+  2. `tools/tighten.py`: shortens the gaps between words, keeps the pauses you name, and can speed it up with `--tempo`. Run `words.py` again afterwards.
+  3. `tools/caps.py`: turns `words.json` and a text file with one caption per line into the `captions` list, each word on its exact time.
+- `music/`: the only music tracks the videos use, all by Kevin MacLeod under CC BY 4.0. `music/CREDITS.md` lists them and has the credit to paste into the description.

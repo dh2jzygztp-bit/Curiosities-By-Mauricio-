@@ -8,6 +8,7 @@ VIDEO({
   env: "voice_env.js",
   total: 69.25,
   noBlur: true,
+  noBlurWhip: "streaks",
   captions: [
     [0.0, 0.88, "In the middle of"],
     [0.88, 1.98, "a *king's party*..."],
@@ -53,7 +54,7 @@ VIDEO({
     [66.38, 67.84, "sentence about *YOUR* life..."],
     [68.22, 68.96, "what would it *say*?"],
   ],
-  sfx: [[0.0, "crowd", 0.9, 2.5], [0.0, "lyre", 0.8, 2.4], [2.45, "drone", 0.9, 6.5], [6.4, "scratch", 1, 1.9], [15.5, "crowd", 0.8, 3.5], [15.5, "lyre", 0.7, 3.4], [19.4, "clink", 0.8], [22.3, "drone", 1, 3.6], [22.45, "scratch", 1, 1.1], [22.3, "gasp", 0.9], [24.38, "knock", 1], [24.52, "knock", 1], [24.66, "knock", 1], [24.8, "knock", 1], [25.36, "clink", 1], [26.0, "drone", 0.8, 3.5], [38.4, "wind", 0.9, 1.7], [38.5, "march", 0.9, 1.5], [40.25, "thud", 1], [40.7, "drone", 0.7, 1.0], [49.45, "sparkle", 0.9], [50.3, "sparkle", 0.9], [51.7, "sparkle", 0.8], [61.1, "sparkle", 0.7]],
+  sfx: [[0.0, "murmur", 0.9, 2.5], [0.0, "lyre", 0.8, 2.4], [2.45, "drone", 0.9, 6.5], [6.4, "scrape", 1, 1.9], [15.5, "murmur", 0.8, 3.5], [15.5, "lyre", 0.7, 3.4], [19.4, "cup", 0.8], [22.3, "drone", 1, 3.6], [22.45, "scrape", 1, 1.1], [22.3, "gasp", 0.9], [24.38, "knock", 1], [24.52, "knock", 1], [24.66, "knock", 1], [24.8, "knock", 1], [25.36, "cup", 1], [26.0, "drone", 0.8, 3.5], [38.4, "wind", 0.9, 1.7], [38.5, "march", 0.9, 1.5], [40.25, "thud", 1], [40.7, "drone", 0.7, 1.0], [49.45, "twinkle", 0.9], [50.3, "twinkle", 0.9], [51.7, "twinkle", 0.8], [61.1, "twinkle", 0.7]],
   shots: [
     // 1
     {"tpl": "scene", "dur": 2.4, "bg": {"type": "palace", "crowd": true}, "push": 0, "cam": [[0, 1.12, 0, 150], [1.55, 1.12, 0, 110], [2.35, 1.3, 0, -330]], "cast": [{"who": "noble2", "x": 120, "y": 1690, "s": 1.0, "expr": "merry", "armR": "up", "hold": "cup", "bob": 8}, {"who": "lady1", "x": 330, "y": 1720, "s": 0.98, "expr": "haha", "armL": "wave", "bob": 6, "bobSpeed": 6}, {"who": "belshazzar", "x": 570, "y": 1760, "s": 1.22, "expr": "merry", "armR": "up", "hold": "cup", "bob": 5}, {"who": "noble1", "x": 820, "y": 1720, "s": 1.0, "expr": "haha", "armL": "up", "holdL": true, "hold": "cup", "bob": 7, "flip": true}, {"who": "lady2", "x": 1010, "y": 1690, "s": 0.95, "expr": "merry", "bob": 6, "bobSpeed": 5.5, "flip": true}], "props": [{"icon": "table", "x": 540, "y": 1590, "s": 1.05}, {"icon": "aura", "x": 560, "y": 560, "s": 1, "at": 1.75, "back": true}], "narr": "suspicious", "narrBeats": [[0, "happy"], [1.5, "suspicious"], [2.0, "nervous"]], "capY": 1250},

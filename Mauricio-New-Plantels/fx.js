@@ -289,13 +289,15 @@ function icon(c, name, x, y, s = 1, t = 0, o = {}){
 // Lines are written with *asterisks* around keywords → drawn red.
 // Words appear one by one (progressive reveal) within a chunk of up to ~2 lines.
 // "1962.|nineteensixtytwo" → shows 1962. but is timed like the spoken words (for numbers)
-function tokenize(str){ return str.split(/\s+/).filter(Boolean).map(w => { const [disp, spoken] = w.split('|'); const hot = /^\*.*\*[.,!?:;]*$/.test(disp); return {d:disp.replace(/\*/g, ''), hot, wl:(spoken || disp).replace(/[^A-Za-z0-9]/g, '').length}; }); }
+// a token may end in @seconds to pin its exact start (word timestamps from a transcript)
+function tokenize(str){ return str.split(/\s+/).filter(Boolean).map(w => { let at = null; const m = w.match(/^(.*)@(\d+(?:\.\d+)?)$/); if (m){ w = m[1]; at = +m[2]; } const [disp, spoken] = w.split('|'); const hot = /^\*.*\*[.,!?:;]*$/.test(disp); return {d:disp.replace(/\*/g, ''), hot, at, wl:(spoken || disp).replace(/[^A-Za-z0-9]/g, '').length}; }); }
 function buildCaptions(list){
   // list: [[start, end, "text"], ...] → chunks with per-word times
   const out = [];
   for (const [s, e, line] of list){
     const toks = tokenize(line); const tot = toks.reduce((a, b) => a + b.wl + 2, 0); let acc = s;
     toks.forEach(k => { k.s = acc; acc += (e - s)*(k.wl + 2)/tot; k.e = acc; });
+    if (toks.some(k => k.at != null)) toks.forEach((k, i) => { if (k.at != null) k.s = k.at; k.e = toks[i + 1]?.at ?? e; });
     let cur = []; const flush = () => { if (cur.length){ out.push({words:cur, s:cur[0].s, e:cur[cur.length - 1].e}); cur = []; } };
     for (const k of toks){ const len = cur.reduce((a, b) => a + b.d.length + 1, 0) + k.d.length; if (cur.length >= 6 || (cur.length && len > 30)) flush(); cur.push(k); if (/[.!?]$/.test(k.d) && cur.length >= 2) flush(); }
     flush();

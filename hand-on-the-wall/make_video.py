@@ -230,16 +230,16 @@ shot(65.15, tpl='outro', **{'in': 'zoom'}, question='If a hand wrote ONE sentenc
 
 # ---------------------------------------------------------------- sound design (on top of the kit's automatic cues)
 SFX = [
-    [0.0, 'crowd', .9, 2.5], [0.0, 'lyre', .8, 2.4],
-    [2.45, 'drone', .9, 6.5], [6.4, 'scratch', 1, 1.9],
-    [15.5, 'crowd', .8, 3.5], [15.5, 'lyre', .7, 3.4], [19.4, 'clink', .8],
-    [22.3, 'drone', 1, 3.6], [22.45, 'scratch', 1, 1.1], [22.3, 'gasp', .9],
-    [24.38, 'knock', 1], [24.52, 'knock', 1], [24.66, 'knock', 1], [24.8, 'knock', 1], [25.36, 'clink', 1],
+    [0.0, 'murmur', .9, 2.5], [0.0, 'lyre', .8, 2.4],
+    [2.45, 'drone', .9, 6.5], [6.4, 'scrape', 1, 1.9],
+    [15.5, 'murmur', .8, 3.5], [15.5, 'lyre', .7, 3.4], [19.4, 'cup', .8],
+    [22.3, 'drone', 1, 3.6], [22.45, 'scrape', 1, 1.1], [22.3, 'gasp', .9],
+    [24.38, 'knock', 1], [24.52, 'knock', 1], [24.66, 'knock', 1], [24.8, 'knock', 1], [25.36, 'cup', 1],
     [26.0, 'drone', .8, 3.5],
     [38.4, 'wind', .9, 1.7], [38.5, 'march', .9, 1.5],
     [40.25, 'thud', 1], [40.7, 'drone', .7, 1.0],
-    [49.45, 'sparkle', .9], [50.3, 'sparkle', .9], [51.7, 'sparkle', .8],
-    [61.1, 'sparkle', .7],
+    [49.45, 'twinkle', .9], [50.3, 'twinkle', .9], [51.7, 'twinkle', .8],
+    [61.1, 'twinkle', .7],
 ]
 
 out_shots = []
@@ -251,7 +251,7 @@ for idx, (at, k) in enumerate(S):
 
 cfg = {
     'title': 'The Hand That Wrote on the Wall',
-    'voice': 'voice.mp3', 'env': 'voice_env.js', 'total': TOTAL, 'noBlur': True,
+    'voice': 'voice.mp3', 'env': 'voice_env.js', 'total': TOTAL, 'noBlur': True, 'noBlurWhip': 'streaks',
     'captions': CAPTIONS, 'sfx': SFX, 'shots': out_shots,
 }
 lines = ['// The Hand That Wrote on the Wall (Daniel 5, 539 BC). Made with Mauricio New Plantels.',
@@ -259,7 +259,7 @@ lines = ['// The Hand That Wrote on the Wall (Daniel 5, 539 BC). Made with Mauri
          '// Preview: open ../Mauricio-New-Plantels/player.html?v=../hand-on-the-wall/video.js',
          '// Build:   cd ../Mauricio-New-Plantels && node tools/build.js ../hand-on-the-wall/video.js',
          'VIDEO({']
-for key in ['title', 'voice', 'env', 'total', 'noBlur']:
+for key in ['title', 'voice', 'env', 'total', 'noBlur', 'noBlurWhip']:
     lines.append(f'  {key}: {json.dumps(cfg[key])},')
 lines.append('  captions: [')
 lines += [f'    {json.dumps(c)},' for c in CAPTIONS]
