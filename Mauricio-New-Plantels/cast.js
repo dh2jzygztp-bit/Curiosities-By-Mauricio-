@@ -532,6 +532,7 @@ function ball(c, sp, x, y, s, p = {}){
     else if (S.print){ c.fillStyle = S.print2 || '#FFFFFF'; c.strokeStyle = OL; c.lineWidth = 4; MAU.star(c, -6, shY + 66, 22, 9); c.fill(); c.stroke(); }
   } else { // jacket
     c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(-22, shY); c.lineTo(0, shY + 46); c.lineTo(22, shY); c.closePath(); c.fill(); c.stroke(); ln(c, [[0, shY + 46], [0, hemY]], 4, OL);
+    if (S.tie){ c.fillStyle = S.tie; c.lineWidth = 4; c.beginPath(); c.moveTo(-6, shY + 6); c.lineTo(6, shY + 6); c.lineTo(8, shY + 40); c.lineTo(0, shY + 50); c.lineTo(-8, shY + 40); c.closePath(); c.fill(); c.stroke(); c.lineWidth = 7; }
   }
   // arms + hands (cuffs on long sleeves)
   const sleeve = fit === 'labcoat' ? '#F7F7F2' : top, fore = fit === 'tshirt' ? '#FFFFFF' : sleeve;
