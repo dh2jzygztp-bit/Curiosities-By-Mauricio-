@@ -1,6 +1,6 @@
 # Laika: guion del short (estilo «El Comandante»)
 
-**Título:** *What Would YOU Do If They Launched You Into Space With No Way Back?*
+**Título:** *He Launched a Dog Into Space With No Way Back*
 **Duración:** unos 60–63 s, con la voz acelerada a 1.07× como en *No Pain* y *Yamaguchi*.
 **Idioma:** todo lo que se oye y se lee en pantalla va en inglés. Las indicaciones de este guion están en español.
 **Voz:** ElevenLabs v4, «Jarnathan – Confident and Versatile». El texto para pegar está en `narration_elevenlabs.txt`.
@@ -27,7 +27,7 @@
 
 ### 1. La plataforma de lanzamiento (0–7 s)
 
-**Voz:** *What would YOU do if they launched you into space, with no way back? Sounds like an adventure, right? Wrong.*
+**Voz:** *He launched a dog into space, with no way back? Sounds like an adventure, right? Wrong.*
 
 - **Fotograma 1:** primer plano del puño enguantado de Jrushchov que baja sobre un botón rojo gigante («LAUNCH»). ¡BAM!
 - **Plano general:** el cohete despega de la rampa entre nubes de humo y una lluvia de chispas. Mauricio está en la pasarela con la correa en la mano. La correa se rompe, el humo lo deja tiznado de negro y con el pelo de punta.
