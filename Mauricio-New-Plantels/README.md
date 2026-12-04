@@ -44,6 +44,17 @@ A shot looks like this:
 - `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
 
+### Video-wide options
+
+These go at the top level of `VIDEO({...})`, next to `shots` (see `../no-pain/video.js` for a full example):
+
+- `include:['sets.js', 'shots.js']`: your own scripts, loaded in order before the video. Use them to add templates (`TPL.name = {dur, draw(c, lt, s, X), sfx(s)}`).
+- `noBlur:true`: no blur anywhere. Transitions stay sharp. A `whip` then butts the two shots together with an ink seam. Avoid `zoom` and `swirl` with it, because they ghost.
+- `fade:false`: no black fade in or out (use it for videos that loop). `vignette:.2` and `grain:.03` change those overlays; `0` turns them off.
+- `cutSfx:false`: no automatic whoosh on transitions, for when your shots place their own sounds. Each shot can also have `sfx:[[t, 'pop', gain]]`, with `t` in seconds from the shot start.
+- `music:{src:'music/song.mp3', start:1.6, vol:.2, tempo:1.08, duck:.5, cuts:[[8.1, 8.8]]}`: `build.js` mixes this in when you don't pass `--music`. The song starts `start` seconds in and plays at `tempo` speed. It dips under the voice by `duck` and stops for each `cuts` window (times in the video).
+- Captions can carry exact word times: `'What@0.00 would@0.26 *YOUR*@0.42'`.
+
 ## The 15 templates
 
 | template | what it is | main parameters |

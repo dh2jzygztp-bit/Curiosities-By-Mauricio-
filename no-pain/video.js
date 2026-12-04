@@ -19,6 +19,7 @@ VIDEO({
   captionStyle: {size: 80, maxW: 920},
   music: {src: 'music/run-amok.mp3', start: 1.62, vol: .2, tempo: 1.08, duck: .5,
           cuts: [[8.10, 8.80], [19.30, 20.20], [48.36, 49.86], [53.66, 54.32]]},
+  sfx: [[8.10, 'scratch', .9]],   // record scratch as the music drops on "Wrong."
   shots: [
   {tpl:'np_hook', dur:1.78, in:'cut', capY:830},
   {tpl:'np_stub', dur:1.52, in:'cut', capY:1560},

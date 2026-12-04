@@ -86,7 +86,10 @@ function composite(t){
   const ek = ease(k);
   switch (kind){
     case 'flash': put(k < .5 ? bufA : bufB); { const f = 1 - Math.abs(k - .5)*2; ctx.fillStyle = `rgba(255,255,255,${f*.95})`; ctx.fillRect(0, 0, W, H); } break;
-    case 'whip': { const bl = Math.sin(k*Math.PI)*38; put(bufA, {x:-ek*W*1.15, blur:bl}); put(bufB, {x:(1 - ek)*W*1.15, blur:bl}); break; }
+    case 'whip': { const bl = Math.sin(k*Math.PI)*38;
+      if (CFG.noBlur){ // without blur a gap would show as a black bar: butt the shots together with an ink seam
+        put(bufA, {x:-ek*W}); put(bufB, {x:(1 - ek)*W}); const sx = W*(1 - ek); ctx.fillStyle = '#17120F'; ctx.fillRect(sx - 7, 0, 14, H); break; }
+      put(bufA, {x:-ek*W*1.15, blur:bl}); put(bufB, {x:(1 - ek)*W*1.15, blur:bl}); break; }
     case 'slide': put(bufA, {y:-ek*H}); put(bufB, {y:(1 - ek)*H}); break;
     case 'blur': put(bufA, {blur:ek*40, alpha:1 - ek}); put(bufB, {blur:(1 - ek)*40, alpha:ek}); break;
     case 'zoom': if (k < .5){ const u = easeIn(k*2); for (let g = 0; g < 4; g++) put(bufA, {z:1 + u*(2 + g*.35), alpha:g ? .3 : 1, blur:u*16}); } else { const u = 1 - easeOut((k - .5)*2); for (let g = 0; g < 3; g++) put(bufB, {z:1 + u*(1.2 + g*.3), alpha:g ? .3 : 1, blur:u*16}); } { const f = 1 - Math.abs(k - .5)*2; ctx.fillStyle = `rgba(255,255,255,${f*.6})`; ctx.fillRect(0, 0, W, H); } break;

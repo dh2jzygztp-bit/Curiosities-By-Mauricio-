@@ -2,7 +2,7 @@
 
 A 70-second vertical short made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit. Mauricio narrates the story of a boy in Pakistan who couldn't feel pain (CIPA), the broken gene (SCN9A) that caused it, and the non-addictive painkiller that came out of it in 2025.
 
-**Status: finished.** The video is `out/no-pain_with_music.mp4`. `out/no-pain.mp4` is the same video with the voice and sound effects but no music.
+**Status: finished.** The video is `out/no-pain_with_music.mp4`. A render also writes `out/no-pain.mp4`, the same video without music. That file isn't committed.
 
 ## Files
 
