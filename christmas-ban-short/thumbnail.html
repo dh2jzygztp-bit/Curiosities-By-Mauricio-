@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Thumbnail</title>
+<style>@font-face{font-family:'Anton';src:url(fonts/Anton.ttf)}html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="toon.js"></script><script src="world.js"></script>
+<script>
+const c = document.getElementById('c').getContext('2d'), W = 1080, H = 1920, t = 3.3;
+function txt(s, x, y, size, o = {}){ c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.font = `${size}px Anton`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.letterSpacing = (o.ls || 0) + 'px';
+  if (o.stroke){ c.lineJoin = 'round'; c.lineWidth = o.sw || 22; c.strokeStyle = o.stroke; c.strokeText(s, 0, 0); } c.fillStyle = o.col || '#fff'; c.fillText(s, 0, 0); c.restore(); }
+Promise.all([document.fonts.load('100px Anton')]).then(() => {
+  // snowy square, Christmas lights going out
+  nightSky(c, t, {mx: 880, my: 1020});
+  for (let i = 0; i < 5; i++) house(c, -120 + i*330, 1430, 250, 430, {seed: 3 + i, lit: i % 2 ? 1 : .15, t, holly: 1, garland: 1});
+  garland(c, -80, 1060, 1160, 1110, 120, t, i => i % 3 === 0 ? 0 : 1, 7);
+  snowGround(c, 1470);
+  bonfire(c, 300, 1640, .8, t, .35);
+  // shocked villagers
+  toon(c, 'folkW', 170, 1830, .82, {expr: 'wow', vis: {open: .6, round: 1}, look: [.8, -.1], armL: [2.6, .3], armR: [2.4, .4]});
+  toon(c, 'kid', 360, 1860, .62, {expr: 'ohno', vis: {open: .4, round: .8}, look: [.8, -.2]});
+  // the Puritan, big, angry, snuffing a lantern
+  radGlow(c, 760, 1300, 520, 'rgba(255,60,40,.35)');
+  toon(c, 'puritan', 760, 2080, 1.62, {expr: 'nope', armL: [2.35, .15], armR: 'hips', look: [-.6, .1], tilt: .04,
+    holdL: (cc, d) => { cc.save(); cc.rotate(Math.atan2(d[1], d[0]) - Math.PI/2); cc.beginPath(); cc.roundRect(-7, -10, 14, 220, 4); sfill(cc, '#3A2A20', 4); poly(cc, [[-30, 220], [30, 220], [0, 272]]); sfill(cc, '#8A8F99', 4); cc.restore(); }});
+  // snow on top of everything
+  snowfall(c, t, SNOW_MID, 30, .9); snowfall(c, t, SNOW_FRONT, 30, .95, .6);
+  // dark band for the headline
+  const g = c.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, 'rgba(5,8,20,.92)'); g.addColorStop(1, 'rgba(5,8,20,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 900);
+  txt('ENGLAND', 540, 190, 180, {stroke: '#000', ls: 6});
+  stampMark(c, 'BANNED', 540, 420, 190, 1, -.08, '#FF2A2A');
+  txt('CHRISTMAS', 540, 660, 200, {col: '#FFD86B', stroke: '#5A1010', sw: 24, ls: 4});
+  // year badge
+  c.save(); c.translate(870, 830); c.rotate(.12); c.beginPath(); c.roundRect(-120, -56, 240, 112, 20); sfill(c, '#14161C', 8); txt('1647', 0, 4, 84, {col: '#FFFFFF'}); c.restore();
+  // Mauricio badge
+  c.save(); c.translate(150, 940); c.beginPath(); c.arc(0, 0, 112, 0, TAU); c.fillStyle = '#F2EEE6'; c.fill(); c.save(); c.beginPath(); c.arc(0, 0, 108, 0, TAU); c.clip(); c.fillStyle = '#DDE6F2'; c.fillRect(-120, -120, 240, 240);
+  toon(c, 'mauricio', 0, 262, .62, {expr: 'wow', vis: {open: .7, round: .9}, noShadow: true, book: true, armL: 'book', armR: 'book'}); c.restore();
+  c.lineWidth = 10; c.strokeStyle = '#12291F'; c.beginPath(); c.arc(0, 0, 112, 0, TAU); c.stroke(); c.lineWidth = 4; c.strokeStyle = '#A3E635'; c.beginPath(); c.arc(0, 0, 104, 0, TAU); c.stroke(); c.restore();
+  const v = c.createRadialGradient(540, 960, 600, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  window.done = true;
+});
+</script></body></html>

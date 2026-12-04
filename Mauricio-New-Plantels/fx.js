@@ -231,6 +231,8 @@ function grain(c, t, a = .05){ c.save(); c.globalAlpha = a; c.globalCompositeOpe
 
 // ---------------------------------------------------------------- icons
 // icon(c, name, x, y, s, t, o) — simple outlined props for bubbles, versus cards, charts...
+// extra icons registered by other files (sets.js): ICONS[name] = (c, t, o, F) => { ... }  drawn at the origin, ~200 px across
+const ICONS = {};
 function icon(c, name, x, y, s = 1, t = 0, o = {}){
   c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = OL; c.lineWidth = 9;
   const F = (col) => { c.fillStyle = col; c.fill(); c.stroke(); };
@@ -340,7 +342,7 @@ function icon(c, name, x, y, s = 1, t = 0, o = {}){
       c.fillStyle = 'rgba(120,90,50,.3)'; for (const [x, y, r] of [[-30, -40, 9], [24, -10, 7], [-10, 40, 8], [40, 50, 6], [-46, 20, 6], [10, -64, 6]]){ c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
       if (o.crack){ c.lineWidth = 7; c.beginPath(); c.moveTo(-78, 0); c.lineTo(-40, -20); c.lineTo(-14, 6); c.lineTo(14, -22); c.lineTo(40, 4); c.lineTo(78, -10); c.stroke(); }
       c.restore(); break; }
-    default: c.beginPath(); c.arc(0, 0, 90, 0, TAU); F('#ADB5BD'); text(c, String(name).slice(0, 2).toUpperCase(), 0, 6, 80, {color:OL});
+    default: if (ICONS[name]){ ICONS[name](c, t, o, F); break; } c.beginPath(); c.arc(0, 0, 90, 0, TAU); F('#ADB5BD'); text(c, String(name).slice(0, 2).toUpperCase(), 0, 6, 80, {color:OL});
   }
   c.restore();
 }
@@ -349,13 +351,15 @@ function icon(c, name, x, y, s = 1, t = 0, o = {}){
 // Lines are written with *asterisks* around keywords → drawn red.
 // Words appear one by one (progressive reveal) within a chunk of up to ~2 lines.
 // "1962.|nineteensixtytwo" → shows 1962. but is timed like the spoken words (for numbers)
-function tokenize(str){ return str.split(/\s+/).filter(Boolean).map(w => { const [disp, spoken] = w.split('|'); const hot = /^\*.*\*[.,!?:;]*$/.test(disp); return {d:disp.replace(/\*/g, ''), hot, wl:(spoken || disp).replace(/[^\p{L}\p{N}]/gu, '').length}; }); }
+// a token may end in @seconds to pin its exact start (word timestamps from a transcript)
+function tokenize(str){ return str.split(/\s+/).filter(Boolean).map(w => { let at = null; const m = w.match(/^(.*)@(\d+(?:\.\d+)?)$/); if (m){ w = m[1]; at = +m[2]; } const [disp, spoken] = w.split('|'); const hot = /^\*.*\*[.,!?:;]*$/.test(disp); return {d:disp.replace(/\*/g, ''), hot, at, wl:(spoken || disp).replace(/[^\p{L}\p{N}]/gu, '').length}; }); }
 function buildCaptions(list){
   // list: [[start, end, "text"], ...] → chunks with per-word times
   const out = [];
   for (const [s, e, line] of list){
     const toks = tokenize(line); const tot = toks.reduce((a, b) => a + b.wl + 2, 0); let acc = s;
     toks.forEach(k => { k.s = acc; acc += (e - s)*(k.wl + 2)/tot; k.e = acc; });
+    if (toks.some(k => k.at != null)) toks.forEach((k, i) => { if (k.at != null) k.s = k.at; k.e = toks[i + 1]?.at ?? e; });
     let cur = []; const flush = () => { if (cur.length){ out.push({words:cur, s:cur[0].s, e:cur[cur.length - 1].e}); cur = []; } };
     for (const k of toks){ const len = cur.reduce((a, b) => a + b.d.length + 1, 0) + k.d.length; if (cur.length >= 6 || (cur.length && len > 30)) flush(); cur.push(k); if (/[.!?]$/.test(k.d) && cur.length >= 2) flush(); }
     flush();
@@ -389,5 +393,5 @@ function drawCaptions(c, t, chunks, o = {}){
 
 window.FX = {W, H, TAU, OL, FONT, FONT_T, clamp, lerp, prog, ease, easeOut, easeIn, easeBack, elastic, pop, rng, kick, shakeXY, beatAt,
   rr, glow, text, fitSize, BG, bg, IMG, speedLines, burst, menacing, stamp, banner, bigWord, card, arrow, sparkles, vignette, halftoneFrame, grain, icon,
-  buildCaptions, drawCaptions};
+  buildCaptions, drawCaptions, ICONS};
 })();

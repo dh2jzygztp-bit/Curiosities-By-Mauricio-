@@ -1,0 +1,389 @@
+{
+ "style": "2.5d_cartoon",
+ "fps": 30,
+ "format": "9:16",
+ "notes": "Wilhelm Gustloff (1945), narrated by Mauricio. Hook -> the ship -> the escape -> overloaded -> the lights -> the submarine -> torpedoes -> sinking -> the toll -> why no one knows -> question to the viewer.",
+ "music": {
+  "bpm": 96,
+  "key": "D"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "type": "question",
+   "label": "Shipwrecks",
+   "title": "Worse than the Titanic?",
+   "highlight": "Titanic",
+   "mood": "curious",
+   "visual": "Mauricio close-up on the pier, finger up; 'nope' brows on 'wasn't'; the docked ship blurred behind him; push-in",
+   "keys": [
+    {
+     "id": "wasnt",
+     "at": 5,
+     "sfx": "scratch",
+     "t": 1.98
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 0,
+   "t1": 4.11
+  },
+  {
+   "id": "reveal",
+   "from": 8,
+   "type": "object",
+   "label": "1945",
+   "title": "The Wilhelm Gustloff",
+   "highlight": "Gustloff",
+   "mood": "curious",
+   "visual": "crane back and up from Mauricio to reveal the whole ship docked; he presents it with his arm on the name",
+   "keys": [
+    {
+     "id": "craneback",
+     "at": 9,
+     "sfx": "whoosh",
+     "t": 4.48
+    },
+    {
+     "id": "gustloff",
+     "at": 20,
+     "sfx": "hit",
+     "t": 8.06
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 4.11,
+   "t1": 9.11
+  },
+  {
+   "id": "year",
+   "from": 21,
+   "type": "stat",
+   "label": "When",
+   "title": "January 1945",
+   "highlight": "January",
+   "stat": {
+    "value": "1945",
+    "text": "January"
+   },
+   "mood": "tense",
+   "visual": "high view of the pier: refugees start walking toward the gangway; Mauricio small and worried",
+   "keys": [],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 9.11,
+   "t1": 13.01
+  },
+  {
+   "id": "flee",
+   "from": 26,
+   "type": "process",
+   "label": "The escape",
+   "title": "Fleeing across the Baltic",
+   "highlight": "Baltic",
+   "mood": "tense",
+   "visual": "low roadside camera: the stream of refugees (adults and kids) walks past toward the gangway, camera trucks along",
+   "keys": [
+    {
+     "id": "baltic",
+     "at": 37,
+     "t": 16.9
+    }
+   ],
+   "ambience": [
+    "wind",
+    "crowd"
+   ],
+   "t0": 13.01,
+   "t1": 17.75
+  },
+  {
+   "id": "built",
+   "from": 39,
+   "type": "stat",
+   "label": "Capacity",
+   "title": "Built for under 2,000",
+   "highlight": "built",
+   "stat": {
+    "value": "2,000"
+   },
+   "mood": "calm",
+   "visual": "cut: Mauricio with the pointer raised toward the ship behind him",
+   "keys": [
+    {
+     "id": "capacity",
+     "at": 46,
+     "sfx": "pop",
+     "t": 19.58
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 17.75,
+   "t1": 20.78
+  },
+  {
+   "id": "aboard",
+   "from": 49,
+   "type": "stat",
+   "label": "Overloaded",
+   "title": "Over 10,000 climbed aboard",
+   "highlight": "aboard",
+   "stat": {
+    "value": "10,000+"
+   },
+   "mood": "sad",
+   "visual": "pull back: the deck fills with people while the line climbs the gangway; push in on the kids on the gangway on 'children'",
+   "keys": [
+    {
+     "id": "aboard",
+     "at": 55,
+     "t": 22.92
+    },
+    {
+     "id": "children",
+     "at": 60,
+     "sfx": "thump",
+     "t": 24.72
+    }
+   ],
+   "ambience": [
+    "crowd"
+   ],
+   "t0": 20.78,
+   "t1": 25.51
+  },
+  {
+   "id": "lights",
+   "from": 61,
+   "type": "object",
+   "label": "That night",
+   "title": "The crew turned on the lights",
+   "highlight": "lights",
+   "mood": "tense",
+   "visual": "cut: the ship at sea at dusk, two small ships far away; the windows light up in three waves on 'lights'",
+   "keys": [
+    {
+     "id": "lights",
+     "at": 73,
+     "sfx": "pop",
+     "t": 29.38
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 25.51,
+   "t1": 30.38
+  },
+  {
+   "id": "mistake",
+   "from": 75,
+   "type": "object",
+   "label": "Uh-oh",
+   "title": "A fatal mistake",
+   "highlight": "fatal",
+   "mood": "tense",
+   "visual": "cut: Mauricio golden close-up, hands on his head; cut: behind the periscope, the submarine rises and fires",
+   "keys": [
+    {
+     "id": "sub",
+     "at": 79,
+     "sfx": "thump",
+     "t": 32.34
+    },
+    {
+     "id": "launch",
+     "at": 80,
+     "sfx": "zip",
+     "t": 32.86
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 30.38,
+   "t1": 33.93
+  },
+  {
+   "id": "torpedoes",
+   "from": 82,
+   "type": "process",
+   "label": "The attack",
+   "title": "Three torpedoes",
+   "highlight": "torpedoes",
+   "mood": "energetic",
+   "visual": "three wakes reach the hull: three hits (splash, burst, smoke); the ship starts to go down",
+   "keys": [
+    {
+     "id": "hit",
+     "at": 83,
+     "sfx": "impact",
+     "t": 34.54
+    },
+    {
+     "id": "sink",
+     "at": 84,
+     "t": 35.8
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 33.93,
+   "t1": 36.81
+  },
+  {
+   "id": "sinking",
+   "from": 89,
+   "type": "process",
+   "label": "Under an hour",
+   "title": "Vanished into a freezing sea",
+   "highlight": "vanished",
+   "mood": "dark",
+   "visual": "low wide shot: the ship tilts bow first and slips under the sea",
+   "keys": [
+    {
+     "id": "vanish",
+     "at": 91,
+     "sfx": "whoosh",
+     "t": 37.46
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 36.81,
+   "t1": 39.59
+  },
+  {
+   "id": "toll",
+   "from": 96,
+   "type": "stat",
+   "label": "The toll",
+   "title": "About 9,000 people died",
+   "highlight": "died",
+   "stat": {
+    "value": "9,000"
+   },
+   "mood": "sad",
+   "visual": "crane up over the empty sea: rings and floating debris where the ship was",
+   "keys": [
+    {
+     "id": "died",
+     "at": 100,
+     "t": 41.36
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 39.59,
+   "t1": 42.11
+  },
+  {
+   "id": "compare",
+   "from": 101,
+   "type": "comparison",
+   "label": "Compared",
+   "title": "Six times more than the Titanic",
+   "highlight": "six",
+   "mood": "epic",
+   "visual": "cut: golden pier, Mauricio taps the board with the pointer: a short bar (Titanic) vs a bar that grows six times taller",
+   "keys": [
+    {
+     "id": "six",
+     "at": 102,
+     "sfx": "pop",
+     "t": 42.62
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 42.11,
+   "t1": 44.93
+  },
+  {
+   "id": "why",
+   "from": 109,
+   "type": "question",
+   "label": "The mystery",
+   "title": "So why does no one know?",
+   "highlight": "know",
+   "mood": "curious",
+   "visual": "push in on Mauricio shrugging, one brow up; the board shows a question mark",
+   "keys": [
+    {
+     "id": "why",
+     "at": 110,
+     "t": 45.4
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 44.93,
+   "t1": 47.59
+  },
+  {
+   "id": "silence",
+   "from": 118,
+   "type": "comparison",
+   "label": "Winners vs losers",
+   "title": "Winners cheered. Losers stayed silent.",
+   "highlight": "silent",
+   "mood": "sad",
+   "visual": "back to the board: a medal pops in on 'victory', a crossed-out speech bubble on 'silent'; Mauricio explains",
+   "keys": [
+    {
+     "id": "victory",
+     "at": 124,
+     "sfx": "shimmer",
+     "t": 49.24
+    },
+    {
+     "id": "silent",
+     "at": 131,
+     "sfx": "tick",
+     "t": 51.7
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 47.59,
+   "t1": 52.41
+  },
+  {
+   "id": "ask",
+   "from": 132,
+   "type": "closing",
+   "label": "Your turn",
+   "title": "What else did history forget?",
+   "highlight": "forget",
+   "mood": "curious",
+   "visual": "close-up of Mauricio asking the viewer, a shrug, then a slow pull back to the sunset sea",
+   "keys": [
+    {
+     "id": "forget",
+     "at": 144,
+     "t": 56.52
+    }
+   ],
+   "ambience": [
+    "wind"
+   ],
+   "t0": 52.41,
+   "t1": 57.391
+  }
+ ],
+ "duration": 57.391
+}

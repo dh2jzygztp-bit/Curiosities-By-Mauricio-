@@ -42,7 +42,19 @@ A shot looks like this:
 - `say`: the caption. Words pop in one by one, and `*stars*` make a word red. Write `1962|nineteensixtytwo` to show "1962" but time it like the spoken words.
 - `capY:560`: move the captions of this shot up or down (the default is 1230, mid-screen), so they don't cover a face.
 - `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
+- `cam:[[0, 1.3, 0, 300], [1.2, 1, 0, 0], [2, 1.6, -100, 500, 0, 'snap']]`: camera moves inside the shot (see *Camera moves* below).
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
+
+### Video-wide options
+
+These go at the top level of `VIDEO({...})`, next to `shots` (see `../no-pain/video.js` for a full example):
+
+- `include:['sets.js', 'shots.js']`: your own scripts, loaded in order before the video. Use them to add templates (`TPL.name = {dur, draw(c, lt, s, X), sfx(s)}`).
+- `noBlur:true`: no blur anywhere. Transitions stay sharp. A `whip` then butts the two shots together with an ink seam (add `noBlurWhip:'streaks'` for white speed streaks instead, as in `../hand-on-the-wall/`). `zoom` and `swirl` drop their ghost copies. See *Camera moves and no blur* below.
+- `fade:false`: no black fade in or out (use it for videos that loop). `vignette:.2` and `grain:.03` change those overlays; `0` turns them off.
+- `cutSfx:false`: no automatic whoosh on transitions, for when your shots place their own sounds. Each shot can also have `sfx:[[t, 'pop', gain]]`, with `t` in seconds from the shot start.
+- `music:{src:'music/song.mp3', start:1.6, vol:.2, tempo:1.08, duck:.5, cuts:[[8.1, 8.8]]}`: `build.js` mixes this in when you don't pass `--music`. The song starts `start` seconds in and plays at `tempo` speed. It dips under the voice by `duck` and stops for each `cuts` window (times in the video).
+- Captions can carry exact word times: `'What@0.00 would@0.26 *YOUR*@0.42'`.
 
 ## The 15 templates
 
@@ -52,17 +64,17 @@ A shot looks like this:
 | `react` | extreme close-up reaction: punch zoom, speed lines, big word | `expr` (shock, scream, cry, laugh…), `word` |
 | `think` | chin pose and a thought cloud | `icon`, `text`, `img`, `cross:1.5` (red line through it) |
 | `chart` | bars grow and count up, Mauricio points | `title`, `bars:[{label, value, color, unit, icon}]`, `highlight` (crown) |
-| `map` | stylised map: pins drop, route arrow draws, an icon travels | `title`, `pins:[[x,y,'LABEL']]`, `route:[[x,y]…]`, `traveler`, `region:[x,y,r]`, `img` (a real map) |
+| `map` | stylised map: pins drop, route arrow draws, an icon travels | `title`, `pins:[[x,y,'LABEL',color]]`, `route:[[x,y]…]`, `traveler` (`travelerScale`), `region:[x,y,r]`, `img` (a real map), `waves:false`/`lands:false` (for a drawn map background like `mideast`) |
 | `title` | stat slam: stacked banners hit one by one | `lines:['TITANIC','DEATH TOLL:','1500']` (a final number turns yellow), `img` |
 | `nope` | a claim card gets a stamp, Mauricio wags his finger | `claim`, `icon`, `img`, `stamp:'WRONG!'` |
 | `menacing` | dark, evil grin, floating menacing symbols | `word`, `expr` |
 | `panic` | alarm lights, screaming, flying warning icons | `word`, `flyIcon` |
 | `board` | full-body Mauricio with a pointer at a chalkboard | `lines:[…]`, `bigLine`, `underline` |
-| `versus` | top vs bottom with a VS burst | `a:{label, icon, color, img}`, `b:{…}` |
+| `versus` | top vs bottom with a VS burst | `a:{label, icon, color, img}`, `b:{…}`, `bg` (behind the panels as they slide in) |
 | `year` | a big number rolls up (year, count, death toll) | `from`, `to`, `label`, `icon`, `prefix`, `suffix`, `plain` |
 | `frame` | a framed painting/photo on a wall, Mauricio reacts | `img` (your picture), `icon`, `label` |
 | `outro` | question to the audience with answer buttons | `question`, `options:[['YES','#2FB344'],['NO','#E03131']]`, `cta` |
-| `scene` | a story stage: other characters, moving props, name banner, stamp, with Mauricio narrating from a corner badge | `cast`, `props`, `name`, `word`, `stamp`, `tint`, `narrator:false` |
+| `scene` | a story stage: other characters, moving props, name banner, stamp, with Mauricio narrating from a corner badge | `cast`, `props`, `name`, `word`, `stamp`, `tint`, `cam`, `narrBeats`, `narrator:false` |
 
 Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX`. Sticker icons in `talk` take `iconScale`.
 
@@ -84,8 +96,32 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 - **props:** an `icon` or `text` at `x, y`, with:
   - `s` (size), `at` (pops in), `to:[x,y]` + `moveAt` + `moveDur` + `ease:'in'` (falls/slides), `bob`, `wobble`, `rot`, `flip`
   - `glow:'rgba(…)'`, `circle`, `back:true` (behind the cast), `opt` (icon options), `sfx:'whoosh'` (sound when it pops in at `at`; the default is a pop)
-- **on top:** `name` (banner: `nameAt`, `nameY`, `nameSize`), `word` (`wordAt`, `wordY`), `stamp` (`stampAt`, `stampX`, `stampY`, `stampSize`), and `tint:'rgba(0,0,0,.3)'`.
-- **narrator:** Mauricio's corner badge is on by default. `narr:'happy'` changes his expression, `narrX`/`narrY` move him, and `narrator:false` hides him.
+  - text props: `size`, `font:'title'`, `color`, `maxW` (shrink to fit a width), `strokeK` (outline thickness), `shadow`, `ls` (letter spacing). Put an `icon:'shade'` prop behind big text to darken a busy set.
+- **on top:** `name` (banner: `nameAt`, `nameY`, `nameSize`), `word` (`wordAt`, `wordY`), `stamp` (`stampAt`, `stampX`, `stampY`, `stampSize`), and `tint:'rgba(0,0,0,.3)'`. With `cam` (or `hud:true`) these stay fixed on screen while the camera moves. `fg:[…]` are props drawn over the tint, and `flash:[0.6]` gives a warm light flash.
+- **narrator:** Mauricio's corner badge is on by default. `narr:'happy'` changes his expression, `narrBeats:[[0, 'wow'], [1.2, 'scream']]` changes it during the shot (with a little bump), `narrX`/`narrY`/`narrR` move and size him, and `narrator:false` hides him.
+- **writing:** a prop `{write:'MENE', x, y, size:250, at, writeAt, dur:1.9}` writes the word letter by letter with a glowing ghost hand (`hand:false` hides it, `handScale`, `handStay`, `color`, `ls` letter spacing).
+
+## Babylon sets and the robe cast (`sets.js`)
+
+Full-frame backgrounds that over-fill the frame and keep moving (flames, dust, cloth), so wide shots never feel empty:
+
+- `palace`: Babylonian banquet hall. Options: `crowd:true` (back-row guests), `writing:['MENE','MENE','TEKEL','UPHARSIN']` (glowing on the plaster, `writeSize`, `px`/`py`), `throne:true`, `plaster:false`, `lamps`, `dark:0..1`, `fear:true` (red pulse).
+- `plaster`: close-up of the plaster wall by the lampstand (`writing`, `dark`, `fear`).
+- `cityNight`: Babylon at night with the Ishtar Gate (`army:true` for Persian torches). `desert`: sunset at the ruins of Ur with a dig site. `mideast`: drawn map of the Middle East (use with `map`, `waves:false`, `lands:false`).
+- Icons: `ghosthand cup scales cylinder table spear torch shovel scroll tablet throne podium char ({who, expr, bg}) crowd lampstand aura handicon`.
+
+Robe characters in `cast.js`: `belshazzar nabonidus daniel noble1 noble2 noble3 lady1 lady2 magus1 magus2 persian1 persian2 explorer`. Extra cast options: `hold:'cup'` (also spear, torch, scroll, cylinder, shovel; `holdL`, `holdS`, `holdRot`), `armsFront` (arms over the head, e.g. drinking), `knock` (knees knocking), `walking`, `lean`, `bob`/`bobSpeed`, `sway`. Extra expressions: `scared terror horror proud merry wise stern`.
+
+## Camera moves and no blur
+
+- `cam:[[time, zoom, x, y, rot, 'snap'?], …]` on any shot: `x`, `y` are where the centre of the frame looks (offset from the middle, in frame pixels), `zoom` ≥ 1. The camera glides between keys; a key marked `'snap'` cuts to the new angle with a small punch.
+- `noBlur:true` at the top of the video script turns off the blur in transitions: whips butt the shots together with an ink seam (or use white speed streaks with `noBlurWhip:'streaks'`), and zoom/swirl/blur transitions drop their blur and ghost copies. The `blur` background (the default of `title`) and `title` with `img` are still blurred, so give `title` shots another `bg` and don't use `img` there.
+- `sfx:[[time, kind, gain, seconds?], …]` at the top of the script adds sound cues on top of the automatic ones. Kinds (all in `tools/mix.py`):
+  - basics: `whoosh pop tick hit boom stamp ding alarm rumble`
+  - cartoon set (from `no-pain/`): `scratch` (record scratch) `bonk zap piano sizzle clink` (glass) `sparkle heart snap chain boing fall crowd` ("ooooh") `pills sting`
+  - from `yamaguchi/`: `splash ring` (ears ringing after a blast; takes `seconds`)
+  - story set (from `hand-on-the-wall/`): `murmur` (party crowd) `lyre drone scrape` (writing on plaster) `knock cup` (metal cup falling) `thud twinkle gasp wind march`
+  - `murmur lyre drone scrape wind march` take a length in `seconds`.
 
 **Expressions (`expr`):** neutral talk happy laugh wow shock scream cry sad angry rage smug evil think suspicious nervous oops deadpan dead dizzy starstruck love wink confused disgust determined calm
 
@@ -121,7 +157,13 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up), `mauFull` (full body), `mauHead`, `hand`, plus the `EXPR`, `POSES` and `GEST` tables.
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
-- `cast.js`: the story characters (Arkhipov, captain, commissar, sailors) used by `scene`.
+- `cast.js`: the story characters used by `scene`: Arkhipov, captain, commissar, sailors, and the Babylon robe cast.
+- `sets.js`: story backgrounds (palace, plaster, cityNight, desert, mideast) and their props/icons.
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
 - `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
+- Voice and captions, in this order (see `../no-pain/` for a worked example):
+  1. `tools/words.py`: word-by-word timings of a voice (needs `pip install faster-whisper`).
+  2. `tools/tighten.py`: shortens the gaps between words, keeps the pauses you name, and can speed it up with `--tempo`. Run `words.py` again afterwards.
+  3. `tools/caps.py`: turns `words.json` and a text file with one caption per line into the `captions` list, each word on its exact time.
+- `music/`: the only music tracks the videos use, all by Kevin MacLeod under CC BY 4.0. `music/CREDITS.md` lists them and has the credit to paste into the description.

@@ -1,6 +1,8 @@
 // Build a video script into MP4s.
 //   node tools/build.js videos/NAME.js [--workers 4] [--music song.mp3 --music-start 0 --music-vol 0.22] [--no-sfx] [--name N] [--out DIR]
 //   node tools/build.js ../emu-war/video.js             (a video in its own folder → ../emu-war/out/emu-war.mp4)
+//   A video can also name its own licensed track: music:{src:'music/song.mp3', start:0, vol:.2, tempo:1, cuts:[[8.1, 8.8]]}
+//   (cuts = moments the song drops out, for a gag or a dramatic pause)
 // Produces
 //   out/NAME.mp4             voice + sound effects, NO music  → upload this, add the song inside the app
 //   out/NAME_with_music.mp4  only with --music: the song mixed under the voice (preview / songs you have rights to)
@@ -49,7 +51,7 @@ async function renderRange(browser, a, b, file, fps) {
   const t0 = Date.now();
   const browser = await chromium.launch();
   const page = await openPage(browser);
-  const info = await page.evaluate(() => ({ total: window.TOTAL, fps: window.FPS, events: window.SFX_EVENTS, voice: CFG.voice || null, title: CFG.title || '' }));
+  const info = await page.evaluate(() => ({ total: window.TOTAL, fps: window.FPS, events: window.SFX_EVENTS, voice: CFG.voice || null, title: CFG.title || '', music: CFG.music || null }));
   await page.close();
   const frames = Math.round(info.total * info.fps);
   console.log(`${name}: "${info.title}" ${info.total.toFixed(2)} s, ${frames} frames, ${WORKERS} workers`);
@@ -70,8 +72,15 @@ async function renderRange(browser, a, b, file, fps) {
   const mix = path.join(OUT, `${name}_mix.wav`), mixM = path.join(OUT, `${name}_mix_music.wav`);
   const py = ['tools/mix.py', '--events', evFile, '--total', String(info.total), '--out', mix];
   if (info.voice) py.push('--voice', path.join(ROOT, info.voice));
-  const music = opt('music');
-  if (music) py.push('--music', path.resolve(music), '--music-start', opt('music-start', '0'), '--music-vol', opt('music-vol', '0.22'), '--out-music', mixM);
+  // music: --music flag, or the video's own music:{src, start, vol, tempo, cuts:[[a, b], ...]} (a licensed track next to the video)
+  const M = info.music || {};
+  const music = opt('music') ? path.resolve(opt('music')) : (M.src ? path.join(ROOT, M.src) : null);
+  if (music) {
+    py.push('--music', music, '--music-start', opt('music-start', String(M.start ?? 0)), '--music-vol', opt('music-vol', String(M.vol ?? 0.22)), '--out-music', mixM);
+    if (M.tempo) py.push('--music-tempo', String(M.tempo));
+    if (M.duck != null) py.push('--music-duck', String(M.duck));
+    if (M.cuts && !opt('music')) py.push('--music-cuts', JSON.stringify(M.cuts));
+  }
   execFileSync('python3', py, { cwd: ROOT, stdio: 'inherit' });
 
   const mux = (audio, out) => execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-i', audio,
