@@ -7,7 +7,7 @@
 //   out/NAME.mp4             voice + sound effects, NO music  → upload this, add the song inside the app
 //   out/NAME_with_music.mp4  only with --music: the song mixed under the voice (preview / songs you have rights to)
 const { chromium } = require('playwright');
-const { spawn, execFileSync } = require('child_process');
+const { spawn, spawnSync, execFileSync } = require('child_process');
 const path = require('path'), fs = require('fs');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -80,12 +80,22 @@ async function renderRange(browser, a, b, file, fps) {
     if (M.tempo) py.push('--music-tempo', String(M.tempo));
     if (M.duck != null) py.push('--music-duck', String(M.duck));
     if (M.cuts && !opt('music')) py.push('--music-cuts', JSON.stringify(M.cuts));
+    if (M.fadeIn != null) py.push('--music-fade-in', String(M.fadeIn));
+    if (M.fadeOut != null) py.push('--music-fade-out', String(M.fadeOut));
+    if (M.duckAttack != null) py.push('--duck-attack', String(M.duckAttack));
+    if (M.duckRelease != null) py.push('--duck-release', String(M.duckRelease));
   }
   execFileSync('python3', py, { cwd: ROOT, stdio: 'inherit' });
 
+  // loudness to -14 LUFS in two passes: measure, then one fixed (linear) gain, so the level never pumps or swells at the start
+  const loud = audio => {
+    const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', audio, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+    const m = JSON.parse(r.stderr.slice(r.stderr.lastIndexOf('{')));
+    return `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+  };
   const mux = (audio, out) => execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-i', audio,
     '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',
-    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out], { stdio: 'inherit' });
+    '-af', loud(audio), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out], { stdio: 'inherit' });
   const outClean = path.join(OUT, `${name}.mp4`); mux(mix, outClean); console.log('→', outClean);
   if (music) { const outM = path.join(OUT, `${name}_with_music.mp4`); mux(mixM, outM); console.log('→', outM); }
   for (const s of segs) fs.unlinkSync(s);

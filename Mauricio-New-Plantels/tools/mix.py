@@ -270,6 +270,10 @@ def main():
     ap.add_argument('--music-tempo', type=float, default=1.0, help='speed the song up/down (pitch kept)')
     ap.add_argument('--music-duck', type=float, default=0.55, help='how much the song dips under the voice (0..1)')
     ap.add_argument('--music-cuts', help='JSON [[a, b], ...]: the song drops out from a to b (quick fade out, fades back in)')
+    ap.add_argument('--music-fade-in', type=float, default=0.4, help='seconds the song fades in at the start')
+    ap.add_argument('--music-fade-out', type=float, default=1.2, help='seconds the song fades out at the end')
+    ap.add_argument('--duck-attack', type=float, default=0.03, help='how fast the song dips when the voice starts (s)')
+    ap.add_argument('--duck-release', type=float, default=0.4, help='how slowly the song comes back between phrases (s)')
     a = ap.parse_args()
     N = int(a.total * SR)
     voice = np.zeros(N)
@@ -291,14 +295,14 @@ def main():
     if a.music:
         m = decode(a.music, a.music_start, a.total, a.music_tempo); mus = np.zeros(N); mus[:min(N, len(m))] = m[:N]
         mus = norm(mus) * 0.9
-        fade = np.minimum(1, np.arange(N) / (0.4 * SR)) * np.minimum(1, (N - np.arange(N)) / (1.2 * SR))
+        fade = np.minimum(1, np.arange(N) / (max(a.music_fade_in, 0.005) * SR)) * np.minimum(1, (N - np.arange(N)) / (max(a.music_fade_out, 0.005) * SR))
         if a.music_cuts:
             tt = np.arange(N) / SR
             for cut in json.loads(a.music_cuts):
                 c0, c1 = cut[0], cut[1]
                 g = np.clip((c0 - tt) / 0.06, 0, 1) + np.clip((tt - c1) / 0.25, 0, 1)
                 fade *= np.clip(g, 0, 1)
-        duck = 1 - a.music_duck * np.clip(follower(voice, 0.03, 0.4) / 0.04, 0, 1) if a.voice else np.ones(N)
+        duck = 1 - a.music_duck * np.clip(follower(voice, a.duck_attack, a.duck_release) / 0.04, 0, 1) if a.voice else np.ones(N)
         full = clean + mus * a.music_vol * fade * duck
         write(a.out_music or a.out.replace('.wav', '_music.wav'), full * 0.9 / max(1.0, np.max(np.abs(full))))
 

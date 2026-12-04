@@ -48,7 +48,13 @@ Convertido en reglas:
 - **Mauricio** es el narrador **y** un personaje dentro de las escenas, no solo una voz. **Nunca va en un círculo** ni en una insignia de esquina.
 - **Todo en inglés:** voz, subtítulos, título y descripción.
 - **Los primeros 3 segundos retienen.** El fotograma 1 ya se mueve, sin fundido de entrada. El gancho se dice y se ve desde el inicio.
-- **Un golpe visual en los primeros 3 segundos** (pedido para *Laika*): un derrame de té u otro accidente fuerte a la vez que la acción principal del tema. En *Laika*, el puño golpea el botón, el té salta a la cara de Mauricio y el cohete despega antes de terminar la primera frase.
+- **Un golpe visual fuerte en los primeros 3 segundos**, ligado al tema. En *Laika* el usuario pidió quitar el derrame de té: ahora Mauricio, vestido de cosmonauta, pulsa LAUNCH y la cámara hace un zoom rápido hasta Laika en el cohete.
+- **Audio limpio** (pedido para *Laika*):
+  - La música suena sin cortes de principio a fin y a su velocidad normal. No uses `cuts` ni `tempo` en `music`, porque los cortes suenan a error y acelerar la música la distorsiona.
+  - La música baja suave bajo la voz: `duck: .35, duckAttack: .15, duckRelease: .9`.
+  - Pon pocos efectos y suaves. Nada de ruidos raros: multitud, viento, alarma, rayado de disco.
+  - La voz tiene que oírse clara desde el primer segundo, sin efectos fuertes encima de la primera frase.
+  - **Ojo con el tiempo de los efectos:** en `S.T` de `base.js` cada efecto va en segundos desde el inicio de su plano. Antes de renderizar, revisa `out/NAME_events.json`. Si todos los efectos caen en los primeros 2 segundos, están mal y suenan como un ruido al empezar.
 - **Rápido:** un plano nuevo cada 1–2 segundos, con muchos cambios de cámara. *No Pain* tiene 50 planos en 70 s, uno cada 1.4 s.
 - **Duración:** 60 s o más está bien. "Más rápido" significa acelerar la voz, los cortes y la música, no recortar la historia.
 - **Sin blur en ningún sitio** (`noBlur: true`). La profundidad viene de las capas 2.5D y los movimientos de cámara.
@@ -157,7 +163,7 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 | Carpeta | Tema | Gancho | Estado |
 |---|---|---|---|
 | `no-pain/` | Un niño en Pakistán que no sentía dolor (CIPA, gen SCN9A, analgésico de 2025) | "What would YOUR life be like if you couldn't feel pain?" | **Terminado:** `out/no-pain_with_music.mp4`, `thumbnail.jpg`, `youtube.txt` |
-| `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 52 planos en 71 s. El derrame del té es el gancho, el segundo destello y el final, así el bucle es perfecto. |
-| `laika/` | Laika, la perra que la URSS mandó al espacio sin forma de volver (1957) | "He launched a dog into space, with no way back?" | **Terminado:** `out/laika_with_music.mp4`, `thumbnail.jpg` ("NO RETURN"), `youtube.txt`. Toma B, música "Investigations", 45 planos en 65 s. En el primer segundo, el puño de Jrushchov golpea el botón, el té salta a la cara de Mauricio y el cohete se enciende. El último plano es medio segundo antes, así que el video vuelve al principio sin corte. La muerte de Laika no se muestra: se apaga la luz de la cápsula y Mauricio se quita el gorro. |
+| `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 52 planos en 71 s. El derrame del té es el gancho, el segundo destello y el final, así el bucle es perfecto. **Ojo:** en este render todos los efectos de sonido suenan juntos en los 2 primeros segundos (el mismo error que tuvo *Laika*). Si se vuelve a renderizar, hay que corregirlo. |
+| `laika/` | Laika, la perra que la URSS mandó al espacio sin forma de volver (1957) | "He launched a dog into space, with no way back?" | **Terminado:** `out/laika_with_music.mp4`, `thumbnail.jpg` ("NO RETURN"), `youtube.txt`. Toma B, música "Investigations" sin cortes, 45 planos en 65 s. En el primer segundo, Mauricio cosmonauta pulsa LAUNCH y la cámara hace zoom hasta Laika en la ventanilla del cohete. El último plano es justo antes, así que el video vuelve al principio sin corte. La muerte de Laika no se muestra: se apaga la luz de la cápsula y Mauricio se quita el gorro. |
 
 Los siguientes temas están en `ideas.md`.

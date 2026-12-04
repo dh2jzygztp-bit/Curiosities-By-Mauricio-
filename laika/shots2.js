@@ -21,7 +21,7 @@ T('lk_days', (c, lt, s, X) => {
     S.mFh(c, x0 - 280, 1890, 1.25, s, lt, X, [[28.14, 'happy', 'down|down', [.6, 0]], [29.14, 'calm', 'down|wave', [.6, -.1]]], {p:{walk:X.t*7}});
     P.breath(c, x0 + 70, 1880 - 450*1.2, X.t, 1, 1); P.breath(c, x0 - 210, 1890 - 430*1.25, X.t + .4, 1, 1);
   });
-}, s => [[0, 'wind', .5], [.1, 'pop', .5]]);
+}, s => [[.1, 'pop', .5]]);
 
 // ================================================================= 21 — "a scientist took her home to play with his kids." (warm flat: tug of war; Mauricio smiles… then looks down)
 T('lk_home', (c, lt, s, X) => {
@@ -41,7 +41,7 @@ T('lk_home', (c, lt, s, X) => {
     S.mF(c, 235, 1960, 1.3, s, lt, X, [[29.8, 'laugh', 'clap|clap', [.7, .1]], [31.06, 'happy', 'down|down', [.7, .2]], [31.5, 'sad', 'down|chest', [.4, .7]]]);
     if (gt < 31.4) for (let i = 0; i < 3; i++){ const ph = (X.t*.6 + i/3) % 1; c.save(); c.globalAlpha = 1 - ph; c.fillStyle = '#FF6B8A'; MAU.heart(c, 700 + i*90 - 90, 1500 - ph*300, 26); c.fill(); c.lineWidth = 5; c.strokeStyle = OL; c.stroke(); c.restore(); }
   });
-}, s => [[0, 'pop', .4], [.4, 'heart', .5], [1.2, 'murmur', .3], [1.75, 'piano', .4]]);
+}, s => [[0, 'pop', .4], [.4, 'heart', .5], [1.75, 'piano', .4]]);
 
 // ================================================================= 22 — "November 3rd, 1957." (the bunker at night: calendar slams, countdown)
 T('lk_nov3', (c, lt, s, X) => {
@@ -56,7 +56,7 @@ T('lk_nov3', (c, lt, s, X) => {
     P.calendar(c, 540, 640, .8, prog(gt, 32.42, 32.62), 'NOV', 3, 1957, {rot:-.06});
     for (const [n, at] of [['3', 33.3], ['2', 33.7], ['1', 34.1]]) if (gt > at && gt < at + .4) slam(c, n, 260, 1180, prog(gt, at, at + .12), {size:260, color:'#FFE14D'});
   });
-}, s => [[.12, 'stamp', 1], [1.0, 'tick', .8], [1.4, 'tick', .8], [1.8, 'tick', .8]]);
+}, s => [[.12, 'stamp', 1]]);
 
 // ================================================================= 23 — "Laika became the first animal ever" (night launch lights up the whole pad)
 T('lk_launch2', (c, lt, s, X) => {
@@ -69,7 +69,7 @@ T('lk_launch2', (c, lt, s, X) => {
       S.mF(c, 150, 2080, 1.5, s, lt, X, [[34.5, 'starstruck', 'cheer|cheer', [.6, -.6]]], {p:{hop:true}}); });
     c.restore();
   });
-}, s => [[0, 'rumble', 1], [.05, 'boom', .7], [.3, 'crowd', .5]]);
+}, s => [[0, 'rumble', 1], [.05, 'boom', .7]]);
 
 // ================================================================= 24 — "to orbit the Earth." (Sputnik 2 sails over the Earth; banner)
 T('lk_orbit', (c, lt, s, X) => {
@@ -96,7 +96,7 @@ T('lk_tv', (c, lt, s, X) => {
     S.mF(c, 260, 2000, 1.45, s, lt, X, [[37.36, 'happy', 'hold2|hold2', [.3, .3]], [38.74, 'laugh', 'hold2|hold2', [.3, .3]]], {p:{hold:(cc, A) => P.news(cc, (A.AL.hx + A.AR.hx)/2, A.AL.hy - 140, .5, 1, 'SHE’S FINE!', X.t, {rot:0, headSize:70})}});
     P.tag(c, 'LIVED FOR DAYS', 760, 760, prog(gt, 38.9, 39.1), {t:X.t, size:58});
   });
-}, s => [[0, 'crowd', .6], [.1, 'pop', .4], [1.52, 'pop', .6]]);
+}, s => [[.1, 'pop', .4], [1.52, 'pop', .6]]);
 
 // ================================================================= 26 — "with no pain." (Mauricio reads the headline… then side-eyes us)
 T('lk_nopain', (c, lt, s, X) => {
@@ -108,7 +108,7 @@ T('lk_nopain', (c, lt, s, X) => {
     P.news(c, 540, 760, 1.0, 1, 'NO PAIN!', X.t, {rot:-.03, headSize:110});
     S.mB(c, 540, 1520, 1.85, s, lt, X, [[39.62, 'happy', 'idle', [0, -.7]], [40.12, 'suspicious', 'chin', [.85, 0]]]);
   });
-}, s => [[0, 'snap', .5], [.5, 'sting', .5]]);
+}, s => [[.5, 'sting', .5]]);
 
 // ================================================================= 27 — "But in 2002," (the newspaper rips in half, the year slams in)
 T('lk_2002', (c, lt, s, X) => {
@@ -120,7 +120,7 @@ T('lk_2002', (c, lt, s, X) => {
     P.news(c, 540, 760, 1.0, 1, 'NO PAIN!', X.t, {rot:-.03, headSize:110, tear:easeOut(prog(gt, rip, rip + .5))});
     S.mB(c, 540, 1560, 1.85, s, lt, X, [[40.7, 'suspicious', 'fists', [0, -.5]], [rip, 'shock', 'claws', [0, -.6]]]);
   });
-}, s => [[.12, 'scrape', 1], [.3, 'stamp', 1]]);
+}, s => [[.3, 'stamp', 1]]);
 
 // ================================================================= 28 — "the truth came out." (TOP SECRET folder opens)
 T('lk_truth', (c, lt, s, X) => {
@@ -149,7 +149,7 @@ T('lk_heat', (c, lt, s, X) => {
     if (heat > .3) for (let i = 0; i < 3; i++){ const ph = (X.t*1.2 + i/3) % 1; dot(c, 640 + i*20, 1160 + ph*60, 9, '#7CC8FF', 3); }
   });
   P.tag(c, 'TOO HOT', 300, 720, prog(gt, 43.5, 43.7), {t:X.t, size:66, color:'#E8590C'});
-}, s => [[0, 'alarm', .35], [.5, 'sizzle', .4]]);
+}, null);
 
 // ================================================================= 30 — [pause] "Laika died" (outside: the little window's light goes out. Nothing else.)
 T('lk_lightout', (c, lt, s, X) => {
@@ -188,7 +188,7 @@ T('lk_circle', (c, lt, s, X) => {
     text(c, 'DAY ' + days, 540, 1480, 120, {font:FONT_T, weight:400, color:'#FFFFFF', stroke:OL, strokeW:16});
   });
   P.cbanner(c, '5 MONTHS', 540, 460, prog(gt, 48.16, 48.4), {size:130});
-}, s => [[0, 'drone', .4], [1.66, 'pop', .7]]);
+}, s => [[1.66, 'pop', .7]]);
 
 // ================================================================= 33 — "with her inside." (Moscow night: Mauricio, hat in hand, watches a moving star)
 T('lk_inside', (c, lt, s, X) => {
@@ -200,7 +200,7 @@ T('lk_inside', (c, lt, s, X) => {
     S.mF(c, 540, 1900, 1.4, s, lt, X, [[48.88, 'sad', 'down|chest', [-.3, -.9]]], {p:{hold:(cc, A) => { cc.save(); cc.translate(A.AR.hx - 30, A.AR.hy - 10); cc.rotate(-.4); cc.scale(.8, .8); LK.ushanka(cc, X.t, {col:'#3E3A36', fur:'#8C6B4E'}); cc.restore(); }}});
     P.breath(c, 600, 1900 - 450*1.4, X.t, 1, 1);
   });
-}, s => [[0, 'wind', .5]]);
+}, null);
 
 // ================================================================= 34 — "And the saddest twist?" (Mauricio leans in)
 T('lk_twist', (c, lt, s, X) => {
@@ -225,7 +225,7 @@ T('lk_press', (c, lt, s, X) => {
     S.mF(c, 940, 2080, 1.3, s, lt, X, [[51.46, 'wow', 'hold2|write', [-.6, -.3]]], {p:{hold:(cc, A) => P.clipboard(cc, A.AL.hx + 20, A.AL.hy - 50, .8, -.2)}});
   });
   P.tag(c, 'OLEG GAZENKO', 540, 640, prog(gt, 51.9, 52.1), {t:X.t, size:62});
-}, s => [[.1, 'snap', .7], [.6, 'snap', .7], [1.1, 'snap', .7], [0, 'murmur', .5]]);
+}, null);
 
 // ================================================================= 36 — "we did not learn enough to justify her death." (the quote card, word by word)
 T('lk_quote', (c, lt, s, X) => {
@@ -252,7 +252,7 @@ T('lk_1961', (c, lt, s, X) => {
   const yr = gt < 55.9 ? 1957 + Math.floor(prog(gt, 55.36, 55.9)*4) : 1961;
   P.calendar(c, 300, 640, .7, prog(gt, 55.32, 55.52), 'APR', 12, yr, {rot:-.06});
   P.tag(c, '+4 YEARS', 740, 520, prog(gt, 56.1, 56.3), {t:X.t, size:66, color:'#2FB344'});
-}, s => [[0, 'whoosh', .5], [.1, 'tick', .5], [.3, 'tick', .5], [.5, 'tick', .5], [.8, 'pop', .7], [.8, 'crowd', .5]]);
+}, s => [[0, 'whoosh', .5], [.8, 'pop', .7]]);
 
 // ================================================================= 38 — "Yuri Gagarin" (he waves from the gantry)
 T('lk_gagarin', (c, lt, s, X) => {
@@ -261,7 +261,7 @@ T('lk_gagarin', (c, lt, s, X) => {
   SET.pad(c, X.t, cam, {sky:'day', gagarin:true, fold:0});
   layer(c, cam, 1, c => { S.g(c, 'gagarin', 770, 748, .62, s, lt, X, [[57.16, 'happy', 'down|wave', [-.3, 0]]], {}); });
   P.cbanner(c, 'YURI GAGARIN', 540, 1520, prog(gt, 57.2, 57.45), {size:110});
-}, s => [[0, 'crowd', .6], [.05, 'pop', .7]]);
+}, s => [[.05, 'pop', .7]]);
 
 // ================================================================= 39 — "flew to space" (daytime launch, crowd cheers)
 T('lk_fly', (c, lt, s, X) => {
@@ -272,7 +272,7 @@ T('lk_fly', (c, lt, s, X) => {
     SET.pad(c, X.t, cam, {sky:'day', lift, flame:1, smoke:clamp(.4 + lt), gagarin:true, crowd:true, fold:1});
     c.restore();
   });
-}, s => [[0, 'rumble', .9], [.1, 'crowd', .6]]);
+}, s => [[0, 'rumble', .9]]);
 
 // ================================================================= 40 — "and came home." (parachute landing, Gagarin waves, Mauricio cries happy tears)
 T('lk_came', (c, lt, s, X) => {
@@ -285,7 +285,7 @@ T('lk_came', (c, lt, s, X) => {
     S.mF(c, 170, 1990, 1.3, s, lt, X, [[58.4, 'wow', 'down|down', [.6, -.6]], [58.9, 'laugh', 'clap|clap', [.6, -.2]]], {p:{}});
     P.cbanner(c, 'CAME HOME!', 560, 470, prog(gt, 58.9, 59.15), {size:120});
   });
-}, s => [[0, 'whoosh', .4], [.55, 'thud', .7], [.56, 'crowd', .8], [.6, 'sparkle', .6]]);
+}, s => [[0, 'whoosh', .4], [.55, 'thud', .7], [.6, 'sparkle', .6]]);
 
 // ================================================================= 41 — "So, next time you look up at the stars," (rooftop at night; the camera tilts up)
 T('lk_stars', (c, lt, s, X) => {
@@ -294,7 +294,7 @@ T('lk_stars', (c, lt, s, X) => {
   SET.roof(c, X.t, cam, {});
   layer(c, cam, 1, c => S.mF(c, 420, 1580, 1.3, s, lt, X, [[59.8, 'calm', 'down|down', [.2, -.4]], [60.62, 'wow', 'down|pointHi', [.5, -.9]], [61.06, 'happy', 'down|pointHi', [.5, -.9]]]));
   if (gt > 61.06) sparkles(c, X.t, [[220, 300], [700, 200], [900, 520], [420, 620]], {size:30});
-}, s => [[0, 'wind', .4], [1.26, 'twinkle', .8]]);
+}, s => [[1.26, 'twinkle', .8]]);
 
 // ================================================================= 42 — "say hi to Laika." (the stars join into Laika with her helmet; Mauricio waves)
 T('lk_sayhi', (c, lt, s, X) => {
@@ -334,5 +334,5 @@ T('lk_sub', (c, lt, s, X) => {
 }, s => [[.04, 'pop', .8], [.34, 'ding', .9]]);
 
 // ================================================================= 45 — the loop: back to the bunker a breath before frame 1
-T('lk_loop', (c, lt, s, X) => S.hook(c, lt, s, X, lt - .5, {endWink:true, mute:true}), null);
+T('lk_loop', (c, lt, s, X) => S.hook(c, lt, s, X, lt - .65, {endWink:true, mute:true}), null);
 })();

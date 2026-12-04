@@ -3,8 +3,8 @@
 //  LAIKA — YouTube thumbnail (1080×1920). Rendered by thumbnail.js.
 //  Orange-and-blue contrast: a night sky turning to dawn, the R-7
 //  blasting off in a column of fire, Laika's big worried face in her
-//  space helmet inside a bright halo, Mauricio shocked in front with
-//  his tea flying, and two words in one colour: NO RETURN.
+//  space helmet inside a bright halo, Mauricio the cosmonaut shocked in
+//  front, and two words in one colour: NO RETURN.
 // =====================================================================
 (function(){
 const {W, H, TAU, OL, FONT_T, fitSize, text} = FX;
@@ -38,9 +38,7 @@ S.T('lk_thumb', (c, lt, s, X) => {
   glowAt(c, 390, 1080, 420, 'rgba(255,255,225,.95)', 'rgba(255,240,160,0)');
   P.laikaFace(c, 390, 1080, 1.55, t, {helmet:true, sad:true, tilt:-.08});
   // --- Mauricio in front, shocked, his tea flying out of the cup
-  S.mB(c, 300, 1620, 1.35, s, lt, XX, [[-9, 'shock', 'cheeks', [.4, -.4]]], {mute:true});
-  P.teacup(c, 640, 1430, 1.4, 1.9, 0);
-  for (const [dx, dy, r] of [[-60, -80, 26], [-120, -150, 20], [-30, -200, 16], [-180, -110, 14], [-90, -260, 12]]){ dot(c, 640 + dx*.9, 1430 + dy*.7, r, '#9C6B2F', 5); }
+  S.mB(c, 300, 1620, 1.35, s, lt, XX, [[-9, 'shock', 'cheeks', [.4, -.4]]], {mute:true, p:{over:(cc, tt) => LK.spaceHelmet(cc, tt)}});
   // a red arrow from the words to Laika
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
   const arrow = (col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(860, 760); c.quadraticCurveTo(860, 900, 700, 960); c.stroke();

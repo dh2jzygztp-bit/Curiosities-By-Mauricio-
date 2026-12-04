@@ -27,11 +27,14 @@ function ushanka(cc, t = 0, o = {}){
 }
 // Gagarin's helmet (white, red "CCCP" band), worn on the head
 function spaceHelmet(cc, t = 0, o = {}){
-  cc.beginPath(); cc.arc(0, -6, 128, Math.PI*.78, Math.PI*2.22); cc.lineTo(118, 70); cc.quadraticCurveTo(0, 104, -118, 70); cc.closePath(); fillOL(cc, '#F8F9FA', 8);
+  // white shell with an open face (even-odd hole), so the wearer's face shows through the visor
+  cc.beginPath(); cc.arc(0, -6, 128, Math.PI*.78, Math.PI*2.22); cc.lineTo(118, 70); cc.quadraticCurveTo(0, 104, -118, 70); cc.closePath();
+  cc.moveTo(108, 8); cc.ellipse(0, 8, 108, 100, 0, 0, TAU, true);
+  cc.fillStyle = '#F8F9FA'; cc.fill('evenodd'); cc.lineWidth = 8; cc.strokeStyle = OL; cc.stroke();
   cc.save(); cc.beginPath(); cc.arc(0, -6, 128, 0, TAU); cc.clip(); cc.fillStyle = '#E03131'; cc.fillRect(-140, -120, 280, 30); cc.restore();
   cc.beginPath(); cc.arc(0, -6, 128, 0, TAU); cc.lineWidth = 8; cc.strokeStyle = OL; cc.stroke();
   text(cc, 'CCCP', 0, -104, 26, {font:FONT_T, weight:400, color:'#FFFFFF'});
-  if (!o.visorUp){ cc.beginPath(); cc.ellipse(0, 6, 104, 96, 0, 0, TAU); cc.fillStyle = 'rgba(190,230,255,.16)'; cc.fill(); cc.lineWidth = 6; cc.stroke(); }
+  if (!o.visorUp){ cc.beginPath(); cc.ellipse(0, 8, 108, 100, 0, 0, TAU); cc.fillStyle = 'rgba(190,230,255,.14)'; cc.fill(); cc.lineWidth = 6; cc.strokeStyle = OL; cc.stroke(); }
   cc.strokeStyle = 'rgba(255,255,255,.8)'; cc.lineWidth = 8; cc.beginPath(); cc.arc(0, 6, 86, -2.5, -1.9); cc.stroke();
 }
 LK.ushanka = ushanka; LK.spaceHelmet = spaceHelmet;

@@ -4,9 +4,10 @@
 //  Built with Mauricio-New-Plantels:  node tools/build.js ../laika/video.js
 //  Custom 2.5D sets / cast / props / shots live next to this file (include:).
 //  Voice: ElevenLabs take B (voice_take_b.mp3), pauses tightened + 1.07x, with a
-//  longer breath before "Laika died within hours".
+//  longer breath before "Laika died within hours". Sound effects are few and soft.
 //  Music: "Investigations", Kevin MacLeod (incompetech.com), CC BY 4.0.
-//  The last shot is the bunker a breath before the first frame, so the reel loops.
+//  Shot 1: astronaut Mauricio slams LAUNCH, then a crash zoom up to Laika in the rocket.
+//  The last shot is the same moment a breath earlier, so the reel loops.
 // =====================================================================
 VIDEO({
   title: "What if they launched YOU into space with no way back?",
@@ -20,9 +21,10 @@ VIDEO({
   vignette: .2,
   grain: .03,
   captionStyle: {size: 80, maxW: 920},
-  music: {src: '../Mauricio-New-Plantels/music/investigations.mp3', start: 0, vol: .2, tempo: 1.08, duck: .5,
-          cuts: [[5.32, 6.45], [44.30, 46.70], [50.20, 51.40]]},
-  sfx: [[5.40, 'scratch', .9]],   // record scratch as the music drops on "Wrong."
+  // the song plays from the first frame to the last with no drop-outs and no speed change;
+  // it dips gently under the voice (slow attack/release, so it never pumps)
+  music: {src: '../Mauricio-New-Plantels/music/investigations.mp3', start: 0, vol: .19, duck: .35,
+          duckAttack: .15, duckRelease: .9, fadeIn: .02, fadeOut: .35},
   shots: [
   {tpl:'lk_hook', dur:0.92, in:'cut', capY:1760},
   {tpl:'lk_liftoff', dur:1.24, in:'cut', capY:1560},

@@ -8,7 +8,7 @@
 (function(){
 const {W, H, TAU, OL, FONT_T, clamp, lerp, prog, ease, easeOut, easeIn, easeBack, pop, kick, shakeXY, rng, text, glow, bigWord, stamp, burst, icon, speedLines, sparkles} = FX;
 const {poly, box, dot, line, grad, fillAll, layer, camAt, SET, P, S} = NP;
-const T = S.T, ARM = S.ARM;
+const T = S.T, ARM = S.ARM, mixA = S.mixA;
 Object.assign(ARM, {sip:[.45, -2.2, 'fist'], cover:[.5, -2.65, 'open'], salute:[1.9, -4.2, 'open'], hold2:[.55, -1.35, 'fist'], offer:[1.25, -.35, 'open'], present:[1.35, -.35, 'open'],
   mouth:[.35, -2.75, 'open'], cross:[.6, -2.1, 'fist'], belly:[.45, -1.9, 'open'], flex:[1.5, -2.2, 'fist'], hug:[.75, -2.1, 'open'], stop:[1.5, -1.3, 'open'], cheek:[.62, -2.62, 'open'],
   write:[.7, -1.9, 'point'], binoc:[.55, -2.85, 'fist'], ham1:[2.75, -.5, 'fist'], ham2:[1.25, .25, 'fist'], tug:[1.35, -.15, 'fist'], chest:[.5, -2.3, 'open']});
@@ -26,54 +26,39 @@ S.khru = (c, x, y, sc, s, lt, X, B, o = {}) => S.g(c, 'khru', x, y, sc, s, lt, X
 S.drip = function(c, x, y, r, t, k = 1){ if (k <= 0) return; const R = rng(4); for (let i = 0; i < 6; i++){ const ph = (t*1.3 + R()) % 1; c.globalAlpha = k; dot(c, x - r*.8 + R()*r*1.6, y - r*.3 + ph*r*1.6, r*(.06 + R()*.04), '#A8702F', 4); } c.globalAlpha = 1; };
 const slam = (c, s, x, y, k, o = {}) => { if (k > 0) bigWord(c, s, x, y, k, o); };
 
-// ================================================================= THE HOOK: Khrushchev's fist hits LAUNCH, the tea flies into Mauricio's face, the rocket ignites.
-// u = seconds since the fist hit the button (negative = before). Used by shot 1 and by the last shot (so the reel loops).
+// ================================================================= THE HOOK: astronaut Mauricio slams LAUNCH at the pad, then a crash zoom up to Laika in the rocket window as the engines light.
+// u = seconds since his fist hit the button (negative = before). Used by shot 1 and by the last shot (so the reel loops).
 S.hook = function(c, lt, s, X, u, o = {}){
   const jolt = u >= 0 ? kick(u, [0], .5) : 0;
-  const sh = shakeXY(X.t, 32*kick(u, [0, .34], .5));
+  const ign = clamp((u - .08)*2.6), z = ease(prog(u, .1, .62));
+  const sh = shakeXY(X.t, 10 + 26*kick(u, [0], .5) + 14*ign);
   c.save(); c.translate(sh[0], sh[1]);
-  const cam = {x:0, y:40 - (u > 0 ? easeOut(clamp(u/.9))*30 : 0), z:1.1 + (u > 0 ? easeOut(clamp(u/.9))*.06 : 0), r:0};
-  SET.bunker(c, X.t, cam, {sky:'dawn', ignite:u > .1 ? clamp((u - .1)*3) : 0, smoke:u > .12 ? clamp((u - .12)*1.3) : 0, lift:u > .4 ? easeIn(clamp((u - .4)/1.4))*600 : 0,
-    alarm:u >= 0, lookWin:u >= .05, pplExpr:u >= .05 ? 'wow' : null});
+  // camera: medium shot on Mauricio + the button, then a crash zoom up to the window (540, 460)
+  const push = ease(prog(u, -.65, 0));
+  const cam = {x:lerp(lerp(-200, -190, push), 0, z), y:lerp(lerp(420, 440, push), -480, z), z:lerp(lerp(1.42, 1.52, push), 3.1, z), r:lerp(-.02, .015, z)};
+  SET.pad(c, X.t, cam, {sky:'dawn', flame:ign, smoke:clamp((u - .12)*1.6), fold:clamp((u - .05)*2), tongue:u > .3});
   layer(c, cam, 1, c => {
-    const bx = 330, by = 1500;
-    // Mauricio, sipping tea, watching the rocket
-    const mx = 790, my = 2050, sc = 1.75, hx = mx, hy = my - 455*sc, hr = 92*sc;
-    let expr = 'calm', armR = ARM.sip, armL = ARM.down, look = [-.7, -.55], tilt = Math.sin(X.t*2.1)*.04, headY = 0;
-    if (u >= 0){ expr = u < .3 ? 'shock' : (u < .6 ? 'scream' : 'oops'); look = u < .3 ? [-.9, -.2] : [0, .3];
-      const k = easeOut(prog(u, 0, .14)); armR = [lerp(ARM.sip[0], 2.5, k), lerp(ARM.sip[1], -.3, k), 'open']; armL = [lerp(.16, 2.3, k), lerp(.04, .2, k), 'open'];
-      if (u > .42){ const f = Math.sin(X.t*24)*.16; armL = [.9 + f, -2.3, 'open']; armR = [.9 - f, -2.3, 'open']; }
-      headY = -jolt*36; tilt = -.08 + Math.sin(X.t*2.1)*.04; }
-    else if (o.endWink){ expr = u > -.2 ? 'wow' : 'wink'; look = u > -.2 ? [-.8, -.5] : [.2, 0]; }
-    const hold = (cc, A) => { if (u < 0) P.teacup(cc, A.AR.hx + 6, A.AR.hy - 8, .62, -.1 + Math.sin(X.t*3)*.03); };
-    MAU.mauFull(c, mx, my + jolt*18, sc, {t:X.t, expr, armL, armR, talk:o.mute ? 0 : X.talk(lt), blink:X.blink(lt), look, headY, tilt, hold});
-    if (u < 0) P.steam(c, mx + 22, my - 300*sc - 30, .8, X.t, 3, .7);
-    if (u >= 0){
-      // the cup flies, the tea arcs onto his face
-      const k = easeOut(prog(u, 0, .5)), cx = lerp(mx + 30, mx - 230, k), cy = lerp(my - 270*sc, my - 1180, Math.sin(k*Math.PI*.8)) + prog(u, .5, 1.2)*600;
-      P.teaArc(c, mx + 30, my - 290*sc, hx - 10, hy - hr*.55, prog(u, .03, .32), X.t, {bend:150, lift:260, s:1.25});
-      P.teacup(c, cx, cy, .8, u*10, 0);
-      P.splash(c, hx, hy - hr*.4, prog(u, .3, .95), {s:1.6});
-      P.stain(c, mx - 10, my - 300*sc + 20, 1.15, prog(u, .32, .55));
-      S.drip(c, hx, hy, hr, X.t, clamp((u - .34)*4));
-      if (u > .45) P.steam(c, hx, hy - hr*.9, 1.1, X.t, 3, clamp((u - .45)*3));
-      P.impact(c, hx - 30, hy - hr - 170, prog(u, .3, .95), 'SPLASH!', {r:150, size:70, rot:.12, seed:6});
-    }
-    // the console + the big red button
-    P.button(c, bx, by + jolt*16, .95, u >= 0 ? 1 - kick(u, [.02], .3)*.0 : 0, X.t);
-    // the fist: wind-up, then down onto the button
-    let fy, fx = 300, fa = -.22;
-    if (u < -.12){ fy = lerp(700, 560, easeOut(prog(u, -.5, -.12))); fa = -.22 - prog(u, -.5, -.12)*.06; }
-    else if (u < 0){ fy = lerp(560, by - 175, easeIn(prog(u, -.12, 0))); }
-    else { fy = by - 175 + jolt*10 - easeOut(prog(u, .55, 1.2))*120; }
-    P.fist(c, fx, fy, .95, fa);
-    if (u >= -.12 && u < 0) P.motion(c, fx + 40, fy - 240, Math.PI/2 - .2, 3, 160);
-    if (u >= 0) P.impact(c, bx - 160, by - 330, prog(u, 0, .45), 'BAM!', {r:140, size:76, rot:-.14, seed:3});
-    if (u >= 0 && u < .2) burst(c, bx, by - 130, 230*easeOut(clamp(u/.2)), {color:'rgba(255,240,140,.9)', spikes:14, seed:2});
+    if (ign > 0){ c.save(); c.globalCompositeOperation = 'lighter'; glow(c, 540, 1520, 700*ign, 'rgba(255,170,80,.4)'); c.restore(); P.sparks(c, 540, 1500, X.t, 18, 2, '#FFD43B', 1.2*ign); }
+    // the launch console on its pedestal
+    const bx = 600, by = 1590, press = u >= 0 ? 1 : 0;
+    box(c, bx - 130, by + 110, 260, 1830 - by - 100, '#495057', 8, 6); box(c, bx - 150, 1810, 300, 30, '#343A40', 7, 6);
+    P.button(c, bx, by + jolt*10, .62, press, X.t);
+    // Mauricio, the cosmonaut: wind-up, slam, then he looks up at the rocket
+    const mx = 250, my = 1830, sc = 1.42;
+    let expr = 'determined', look = [.5, -.1], armR, armL = [.3, -.4, 'fist'], headY = 0, tilt = Math.sin(X.t*2.3)*.03;
+    if (u < -.14){ const k = easeOut(prog(u, -.6, -.2)); armR = mixA('down', [2.75, .5, 'fist'], k); expr = o.endWink && u < -.45 ? 'wink' : 'determined'; look = o.endWink && u < -.45 ? [0, 0] : [.6, -.2]; }
+    else if (u < 0){ armR = mixA([2.75, .5, 'fist'], [1.02, .02, 'fist'], easeIn(prog(u, -.14, 0))); expr = 'determined'; look = [.7, .3]; }
+    else { armR = [1.02, .02, 'fist']; expr = u < .25 ? 'determined' : 'wow'; look = u < .25 ? [.7, .3] : [.5, -.9]; headY = -jolt*24; tilt = u > .25 ? -.1 : 0;
+      if (u > .3) armL = mixA([.3, -.4, 'fist'], [2.6, .2, 'fist'], easeOut(prog(u, .3, .5))); }
+    MAU.mauFull(c, mx, my + jolt*14, sc, {t:X.t, expr, armL, armR, talk:o.mute ? 0 : X.talk(lt)*.8, blink:X.blink(lt), look, headY, tilt, over:(cc, t) => LK.spaceHelmet(cc, t)});
+    if (u >= -.14 && u < 0) P.motion(c, mx + 250, my - 900, Math.PI/2 + .5, 3, 150);
+    if (u >= 0) P.impact(c, bx - 40, by - 330, prog(u, 0, .4), 'LAUNCH!', {r:140, size:60, rot:.1, seed:3});
+    if (u >= 0 && u < .2) burst(c, bx, by - 40, 220*easeOut(clamp(u/.2)), {color:'rgba(255,240,140,.9)', spikes:14, seed:2});
   });
   c.restore();
+  if (z > .3) speedLines(c, X.t, 540, 960, {n:26, r0:520, color:`rgba(255,255,255,${.4*clamp((z - .3)*3)*(1 - clamp((z - .85)*6))})`});
 };
-T('lk_hook', (c, lt, s, X) => S.hook(c, lt, s, X, lt - .1), s => [[.1, 'boom', 1], [.12, 'hit', .9], [.4, 'splash', 1], [.45, 'rumble', .6], [.7, 'gasp', .4]]);
+T('lk_hook', (c, lt, s, X) => S.hook(c, lt, s, X, lt - .25), s => [[.25, 'hit', .35], [.32, 'rumble', .4], [.4, 'whoosh', .35]]);
 
 // ================================================================= 2 — "into space," the rocket lifts off (camera rides up to Laika's window)
 T('lk_liftoff', (c, lt, s, X) => {
@@ -89,7 +74,7 @@ T('lk_liftoff', (c, lt, s, X) => {
     c.restore();
     speedLines(c, X.t, 540, 860, {n:28, r0:560, color:'rgba(255,255,255,.35)'});
   });
-}, s => [[0, 'rumble', 1], [.05, 'whoosh', .8], [.6, 'boom', .6]]);
+}, s => [[0, 'rumble', .55], [.05, 'whoosh', .45], [.6, 'boom', .35]]);
 
 // ================================================================= 3 — "with no way back?" (space: Laika at the window, the way home gets crossed out)
 T('lk_noback', (c, lt, s, X) => {
@@ -112,7 +97,7 @@ T('lk_noback', (c, lt, s, X) => {
       stamp(c, 'NO WAY BACK', 560, 520, prog(gt, hitX + .05, hitX + .25), {color:'#D7261E', size:110, rot:-.1});
     });
   });
-}, s => [[0, 'whoosh', .6], [.1, 'rumble', .5], [.74, 'stamp', 1.1]]);
+}, s => [[0, 'whoosh', .4], [.1, 'rumble', .3], [.74, 'stamp', .8]]);
 
 // ================================================================= 4 — "Sounds like an adventure, right?" (back in the bunker: Mauricio, dripping, thumbs up)
 const bunkerAfter = (c, X, cam, o = {}) => SET.bunker(c, X.t, cam, Object.assign({sky:'dawn', lift:1400, ignite:1, smoke:.7, lookWin:true}, o));
@@ -125,12 +110,11 @@ T('lk_adventure', (c, lt, s, X) => {
       const mx = 560, my = 2060, sc = 1.75;
       if (gt > 4.12) P.debris(c, X.t*.6, -100, 0, 1300, 1100, 9, 3, {fall:200});
       S.mF(c, mx, my, sc, s, lt, X, [[3.58, 'happy', 'down|thumb', [0, 0]], [4.12, 'starstruck', 'cheer|thumb'], [4.64, 'wink', 'hips|point']]);
-      P.stain(c, mx - 10, my - 300*sc + 20, 1.15, 1); S.drip(c, mx, my - 455*sc, 92*sc, X.t, 1);
       P.cbanner(c, 'ADVENTURE!', 540, 520, prog(gt, 4.14, 4.4), {size:120});
       if (gt > 4.12) sparkles(c, X.t, [[180, 760], [900, 700], [260, 1100], [880, 1180], [520, 380]], {size:34});
     });
   });
-}, s => [[0, 'whoosh', .4], [.56, 'sparkle', .8], [.56, 'crowd', .5], [1.06, 'pop', .6]]);
+}, s => [[0, 'whoosh', .4], [.56, 'sparkle', .8], [1.06, 'pop', .6]]);
 
 // ================================================================= 5 — "WRONG." (record scratch: everything freezes grey, the grin drops)
 T('lk_wrong', (c, lt, s, X) => {
@@ -144,7 +128,6 @@ T('lk_wrong', (c, lt, s, X) => {
     layer(c, cam, 1, c => {
       const mx = 560, my = 2060, sc = 1.75;
       S.mF(c, mx, my, sc, s, lt, X, [[5.30, 'wink', 'hips|point'], [hit, 'oops', 'down|down', [0, .2]], [5.9, 'sad', 'down|down']]);
-      P.stain(c, mx - 10, my - 300*sc + 20, 1.15, 1); S.drip(c, mx, my - 455*sc, 92*sc, X.t, 1);
       stamp(c, 'WRONG.', 540, 640, prog(gt, hit, hit + .18), {color:'#D7261E', size:170, rot:-.14});
     });
   });
@@ -162,7 +145,7 @@ T('lk_moscow', (c, lt, s, X) => {
     P.laika(c, 860, 1880, .75, X.t, {expr:'sniff', wag:6});
   });
   P.cbanner(c, 'MOSCOW, 1957', 540, 560, prog(gt, 6.62, 6.9), {size:118});
-}, s => [[0, 'wind', .6], [.12, 'pop', .7]]);
+}, s => [[.12, 'pop', .7]]);
 
 // ================================================================= 7 — "A tiny stray dog roams…" (tracking shot: Laika trots along the street)
 T('lk_stray', (c, lt, s, X) => {
@@ -175,7 +158,7 @@ T('lk_stray', (c, lt, s, X) => {
     P.breath(c, lx - 210, 1880 - 430*1.25, X.t, 1, 1);
     P.tag(c, 'STRAY', lx + 60, 1500, prog(gt, 8.66, 8.9), {t:X.t, size:64, to:[lx + 60, 1690]});
   });
-}, s => [[.46, 'pop', .6], [.2, 'tick', .3], [.5, 'tick', .3], [.8, 'tick', .3]]);
+}, s => [[.46, 'pop', .6]]);
 
 // ================================================================= 8 — "the freezing streets." (Laika shivering by the bin; Mauricio leans in with a sausage)
 T('lk_freezing', (c, lt, s, X) => {
@@ -192,7 +175,7 @@ T('lk_freezing', (c, lt, s, X) => {
     P.breath(c, 720, 1900 - 430*1.35, X.t, 1.1, 1); P.breath(c, 1000, 1880 - 260, X.t + .5, .7, -1);
     if (gt < 10.4) P.motion(c, 1120, 1600, 0, 3, 60);
   });
-}, s => [[0, 'wind', .7], [.7, 'pop', .6], [.9, 'heart', .5]]);
+}, s => [[.7, 'pop', .6], [.9, 'heart', .5]]);
 
 // ================================================================= 9 — "Her name? Laika." (big face, head tilt, name tag)
 T('lk_name', (c, lt, s, X) => {
@@ -209,7 +192,7 @@ T('lk_name', (c, lt, s, X) => {
     S.mBh(c, 930, 1760, 1.6, s, lt, X, [[11.06, 'wow', 'idle', [-.8, -.4]], [11.96, 'love', 'cheeks', [-.8, -.3]]], {lean:-.12});
     P.snow(c, X.t, -100, -100, 1300, 2100, 30, 3, 1.4, 30);
   });
-}, s => [[.1, 'boing', .5], [.9, 'pop', .8], [.95, 'heart', .7]]);
+}, s => [[.9, 'pop', .8], [.95, 'heart', .7]]);
 
 // ================================================================= 10 — "Why a stray?" (Mauricio wonders; big word)
 T('lk_why', (c, lt, s, X) => {
@@ -221,7 +204,7 @@ T('lk_why', (c, lt, s, X) => {
     S.mBh(c, 470, 1160, 2.3, s, lt, X, [[12.44, 'think', 'chin', [.6, -.6]], [12.88, 'confused', 'shrug', [0, 0]]]);
     slam(c, 'WHY A STRAY?', 540, 420, prog(gt, 12.88, 13.12), {size:132, color:'#FFE14D'});
   });
-}, s => [[.44, 'boing', .7]]);
+}, null);
 
 // ================================================================= 11 — "Scientists figured street dogs…" (two scientists in the snow check Laika)
 T('lk_scientists', (c, lt, s, X) => {
@@ -236,7 +219,7 @@ T('lk_scientists', (c, lt, s, X) => {
     S.mFh(c, 230, 1890, 1.3, s, lt, X, [[13.52, 'wow', 'down|point', [.8, 0]], [14.66, 'happy', 'present|down', [.4, 0]]]);
     P.breath(c, 300, 1890 - 430*1.3, X.t, 1, 1);
   });
-}, s => [[.1, 'pop', .5], [.75, 'tick', .4]]);
+}, s => [[.1, 'pop', .5]]);
 
 // ================================================================= 12 — "…were tough enough to survive cold and hunger." (Comandante file card + Mauricio acts each word)
 T('lk_tough', (c, lt, s, X) => {
@@ -254,7 +237,7 @@ T('lk_tough', (c, lt, s, X) => {
       if (gt > 16.7){ text(c, 'GRRR…', 820, 1520, 64, {font:FONT_T, weight:400, color:'#FFE14D', stroke:OL, strokeW:10, rot:-.1, alpha:clamp((gt - 16.7)*5)}); }
     });
   });
-}, s => [[.1, 'whoosh', .5], [.12, 'ding', .7], [1.06, 'ding', .7], [1.62, 'ding', .7], [1.66, 'boing', .4]]);
+}, s => [[.1, 'whoosh', .5], [.12, 'ding', .7], [1.06, 'ding', .7], [1.62, 'ding', .7]]);
 
 // ================================================================= 13 — "So they trained her in tiny cages" (the cage shrinks; Mauricio takes notes)
 T('lk_cages', (c, lt, s, X) => {
@@ -269,7 +252,7 @@ T('lk_cages', (c, lt, s, X) => {
       S.mF(c, 250, 1900, 1.35, s, lt, X, [[17.24, 'neutral', 'hold2|write', [.7, .3]], [18.22, 'sad', 'hold2|write', [.8, .4]]], {p:{hold:(cc, A) => P.clipboard(cc, A.AL.hx + 30, A.AL.hy - 50, .9, -.2)}});
     });
   });
-}, s => [[.98, 'chain', .6], [1.3, 'chain', .6]]);
+}, null);
 
 // ================================================================= 14 — "and spinning machines." (centrifuge; Mauricio tries it, comes out dizzy)
 T('lk_spin', (c, lt, s, X) => {
@@ -288,7 +271,7 @@ T('lk_spin', (c, lt, s, X) => {
       P.stars(c, 520 + Math.sin(X.t*5)*60, 1900 - 1.5*560, 130, X.t, 5);
     });
   }
-}, s => [[0, 'whoosh', .8], [.3, 'whoosh', .6], [.64, 'boing', .8], [.8, 'twinkle', .6]]);
+}, s => [[0, 'whoosh', .8], [.3, 'whoosh', .6], [.8, 'twinkle', .6]]);
 
 // ================================================================= 15 — "Then, Soviet leader Nikita Khrushchev" (the Kremlin: he marches in; Mauricio salutes, sweating)
 T('lk_khru', (c, lt, s, X) => {
@@ -304,7 +287,7 @@ T('lk_khru', (c, lt, s, X) => {
     P.tag(c, 'SOVIET LEADER', 760, 1100, prog(gt, 21.2, 21.4), {t:X.t, size:56});
     P.cbanner(c, 'NIKITA KHRUSHCHEV', 540, 520, prog(gt, 21.55, 21.85), {size:96});
   });
-}, s => [[0, 'march', .7], [1.2, 'pop', .6], [1.5, 'sting', .7]]);
+}, s => [[1.2, 'pop', .6], [1.5, 'sting', .7]]);
 
 // ================================================================= 16 — "demanded a new launch," (wind-up… SLAM! papers fly, Mauricio jumps)
 T('lk_slam', (c, lt, s, X) => {
@@ -339,7 +322,7 @@ T('lk_month', (c, lt, s, X) => {
       S.mF(c, 900, 1920, 1.25, s, lt, X, [[23.86, 'nervous', 'mouth|mouth', [-.6, -.3]], [24.66, 'shock', 'cheek|cheek', [-.4, -.2]]], {p:{sweat:1}});
     });
   });
-}, s => [[0, 'scrape', .5], [.3, 'tick', .5], [.5, 'tick', .5], [.7, 'tick', .5], [.8, 'stamp', 1.1]]);
+}, s => [[.8, 'stamp', 1.1]]);
 
 // ================================================================= 18 — "So, engineers rushed the ship," (workshop: hammering, sparks, the clock spins)
 T('lk_rush', (c, lt, s, X) => {
@@ -354,7 +337,7 @@ T('lk_rush', (c, lt, s, X) => {
     P.tag(c, '4 WEEKS!', 640, 820, prog(gt, 26.1, 26.3), {t:X.t, size:72});
     speedLines(c, X.t, 540, 1000, {n:20, r0:620, color:'rgba(255,255,255,.25)'});
   });
-}, s => [[0, 'clink', .6], [.2, 'clink', .5], [.4, 'clink', .6], [.6, 'clink', .5], [.86, 'pop', .6], [1.0, 'clink', .5], [1.3, 'clink', .5]]);
+}, s => [[.86, 'pop', .6]]);
 
 // ================================================================= 19 — "with no way home." (RETURN PLAN card: NONE)
 T('lk_nohome', (c, lt, s, X) => {

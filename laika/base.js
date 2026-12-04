@@ -160,7 +160,7 @@ const ARM = Object.assign({}, MAU.ARMS, {clap:[.95, -1.75, 'open'], hold:[.6, -1
   fan:[1.0, -2.3, 'open'], flail:[2.6, .6, 'open'], low:[.45, .35, 'open'], tickle:[1.75, -.35, 'fist'], give:[1.35, -.4, 'fist'], cheerL:[2.8, .2, 'fist'], bow:[.3, -.2, 'open']});
 const armOf = a => typeof a === 'string' ? (ARM[a] || ARM.down) : a;
 const mixA = (a, b, k) => { a = armOf(a); b = armOf(b); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), k < .5 ? a[2] : b[2]]; };
-S.ARM = ARM;
+S.ARM = ARM; S.mixA = mixA;
 // beats: [[t, expr, pose, look], ...] in GLOBAL voice time
 function beat(B, gt){ return beatAt(B, gt, .14); }
 // Mauricio, bust framing
@@ -190,6 +190,7 @@ S.frame = function(c, s, lt, X, bangs, body, o = {}){
   c.save(); c.translate(W/2 + sh[0], H/2 + sh[1]); const z = 1 + (o.punch ?? .1)*k; c.scale(z, z); c.translate(-W/2, -H/2); body(gt); c.restore();
 };
 S.walkX = (gt, t0, t1, x0, x1) => lerp(x0, x1, clamp((gt - t0)/(t1 - t0)));
-const T = (name, draw, sfx) => { TPL[name] = {dur:1.5, draw, sfx: sfx ? (s => sfx(s).map(([g, k, v]) => [g - s.s, k, v ?? 1])) : null}; };
+// sfx(s) returns [[t, kind, gain], ...] with t in seconds from the START OF THE SHOT (local time).
+const T = (name, draw, sfx) => { TPL[name] = {dur:1.5, draw, sfx: sfx ? (s => sfx(s).map(([l, k, v]) => [l, k, (v ?? 1)*.8])) : null}; };
 S.T = T;
 })();
