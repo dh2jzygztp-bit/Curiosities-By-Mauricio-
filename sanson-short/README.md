@@ -1,7 +1,7 @@
 # Sansón y los filisteos — short de 60 s (Curiosities By Mauricio)
 
 - `guion_elevenlabs.txt` — guion listo para pegar en ElevenLabs (181 palabras ≈ 60 s).
-- Plantilla general: [`../PLANTILLA_SHORT_MAURICIO.md`](../PLANTILLA_SHORT_MAURICIO.md).
+- Plantilla general: [`../_archive/PLANTILLA_SHORT_MAURICIO.md`](../_archive/PLANTILLA_SHORT_MAURICIO.md) (old template, archived).
 
 ## Guion por planos (vertical 1080×1920, 2D en mundo 3D)
 
