@@ -12,6 +12,8 @@ A 70-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - `shots1.js`, `shots2.js`: the 50 shot templates, timed to the voice.
 - `voice.mp3`, `voice_env.js`: ElevenLabs take B, with the pauses tightened and sped up 1.07×. `voice_take_b_original.mp3` is the untouched take.
 - `music/run-amok.mp3`: the background track.
+- `youtube.txt`: the title and description for YouTube, with the music credit and 5 hashtags.
+- `thumbnail.jpg`: the thumbnail (1080×1920). It's drawn by `thumb.js` and set up in `thumbnail.js`. To render it again from the kit folder, run `node tools/stills.js ../no-pain/thumbnail.js ../no-pain/out/thumb 0.5`.
 
 ## How it's made
 
@@ -41,4 +43,4 @@ Music: "Run Amok" by Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
 
-Put this credit in the YouTube description when you upload.
+This credit is already in `youtube.txt`. Keep it in the description when you upload.
