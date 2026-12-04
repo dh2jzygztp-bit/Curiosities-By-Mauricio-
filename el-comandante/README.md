@@ -53,6 +53,8 @@ Convertido en reglas:
 - **Sin blur en ningún sitio** (`noBlur: true`). La profundidad viene de las capas 2.5D y los movimientos de cámara.
 - **Espacios amplios pero llenos:** sin huecos vacíos y todo vivo. Gente al fondo, partículas, pájaros, cometas, vapor, etc.
 - **Caras de Mauricio bien hechas y naturales.** Calidad antes que cantidad de escenas. Las animaciones del cuerpo humano tienen que estar bien hechas.
+- **Pocos escenarios, mucha calidad** (pedido para *Laika*): unos 9 sets bien hechos, cada uno con 3–5 ángulos de cámara, en lugar de un set nuevo en cada plano.
+- **El cierre** puede terminar con «Now you know. Subscribe!» cuando el usuario lo pida (lo pidió para *Laika*).
 - **El final** dice "Now you know", y el último plano es igual al primero para que el reel se repita en bucle.
 - **La música** sale solo de las pistas de Kevin MacLeod en `Mauricio-New-Plantels/music/`, con el crédito en la descripción.
 - **Apto para menores:** sin sangre, los cuchillos como truco de magia y la muerte nunca se muestra.
@@ -155,5 +157,7 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 |---|---|---|---|
 | `no-pain/` | Un niño en Pakistán que no sentía dolor (CIPA, gen SCN9A, analgésico de 2025) | "What would YOUR life be like if you couldn't feel pain?" | **Terminado:** `out/no-pain_with_music.mp4`, `thumbnail.jpg`, `youtube.txt` |
 | `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 52 planos en 71 s. El derrame del té es el gancho, el segundo destello y el final, así el bucle es perfecto. |
+
+| `laika/` | Laika, la perra que la URSS mandó al espacio sin forma de volver (1957) | "What would YOU do if they launched you into space, with no way back?" | **Guion listo:** `GUION.md` y `narration_elevenlabs.txt`. Falta la voz. |
 
 Los siguientes temas están en `ideas.md`.
