@@ -214,10 +214,22 @@ def sting():
     # a short dramatic orchestral-ish hit: low string chord + timpani
     t = T(1.4); s = sum(np.sin(2 * np.pi * f * t + np.sin(2 * np.pi * 5 * t) * .3) for f in (98, 146.8, 196, 233))
     return norm(norm(s) * env(len(t), 0.01, 0.5) + 0.7 * boom()[:len(t)]) * 0.7
+def splash():
+    # liquid splash: a wet noise burst + a few bubbly blips
+    t = T(0.7); s = filt(noise(0.7), lo=400, hi=5000) * env(len(t), 0.002, 0.12)
+    for k in range(6):
+        j = int((0.03 + k * 0.05 + rng.random() * 0.03) * SR); tt = T(0.08); f = 500 + rng.random() * 900
+        b = np.sin(2 * np.pi * np.cumsum(f * (1 + 2 * tt / 0.08)) / SR) * env(len(tt), 0.001, 0.02); s[j:j + len(b)] += 0.5 * b[:len(s) - j]
+    return norm(s) * 0.55
+def ring(length=1.2):
+    # ears ringing after a blast (soft high tone)
+    t = T(length); return np.sin(2 * np.pi * 3900 * t) * np.sin(np.pi * t / length) ** 2 * 0.12
 SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble,
        # no-pain set
        'scratch': scratch, 'bonk': bonk, 'zap': zap, 'piano': piano, 'sizzle': sizzle, 'clink': clink, 'sparkle': sparkle, 'heart': heart,
        'snap': snap, 'chain': chain, 'boing': boing, 'fall': fall, 'crowd': crowd, 'pills': pills, 'sting': sting,
+       # yamaguchi
+       'splash': splash, 'ring': ring,
        # Hand on the Wall set (murmur/scrape/cup/twinkle were called crowd/scratch/clink/sparkle there before the merge)
        'murmur': murmur, 'lyre': lyre, 'drone': drone, 'scrape': scrape, 'knock': knock, 'cup': cup, 'thud': thud,
        'twinkle': twinkle, 'gasp': gasp, 'wind': wind, 'march': march}

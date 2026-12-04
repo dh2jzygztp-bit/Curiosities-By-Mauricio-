@@ -119,6 +119,7 @@ Robe characters in `cast.js`: `belshazzar nabonidus daniel noble1 noble2 noble3 
 - `sfx:[[time, kind, gain, seconds?], …]` at the top of the script adds sound cues on top of the automatic ones. Kinds (all in `tools/mix.py`):
   - basics: `whoosh pop tick hit boom stamp ding alarm rumble`
   - cartoon set (from `no-pain/`): `scratch` (record scratch) `bonk zap piano sizzle clink` (glass) `sparkle heart snap chain boing fall crowd` ("ooooh") `pills sting`
+  - from `yamaguchi/`: `splash ring` (ears ringing after a blast; takes `seconds`)
   - story set (from `hand-on-the-wall/`): `murmur` (party crowd) `lyre drone scrape` (writing on plaster) `knock cup` (metal cup falling) `thud twinkle gasp wind march`
   - `murmur lyre drone scrape wind march` take a length in `seconds`.
 

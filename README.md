@@ -29,6 +29,7 @@ Oldest first. Each folder has its own README; the upload file has the YouTube ti
 | 9 | [`emu-war/`](emu-war/) | The Great Emu War (1932) | — | New Plantels kit | script ready, needs a voiceover | — | — |
 | 10 | [`hand-on-the-wall/`](hand-on-the-wall/) | A Hand Wrote on His Wall… He Died That Night (Daniel 5, 539 BC) | 69 s | New Plantels kit | finished | `out/hand-on-the-wall_with_music.mp4` | `YOUTUBE.md` |
 | 11 | [`no-pain/`](no-pain/) | The Boy Who Felt No Pain | 69 s | New Plantels kit | finished | `out/no-pain_with_music.mp4` | `youtube.txt` |
+| 12 | [`yamaguchi/`](yamaguchi/) | What Would YOU Do If You Survived TWO Atomic Bombs? (Tsutomu Yamaguchi, 1945) | 70 s | New Plantels kit | finished | `out/yamaguchi_with_music.mp4` | `youtube.txt` |
 
 `gustloff/GUION.md` is an earlier script for the same story, with Mauricio staging and lip-sync notes.
 
