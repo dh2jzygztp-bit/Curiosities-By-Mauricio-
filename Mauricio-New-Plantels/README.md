@@ -136,3 +136,8 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
 - `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
+- Voice and captions, in this order (see `../no-pain/` for a worked example):
+  1. `tools/words.py`: word-by-word timings of a voice (needs `pip install faster-whisper`).
+  2. `tools/tighten.py`: shortens the gaps between words, keeps the pauses you name, and can speed it up with `--tempo`. Run `words.py` again afterwards.
+  3. `tools/caps.py`: turns `words.json` and a text file with one caption per line into the `captions` list, each word on its exact time.
+- `music/`: the only music tracks the videos use, all by Kevin MacLeod under CC BY 4.0. `music/CREDITS.md` lists them and has the credit to paste into the description.

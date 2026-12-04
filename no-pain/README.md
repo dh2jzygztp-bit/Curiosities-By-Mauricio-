@@ -10,8 +10,10 @@ A 70-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - `sets.js`: the 2.5D sets: night kitchen, Pakistan street, Mauricio's den, living room, rooftop and lab. Each set is drawn in parallax layers (`NP.layer`) so the camera can move through it.
 - `props.js`: props, body diagrams (skin, nerve gates, X-ray, DNA) and Comandante-style graphics (cream banner, tags, stamps).
 - `shots1.js`, `shots2.js`: the 50 shot templates, timed to the voice.
-- `voice.mp3`, `voice_env.js`: ElevenLabs take B, with the pauses tightened and sped up 1.07×. `voice_take_b_original.mp3` is the untouched take.
+- `voice.mp3`, `voice_env.js`: ElevenLabs take B, with the pauses tightened and sped up 1.07×. `voice_take_b_original.mp3` is the untouched take. To redo it from the kit folder, run `python3 tools/tighten.py ../no-pain/voice_take_b_original.mp3 words_B.json ../no-pain/voice.mp3 --tempo 1.07 --keep "right?=0.34" "wrong.=0.30" "nothing.=0.42" "survive.=0.70" "cause.=0.34" "twist?=0.30" "ouch!=0.28" "friends.=0.30" "toe,=0.16"`, where `words_B.json` comes from `tools/words.py` on the original take.
 - `music/run-amok.mp3`: the background track.
+- `narration_elevenlabs.txt`: the script that was pasted into ElevenLabs, with the emotion tags.
+- `words.json`, `captions.txt`: the word timings of `voice.mp3` and the caption lines. `tools/caps.py` turns them into the `captions` in `video.js`.
 - `youtube.txt`: the title and description for YouTube, with the music credit and 5 hashtags.
 - `thumbnail.jpg`: the thumbnail (1080×1920). It's drawn by `thumb.js` and set up in `thumbnail.js`. To render it again from the kit folder, run `node tools/stills.js ../no-pain/thumbnail.js ../no-pain/out/thumb 0.5`.
 
