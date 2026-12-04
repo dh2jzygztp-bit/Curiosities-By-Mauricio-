@@ -21,5 +21,15 @@
   - the production steps, and how to title, thumbnail, describe and schedule the upload.
 - **Topic ideas** are in `el-comandante/ideas.md`. A finished example is `no-pain/`.
 - **Music:** only the Kevin MacLeod tracks in `Mauricio-New-Plantels/music/`. `CREDITS.md` there has the credit for the description.
+
+## Sound: rules for every video
+
+The user had two videos come out with broken audio (*Yamaguchi* and the first *Laika* render). Follow these rules so it doesn't happen again:
+- **Sound-effect times are local.** In a shot's `sfx()` (in `S.T`, or `TPL.name.sfx`), every time is in seconds from **the start of that shot**, not video time. `laika/base.js` is the correct `S.T`. Don't copy `S.T` from `yamaguchi/base.js`: it expects global times, while that video's shots give local ones.
+- **Before the full render, open `out/NAME_events.json`** and check that the effects are spread across the whole video. `tools/build.js` stops on its own if most of them land in the first 2.5 s.
+- **Music from the first frame to the last:** no `cuts` and no `tempo` in `music`, because drop-outs sound like a bug and speeding it up distorts it. Use gentle ducking: `duck: .35, duckAttack: .15, duckRelease: .9, fadeIn: .02, fadeOut: .35`.
+- **Few, soft sound effects:** whoosh, pop, stamp, hit, boom, rumble, piano, twinkle, sparkle, ding, heart, sting. Don't use noisy ones: crowd, murmur, wind, drone, alarm, scratch, sizzle, scrape, march, chain, gasp, tick, snap, clink.
+- **A clear start:** the voice can be heard from the first second, with no loud effects over the first sentence.
+- **Check the final file:** about -14 LUFS (`ffmpeg -i out/NAME_with_music.mp4 -af ebur128=peak=true -f null -`), true peak below -1 dBFS, and no silent gaps. When you measure peaks yourself, read one channel of the stereo track. Mixing it down with `-ac 1` adds about +3 dB and shows clipping that isn't there.
 - **Don't try to get around YouTube's bot check** to download videos or captions.
 - **Keep `el-comandante/` up to date:** when a video is finished or the user states a new preference, add it there.

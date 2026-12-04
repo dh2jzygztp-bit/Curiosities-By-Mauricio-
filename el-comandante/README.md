@@ -119,13 +119,18 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 3. **Los planos:**
    - Hay una plantilla por plano, en archivos propios del video (`include:`), con los tiempos globales de la voz.
    - Los escenarios se hacen con capas (`NP.layer`) y una cámara con keyframes (`NP.camAt`).
-   - Cada plano pone sus propios efectos de sonido.
+   - Cada plano pone sus propios efectos de sonido, en segundos **desde el inicio de ese plano** (no en tiempo del video). Usa el `S.T` de `laika/base.js`.
 4. **Las transiciones:** usa `cut`, `whip`, `flash`, `slide` e `iris`. Sin blur, evita `zoom` y `swirl`, porque dejan imágenes fantasma.
-5. **La música:**
-   - Ajustes: `tempo: 1.08`, `vol: .2`, `duck: .5`.
-   - Se corta en los golpes de la historia: "Wrong." (con un rayado de disco), "Nothing.", "He didn't survive." (con una nota de piano) y justo antes del giro.
-6. **Revisar antes de renderizar:** `tools/stills.js` hace una hoja de contactos de todos los planos. Corrige los subtítulos que tapen caras, las etiquetas mal puestas y cualquier hueco vacío.
-7. **El render:** `node tools/build.js ../VIDEO/video.js` tarda unos 7 minutos para 70 s y escribe `out/VIDEO_with_music.mp4`.
+5. **La música** (regla desde *Laika*):
+   - Suena de principio a fin, sin cortes y a su velocidad normal. No uses `cuts` ni `tempo`.
+   - Ajustes: `vol: .19, duck: .35, duckAttack: .15, duckRelease: .9, fadeIn: .02, fadeOut: .35`.
+   - Los golpes de la historia se marcan con la imagen, la voz y un efecto suave (una nota de piano, un sello), no parando la música.
+   - *No Pain* y *Yamaguchi* se hicieron con cortes y `tempo: 1.08`. Ya no se hace así.
+6. **Revisar antes de renderizar:**
+   - `tools/stills.js` hace una hoja de contactos de todos los planos. Corrige los subtítulos que tapen caras, las etiquetas mal puestas y cualquier hueco vacío.
+   - Revisa `out/VIDEO_events.json`: los efectos tienen que estar repartidos por todo el video. Si se amontonan en los primeros 2.5 s, `build.js` se detiene solo.
+7. **El render:** `node tools/build.js ../VIDEO/video.js` tarda unos 8 minutos para 65 s y escribe `out/VIDEO_with_music.mp4`.
+8. **Revisar el audio final:** `ffmpeg -i out/VIDEO_with_music.mp4 -af ebur128=peak=true -f null -` tiene que dar unos -14 LUFS y un pico real por debajo de -1 dBFS. Escucha también que la voz se oiga clara desde el primer segundo y que no haya ruidos raros.
 
 ---
 

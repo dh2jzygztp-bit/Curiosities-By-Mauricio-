@@ -57,6 +57,17 @@ async function renderRange(browser, a, b, file, fps) {
   console.log(`${name}: "${info.title}" ${info.total.toFixed(2)} s, ${frames} frames, ${WORKERS} workers`);
   const evFile = path.join(OUT, `${name}_events.json`);
   fs.writeFileSync(evFile, JSON.stringify(has('no-sfx') ? [] : info.events));
+  // Guard: sound effects piled up in the first seconds almost always mean a shot's sfx() gave times in the wrong
+  // convention (global video times where seconds-from-the-shot-start were expected, or the reverse). That sounds
+  // like a burst of noise at the start, so stop here before spending minutes on frames. --allow-sfx-pileup skips it.
+  const evs = has('no-sfx') ? [] : (info.events || []);
+  const early = evs.filter(e => e[0] < 2.5).length;
+  if (!has('allow-sfx-pileup') && info.total > 15 && evs.length >= 12 && early > Math.max(10, evs.length * .3)) {
+    console.error(`\n✗ ${early} of ${evs.length} sound effects start in the first 2.5 s of a ${info.total.toFixed(1)} s video.\n` +
+      `  A shot's sfx() is probably giving global times where times from the shot start are expected (or the reverse).\n` +
+      `  Check the S.T / TPL sfx convention in this video's base.js and ${path.basename(evFile)}. (--allow-sfx-pileup to render anyway)`);
+    await browser.close(); process.exit(1);
+  }
 
   // frames, in parallel
   const step = Math.ceil(frames / WORKERS), segs = [];
