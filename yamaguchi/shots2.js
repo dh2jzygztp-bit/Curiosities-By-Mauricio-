@@ -123,15 +123,15 @@ T('ym_white', (c, lt, s, X) => {
   const cam = camAt([[0, 0, 160, 1.0], [.88, 0, 80, 1.25]], lt);
   SET.office(c, X.t, cam, {white:easeIn(k), lookWin:true, pplExpr:k > .5 ? 'shock' : 'wow'});
   layer(c, cam, 1, c => {
-    S.yama(c, 260, 1900, 1.3, s, lt, X, [[46.88, 'wow', 'down|down', [.3, -.6]]], {band:true, p:{flip:true}});
     S.g(c, 'boss', 860, 1890, 1.3, s, lt, X, [[46.88, 'wow', 'down|down', [-.3, -.6]]], {p:{flip:true}});
-    MAU.mauFull(c, 560, 2040, 1.2, {t:X.t, expr:'shock', armL:ARM.down, armR:ARM.cup, look:[0, -.9], blink:false, talk:X.talk(lt), flip:true, hold:(cc, A) => P.teacup(cc, A.AR.hx + 4, A.AR.hy - 10, .5)});
+    MAU.mauFull(c, 250, 2040, 1.2, {t:X.t, expr:'shock', armL:ARM.down, armR:ARM.down, look:[.3, -.9], blink:false, talk:X.talk(lt)});
+    S.yamaCup(c, 580, 1900, 1.3, X, {expr:'wow', armR:S.SIP, look:[-.1, -.9], cup:{tilt:-.25}});
   });
   P.white(c, easeIn(k)*.9);
-}, s => [[.1, 'rumble', .7], [.6, 'whoosh', .5]]);
+}, s => [[.1, 'rumble', .5]]);
 
 // ================================================================= 35 — the spill again (the hook, now we know where we are)
-T('ym_spill2', (c, lt, s, X) => S.spill(c, lt, s, X, lt), s => [[0, 'boom', 1.2], [.02, 'hit', .8], [.28, 'splash', 1], [.34, 'sizzle', .5]]);
+T('ym_spill2', (c, lt, s, X) => S.spill(c, lt, s, X, lt), s => [[0, 'boom', .7], [.22, 'splash', .5]]);
 
 // ================================================================= 36 — "Same flash." (split: Hiroshima above, Nagasaki below)
 T('ym_same', (c, lt, s, X) => {
@@ -371,5 +371,4 @@ T('ym_remember', (c, lt, s, X) => {
 }, s => [[.5, 'sparkle', .8], [1.0, 'ding', .6]]);
 
 // ================================================================= 52 — "NOW YOU KNOW!" (back in the office: tea in hand... and the window flashes → loop)
-T('ym_know', (c, lt, s, X) => S.spill(c, lt, s, X, lt - s.d + .06, {endWink:true}), s => [[s.d - .06, 'rumble', .5]]);
 })();

@@ -9,7 +9,7 @@
 // =====================================================================
 VIDEO({
   title: "What would YOU do if you survived two atomic bombs?",
-  include: ['base.js', 'chars.js', 'sets.js', 'shots1.js', 'shots2.js'],
+  include: ['base.js', 'chars.js', 'sets.js', 'shots1.js', 'shots2.js', 'hook.js'],
   voice: 'voice.mp3',
   env: 'voice_env.js',
   total: 70.8,
@@ -23,9 +23,11 @@ VIDEO({
           cuts: [[6.10, 6.90], [16.40, 17.10], [35.40, 36.80], [45.80, 47.90], [61.20, 61.70]]},
   sfx: [[6.12, 'scratch', .9]],   // record scratch as the music drops on "Wrong."
   shots: [
-  {tpl:'ym_spill', dur:1.10, in:'cut', capY:1500},
-  {tpl:'ym_face', dur:1.72, in:'cut', capY:1760},
-  {tpl:'ym_clouds', dur:2.04, in:'whip', capY:1800},
+  {tpl:'ym_drop', dur:0.95, in:'cut', capY:1250},
+  {tpl:'ym_boom1', dur:0.67, in:'flash', capY:1700},
+  {tpl:'ym_alive', dur:1.20, in:'cut', capY:1760},
+  {tpl:'ym_second', dur:1.08, in:'cut', capY:1250},
+  {tpl:'ym_clouds', dur:0.96, in:'whip', capY:1800},
   {tpl:'ym_impossible', dur:1.18, in:'whip', capY:1560},
   {tpl:'ym_wrong', dur:0.86, in:'flash', capY:1560},
   {tpl:'ym_date', dur:2.10, in:'whip', capY:1560},
@@ -57,7 +59,7 @@ VIDEO({
   {tpl:'ym_crazy', dur:1.10, in:'flash', capY:1560},
   {tpl:'ym_cup', dur:1.08, in:'cut', capY:560},
   {tpl:'ym_white', dur:0.88, in:'cut', capY:1500},
-  {tpl:'ym_spill2', dur:0.94, in:'cut', capY:1500},
+  {tpl:'ym_spill2', dur:0.94, in:'cut', capY:1800},
   {tpl:'ym_same', dur:1.00, in:'flash', capY:1230},
   {tpl:'ym_samedist', dur:0.94, in:'whip', capY:1760},
   {tpl:'ym_km2', dur:1.02, in:'cut', capY:1560},
@@ -74,7 +76,7 @@ VIDEO({
   {tpl:'ym_93', dur:1.56, in:'whip', capY:1560},
   {tpl:'ym_badday', dur:2.04, in:'whip', capY:1560},
   {tpl:'ym_remember', dur:1.64, in:'cut', capY:1600},
-  {tpl:'ym_know', dur:0.94, in:'cut', capY:1500},
+  {tpl:'ym_know', dur:0.94, in:'cut', capY:1250},
   ],
   captions: [
     [0.0, 1.1, "What@0.00 would@0.28 *YOU*@0.46 do@0.82"],

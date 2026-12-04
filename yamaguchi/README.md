@@ -10,7 +10,8 @@ A 71-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - `base.js`: shared helpers copied from `no-pain/` (2.5D layers, camera, banners, tags, the `S` shot helpers).
 - `chars.js`: the cast for this story (Yamaguchi young, bandaged and old; the boss; office workers; townspeople) and the props: tea cup, splash, mushroom cloud, clock, calendar, ruler, B-29, dust wall, cranes, portrait.
 - `sets.js`: the sets: Nagasaki office (window, desks, fans, coworkers, shipyard outside), Hiroshima street, sky, night train, rails, peace hall, paper backdrop, Mauricio's lab.
-- `shots1.js`, `shots2.js`: the 52 shot templates, timed to the voice. `S.spill` is the tea-spill moment used by the first shot, by "the window turned white" and by the last shot, so the reel loops.
+- `hook.js`: the opening and the ending. A bomb breaks out of the clouds (low angle), a giant cartoon fireball goes off over the rooftops, Yamaguchi bursts out of the dust alive, then the camera tilts up to a second, bigger bomb. The last shot ("Now you know!") is under the same sky and runs straight into frame 1.
+- `shots1.js`, `shots2.js`: the other shot templates, timed to the voice. `S.spill` is the moment the window turns white in Nagasaki and Yamaguchi pours his tea down his shirt.
 - `voice.mp3`, `voice_env.js`: ElevenLabs take B, with the pauses tightened and sped up 1.07×. `voice_take_b.mp3` is the untouched take. To redo it from the kit folder, run `python3 tools/tighten.py ../yamaguchi/voice_take_b.mp3 ../yamaguchi/words_take_b.json ../yamaguchi/voice.mp3 --tempo 1.07 --keep "hit?=0.22" "right?=0.30" "wrong.=0.32" "nagasaki.=0.42" "then,=0.55" "survived.=0.50" "him.=0.35" "pop!=0.22" "crazy!=0.30"`.
 - `narration_elevenlabs.txt`: the script that was pasted into ElevenLabs, with the emotion tags.
 - `words.json`, `captions.txt`, `caps.json`: the word timings of `voice.mp3` (with hand fixes for names and "POP!"), the caption lines, and the captions built by `tools/caps.py`.
@@ -19,12 +20,13 @@ A 71-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 
 ## How it's made
 
-- **Hook in the first frame:** the shot is already moving at frame 0. The office window flashes and Mauricio's tea flies onto his shirt (SPLASH!) in the first second, while the voice asks "What would YOU do…".
+- **Hook in the first frame:** frame 1 already shows a bomb breaking out of the clouds over Yamaguchi and Mauricio. In under 3 seconds it explodes over the city and Yamaguchi climbs out of the dust alive. At "a second one" the camera tilts up to a second, bigger bomb.
 - **Mauricio** is drawn with `mauricio.js` from the kit, full-body or half-body, never inside a circle. He walks with Yamaguchi in Hiroshima, explains the blast and the eardrums in his lab, rides the train and is in the office when the second flash comes.
 - **No blur anywhere** (`noBlur: true`). Shots change with cuts, whips, flashes and irises. Depth comes from parallax layers and camera moves.
-- **Fast pacing:** 52 shots in 71 s, about one every 1.4 s.
+- **Fast pacing:** 54 shots in 71 s, about one every 1.3 s.
 - **Kid-safe:** no blood and no deaths on screen. The injuries are bandages, and the blast is a cartoon "wall of air".
-- **It loops:** no fade at the start or end. The last shot ("Now you know!") is the office just before the tea spill, so it runs straight into frame 0.
+- **It loops:** no fade at the start or end. The last shot ("Now you know!") is the same low-angle sky, and the bomb comes out of the clouds again, so it runs straight into frame 1.
+- **Clean sound at the start:** the first 3 seconds have only one low boom under the voice. Sound cues in `shots*.js` and `hook.js` are in seconds from the start of their shot.
 - **The music** is sped up to 1.08× and ducked under the voice. It stops on five beats: "Wrong.", the Hiroshima flash, "Home was Nagasaki.", the second flash, and "Him."
 - **New sound effects** in `tools/mix.py`: `splash` (the tea) and `ring` (the ear ringing after the blast).
 

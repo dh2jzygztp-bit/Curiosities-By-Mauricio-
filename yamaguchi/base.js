@@ -190,6 +190,7 @@ S.frame = function(c, s, lt, X, bangs, body, o = {}){
   c.save(); c.translate(W/2 + sh[0], H/2 + sh[1]); const z = 1 + (o.punch ?? .1)*k; c.scale(z, z); c.translate(-W/2, -H/2); body(gt); c.restore();
 };
 S.walkX = (gt, t0, t1, x0, x1) => lerp(x0, x1, clamp((gt - t0)/(t1 - t0)));
-const T = (name, draw, sfx) => { TPL[name] = {dur:1.5, draw, sfx: sfx ? (s => sfx(s).map(([g, k, v]) => [g - s.s, k, v ?? 1])) : null}; };
+// sfx: [[seconds from the start of the shot, type, gain]]
+const T = (name, draw, sfx) => { TPL[name] = {dur:1.5, draw, sfx: sfx ? (s => sfx(s).map(([x, k, v]) => [x, k, v ?? 1])) : null}; };
 S.T = T;
 })();

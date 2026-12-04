@@ -31,63 +31,99 @@ S.desk = function(c, x, y, w, t, o = {}){
 // a big caption-free word slammed on screen
 const slam = (c, s, x, y, k, o = {}) => { if (k > 0) bigWord(c, s, x, y, k, o); };
 
+// arm pose that puts a hand at (tx, ty) in CAST.ball body coords (adult). Right arm; for the left arm pass -tx.
+S.ik = function(tx, ty, g = 'fist'){
+  const sx = 52, sy = -332, L1 = 92, L2 = 86, dx = tx - sx, dy = ty - sy, d = clamp(Math.hypot(dx, dy), 20, L1 + L2 - 1);
+  const phi = Math.atan2(dx, dy), al = Math.acos(clamp((L1*L1 + d*d - L2*L2)/(2*L1*d), -1, 1)), a0 = phi + al;
+  const ex = sx + Math.sin(a0)*L1, ey = sy + Math.cos(a0)*L1;
+  return [a0, Math.atan2(tx - ex, ty - ey) - a0, g];
+};
+S.ikL = (tx, ty, g = 'open') => S.ik(-tx, ty, g);
+const mixArm = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), k < .5 ? a[2] : b[2]];
+// the tea stain on Yamaguchi's shirt (body coords, clipped to the jacket front)
+S.shirtStain = function(c, k, o = {}){
+  if (k <= 0) return; const g = easeOut(clamp(k)), R = rng(o.seed || 11), col = 'rgba(128,74,26,.9)';
+  c.save(); c.beginPath(); c.moveTo(-50, -352); c.lineTo(50, -352); c.quadraticCurveTo(64, -352, 64, -330); c.lineTo(58, -170); c.lineTo(-58, -170); c.lineTo(-64, -330); c.quadraticCurveTo(-64, -352, -50, -352); c.closePath(); c.clip();
+  c.fillStyle = col; c.beginPath();
+  for (let i = 0; i < 16; i++){ const a = i*TAU/16, r = (38 + R()*16)*g*(i % 2 ? .9 : 1.15), px = 8 + Math.cos(a)*r*1.3, py = -300 + Math.sin(a)*r; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+  c.closePath(); c.fill();
+  for (let i = 0; i < 5; i++){ const dx = -36 + i*20 + R()*6, len = clamp(k*1.5 - .2 - i*.07)*(60 + R()*70); if (len <= 0) continue;
+    c.beginPath(); c.roundRect(dx - 7, -300, 14, len + 22, 7); c.fill(); c.beginPath(); c.arc(dx, -282 + len, 10, 0, TAU); c.fill(); }
+  c.strokeStyle = 'rgba(255,236,205,.6)'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.arc(-4, -306, 30*g, 3.5, 4.6); c.stroke();
+  c.restore();
+};
+// tea pouring out of a cup: a thick wobbly stream from (x0,y0) down to (x1,y1)
+P.pour = function(c, x0, y0, x1, y1, w, t, o = {}){
+  if (w <= 1) return; const pts = [];
+  for (let i = 0; i <= 14; i++){ const u = i/14; pts.push([lerp(x0, x1, u) + Math.sin(u*Math.PI)*(o.bend || 0) + Math.sin(t*28 + u*8)*3*u, lerp(y0, y1, u)]); }
+  line(c, pts, w + 14, OL); line(c, pts, w, '#A8702F'); line(c, pts.map(p => [p[0] - w*.22, p[1]]), w*.22, 'rgba(255,232,190,.75)');
+  for (let i = 0; i < 3; i++){ const u = (t*3.2 + i/3) % 1, p = pts[Math.round(u*14)]; dot(c, p[0], p[1], w*.62, '#A8702F', 5); }
+};
+// Yamaguchi (bandaged) holding his cup. o: expr, armL, armR, look, blink, cup {tilt, fill, s}, stain, headY, tilt, shake, sweat.
+// The cup is drawn on top of him (so it never hides behind his head); returns its lip in world coords for the pour.
+S.yamaCup = function(c, x, y, sc, X, o = {}){
+  let hand = null;
+  CAST.ball(c, 'yamaB', x, y, sc, {t:X.t, expr:o.expr, armL:o.armL || 'down', armR:o.armR, look:o.look, blink:o.blink, headY:o.headY || 0, tilt:o.tilt || 0, shake:o.shake || 0, sweat:o.sweat, talk:0,
+    hold:(cc, A) => { YM.armWrap(cc, A.AL); S.shirtStain(cc, o.stain || 0); hand = A.AR; }});
+  if (!o.cup || !hand) return null;
+  const cs = o.cup.s || .8, tl = o.cup.tilt || 0, cx = hand.hx - 30, cy = hand.hy + 22;
+  P.teacup(c, x + cx*sc, y + cy*sc, cs*sc, tl, o.cup.fill ?? 1);
+  return [x + (cx + Math.sin(tl)*70*cs)*sc, y + (cy - Math.cos(tl)*70*cs)*sc];
+};
+
 // ================================================================= THE SPILL (shots 1, 35 and 52: the same moment, so the reel loops)
-// u = seconds since the window flashed (negative = before)
+// Yamaguchi sips his tea in the Nagasaki office; the window flashes; he jumps and pours the whole cup down his shirt.
+// Mauricio is at the desk behind him. u = seconds since the window flashed (negative = before)
+const SIP = S.SIP = S.ik(78, -402), JUMP = S.ik(150, -470), POURH = S.ik(132, -418), HOLDH = S.ik(136, -380);
 S.spill = function(c, lt, s, X, u, o = {}){
-  const flashW = u < 0 ? clamp(1 + u/1.0)*.3 : (u < .1 ? 1 - u*2 : lerp(.8, .12, easeOut(prog(u, .1, .9))));
-  const jolt = u >= 0 ? kick(u, [0], .5) : 0;
-  const sh = shakeXY(X.t, 34*kick(u, [0, .3], .5));
+  const flashW = u < 0 ? clamp(1 + u/1.0)*.22 : (u < .07 ? .5 : lerp(.42, .06, easeOut(prog(u, .07, .6))));
+  const jolt = u >= 0 ? kick(u, [0], .35) : 0;
+  const sh = shakeXY(X.t, 10*kick(u, [0], .3));
   c.save(); c.translate(sh[0], sh[1]);
-  const cam = camAt([[0, -30, 250, 1.28, 0], [1.2, -10, 230, 1.34, 0]], u + 1);
-  SET.office(c, X.t, cam, {white:flashW*.75, lookWin:u >= -.05, pplExpr:u >= 0 ? 'shock' : null,
-    ppl:[['boss', 150, 'talk', 'down|down', 1], ['yamaB', 960, 'talk', 'down|explain', 2], ['clerk2', -320, 'happy', 'down|down', 3]]});
+  const cam = camAt([[0, 0, 170, 1.0, 0], [1.0, 10, 160, 1.04, 0], [1.3, 40, 150, 1.12, 0], [2.6, 46, 146, 1.16, 0]], u + 1);
+  SET.office(c, X.t, cam, {white:flashW, lookWin:u >= -.05 && !(o.endWink && u < -.28), pplExpr:u >= 0 ? 'shock' : null,
+    ppl:[['boss', 900, 'talk', 'down|down', 1], ['clerk2', 380, 'happy', 'down|down', 3], ['clerk3', 1450, 'happy', 'down|fwd', 2], ['clerk', -300, 'happy', 'down|tickle', 0]]});
   layer(c, cam, 1, c => {
-    // Mauricio behind his desk
-    const mx = 560, my = 1980, sc = 1.75;
-    let expr = 'wink', armR = ARM.cup, armL = ARM.down, look = [0, 0];
-    if (u >= 0){ expr = u < .26 ? 'shock' : (u < .62 ? 'scream' : 'oops'); look = u < .26 ? [-.8, -.3] : [0, .5];
-      const k = easeOut(prog(u, 0, .14)); armR = S.ARM.fan ? [lerp(ARM.cup[0], 2.4, k), lerp(ARM.cup[1], -.2, k), 'open'] : ARM.up; armL = [lerp(.16, 2.2, k), lerp(.04, .3, k), 'open'];
-      if (u > .45){ const f = Math.sin(X.t*22)*.18; armL = [1.0 + f, -2.2, 'open']; armR = [1.0 - f, -2.2, 'open']; } }
-    else if (o.endWink){ expr = u > -.28 ? 'shock' : 'wink'; look = u > -.28 ? [-.8, -.3] : [0, 0]; }
-    const hold = (cc, A) => { if (u < 0) P.teacup(cc, A.AR.hx + 4, A.AR.hy - 10, .62, -.12 + Math.sin(X.t*3)*.03); };
-    MAU.mauFull(c, mx, my + jolt*20, sc, {t:X.t, expr, armL, armR, talk:o.mute ? 0 : X.talk(lt), blink:X.blink(lt), look, headY:-jolt*30, tilt:Math.sin(X.t*2.1)*.04 + (u >= 0 ? -.06 : 0), hold});
-    // the cup flying + the tea arc
+    // Mauricio at his desk, a step behind: narrates, then jumps with everyone
+    const mx = 190, my = 1800, msc = 1.6;
+    let mExpr = 'happy', mL = ARM.down, mR = ARM.down, mLook = [.8, -.1];
+    if (o.endWink && u < -.28){ mExpr = 'wink'; mR = ARM.point; mLook = [0, 0]; }
+    else if (u >= -.28 && u < 0){ mExpr = 'wow'; mLook = [-.2, -.8]; }
+    if (u >= 0){ mExpr = u < .2 ? 'shock' : 'scream'; mL = ARM.cheek; mR = ARM.cheek; mLook = [.9, .2]; }
+    MAU.mauFull(c, mx, my + jolt*10, msc, {t:X.t, expr:mExpr, armL:mL, armR:mR, talk:(u < 0 && !o.mute) ? X.talk(lt) : 0, blink:X.blink(lt), look:mLook, headY:-jolt*20, tilt:Math.sin(X.t*2.1)*.04, shake:u > 0 && u < .6 ? .5 : 0});
+    S.desk(c, 170, 1600 + jolt*8, 520, X.t, {papers:false});
+    S.desk(c, 1040, 1640 + jolt*8, 440, X.t);
+    // Yamaguchi: sip → jump → pour it all down his shirt
+    const yx = 640, yy = 1930 - jolt*18, ysc = 2.25;
+    let expr = 'relief', look = [-.3, -.2], armR = SIP, armL = [.16, .04, 'open'], tilt = -.35 + Math.sin(X.t*2.4)*.05, pourW = 0, stain = 0, headY = 0, fill = 1;
+    if (u < 0 && u >= -.28){ expr = 'wow'; look = [-.4, -.8]; tilt = -.15; }
     if (u >= 0){
-      const k = easeOut(prog(u, 0, .5)), cx = lerp(mx + 150, mx + 360, k), cy = lerp(my - 600, my - 1120, Math.sin(k*Math.PI*.8)) + prog(u, .5, 1.2)*500;
-      P.teaArc(c, mx + 150, my - 600, mx + 10, my - 560*sc/1.75 - 30, prog(u, .02, .3), X.t, {bend:120, lift:280, s:1.2});
-      P.teacup(c, cx, cy, .7, u*9, 0);
-      P.splash(c, mx + 10, my - 520, prog(u, .26, .9), {s:1.5});
-      P.stain(c, mx + 20, my - 470, 1.1, prog(u, .28, .5));
-      if (u > .4) P.steam(c, mx + 20, my - 560, 1, X.t, 3, clamp((u - .4)*3));
-      P.impact(c, mx - 250, my - 1170, prog(u, .26, .9), 'SPLASH!', {r:150, size:66, rot:-.15, seed:6});
+      const kj = easeOut(prog(u, 0, .1)), kp = ease(prog(u, .1, .3));
+      armR = u < .1 ? mixArm(SIP, JUMP, kj) : (u < .3 ? mixArm(JUMP, POURH, kp) : mixArm(POURH, HOLDH, easeOut(prog(u, .3, .9))));
+      tilt = u < .1 ? lerp(-.35, -.8, kj) : lerp(-.8, -2.25, kp);
+      armL = u < .55 ? mixArm([.16, .04, 'open'], S.ikL(-120, -485), easeOut(prog(u, 0, .12))) : mixArm(S.ikL(-120, -485), S.ikL(-60, -296), easeOut(prog(u, .55, .8)));
+      expr = u < .14 ? 'shock' : (u < .62 ? 'scream' : 'oops'); look = u < .14 ? [-.5, -.7] : [-.1, .95];
+      pourW = u < .14 ? 0 : 40*clamp((u - .14)*8)*(1 - clamp((u - .66)*3.5));
+      stain = prog(u, .17, .85); headY = -jolt*36; fill = u > .66 ? 0 : 1;
     }
-    S.desk(c, 560, 1660 + jolt*12, 980, X.t);
-    if (u >= 0) P.debris(c, u*1.2, -100, 1100, 1300, 800, 8, 3, {fall:200});
+    const lip = S.yamaCup(c, yx, yy, ysc, X, {expr, armL, armR, look, blink:u < -.28 ? X.blink(lt) : false, headY, tilt:u >= 0 ? -.05 : 0, shake:u > 0 && u < .55 ? .5 : 0, sweat:u > .5,
+      cup:{tilt, fill}, stain});
+    if (u < 0 && lip) P.steam(c, lip[0] + 10, lip[1] - 20, .9, X.t, 3, .8);
+    if (u >= 0 && u < .14 && lip) P.splash(c, lip[0], lip[1], prog(u, 0, .14)*.8, {s:.7, seed:4});
+    if (lip && pourW > 0){ const tx = yx + 22*ysc, ty = yy - 292*ysc;
+      P.pour(c, lip[0], lip[1], tx, ty, pourW, X.t, {bend:-8});
+      P.splash(c, tx, ty, (X.t*2.6) % 1, {s:.8, seed:Math.floor(X.t*2.6)}); }
+    if (u > .55){ const R = rng(9); for (let i = 0; i < 4; i++){ const ph = (X.t*1.6 + R()) % 1; dot(c, yx + (-36 + i*24)*ysc, yy - 170*ysc + 20 + ph*300, 9 + R()*5, '#A8702F', 4); } }
+    if (u > .45) P.steam(c, yx + 10*ysc, yy - 330*ysc, 1.1, X.t, 3, clamp((u - .45)*3)*.8);
+    if (u >= 0) P.impact(c, 360, 700, prog(u, .18, .95), 'SPLASH!', {r:130, size:60, rot:-.15, seed:6});
   });
   c.restore();
 };
-T('ym_spill', (c, lt, s, X) => S.spill(c, lt, s, X, lt + .06), s => [[0, 'boom', 1], [.05, 'hit', .8], [.3, 'splash', 1], [.36, 'sizzle', .5], [.6, 'whoosh', .4]]);
-
-// ================================================================= 2 — "if you survived an atomic bomb" (Mauricio close-up, dripping)
-T('ym_face', (c, lt, s, X) => {
-  const gt = s.s + lt;
-  S.frame(c, s, lt, X, [1.46, 2.42], () => {
-    const cam = camAt([[0, 40, 160, 1.5], [1.72, 60, 150, 1.6]], lt);
-    SET.office(c, X.t, cam, {white:.08, lookWin:true, pplExpr:'shock', ppl:[['clerk', 150, 'shock', 'down|down', 1], ['clerk3', 960, 'shock', 'down|down', 2]]});
-    S.mB(c, 540, 1260, 2.1, s, lt, X, [[1.10, 'oops', 'cheeks'], [1.46, 'wow', 'pointUp'], [2.42, 'shock', 'cheeks']], {});
-    // tea dripping from his head + stain + steam
-    const R = rng(4); for (let i = 0; i < 6; i++){ const ph = (X.t*1.2 + R()) % 1; dot(c, 400 + R()*300, 520 + ph*360, 12 + R()*8, '#A8702F', 4); }
-    P.stain(c, 560, 1520, 1.6, 1); P.steam(c, 560, 1440, 1.4, X.t, 3, .8);
-    speedLines(c, X.t, 540, 900, {n:30, r0:600, color:'rgba(255,255,255,.35)'});
-    P.cbanner(c, 'SURVIVED?', 540, 300, prog(gt, 1.5, 1.8), {size:120});
-  });
-}, s => [[.36, 'hit', .7], [1.32, 'boom', .7]]);
-
 // ================================================================= 3 — "and then a second one hit?" (two clouds, double take)
 T('ym_clouds', (c, lt, s, X) => {
-  const gt = s.s + lt, a1 = 2.9, a2 = 3.6;
+  const gt = s.s + lt, a1 = s.s - .5, a2 = s.s + .1;
   S.frame(c, s, lt, X, [a1, a2], () => {
-    const cam = camAt([[0, 0, 60, 1.0], [2.04, 0, 20, 1.08]], lt);
+    const cam = camAt([[0, 0, 60, 1.0], [s.d, 0, 30, 1.06]], lt);
     SET.paper(c, X.t, cam, {col:'#F3E3BF'});
     layer(c, cam, .8, c => {
       // two distant cities, each with its cloud
@@ -99,11 +135,11 @@ T('ym_clouds', (c, lt, s, X) => {
       text(c, '+', 540, 820, 200, {font:FONT_T, weight:400, color:'#D7261E', stroke:OL, strokeW:16, alpha:clamp((gt - a2)*4)});
     });
     layer(c, cam, 1, c => {
-      S.mF(c, 540, 2010, 1.3, s, lt, X, [[2.82, 'wow', 'point|down', [-.8, -.2]], [3.3, 'think', 'down|chin', [-.5, -.4]], [3.6, 'shock', 'down|pointHi', [.8, -.3]], [4.2, 'scream', 'cheer|cheer']]);
-      if (gt > 4.0) stamp(c, '×2', 200, 1660, prog(gt, 4.0, 4.25), {color:'#D7261E', size:170});
+      S.mF(c, 540, 2010, 1.3, s, lt, X, [[-9, 'shock', 'down|pointHi', [.8, -.3]], [s.s + .45, 'scream', 'cheer|cheer']]);
+      if (gt > s.s + .4) stamp(c, '×2', 200, 1660, prog(gt, s.s + .4, s.s + .62), {color:'#D7261E', size:170});
     });
   });
-}, s => [[.08, 'boom', .6], [.78, 'boom', .8], [1.2, 'stamp', 1]]);
+}, s => [[.12, 'boom', .45], [.42, 'stamp', .45]]);
 
 // ================================================================= 4 — "Impossible, right?" (Mauricio smug in his den)
 T('ym_impossible', (c, lt, s, X) => {

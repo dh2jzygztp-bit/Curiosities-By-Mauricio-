@@ -56,6 +56,8 @@ Convertido en reglas:
 - **El final** dice "Now you know", y el último plano es igual al primero para que el reel se repita en bucle.
 - **La música** sale solo de las pistas de Kevin MacLeod en `Mauricio-New-Plantels/music/`, con el crédito en la descripción.
 - **Apto para menores:** sin sangre, los cuchillos como truco de magia y la muerte nunca se muestra.
+- **Los efectos de sonido nunca tapan la voz,** sobre todo en los primeros 3 segundos: ahí, como mucho, un golpe grave. El usuario se fue del video de Yamaguchi por el ruido del inicio. Los tiempos de sonido de cada plano van en segundos desde el inicio del plano; antes de renderizar, revisa `out/<video>_events.json` para ver que no se amontonen.
+- **El gancho tiene que ser una acción grande y cinematográfica del protagonista de la historia** (no de Mauricio), legible al instante. Para Yamaguchi el usuario pidió dos bombas cayendo como la escena del meteorito de Madara (Naruto): toma en contrapicado, objeto enorme saliendo de las nubes, explosión masiva, el protagonista sobrevive en los primeros segundos y luego aparece el segundo, más grande. Inspiración de encuadre, no copiar personajes ni dibujos.
 
 ---
 
@@ -154,6 +156,6 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 | Carpeta | Tema | Gancho | Estado |
 |---|---|---|---|
 | `no-pain/` | Un niño en Pakistán que no sentía dolor (CIPA, gen SCN9A, analgésico de 2025) | "What would YOUR life be like if you couldn't feel pain?" | **Terminado:** `out/no-pain_with_music.mp4`, `thumbnail.jpg`, `youtube.txt` |
-| `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 52 planos en 71 s. El derrame del té es el gancho, el segundo destello y el final, así el bucle es perfecto. |
+| `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 54 planos en 71 s. Gancho: una bomba sale de las nubes (contrapicado), bola de fuego sobre la ciudad, Yamaguchi sale vivo del polvo y la cámara sube a una segunda bomba más grande. El final vuelve al mismo cielo, así el bucle es perfecto. |
 
 Los siguientes temas están en `ideas.md`.

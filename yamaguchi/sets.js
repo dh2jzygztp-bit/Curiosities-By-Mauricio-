@@ -74,6 +74,7 @@ function gantry(c, x, y, s, t, ph){ // shipyard crane
   const hx = 240; line(c, [[hx, -6], [hx, 140 + Math.sin(t*1.3 + ph)*10]], 4, '#2A2A2A'); box(c, hx - 16, 140 + Math.sin(t*1.3 + ph)*10, 32, 22, '#F2C14E', 4, 4); c.restore();
   c.restore();
 }
+SET.roofHouse = (...a) => roofHouse(...a);
 function roofHouse(c, x, y, w, h, wall, roof, t, o = {}){ // Japanese wooden house: tiled roof, lattice windows
   box(c, x, y - h, w, h + 400, wall, 7);
   for (let k = 0; k < Math.floor(w/46); k++) line(c, [[x + 23 + k*46, y - h + 10], [x + 23 + k*46, y + 380]], 3, shade(wall, .82));
