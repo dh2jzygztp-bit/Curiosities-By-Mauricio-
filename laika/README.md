@@ -35,9 +35,9 @@ A 65-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
   - To redo the voice from the kit folder, run `python3 tools/tighten.py ../laika/voice_take_b.mp3 ../laika/words_take_b.json ../laika/voice.mp3 --tempo 1.07 --keep "back?=0.24" "right?=0.28" "wrong.=0.34" "home.=0.34" "overheated.=0.62" "hours.=0.42" "twist?=0.36" "death.=0.36" "know.=0.24"`. Then add the silence back at 44.32 s.
 - `narration_elevenlabs.txt`, `GUION.md`: the script that was pasted into ElevenLabs, with the emotion tags, and the scene-by-scene plan with the checked facts.
 - `words.json`, `captions.txt`, `caps.json`: the word timings of `voice.mp3`, the caption lines, and the captions built by `tools/caps.py`.
-- `youtube.txt`: the title and description for YouTube, with the music credit and 5 hashtags.
+- `youtube.txt`: the title, the description for YouTube (with the music credit and 5 hashtags), and the comment to pin.
 - `thumbnail.jpg`: the thumbnail (1080×1920), "NO RETURN".
-  - It shows Laika's worried face in her space helmet inside a bright halo, the R-7 lifting off on the right with a red arrow pointing from it to her, and Mauricio, in a cosmonaut helmet, shocked in front.
+  - It shows Laika as a little cosmonaut, with a tear, in a bright halo. The R-7 blasts away from a big Earth, and the dashed way home is crossed out with a red X. Mauricio, in a cosmonaut helmet, is shocked in front. Deep blue space against orange fire keeps the contrast high.
   - It's drawn by `thumb.js` and set up in `thumbnail.js`.
   - To render it again from the kit folder, run `node tools/stills.js ../laika/thumbnail.js ../laika/out/thumb 0.5`.
 

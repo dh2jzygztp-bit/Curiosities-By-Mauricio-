@@ -141,6 +141,8 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
   - Después, el **crédito de la música**.
   - Al final, **exactamente 5 hashtags**. Los 3 primeros aparecen encima del título.
   - Ejemplo: `no-pain/youtube.txt`.
+- **El comentario fijado** (pedido para *Laika*): una pregunta de sí o no que divida opiniones, por ejemplo *Would YOU have pressed the LAUNCH button? 🚀🐶 Yes or no? 👇*, más un dato curioso comprobado. Va al final de `youtube.txt`.
+- **Miniatura que invite a hacer clic:** una cara grande con emoción (Laika con una lágrima), un elemento que cuente la historia de un vistazo (el camino a casa tachado con una X roja) y Mauricio en shock delante. Usa fondo oscuro con un halo brillante detrás de la cara y contraste azul con naranja.
 - **La hora:** el público es de EE. UU., así que se piensa en la hora del Este (ET).
   - Entre semana, publica a las **14:00–16:00 ET**, para que YouTube pruebe el video antes del pico de las 17:00–21:00.
   - El fin de semana, a las **10:00–12:00 ET**. Viernes, sábado y domingo van bien para curiosidades.
