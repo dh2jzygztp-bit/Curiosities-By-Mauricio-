@@ -1,0 +1,20 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<script type="module">
+import { THREE, TIME } from '../js/util.js';
+import { buildSection } from '../js/section.js';
+const q = new URLSearchParams(location.search);
+const r = new THREE.WebGLRenderer({canvas:document.getElementById('gl'), antialias:true, preserveDrawingBuffer:true});
+r.setSize(1080,1920,false); r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+const s = new THREE.Scene(); s.background = new THREE.Color(0x0d1418);
+const sec = buildSection({newborn:+(q.get('nb')||0)}); s.add(sec.root);
+sec.set({palate:+(q.get('pal')||0), larynx:+(q.get('lar')||0), epi:+(q.get('epi')||0), push:+(q.get('push')||0), base:+(q.get('base')||0), bolus: q.get('by')? {x:+q.get('bx'), y:+q.get('by'), r:.55, eso:+q.get('by')<-8.9}:null, dock:+(q.get('dock')??1)});
+const key = new THREE.DirectionalLight(0xfff1e0, 2.6); key.position.set(10, 14, 22); key.castShadow=true; key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-20,right:20,top:20,bottom:-20}); key.shadow.bias=-.0005; s.add(key);
+const rim = new THREE.DirectionalLight(0x9fd0ff, 1.4); rim.position.set(-14, 6, -10); s.add(rim);
+s.add(new THREE.HemisphereLight(0xffe6dc, 0x301010, .7));
+const pl = new THREE.PointLight(0xffd0c0, 30, 0, 2); pl.position.set(3, -2, 6); s.add(pl);
+const cam = new THREE.PerspectiveCamera(+(q.get('fov')||32), 1080/1920, .1, 500);
+const tx=+(q.get('x')||1), ty=+(q.get('y')||-1), dist=+(q.get('d')||70), az=+(q.get('az')||18)*Math.PI/180, el=+(q.get('el')||6)*Math.PI/180;
+cam.position.set(tx+Math.sin(az)*Math.cos(el)*dist, ty+Math.sin(el)*dist, Math.cos(az)*Math.cos(el)*dist); cam.lookAt(tx,ty,-1);
+TIME.value = 1.0; r.render(s, cam); window.ready = true;
+</script></body></html>
