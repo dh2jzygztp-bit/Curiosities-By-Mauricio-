@@ -32,7 +32,8 @@ A 54-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - `narration_elevenlabs.txt`: the script that was pasted into ElevenLabs, with the emotion tags.
 - `words.json`, `captions.txt`, `caps.json`: the word timings of `voice.mp3`, the caption lines, and the captions built by `tools/caps.py`.
   - Whisper heard "Plants" twice. `words.json` was fixed by hand: one "Plants" at 30.76 s and "bugs" at 31.44 s.
-- `youtube.txt`: the title, the description for YouTube (with the music credit and 5 hashtags), and the comment to pin.
+- `youtube.txt`: the short title (*Why Do Goldfish Get HUGE in Lakes?*), the description for YouTube (with the music credit and 5 hashtags), and the comment to pin.
+- `thumbnail.jpg`, `thumbnail.js`, `thumb.js`: the YouTube thumbnail (1080×1920), "MONSTER FISH" in yellow. It shows the tiny goldfish in its bowl, a red arrow, and the same fish (white heart spot) grown into a giant with open jaws in toxic green water, with dark goldfish shapes lurking behind and Mauricio shocked in front. To re-render it from the kit folder, run `node tools/stills.js ../goldfish/thumbnail.js ../goldfish/out/thumb 0.5`.
 
 ## How it's made
 
