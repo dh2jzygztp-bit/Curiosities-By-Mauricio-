@@ -7,7 +7,7 @@
 //   out/NAME.mp4             voice + sound effects, NO music  → upload this, add the song inside the app
 //   out/NAME_with_music.mp4  only with --music: the song mixed under the voice (preview / songs you have rights to)
 const { chromium } = require('playwright');
-const { spawn, execFileSync } = require('child_process');
+const { spawn, spawnSync, execFileSync } = require('child_process');
 const path = require('path'), fs = require('fs');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -57,6 +57,17 @@ async function renderRange(browser, a, b, file, fps) {
   console.log(`${name}: "${info.title}" ${info.total.toFixed(2)} s, ${frames} frames, ${WORKERS} workers`);
   const evFile = path.join(OUT, `${name}_events.json`);
   fs.writeFileSync(evFile, JSON.stringify(has('no-sfx') ? [] : info.events));
+  // Guard: sound effects piled up in the first seconds almost always mean a shot's sfx() gave times in the wrong
+  // convention (global video times where seconds-from-the-shot-start were expected, or the reverse). That sounds
+  // like a burst of noise at the start, so stop here before spending minutes on frames. --allow-sfx-pileup skips it.
+  const evs = has('no-sfx') ? [] : (info.events || []);
+  const early = evs.filter(e => e[0] < 2.5).length;
+  if (!has('allow-sfx-pileup') && info.total > 15 && evs.length >= 12 && early > Math.max(10, evs.length * .3)) {
+    console.error(`\n✗ ${early} of ${evs.length} sound effects start in the first 2.5 s of a ${info.total.toFixed(1)} s video.\n` +
+      `  A shot's sfx() is probably giving global times where times from the shot start are expected (or the reverse).\n` +
+      `  Check the S.T / TPL sfx convention in this video's base.js and ${path.basename(evFile)}. (--allow-sfx-pileup to render anyway)`);
+    await browser.close(); process.exit(1);
+  }
 
   // frames, in parallel
   const step = Math.ceil(frames / WORKERS), segs = [];
@@ -80,12 +91,23 @@ async function renderRange(browser, a, b, file, fps) {
     if (M.tempo) py.push('--music-tempo', String(M.tempo));
     if (M.duck != null) py.push('--music-duck', String(M.duck));
     if (M.cuts && !opt('music')) py.push('--music-cuts', JSON.stringify(M.cuts));
+    if (M.fadeIn != null) py.push('--music-fade-in', String(M.fadeIn));
+    if (M.fadeOut != null) py.push('--music-fade-out', String(M.fadeOut));
+    if (M.duckAttack != null) py.push('--duck-attack', String(M.duckAttack));
+    if (M.duckRelease != null) py.push('--duck-release', String(M.duckRelease));
   }
   execFileSync('python3', py, { cwd: ROOT, stdio: 'inherit' });
 
+  // loudness to about -14 LUFS: measure, apply ONE fixed gain (so the level never pumps or swells at the start),
+  // then a fast look-ahead limiter at -2 dBFS that only touches the loudest peaks (no clipping after AAC)
+  const loud = audio => {
+    const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', audio, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' });
+    const I = parseFloat((r.stderr.match(/I:\s+(-?[\d.]+) LUFS/g) || []).pop().match(/-?[\d.]+/)[0]);
+    return `volume=${(-13.6 - I).toFixed(2)}dB,alimiter=limit=0.79:attack=4:release=60:level=disabled`;
+  };
   const mux = (audio, out) => execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-i', audio,
     '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',
-    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out], { stdio: 'inherit' });
+    '-af', loud(audio), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out], { stdio: 'inherit' });
   const outClean = path.join(OUT, `${name}.mp4`); mux(mix, outClean); console.log('→', outClean);
   if (music) { const outM = path.join(OUT, `${name}_with_music.mp4`); mux(mixM, outM); console.log('→', outM); }
   for (const s of segs) fs.unlinkSync(s);

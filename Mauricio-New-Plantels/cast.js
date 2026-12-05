@@ -2,7 +2,7 @@
 // =====================================================================
 //  MAURICIO NEW PLANTELS — guest cast (from the Arkhipov short)
 //  Full-body characters drawn in the same style as Mauricio:
-//  arkhipov, captain, politruk, sailor, sailor2.
+//  arkhipov, captain, politruk, sailor, sailor2, khrushchev.
 //  Mauricio himself is NOT here: CAST.toon(c, 'mauricio', ...) draws the new Mauricio (MAU.mauFull).
 //    CAST.toon(c, who, x, feetY, scale, {expr, talk, armL, armR, flip, blink, tilt, sweat, medal})
 //  Add a new guest by adding an entry to CH (kind 'off' = officer, 'sailor', 'robe' = ancient robes).
@@ -23,6 +23,8 @@ const OUTLINE = '#111111';
 const CH = {
   arkhipov: {kind:'off', skin:'#F2C4A0', hair:'#4A3222', cheek:'#EE9B86', brow:'#2E1F14', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:76, hw:70, legW:30, nose:true},
   captain:  {kind:'off', skin:'#EDB48E', hair:'#222222', cheek:'#E58C78', brow:'#141414', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:82, hw:76, legW:32, nose:true, mustache:true, browW:13},
+  // Nikita Khrushchev (Soviet leader, 1953–64): bald, stocky, dark suit, Hero stars, no cap
+  khrushchev:{kind:'off', skin:'#F3C7AA', hair:'#BDB5AA', cheek:'#EE8F80', brow:'#9C8F80', uni:'#3A3F4A', uniL:'#4C5363', gold:'#2A2E36', cap:'#1A1F2C', sw:92, hw:94, legW:34, nose:true, noCap:true, stars:3, browW:11},
   politruk: {kind:'off', skin:'#F3CDB0', hair:'#7A5634', cheek:'#EE9B86', brow:'#5A3E24', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:76, hw:72, legW:30, nose:true, glasses:true},
   sailor:   {kind:'sailor', skin:'#F0C29C', hair:'#3A2A1C', cheek:'#EE9B86', brow:'#2E1F14', stripes:'#22307A', pants:'#2C3550', sw:66, hw:62, legW:26, nose:true},
   sailor2:  {kind:'sailor', skin:'#E2A97E', hair:'#1C1410', cheek:'#D98870', brow:'#1C1410', stripes:'#22307A', pants:'#2C3550', sw:70, hw:66, legW:26, nose:true},
@@ -161,6 +163,7 @@ function toon(c, sp, x, y, s, p = {}){
     for (const bx of [-20, 20]) for (const by of [shY+96, shY+136, shY+176]){ c.fillStyle = S.gold; c.beginPath(); c.arc(bx, by, 7, 0, Math.PI*2); c.fill(); c.lineWidth = 3; c.stroke(); }
     for (const sx of [-1, 1]){ c.save(); c.translate(sx*(sw-24), shY+4); c.rotate(sx*.12); c.fillStyle = S.gold; c.lineWidth = 4; c.fillRect(-24, -8, 48, 16); c.strokeRect(-24, -8, 48, 16); c.fillStyle = '#B8860B'; c.fillRect(-24, -2, 48, 3); c.restore(); }
     if (p.medal){ c.fillStyle = '#C0392B'; c.fillRect(-48, shY+70, 22, 10); }
+    for (let i = 0; i < (S.stars || 0); i++){ const cx = -64 + i*20, cy = shY + 74; c.fillStyle = '#F5C542'; c.lineWidth = 3; c.beginPath(); for (let j = 0; j < 10; j++){ const r = j % 2 ? 4.5 : 11, a = -Math.PI/2 + j*Math.PI/5; c.lineTo(cx + Math.cos(a)*r, cy + Math.sin(a)*r); } c.closePath(); c.fill(); c.stroke(); }
   } else {
     c.fillStyle = S.stripes; c.beginPath(); c.moveTo(-30, shY); c.lineTo(0, shY+46); c.lineTo(30, shY); c.closePath(); c.fill(); c.stroke();
     ln(c, [[-22, shY+4], [0, shY+36], [22, shY+4]], 3, '#FFFFFF');
@@ -309,7 +312,7 @@ function head(c, S, E, p){
   }
   if (S.kind === 'robe') robeHat(c, S, p);
   // officer cap (drawn over the head)
-  if (S.kind === 'off'){
+  if (S.kind === 'off' && !S.noCap){
     c.save(); c.translate(0, -16);
     c.lineWidth = 5; c.strokeStyle = OUTLINE;
     c.fillStyle = S.cap; c.beginPath(); c.moveTo(-98, -56); c.bezierCurveTo(-128, -118, -60, -146, 0, -144); c.bezierCurveTo(60, -146, 128, -118, 98, -56); c.closePath(); c.fill(); c.stroke();

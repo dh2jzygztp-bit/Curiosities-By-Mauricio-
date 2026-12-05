@@ -48,11 +48,23 @@ Convertido en reglas:
 - **Mauricio** es el narrador **y** un personaje dentro de las escenas, no solo una voz. **Nunca va en un círculo** ni en una insignia de esquina.
 - **Todo en inglés:** voz, subtítulos, título y descripción.
 - **Los primeros 3 segundos retienen.** El fotograma 1 ya se mueve, sin fundido de entrada. El gancho se dice y se ve desde el inicio.
+- **Un golpe visual fuerte en los primeros 3 segundos**, ligado al tema. En *Laika* el usuario pidió quitar el derrame de té: ahora Mauricio, vestido de cosmonauta, pulsa LAUNCH y la cámara hace un zoom rápido hasta Laika en el cohete.
+- **Audio limpio** (pedido para *Laika*):
+  - La música suena sin cortes de principio a fin y a su velocidad normal. No uses `cuts` ni `tempo` en `music`, porque los cortes suenan a error y acelerar la música la distorsiona.
+  - La música baja suave bajo la voz: `duck: .35, duckAttack: .15, duckRelease: .9`.
+  - Pon pocos efectos y suaves. Nada de ruidos raros: multitud, viento, alarma, rayado de disco.
+  - La voz tiene que oírse clara desde el primer segundo, sin efectos fuertes encima de la primera frase.
+  - **Ojo con el tiempo de los efectos:** en `S.T` de `base.js` cada efecto va en segundos desde el inicio de su plano. Antes de renderizar, revisa `out/NAME_events.json`. Si todos los efectos caen en los primeros 2 segundos, están mal y suenan como un ruido al empezar.
 - **Rápido:** un plano nuevo cada 1–2 segundos, con muchos cambios de cámara. *No Pain* tiene 50 planos en 70 s, uno cada 1.4 s.
 - **Duración:** 60 s o más está bien. "Más rápido" significa acelerar la voz, los cortes y la música, no recortar la historia.
 - **Sin blur en ningún sitio** (`noBlur: true`). La profundidad viene de las capas 2.5D y los movimientos de cámara.
 - **Espacios amplios pero llenos:** sin huecos vacíos y todo vivo. Gente al fondo, partículas, pájaros, cometas, vapor, etc.
 - **Caras de Mauricio bien hechas y naturales.** Calidad antes que cantidad de escenas. Las animaciones del cuerpo humano tienen que estar bien hechas.
+- **Pocos escenarios, mucha calidad** (pedido para *Laika*): unos 9 sets bien hechos, cada uno con 3–5 ángulos de cámara, en lugar de un set nuevo en cada plano.
+- **El cierre** puede terminar con «Now you know. Subscribe!» cuando el usuario lo pida (lo pidió para *Laika*).
+- **Un ZOOM fuerte en los 2–3 primeros segundos** (pedido para *Goldfish*): los 2 primeros segundos son los más importantes. En *Goldfish*, la niña lanza la pecera en el fotograma 1 y la cámara hace un zoom rápido que sube con el pez por el aire; en el plano siguiente cae al lago con un gran chapoteo.
+- **El guion puede abrir con la historia** en vez de con una pregunta: «She dumped her tiny goldfish into a lake.» (pedido para *Goldfish*, con un pronombre como *she*, *he* o *they*).
+- **Elegir la toma:** cuando el usuario manda varias tomas, elige tú la que tenga más energía y variación de tono y sea más corta.
 - **El final** dice "Now you know", y el último plano es igual al primero para que el reel se repita en bucle.
 - **La música** sale solo de las pistas de Kevin MacLeod en `Mauricio-New-Plantels/music/`, con el crédito en la descripción.
 - **Apto para menores:** sin sangre, los cuchillos como truco de magia y la muerte nunca se muestra.
@@ -92,7 +104,7 @@ Esto sale de los 6 fotogramas que estudiamos:
   7. Lo que pasa hoy (la esperanza).
   8. Una vuelta al gancho ("next time you stub your toe, say thank you") y "Now you know."
 - **Largo:** unas 215 palabras dan unos 70 s, después de acelerar la voz.
-- **La voz:** ElevenLabs **"Jarnathan – Confident and Versatile"**. Según el nombre del archivo, los ajustes fueron estabilidad 50, similitud 75 y v4.
+- **La voz:** ElevenLabs **"Jarnathan – Confident and Versatile"**. Según el nombre del archivo, los ajustes fueron estabilidad 50, similitud 75 y v4. Para *Goldfish* el usuario usó **"Adam – Radio Announcer"** (estabilidad 74, similitud 85, v4).
 - **Elegir la toma:** genera 2 tomas y quédate con la que tenga más variación de tono, una pausa antes de la revelación y menos duración.
 - **Ejemplo completo:** `no-pain/narration_elevenlabs.txt`.
 
@@ -110,13 +122,18 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 3. **Los planos:**
    - Hay una plantilla por plano, en archivos propios del video (`include:`), con los tiempos globales de la voz.
    - Los escenarios se hacen con capas (`NP.layer`) y una cámara con keyframes (`NP.camAt`).
-   - Cada plano pone sus propios efectos de sonido.
+   - Cada plano pone sus propios efectos de sonido, en segundos **desde el inicio de ese plano** (no en tiempo del video). Usa el `S.T` de `laika/base.js`.
 4. **Las transiciones:** usa `cut`, `whip`, `flash`, `slide` e `iris`. Sin blur, evita `zoom` y `swirl`, porque dejan imágenes fantasma.
-5. **La música:**
-   - Ajustes: `tempo: 1.08`, `vol: .2`, `duck: .5`.
-   - Se corta en los golpes de la historia: "Wrong." (con un rayado de disco), "Nothing.", "He didn't survive." (con una nota de piano) y justo antes del giro.
-6. **Revisar antes de renderizar:** `tools/stills.js` hace una hoja de contactos de todos los planos. Corrige los subtítulos que tapen caras, las etiquetas mal puestas y cualquier hueco vacío.
-7. **El render:** `node tools/build.js ../VIDEO/video.js` tarda unos 7 minutos para 70 s y escribe `out/VIDEO_with_music.mp4`.
+5. **La música** (regla desde *Laika*):
+   - Suena de principio a fin, sin cortes y a su velocidad normal. No uses `cuts` ni `tempo`.
+   - Ajustes: `vol: .19, duck: .35, duckAttack: .15, duckRelease: .9, fadeIn: .02, fadeOut: .35`.
+   - Los golpes de la historia se marcan con la imagen, la voz y un efecto suave (una nota de piano, un sello), no parando la música.
+   - *No Pain* y *Yamaguchi* se hicieron con cortes y `tempo: 1.08`. Ya no se hace así.
+6. **Revisar antes de renderizar:**
+   - `tools/stills.js` hace una hoja de contactos de todos los planos. Corrige los subtítulos que tapen caras, las etiquetas mal puestas y cualquier hueco vacío.
+   - Revisa `out/VIDEO_events.json`: los efectos tienen que estar repartidos por todo el video. Si se amontonan en los primeros 2.5 s, `build.js` se detiene solo.
+7. **El render:** `node tools/build.js ../VIDEO/video.js` tarda unos 8 minutos para 65 s y escribe `out/VIDEO_with_music.mp4`.
+8. **Revisar el audio final:** `ffmpeg -i out/VIDEO_with_music.mp4 -af ebur128=peak=true -f null -` tiene que dar unos -14 LUFS y un pico real por debajo de -1 dBFS. Escucha también que la voz se oiga clara desde el primer segundo y que no haya ruidos raros.
 
 ---
 
@@ -132,6 +149,8 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
   - Después, el **crédito de la música**.
   - Al final, **exactamente 5 hashtags**. Los 3 primeros aparecen encima del título.
   - Ejemplo: `no-pain/youtube.txt`.
+- **El comentario fijado** (pedido para *Laika*): una pregunta de sí o no que divida opiniones, por ejemplo *Would YOU have pressed the LAUNCH button? 🚀🐶 Yes or no? 👇*, más un dato curioso comprobado. Va al final de `youtube.txt`.
+- **Miniatura que invite a hacer clic:** una cara grande con emoción (Laika con una lágrima), un elemento que cuente la historia de un vistazo (el camino a casa tachado con una X roja) y Mauricio en shock delante. Usa fondo oscuro con un halo brillante detrás de la cara y contraste azul con naranja.
 - **La hora:** el público es de EE. UU., así que se piensa en la hora del Este (ET).
   - Entre semana, publica a las **14:00–16:00 ET**, para que YouTube pruebe el video antes del pico de las 17:00–21:00.
   - El fin de semana, a las **10:00–12:00 ET**. Viernes, sábado y domingo van bien para curiosidades.
@@ -154,6 +173,8 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 | Carpeta | Tema | Gancho | Estado |
 |---|---|---|---|
 | `no-pain/` | Un niño en Pakistán que no sentía dolor (CIPA, gen SCN9A, analgésico de 2025) | "What would YOUR life be like if you couldn't feel pain?" | **Terminado:** `out/no-pain_with_music.mp4`, `thumbnail.jpg`, `youtube.txt` |
-| `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 52 planos en 71 s. El derrame del té es el gancho, el segundo destello y el final, así el bucle es perfecto. |
+| `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 52 planos en 71 s. El derrame del té es el gancho, el segundo destello y el final, así el bucle es perfecto. **Ojo:** en este render todos los efectos de sonido suenan juntos en los 2 primeros segundos (el mismo error que tuvo *Laika*). Si se vuelve a renderizar, hay que corregirlo. |
+| `laika/` | Laika, la perra que la URSS mandó al espacio sin forma de volver (1957) | "He launched a dog into space, with no way back?" | **Terminado:** `out/laika_with_music.mp4`, `thumbnail.jpg` ("NO RETURN"), `youtube.txt`. Toma B, música "Investigations" sin cortes, 45 planos en 65 s. En el primer segundo, Mauricio cosmonauta pulsa LAUNCH y la cámara hace zoom hasta Laika en la ventanilla del cohete. El último plano es justo antes, así que el video vuelve al principio sin corte. La muerte de Laika no se muestra: se apaga la luz de la cápsula y Mauricio se quita el gorro. |
+| `goldfish/` | Qué pasa si tiras tu pez dorado a un lago: crece hasta el tamaño de un balón y se vuelve plaga (Burnsville, Minnesota, 2021; el alcohol bajo el hielo) | "She dumped her tiny goldfish into a lake." | **Terminado:** `out/goldfish_with_music.mp4`, `thumbnail.jpg` ("MONSTER FISH"), `youtube.txt` (título corto *Why Do Goldfish Get HUGE in Lakes?*). Miniatura con colores saturados: pez naranja gigante con fauces y dientes sobre agua verde neón, la pecera pequeña con una flecha roja hacia él, siluetas oscuras de peces con ojos brillantes y Mauricio en shock. Toma A de "Adam – Radio Announcer", música "Sneaky Snitch" sin cortes, 38 planos en 54 s. Gancho: la niña lanza la pecera y un zoom sube con el pez; chapoteo en "lake". Mauricio es el pescador que saca al pez gigante. El último plano es el impulso de la niña justo antes del primero, así el video vuelve al principio. Ninguna toma dijo «Now you know», así que termina en «keep the bowl». |
 
 Los siguientes temas están en `ideas.md`.
