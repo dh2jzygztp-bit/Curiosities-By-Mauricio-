@@ -1,18 +1,20 @@
 # Orca vs Great White: publishing kit
 
-- `thumbs/thumbnail_youtube.jpg`: 1280×720 YouTube thumbnail
-- `thumbs/cover_tiktok.jpg`: 1080×1920 TikTok / Shorts / Reels cover
-- To re-render them after editing `thumbs/thumb.html`, run `node thumbs/render.js` from this folder.
+- `thumbs/cover_vs.jpg`: 1080×1920 VS cover for YouTube Shorts and TikTok (and Reels). The orca and the great white clash under a big VS, and a tiny Mauricio watches from the corner.
+  - YouTube Shorts: pick it as the thumbnail when uploading from the YouTube app (or the YouTube Studio editor).
+  - TikTok: upload it with "Select cover" → "Upload from device". The key art sits inside the 3:4 profile-grid crop (y 240–1680).
+- To re-render it after editing `thumbs/thumb.html`, run `node thumbs/render.js` from this folder.
 
 ## YouTube
 
 **Title**
 
-This Orca Ate ONLY ONE Part of a Great White 😳
+Orca vs Great White: Who REALLY Wins? 😳
 
 Other titles to A/B test:
-- Why Great White Sharks Are Terrified of Orcas
 - Orca vs Great White: It Wasn't Even Close
+- This Orca Ate ONLY ONE Part of a Great White 😳
+- Why Great White Sharks Are Terrified of Orcas
 
 **Description**
 
@@ -39,7 +41,7 @@ http://creativecommons.org/licenses/by/4.0/
 **Caption**
 
 ```
-She ate ONLY the liver… 😳🦈 Orca vs Great White, a real fight off San Francisco (1997). Who would you bet on? #orca #greatwhiteshark #shark #killerwhale #animalfacts #ocean #learnontiktok #fyp
+Orca VS Great White 🦈 who really wins? A real fight off San Francisco (1997)… she ate ONLY the liver 😳 Who would you bet on? #orca #greatwhiteshark #shark #killerwhale #animalfacts #ocean #learnontiktok #fyp
 ```
 
 Add the music credit in a comment or in your profile if the caption runs out of space:
