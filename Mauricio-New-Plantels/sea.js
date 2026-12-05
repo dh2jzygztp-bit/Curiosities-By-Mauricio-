@@ -14,6 +14,7 @@
 //    SEA.boat(c, x, y, s, t, o)    whale-watching boat with tourists
 //    SEA.fin(c, x, y, s, t, o)     a black dorsal fin cutting the surface
 //    SEA.liver / SEA.sandwich / SEA.radar / SEA.splash / SEA.bubbles / SEA.shock (impact ring)
+//    SEA.diver(c, x, y, s, p)      Mauricio as a scuba diver (wetsuit, tanks, mask, snorkel); p = MAU.mauBust options
 //
 //  TPL.custom: a shot whose script supplies its own draw function:  {tpl:'custom', dur:2, draw(c, lt, s, X){...}}
 // =====================================================================
@@ -521,7 +522,71 @@ function shock(c, x, y, k, o = {}){ // expanding impact ring + spikes
 }
 
 // ---------------------------------------------------------------- custom shots
+// ---------------------------------------------------------------- Mauricio as a scuba diver
+// SEA.diver(c, x, y, s, p): Mauricio's bust (same args as MAU.mauBust; (x,y) = head centre, head radius 100*s)
+// in a dark wetsuit (yellow chest stripe, his "?" pin) with twin air tanks, a yellow dive mask over his eyes and a snorkel. p.bubbles = false hides the bubbles.
+const DIVE = {jacket:'#22303F', jacketL:'#3D5770', jacketD:'#141C26', shirt:'#FFD43B', pocket:'#22303F'};
+function diveTanks(c){
+  for (const sx of [-1, 1]){
+    c.save(); c.translate(sx*150, 0);
+    c.beginPath(); c.roundRect(-38, 10, 76, 330, 34); fillStroke(c, '#FFC94A', 8);
+    c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(10, 30, 20, 290);
+    c.beginPath(); c.roundRect(-16, -22, 32, 36, 6); fillStroke(c, '#9AA5B1', 7);   // valve
+    c.beginPath(); c.roundRect(-26, -34, 52, 16, 6); fillStroke(c, '#5C6773', 6);
+    c.restore();
+  }
+}
+function diveMask(c){
+  // strap around the head
+  c.save(); c.beginPath(); c.arc(0, 0, 112, 0, TAU); c.clip();
+  c.lineCap = 'butt'; c.strokeStyle = OL; c.lineWidth = 26; c.beginPath(); c.moveTo(-120, -6); c.lineTo(120, -6); c.stroke();
+  c.strokeStyle = '#2B2F36'; c.lineWidth = 14; c.stroke(); c.restore();
+  // frame, nose pocket, glass
+  c.beginPath(); c.moveTo(-26, 38); c.lineTo(-16, 62); c.lineTo(16, 62); c.lineTo(26, 38); c.closePath(); fillStroke(c, '#FFD43B', 7);
+  c.beginPath(); c.roundRect(-84, -54, 168, 96, 34); fillStroke(c, '#FFD43B', 8);
+  c.beginPath(); c.roundRect(-70, -42, 140, 72, 24); c.fillStyle = 'rgba(150,225,255,.32)'; c.fill(); c.lineWidth = 6; c.strokeStyle = OL; c.stroke();
+  c.save(); c.beginPath(); c.roundRect(-70, -42, 140, 72, 24); c.clip();
+  c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineCap = 'round'; c.lineWidth = 9; c.beginPath(); c.moveTo(-50, 18); c.lineTo(-18, -34); c.stroke();
+  c.lineWidth = 5; c.beginPath(); c.moveTo(-30, 22); c.lineTo(-6, -18); c.stroke(); c.restore();
+  // snorkel: clipped to the strap, the mouthpiece dangling (he's screaming, it fell out)
+  const tube = [[104, -170], [112, -60], [104, 10], [80, 52], [52, 62]];
+  for (const [col, lw] of [[OL, 36], ['#FF8A2A', 22]]){ c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(...tube[0]); c.bezierCurveTo(...tube[1], ...tube[2], ...tube[3]); c.lineTo(...tube[4]); c.stroke(); }
+  c.beginPath(); c.roundRect(28, 48, 30, 28, 8); fillStroke(c, '#2B2F36', 6);
+  c.beginPath(); c.roundRect(86, -192, 36, 34, 10); fillStroke(c, '#FFD43B', 7);
+  c.beginPath(); c.roundRect(94, -44, 32, 18, 6); fillStroke(c, '#2B2F36', 6);   // clip on the strap
+}
+function diveSuit(c){
+  const chest = () => { c.beginPath(); c.moveTo(-50, 110); c.bezierCurveTo(-100, 140, -128, 200, -128, 268); c.lineTo(-166, 294); c.lineTo(-166, 360); c.lineTo(-150, 990); c.lineTo(150, 990); c.lineTo(166, 360); c.lineTo(166, 294); c.lineTo(128, 268); c.bezierCurveTo(128, 200, 100, 140, 50, 110); c.closePath(); };
+  chest(); c.fillStyle = DIVE.jacket; c.fill();
+  c.save(); chest(); c.clip();
+  c.fillStyle = '#FFD43B'; c.beginPath(); c.moveTo(-160, 330); c.lineTo(160, 230); c.lineTo(160, 280); c.lineTo(-160, 380); c.closePath(); c.fill(); c.lineWidth = 6; c.strokeStyle = OL; c.stroke();
+  c.fillStyle = DIVE.jacketD; c.fillRect(-12, 120, 24, 900);
+  c.restore();
+  c.strokeStyle = '#9AA5B1'; c.lineWidth = 5; c.setLineDash([10, 8]); c.beginPath(); c.moveTo(0, 130); c.lineTo(0, 990); c.stroke(); c.setLineDash([]);
+  // collar
+  c.beginPath(); c.roundRect(-58, 100, 116, 30, 14); fillStroke(c, DIVE.jacketD, 7);
+  // his "?" pin stays on
+  c.beginPath(); c.arc(-80, 440, 28, 0, TAU); fillStroke(c, '#A3E635', 7);
+  c.fillStyle = OL; c.font = '900 38px "Inter Display", Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', -80, 442);
+}
+function diver(c, x, y, s, p = {}){
+  const M = MAU.M, keep = {};
+  for (const k in DIVE){ keep[k] = M[k]; M[k] = DIVE[k]; }
+  try {
+    c.save(); c.translate(x, y); c.scale(s, s); diveTanks(c); c.restore();
+    const prop = p.prop;
+    MAU.mauBust(c, x, y, s, Object.assign({}, p, {prop(cc){ diveSuit(cc); cc.save(); cc.translate(p.headX || 0, p.headY || 0); cc.rotate(p.tilt || 0); diveMask(cc); cc.restore(); if (prop) prop(cc); }}));
+  } finally { Object.assign(M, keep); }
+  if (p.bubbles !== false){
+    const t = p.t || 0;
+    for (let i = 0; i < 5; i++){
+      const k = ((t*.6 + i*.21) % 1), bx = x + (104 + Math.sin(t*3 + i*2)*14)*s, by = y + (-200 - k*260)*s, r = (9 + i*3)*s;
+      c.beginPath(); c.arc(bx, by, r, 0, TAU); c.fillStyle = 'rgba(200,240,255,.25)'; c.fill(); c.lineWidth = Math.max(2, 5*s); c.strokeStyle = 'rgba(230,250,255,.85)'; c.stroke();
+    }
+  }
+}
+
 TPL.custom = {dur:2, draw(c, lt, s, X){ s.draw(c, lt, s, X); }};
 
-window.SEA = {shark, orca, water, surface, islands, boat, fin, liver, sandwich, smallFish, topShark, topIsland, rock, radar, splash, bubbles, shock, SK, OR};
+window.SEA = {diver, shark, orca, water, surface, islands, boat, fin, liver, sandwich, smallFish, topShark, topIsland, rock, radar, splash, bubbles, shock, SK, OR};
 })();

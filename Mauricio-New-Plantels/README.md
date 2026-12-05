@@ -100,6 +100,7 @@ Ocean characters and sets for animal "versus" stories, first used in `../orca-vs
 - `SEA.shark(c, x, y, s, p)` (great white) and `SEA.orca(c, x, y, s, p)`. Both are side views facing right, with `p`: `t`, `flip`, `rot`, `roll` (0 = normal, 1 = belly up), `jaw` (0..1), `mood`, `eyeGlow`, `rim`, `tint`, `swim`, `still`, `shake`, `sweat`, `ice`.
 - Sets: `SEA.water` (underwater, with parallax `px`), `SEA.surface` (stormy sea with the Farallon Islands), `SEA.topIsland` / `SEA.topShark` (top view).
 - Props: `SEA.boat`, `fin`, `liver`, `sandwich`, `radar`, `rock`, `smallFish`, `splash`, `bubbles`, `shock`.
+- `SEA.diver(c, x, y, s, p)`: Mauricio as a scuba diver (dark wetsuit with his "?" pin, twin tanks, yellow mask, snorkel, bubbles). It takes the same options as `MAU.mauBust`, and `bubbles:false` hides the bubbles.
 - `tpl:'custom'`: a shot that brings its own `draw(c, lt, s, X)`.
 
 Other player and mixer options:

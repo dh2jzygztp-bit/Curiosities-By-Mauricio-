@@ -41,8 +41,8 @@ function vsCover(){
   vig(.45);
   FX.banner(c, 'ORCA', 760, 300, 1, {size:150, edge:'#F1F3F5', rot:-.06});
   FX.banner(c, 'GREAT WHITE', 590, 1520, 1, {size:118, edge:'#4DABF7', rot:-.06});
-  // tiny Mauricio watching from the corner
-  MAU.mauBust(c, 110, 1575, .3, {t:T, expr:'shock', pose:'cheeks'});
+  // tiny Mauricio in scuba gear, stuck between the two
+  SEA.diver(c, 128, 1585, .32, {t:T, expr:'shock', poseObj:{L:{w:[236,-70], r:.32, g:'open'}, R:{w:[236,-70], r:.32, g:'open'}}});
 }
 Promise.all([document.fonts.load('400 100px Anton'), document.fonts.load('900 40px "Inter Display"')]).then(() => { vsCover(); window.ready = true; });
 </script></body></html>

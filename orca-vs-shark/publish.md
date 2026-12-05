@@ -1,6 +1,6 @@
 # Orca vs Great White: publishing kit
 
-- `thumbs/cover_vs.jpg`: 1080×1920 VS cover for YouTube Shorts and TikTok (and Reels). The orca and the great white clash under a big VS, and a tiny Mauricio watches from the corner.
+- `thumbs/cover_vs.jpg`: 1080×1920 VS cover for YouTube Shorts and TikTok (and Reels). The orca and the great white clash under a big VS, and a tiny Mauricio in scuba gear panics in the corner.
   - YouTube Shorts: pick it as the thumbnail when uploading from the YouTube app (or the YouTube Studio editor).
   - TikTok: upload it with "Select cover" → "Upload from device". The key art sits inside the 3:4 profile-grid crop (y 240–1680).
 - To re-render it after editing `thumbs/thumb.html`, run `node thumbs/render.js` from this folder.
