@@ -27,8 +27,8 @@ A 49-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - `narration_elevenlabs.txt`: the script that was pasted into ElevenLabs, with the emotion tags.
 - `words.json`, `captions.txt`, `caps.json`: the word timings of `voice.mp3`, the caption lines, and the captions built by `tools/caps.py`.
   - Whisper heard "for my feeder". The caption shows "from".
-- `youtube.txt`: the short title (*Why Hummingbirds Almost DIE Every Night*), the description for YouTube (with the music credit and 5 hashtags), and the comment to pin.
-- `thumbnail.jpg`, `thumbnail.js`, `thumb.js`: the YouTube thumbnail (1080×1920), "ALMOST DEAD" in yellow over a frosted hummingbird hanging upside down, the monitor at 50 BPM and Mauricio horrified.
+- `youtube.txt`: the short title (*Why Do Hummingbirds Almost DIE Every Night?*, with two backups), the description for YouTube (with the music credit and 5 hashtags), and the comment to pin.
+- `thumbnail.jpg`, `thumbnail.js`, `thumb.js`: the YouTube thumbnail (1080×1920), "FROZEN ALIVE" (FROZEN in yellow, ALIVE in neon green). The hummingbird hangs belly-up from an icy branch like a dead bird, eyes shut and frosted, but a red heart still glows and beats inside her. The monitor has dropped to 50 BPM, and Mauricio, horrified, points at her. Yellow and green palette: a yellow-hot halo behind her fading to deep green.
 
 ## How it's made
 
