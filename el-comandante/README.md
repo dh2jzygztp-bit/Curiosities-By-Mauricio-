@@ -62,6 +62,9 @@ Convertido en reglas:
 - **Caras de Mauricio bien hechas y naturales.** Calidad antes que cantidad de escenas. Las animaciones del cuerpo humano tienen que estar bien hechas.
 - **Pocos escenarios, mucha calidad** (pedido para *Laika*): unos 9 sets bien hechos, cada uno con 3–5 ángulos de cámara, en lugar de un set nuevo en cada plano.
 - **El cierre** puede terminar con «Now you know. Subscribe!» cuando el usuario lo pida (lo pidió para *Laika*).
+- **Un ZOOM fuerte en los 2–3 primeros segundos** (pedido para *Goldfish*): los 2 primeros segundos son los más importantes. En *Goldfish*, la niña lanza la pecera en el fotograma 1 y la cámara hace un zoom rápido que sube con el pez por el aire; en el plano siguiente cae al lago con un gran chapoteo.
+- **El guion puede abrir con la historia** en vez de con una pregunta: «She dumped her tiny goldfish into a lake.» (pedido para *Goldfish*, con un pronombre como *she*, *he* o *they*).
+- **Elegir la toma:** cuando el usuario manda varias tomas, elige tú la que tenga más energía y variación de tono y sea más corta.
 - **El final** dice "Now you know", y el último plano es igual al primero para que el reel se repita en bucle.
 - **La música** sale solo de las pistas de Kevin MacLeod en `Mauricio-New-Plantels/music/`, con el crédito en la descripción.
 - **Apto para menores:** sin sangre, los cuchillos como truco de magia y la muerte nunca se muestra.
@@ -101,7 +104,7 @@ Esto sale de los 6 fotogramas que estudiamos:
   7. Lo que pasa hoy (la esperanza).
   8. Una vuelta al gancho ("next time you stub your toe, say thank you") y "Now you know."
 - **Largo:** unas 215 palabras dan unos 70 s, después de acelerar la voz.
-- **La voz:** ElevenLabs **"Jarnathan – Confident and Versatile"**. Según el nombre del archivo, los ajustes fueron estabilidad 50, similitud 75 y v4.
+- **La voz:** ElevenLabs **"Jarnathan – Confident and Versatile"**. Según el nombre del archivo, los ajustes fueron estabilidad 50, similitud 75 y v4. Para *Goldfish* el usuario usó **"Adam – Radio Announcer"** (estabilidad 74, similitud 85, v4).
 - **Elegir la toma:** genera 2 tomas y quédate con la que tenga más variación de tono, una pausa antes de la revelación y menos duración.
 - **Ejemplo completo:** `no-pain/narration_elevenlabs.txt`.
 
@@ -172,5 +175,6 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 | `no-pain/` | Un niño en Pakistán que no sentía dolor (CIPA, gen SCN9A, analgésico de 2025) | "What would YOUR life be like if you couldn't feel pain?" | **Terminado:** `out/no-pain_with_music.mp4`, `thumbnail.jpg`, `youtube.txt` |
 | `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 52 planos en 71 s. El derrame del té es el gancho, el segundo destello y el final, así el bucle es perfecto. **Ojo:** en este render todos los efectos de sonido suenan juntos en los 2 primeros segundos (el mismo error que tuvo *Laika*). Si se vuelve a renderizar, hay que corregirlo. |
 | `laika/` | Laika, la perra que la URSS mandó al espacio sin forma de volver (1957) | "He launched a dog into space, with no way back?" | **Terminado:** `out/laika_with_music.mp4`, `thumbnail.jpg` ("NO RETURN"), `youtube.txt`. Toma B, música "Investigations" sin cortes, 45 planos en 65 s. En el primer segundo, Mauricio cosmonauta pulsa LAUNCH y la cámara hace zoom hasta Laika en la ventanilla del cohete. El último plano es justo antes, así que el video vuelve al principio sin corte. La muerte de Laika no se muestra: se apaga la luz de la cápsula y Mauricio se quita el gorro. |
+| `goldfish/` | Qué pasa si tiras tu pez dorado a un lago: crece hasta el tamaño de un balón y se vuelve plaga (Burnsville, Minnesota, 2021; el alcohol bajo el hielo) | "She dumped her tiny goldfish into a lake." | **Terminado:** `out/goldfish_with_music.mp4`, `youtube.txt`. Toma A de "Adam – Radio Announcer", música "Sneaky Snitch" sin cortes, 38 planos en 54 s. Gancho: la niña lanza la pecera y un zoom sube con el pez; chapoteo en "lake". Mauricio es el pescador que saca al pez gigante. El último plano es el impulso de la niña justo antes del primero, así el video vuelve al principio. Ninguna toma dijo «Now you know», así que termina en «keep the bowl». |
 
 Los siguientes temas están en `ideas.md`.
