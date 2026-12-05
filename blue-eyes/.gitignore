@@ -1,0 +1,4 @@
+# Render by-products (segments, the no-music copy, the event log, stills).
+# Only out/blue-eyes_with_music.mp4 is kept in git.
+out/*
+!out/blue-eyes_with_music.mp4
