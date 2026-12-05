@@ -52,13 +52,14 @@ BE.eyeOver = function(cc, p, k, glowA = 0){
 
 // ================================================================= THE HERO EYE (extreme close-ups)
 // (x, y) = iris centre, r = iris radius. o: k (0 blue .. 1 brown), look [x,y], lid 0..1 (closed), pupil (0..1 size),
-//   sky 0..1 (clouds drifting inside the iris), glow 0..1, lashes (default true), mel 0..1 (extra brown flecks)
+//   sky 0..1 (clouds drifting inside the iris), glow 0..1, lashes (default true), mel 0..1 (extra brown flecks),
+//   C {b,l,d,ring} to override the iris colours (e.g. green, for the thumbnail), glowCol 'r,g,b'
 BE.bigEye = function(c, x, y, r, t, o = {}){
-  const k = o.k ?? 0, C = BE.irisCol(k), look = o.look || [0, 0];
+  const k = o.k ?? 0, C = o.C || BE.irisCol(k), look = o.look || [0, 0];
   const ew = r*2.75, eh = r*1.55, lid = clamp(o.lid || 0);
   c.save(); c.translate(x, y);
   const almond = () => { c.beginPath(); c.moveTo(-ew/2, eh*.05); c.bezierCurveTo(-ew*.3, -eh*.78, ew*.32, -eh*.78, ew/2, -eh*.02); c.bezierCurveTo(ew*.3, eh*.62, -ew*.3, eh*.62, -ew/2, eh*.05); c.closePath(); };
-  if (o.glow){ c.save(); c.globalCompositeOperation = 'lighter'; glow(c, 0, 0, r*3.4, `rgba(110,200,255,${.6*o.glow})`); glow(c, 0, 0, r*1.9, `rgba(200,240,255,${.5*o.glow})`); c.restore(); }
+  if (o.glow){ c.save(); c.globalCompositeOperation = 'lighter'; glow(c, 0, 0, r*3.4, `rgba(${o.glowCol || '110,200,255'},${.6*o.glow})`); glow(c, 0, 0, r*1.9, `rgba(200,240,255,${.5*o.glow})`); c.restore(); }
   // sclera
   almond(); c.fillStyle = grad(c, 0, -eh*.6, 0, eh*.5, [[0, '#E3E9F2'], [.35, '#FFFFFF'], [1, '#F4F6FA']]); c.fill();
   c.save(); almond(); c.clip();

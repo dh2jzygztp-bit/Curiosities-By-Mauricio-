@@ -37,7 +37,7 @@ A 50-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - `narration_elevenlabs.txt`: the script as recorded, with the emotion tags.
 - `words.json`, `captions.txt`, `caps.json`: the word timings of `voice.mp3`, the caption lines, and the captions built by `tools/caps.py`.
 - `youtube.txt`: the title (*Why Do Blue Eyes Have ZERO Blue in Them?*), 2 backup titles, the description with the music credit and 5 hashtags, and the pinned comment.
-- `thumbnail.jpg`, `thumbnail.js`, `thumb.js`: the thumbnail (1080×1920), "ZERO BLUE" in yellow over a huge glowing blue eye, the scanner reading "BLUE PIGMENT 0%", and Mauricio shocked. Re-render it from the kit folder with `node tools/stills.js ../blue-eyes/thumbnail.js ../blue-eyes/out/thumb 0.5`.
+- `thumbnail.jpg`, `thumbnail.js`, `thumb.js`: the thumbnail (1080×1920), redone in orange at the user's request: an orange halo that turns burnt orange at the edges, three glossy eyes compared (BROWN and GREEN on top, a big glowing BLUE one below with a red "?" and a red arrow), Mauricio in doctor gear shocked and pointing at the blue eye, and "ZERO BLUE" in white with a thick black outline. (The first, all-blue version with the "BLUE PIGMENT 0%" scanner is in git history.) `BE.bigEye` takes `C` to override the iris colours (used for the green eye). Re-render it from the kit folder with `node tools/stills.js ../blue-eyes/thumbnail.js ../blue-eyes/out/thumb 0.5`.
 
 ## How it's made
 
