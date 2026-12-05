@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Orca vs Great White — thumbnails</title>
+<style>
+@font-face{font-family:'Inter Display';src:url(../../Mauricio-New-Plantels/fonts/InterDisplay-Black.otf);font-weight:900}
+@font-face{font-family:'Inter Display';src:url(../../Mauricio-New-Plantels/fonts/InterDisplay-ExtraBold.otf);font-weight:800}
+@font-face{font-family:'Anton';src:url(../../Mauricio-New-Plantels/fonts/Anton.ttf)}
+html,body{margin:0;background:#111}canvas{display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="../../Mauricio-New-Plantels/mauricio.js"></script>
+<script src="../../Mauricio-New-Plantels/cast.js"></script>
+<script src="../../Mauricio-New-Plantels/fx.js"></script>
+<script src="../../Mauricio-New-Plantels/templates.js"></script>
+<script src="../../Mauricio-New-Plantels/sea.js"></script>
+<script>
+// Thumbnails for the Orca vs Great White short.  thumb.html?v=yt (1280x720)  or  ?v=tt (1080x1920 TikTok cover)
+const {OL, TAU, glow, text, arrow, rng, easeOut} = FX;
+const V = new URLSearchParams(location.search).get('v') || 'yt';
+const [CW, CH] = V === 'yt' ? [1280, 720] : [1080, 1920];
+const cv = document.getElementById('c'); cv.width = CW; cv.height = CH; const c = cv.getContext('2d');
+const T = 3.1;   // frozen time for the rigs
+
+function vig(a){ const g = c.createRadialGradient(CW/2, CH/2, Math.min(CW, CH)*.35, CW/2, CH/2, Math.max(CW, CH)*.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${a})`); c.fillStyle = g; c.fillRect(0, 0, CW, CH); }
+function title(str, x, y, size, col, rot = -.05, o = {}){
+  text(c, str, x, y, size, {font:'Anton, Impact, sans-serif', weight:400, color:col, stroke:OL, strokeW:size*.2, rot, shadow:'rgba(0,0,0,.55)', ls:2, align:o.align});
+}
+function liverGlow(x, y, r){
+  glow(c, x, y, r*2.6, 'rgba(255,214,60,.55)');
+  c.save(); c.setLineDash([22, 14]); c.lineWidth = 9; c.strokeStyle = '#FFD43B'; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.restore();
+  c.save(); c.globalAlpha = .92; SEA.liver(c, x, y + r*.08, r/300, 0); c.restore();
+}
+function bloodCloud(x, y, r){ const R = rng(9); for (let i = 0; i < 9; i++){ const a = R()*TAU, d = R()*r*.7; glow(c, x + Math.cos(a)*d, y + Math.sin(a)*d, r*(.4 + R()*.4), 'rgba(160,0,10,.35)'); } }
+function scaredMau(x, y, s){ MAU.mauBust(c, x, y, s, {t:T, expr:'scream', pose:'cheeks', shake:0}); }
+
+function youtube(){
+  SEA.water(c, T, {a:'#6E1820', mid:'#2A0609', b:'#050102', fish:false, floor:650, surface:false});
+  glow(c, 760, 380, 620, 'rgba(230,20,30,.45)');
+  bloodCloud(560, 400, 360);
+  SEA.bubbles(c, 700, 760, 1, T, 1, {n:26, w:900, h:760, seed:4});
+  // the orca's face fills the right side, jaws open toward the shark
+  SEA.orca(c, 1390, 410, 1.3, {t:T, flip:true, jaw:.95, mood:'evil', eyeGlow:'rgba(255,30,30,1)', rim:'#FF6B6B', still:true, rot:.04});
+  // terrified great white, belly up, being pushed into her mouth
+  const sx = 455, sy = 425, ss = .47;
+  SEA.shark(c, sx, sy, ss, {t:T, roll:1, mood:'scared', sweat:true, still:true, rot:-.08});
+  liverGlow(sx + 120*ss - 4, sy - 40*ss - 2, 56);
+  vig(.55);
+  // copy
+  title('SHE ATE', 255, 118, 128, '#FFFFFF', -.06);
+  title('ONLY THIS', 280, 250, 138, '#FFD43B', -.06);
+  arrow(c, [[300, 330], [360, 380], [440, 400]], 1, {color:'#FF2D2D', width:24});
+  scaredMau(150, 585, .9);
+}
+function tiktok(){
+  SEA.water(c, T, {a:'#7A1A24', mid:'#2C060A', b:'#040102', fish:false, floor:1780});
+  glow(c, 540, 900, 900, 'rgba(230,20,30,.42)');
+  bloodCloud(540, 800, 420);
+  SEA.bubbles(c, 540, 1900, 1.4, T, 1, {n:34, w:1000, h:1700, seed:6});
+  // she comes from below, jaws wide open, straight at the shark's belly
+  SEA.orca(c, 610, 1500, 1.12, {t:T, rot:-1.45, jaw:.95, mood:'evil', eyeGlow:'rgba(255,30,30,1)', rim:'#FF6B6B', still:true});
+  const sx = 520, sy = 790, ss = .62;
+  SEA.shark(c, sx, sy, ss, {t:T, mood:'scared', sweat:true, still:true, rot:-.12, jaw:.5});
+  liverGlow(sx + 110*ss*Math.cos(-.12) - 40*ss*Math.sin(-.12), sy + 110*ss*Math.sin(-.12) + 40*ss*Math.cos(-.12) + 10, 72);
+  vig(.6);
+  title('SHE ATE', 540, 300, 190, '#FFFFFF', -.05);
+  title('ONLY THIS', 560, 490, 205, '#FFD43B', -.05);
+  arrow(c, [[300, 610], [330, 700], [440, 770]], 1, {color:'#FF2D2D', width:28});
+  scaredMau(200, 1560, 1.2);
+}
+Promise.all([document.fonts.load('400 100px Anton'), document.fonts.load('900 40px "Inter Display"')]).then(() => { (V === 'yt' ? youtube : tiktok)(); window.ready = true; });
+</script></body></html>
