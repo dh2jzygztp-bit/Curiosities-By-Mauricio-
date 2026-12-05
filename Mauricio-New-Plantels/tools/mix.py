@@ -67,7 +67,47 @@ def alarm(length=2.0):
     return filt(s, hi=3000) * np.minimum(1, t / 0.05) * np.minimum(1, (length - t) / 0.2) * 0.22
 def rumble(length=2.0):
     t = T(length); return norm(filt(noise(length), hi=120)) * np.sin(np.pi * t / length) * 0.7
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+def splash():
+    t = T(1.1); n = noise(1.1)
+    body = filt(n, lo=400, hi=7000) * env(len(t), 0.004, 0.22)
+    tail = filt(noise(1.1), lo=1500, hi=9000) * env(len(t), 0.05, 0.35) * 0.4
+    low = np.sin(2 * np.pi * (60 + 80 * np.exp(-t / 0.05)) * t) * env(len(t), 0.002, 0.12)
+    return norm(body + tail + 0.7 * low) * 0.75
+def bubbles(length=1.2):
+    out = np.zeros(int(length * SR)); r = np.random.default_rng(5)
+    for i in range(14):
+        st = int(r.uniform(0, length - 0.12) * SR); d = 0.05 + r.uniform(0, 0.05); tt = T(d)
+        f = r.uniform(380, 900) * (1 + 1.8 * tt / d)
+        b = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / d) ** 2
+        out[st:st + len(b)] += b[:len(out) - st] * r.uniform(.3, .8)
+    return norm(out) * 0.35
+def thud():
+    t = T(0.9); f = 38 + 90 * np.exp(-t / 0.05)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.003, 0.28)
+    mud = filt(noise(0.9), hi=400) * env(len(t), 0.002, 0.12)
+    return norm(body + 0.6 * norm(mud)) * 0.95
+def riser(length=1.0):
+    t = T(length); n = noise(length); out = np.zeros_like(n); hop = 512
+    for i in range(0, len(n), hop):
+        seg = n[i:i + hop * 2]
+        if len(seg) < 64: break
+        fc = 300 + 5000 * (i / len(n)) ** 2
+        out[i:i + len(seg)] += filt(seg, lo=fc * 0.6, hi=fc * 1.5, order=2) * np.hanning(len(seg))
+    sw = (t / length) ** 2 * np.minimum(1, (length - t) / 0.03)
+    return norm(out * sw) * 0.5
+def bass():
+    t = T(2.2); f = 28 + 55 * np.exp(-t / 0.18)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.004, 0.9) * 0.95
+def slice_():
+    return whoosh(0.22) * 1.1
+def heartbeat():
+    t = T(0.8); out = np.zeros(len(t))
+    for st, a in [(0.0, 1.0), (0.22, 0.7)]:
+        tt = T(0.25); b = np.sin(2 * np.pi * (45 + 30 * np.exp(-tt / 0.03)) * tt) * env(len(tt), 0.003, 0.07)
+        i = int(st * SR); out[i:i + len(b)] += b * a
+    return norm(out) * 0.9
+SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble,
+       'splash': splash, 'bubbles': bubbles, 'thud': thud, 'riser': riser, 'bass': bass, 'slice': slice_, 'heartbeat': heartbeat}
 
 
 def decode(path, start=0.0, length=None):
@@ -110,12 +150,16 @@ def main():
     cache = {}
     for t, kind, gain in json.load(open(a.events)):
         if kind not in SFX: continue
-        if kind not in cache: cache[kind] = SFX[kind]()
+        if kind not in cache:
+            x = SFX[kind]().copy(); nf = min(len(x), int(0.012 * SR)); x[-nf:] *= np.linspace(1, 0, nf)   # no clicks at the tail
+            cache[kind] = x
         s = cache[kind]; i = int(t * SR); j = min(N, i + len(s))
         if i < N: sfx[i:j] += s[:j - i] * gain
     # SFX sit a little lower when someone is talking
     duck_v = np.clip(follower(voice) / 0.05, 0, 1) if a.voice else np.zeros(N)
     clean = voice + sfx * a.sfx_vol * (1 - 0.35 * duck_v)
+    edge = np.minimum(1, np.minimum(np.arange(N) / (0.005 * SR), (N - 1 - np.arange(N)) / (0.03 * SR)))   # no click at the start/end (loops)
+    clean = clean * edge
     write(a.out, clean * 0.9 / max(1.0, np.max(np.abs(clean))))
     if a.music:
         m = decode(a.music, a.music_start, a.total); mus = np.zeros(N); mus[:min(N, len(m))] = m[:N]

@@ -93,6 +93,22 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 
 **Icons (`icon`):** skull crown clock bomb bulb money fire globe book question warning check cross flag trophy ship emu soldier sub torpedo nuke mushroom thermometer (`iconOpt:{level:.9}`) calendar (`iconOpt:{month:'OCT', day:27}`) ear radio (`{dead:true}`). Your own pictures go in through `img`.
 
+## Sea pack (`sea.js`)
+
+Ocean characters and sets for animal "versus" stories, first used in `../orca-vs-shark/`:
+
+- `SEA.shark(c, x, y, s, p)` (great white) and `SEA.orca(c, x, y, s, p)`. Both are side views facing right, with `p`: `t`, `flip`, `rot`, `roll` (0 = normal, 1 = belly up), `jaw` (0..1), `mood`, `eyeGlow`, `rim`, `tint`, `swim`, `still`, `shake`, `sweat`, `ice`.
+- Sets: `SEA.water` (underwater, with parallax `px`), `SEA.surface` (stormy sea with the Farallon Islands), `SEA.topIsland` / `SEA.topShark` (top view).
+- Props: `SEA.boat`, `fin`, `liver`, `sandwich`, `radar`, `rock`, `smallFish`, `splash`, `bubbles`, `shock`.
+- `tpl:'custom'`: a shot that brings its own `draw(c, lt, s, X)`.
+
+Other player and mixer options:
+
+- Transitions without blur: `swipe`, `swipeL` (hard push) and `slam` (punch-in with a white pop).
+- `fade:false` in `VIDEO({...})` removes the fade from and to black, so the short loops cleanly.
+- Per-shot sounds: `sfx:[[time, type, gain]]`. `noCutSfx:true` turns off the automatic cut tick.
+- New sound effects: `splash`, `bubbles`, `thud`, `riser`, `bass`, `slice`, `heartbeat`.
+
 ## Voiceover
 
 ```bash
