@@ -141,7 +141,7 @@ T('be_born', (c, lt, s, X) => {
     cave('cave1', c, 140, 1700, 1.0, s, lt, X, [[0, 'neutral', 'down|down', [.7, .2]], [open, 'wow', 'flail|flail', [.7, .2]]], {seed:1});
     cave('cave4', c, 940, 1700, .95, s, lt, X, [[0, 'neutral', 'down|down', [-.7, .2]], [open + .05, 'wow', 'cheer|cheer', [-.7, .2]]], {seed:4});
     S.mF(c, 820, 1780, .9, s, lt, X, [[0, 'neutral', 'down|down', [-.7, -.2]], [open + .1, 'starstruck', 'up|up', [-.7, -.2]]], {p:{over:BE.furBand}});
-    cave('caveMom', c, 540, 1760, 1.1, s, lt, X, [[0, 'happy', 'hold2|hold2', [0, .5]], [open, 'wow', 'hold2|hold2', [0, .6]]], {seed:7, p:{hold:(cc, {AL, AR}) => BE.baby(cc, (AL.hx + AR.hx)/2, AL.hy + 130, .62, X.t, {expr:gt > open ? 'wow' : 'neutral', blink:gt < open, k:0, glow:gt > open ? .9 : 0, blanket:'#C9A06B', hairCol:'#3A2414'})}});
+    cave('caveMom', c, 540, 1760, 1.1, s, lt, X, [[0, 'happy', 'hold2|hold2', [0, .5]], [open, 'wow', 'hold2|hold2', [0, .6]]], {seed:7, p:{hold:(cc, {AL, AR}) => BE.baby(cc, (AL.hx + AR.hx)/2, AL.hy + 130, .62, X.t, {expr:gt > open ? 'wow' : 'neutral', blink:gt < open, k:0, glow:gt > open ? .9 : 0, blanket:'#C9A06B', hairCol:'#3A2414', skin:BE.SKIN.caveBaby})}});
   }});
   if (gt > open){ const kk = prog(gt, open, open + .5); c.save(); c.globalCompositeOperation = 'lighter'; glow(c, 540, 1000, 600*kk, `rgba(110,200,255,${.5*(1 - kk*.5)})`); c.restore(); sparkles(c, X.t, [[380, 860], [700, 820], [540, 700], [300, 1100], [780, 1100]], {size:36, color:'#D0EBFF'}); }
   P.cbanner(c, 'BLUE?!', 540, 320, prog(gt, open + .05, open + .3), {size:120, color:'#1C7ED6'});
@@ -192,7 +192,7 @@ T('be_tree', (c, lt, s, X) => {
     // leaves + faces
     TREE.forEach((n, i) => { const kk = n.g === 0 ? 1 : clamp(gk - (n.g - 1) - .6)*2.5; if (kk <= 0) return; const sc = (n.g === 0 ? .9 : lerp(.62, .36, (n.g - 1)/3))*easeBack(clamp(kk));
       dot(c, n.x, n.y, 120*sc, '#69DB7C', 7);
-      if (n.g === 0) BE.baby(c, n.x, n.y + 150, .5, X.t, {expr:'wow', k:0, glow:.7, blanket:'#C9A06B', hairCol:'#3A2414'});
+      if (n.g === 0) BE.baby(c, n.x, n.y + 150, .5, X.t, {expr:'wow', k:0, glow:.7, blanket:'#C9A06B', hairCol:'#3A2414', skin:BE.SKIN.caveBaby});
       else BE.face(c, n.x, n.y, sc, X.t, i, {k:0, glow:.25}); });
   }});
   P.cbanner(c, 'ONE ANCESTOR', 540, 1620, prog(gt, 40.0, 40.25), {size:96, color:'#2F9E44'});
@@ -219,7 +219,7 @@ T('be_family', (c, lt, s, X) => {
       for (let i = 0; i < n; i++){ const x = 540 + (i - (n - 1)/2)*(150 + row*20); const keys = ['dad', 'mom', 'toddler', 'sci1', 'nurse'];
         if (row === 3 && Math.abs(x - 540) < 120) continue;
         const sp = BE.SP[keys[(i + row) % keys.length]];
-        S.g(c, sp, x, y + 120, sc, s, lt, X, [[0, gt > fl ? 'happy' : (i % 2 ? 'wow' : 'neutral'), (i + row) % 3 ? 'wave|down' : 'cheer|cheer', [0, 0]]], {seed:i + row*9, p:{eyeK:0, extra:null}}); } }
+        S.g(c, sp, x, y + 120, sc, s, lt, X, [[0, gt > fl ? 'happy' : (i % 2 ? 'wow' : 'neutral'), (i + row) % 3 ? 'wave|down' : 'cheer|cheer', [0, 0]]], {seed:i + row*9, p:{eyeK:0, extra:null, skinTone:BE.toneOf(i*2 + row*3 + (i >> 1))}}); } }
     S.mFdoc(c, 540, 1760, 1.0, s, lt, X, [[0, 'happy', 'thumb|wave', [0, 0]]]);
   }});
   P.flash(c, 540, 960, prog(gt, fl, fl + .3));

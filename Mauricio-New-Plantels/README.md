@@ -159,7 +159,8 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up), `mauFull` (full body), `mauHead`, `hand`, plus the `EXPR`, `POSES` and `GEST` tables.
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
-- `cast.js`: the story characters used by `scene`: Arkhipov, captain, commissar, sailors, and the Babylon robe cast.
+- `cast.js`: the story characters used by `scene`: Arkhipov, captain, commissar, sailors, and the Babylon robe cast. `CAST.ball` guests take `skinTone:'#D9A27A'` (in the species or in `p`) for a realistic skin tone on the face, ears, neck, hands and bare arms; left out, they keep the white head.
+- Skin tones: `MAU.skinTone(hex)` gives `{skin, shade, ear, cheek}`, `MAU.withSkin(tone, fn)` draws with that tone, and `MAU.mauHead` takes `skin` and `ears`. Mauricio himself never uses them.
 - `sets.js`: story backgrounds (palace, plaster, cityNight, desert, mideast) and their props/icons.
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.

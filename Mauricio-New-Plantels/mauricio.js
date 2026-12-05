@@ -22,6 +22,10 @@
 //    lean    whole-body rotation  squash  vertical squash/stretch (1 = none)
 //    shake   0..1 tremble          prop(c)  draw something held, before hands
 //    (mauFull) hold(c, {AL, AR}) draws a prop at the hands; legL/legR/kneeL/kneeR pose the legs
+//    skin    (guests only) a skin colour '#D9A27A' or MAU.skinTone(...): face, hands, cel shade and
+//            blush take that tone; ears  true adds small ears in a slightly darker shade.
+//            Mauricio himself never passes it, so he keeps his white head.
+//  MAU.withSkin(tone, fn) runs fn with that skin tone (heads + hands), then restores white.
 // =====================================================================
 (function(){
 const OL = '#17120F';
@@ -76,6 +80,18 @@ function laughing(p){ return !!(EXPR[p.expr] || {}).laughing; }
 function ln(c, pts, w, col){ c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.lineWidth=w; c.strokeStyle=col; c.lineCap='round'; c.lineJoin='round'; c.stroke(); }
 function limb(c, pts, w, col, ow=12){ ln(c, pts, w+ow, OL); ln(c, pts, w, col); }
 function circ(c, x, y, r){ c.beginPath(); c.arc(x, y, r, 0, TAU); }
+// ---------------------------------------------------------------- skin tones (for guest characters)
+const hexMix = (a, b, k) => { const ch = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = ch(a), B = ch(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v)*k).toString(16).padStart(2, '0')).join(''); };
+// one base colour -> {skin, shade (cel shade, ears, neck), cheek (blush)}
+function skinTone(hex){ if (!hex || typeof hex === 'object') return hex;
+  return {skin:hex, shade:hexMix(hex, '#6E3820', .2), ear:hexMix(hex, '#6E3820', .12), cheek:hexMix(hex, '#E0455A', .5)}; }
+function withSkin(tone, fn){
+  const T = skinTone(tone); if (!T) return fn();
+  const keep = [M.skin, M.shade, M.cheek];
+  M.skin = T.skin; M.shade = T.shade; M.cheek = T.cheek;
+  try { return fn(); } finally { [M.skin, M.shade, M.cheek] = keep; }
+}
 function star(c, x, y, r1, r2, n=5, rot=-Math.PI/2){ c.beginPath(); for (let i=0;i<n*2;i++){ const r=i%2?r2:r1, a=rot+i*Math.PI/n; i?c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r):c.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);} c.closePath(); }
 function heart(c, x, y, s){ c.beginPath(); c.moveTo(x, y+s*.9); c.bezierCurveTo(x-s*1.4, y, x-s*.9, y-s*1.1, x, y-s*.35); c.bezierCurveTo(x+s*.9, y-s*1.1, x+s*1.4, y, x, y+s*.9); c.closePath(); }
 
@@ -127,6 +143,7 @@ function hairPath(c){
 }
 
 function mauHead(c, p = {}){
+  if (p.skin && !p._skinned) return withSkin(p.skin, () => mauHead(c, Object.assign({}, p, {_skinned:true})));
   const E = EXPR[p.expr] || EXPR.neutral;
   const t = p.t || 0;
   const R = 100;
@@ -135,6 +152,8 @@ function mauHead(c, p = {}){
   // guest characters (CAST.ball) reuse this face: p.hairBack(c,t) draws behind the skull,
   // p.hair = 'none' | function(c,t) replaces Mauricio's hair, p.over(c,t) draws on top (glasses, mustache)
   if (p.hairBack){ c.save(); p.hairBack(c, t); c.restore(); }
+  if (p.ears){ const T = skinTone(p.skin); for (const sx of [-1, 1]){ c.beginPath(); c.ellipse(sx*97, 6, 15, 21, sx*.12, 0, TAU); c.fillStyle = (T && T.ear) || M.shade; c.fill(); c.lineWidth = 6; c.strokeStyle = OL; c.stroke();
+    c.beginPath(); c.arc(sx*99, 6, 8, sx < 0 ? Math.PI*.6 : -Math.PI*.4, sx < 0 ? Math.PI*1.4 : Math.PI*.4); c.lineWidth = 4; c.strokeStyle = M.shade === '#E2E6EE' ? '#C9CED8' : hexMix(M.shade, '#3A1C10', .3); c.stroke(); } }
   // skull + cel shade
   c.fillStyle = M.skin; c.strokeStyle = OL; c.lineWidth = 7;
   circ(c, 0, 0, R); c.fill();
@@ -448,5 +467,5 @@ function mauFull(c, x, y, s, p = {}){
   c.restore();
 }
 
-window.MAU = {OL, M, EXPR, GEST, ARMP, POSES, ARMS, mauHead, mauBust, mauFull, hand, mixPose, mixArm, poseOf, star, heart, limb, ln, circ};
+window.MAU = {OL, M, skinTone, withSkin, EXPR, GEST, ARMP, POSES, ARMS, mauHead, mauBust, mauFull, hand, mixPose, mixArm, poseOf, star, heart, limb, ln, circ};
 })();

@@ -8,6 +8,8 @@
 //    BE.eyeOver      coloured irises for any CAST.ball guest (species.over) and the baby
 //    BE.baby         the swaddled baby girl (pink star blanket, hair curl, huge eyes)
 //    species         toddler (the same girl at one), dad, mom, cave people, scientists
+//    BE.TONES/BE.SKIN realistic skin tones: every guest keeps one fixed tone in every shot
+//                    (Mauricio keeps his own white head from mauricio.js)
 //    Mauricio gear   head mirror, stethoscope, lab coat (bust), red phone, fur headband
 //    props           crib, mobile, balloons, cake, photo frame, eye cross-section, iris
 //                    slice, melanin granules, melanocyte, light beams, DNA with a switch,
@@ -53,7 +55,7 @@ BE.eyeOver = function(cc, p, k, glowA = 0){
 // ================================================================= THE HERO EYE (extreme close-ups)
 // (x, y) = iris centre, r = iris radius. o: k (0 blue .. 1 brown), look [x,y], lid 0..1 (closed), pupil (0..1 size),
 //   sky 0..1 (clouds drifting inside the iris), glow 0..1, lashes (default true), mel 0..1 (extra brown flecks),
-//   C {b,l,d,ring} to override the iris colours (e.g. green, for the thumbnail), glowCol 'r,g,b'
+//   C {b,l,d,ring} to override the iris colours (e.g. green, for the thumbnail), glowCol 'r,g,b', lidCol (skin of the lid)
 BE.bigEye = function(c, x, y, r, t, o = {}){
   const k = o.k ?? 0, C = o.C || BE.irisCol(k), look = o.look || [0, 0];
   const ew = r*2.75, eh = r*1.55, lid = clamp(o.lid || 0);
@@ -98,7 +100,7 @@ BE.bigEye = function(c, x, y, r, t, o = {}){
   // lid shadow
   c.fillStyle = grad(c, 0, -eh*.7, 0, -eh*.2, [[0, 'rgba(60,70,100,.35)'], [1, 'rgba(60,70,100,0)']]); c.fillRect(-ew, -eh, ew*2, eh);
   // closing lid
-  if (lid > 0){ const ly = lerp(-eh*.8, eh*.55, lid); c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(-ew, -eh*2); c.lineTo(ew, -eh*2); c.lineTo(ew, ly - eh*.1); c.quadraticCurveTo(0, ly + eh*.25, -ew, ly - eh*.1); c.closePath(); c.fill();
+  if (lid > 0){ const ly = lerp(-eh*.8, eh*.55, lid); c.fillStyle = o.lidCol || MAU.skinTone(BE.SKIN.girl).skin; c.beginPath(); c.moveTo(-ew, -eh*2); c.lineTo(ew, -eh*2); c.lineTo(ew, ly - eh*.1); c.quadraticCurveTo(0, ly + eh*.25, -ew, ly - eh*.1); c.closePath(); c.fill();
     c.beginPath(); c.moveTo(-ew/2, ly - eh*.05); c.quadraticCurveTo(0, ly + eh*.22, ew/2, ly - eh*.05); c.lineWidth = r*.09; c.strokeStyle = OL; c.stroke(); }
   c.restore();
   // outline: upper lid thick, lower thin
@@ -116,6 +118,22 @@ BE.bigEye = function(c, x, y, r, t, o = {}){
 };
 function SET_cloud(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s*100, s*100); c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); for (const [dx, dy, rr] of [[0, 0, 60], [64, -30, 74], [146, -6, 62], [80, 20, 64], [-50, 18, 44]]){ c.moveTo(dx + rr, dy); c.arc(dx, dy, rr, 0, TAU); } c.fill(); c.restore(); }
 
+// ================================================================= SKIN TONES (user's request: realistic, varied faces)
+// light -> dark brown. Each character has ONE tone, used in every shot (heads, hands, arms, neck).
+BE.TONES = ['#F6D7C3', '#EBC1A0', '#D9A27A', '#B97A57', '#8D5A3B', '#5E3A26'];
+BE.SKIN = {
+  girl:'#EEC8AA',          // the baby / the same girl at one (between mom and dad)
+  dad:'#E3B48F', mom:'#F6D7C3', nurse:'#8D5A3B', sci1:'#D9A27A', sci2:'#5E3A26',
+  cave1:'#8D5A3B', cave2:'#B97A57', cave3:'#A06A48', cave4:'#6E4630', caveKid:'#9A6444', caveMom:'#B07450',
+  caveBaby:'#B98060',      // the first blue-eyed baby (caveMom's daughter)
+  swapBaby:'#B97A57',      // the "other" baby in dad's nightmare
+  poster:'#D9A27A',        // the baby on the maternity-room poster
+};
+// a skin-coloured backdrop for extreme close-ups of a face (soft light from the top left, a little shade at the edges)
+BE.skinFill = function(c, hex){ const T = MAU.skinTone(hex || BE.SKIN.girl), g = c.createRadialGradient(W*.4, H*.38, 80, W*.5, H*.5, H*.75);
+  g.addColorStop(0, mix(T.skin, '#FFFFFF', .12)); g.addColorStop(.55, T.skin); g.addColorStop(1, T.shade); c.fillStyle = g; c.fillRect(0, 0, W, H); };
+BE.toneOf = i => BE.TONES[((i % BE.TONES.length) + BE.TONES.length) % BE.TONES.length];
+
 // ================================================================= THE BABY (swaddled). (x, y) = bottom of the bundle. s = 1 -> ~520 px tall
 // o: expr, eye k, glow, look, blink, talk, cry, rot, kick (wiggle)
 BE.baby = function(c, x, y, s, t, o = {}){
@@ -131,11 +149,12 @@ BE.baby = function(c, x, y, s, t, o = {}){
   // fold across the chest + tiny fists peeking out
   c.beginPath(); c.moveTo(-138, -200); c.quadraticCurveTo(0, -150, 132, -236); c.quadraticCurveTo(80, -180, 40, -160); c.quadraticCurveTo(-60, -140, -138, -200); c.closePath(); fillOL(c, shade(blanket, 1.08), 6);
   const fk = Math.sin(t*5)*4;
-  dot(c, -46, -196 + fk, 22, '#FFFFFF', 6); dot(c, 46, -200 - fk, 22, '#FFFFFF', 6);
+  const tone = MAU.skinTone(o.skin || BE.SKIN.girl);
+  dot(c, -46, -196 + fk, 22, tone.skin, 6); dot(c, 46, -200 - fk, 22, tone.skin, 6);
   // head
   c.save(); c.translate(0, -330); c.scale(.92, .92); c.rotate(Math.sin(t*1.7)*.04);
   const ex = o.expr || 'neutral';
-  MAU.mauHead(c, {t, expr:ex, talk:o.talk || 0, blink:o.blink, look:o.look,
+  MAU.mauHead(c, {t, expr:ex, talk:o.talk || 0, blink:o.blink, look:o.look, skin:tone, ears:true,
     hair:(cc) => { // a single soft curl on top
       cc.beginPath(); cc.moveTo(-14, -96); cc.bezierCurveTo(-30, -140, 30, -150, 26, -118); cc.bezierCurveTo(22, -100, 0, -104, 4, -118); cc.lineWidth = 9; cc.strokeStyle = OL; cc.stroke(); cc.lineWidth = 4; cc.strokeStyle = o.hairCol || '#C98A3A'; cc.stroke(); },
     over:(cc) => { BE.eyeOver(cc, {expr:ex, blink:o.blink, look:o.look}, o.k ?? 0, o.glow || 0);
@@ -146,20 +165,20 @@ BE.baby = function(c, x, y, s, t, o = {}){
 };
 
 // ================================================================= SPECIES (CAST.ball guests with coloured eyes). Pass p.eyeK (0 blue..1 brown) and p.eyeGlow.
-const sp = (base, k0) => Object.assign({}, base, {over:(cc, t, p) => { BE.eyeOver(cc, p, p.eyeK ?? k0, p.eyeGlow || 0); if (p.extra) p.extra(cc, t); }});
+const sp = (base, k0, tone) => Object.assign({}, base, {skinTone:tone, over:(cc, t, p) => { BE.eyeOver(cc, p, p.eyeK ?? k0, p.eyeGlow || 0); if (p.extra) p.extra(cc, t); }});
 BE.SP = {
-  toddler: sp({kid:true, outfit:'tshirt', top:'#FF8FB1', pants:'#845EF7', hair:'ponytail', hairCol:'#B9763A', ribbon:'#FFD43B', lashes:true, print:'star', print2:'#FFFFFF'}, BROWN),
-  dad:     sp({outfit:'tshirt', top:'#3A86FF', pants:'#2B3A55', hair:'side', hairCol:'#8A5A2E', mustache:false}, BLUE),
-  mom:     sp({outfit:'tshirt', top:'#E64980', pants:'#5C3D2E', hair:'long', hairCol:'#C98A3A', lashes:true, print:'stripe', print2:'#FFD43B'}, BLUE),
-  nurse:   sp(Object.assign({}, CAST.GUESTS.nurse), BROWN),
-  sci1:    sp(Object.assign({}, CAST.GUESTS.scientist), BLUE),
-  sci2:    sp(Object.assign({}, CAST.GUESTS.doctor), BROWN),
-  cave1:   sp({outfit:'kurta', top:'#A86B3C', trim:'#6E4321', pants:'#8C5A3C', sandals:true, hair:'curly', hairCol:'#2B1D14', beard:true}, BROWN),
-  cave2:   sp({outfit:'kameez', top:'#C08552', trim:'#7A4A22', trim2:'#F2E2C4', pants:'#A0703C', sandals:true, hair:'long', hairCol:'#3A2414', lashes:true}, BROWN),
-  cave3:   sp({outfit:'kurta', top:'#8C5A3C', trim:'#5A3820', pants:'#7A4A2A', sandals:true, hair:'tufts', hairCol:'#4A3426'}, BROWN),
-  cave4:   sp({outfit:'kameez', top:'#B5835A', trim:'#6E4321', trim2:'#E8D3A8', pants:'#8C5A3C', sandals:true, hair:'bun', hairCol:'#2A1A12', ribbon:'#D9A441', lashes:true}, BROWN),
-  caveKid: sp({kid:true, outfit:'kurta', top:'#C9A06B', trim:'#7A4A22', pants:'#A0703C', sandals:true, hair:'curly', hairCol:'#2B1D14'}, BROWN),
-  caveMom: sp({outfit:'kameez', top:'#D29A62', trim:'#7A4A22', trim2:'#F2E2C4', pants:'#A0703C', sandals:true, hair:'braid', hairCol:'#3A2414', ribbon:'#E8590C', lashes:true}, BROWN),
+  toddler: sp({kid:true, outfit:'tshirt', top:'#FF8FB1', pants:'#845EF7', hair:'ponytail', hairCol:'#B9763A', ribbon:'#FFD43B', lashes:true, print:'star', print2:'#FFFFFF'}, BROWN, BE.SKIN.girl),
+  dad:     sp({outfit:'tshirt', top:'#3A86FF', pants:'#2B3A55', hair:'side', hairCol:'#8A5A2E', mustache:false}, BLUE, BE.SKIN.dad),
+  mom:     sp({outfit:'tshirt', top:'#E64980', pants:'#5C3D2E', hair:'long', hairCol:'#C98A3A', lashes:true, print:'stripe', print2:'#FFD43B'}, BLUE, BE.SKIN.mom),
+  nurse:   sp(Object.assign({}, CAST.GUESTS.nurse), BROWN, BE.SKIN.nurse),
+  sci1:    sp(Object.assign({}, CAST.GUESTS.scientist), BLUE, BE.SKIN.sci1),
+  sci2:    sp(Object.assign({}, CAST.GUESTS.doctor), BROWN, BE.SKIN.sci2),
+  cave1:   sp({outfit:'kurta', top:'#A86B3C', trim:'#6E4321', pants:'#8C5A3C', sandals:true, hair:'curly', hairCol:'#2B1D14', beard:true}, BROWN, BE.SKIN.cave1),
+  cave2:   sp({outfit:'kameez', top:'#C08552', trim:'#7A4A22', trim2:'#F2E2C4', pants:'#A0703C', sandals:true, hair:'long', hairCol:'#3A2414', lashes:true}, BROWN, BE.SKIN.cave2),
+  cave3:   sp({outfit:'kurta', top:'#8C5A3C', trim:'#5A3820', pants:'#7A4A2A', sandals:true, hair:'tufts', hairCol:'#4A3426'}, BROWN, BE.SKIN.cave3),
+  cave4:   sp({outfit:'kameez', top:'#B5835A', trim:'#6E4321', trim2:'#E8D3A8', pants:'#8C5A3C', sandals:true, hair:'bun', hairCol:'#2A1A12', ribbon:'#D9A441', lashes:true}, BROWN, BE.SKIN.cave4),
+  caveKid: sp({kid:true, outfit:'kurta', top:'#C9A06B', trim:'#7A4A22', pants:'#A0703C', sandals:true, hair:'curly', hairCol:'#2B1D14'}, BROWN, BE.SKIN.caveKid),
+  caveMom: sp({outfit:'kameez', top:'#D29A62', trim:'#7A4A22', trim2:'#F2E2C4', pants:'#A0703C', sandals:true, hair:'braid', hairCol:'#3A2414', ribbon:'#E8590C', lashes:true}, BROWN, BE.SKIN.caveMom),
 };
 
 // ================================================================= MAURICIO'S GEAR (head space unless noted)
@@ -389,12 +408,13 @@ BE.miniHead = function(c, x, y, s, t, o = {}){
   const Hh = (CAST.HAIR[S0.hair] || CAST.HAIR.side)(S0);
   const ex = o.expr || 'neutral';
   c.save(); c.translate(x, y); c.scale(s, s); c.rotate(o.tilt || Math.sin(t*2 + x*.01)*.05);
-  MAU.mauHead(c, {t, expr:ex, blink:o.blink, look:o.look, hairBack:Hh.back, hair:(cc, tt) => { if (Hh.front) Hh.front(cc, tt); },
+  MAU.mauHead(c, {t, expr:ex, blink:o.blink, look:o.look, skin:o.skin || BE.SKIN.girl, ears:true, hairBack:Hh.back, hair:(cc, tt) => { if (Hh.front) Hh.front(cc, tt); },
     over:(cc) => { if (o.lashes) CAST.lashes(cc, ex, o.blink); BE.eyeOver(cc, {expr:ex, blink:o.blink, look:o.look}, o.k ?? 0, o.glow || 0); if (o.over) o.over(cc, t); }});
   c.restore();
 };
 BE.HAIRS = [['side', '#8A5A2E', 0], ['long', '#E0B060', 1], ['curly', '#6B3A1E', 0], ['bob', '#C98A3A', 1], ['ponytail', '#F2C66D', 1], ['tufts', '#B9B4AA', 0], ['kid', '#3A2414', 0], ['bun', '#8A4B22', 1], ['braid', '#D9A441', 1], ['cap', '#5A3A22', 0]];
-BE.face = function(c, x, y, s, t, i, o = {}){ const [h, col, l] = BE.HAIRS[i % BE.HAIRS.length]; BE.miniHead(c, x, y, s, t, Object.assign({hair:h, hairCol:col, lashes:!!l, expr:['neutral', 'wow', 'talk'][i % 3]}, o)); };
+// face i always gets the same hair and the same skin tone (tones cycle at a different rate from the hair)
+BE.face = function(c, x, y, s, t, i, o = {}){ const [h, col, l] = BE.HAIRS[i % BE.HAIRS.length]; BE.miniHead(c, x, y, s, t, Object.assign({hair:h, hairCol:col, lashes:!!l, expr:['neutral', 'wow', 'talk'][i % 3], skin:BE.toneOf(i*5 + (i >> 2))}, o)); };
 // party hat (head space)
 BE.partyHat = (cc, t) => { cc.save(); cc.translate(30, -96); cc.rotate(.25); poly(cc, [[-50, 0], [50, 0], [0, -130]], '#4DABF7', 6); cc.fillStyle = '#FFD43B'; for (const [dx, dy] of [[-16, -30], [14, -64], [-4, -96]]){ cc.beginPath(); cc.arc(dx, dy, 9, 0, TAU); cc.fill(); } dot(cc, 0, -134, 18, '#FF6B6B', 5); cc.restore(); };
 // diving mask (head space)

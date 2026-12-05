@@ -54,7 +54,7 @@ S.hook = function(c, lt, s, X, u){
   else {
     // macro: her eye fills the frame
     const mk = easeOut(prog(u, .6, 1.3));
-    fillAll(c, '#FFFFFF'); glow(c, 120, 1500, 520, 'rgba(255,150,170,.35)'); glow(c, 980, 1560, 480, 'rgba(255,150,170,.3)');
+    BE.skinFill(c, BE.SKIN.girl); glow(c, 120, 1500, 520, 'rgba(235,110,120,.3)'); glow(c, 980, 1560, 480, 'rgba(235,110,120,.26)');
     c.save(); c.translate(540, 960); c.rotate(lerp(-.08, .02, mk)); c.translate(-540, -960);
     BE.bigEye(c, 540, 960, lerp(150, 520, mk), X.t, {k:0, glow:.9, pupil:lerp(.6, .35, mk), look:[0, 0]});
     c.restore();
@@ -81,9 +81,9 @@ T('be_doc', (c, lt, s, X) => {
 // ================================================================= 3 — "like two tiny pieces of sky." (both eyes, clouds drifting inside the irises)
 T('be_sky', (c, lt, s, X) => {
   const gt = s.s + lt, k = ease(prog(lt, 0, s.d));
-  fillAll(c, '#FFFFFF');
+  BE.skinFill(c, BE.SKIN.girl);
   c.save(); c.translate(540, 960); c.scale(lerp(1.0, 1.14, k), lerp(1.0, 1.14, k)); c.rotate(lerp(.03, -.02, k)); c.translate(-540 + lerp(30, -30, k), -960);
-  glow(c, 170, 1280, 360, 'rgba(255,140,165,.45)'); glow(c, 910, 1280, 360, 'rgba(255,140,165,.45)');
+  glow(c, 170, 1280, 360, 'rgba(235,110,120,.36)'); glow(c, 910, 1280, 360, 'rgba(235,110,120,.36)');
   // brows + nose + smile
   line(c, [[140, 610], [260, 570], [380, 600]], 14, 'rgba(201,138,58,.8)'); line(c, [[700, 600], [820, 570], [940, 610]], 14, 'rgba(201,138,58,.8)');
   c.beginPath(); c.moveTo(510, 1180); c.quadraticCurveTo(540, 1210, 570, 1180); c.lineWidth = 12; c.strokeStyle = OL; c.stroke();
@@ -186,7 +186,7 @@ T('be_swap', (c, lt, s, X) => {
     P.crib(c, 260, 1660, .85, X.t, {tag:'A'}); P.crib(c, 820, 1660, .85, X.t, {tag:'B'});
     const ax = lerp(260, 820, sw), bx = lerp(820, 260, sw), ay = 1560 - Math.sin(sw*Math.PI)*260, by = 1560 - Math.sin(sw*Math.PI)*120;
     BE.baby(c, ax, ay, .78, X.t, {expr:'wow', k:0, blanket:'#FFB3C7'});
-    BE.baby(c, bx, by, .78, X.t + 1, {expr:'wow', k:1, blanket:'#A5D8FF'});
+    BE.baby(c, bx, by, .78, X.t + 1, {expr:'wow', k:1, blanket:'#A5D8FF', skin:BE.SKIN.swapBaby});
     if (sw > 0 && sw < 1){ P.motion(c, ax - 120, ay - 200, 0, 3, 160); P.motion(c, bx + 120, by - 200, Math.PI, 3, 160); }
     FX.arrow(c, [[300, 1080], [540, 900], [780, 1080]], prog(gt, 8.8, 9.1), {color:'#E03131'});
     FX.arrow(c, [[780, 1240], [540, 1380], [300, 1240]], prog(gt, 8.9, 9.2), {color:'#E03131'});
@@ -229,7 +229,7 @@ T('be_exam', (c, lt, s, X) => {
   // the magnifying glass over her eye: her brown iris, huge, full of melanin
   const LX = 410, LY = 1540, LR = 175;
   c.save(); line(c, [[LX + 120, LY - 130], [LX + 300, LY - 330]], 44, OL); line(c, [[LX + 120, LY - 130], [LX + 300, LY - 330]], 28, '#C68B4E');
-  c.beginPath(); c.arc(LX, LY, LR, 0, TAU); c.save(); c.clip(); fillAll(c, '#FFFFFF'); BE.bigEye(c, LX, LY + 10, 110, X.t, {k:1, mel:.9, look:[.2, 0]}); c.restore();
+  c.beginPath(); c.arc(LX, LY, LR, 0, TAU); c.save(); c.clip(); BE.skinFill(c, BE.SKIN.girl); BE.bigEye(c, LX, LY + 10, 110, X.t, {k:1, mel:.9, look:[.2, 0]}); c.restore();
   c.lineWidth = 26; c.strokeStyle = OL; c.stroke(); c.lineWidth = 14; c.strokeStyle = '#ADB5BD'; c.stroke();
   c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(LX - 80, LY - 90, 50, 22, -.7, 0, TAU); c.fill(); c.restore();
   P.tag(c, 'MELANIN', 400, 1150, pop(gt, 11.98, .25), {t:X.t, color:'#8C5A3C', size:80, to:[LX, LY - 60]});
@@ -258,7 +258,7 @@ T('be_babies', (c, lt, s, X) => {
     const bl = ['#FFB3C7', '#A5D8FF', '#FFE066', '#B2F2BB', '#D0BFFF'];
     for (let i = 0; i < 5; i++){ const x = -300 + i*400;
       P.crib(c, x, 1660, .7, X.t);
-      BE.baby(c, x, 1578, .74, X.t + i*.7, {expr:i % 2 ? 'wow' : 'neutral', k:.05 + (i % 3)*.06, blanket:bl[i], look:[Math.sin(X.t + i)*.4, 0]});
+      BE.baby(c, x, 1578, .74, X.t + i*.7, {expr:i % 2 ? 'wow' : 'neutral', k:.05 + (i % 3)*.06, blanket:bl[i], look:[Math.sin(X.t + i)*.4, 0], skin:BE.TONES[[1, 4, 0, 5, 2][i]]});
       // little melanin jar above each crib
       c.save(); c.translate(x, 960 + Math.sin(X.t*2 + i)*8); box(c, -54, -70, 108, 140, 'rgba(255,255,255,.75)', 6, 14); box(c, -60, -86, 120, 22, '#ADB5BD', 5, 6);
       c.fillStyle = '#A8682E'; c.fillRect(-48, 52, 96, 12); P.granule(c, -10, 44, 10, X.t, i); c.restore(); }

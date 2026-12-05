@@ -65,7 +65,7 @@ SET.hospital = function(c, t, cam, o = {}){
     box(c, -60, 222, 1200, 24, '#C68B4E', 7, 10);
     // wall clock + stork picture
     dot(c, -330, 420, 90, '#FFFFFF', 8); line(c, [[-330, 420], [-330 + Math.sin(t*.5)*60, 420 - Math.cos(t*.5)*60]], 7); line(c, [[-330, 420], [-330 + Math.sin(t*6)*74, 420 - Math.cos(t*6)*74]], 4, '#E03131');
-    box(c, 1250, 360, 260, 300, '#FFF4D6', 8, 10); c.save(); c.translate(1380, 520); c.rotate(Math.sin(t*1.5)*.05); BE.baby(c, 0, 80, .32, t, {expr:'happy', blanket:'#A5D8FF'}); c.restore();
+    box(c, 1250, 360, 260, 300, '#FFF4D6', 8, 10); c.save(); c.translate(1380, 520); c.rotate(Math.sin(t*1.5)*.05); BE.baby(c, 0, 80, .32, t, {expr:'happy', blanket:'#A5D8FF', skin:BE.SKIN.poster}); c.restore();
   });
   // midground: garland, balloons, door with nurse walking past, monitor
   L(c, cam, .55, c => {
