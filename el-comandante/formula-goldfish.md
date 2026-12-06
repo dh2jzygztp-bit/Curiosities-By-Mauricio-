@@ -76,7 +76,7 @@ Vistas: *Goldfish* tiene 33K. Del resto solo sabemos que están entre 900 y 1,50
 
 ### 3.1 Elegir el tema (lo más importante)
 
-Un tema solo pasa si cumple **las 4**. Las dos primeras y la 3 son las que llevaron a *Blue Eyes* a 5K; la 2 y la 4 son las que llevaron a *Goldfish* a 33K:
+Un tema solo pasa si cumple **las 4**. La 1 y la 3 llevaron a *Blue Eyes* a 5K; sumar la 2 y la 4 llevó a *Goldfish* a 33K:
 
 1. **Cotidiano:** el espectador lo hizo, lo tiene en casa o lo ve cada semana (una mascota, comida, el baño, su cuerpo, un objeto de la casa).
 2. **Acción pequeña → consecuencia enorme:** algo inocente desata algo gigante, peligroso o absurdo.
