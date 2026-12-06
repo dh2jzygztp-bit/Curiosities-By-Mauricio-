@@ -1,6 +1,6 @@
 # La fórmula Goldfish: por qué le fue 20 veces mejor y cómo repetirlo
 
-*Goldfish* (*Why Do Goldfish Get HUGE in Lakes?*) llegó a **33K vistas** en YouTube. Los demás videos del canal se quedaron entre **900 y 1,500**. Este documento compara *Goldfish* con cada uno de los demás y saca las reglas para los próximos videos.
+*Goldfish* (*Why Do Goldfish Get HUGE in Lakes?*) llegó a **33K vistas** en YouTube. El segundo mejor es *Blue Eyes*, con **5K**. Los demás videos del canal se quedaron entre **900 y 1,500**. Este documento compara *Goldfish* con cada uno de los demás y saca las reglas para los próximos videos.
 
 **De dónde salen los datos:** guiones, títulos, descripciones, miniaturas y los primeros 3 s de cada video del repo, más la duración y los cortes medidos con ffmpeg (diciembre de 2026). No tenemos la retención de YouTube Studio de cada video. Con **un solo éxito** todo esto son hipótesis fuertes, no leyes: hay que confirmarlas con los próximos videos (ver la sección 5).
 
@@ -25,6 +25,23 @@
 
 **En una frase:** *Goldfish* es **algo cotidiano que todos han hecho o visto, con una consecuencia enorme que nadie esperaba, mostrada como un antes y después visual**. Los otros videos son buenas historias, pero **lejanas**: el espectador tiene que interesarse por un tema antes de quedarse a verlo.
 
+### 1.1 Lo que confirma *Blue Eyes* (5K)
+
+*Blue Eyes* y *Hummingbird* se hicieron después de *Goldfish*, con **la misma forma**: unos 50 s, fotograma 0 con acción, zoom, bucle, Mauricio dentro de la historia, la misma voz, sin muertes y una miniatura saturada. Aun así *Blue Eyes* sacó 5 veces más que *Hummingbird*. La diferencia está en el tema:
+
+| | *Goldfish* (33K) | *Blue Eyes* (5K) | *Hummingbird* (~1K) |
+|---|---|---|---|
+| ¿Le pasa al espectador? | **Sí:** tuvo un pez o conoce a alguien que lo soltó | **Sí:** todos tienen ojos, y se pregunta "¿y los míos?" | **No:** casi nadie ve un colibrí dormido |
+| ¿Rompe algo que todos creen? | **Sí:** "los peces dorados son chiquitos" | **Sí:** "los ojos azules son azules" | A medias: nadie tenía una idea sobre eso |
+| ¿Consecuencia enorme y visible? | **Sí:** chiquito → monstruo, y plaga | **No:** el giro es una explicación de física de la luz | A medias: frío → vivo |
+| ¿Da para comentar? | **Sí:** "¿soltarías tu pez?" | **Sí:** "¿de qué color son TUS ojos?" | Poco |
+
+**Conclusiones:**
+1. **La forma sola no basta.** *Hummingbird* tenía todo lo de *Goldfish* menos el tema, y se quedó en ~1K.
+2. **El tema tiene que tratar del espectador** (su cuerpo, su casa, su mascota, lo que hace) **y romper algo que todos creen.** Con eso solo ya se multiplica por 5 (*Blue Eyes*).
+3. **La consecuencia enorme y visible** (pequeño → gigante) es lo que separa 5K de 33K. *Blue Eyes* no la tiene; *Goldfish* sí.
+4. **Que el espectador pueda contestar sobre sí mismo** ("¿de qué color son TUS ojos?") ayuda a los comentarios. Pon esa pregunta en el guion y en el comentario fijado.
+
 ---
 
 ## 2. Comparación uno por uno
@@ -45,13 +62,13 @@ Vistas: *Goldfish* tiene 33K. Del resto solo sabemos que están entre 900 y 1,50
 | **No Pain** | Un niño que no sentía dolor | "What would YOUR life be like if you couldn't feel pain?" | 70 s | Buen gancho con "you", pero el niño muere, es largo y cambia de set cada 1.7 s (cansa). Mauricio con la mano en la cara al inicio, sin acción. |
 | **Yamaguchi** | Sobrevivió a dos bombas atómicas | "What would YOU do if you survived an atomic bomb…" | 71 s | Guerra y bombas. Largo. Además, en este render todos los efectos suenan juntos al inicio (ruido en el segundo 1). |
 | **Laika** | La perra que mandaron al espacio | "He launched a dog into space, with no way back?" | 65 s | Gancho fuerte, pero es triste (la perra muere): la gente lo evita o lo pasa. |
-| **Hummingbird** | El colibrí casi muere cada noche | "She was hanging upside down from my feeder." | 49 s | Copia la estructura de *Goldfish*, pero al colibrí casi nadie lo ve en persona. Falta el "yo hice esto": no hay acción del espectador ni consecuencia que cause él. |
-| **Blue Eyes** | Los ojos azules no tienen azul | "She was born with bright blue eyes." | 50 s | Cotidiano (todos tienen ojos), pero sin consecuencia enorme: el giro es una explicación de física, no un cambio visual impactante. |
+| **Hummingbird** (~1K) | El colibrí casi muere cada noche | "She was hanging upside down from my feeder." | 49 s | Copia la estructura de *Goldfish*, pero al colibrí casi nadie lo ve en persona. Falta el "yo hice esto": no hay acción del espectador ni consecuencia que cause él. |
+| **Blue Eyes** (**5K**, el segundo mejor) | Los ojos azules no tienen azul | "She was born with bright blue eyes." | 50 s | **Le funcionó:** trata del espectador (sus ojos), rompe algo que todos creen y da para comentar ("¿y los tuyos?"). **Le faltó:** una consecuencia enorme y visible; el giro es una explicación de física, no un cambio que impacte. |
 | **Orca vs Shark** | Una orca caza a un tiburón blanco (1997) | "12 feet of teeth…" | 50 s | Visualmente fuerte, pero es "animal contra animal", un tema muy explotado, y no hay nada que el espectador haya hecho. |
 
-**El patrón:** los videos que copiaron **la forma** de *Goldfish* (*Hummingbird*, *Blue Eyes*: duración, bucle, primera frase con "She…") no copiaron **la idea de fondo**: *el espectador hizo, o podría hacer mañana, la acción pequeña que causa algo enorme*. Eso parece ser lo que importa.
+**El patrón:** los dos únicos videos por encima de 1.5K (*Goldfish* y *Blue Eyes*) tratan **de algo que el espectador tiene o hace**, y rompen una creencia que todos tienen. *Hummingbird* copió la forma de *Goldfish* sin eso, y se quedó en ~1K. El salto de 5K a 33K lo da **la acción pequeña con una consecuencia enorme y visible**.
 
-> **Ojo:** si *Hummingbird*, *Blue Eyes* u *Orca* se subieron hace pocos días, todavía pueden crecer: los Shorts a veces despegan al 2.º o 3.er día. Revisa su fecha antes de sacar conclusiones de ellos.
+> **Ojo:** si *Hummingbird* u *Orca* se subieron hace pocos días, todavía pueden crecer: los Shorts a veces despegan al 2.º o 3.er día. Revisa su fecha antes de sacar conclusiones de ellos.
 
 ---
 
@@ -59,7 +76,7 @@ Vistas: *Goldfish* tiene 33K. Del resto solo sabemos que están entre 900 y 1,50
 
 ### 3.1 Elegir el tema (lo más importante)
 
-Un tema solo pasa si cumple **las 4**:
+Un tema solo pasa si cumple **las 4**. Las dos primeras y la 3 son las que llevaron a *Blue Eyes* a 5K; la 2 y la 4 son las que llevaron a *Goldfish* a 33K:
 
 1. **Cotidiano:** el espectador lo hizo, lo tiene en casa o lo ve cada semana (una mascota, comida, el baño, su cuerpo, un objeto de la casa).
 2. **Acción pequeña → consecuencia enorme:** algo inocente desata algo gigante, peligroso o absurdo.
@@ -146,4 +163,5 @@ Con un solo éxito no podemos saber qué factor pesó más. Para aprender rápid
 
 1. **Anota de cada video** en YouTube Studio: vistas a las 48 h y a los 7 días, **"Viewed vs. swiped away"** (el % que se queda) y el **% medio visto**. Si *Goldfish* tiene un "viewed" mucho más alto, el gancho y el tema son la clave. Si es parecido, fue la miniatura o el título.
 2. **Los próximos 3 videos** siguen la fórmula completa (sección 3), con temas de la tabla 3.2.
-3. **Uno de control:** un tema histórico lejano con todo lo demás igual (duración, ritmo, bucle). Si se queda en ~1K y los otros suben, el tema es la clave.
+3. **Ya hay una pista:** *Hummingbird* tenía la forma completa sin un tema del espectador y se quedó en ~1K, mientras que *Blue Eyes*, con tema del espectador, llegó a 5K. Es una señal fuerte de que el tema es la clave.
+4. **Uno de control:** un tema histórico lejano con todo lo demás igual (duración, ritmo, bucle). Si se queda en ~1K y los otros suben, el tema es la clave.
