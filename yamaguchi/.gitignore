@@ -1,0 +1,5 @@
+# Render by-products: the no-music copy, the event log and thumbnail stills.
+# Only out/yamaguchi_with_music.mp4 is kept in git.
+out/yamaguchi.mp4
+out/yamaguchi_events.json
+out/thumb/

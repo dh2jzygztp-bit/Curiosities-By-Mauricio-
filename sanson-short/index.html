@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Samson Short</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton.ttf)}
+@font-face{font-family:'Playfair';src:url(fonts/PlayfairBlack.ttf);font-weight:900}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+canvas{display:block;width:1080px;height:1920px}
+body.preview canvas{width:auto;height:100vh;margin:0 auto}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="toon.js"></script>
+<script src="engine.js"></script>
+<script src="voice_env.js"></script>
+<script src="timing.js"></script>
+<script>
+'use strict';
+// ============================================================
+//  "Samson and the Philistines" — 2D characters in a 3D world (Curiosities By Mauricio)
+//  Deterministic: window.renderAt(seconds). Timings come from the narration's word timestamps.
+// ============================================================
+const OLD_TOTAL = 72.1, TOTAL = window.TIMING.total;
+// time warp: animation is authored on the original phrase timeline; map the narration's real time onto it
+const KNOTS = (()=>{ const k=[[0,0]]; window.TIMING.caps.forEach((c,i)=>{ const o=window.TIMING.old[i]; k.push([c[0],o[0]],[c[1],o[1]]); }); k.push([TOTAL,OLD_TOTAL]); return k; })();
+function oldT(t){ for(let i=0;i<KNOTS.length-1;i++){ const [a0,b0]=KNOTS[i],[a1,b1]=KNOTS[i+1]; if(t<=a1) return b0+(b1-b0)*clamp((t-a0)/Math.max(1e-6,a1-a0)); } return OLD_TOTAL; }
+let CUR_T = 0; // real (audio) time, for lip sync
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const FT = 'Anton', FC = 'Anton';
+const R = mulberry32(1100);
+
+// ---------- 2D helpers ----------
+function txt(c,s,x,y,size,o={}){
+  if((o.alpha??1)<=0.001) return;
+  c.save(); c.globalAlpha*=o.alpha??1; c.translate(x,y); if(o.rot) c.rotate(o.rot); if(o.scale) c.scale(o.scale,o.scale);
+  c.font=`${o.weight||''} ${size}px ${o.font||FT}`.trim(); c.textAlign=o.align||'center'; c.textBaseline='middle';
+  if(o.ls) c.letterSpacing=o.ls+'px';
+  c.lineJoin='round'; c.lineWidth=o.strokeW||Math.max(8,size*.16); c.strokeStyle=o.stroke||'#111'; if(o.stroke!==false) c.strokeText(s,0,0);
+  c.fillStyle=o.color||'#fff'; c.fillText(s,0,0); c.restore();
+}
+function rrect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
+function card(c,x,y,w,h,o={}){ c.save(); c.translate(x,y); c.rotate(o.rot||0); c.scale(o.scale??1,o.scale??1); c.globalAlpha*=o.alpha??1;
+  c.fillStyle='rgba(0,0,0,.35)'; rrect(c,-w/2+10,-h/2+12,w,h,22); c.fill();
+  c.fillStyle=o.bg||'#FFF7E6'; rrect(c,-w/2,-h/2,w,h,22); c.fill(); c.lineWidth=7; c.strokeStyle='#111'; c.stroke();
+  if(o.draw) o.draw(c); c.restore(); }
+function shake(t,times,amp=26,dur=.7){let x=0,y=0;for(const t0 of times){const d=t-t0;if(d>=0&&d<dur){const k=(1-d/dur)**2*amp;x+=Math.sin(d*93)*k;y+=Math.cos(d*71)*k;}}return {x,y};}
+function flashA(t,times,dur=.3,a=.6){let v=0;for(const t0 of times){const d=t-t0;if(d>=0&&d<dur)v=Math.max(v,(1-d/dur)**2*a);}return v;}
+const pop = (t,a,d=.35)=>easeBack(prog(t,a,a+d));
+
+// ---------- environments ----------
+function decals(seed,n,rad,cols,cx=0,cz=0,rmin=20,rmax=90){const Rr=mulberry32(seed);return Array.from({length:n},()=>{const a=Rr()*TAU,d=Math.sqrt(Rr())*rad;return {x:cx+Math.cos(a)*d,z:cz+Math.sin(a)*d,r:rmin+Rr()*(rmax-rmin),col:cols[Math.floor(Rr()*cols.length)]};});}
+function cloudSet(seed,n,hMin=.03,hMax=.09){const Rr=mulberry32(seed);return Array.from({length:n},()=>({a:Rr()*TAU,h:hMin+Rr()*(hMax-hMin),puffs:Array.from({length:5},(_,i)=>[(i-2)*70+Rr()*30,-Rr()*30-(i%2)*25,45+Rr()*40])}));}
+const hillsDay=[{r:70000,col:'#D7B98F',line:'rgba(120,80,40,.25)',h:a=>4200+2600*Math.sin(a*3.1)+1400*Math.sin(a*7.3+1)},{r:24000,col:'#C99E6C',line:'rgba(90,60,30,.35)',h:a=>900+600*Math.sin(a*5.7+2)+300*Math.sin(a*13.1)}];
+const ENV={
+  dusk:{sky:[[0,'#2B1F4A'],[.55,'#A0456A'],[.85,'#F08A4B'],[1,'#FFD08A']],sun:{a:0,h:.03,r:120,col:'#FFE6A8',halo:'rgba(255,200,120,.35)'},
+    hills:[{r:70000,col:'#6E3D5E',line:'rgba(0,0,0,.3)',h:a=>4000+2400*Math.sin(a*3.1)+1200*Math.sin(a*7.3+1)},{r:24000,col:'#8E4A50',line:'rgba(0,0,0,.35)',h:a=>900+500*Math.sin(a*5.7+2)}],
+    ground:[[0,'#B86A4E'],[1,'#7A3E38']],decals:decals(5,220,5000,['#9E5444','#C27A58','#8A4A3E']),shadow:'rgba(40,10,20,.35)',clouds:cloudSet(3,7,.04,.12),cloudCol:'rgba(255,170,140,.55)'},
+  day:{sky:[[0,'#3F8FD0'],[.7,'#9CCFEA'],[1,'#F6E6C0']],sun:{a:2.2,h:.5,r:70,col:'#FFF6D2',halo:'rgba(255,245,200,.4)'},hills:hillsDay,
+    ground:[[0,'#EBD3A4'],[1,'#D4A86C']],decals:decals(9,320,7000,['#D9B783','#C99E6C','#E4C48E','#BFA078']),clouds:cloudSet(4,9)},
+  green:{sky:[[0,'#3F8FD0'],[.7,'#9CCFEA'],[1,'#F2EAC8']],sun:{a:2.6,h:.5,r:70,col:'#FFF6D2',halo:'rgba(255,245,200,.4)'},hills:[{r:70000,col:'#B9C48A',line:'rgba(60,80,30,.25)',h:hillsDay[0].h},{r:24000,col:'#94AE68',line:'rgba(40,60,20,.3)',h:hillsDay[1].h}],
+    ground:[[0,'#C6C98C'],[1,'#9EAE62']],decals:decals(12,320,6000,['#8FA55A','#A9B874','#7E9650','#C9B98A']),clouds:cloudSet(6,9)},
+  night:{sky:[[0,'#0A1230'],[.8,'#24305E'],[1,'#3D4878']],sun:{a:-.6,h:.35,r:60,col:'#FFF6D8',halo:'rgba(220,230,255,.18)',moon:true},
+    stars:Array.from({length:160},()=>({a:R()*TAU,h:.05+R()*.9,r:2+R()*3,p:R()*TAU})),
+    hills:[{r:70000,col:'#1E2648',line:'rgba(0,0,0,.4)',h:hillsDay[0].h},{r:24000,col:'#262E54',line:'rgba(0,0,0,.4)',h:hillsDay[1].h}],
+    ground:[[0,'#4A4462'],[1,'#2E2A44']],decals:decals(21,260,5000,['#3E3A58','#57506E','#36324E']),shadow:'rgba(0,0,20,.4)'},
+  prison:{sky:[[0,'#0C0A10'],[1,'#1C1820']],ground:[[0,'#3A3238'],[1,'#2A2428']],decals:decals(31,160,1800,['#332C30','#463C40','#2C2628'],0,0,30,110),shadow:'rgba(0,0,0,.45)'},
+  temple:{sky:[[0,'#3D5FA0'],[.6,'#E0A36A'],[1,'#FFD89A']],sun:{a:-2.4,h:.12,r:110,col:'#FFE6A8',halo:'rgba(255,210,140,.35)'},
+    hills:[{r:70000,col:'#C88E6A',line:'rgba(80,40,20,.3)',h:hillsDay[0].h},{r:24000,col:'#B47A58',line:'rgba(80,40,20,.35)',h:hillsDay[1].h}],
+    ground:[[0,'#E2B98A'],[1,'#B98A5E']],decals:decals(41,260,6000,['#CFA474','#BE9064','#D8B080']),clouds:cloudSet(8,6),cloudCol:'rgba(255,220,180,.7)'},
+};
+
+// ---------- reusable set pieces ----------
+const HOUSE_COLS=['#E7D3A8','#DCC193','#EAD9B4','#D9BD8E'];
+function house(x,z,w,d,h,o={}){
+  const col=o.col||HOUSE_COLS[Math.abs(Math.round(x*7+z*3))%4], night=o.night;
+  box(x,0,z,w,h,d,col,{light:night?.55:1,deco:(c,face,P)=>{
+    if(face==='front'||face==='left'||face==='right'||face==='back'){
+      if(face==='front'||face==='back'){ quadOn(c,P,.42,0,.58,.42,'#5A3A22'); }
+      for(const u of [.15,.75]) quadOn(c,P,u,.55,u+.12,.75,night&&o.lit?'#FFC857':'#3A2A20');
+    }
+    if(face==='top'){ quadOn(c,P,.04,.04,.96,.96,shade(col,night?.5:.95),false); }
+  }});
+  box(x,h,z,w+16,26,d+16,shade(col,.9),{light:night?.55:1});
+}
+function addHills(){} // placeholder (hills are in env)
+function scatter(seed,n,rad,fn,cx=0,cz=0,rmin=0){const Rr=mulberry32(seed);for(let i=0;i<n;i++){const a=Rr()*TAU,d=rmin+Math.sqrt(Rr())*(rad-rmin);fn(cx+Math.cos(a)*d,cz+Math.sin(a)*d,Rr,i);}}
+
+// ---------- narrator (Mauricio, circle) ----------
+const NARR=[[7.5,'talk'],[17.9,'wow'],[24.7,'uhoh'],[26.6,'think'],[30.6,'happy'],[35.3,'trust'],[39.5,'ohno'],[42.4,'sad'],[47.8,'uhoh'],[49.9,'determined'],[50.8,'think'],[54.4,'uhoh'],[57.8,'blown'],[60.2,'calm'],[62.8,'talk']];
+function narrExpr(t){let e='talk';for(const [s0,x] of NARR) if(t>=s0) e=x; return e;}
+function narrator(c,t){
+  const a=Math.min(easeBack(prog(t,7.55,7.95)),1-prog(t,65.35,65.65)); if(a<=0) return;
+  const x=150,y=1330,r=112,m=mouthAt(CUR_T),k=m?Math.min(1,m[1]/26):0,reading=(t%6)<1.4&&k<.4;
+  c.save(); c.translate(x,y); c.scale(a,a);
+  c.fillStyle='rgba(0,0,0,.35)'; c.beginPath(); c.arc(8,10,r,0,TAU); c.fill();
+  c.fillStyle='#F2EEE6'; c.beginPath(); c.arc(0,0,r,0,TAU); c.fill();
+  c.save(); c.beginPath(); c.arc(0,0,r-4,0,TAU); c.clip();
+  c.fillStyle='#E3ECD3'; for(let i=-4;i<5;i++) for(let j=-4;j<5;j++){c.beginPath();c.arc(i*32+(j%2)*16,j*28,3,0,TAU);c.fill();}
+  toon(c,'mauricio',0,262,.62,{expr:narrExpr(t),mouth:m,book:true,armL:'book',armR:'book',look:reading?[0,.8]:[Math.sin(t*.7)*.2,0],tilt:Math.sin(t*2.7)*.05*k,headY:-k*5,noShadow:true,blink:blinkAt(t)});
+  c.restore();
+  c.lineWidth=10; c.strokeStyle='#12291F'; c.beginPath(); c.arc(0,0,r,0,TAU); c.stroke();
+  c.lineWidth=4; c.strokeStyle='#A3E635'; c.beginPath(); c.arc(0,0,r-8,0,TAU); c.stroke();
+  c.fillStyle='#12291F'; rrect(c,-66,-r-18,132,34,17); c.fill();
+  txt(c,'MAURICIO',0,-r-1,22,{color:'#A3E635',ls:2,stroke:false});
+  c.restore();
+}
+// big Mauricio inside a 3D scene (hook + question)
+function bigMau(x,z,t,expr,o={}){ const m=mouthAt(CUR_T),k=m?Math.min(1,m[1]/26):0;
+  actor('mauricio',x,z,{expr,mouth:m,pointer:true,armR:o.armR||'pointHi',armL:o.armL||'hips',tilt:Math.sin(t*2.5)*.04*k+(o.tilt||0),headY:-k*6,blink:blinkAt(t),look:o.look||[0,0],flip:o.flip},{size:o.size||1}); }
+
+// ============================================================
+//  SCENES (lt = local time, t = global time)
+// ============================================================
+// 1 — HOOK (0 – 7.6): dusk desert, Mauricio, army of 1000 on the dunes, the jawbone, the haircut
+function S1(c,lt,t){
+  const cam=makeCam({...camPath(t,[[0,{tx:0,ty:360,tz:0,dist:1400,yaw:-.55,pitch:.02,roll:-.03,f:1100}],[4.6,{dist:1250,yaw:.12,pitch:.05,roll:.02}],[5.1,{dist:1100,yaw:.55,pitch:.03,roll:-.02,snap:true}],[7.6,{dist:950,yaw:.7,pitch:.05,roll:0}]]),...shake(t,[6.55],14,.4)});
+  scatter(11,22,7000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>bush(c,s*.9,'#7A6A3A'),{}),0,0,1400);
+  scatter(12,14,6000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,.9+(i%3)*.15,t*.8+i),{}),0,0,1800);
+  // army line on the dune behind
+  for(let i=0;i<34;i++){ const a=-.9+i/33*1.8, d=3200+(i%3)*180; const x=Math.sin(a)*d, z=Math.cos(a)*d; const march=Math.sin(t*5+i)*.4;
+    actor(i%2?'soldier':'soldier2',x,z,{expr:'angry',hold:'spear',armR:'fwd',walk:t*5+i,tilt:march*.03},{size:.9}); }
+  const ex=t<2.8?'wow':(t<4.8?'talk':(t<6.5?'trust':'blown'));
+  bigMau(0,0,t,ex,{armR:t<4.8?'pointHi':mixArm('pointHi','point',ease(prog(t,4.8,5.2))),look:t>4.9?[.5,-.3]:[0,0]});
+  render3D(c,cam,{...ENV.dusk,t});
+  // titles
+  const a1=pop(t,1.55); txt(c,'1 MAN',540,300,150,{alpha:Math.min(1,a1)*(1-prog(t,4.6,4.9)),scale:a1,color:'#FFD43B'});
+  const a2=pop(t,1.95); txt(c,'VS 1,000',540,450,130,{alpha:Math.min(1,a2)*(1-prog(t,4.6,4.9)),scale:a2,color:'#FF5A4E'});
+  const ja=pop(t,2.9,.4); if(ja>0&&t<4.7) card(c,240,860,300,300,{scale:ja,rot:-.05,draw:c=>{c.save();c.translate(-10,-110);c.scale(1.3,1.3);PROPS.jaw(c);c.restore();}});
+  const sa=pop(t,4.9,.4); if(sa>0) card(c,240,860,280,280,{scale:sa,rot:.05,bg:'#FFE3E0',draw:c=>{const cut=prog(t,6.3,6.6);c.save();c.translate(0,-60);c.scale(1.4,1.4);c.rotate(Math.PI*.75);c.save();c.rotate(-.25*(1-cut));PROPS.scissors(c);c.restore();c.restore();}});
+  const a3=pop(t,6.5,.3); txt(c,'A HAIRCUT?!',540,450,140,{alpha:Math.min(1,a3),scale:a3,rot:-.05,color:'#FFFFFF'});
+  c.fillStyle=`rgba(255,255,255,${flashA(t,[6.55],.25,.5)})`; c.fillRect(0,0,W,H);
+}
+
+// 2 — CONTEXT (7.6 – 11.3): wide valley — Israelite village vs Philistine camp
+function valleySet(t,night){
+  for(let i=0;i<14;i++){ const R2=mulberry32(100+i); const x=-2600+R2()*1700, z=-900+R2()*2600; house(x,z,420+R2()*220,380+R2()*200,300+R2()*160,{night,lit:R2()<.6}); }
+  for(let i=0;i<9;i++){ const R2=mulberry32(200+i); const x=900+R2()*1900, z=-600+R2()*2400; sprite(x,0,z,(c,s)=>tentDraw(c,s,'#E2D2AA',i%2?'#B5432F':'#8E2F22'),{shadow:200}); }
+  scatter(14,22,6500,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>i%3?palm(c,s,.8+(i%4)*.12,t+i):bush(c,s*.9),{}),0,0,800);
+  scatter(15,40,3200,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>jar(c,s*.8,i%2?'#C26A3A':'#A8552E'),{}),-1700,600,0);
+}
+function S2(c,lt,t){
+  const cam=makeCam(camPath(t,[[7.6,{tx:0,ty:200,tz:600,dist:7600,yaw:-.55,pitch:.5,roll:.02,f:1150}],[11.3,{dist:5600,yaw:.25,pitch:.32,roll:-.02}]]));
+  valleySet(t,false);
+  // patrol of Philistines marching through the village road
+  for(let i=0;i<10;i++){ const x=-200+((t*260+i*230)%2400)-1200, z=300+(i%2)*160; actor(i%2?'soldier':'soldier2',x,z,{expr:'angry',hold:'spear',armR:'fwd',walk:t*7+i},{size:1}); }
+  for(let i=0;i<8;i++){ const R2=mulberry32(300+i); actor('villager',-2300+R2()*1500,-600+R2()*2000,{expr:i%3?'ohno':'uhoh',look:[.8,0],flip:R2()<.5},{size:.95}); }
+  for(let i=0;i<5;i++){ const R2=mulberry32(320+i); sprite(-1400+R2()*900,0,1700+R2()*600,(c,s)=>goat(c,s,t+i),{shadow:90}); }
+  render3D(c,cam,{...ENV.day,t});
+  const a=pop(t,7.9); card(c,540,330,700,150,{scale:a,alpha:Math.min(1,a),rot:-.03,draw:c=>txt(c,'3,000 YEARS AGO',0,4,92,{color:'#B5432F',stroke:false})});
+  // world labels
+  const pl=proj(cam,1900,900,800), il=proj(cam,-1700,900,500);
+  const b=pop(t,9.3); if(b>0) card(c,pl.x,pl.y,380,96,{scale:b,bg:'#B5432F',draw:c=>txt(c,'PHILISTINES',0,4,60,{stroke:false})});
+  const d=pop(t,10.4); if(d>0) card(c,il.x,il.y,260,96,{scale:d,bg:'#2F7D55',draw:c=>txt(c,'ISRAEL',0,4,60,{stroke:false})});
+}
+
+// 3 — SAMSON & THE RULE (11.3 – 18.0): village square, the hair grows, the rule, the strength
+function S3(c,lt,t){
+  const cam=makeCam(camPath(t,[[11.3,{tx:0,ty:330,tz:0,dist:2300,yaw:-.9,pitch:.12,roll:.03,f:1100}],[14.2,{dist:1750,yaw:.1,pitch:.08,roll:0}],[16.2,{dist:1900,yaw:.75,pitch:.1}],[16.6,{dist:1500,yaw:.55,pitch:-.06,roll:-.04,snap:true}],[18.0,{dist:1350,yaw:.4,pitch:-.08,roll:-.02}]]));
+  for(const [x,z,w,d,h] of [[-1200,900,560,420,380],[-300,1500,620,460,420],[700,1300,560,420,360],[1500,600,520,400,400],[-1700,-200,480,440,340],[1700,-700,520,420,380],[-900,2300,600,500,460],[900,2400,620,480,420]]) house(x,z,w,d,h);
+  scatter(16,18,6000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,.85+(i%3)*.1,t+i),{}),0,0,2600);
+  scatter(17,16,1300,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>jar(c,s*.7),{}),0,700,900);
+  // villagers in a ring, cheering on "strength"
+  const cheer=prog(t,16.5,16.8);
+  for(let i=0;i<9;i++){ const a=-1.35+i/8*2.7, d=950; const x=Math.sin(a)*d, z=Math.cos(a)*d+250;
+    actor(i%4===3?'delilah':'villager',x,z,{expr:cheer>0?'blown':(t>13?'happy':'neutral'),armR:cheer>0?mixArm('down','up',cheer):'relax',armL:cheer>0&&i%2?'up':'relax',headY:cheer>0?Math.sin(t*14+i)*5:0,blink:blinkAt(t+i),look:[x>0?-.6:.6,0]},{size:.92}); }
+  // Samson: hair grows during 12.4–13.4, flexes on "strength", lifts a stone block
+  const hl=t<12.3?.12:lerp(.12,1,easeOut(prog(t,12.4,13.4))), lift=easeBack(prog(t,16.5,17.0));
+  const m=mouthAt(t);
+  actor('samson',0,0,{expr:lift>0?'determined':(t<14.3?'happy':'calm'),hairLen:hl,armL:lift>0?mixArm('down','up',lift):'hips',armR:lift>0?mixArm('down','up',lift):'hips',blink:blinkAt(t+.4),sway:t*2,headY:lift>0?-4:0,look:t>14.3&&t<16.4?[.3,-.2]:[0,0]},{size:1.05});
+  if(t>16.5) flat(0,0,(c,s)=>{c.scale(s,s*.35);c.globalAlpha=1-prog(t,16.5,17.6);c.strokeStyle='#FFD43B';c.lineWidth=18;c.beginPath();c.arc(0,0,200+prog(t,16.5,17.6)*900,0,TAU);c.stroke();});
+  render3D(c,cam,{...ENV.day,t});
+  const sp=pop(t,12.4); txt(c,'SAMSON',540,300,150,{alpha:Math.min(1,sp)*(1-prog(t,14.1,14.3)),scale:sp,color:'#FFD43B'});
+  const ra=pop(t,14.3); if(ra>0&&t<16.45) card(c,540,360,820,300,{scale:ra,rot:.02,draw:c=>{txt(c,'THE ONE RULE',0,-90,56,{color:'#2F7D55',stroke:false});txt(c,'NEVER CUT',0,0,96,{color:'#111',stroke:false});txt(c,'HIS HAIR',0,90,96,{color:'#B5432F',stroke:false});}});
+  const st=pop(t,16.5,.3); if(st>0) txt(c,'= HIS STRENGTH',540,330,120,{alpha:Math.min(1,st),scale:st,color:'#FFD43B',rot:-.04});
+}
+
+// 4 — LION (18.0 – 20.7): vineyard, the lion leaps, Samson stops it
+function S4(c,lt,t){
+  const imp=19.15;
+  const cam=makeCam({...camPath(t,[[18.0,{tx:-150,ty:300,tz:0,dist:2100,yaw:1.25,pitch:.06,roll:.05,f:1050}],[18.9,{tx:-50,dist:1650,yaw:.45,pitch:.04,roll:-.04,snap:true}],[19.3,{dist:1450,yaw:.25,pitch:.02,roll:.02}],[20.7,{dist:1700,yaw:-.25,pitch:.1,roll:0}]]),...shake(t,[imp],30,.6)});
+  for(let r=0;r<6;r++) for(let i=-4;i<=4;i++) sprite(i*480+(r%2)*200,0,600+r*520,(c,s)=>vine(c,s),{});
+  for(let r=0;r<3;r++) for(let i=-5;i<=5;i++) sprite(i*480+(r%2)*200,0,-3000-r*520,(c,s)=>vine(c,s),{});
+  scatter(18,14,6500,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,.9,t+i),{}),0,0,3200);
+  const lp=prog(t,18.35,imp), after=prog(t,imp,imp+.9);
+  const lx=t<imp?lerp(-1500,-220,easeIn(lp)):lerp(-220,-900,easeOut(after)), ly=t<imp?Math.sin(lp*Math.PI)*260:Math.sin(after*Math.PI)*420;
+  sprite(lx,ly,60,(c,s)=>{ if(t>=imp) c.rotate(-after*4.2); lion(c,0,0,s*1.05,{leap:t<imp?lp:.3,roar:t<imp?.4+lp*.6:0,angry:t<imp,t,flip:false,headRot:t>=imp?.6:0}); },{shadow:150});
+  const grab=prog(t,18.9,imp);
+  actor('samson',120,0,{expr:t<18.7?'wow':(t<imp+.4?'angry':'determined'),hairLen:1,armL:mixArm('down','fwd',grab),armR:mixArm('down','fwd',grab),blink:blinkAt(t),sway:t*3,talk:t>imp&&t<imp+.5?.7:0,flip:true},{size:1.05});
+  if(t>=imp&&t<imp+.5) sprite(-60,260,0,(c,s)=>{const k=prog(t,imp,imp+.5);c.scale(s,s);c.globalAlpha=1-k;c.fillStyle='#FFF3B0';c.beginPath();for(let i=0;i<16;i++){const a=i/16*TAU,r=i%2?90+k*200:200+k*360;c.lineTo(Math.cos(a)*r,Math.sin(a)*r);}c.closePath();c.fill();c.lineWidth=6;c.strokeStyle='#111';c.stroke();},{bias:500});
+  render3D(c,cam,{...ENV.green,t});
+  const a=pop(t,imp+.05,.25); txt(c,'BARE HANDS!',540,330,140,{alpha:Math.min(1,a),scale:a,rot:-.05,color:'#FF5A4E'});
+  c.fillStyle=`rgba(255,255,255,${flashA(t,[imp],.22,.55)})`; c.fillRect(0,0,W,H);
+}
+
+// 5 — SURROUNDED (20.7 – 26.55): ring of soldiers, the jawbone, 1000 fall
+function S5(c,lt,t){
+  const fall=24.85;
+  const cam=makeCam({...camPath(t,[[20.7,{tx:0,ty:200,tz:0,dist:3800,yaw:0,pitch:1.05,roll:0,f:1100}],[23.4,{dist:3000,yaw:1.4,pitch:.9,roll:.04}],[24.5,{dist:1700,yaw:1.9,pitch:.04,roll:-.04,snap:true}],[26.55,{dist:2600,yaw:2.5,pitch:.42,roll:0}]]),...shake(t,[fall,fall+.4],22,.6)});
+  scatter(19,24,8000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>bush(c,s*.8,'#8FA55A'),{}),0,0,2600);
+  scatter(20,12,8000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,.9,t+i),{}),0,0,3500);
+  const close=easeIO(prog(t,20.9,22.3));
+  for(const [ring,n,r0] of [[0,22,1250],[1,30,1650],[2,38,2050]]){
+    for(let i=0;i<n;i++){ const a=i/n*TAU+ring*.13, rr=lerp(r0+500,r0,close)-(ring===0?close*450:0);
+      const fk=prog(t,fall+ring*.28+(i%5)*.05,fall+ring*.28+(i%5)*.05+.45), x=Math.sin(a)*(rr+fk*160), z=Math.cos(a)*(rr+fk*160);
+      sprite(x,0,z,(c,s,cam2,p)=>{ const sideAng=Math.atan2(p.x-W/2,1); c.rotate(fk*(p.x<W/2?-1.45:1.45)); toon(c,ring%2?'soldier2':'soldier',0,0,s,{expr:fk>0?'wow':'angry',hold:'spear',armR:'fwd',walk:close<1?t*8+i:0,noShadow:true,blink:blinkAt(t+i)}); },{shadow:95});
+      if(fk>0&&fk<1&&i%3===0) sprite(x,0,z+10,(c,s)=>dust(c,s*.9,fk,'#E2CC9E',i),{bias:30}); }
+  }
+  const raise=easeBack(prog(t,22.75,23.25)), swing=t>fall-.15?Math.sin(prog(t,fall-.15,fall+.25)*Math.PI)*1.2:0;
+  actor('samson',0,0,{expr:t<22.7?'uhoh':'angry',hairLen:1,hold:t>22.7?'jaw':null,armR:mixArm('down',[2.7+swing*-1,.1],raise),armL:'fist',blink:blinkAt(t+.2),sway:t*3,talk:t>fall-.1&&t<fall+.6?.8:0},{size:1.1});
+  render3D(c,cam,{...ENV.day,t});
+  const cnt=Math.round(lerp(0,1000,easeOut(prog(t,fall,26.2)))); if(t>fall) txt(c,cnt.toLocaleString('en-US'),540,330,200,{color:'#FFD43B',scale:1+flashA(t,[fall],.3,.3)});
+  if(t>fall) txt(c,'MEN DOWN',540,470,80,{alpha:prog(t,fall,fall+.2)});
+  const ja=pop(t,22.8); if(ja>0&&t<fall) txt(c,'A DONKEY\'S JAWBONE',540,330,96,{alpha:Math.min(1,ja),scale:ja,color:'#FFF7E6',rot:-.03});
+}
+
+// 6 — DELILAH & THE LORDS (26.55 – 35.2): night street, lanterns, the silver
+function nightStreet(t){
+  for(let i=0;i<8;i++){ house(-950,-1400+i*720,520,560,340+(i%3)*90,{night:true,lit:i%3!==1}); house(950,-1400+i*720,520,560,360+(i%2)*110,{night:true,lit:i%2===0}); }
+  for(let i=0;i<7;i++){ sprite(-560,0,-1100+i*900,(c,s)=>lantern(c,s,t+i),{}); sprite(560,0,-650+i*900,(c,s)=>lantern(c,s,t+i*1.7),{}); }
+  scatter(22,10,7000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,.9,t*.5+i),{}),0,0,3200);
+  scatter(23,14,500,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>jar(c,s*.65,'#7A4A6A'),{}),-560,1500,0);
+}
+function S6(c,lt,t){
+  const lords=31.7;
+  const cam=makeCam(camPath(t,[[26.55,{tx:0,ty:330,tz:400,dist:3000,yaw:.05,pitch:.14,roll:.02,f:1100}],[30.5,{tz:100,dist:1700,yaw:-.35,pitch:.06,roll:-.02}],[31.6,{dist:1800,yaw:-.45,pitch:.08}],[32.0,{tx:-100,tz:-200,dist:2300,yaw:3.0,pitch:.12,roll:.03,snap:true}],[35.2,{dist:1900,yaw:3.2,pitch:.06,roll:0}]]));
+  nightStreet(t);
+  // Samson looks at Delilah (heart), she stands at her door
+  const heart=pop(t,28.9,.4);
+  actor('delilah',-180,0,{expr:t<lords?(t<30.6?'happy':'trust'):'think',armL:t>=lords?'chin':'relax',armR:'relax',blink:blinkAt(t+1.1),look:t<lords?[.6,0]:[0,-.2]},{size:1});
+  if(t<lords+.3) actor('samson',260,-60,{expr:'happy',hairLen:1,armL:'relax',armR:'relax',blink:blinkAt(t),look:[-.7,-.1],flip:true,sway:t},{size:1.05});
+  if(heart>0&&t<31.7) sprite(60,760+Math.sin(t*3)*20,-30,(c,s)=>{c.scale(s*heart,s*heart);c.fillStyle='#E84A5F';c.beginPath();c.moveTo(0,40);c.bezierCurveTo(-90,-20,-50,-100,0,-50);c.bezierCurveTo(50,-100,90,-20,0,40);c.fill();c.lineWidth=7;c.strokeStyle='#111';c.stroke();},{bias:400});
+  // five lords walk in from the dark, each with a bag of silver
+  for(let i=0;i<5;i++){ const k=easeOut(prog(t,lords+i*.12,lords+1.2+i*.12)); const x=lerp(-1200+i*600,-760+i*380,k), z=lerp(1800,700+Math.abs(i-2)*120,k);
+    actor('lord',x,z,{expr:i%2?'trust':'think',hold:'bag',armR:'fwd',walk:k<1?t*7:0,blink:blinkAt(t+i*.7),look:[0,-.2]},{size:1}); }
+  // silver coins raining on the counter beat
+  if(t>33.3) for(let i=0;i<26;i++){ const R2=mulberry32(500+i); const k=prog(t,33.3+R2()*.6,34.6+R2()*.6); if(k<=0) continue;
+    sprite(-500+R2()*700,lerp(900,40,easeIn(k)),300+R2()*300,(c,s)=>{c.scale(s,s);c.rotate(k*8);c.fillStyle='#D8DCE4';c.beginPath();c.ellipse(0,0,26,26*Math.abs(Math.cos(k*9+i)),0,0,TAU);c.fill();c.lineWidth=4;c.strokeStyle='#111';c.stroke();},{}); }
+  render3D(c,cam,{...ENV.night,t});
+  const love=pop(t,28.4); if(love>0&&t<30.5) txt(c,'THE WOMAN HE LOVED',540,330,92,{alpha:Math.min(1,love),scale:love,color:'#FFB3C1'});
+  const dn=pop(t,30.65,.3); if(dn>0&&t<lords) card(c,540,360,640,190,{scale:dn,rot:-.03,bg:'#7B3FA0',draw:c=>txt(c,'DELILAH',0,6,130,{stroke:false})});
+  const sv=pop(t,33.35); if(sv>0) card(c,540,360,760,230,{scale:sv,rot:.02,draw:c=>{txt(c,'1,100 SILVER',0,-36,100,{color:'#5A6270',stroke:false});txt(c,'FROM EACH LORD',0,62,62,{color:'#B5432F',stroke:false});}});
+}
+
+// 7 — THREE TIMES (35.2 – 42.3): inside Delilah's house, shot / reverse shot, the truth
+function room(t,lit=1){
+  const wc='#C9A47A';
+  box(0,0,1200,2600,900,60,wc,{light:.6*lit,deco:(c,f,P)=>{ if(f==='front'){ quadOn(c,P,.62,.45,.78,.75,'#1A1F3A'); quadOn(c,P,.2,.5,.34,.7,'#6E3A2A'); } }});
+  box(-1300,0,0,60,900,2400,wc,{light:.55*lit}); box(1300,0,0,60,900,2400,wc,{light:.55*lit});
+  box(-500,0,760,700,120,380,'#7B3FA0',{light:.7*lit}); box(-500,120,760,700,40,380,'#E8D8B0',{light:.7*lit});
+  sprite(500,0,900,(c,s)=>jar(c,s,'#B06A2E'),{}); sprite(700,0,820,(c,s)=>jar(c,s*.7,'#8A4A2A'),{});
+  sprite(-1000,0,900,(c,s)=>lantern(c,s,t),{});
+  flat(0,200,(c,s)=>{c.scale(s,s*.35);c.fillStyle='#A0362E';rrect(c,-700,-400,1400,800,60);c.fill();c.lineWidth=12;c.strokeStyle='#E8B931';c.stroke();c.strokeStyle='#E8B931';c.lineWidth=8;rrect(c,-560,-280,1120,560,40);c.stroke();});
+}
+function S7(c,lt,t){
+  const T4=40.0;
+  const shots=[[35.2,{tx:-60,ty:360,tz:200,dist:1500,yaw:-.55,pitch:.06,roll:.02,f:1150}],[36.3,{dist:1350,yaw:-.35,pitch:.05}],
+               [36.3,{tx:120,ty:360,tz:200,dist:1300,yaw:.6,pitch:.04,roll:-.03}],[37.6,{dist:1200,yaw:.45}],
+               [37.6,{tx:30,ty:340,tz:200,dist:2200,yaw:0,pitch:.18,roll:0}],[39.7,{dist:2000,yaw:-.12,pitch:.14}],
+               [39.9,{tx:30,ty:440,tz:150,dist:1100,yaw:.12,pitch:.02,roll:.03}],[42.3,{dist:820,yaw:-.12,pitch:.02,roll:-.02}]];
+  let kf=[]; for(let i=0;i<shots.length;i+=2){ if(t>=shots[i][0]&&(i+2>=shots.length||t<shots[i+2][0])) kf=[shots[i],shots[i+1]]; }
+  if(!kf.length) kf=[shots[0],shots[1]];
+  const base={...kf[0][1]}; const cam=makeCam(camPath(t,[[kf[0][0],base],[kf[1][0],{...base,...kf[1][1]}]]));
+  room(t);
+  const lie=[35.5,36.2,36.9], lean=easeIO(prog(t,T4+.1,T4+.7));
+  actor('delilah',-260,200,{expr:t<T4?'trust':'wow',armL:'chin',armR:'relax',blink:blinkAt(t+.9),look:[.6,0],headX:lean*10,talk:t<37.6&&(t%1.2)<.5?.4:0},{size:1});
+  actor('samson',240-lean*200,200,{expr:t<T4-.4?(t>37.6?'haha':'trust'):(t<T4+.4?'ohno':'sad'),hairLen:1,armL:'relax',armR:t>T4?'chin':'relax',blink:blinkAt(t),look:[-.7,0],flip:true,tilt:-lean*.12,headX:-lean*10,sway:t},{size:1.05});
+  // lords peeking in the window
+  if(t>37.6) for(let i=0;i<2;i++) actor('lord',350+i*200,1300,{expr:'trust',blink:blinkAt(t+i)},{size:.9,y:0});
+  render3D(c,cam,{...ENV.night,ground:[[0,'#7A5A3E'],[1,'#5A4230']],decals:[],t});
+  // tally cards: three questions -> three lies
+  lie.forEach((t0,i)=>{ const a=pop(t,t0); if(a>0&&t<T4) { card(c,240+i*300,330,240,240,{scale:a,rot:(i-1)*.06,draw:c=>{txt(c,String(i+1),0,-10,150,{color:'#7B3FA0',stroke:false});
+    const st=pop(t,37.75+i*.25,.25); if(st>0){ c.save(); c.rotate(-.25); c.scale(st,st); c.lineWidth=8; c.strokeStyle='#D01818'; rrect(c,-100,-44,200,88,10); c.stroke(); txt(c,'LIE',0,4,70,{color:'#D01818',stroke:false}); c.restore(); } }}); } });
+  const tr=pop(t,41.4,.3); if(tr>0) txt(c,'THE TRUTH',540,330,140,{alpha:Math.min(1,tr),scale:tr,color:'#FFD43B'});
+  const ft=pop(t,T4); if(ft>0&&t<41.4) txt(c,'4TH TIME...',540,330,110,{alpha:Math.min(1,ft),scale:ft,color:'#FFF7E6'});
+}
+
+// 8 — HAIRCUT (42.3 – 45.1): Samson asleep, the scissors, hair falls
+function S8(c,lt,t){
+  const cam=makeCam(camPath(t,[[42.3,{tx:-300,ty:120,tz:500,dist:1900,yaw:-.4,pitch:.85,roll:.04,f:1100}],[45.1,{dist:1300,yaw:.25,pitch:.65,roll:-.02}]]));
+  room(t,.8);
+  const cut=prog(t,43.75,44.7);
+  sprite(-220,165,760,(c,s)=>{c.rotate(-Math.PI/2);toon(c,'samson',0,0,s*.95,{expr:'calm',hairLen:lerp(1,.0,cut),blink:true,noShadow:true});},{bias:200});
+  actor('delilah',220,520,{expr:'think',armL:'chin',blink:blinkAt(t),look:[-.7,.3]},{size:1});
+  actor('villager',-60,430,{expr:'trust',hold:'scissors',armR:mixArm('down','fwd',.6+Math.sin(t*14)*.15*(cut>0&&cut<1)),blink:blinkAt(t+.3),look:[-.5,.4]},{size:1});
+  for(let i=0;i<18;i++){ const R2=mulberry32(700+i); const k=prog(t,43.75+R2()*.9,44.6+R2()*.9); if(k<=0) continue;
+    sprite(-560+R2()*260,lerp(260,10,easeIn(k)),560+R2()*240,(c,s)=>{c.scale(s,s);c.rotate(k*4+i);ln(c,[[-30,0],[0,14],[30,0]],18,OUTLINE);ln(c,[[-30,0],[0,14],[30,0]],11,'#2A1A10');},{}); }
+  render3D(c,cam,{...ENV.night,ground:[[0,'#6A4E36'],[1,'#4A3626']],decals:[],t});
+  const z=pop(t,42.5); if(t<43.7) txt(c,'Z z z',780,300+Math.sin(t*3)*14,90,{alpha:Math.min(1,z),color:'#CFE3FF'});
+  const sn=pop(t,43.8,.25); if(sn>0) txt(c,'SNIP!',540,330,150,{alpha:Math.min(1,sn),scale:sn,rot:-.06,color:'#FF5A4E'});
+}
+
+// 9 — GAZA PRISON (45.1 – 47.75): blinded, chained, grinding the mill
+function prisonSet(t,light=1){
+  box(0,0,1500,3400,1100,80,'#5A5058',{light:.55*light,deco:(c,f,P)=>{ if(f==='front'){ for(let r=0;r<7;r++) for(let i=0;i<8;i++) quadOn(c,P,i/8+(r%2)*.06,r/7,i/8+.11+(r%2)*.06,r/7+.12,'rgba(0,0,0,.12)',false); quadOn(c,P,.44,.7,.56,.86,'#C8DCF0'); } }});
+  box(-1700,0,0,80,1100,3000,'#4E464E',{light:.5*light}); box(1700,0,0,80,1100,3000,'#4E464E',{light:.5*light});
+  box(0,0,-1600,3400,1100,80,'#4E464E',{light:.45*light,deco:(c,f,P)=>{ if(f==='back'){ for(let i=0;i<7;i++) quadOn(c,P,.3+i*.06,0,.32+i*.06,.7,'#2A2428'); } }});
+  // light shaft from the window
+  flat(0,700,(c,s)=>{c.scale(s,s*.4);c.fillStyle=`rgba(200,225,255,${.14*light})`;c.beginPath();c.ellipse(0,0,420,600,0,0,TAU);c.fill();});
+  box(0,0,0,300,140,300,'#7A6E66',{light:.75*light}); box(0,140,0,360,90,360,'#8A7E74',{light:.8*light,ry:t*.9});
+  for(let i=0;i<3;i++) sprite(-1300+i*1300,0,1300,(c,s)=>{c.scale(s,s);ln(c,[[0,-700],[0,-560]],8,OUTLINE);c.fillStyle='#FFB84D';c.beginPath();c.moveTo(-14,-560);c.quadraticCurveTo(0,-640+Math.sin(t*12+i)*10,14,-560);c.fill();},{});
+}
+function S9(c,lt,t){
+  const cam=makeCam(camPath(t,[[45.1,{tx:0,ty:300,tz:0,dist:1400,yaw:-1.0,pitch:.2,roll:-.03,f:950}],[47.75,{dist:1250,yaw:-.25,pitch:.12,roll:.02}]]));
+  prisonSet(t);
+  const a=t*.9; const x=Math.sin(a)*480, z=Math.cos(a)*480;
+  limb; // (chains drawn as a sprite)
+  sprite(x*.55,160,z*.55,(c,s)=>{c.scale(s,s);ln(c,[[-120,0],[120,0]],20,OUTLINE);ln(c,[[-120,0],[120,0]],10,'#9A8F84');},{});
+  actor('samson',x,z,{expr:'sad',hairLen:0,blind:true,armL:'fwd',armR:'fwd',walk:t*5,headY:3},{size:1.05});
+  for(let i=0;i<2;i++) actor(i?'soldier2':'soldier',-900+i*1800,700,{expr:'haha',hold:'spear',armR:'down',blink:blinkAt(t+i),look:[i?-.6:.6,0]},{size:1});
+  render3D(c,cam,{...ENV.prison,t});
+  const g=pop(t,47.1); if(g>0) card(c,540,360,420,150,{scale:g,rot:-.03,bg:'#2A2428',draw:c=>txt(c,'GAZA',0,6,110,{color:'#C8DCF0',stroke:false})});
+  const bl=pop(t,45.6); if(bl>0&&t<47.0) txt(c,'BLINDED & CHAINED',540,330,92,{alpha:Math.min(1,bl),scale:bl,color:'#FFF7E6'});
+}
+
+// 10 — THE HAIR GROWS (47.75 – 50.7)
+function S10(c,lt,t){
+  const cam=makeCam(camPath(t,[[47.75,{tx:0,ty:420,tz:0,dist:1450,yaw:.6,pitch:.05,roll:.04,f:1100}],[50.7,{dist:900,yaw:-.1,pitch:-.02,roll:-.03}]]));
+  prisonSet(t,1+prog(t,48.6,50)*.6);
+  const g=easeIO(prog(t,48.3,50.2));
+  actor('samson',0,-420,{expr:t<49.2?'sad':'determined',hairLen:g*.85,blind:true,armL:'fist',armR:'fist',sway:t*1.5,headY:-g*4},{size:1.05});
+  for(let i=0;i<14;i++){ const R2=mulberry32(900+i); const k=((t*.6+R2())%1); sprite(-260+R2()*520,200+k*620,-440,(c,s)=>{c.scale(s,s);c.globalAlpha=Math.sin(k*Math.PI)*g;c.fillStyle='#FFE9A0';c.beginPath();for(let j=0;j<8;j++){const a=j/8*TAU,r=j%2?7:20;c.lineTo(Math.cos(a)*r,Math.sin(a)*r);}c.closePath();c.fill();},{bias:100}); }
+  render3D(c,cam,{...ENV.prison,t});
+  const a=pop(t,49.5,.35); txt(c,'IT GREW BACK...',540,330,110,{alpha:Math.min(1,a),scale:a,color:'#FFD43B'});
+}
+
+// 11-12 — TEMPLE (50.7 – 65.6): the feast, the pillars, the push, the collapse
+const TP={push:57.9,fall:60.3};
+function temple(t,camY=9999){
+  const crack=prog(t,TP.push,TP.fall), fall=prog(t,TP.fall,TP.fall+1.8), shakeK=t>TP.push&&t<TP.fall?Math.sin(t*40)*6*crack:0;
+  // platform + back wall + idol
+  box(0,0,600,3400,80,2800,'#D9B98A',{light:1});
+  box(0,80,1900,3200,1200,120,'#CFA06E',{light:.9,deco:(c,f,P)=>{ if(f==='front'){ quadOn(c,P,.05,.82,.95,.9,'#B5432F',false); for(let i=0;i<9;i++) quadOn(c,P,.08+i*.1,.86,.11+i*.1,.89,'#E8B931',false);} }});
+  if(fall<.6) sprite(0,80,1700,(c,s)=>{c.scale(s,s);c.lineWidth=6;c.strokeStyle='#111';c.fillStyle='#8E7A9A';rrect(c,-170,-520,340,520,40);c.fill();c.stroke();c.fillStyle='#A08CAC';c.beginPath();c.arc(0,-640,150,0,TAU);c.fill();c.stroke();c.fillStyle='#111';for(const sx of[-1,1]){c.beginPath();c.arc(sx*55,-650,16,0,TAU);c.fill();}c.lineWidth=8;c.beginPath();c.moveTo(-60,-580);c.lineTo(60,-580);c.stroke();c.fillStyle='#E8B931';c.beginPath();c.moveTo(-150,-760);c.lineTo(-90,-860);c.lineTo(0,-780);c.lineTo(90,-860);c.lineTo(150,-760);c.closePath();c.fill();c.stroke();},{});
+  // side colonnades
+  for(const sx of [-1,1]) for(let i=0;i<5;i++){ const tilt=fall*(i%2?.9:-.7)*sx; sprite(sx*1450,80,-500+i*560,(c,s)=>{c.rotate(tilt);column(c,s,1150,'#E6D2A8',crack*.5);},{}); }
+  // the two central pillars
+  const out=easeIn(fall);
+  for(const sx of [-1,1]) sprite(sx*330+shakeK,80,600,(c,s)=>{c.rotate(sx*(crack*.04+out*1.2));column(c,s,1150,'#EBD8B0',crack,.95);},{bias:20});
+  // roof slab with crowd
+  const ry=80+1150-out*1100, rr=out*.25;
+  if(fall<.98){ box(0,ry,700,3400,90,2400,'#CFA06E',{rot:rr,light:1.05});
+    const R2=mulberry32(77); for(let i=0;i<46;i++){ const x=-1500+R2()*3000, z=0+R2()*1500; const key=['soldier','soldier2','lord','villager'][i%4]; const fk=clamp(out*1.6-R2()*.3);
+      actor(key,x,z,{expr:t<TP.push?(i%3?'haha':'blown'):'wow',armR:t<TP.push?(i%2?'up':'wave'):'up',armL:t<TP.push?'relax':'up',headY:t<TP.push?Math.sin(t*12+i)*6:0,blink:blinkAt(t+i*.3)},{y:ry+90-fk*900+x*Math.sin(rr)*.6,size:.62,shadow:0,bias:camY<ry+90?-9e5:0}); } }
+  // falling blocks + dust
+  if(fall>0){ const R3=mulberry32(88); for(let i=0;i<16;i++){ const x=-1400+R3()*2800, z=R3()*1800, d=R3()*.3, k=easeIn(clamp((fall-d)/.6)); box(x,lerp(1200,0,k),z,240+R3()*160,160,240,'#CFA06E',{rot:(R3()-.5)*.3*k,ry:R3()*3}); }
+    for(let i=0;i<10;i++){ const R4=mulberry32(990+i); const k=prog(t,TP.fall+.6+R4()*.6,TP.fall+3.8+R4()); if(k>0&&k<1) sprite(-1400+R4()*2800,0,R4()*1800-200,(c,s)=>dust(c,s*3.2,k,'#E2CC9E',i),{bias:300}); } }
+}
+function S11(c,lt,t){
+  const cam=makeCam(camPath(t,[[50.7,{tx:0,ty:300,tz:600,dist:5200,yaw:-.1,pitch:.02,roll:0,f:1100}],[52.4,{ty:900,dist:4200,yaw:-.55,pitch:.24,roll:.03}],[54.45,{ty:900,dist:3600,yaw:-.85,pitch:.3,roll:-.02}]]));
+  temple(t,cam.y);
+  scatter(51,20,9000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,1,t*.5+i),{}),0,600,3300);
+  for(let i=0;i<10;i++){ const R2=mulberry32(1200+i); actor(i%2?'villager':'soldier',-1300+R2()*2600,-500-R2()*900,{expr:'haha',armR:i%2?'wave':'up',headY:Math.sin(t*11+i)*5,blink:blinkAt(t+i)},{size:.95,y:0}); }
+  actor('samson',0,300,{expr:'sad',hairLen:.85,blind:true,armL:'down',armR:'down',sway:t},{size:1.05,y:80});
+  render3D(c,cam,{...ENV.temple,t});
+  const n=Math.round(lerp(0,3000,easeOut(prog(t,52.4,53.6)))); if(t>52.4) txt(c,n.toLocaleString('en-US'),540,300,170,{color:'#FFD43B'});
+  if(t>52.5) txt(c,'MOCKING HIM',540,430,84,{alpha:prog(t,52.5,52.8)});
+  const f=pop(t,51.1); if(f>0&&t<52.4) txt(c,'THE FEAST',540,320,130,{alpha:Math.min(1,f),scale:f,color:'#FFF7E6'});
+}
+function S12(c,lt,t){
+  const cam=makeCam({...camPath(t,[[54.45,{tx:0,ty:520,tz:600,dist:1300,yaw:.0,pitch:-.12,roll:.02,f:1050}],[55.5,{dist:1150,yaw:.15,pitch:-.14}],[56.3,{dist:1500,yaw:-.9,pitch:-.05,roll:-.04,snap:true}],[57.7,{dist:1300,yaw:-1.2,pitch:-.1}],[58.0,{ty:600,dist:1700,yaw:.6,pitch:-.18,roll:.05,snap:true}],[60.2,{dist:1450,yaw:.95,pitch:-.2,roll:-.03}]]),...shake(t,[57.9,58.6,59.3],12,.6)});
+  temple(t,cam.y);
+  scatter(51,20,9000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,1,t*.5+i),{}),0,600,3300);
+  const touch=easeIO(prog(t,55.5,56.2)), push=t>TP.push?Math.sin(t*22)*.05:0;
+  actor('samson',0,600,{expr:t<TP.push?'determined':'angry',hairLen:.85,blind:true,armL:mixArm('down',[1.9+push,-.15],touch),armR:mixArm('down',[1.9-push,-.15],touch),tilt:push*.4,sway:t*2,talk:t>TP.push?.75:0},{size:1.05,y:80,bias:60});
+  render3D(c,cam,{...ENV.temple,t});
+  const p=pop(t,57.95,.3); txt(c,'PUSH!',540,330,190,{alpha:Math.min(1,p),scale:p*(1+Math.sin(t*20)*.02),rot:-.05,color:'#FF5A4E'});
+  const tc=pop(t,56.2); if(tc>0&&t<57.9) txt(c,'2 PILLARS',540,330,120,{alpha:Math.min(1,tc),scale:tc,color:'#FFF7E6'});
+}
+function S13(c,lt,t){
+  const cam=makeCam({...camPath(t,[[60.2,{tx:0,ty:500,tz:600,dist:4200,yaw:.9,pitch:.12,roll:.03,f:1100}],[62.5,{dist:5600,yaw:.2,pitch:.3,roll:0}],[65.6,{dist:6400,yaw:-.5,pitch:.42,roll:-.02}]]),...shake(t,[60.3,60.9,61.5],26,.8)});
+  temple(t,cam.y);
+  scatter(51,20,9000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,1,t*.5+i),{}),0,600,3300);
+  render3D(c,cam,{...ENV.temple,t});
+  const tc=pop(t,60.5); if(tc>0&&t<62.6) txt(c,'IT ALL CAME DOWN',540,330,110,{alpha:Math.min(1,tc),scale:tc,color:'#FFF7E6'});
+  const mo=pop(t,62.85); if(mo>0) card(c,540,360,860,260,{scale:mo,rot:-.02,draw:c=>{txt(c,'MORE ENEMIES IN DEATH',0,-44,70,{color:'#111',stroke:false});txt(c,'THAN IN HIS WHOLE LIFE',0,48,70,{color:'#B5432F',stroke:false});}});
+}
+
+// 14 — QUESTION (65.6 – 72.1): Mauricio at dusk among the ruins, two choices
+function S14(c,lt,t){
+  const cam=makeCam(camPath(t,[[65.6,{tx:0,ty:420,tz:0,dist:1800,yaw:-.7,pitch:.04,roll:-.02,f:1100}],[68.6,{dist:1650,yaw:-.12,pitch:.03,roll:.01}],[72.1,{dist:1550,yaw:.25,pitch:.04,roll:0}]]));
+  const R2=mulberry32(61); for(let i=0;i<10;i++){ const x=-2600+i*560, z=2600+R2()*900; sprite(x,0,z,(c,s)=>{c.rotate((R2()-.5)*0);column(c,s,600+R2()*500,'#D9B98A',.6);},{}); }
+  for(let i=0;i<14;i++){ const x=-2400+R2()*4800, z=1500+R2()*2600; box(x,0,z,220+R2()*200,140,200,'#C99A68',{rot:R2()*.4-.2,ry:R2()*3}); }
+  scatter(62,14,7000,(x,z,Rr,i)=>sprite(x,0,z,(c,s)=>palm(c,s,.9,t*.7+i),{}),0,0,2600);
+  // the two choices as 3D signboards
+  const sig=(x,z,label,sub,col,icon,a)=>sprite(x,0,z,(c,s)=>{ if(a<=0) return; c.scale(s*a,s*a); limb(c,[[0,0],[0,-420]],14,'#7A5230'); c.save(); c.translate(0,-640); c.fillStyle=col; rrect(c,-260,-200,520,400,30); c.fill(); c.lineWidth=8; c.strokeStyle='#111'; c.stroke(); icon(c); txt(c,label,0,90,70,{stroke:false}); txt(c,sub,0,150,40,{stroke:false,color:'#FFF7E6'}); c.restore(); },{});
+  const aL=pop(t,68.8,.4), aR=pop(t,69.9,.4);
+  sig(-640,420,'THE HAIR','cut by Delilah','#B5432F',c=>{c.save();c.translate(0,-60);c.scale(1.3,1.3);c.rotate(-.9);PROPS.scissors(c);c.restore();},aL);
+  sig(640,420,'TRUST','in the wrong person','#7B3FA0',c=>{c.save();c.translate(0,-50);c.fillStyle='#E84A5F';c.beginPath();c.moveTo(0,60);c.bezierCurveTo(-120,-20,-70,-130,0,-60);c.bezierCurveTo(70,-130,120,-20,0,60);c.fill();c.lineWidth=7;c.strokeStyle='#111';c.stroke();c.lineWidth=9;c.beginPath();c.moveTo(-10,-70);c.lineTo(14,-20);c.lineTo(-12,10);c.lineTo(10,50);c.stroke();c.restore();},aR);
+  const ex=t<67.1?'talk':(t<68.8?'huh':(t<69.9?'think':(t<71.95?'trust':'happy')));
+  const armR=t<68.8?mixArm('down','wave',ease(prog(t,65.7,66.1))):(t<69.9?'point':'point'), flip=t>=69.9;
+  bigMau(0,-80,t,ex,{armR,flip,size:1.08,look:t<68.8?[0,0]:(t<69.9?[-.7,-.2]:[.7,-.2])});
+  render3D(c,cam,{...ENV.dusk,t});
+  const q=pop(t,65.8); txt(c,'NOW YOU TELL ME:',540,290,100,{alpha:Math.min(1,q),scale:q,color:'#A3E635'});
+  const q2=pop(t,67.1); txt(c,'WHAT REALLY BROUGHT HIM DOWN?',540,400,62,{alpha:Math.min(1,q2),scale:q2,color:'#FFFFFF'});
+  const cm=pop(t,70.9); if(cm>0) card(c,540,1580,620,120,{scale:cm,bg:'#A3E635',draw:c=>txt(c,'COMMENT BELOW 👇',0,4,62,{color:'#12291F',stroke:false})});
+}
+
+// ---------- timeline ----------
+const SCENES=[
+  {s:0,e:7.6,f:S1},{s:7.6,e:11.3,f:S2},{s:11.3,e:18.0,f:S3},{s:18.0,e:20.7,f:S4},{s:20.7,e:26.55,f:S5},
+  {s:26.55,e:35.2,f:S6},{s:35.2,e:42.3,f:S7},{s:42.3,e:45.1,f:S8},{s:45.1,e:47.75,f:S9},{s:47.75,e:50.7,f:S10},
+  {s:50.7,e:54.45,f:S11},{s:54.45,e:60.2,f:S12},{s:60.2,e:65.6,f:S13},{s:65.6,e:TOTAL,f:S14},
+];
+// ---------- English captions, timed to the Spanish narration's phrases ----------
+const CAP_SRC=window.TIMING.caps;
+const CHUNKS=(()=>{const out=[];for(const [s,e,line] of CAP_SRC){
+  const toks=line.split(' ').map(d=>({d,w:d.replace(/[^A-Za-z0-9]/g,'').length+2}));
+  const tot=toks.reduce((a,b)=>a+b.w,0);let acc=s;toks.forEach(k=>{k.s=acc;acc+=(e-s)*k.w/tot;k.e=acc;});
+  let cur=[];const flush=()=>{if(cur.length){out.push({words:cur,s:cur[0].s,e:cur[cur.length-1].e});cur=[];}};
+  for(const k of toks){const len=cur.reduce((a,b)=>a+b.d.length+1,0)+k.d.length;if(cur.length>=3||(cur.length&&len>17))flush();cur.push(k);if(/[.,:?!]$/.test(k.d)&&cur.length>=2)flush();}
+  flush();}
+  out.forEach((ch,i)=>{const n=out[i+1];ch.vis=n?Math.min(n.s,ch.e+.45):ch.e+.6;});return out;})();
+function captions(c,t){
+  const ch=CHUNKS.find(k=>t>=k.s-.02&&t<k.vis); if(!ch) return;
+  const size=78; c.save(); c.font=`${size}px ${FT}`; c.textBaseline='middle';
+  const sp=c.measureText(' ').width; const ws=ch.words.map(w=>c.measureText(w.d.toUpperCase()).width);
+  const total=ws.reduce((a,b)=>a+b,0)+sp*(ws.length-1);
+  const pp=easeBack(prog(t,ch.s,ch.s+.12)); const y=oldT(t)>65.6?1420:1520;
+  c.translate(540,y); c.scale(lerp(.82,1,pp),lerp(.82,1,pp)); c.translate(-540,-y);
+  let x=540-total/2;
+  ch.words.forEach((w,i)=>{ const word=w.d.toUpperCase(); const active=t>=w.s&&t<w.e+.05;
+    const loud=w.d.replace(/[^A-Za-z]/g,'').length>1&&w.d===w.d.toUpperCase()&&/[A-Z]/.test(w.d);
+    c.lineJoin='round'; c.lineWidth=16; c.strokeStyle='#000'; c.strokeText(word,x,y);
+    c.fillStyle=active?'#ffd43b':(loud?'#ff4b3e':'#fff'); c.fillText(word,x,y); x+=ws[i]+sp; });
+  c.restore();
+}
+
+// ---------- compositing (hard cuts with a quick white/black wipe; no blur) ----------
+function renderAt(tr){
+  CUR_T=tr; const t=oldT(tr);
+  let i=SCENES.findIndex(s=>t<s.e); if(i<0) i=SCENES.length-1;
+  const sc=SCENES[i];
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W,H); sc.f(ctx,t-sc.s,t); ctx.restore();
+  // cut accent: thin diagonal wipe on every scene change
+  const d=t-sc.s; if(i>0&&d<.18){ const k=d/.18; ctx.save(); ctx.fillStyle='#111'; ctx.beginPath(); ctx.moveTo(lerp(-300,1400,k),0); ctx.lineTo(lerp(-300,1400,k)+260,0); ctx.lineTo(lerp(-700,1000,k)+260,H); ctx.lineTo(lerp(-700,1000,k),H); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  // gentle vignette (flat, no blur)
+  const v=ctx.createRadialGradient(540,960,700,540,960,1300); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.35)'); ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
+  narrator(ctx,t);
+  captions(ctx,tr);
+  const fade=Math.max(1-prog(tr,0,.3),prog(tr,TOTAL-.4,TOTAL)); if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade})`;ctx.fillRect(0,0,W,H);}
+}
+window.renderAt=renderAt; window.TOTAL=TOTAL;
+
+Promise.all([document.fonts.load('100px Anton'),document.fonts.load('900 40px Playfair')]).then(()=>{
+  window.ready=true;
+  if(!/render/.test(location.search)){
+    document.body.classList.add('preview');
+    const au=new Audio('out/mix.wav'); let t0=null; renderAt(1.5);
+    document.body.onclick=()=>{au.currentTime=0;au.play();t0=performance.now();};
+    (function loop(){if(t0!==null){const t=au.currentTime||(performance.now()-t0)/1000;renderAt(Math.min(t,TOTAL));}requestAnimationFrame(loop);})();
+  }
+});
+</script>
+</body>
+</html>

@@ -21,6 +21,11 @@
 //    tilt    head rotation (rad)  headX, headY  head offset
 //    lean    whole-body rotation  squash  vertical squash/stretch (1 = none)
 //    shake   0..1 tremble          prop(c)  draw something held, before hands
+//    (mauFull) hold(c, {AL, AR}) draws a prop at the hands; legL/legR/kneeL/kneeR pose the legs
+//    skin    (guests only) a skin colour '#D9A27A' or MAU.skinTone(...): face, hands, cel shade and
+//            blush take that tone; ears  true adds small ears in a slightly darker shade.
+//            Mauricio himself never passes it, so he keeps his white head.
+//  MAU.withSkin(tone, fn) runs fn with that skin tone (heads + hands), then restores white.
 // =====================================================================
 (function(){
 const OL = '#17120F';
@@ -34,13 +39,14 @@ const M = {
 };
 
 // ---------------------------------------------------------------- expressions
-// eyes: n w tiny c squeeze cry half narrow evil flat x spiral star heart wink odd
+// eyes: n w tiny c squeeze cry half narrow evil flat x spiral star heart wink odd joy
+// laughing:1 makes the head bounce and the mouth pump in a "ha-ha-ha" rhythm (see LAUGH_HZ)
 // brow: [leftAngle, rightAngle, yOffset]  (+angle = angry, -angle = worried)
 const EXPR = {
   neutral:   {eyes:'n',  brow:[0,0,0],          mouth:'smile'},
   talk:      {eyes:'n',  brow:[0,0,0],          mouth:'smile'},
   happy:     {eyes:'c',  brow:[-.1,-.1,-8],     mouth:'grin',  blush:1},
-  laugh:     {eyes:'squeeze', brow:[-.15,-.15,-12], mouth:'laugh', blush:1, tearDrop:1},
+  laugh:     {eyes:'joy', brow:[-.24,-.24,-18], mouth:'laugh', blush:1.4, joyTears:1, laughing:1},
   wow:       {eyes:'w',  brow:[-.15,-.15,-20],  mouth:'o'},
   shock:     {eyes:'tiny', brow:[-.28,-.28,-26], mouth:'scream', dread:1},
   scream:    {eyes:'squeeze', brow:[-.35,-.35,-10], mouth:'scream', sweat:1},
@@ -67,9 +73,25 @@ const EXPR = {
 };
 
 // ---------------------------------------------------------------- helpers
+// "ha-ha-ha" rhythm for the laugh: 0 (mouth closing) .. 1 (each "ha")
+const LAUGH_HZ = 4.6;
+function laughK(t){ return Math.pow(Math.abs(Math.sin(t*Math.PI*LAUGH_HZ)), .8); }
+function laughing(p){ return !!(EXPR[p.expr] || {}).laughing; }
 function ln(c, pts, w, col){ c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.lineWidth=w; c.strokeStyle=col; c.lineCap='round'; c.lineJoin='round'; c.stroke(); }
 function limb(c, pts, w, col, ow=12){ ln(c, pts, w+ow, OL); ln(c, pts, w, col); }
 function circ(c, x, y, r){ c.beginPath(); c.arc(x, y, r, 0, TAU); }
+// ---------------------------------------------------------------- skin tones (for guest characters)
+const hexMix = (a, b, k) => { const ch = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = ch(a), B = ch(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v)*k).toString(16).padStart(2, '0')).join(''); };
+// one base colour -> {skin, shade (cel shade, ears, neck), cheek (blush)}
+function skinTone(hex){ if (!hex || typeof hex === 'object') return hex;
+  return {skin:hex, shade:hexMix(hex, '#6E3820', .2), ear:hexMix(hex, '#6E3820', .12), cheek:hexMix(hex, '#E0455A', .5)}; }
+function withSkin(tone, fn){
+  const T = skinTone(tone); if (!T) return fn();
+  const keep = [M.skin, M.shade, M.cheek];
+  M.skin = T.skin; M.shade = T.shade; M.cheek = T.cheek;
+  try { return fn(); } finally { [M.skin, M.shade, M.cheek] = keep; }
+}
 function star(c, x, y, r1, r2, n=5, rot=-Math.PI/2){ c.beginPath(); for (let i=0;i<n*2;i++){ const r=i%2?r2:r1, a=rot+i*Math.PI/n; i?c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r):c.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);} c.closePath(); }
 function heart(c, x, y, s){ c.beginPath(); c.moveTo(x, y+s*.9); c.bezierCurveTo(x-s*1.4, y, x-s*.9, y-s*1.1, x, y-s*.35); c.bezierCurveTo(x+s*.9, y-s*1.1, x+s*1.4, y, x, y+s*.9); c.closePath(); }
 
@@ -121,11 +143,17 @@ function hairPath(c){
 }
 
 function mauHead(c, p = {}){
+  if (p.skin && !p._skinned) return withSkin(p.skin, () => mauHead(c, Object.assign({}, p, {_skinned:true})));
   const E = EXPR[p.expr] || EXPR.neutral;
   const t = p.t || 0;
   const R = 100;
   c.save();
   c.lineJoin = 'round'; c.lineCap = 'round';
+  // guest characters (CAST.ball) reuse this face: p.hairBack(c,t) draws behind the skull,
+  // p.hair = 'none' | function(c,t) replaces Mauricio's hair, p.over(c,t) draws on top (glasses, mustache)
+  if (p.hairBack){ c.save(); p.hairBack(c, t); c.restore(); }
+  if (p.ears){ const T = skinTone(p.skin); for (const sx of [-1, 1]){ c.beginPath(); c.ellipse(sx*97, 6, 15, 21, sx*.12, 0, TAU); c.fillStyle = (T && T.ear) || M.shade; c.fill(); c.lineWidth = 6; c.strokeStyle = OL; c.stroke();
+    c.beginPath(); c.arc(sx*99, 6, 8, sx < 0 ? Math.PI*.6 : -Math.PI*.4, sx < 0 ? Math.PI*1.4 : Math.PI*.4); c.lineWidth = 4; c.strokeStyle = M.shade === '#E2E6EE' ? '#C9CED8' : hexMix(M.shade, '#3A1C10', .3); c.stroke(); } }
   // skull + cel shade
   c.fillStyle = M.skin; c.strokeStyle = OL; c.lineWidth = 7;
   circ(c, 0, 0, R); c.fill();
@@ -139,10 +167,11 @@ function mauHead(c, p = {}){
   c.strokeStyle = OL; c.lineWidth = 7; circ(c, 0, 0, R); c.stroke();
 
   // hair (scaled from the original 90-radius design)
+  if (p.hair === 'none'){} else if (typeof p.hair === 'function'){ c.save(); p.hair(c, t); c.restore(); } else {
   c.save(); c.scale(1.11, 1.11);
   c.fillStyle = M.hair; c.lineWidth = 6.3; hairPath(c); c.fill(); c.stroke();
   c.save(); hairPath(c); c.clip(); c.strokeStyle = M.hairL; c.lineWidth = 8; c.beginPath(); c.moveTo(-50, -86); c.quadraticCurveTo(10, -112, 70, -108); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(60, -118); c.quadraticCurveTo(92, -116, 112, -98); c.stroke(); c.restore();
-  c.restore();
+  c.restore(); }
 
   // evil shadow over the upper face
   if (E.shadow){ c.save(); circ(c, 0, 0, R - 3); c.clip(); const g = c.createLinearGradient(0, -R, 0, 30); g.addColorStop(0, 'rgba(20,10,40,.85)'); g.addColorStop(.75, 'rgba(20,10,40,.55)'); g.addColorStop(1, 'rgba(20,10,40,0)'); c.fillStyle = g; c.fillRect(-R, -R, 2*R, R + 30); c.restore(); }
@@ -167,6 +196,12 @@ function mauHead(c, p = {}){
       case 'c': c.lineWidth = 8; c.beginPath(); c.arc(x, y + 10, er*.82, Math.PI*1.12, Math.PI*1.88); c.stroke(); break;
       case 'cry': c.lineWidth = 8; c.beginPath(); c.arc(x, y - 8, er*.8, Math.PI*.15, Math.PI*.85); c.stroke(); break;
       case 'squeeze': c.lineWidth = 8; c.beginPath(); c.moveTo(x - sx*16, y - 14); c.lineTo(x + sx*12, y); c.lineTo(x - sx*16, y + 14); c.stroke(); break;
+      case 'joy': { // laughing squint: a thick happy arc, with the cheek pushing up underneath
+        const sq = laughK(t)*3;
+        c.lineWidth = 9; c.beginPath(); c.arc(x, y + 14 + sq, er*.9, Math.PI*1.1, Math.PI*1.9); c.stroke();
+        c.lineWidth = 5; c.beginPath(); c.arc(x + sx*2, y + 30 + sq, er*.55, Math.PI*1.2, Math.PI*1.8); c.stroke();
+        c.lineWidth = 4; c.beginPath(); c.moveTo(x + sx*er*.95, y + 4 + sq); c.lineTo(x + sx*(er*.95 + 9), y - 3 + sq); c.stroke();
+        break; }
       case 'half': c.save(); c.beginPath(); c.rect(x - er - 8, y - 2 + sx*2, 2*er + 16, er + 12); c.clip(); ball(er); pupil(10, 0, 6); c.restore(); c.lineWidth = 7; ln(c, [[x - er - 2, y - 2 + sx*2], [x + er + 2, y - 2 - sx*1]], 7, OL); break;
       case 'narrow': c.save(); c.beginPath(); c.rect(x - er - 8, y - 10, 2*er + 16, 19); c.clip(); ball(er); pupil(9, 0, 0); c.restore(); ln(c, [[x - er, y - 10 - sx*3], [x + er, y - 10 + sx*3]], 7, OL); ln(c, [[x - er + 4, y + 9], [x + er - 4, y + 9]], 5, OL); break;
       case 'evil': { c.fillStyle = '#FFF6B0'; c.shadowColor = 'rgba(255,220,80,.9)'; c.shadowBlur = 18; c.beginPath(); c.moveTo(x - sx*26, y - 14); c.quadraticCurveTo(x, y + 18, x + sx*24, y + 6); c.quadraticCurveTo(x + sx*2, y - 2, x - sx*26, y - 14); c.closePath(); c.fill(); c.shadowBlur = 0; c.fillStyle = '#C0392B'; circ(c, x + sx*2, y + 3, 4); c.fill(); break; }
@@ -199,7 +234,7 @@ function mauHead(c, p = {}){
   let m = E.mouth;
   const openSet = ['grin','laugh','o','scream','shout','wobble','eek','tongue','evil'];
   if (k > .06 && !openSet.includes(m) && m !== 'teeth') m = 'talk';
-  const amp = openSet.includes(m) ? (.8 + k*.45) : 1;
+  const amp = E.laughing ? (.62 + .5*laughK(t) + k*.15) : openSet.includes(m) ? (.8 + k*.45) : 1;
   c.strokeStyle = OL; c.lineWidth = 7;
   const openMouth = (pathFn, w, h, teethTop, teethBot) => {
     pathFn(); c.fillStyle = M.mouth; c.fill();
@@ -244,6 +279,21 @@ function mauHead(c, p = {}){
       for (let yy = R + 50; yy > ey + 4; yy -= 12) c.lineTo(x0 + 11 + Math.sin(yy*.15 - t*18 + 1)*4, yy);
       c.closePath(); c.fill(); c.stroke(); }
     c.restore(); }
+  if (E.joyTears){ // tears of joy: well up at the outer eye corners, then run down the cheeks
+    c.fillStyle = M.tear; c.strokeStyle = OL; c.lineWidth = 3.5;
+    for (const sx of [-1, 1]){
+      const k2 = (t/1.25 + (sx > 0 ? .45 : 0)) % 1, grow = Math.min(1, k2/.3), run = Math.max(0, (k2 - .3)/.7);
+      const x = sx*(ex + er*.95 + run*10), y = ey + 14 + run*46, r = 4 + grow*4.5;
+      c.globalAlpha = 1 - Math.pow(run, 3);
+      c.beginPath(); c.moveTo(x, y - r*1.9); c.quadraticCurveTo(x + r*1.2, y - r*.2, x, y + r); c.quadraticCurveTo(x - r*1.2, y - r*.2, x, y - r*1.9); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(x - r*.3, y - r*.3, r*.25, r*.45, .3, 0, TAU); c.fill(); c.fillStyle = M.tear;
+    }
+    c.globalAlpha = 1; }
+  if (E.laughing){ // little motion strokes beside the head on each "ha"
+    const lk = laughK(t); if (lk > .3){ c.strokeStyle = OL; c.lineWidth = 6; c.globalAlpha = Math.min(1, (lk - .3)*2.2);
+      for (const sx of [-1, 1]) for (let i = 0; i < 3; i++){ const a = (sx < 0 ? Math.PI : 0) + sx*(-.55 + i*.32), r0 = R + 16 + lk*6, r1 = r0 + 22 - Math.abs(i - 1)*6;
+        c.beginPath(); c.moveTo(Math.cos(a)*r0, Math.sin(a)*r0 - 20); c.lineTo(Math.cos(a)*r1, Math.sin(a)*r1 - 20); c.stroke(); }
+      c.globalAlpha = 1; } }
   if (E.tearDrop){ c.fillStyle = M.tear; c.strokeStyle = OL; c.lineWidth = 3; for (const sx of [-1, 1]){ const k2 = (t*1.4 + (sx > 0 ? .5 : 0)) % 1; const x = sx*(62 + k2*40), y = -16 - Math.sin(k2*Math.PI)*24 + k2*30; c.globalAlpha = 1 - k2; c.beginPath(); c.ellipse(x, y, 7, 9, 0, 0, TAU); c.fill(); c.stroke(); } c.globalAlpha = 1; }
   if (E.sweat || p.sweat){ const k2 = (t*.7) % 1; const x = 92, y = -58 + k2*40; c.globalAlpha = Math.min(1, (1 - k2)*2.5); c.fillStyle = M.tear; c.strokeStyle = OL; c.lineWidth = 4;
     c.beginPath(); c.moveTo(x, y - 26); c.quadraticCurveTo(x + 18, y + 2, x, y + 10); c.quadraticCurveTo(x - 18, y + 2, x, y - 26); c.fill(); c.stroke();
@@ -253,6 +303,7 @@ function mauHead(c, p = {}){
   if (E.sparkle){ c.fillStyle = '#FFD43B'; c.strokeStyle = OL; c.lineWidth = 3; for (const [x, y, ph] of [[-128, -70, 0], [130, -40, .4], [118, 70, .8], [-120, 60, .2]]){ const s = .6 + .4*Math.abs(Math.sin(t*5 + ph*6)); star(c, x, y, 18*s, 6*s, 4); c.fill(); c.stroke(); } }
   if (E.qmark){ c.font = '900 54px "Inter Display", Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 10; c.strokeStyle = OL; c.fillStyle = '#FFD43B';
     for (const [x, y, r, ph] of [[118, -118, .25, 0], [150, -60, .4, .5], [-120, -126, -.3, .3]]){ c.save(); c.translate(x, y + Math.sin(t*4 + ph*5)*6); c.rotate(r); c.strokeText('?', 0, 0); c.fillText('?', 0, 0); c.restore(); } }
+  if (p.over){ c.save(); p.over(c, t); c.restore(); }
   c.restore();
 }
 
@@ -343,12 +394,12 @@ function mauBust(c, x, y, s, p = {}){
   c.save(); c.translate(x + shake[0]*s, y + shake[1]*s); c.scale(s, s);
   if (p.lean) c.rotate(p.lean);
   if (p.squash && p.squash !== 1){ c.translate(0, 600); c.scale(1/Math.sqrt(p.squash), p.squash); c.translate(0, -600); }
-  const breath = Math.sin(t*2.4)*3;
-  c.save(); c.translate(0, breath*.5);
+  const breath = Math.sin(t*2.4)*3, lk = laughing(p) ? laughK(t) : 0;
+  c.save(); c.translate(0, breath*.5 + lk*4);
   bustBody(c);
   c.restore();
   for (const [side, A] of [[-1, L], [1, Rr]]) if (!A.f) bustArm(c, side, A, t);
-  c.save(); c.translate(p.headX || 0, (p.headY || 0) + breath*.2); c.rotate(p.tilt || 0);
+  c.save(); c.translate(p.headX || 0, (p.headY || 0) + breath*.2 - lk*10); c.rotate((p.tilt || 0) + (laughing(p) ? -.05 + lk*.03 : 0));
   mauHead(c, p);
   c.restore();
   if (p.prop) p.prop(c);
@@ -375,9 +426,15 @@ function mauFull(c, x, y, s, p = {}){
   if (!p.noShadow){ c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(0, 0, 100 + hop*.5, 16, 0, 0, TAU); c.fill(); }
   c.translate(0, hop);
   const step = p.walk ? Math.sin(p.walk)*16 : 0;
-  limb(c, [[-26, hemY + 6], [-30 + step, -16]], 24, M.pants, 12);
-  limb(c, [[26, hemY + 6], [30 - step, -16]], 24, M.pants, 12);
-  for (const sx of [-1, 1]){ c.fillStyle = M.shoes; c.strokeStyle = OL; c.lineWidth = 6; c.beginPath(); c.ellipse(sx*38 + (sx < 0 ? step : -step), -9, 34, 14, 0, 0, TAU); c.fill(); c.stroke(); }
+  // legs: legL/legR swing the leg outward (rad), kneeL/kneeR (0..1) lift the foot (bent knee, foreshortened)
+  for (const sx of [-1, 1]){
+    const a = (sx < 0 ? p.legL : p.legR) || 0, b = (sx < 0 ? p.kneeL : p.kneeR) || 0, st = sx < 0 ? step : -step;
+    const hx = sx*26, hy = hemY + 6;
+    const kx = hx + Math.sin(sx*a)*74 + sx*2 + st*.5, ky = hy + Math.cos(a)*74;
+    const sh = 1 - b*.55, fx = kx + Math.sin(sx*a)*76*sh + sx*(2 + b*16) + st*.5, fy = ky + Math.cos(a)*76*sh - b*10;
+    limb(c, [[hx, hy], [kx, ky], [fx, fy]], 24, M.pants, 12);
+    c.save(); c.translate(fx + sx*8, fy + 7); c.rotate(sx*a*.8 - b*sx*.3); c.fillStyle = M.shoes; c.strokeStyle = OL; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 0, 34, 14, 0, 0, TAU); c.fill(); c.stroke(); c.restore();
+  }
   const arm = side => {
     const a = fArm(side < 0 ? (p.armL || 'down') : (p.armR || 'down'));
     const sx = side*(sw - 12), sy = shY + 18;
@@ -399,14 +456,16 @@ function mauFull(c, x, y, s, p = {}){
   if (p.book){ c.save(); c.translate(0, shY + 96); c.rotate(p.bookTilt || 0); c.fillStyle = '#7A2E2E'; c.lineWidth = 6; c.beginPath(); c.moveTo(-96, -52); c.lineTo(96, -52); c.lineTo(100, 46); c.lineTo(-100, 46); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#FFFDF5'; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*88, -46); c.quadraticCurveTo(sx*42, -58, 0, -42); c.lineTo(0, 40); c.quadraticCurveTo(sx*42, 30, sx*90, 40); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
   for (const A of [AL, AR]){ limb(c, [[A.sx, A.sy], [A.ex, A.ey]], 26, M.jacket, 12); limb(c, [[A.ex, A.ey], [A.hx, A.hy]], 22, M.jacket, 12); }
   if (p.pointer){ const A = AR, dx = Math.sin(A.ang), dy = Math.cos(A.ang); const Lp = 270; limb(c, [[A.hx - dx*20, A.hy - dy*20], [A.hx + dx*Lp, A.hy + dy*Lp]], 8, M.pointer, 10); ln(c, [[A.hx + dx*(Lp - 26), A.hy + dy*(Lp - 26)], [A.hx + dx*Lp, A.hy + dy*Lp]], 10, OL); }
+  if (p.hold){ c.save(); p.hold(c, {AL, AR}); c.restore(); }   // a prop held in the hands (drawn over the arms, under the gloves)
   for (const A of [AL, AR]){ const g = (p.pointer && A.side > 0) ? 'fist' : A.g; hand(c, A.hx, A.hy, .5, Math.PI - A.ang + (A.side < 0 ? 0 : 0), g, A.side < 0, 8); }
   // neck + head
   c.fillStyle = M.skin; c.lineWidth = 6; c.beginPath(); c.rect(-14, shY - 30, 28, 32); c.fill(); c.stroke();
-  c.save(); c.translate(p.headX || 0, -455 + (p.headY || 0)); c.rotate(p.tilt || 0); c.scale(.92, .92);
+  const lkf = laughing(p) ? laughK(t) : 0;
+  c.save(); c.translate(p.headX || 0, -455 + (p.headY || 0) - lkf*9); c.rotate((p.tilt || 0) + (lkf ? -.05 + lkf*.03 : 0)); c.scale(.92, .92);
   mauHead(c, p);
   c.restore();
   c.restore();
 }
 
-window.MAU = {OL, M, EXPR, GEST, ARMP, POSES, ARMS, mauHead, mauBust, mauFull, hand, mixPose, mixArm, poseOf, star, heart, limb, ln, circ};
+window.MAU = {OL, M, skinTone, withSkin, EXPR, GEST, ARMP, POSES, ARMS, mauHead, mauBust, mauFull, hand, mixPose, mixArm, poseOf, star, heart, limb, ln, circ};
 })();

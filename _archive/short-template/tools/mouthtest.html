@@ -1,0 +1,10 @@
+<!doctype html><html><body style="margin:0;background:#F2EEE6"><canvas id="c" width="1800" height="900"></canvas>
+<script src="../toon.js"></script><script>
+// Viseme reference sheet: row 1 = mouth shapes, row 2 = same shapes with different expressions
+const c=document.getElementById('c').getContext('2d');
+const V=[['rest',{open:0}],['M/B/P',{open:.02}],['AH',{open:.9,wide:.2}],['EE',{open:.35,wide:.9,teeth:.4}],['OH',{open:.6,round:.8}],['OO',{open:.3,round:1}],['S/SH',{open:.15,teeth:1,wide:.4}],['EH',{open:.55,wide:.55}],['UH',{open:.4}]];
+c.font='bold 30px sans-serif';c.textAlign='center';
+c.fillStyle='#fff';c.fillRect(0,0,1800,900);V.forEach(([n,v],i)=>{c.save();c.beginPath();c.rect(i*200,0,200,440);c.clip();toon(c,'mauricio',100+i*200,830,1.3,{expr:'talk',vis:v,noShadow:true});c.restore();c.fillStyle='#222';c.fillText(n,100+i*200,425);});
+const X=['happy','wow','ohno','trust','determined','sad','blown','huh','angry'];
+X.forEach((e,i)=>{c.save();c.beginPath();c.rect(i*200,450,200,440);c.clip();toon(c,'mauricio',100+i*200,1280,1.3,{expr:e,vis:{open:.5,wide:.3},noShadow:true});c.restore();c.fillStyle='#222';c.fillText(e,100+i*200,875);});
+window.done=true;</script></body></html>
