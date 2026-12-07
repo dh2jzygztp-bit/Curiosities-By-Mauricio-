@@ -67,7 +67,21 @@ def alarm(length=2.0):
     return filt(s, hi=3000) * np.minimum(1, t / 0.05) * np.minimum(1, (length - t) / 0.2) * 0.22
 def rumble(length=2.0):
     t = T(length); return norm(filt(noise(length), hi=120)) * np.sin(np.pi * t / length) * 0.7
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+def crack():
+    t = T(0.25); click = filt(noise(0.25), lo=1800, hi=9000) * env(len(t), 0.0003, 0.012)
+    thump = np.sin(2 * np.pi * (180 + 90 * np.exp(-t / 0.02)) * t) * env(len(t), 0.001, 0.05)
+    wet = filt(noise(0.25), lo=300, hi=2500) * env(len(t), 0.02, 0.07) * 0.5
+    return norm(click * 0.9 + thump * 0.6 + wet) * 0.8
+def sizzle(length=2.6):
+    t = T(length); n = filt(noise(length), lo=2500, hi=9000)
+    crackle = np.zeros(len(t))
+    for _ in range(int(length * 70)):
+        i = int(rng.random() * (len(t) - 400)); crackle[i:i + 300] += rng.standard_normal(300) * np.exp(-np.arange(300) / 40) * rng.random()
+    return norm(n * (0.35 + 0.15 * np.sin(2 * np.pi * 7 * t)) + filt(crackle, lo=1500) * 0.9) * np.minimum(1, t / 0.08) * np.minimum(1, (length - t) / 0.5) * 0.6
+def wind(length=3.0):
+    t = T(length); n = filt(noise(length), lo=120, hi=900, order=2)
+    return norm(n) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.45 * t)) * np.minimum(1, t / 0.4) * np.minimum(1, (length - t) / 0.7) * 0.35
+SFX = {'crack': crack, 'sizzle': sizzle, 'wind': wind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
 
 
 def decode(path, start=0.0, length=None):

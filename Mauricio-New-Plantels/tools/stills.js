@@ -8,7 +8,7 @@ const path = require('path'), fs = require('fs');
   const [video, dir, ...times] = process.argv.slice(2);
   if (!video || !dir) { console.log('usage: node tools/stills.js <video.js> <outdir> [seconds...]'); process.exit(1); }
   fs.mkdirSync(dir, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('pageerror', e => console.log('PAGEERROR:', e.message));
   page.on('console', m => { if (m.type() === 'error') console.log('console:', m.text()); });

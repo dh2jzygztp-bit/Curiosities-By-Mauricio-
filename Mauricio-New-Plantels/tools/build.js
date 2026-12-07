@@ -47,7 +47,7 @@ async function renderRange(browser, a, b, file, fps) {
 
 (async () => {
   const t0 = Date.now();
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   const page = await openPage(browser);
   const info = await page.evaluate(() => ({ total: window.TOTAL, fps: window.FPS, events: window.SFX_EVENTS, voice: CFG.voice || null, title: CFG.title || '' }));
   await page.close();

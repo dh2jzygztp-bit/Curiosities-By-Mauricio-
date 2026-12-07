@@ -1,27 +1,39 @@
-# Hoja de reglas — estilo Ricks Clips (PROVISIONAL)
+# Hoja de reglas — estilo Ricks Clips (v2, basada en 6 Shorts analizados)
 
-> **Estado:** solo con datos verificados (lista de 152 Shorts del canal con vistas y títulos).
-> **No pude bajar videos ni fotogramas**, así que NO hay medidas de cámara, duración de tomas, colores, luz ni voz. Esas reglas quedan vacías hasta tener los videos.
+Detalle completo y dudas: `analisis-ricksclips.md`. Plantilla que las aplica: `Mauricio-New-Plantels/world.js`.
 
-## Lo que sí sé (medido sobre 152 Shorts de @ricksclips3000)
-- Vistas totales ≈ 477 M; mediana ≈ 725 mil; máximo 36 M; mínimo 25 mil. Pocos videos cargan casi todo el éxito.
-- El canal tiene **dos épocas**: historias/curiosidades narradas (≈86 Shorts, mediana ≈ 1,15 M, 25 con ≥ 5 M) y clips tipo película/humor con emojis y `#shorts` (≈66, mediana ≈ 570 mil, pocos pasan de 1 M). *División aproximada, hecha por el estilo del título.*
-- Los más vistos son todos de la época de historias: *The Ancient Jar That Warned an Empire* (36 M), *Why Perfect Railroads Don't Work* (33 M), *The Job Nobody Wants in Japan* (19 M), *Why Sailors Carried Storm Oil* (17 M).
+**Formato:** vertical 1080×1920, 30 fps, 45–70 s, **voz continua sin silencios (~2,5 palabras/s)**, sin música propia.
 
-## Reglas de título (observadas, no medidas en video)
-1. Una sola idea curiosa en 4–8 palabras, en inglés, sin emojis ni hashtags.
-2. Empieza con **The…** (18 de 86), **Why…**, **What…**, **How…**: promete una explicación.
-3. Tema con "misterio cotidiano" (Japón, ferrocarriles, imperios antiguos, objetos raros).
-4. Los videos con emojis (💀😭🤣) y `#shorts` rinden menos que los de título limpio.
+## Historia
+1. **Gancho en la 1.ª frase:** ya en plena acción con una rareza concreta ("He drilled 82 holes into wood…"). Sin saludo ni título.
+2. Un protagonista con un plan raro; los demás dudan con cara deadpan.
+3. **Escalada** con *Then / But / Except / So* cada 8–12 s; aparece una amenaza.
+4. **Explica el mecanismo con tomas macro** del objeto clave.
+5. **Remate exagerado** (explosión, ola, terremoto) + **cara inexpresiva** o frase seca de 1–3 palabras. Corte seco, sin despedida.
 
-## Reglas de imagen, cámara, voz, letras, inicio y final
-**Sin datos.** Pendiente de analizar fotogramas.
+## Cámara y montaje
+- **Una toma nueva cada ~1,5–3 s** (≈30 tomas por minuto). Cambia siempre de ángulo y distancia: ancho → primer plano → macro.
+- **Cámara siempre en movimiento:** dolly-in lento, grúa que baja, órbita, tilt, leve balanceo. El mundo se mueve; el personaje apenas.
+- **Transición por defecto: fundido cruzado rápido (~0,25 s).** Barrido (whip) solo para acción.
+- Contrapicado épico, macro con fondo desenfocado, cambio de toma al cambiar de frase.
 
-## Comparación con otros canales
-Solo vi canales pequeños que **copian los mismos títulos** (p. ej. *Nex Toon*, *Brain Break*, *New Way*, con decenas o cientos de vistas). Sirven para comparar "mismo tema, otro resultado", pero no pude estudiar sus videos.
+## Personajes (2D en mundo 3D)
+- Cabeza círculo blanco grande + contorno grueso + cara mínima (cejas expresivas). Palos finos de brazos/piernas + ropa pintada con detalles. **Un accesorio que lo identifica.**
+- Son **carteles**: miran a cámara, proyectan sombra en el suelo y se tiñen con la luz de la escena.
 
-## Menos seguro (honesto)
-- Separar "épocas" por el título puede mezclar videos.
-- Vistas ≠ calidad: no sé la fecha de cada Short; los viejos acumulan más.
-- No encontré un segundo canal exitoso del mismo estilo; los candidatos eran copias pequeñas.
-- Una página de marketing afirma "2D plano en entornos 3D con luz, narrador rápido y rótulos cortos"; **no verificado**.
+## Mundo y luz
+- 3D estilizado con materiales ricos, **paleta saturada y contraste alto**, **luz cálida vs fría**, hora dorada, contraluz con bloom, niebla en la distancia, nubes de dibujo, clima que cuenta la historia.
+
+## Letras
+- **1–3 palabras a la vez**, en el orden hablado, cambio cada ~0,5 s.
+- Sans pesada (Inter Black), **blanca, contorno negro grueso + sombra, mayúscula normal (no TODO MAYÚSCULAS)**, con puntuación.
+- Centradas, a **~64 % de la altura** (por debajo de la cara). Sin color de énfasis.
+
+## Voz
+- **Una sola voz** masculina seca y sarcástica, rápida, énfasis en la última palabra de cada frase.
+
+## Lo que NO sé todavía (menos seguro)
+- Retención y vistas por video (solo las ve el dueño del canal).
+- Identidad exacta de la voz, y si hay música/efectos por palabra.
+- Colores exactos (las grabaciones recomprimen). Duración exacta de tomas (estimada).
+- Solo 6 de los 8 videos pedidos; "qué los hace virales" es hipótesis.
