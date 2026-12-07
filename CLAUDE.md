@@ -11,3 +11,8 @@
 - If an old video needs Mauricio, draw him with `MAU.mauBust` / `MAU.mauFull` from `Mauricio-New-Plantels/mauricio.js`. See `arkhipov-short/index.html` for an example.
 - Put each video in its own folder next to the kit (for example `emu-war/`), with a `video.js`. Follow `Mauricio-New-Plantels/README.md`.
 - Don't re-render a finished video unless the user asks for it.
+
+## Voiceover scripts (ElevenLabs)
+
+- The first line of every short must be **super active**: start with a high-energy tag like `[shouting, super energetic]` or `[excited]`.
+- **Never** open a short with `[whispering]`, `[whispers]` or any calm or quiet tag. Whispers are fine later in the video, never at the start.
