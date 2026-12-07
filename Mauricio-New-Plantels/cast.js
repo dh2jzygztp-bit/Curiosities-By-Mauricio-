@@ -2,7 +2,7 @@
 // =====================================================================
 //  MAURICIO NEW PLANTELS — guest cast (from the Arkhipov short)
 //  Full-body characters drawn in the same style as Mauricio:
-//  arkhipov, captain, politruk, sailor, sailor2.
+//  arkhipov, captain, politruk, sailor, sailor2, khrushchev.
 //  Mauricio himself is NOT here: CAST.toon(c, 'mauricio', ...) draws the new Mauricio (MAU.mauFull).
 //    CAST.toon(c, who, x, feetY, scale, {expr, talk, armL, armR, flip, blink, tilt, sweat, medal})
 //  Add a new guest by adding an entry to CH (kind 'off' = officer, 'sailor', 'robe' = ancient robes).
@@ -23,6 +23,8 @@ const OUTLINE = '#111111';
 const CH = {
   arkhipov: {kind:'off', skin:'#F2C4A0', hair:'#4A3222', cheek:'#EE9B86', brow:'#2E1F14', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:76, hw:70, legW:30, nose:true},
   captain:  {kind:'off', skin:'#EDB48E', hair:'#222222', cheek:'#E58C78', brow:'#141414', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:82, hw:76, legW:32, nose:true, mustache:true, browW:13},
+  // Nikita Khrushchev (Soviet leader, 1953–64): bald, stocky, dark suit, Hero stars, no cap
+  khrushchev:{kind:'off', skin:'#F3C7AA', hair:'#BDB5AA', cheek:'#EE8F80', brow:'#9C8F80', uni:'#3A3F4A', uniL:'#4C5363', gold:'#2A2E36', cap:'#1A1F2C', sw:92, hw:94, legW:34, nose:true, noCap:true, stars:3, browW:11},
   politruk: {kind:'off', skin:'#F3CDB0', hair:'#7A5634', cheek:'#EE9B86', brow:'#5A3E24', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:76, hw:72, legW:30, nose:true, glasses:true},
   sailor:   {kind:'sailor', skin:'#F0C29C', hair:'#3A2A1C', cheek:'#EE9B86', brow:'#2E1F14', stripes:'#22307A', pants:'#2C3550', sw:66, hw:62, legW:26, nose:true},
   sailor2:  {kind:'sailor', skin:'#E2A97E', hair:'#1C1410', cheek:'#D98870', brow:'#1C1410', stripes:'#22307A', pants:'#2C3550', sw:70, hw:66, legW:26, nose:true},
@@ -161,6 +163,7 @@ function toon(c, sp, x, y, s, p = {}){
     for (const bx of [-20, 20]) for (const by of [shY+96, shY+136, shY+176]){ c.fillStyle = S.gold; c.beginPath(); c.arc(bx, by, 7, 0, Math.PI*2); c.fill(); c.lineWidth = 3; c.stroke(); }
     for (const sx of [-1, 1]){ c.save(); c.translate(sx*(sw-24), shY+4); c.rotate(sx*.12); c.fillStyle = S.gold; c.lineWidth = 4; c.fillRect(-24, -8, 48, 16); c.strokeRect(-24, -8, 48, 16); c.fillStyle = '#B8860B'; c.fillRect(-24, -2, 48, 3); c.restore(); }
     if (p.medal){ c.fillStyle = '#C0392B'; c.fillRect(-48, shY+70, 22, 10); }
+    for (let i = 0; i < (S.stars || 0); i++){ const cx = -64 + i*20, cy = shY + 74; c.fillStyle = '#F5C542'; c.lineWidth = 3; c.beginPath(); for (let j = 0; j < 10; j++){ const r = j % 2 ? 4.5 : 11, a = -Math.PI/2 + j*Math.PI/5; c.lineTo(cx + Math.cos(a)*r, cy + Math.sin(a)*r); } c.closePath(); c.fill(); c.stroke(); }
   } else {
     c.fillStyle = S.stripes; c.beginPath(); c.moveTo(-30, shY); c.lineTo(0, shY+46); c.lineTo(30, shY); c.closePath(); c.fill(); c.stroke();
     ln(c, [[-22, shY+4], [0, shY+36], [22, shY+4]], 3, '#FFFFFF');
@@ -309,7 +312,7 @@ function head(c, S, E, p){
   }
   if (S.kind === 'robe') robeHat(c, S, p);
   // officer cap (drawn over the head)
-  if (S.kind === 'off'){
+  if (S.kind === 'off' && !S.noCap){
     c.save(); c.translate(0, -16);
     c.lineWidth = 5; c.strokeStyle = OUTLINE;
     c.fillStyle = S.cap; c.beginPath(); c.moveTo(-98, -56); c.bezierCurveTo(-128, -118, -60, -146, 0, -144); c.bezierCurveTo(60, -146, 128, -118, 98, -56); c.closePath(); c.fill(); c.stroke();
@@ -651,7 +654,7 @@ function beard(c, col){ // full beard along the jaw; the mouth sits in a bare pa
   c.beginPath(); c.moveTo(-99, 8); c.bezierCurveTo(-102, 84, -62, 132, 0, 132); c.bezierCurveTo(62, 132, 102, 84, 99, 8);
   c.bezierCurveTo(90, 30, 74, 40, 56, 36); c.quadraticCurveTo(0, 22, -56, 36); c.bezierCurveTo(-74, 40, -90, 30, -99, 8); c.closePath(); fillOL(c, col, 6);
   c.strokeStyle = shade(col, 1.9); c.lineWidth = 4; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*80, 60); c.quadraticCurveTo(sx*60, 100, sx*24, 116); c.stroke(); }
-  c.beginPath(); c.ellipse(0, 62, 46, 30, 0, 0, TAU); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = OL; c.lineWidth = 5; c.beginPath(); c.ellipse(0, 62, 46, 30, 0, Math.PI*.15, Math.PI*.85); c.stroke(); }
+  c.beginPath(); c.ellipse(0, 62, 46, 30, 0, 0, TAU); c.fillStyle = MAU.M.skin; c.fill(); c.strokeStyle = OL; c.lineWidth = 5; c.beginPath(); c.ellipse(0, 62, 46, 30, 0, Math.PI*.15, Math.PI*.85); c.stroke(); }
 function mustache(c, col){ c.beginPath(); c.moveTo(-42, 44); c.quadraticCurveTo(-22, 20, 0, 33); c.quadraticCurveTo(22, 20, 42, 44); c.quadraticCurveTo(20, 34, 0, 40); c.quadraticCurveTo(-20, 34, -42, 44); c.closePath(); fillOL(c, col, 4); }
 function glasses(c){ c.strokeStyle = OL; c.lineWidth = 6; for (const sx of [-1, 1]){ c.beginPath(); c.arc(sx*36, -8, 33, 0, TAU); c.fillStyle = 'rgba(200,230,255,.18)'; c.fill(); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 4; c.beginPath(); c.moveTo(sx*36 - 18, -26); c.lineTo(sx*36 - 6, -34); c.stroke(); c.strokeStyle = OL; c.lineWidth = 6; }
   c.beginPath(); c.moveTo(-4, -10); c.quadraticCurveTo(0, -16, 4, -10); c.stroke(); for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*69, -14); c.lineTo(sx*96, -22); c.stroke(); } }
@@ -672,8 +675,13 @@ function lashes(c, expr, blink){
 // ---- body
 const ARMX = {clap:[.95, -1.75, 'open'], hold:[.55, -1.5, 'fist'], mouth:[.35, -2.75, 'open'], eyes:[.4, -2.95, 'open'], cross:[.6, -2.1, 'fist'], cheer:[2.7, .1, 'fist'], beg:[1.0, -1.2, 'open']};
 const armP = a => typeof a === 'string' ? (ARMX[a] || MAU.ARMS[a] || MAU.ARMS.down) : (a || MAU.ARMS.down);
+// skin tone: p.skinTone or S.skinTone (a colour like '#D9A27A'); left out, the guest keeps the white head
 function ball(c, sp, x, y, s, p = {}){
-  const S = typeof sp === 'string' ? (GUESTS[sp] || GUESTS.man) : sp;
+  const S0 = typeof sp === 'string' ? (GUESTS[sp] || GUESTS.man) : sp, tone = p.skinTone || S0.skinTone;
+  if (tone) return MAU.withSkin(tone, () => ballDraw(c, S0, x, y, s, p, tone));
+  return ballDraw(c, S0, x, y, s, p, null);
+}
+function ballDraw(c, S, x, y, s, p, tone){
   const kid = !!S.kid, t = p.t || 0;
   const G = kid ? {shY:-262, hemY:-128, head:-362, hs:1.0, sw:50, hw:46, legW:20, up:70, fo:66, th:58, sh:60}
                 : {shY:-350, hemY:-170, head:-455, hs:.94, sw:64, hw:58, legW:24, up:92, fo:86, th:74, sh:76};
@@ -762,17 +770,17 @@ function ball(c, sp, x, y, s, p = {}){
     if (S.tie){ c.fillStyle = S.tie; c.lineWidth = 4; c.beginPath(); c.moveTo(-6, shY + 6); c.lineTo(6, shY + 6); c.lineTo(8, shY + 40); c.lineTo(0, shY + 50); c.lineTo(-8, shY + 40); c.closePath(); c.fill(); c.stroke(); c.lineWidth = 7; }
   }
   // arms + hands (cuffs on long sleeves)
-  const sleeve = fit === 'labcoat' ? '#F7F7F2' : top, fore = fit === 'tshirt' ? '#FFFFFF' : sleeve;
+  const sleeve = fit === 'labcoat' ? '#F7F7F2' : top, fore = fit === 'tshirt' ? (tone ? MAU.M.skin : '#FFFFFF') : sleeve;
   for (const A of [AL, AR]){ limb(c, [[A.sx, A.sy], [A.ex, A.ey]], kid ? 22 : 26, sleeve, 12); limb(c, [[A.ex, A.ey], [A.hx, A.hy]], kid ? 19 : 22, fore, 12);
     if (loose){ const u = .78, cx = A.ex + (A.hx - A.ex)*u, cy = A.ey + (A.hy - A.ey)*u, dx = A.hx - A.ex, dy = A.hy - A.ey, L = Math.hypot(dx, dy) || 1; ln(c, [[cx - dx/L*6, cy - dy/L*6], [cx + dx/L*6, cy + dy/L*6]], kid ? 22 : 25, trim); } }
   if (p.hold) { c.save(); p.hold(c, {AL, AR, G}); c.restore(); }
   for (const A of [AL, AR]) MAU.hand(c, A.hx, A.hy, kid ? .44 : .5, Math.PI - A.ang, A.g, A.side < 0, 8);
   // neck + head
-  c.fillStyle = '#FFFFFF'; c.strokeStyle = OL; c.lineWidth = 6; c.beginPath(); c.rect(-14, shY - 30, 28, 32); c.fill(); c.stroke();
+  c.fillStyle = tone ? MAU.M.shade : '#FFFFFF'; c.strokeStyle = OL; c.lineWidth = 6; c.beginPath(); c.rect(-14, shY - 30, 28, 32); c.fill(); c.stroke();
   const H = (HAIR[S.hair || 'kid'] || HAIR.kid)(S);
   const hairCol = S.hairCol || '#1E1612';
   c.save(); c.translate(p.headX || 0, G.head + (p.headY || 0) + br*2); c.rotate(p.tilt || 0); c.scale(G.hs, G.hs);
-  MAU.mauHead(c, {t, expr:p.expr || 'neutral', talk:p.talk || 0, blink:p.blink, look:p.look, shake:p.shake, sweat:p.sweat,
+  MAU.mauHead(c, {t, expr:p.expr || 'neutral', talk:p.talk || 0, blink:p.blink, look:p.look, shake:p.shake, sweat:p.sweat, ears:!!tone && !S.noEars,
     hairBack:H.back, hair:(cc, tt) => { if (S.beard) beard(cc, hairCol); if (H.front) H.front(cc, tt); },
     over:(cc) => { if (S.lashes) lashes(cc, p.expr || 'neutral', p.blink); if (S.mustache) mustache(cc, hairCol); if (S.glasses) glasses(cc); if (S.shades) shades(cc); if (S.over) S.over(cc, t, p); }});
   c.restore();

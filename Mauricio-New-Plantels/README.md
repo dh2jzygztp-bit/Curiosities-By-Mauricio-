@@ -52,8 +52,10 @@ These go at the top level of `VIDEO({...})`, next to `shots` (see `../no-pain/vi
 - `include:['sets.js', 'shots.js']`: your own scripts, loaded in order before the video. Use them to add templates (`TPL.name = {dur, draw(c, lt, s, X), sfx(s)}`).
 - `noBlur:true`: no blur anywhere. Transitions stay sharp. A `whip` then butts the two shots together with an ink seam (add `noBlurWhip:'streaks'` for white speed streaks instead, as in `../hand-on-the-wall/`). `zoom` and `swirl` drop their ghost copies. See *Camera moves and no blur* below.
 - `fade:false`: no black fade in or out (use it for videos that loop). `vignette:.2` and `grain:.03` change those overlays; `0` turns them off.
-- `cutSfx:false`: no automatic whoosh on transitions, for when your shots place their own sounds. Each shot can also have `sfx:[[t, 'pop', gain]]`, with `t` in seconds from the shot start.
+- `cutSfx:false`: no automatic whoosh on transitions, for when your shots place their own sounds. Each shot can also have `sfx:[[t, 'pop', gain]]`, with `t` in seconds from the shot start. Template `sfx(s)` functions use the same convention: seconds from the shot start, never global video time. `build.js` stops before rendering if most of the sound effects land in the first 2.5 s, because that means the times were given in the wrong convention.
 - `music:{src:'music/song.mp3', start:1.6, vol:.2, tempo:1.08, duck:.5, cuts:[[8.1, 8.8]]}`: `build.js` mixes this in when you don't pass `--music`. The song starts `start` seconds in and plays at `tempo` speed. It dips under the voice by `duck` and stops for each `cuts` window (times in the video).
+  - Optional: `fadeIn` and `fadeOut` (seconds, default 0.4 and 1.2), and `duckAttack` and `duckRelease` (seconds, default 0.03 and 0.4). Slower values, such as `duckAttack:.15, duckRelease:.9`, stop the music from pumping between phrases.
+  - The final mix is measured, raised to about -14 LUFS with one fixed gain (so the level never swells at the start), and then a fast limiter at -2 dBFS catches the loudest peaks.
 - Captions can carry exact word times: `'What@0.00 would@0.26 *YOUR*@0.42'`.
 
 ## The 15 templates
@@ -157,7 +159,8 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up), `mauFull` (full body), `mauHead`, `hand`, plus the `EXPR`, `POSES` and `GEST` tables.
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
-- `cast.js`: the story characters used by `scene`: Arkhipov, captain, commissar, sailors, and the Babylon robe cast.
+- `cast.js`: the story characters used by `scene`: Arkhipov, captain, commissar, sailors, and the Babylon robe cast. `CAST.ball` guests take `skinTone:'#D9A27A'` (in the species or in `p`) for a realistic skin tone on the face, ears, neck, hands and bare arms; left out, they keep the white head.
+- Skin tones: `MAU.skinTone(hex)` gives `{skin, shade, ear, cheek}`, `MAU.withSkin(tone, fn)` draws with that tone, and `MAU.mauHead` takes `skin` and `ears`. Mauricio himself never uses them.
 - `sets.js`: story backgrounds (palace, plaster, cityNight, desert, mideast) and their props/icons.
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.

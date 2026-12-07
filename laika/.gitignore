@@ -1,0 +1,4 @@
+# Render by-products (segments, the no-music copy, the event log, thumbnail stills).
+# Only out/laika_with_music.mp4 is kept in git.
+out/*
+!out/laika_with_music.mp4
