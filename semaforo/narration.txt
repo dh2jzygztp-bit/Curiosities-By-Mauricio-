@@ -1,0 +1,33 @@
+[whispers] Este semáforo... [short pause] está a punto de explotar.
+
+[slowly] Y el policía que lo maneja... [short pause] no tiene ni idea.
+
+[calm] Londres, 1868. Frente al Parlamento, los carruajes atropellan gente casi a diario.
+
+[slowly] Un ingeniero de trenes, John Peake Knight, copia lo que ya funcionaba en las vías: [short pause] rojo... para detenerse.
+
+[curious] ¿Por qué rojo? [short pause] Porque se ve desde muy lejos... y tu cerebro ya lo asocia con peligro.
+
+[slowly] Levanta una columna de hierro de seis metros... [short pause] y de noche, la ilumina con gas.
+
+[whispers] Gas.
+
+[slowly] Por dentro, el gas se va escapando... [long pause] y el 2 de enero de 1869...
+
+[whispers] ...explota.
+
+[calm] El policía queda herido. Y Londres no lo vuelve a intentar en casi sesenta años.
+
+[curious] Pero en las vías había otro problema. [short pause] El verde significaba "precaución"... y el blanco, "avanza". [short pause] Y el blanco se confundía con cualquier farol.
+
+[slowly] Así que el verde se quedó con su lugar.
+
+[calm] En 1914, Cleveland prende los primeros semáforos eléctricos: rojo y verde.
+
+[curious] ¿Y el amarillo? [short pause] En 1920, un policía de Detroit, William Potts, nota que nadie alcanza a frenar... [short pause] y agrega la luz de en medio.
+
+[softly] Tres colores... [short pause] nacidos de trenes, errores... y una explosión.
+
+[whispers] Así que la próxima vez que un rojo tarde demasiado... [short pause] agradece que ya no sea de gas.
+
+[mischievously] ¿Tú frenas en el amarillo... [short pause] o aceleras?
