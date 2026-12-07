@@ -2,7 +2,38 @@
 
 A 2D vertical short of **48–55 s** made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit and the rules in [`../el-comandante/formula-goldfish.md`](../el-comandante/formula-goldfish.md). Mauricio is a **scuba diver inside the story**, never in a circle. He goes deeper and deeper and meets six creatures, each one bigger than the last. The video ends by offering a part 2 about prehistoric ocean giants.
 
-**Status:** script ready (`narration_elevenlabs.txt`), waiting for the voiceover. A shorter older draft is on the branch `claude/lucid-meitner-ggb4gu`; this one replaces it.
+**Status:** finished. The video is `out/ocean-sizes_with_music.mp4` (1080×1920, 30 fps, 53.3 s, 48 shots, no blur). Thumbnail, title, description and `youtube.txt` are **not made yet** (the user asked to leave them for later).
+
+## Files
+
+| File | What it has |
+|---|---|
+| `video.js` | The video: voice, music, captions, camera and the list of 48 shots. Build it with `node tools/build.js ../ocean-sizes/video.js` from `Mauricio-New-Plantels/`. |
+| `base.js` | The kit helpers this video uses (copied from `laika/base.js`): `S.T` with local sound effect times, banners, tags, camera punch and shake. |
+| `chars.js` | Mauricio as a scuba diver (`OS.diverBust`, `OS.diverFull`, `OS.diverSwim`, drawn on top of `MAU.mauBust` / `MAU.mauFull`, hair visible), the six creatures (pygmy seahorse, green sea turtle, king salmon, great white, giant squid, blue whale) and the megalodon, plus the size props: fingernail, kid, school bus, elephant on a scale, finger with krill, measuring tapes and size tags. |
+| `sets.js` | One ocean that goes down: reef → open blue → twilight → dark (Mauricio's lamp) → the whale; corals, kelp, fish schools, jellyfish, marine snow, the red prehistoric water. |
+| `shots1.js`, `shots2.js` | The 48 shot templates. `os_hook` and `os_loop` share `S.hookScene`, so the last frame leads straight back into frame 0. |
+| `narration_elevenlabs.txt` | The script as pasted into ElevenLabs. |
+| `voice_take_a.mp3`, `voice_take_b.mp3` | The two original takes ("Adam – Radio Announcer"), with `words_take_a.json` / `words_take_b.json`. |
+| `voice.mp3`, `words.json`, `voice_env.js` | The tightened voice used in the video, its word times and its mouth envelope. |
+| `captions.txt`, `caps.json` | The captions (highlighted words between `*…*`). |
+| `out/ocean-sizes_with_music.mp4` | The finished video (the only file in `out/` that is committed). |
+
+## Voice, take and music
+
+- **Take B** (71.0 s raw, Take A was 72.7 s). Same words in both; B was the shorter one, so it needed less speeding up to land under a minute.
+- Tightened and sped up **1.22×** to 53.2 s. ElevenLabs leaves a reverb tail of about -35 dB in its pauses, so the silence threshold had to be raised to -30 dB:
+
+  ```
+  cd Mauricio-New-Plantels
+  python3 tools/tighten.py ../ocean-sizes/voice_take_b.mp3 ../ocean-sizes/words_take_b.json ../ocean-sizes/voice.mp3 \
+    --tempo 1.22 --sentence .18 --comma .09 --word .04 --silence-db -30 \
+    --keep "right?=0.30" "wrong.=0.36" "move.=0.50" "lived.=0.26" "twist?=0.24" "eye.=0.2"
+  ```
+
+  The word times were made again from `voice.mp3` with faster-whisper (English, model "small").
+- Music: **"Hyperfun" by Kevin MacLeod** (incompetech.com), CC BY 4.0, from the first frame to the last, with no cuts and no tempo change. Volume .19, ducking `duck .35, attack .15, release .9`, `fadeIn .02, fadeOut .35`.
+- About 50 short sound effects with local times, spread over the whole video (see `out/ocean-sizes_events.json`); none pile up at the start.
 
 ## Script
 
@@ -33,9 +64,9 @@ A 2D vertical short of **48–55 s** made with the [Mauricio New Plantels](../Ma
 - Blue whale: up to about 30 m, the biggest animal known to have ever lived. Tongue about 2.7 t (an elephant). Eats up to about 4 t of krill a day; krill are about 5 cm.
 - Part 2 teaser: megalodon hunted whales, and its teeth were up to about 18 cm (a hand).
 
-## Shot plan (to build after the voice)
+## Shot plan
 
-The times are rough; they will follow `words.json`. One main world, **the ocean going down**, seen from many angles: the bright reef → open blue water → twilight → total darkness → the whale's light. Mauricio wears a mask, a snorkel, fins and an air tank, **with his hair visible** under the mask strap.
+This was the plan before the voice; the final shots follow `words.json` and are listed in `video.js`. One main world, **the ocean going down**, seen from many angles: the bright reef → open blue water → twilight → total darkness → the whale's light. Mauricio wears a mask, a snorkel, fins and an air tank, **with his hair visible** under the mask strap.
 
 | ≈ time | Voice | What we see |
 |---|---|---|
@@ -75,7 +106,7 @@ Real proportions and colors, drawn in the kit's cartoon style (thick dark outlin
 - Music from Kevin MacLeod in `Mauricio-New-Plantels/music/`, with no cuts, credited in the description.
 - Short sound effects, spread out across the video (check `out/NAME_events.json`).
 
-## Title, thumbnail and pinned comment (ideas)
+## Title, thumbnail and pinned comment (ideas, not made yet)
 
 - Title: **How BIG Are Ocean Creatures Compared to YOU?** Backups: *From 1.5 cm to 30 METERS: Ocean Size Comparison* / *Number 6 Is the Biggest Animal EVER*.
 - Thumbnail: the tiny seahorse on Mauricio's fingertip → red arrow → the blue whale's giant eye filling the background. 2 words: **TINY → TITAN**.

@@ -34,6 +34,7 @@ Oldest first. Each folder has its own README; the upload file has the YouTube ti
 | 14 | [`laika-es/`](laika-es/) | Laika (Spanish, first try: «Él mandó un perro al espacio») | 48 s | New Plantels kit | paused: voice and shots ready, not rendered | — | — |
 | 15 | [`goldfish/`](goldfish/) | Why Do Goldfish Get HUGE in Lakes? | 54 s | New Plantels kit | finished | `out/goldfish_with_music.mp4` | `youtube.txt`, `thumbnail.jpg` |
 | 16 | [`hummingbird/`](hummingbird/) | Why Do Hummingbirds Almost DIE Every Night? | 49 s | New Plantels kit | finished | `out/hummingbird_with_music.mp4` | `youtube.txt`, `thumbnail.jpg` |
+| 17 | [`ocean-sizes/`](ocean-sizes/) | How BIG Are Ocean Creatures Compared to YOU? | 53 s | New Plantels kit | finished | `out/ocean-sizes_with_music.mp4` | no `youtube.txt` or thumbnail yet |
 
 `gustloff/GUION.md` is an earlier script for the same story, with Mauricio staging and lip-sync notes.
 

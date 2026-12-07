@@ -101,10 +101,10 @@ T('os_row', (c, lt, s, X) => {
       c.restore(); });
   });
   // badges light up one by one
-  for (let i = 0; i < 6; i++){ const k = pop(gt, ROW[i].at, .2), x = 140 + i*160, y = 1640; c.save(); c.translate(x, y); const sc = k > 0 ? easeBack(clamp(k)) : 1;
+  for (let i = 0; i < 6; i++){ const k = pop(gt, ROW[i].at, .2), x = 140 + i*160, y = 1790; c.save(); c.translate(x, y); const sc = k > 0 ? easeBack(clamp(k)) : 1;
     c.scale(sc, sc); c.beginPath(); c.arc(0, 0, 58, 0, TAU); OS.fs(c, k > 0 ? (i === 5 ? '#E03131' : '#FFE14D') : 'rgba(10,30,60,.6)', 8);
     text(c, i === 5 ? '?' : String(i + 1), 0, 4, 64, {font:FONT_T, weight:400, color:k > 0 ? (i === 5 ? '#FFFFFF' : OL) : 'rgba(255,255,255,.6)'}); c.restore(); }
-}, s => [[.1, 'pop', .22], [.5, 'pop', .25], [1.12, 'pop', .3], [1.32, 'whoosh', .3]]);
+}, s => [[.1, 'pop', .22], [.5, 'pop', .25], [1.12, 'pop', .3]]);
 
 // ================================================================= 3 — "And number six is the biggest…" the sixth shape: so big it doesn't fit
 T('os_six', (c, lt, s, X) => {
@@ -147,7 +147,7 @@ T('os_n1', (c, lt, s, X) => {
     S.num(c, 1, 540, 640, prog(gt, 5.9, 6.12));
     S.strip(c, gt, 0, 5.94, t);
   });
-}, s => [[.05, 'whoosh', .35], [.14, 'ding', .35]]);
+}, s => [[.05, 'whoosh', .35]]);
 
 // ================================================================= 6 — "Smaller than your fingernail." the fingertip comes in next to it
 T('os_nail', (c, lt, s, X) => {
@@ -161,7 +161,7 @@ T('os_nail', (c, lt, s, X) => {
     if (gt > 7.04){ const kk = pop(gt, 7.04, .25); c.save(); c.translate(690, 760); c.scale(kk, kk); line(c, [[-90, 0], [100, 0]], 8, '#FFE14D'); c.restore(); }
   });
   if (gt > 7.04) OS.sizeTag(c, 'YOUR NAIL', 720, 560, pop(gt, 7.04, .25), {size:70, color:'#1C7ED6', t});
-}, s => [[.1, 'whoosh', .3], [.65, 'pop', .3]]);
+}, s => [[.65, 'pop', .3]]);
 
 // ================================================================= 7 — "A pygmy seahorse." hero close-up: knobbly like the coral, a wink
 T('os_seahorse', (c, lt, s, X) => {
@@ -208,7 +208,7 @@ T('os_n2', (c, lt, s, X) => {
     S.num(c, 2, 540, 560, prog(gt, 10.42, 10.62));
     S.strip(c, gt, 1, 10.48, t);
   });
-}, s => [[.02, 'whoosh', .4], [.26, 'ding', .3]]);
+}, s => [[.02, 'whoosh', .4]]);
 
 // ================================================================= 10 — "A sea turtle. One meter." Mauricio swims beside it
 T('os_turtle', (c, lt, s, X) => {
@@ -244,7 +244,7 @@ T('os_n3', (c, lt, s, X) => {
     S.num(c, 3, 540, 520, prog(gt, 14.28, 14.5));
     S.strip(c, gt, 2, 14.32, t);
   });
-}, s => [[.02, 'whoosh', .45], [.28, 'ding', .3]]);
+}, s => [[.02, 'whoosh', .45]]);
 
 // ================================================================= 13 — "A king salmon. One and a half meters." the hooked jaw, a mean stare
 T('os_salmon', (c, lt, s, X) => {
@@ -308,7 +308,7 @@ T('os_n4', (c, lt, s, X) => {
     S.num(c, 4, 540, 520, prog(gt, 20.32, 20.52), {color:'#FF6B6B'});
     S.strip(c, gt, 3, 20.36, t);
   });
-}, s => [[.05, 'sting', .45], [.3, 'ding', .25]]);
+}, s => [[.05, 'sting', .45]]);
 
 // ================================================================= 18 — "A great white shark." it charges: jaws wide, eyes rolling back, crash zoom
 T('os_shark', (c, lt, s, X) => {

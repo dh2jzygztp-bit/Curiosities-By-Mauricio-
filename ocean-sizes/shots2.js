@@ -59,7 +59,7 @@ T('os_head', (c, lt, s, X) => {
     S.dB(c, 540, 1420, .95, s, lt, X, [[0, 'shock', 'idle', [0, -.8]], [28.9, 'scream', 'idle', [0, -.8]]]);
   });
   SET.dark(c, 540, 1000, 1050, .85);
-  const k = pop(gt, 28.6, .3); if (k > 0){ OS.measure(c, 165, 622, 915, 622, '', k, {}); OS.measure(c, 445, 1420, 635, 1420, '', k, {}); text(c, 'EYE', 540, 330, 90, {font:FONT_T, weight:400, color:'#FFE14D', stroke:OL, strokeW:14, alpha:k}); text(c, 'HEAD', 540, 1600, 70, {font:FONT_T, weight:400, color:'#FFE14D', stroke:OL, strokeW:12, alpha:k}); }
+  const k = pop(gt, 28.6, .3); if (k > 0){ OS.measure(c, 165, 622, 915, 622, '', k, {}); OS.measure(c, 445, 1420, 635, 1420, '', k, {}); text(c, 'EYE', 540, 330, 90, {font:FONT_T, weight:400, color:'#FFE14D', stroke:OL, strokeW:14, alpha:k}); }
 }, s => [[.3, 'pop', .35]]);
 
 // ================================================================= the deep (number five)
@@ -75,7 +75,7 @@ T('os_n5', (c, lt, s, X) => {
     S.num(c, 5, 540, 520, prog(gt, 29.5, 29.7), {color:'#FF8787'});
     S.strip(c, gt, 4, 29.56, t);
   });
-}, s => [[.02, 'whoosh', .4], [.2, 'ding', .25]]);
+}, s => [[.02, 'whoosh', .4]]);
 
 // ================================================================= 28 — "A giant squid." full reveal in the lamp light
 T('os_squid', (c, lt, s, X) => {
@@ -166,7 +166,7 @@ T('os_n6', (c, lt, s, X) => {
     S.num(c, 6, 540, 420, prog(gt, 35.8, 36.05), {color:'#4DABF7'});
     S.strip(c, gt, 5, 35.84, t, {y:1760});
   });
-}, s => [[.05, 'boom', .6], [.35, 'rumble', .45]]);
+}, s => [[.05, 'boom', .6]]);
 
 // ================================================================= 34 — "A blue whale." it glides through the light, Mauricio tiny near its eye
 T('os_whale', (c, lt, s, X) => {
@@ -200,7 +200,7 @@ T('os_tongue', (c, lt, s, X) => {
   SET.sea(c, t, cam, {depth:1.8, school:false, ridge:false});
   layer(c, cam, 1, c => {
     OS.whale(c, 1300, 900, 1.05, {t, flip:true, jaw:.95, swim:.3, mouthFn:cc => { OS.tongue(cc, 700, 235, 1.0, t); }});
-    S.dF(c, 240, 1760 + bob(t, .5), .72, s, lt, X, [[0, 'wow', 'down|pointHi', [.8, -.6]]]);
+    S.dF(c, 170, 1900 + bob(t, .5), .72, s, lt, X, [[0, 'wow', 'down|pointHi', [.8, -.6]]]);
   });
   P.cbanner(c, 'TONGUE', 540, 360, prog(gt, 38.9, 39.15), {size:110, bg:'#FFE3EC'});
 }, s => [[.15, 'pop', .35]]);
@@ -209,7 +209,7 @@ T('os_tongue', (c, lt, s, X) => {
 T('os_scale', (c, lt, s, X) => {
   const gt = s.s + lt, t = X.t;
   S.frame(c, s, lt, X, [40.32], () => {
-    const cam = camAt([[0, 0, 40, 1.1], [1.36, 0, 0, 1.0]], lt);
+    const cam = camAt([[0, 0, 40, 1.04], [1.36, 0, 0, .96]], lt);
     SET.sea(c, t, cam, {depth:1.6, school:false, ridge:false});
     const ek = easeIn(prog(gt, 40.1, 40.32)), tip = gt < 40.1 ? -.9 : gt < 40.32 ? lerp(-.9, .25, ek) : .25*Math.cos((gt - 40.32)*9)*Math.exp(-(gt - 40.32)*3);
     layer(c, cam, 1, c => {
@@ -239,7 +239,7 @@ T('os_eats', (c, lt, s, X) => {
     OS.whale(c, 900, 980, .78, {t, flip:true, jaw:jk, swim:.5});
     for (let i = 0; i < 60; i++){ const R = rng(600 + i), x = 40 + R()*360 + Math.sin(t*2 + i)*20, y = 700 + R()*560 + Math.cos(t*2.3 + i)*20; OS.krill(c, x, y, .28, t + i, {rot:R()*TAU}); }
   });
-}, s => [[.6, 'whoosh', .35]]);
+}, s => []);
 
 // ================================================================= 40 — "…tiny krill." GULP: the cloud of krill sucked into the mouth
 T('os_krill', (c, lt, s, X) => {
@@ -267,7 +267,7 @@ T('os_finger', (c, lt, s, X) => {
     const k = easeOut(prog(gt, 44.3, 44.75)); OS.finger(c, lerp(1500, 440, k), 1240, 1.0, {});
   });
   OS.sizeTag(c, '5 cm', 520, 560, pop(gt, 44.8, .25), {size:110, t});
-}, s => [[.08, 'whoosh', .3]]);
+}, s => []);
 
 // ================================================================= 42 — "Four tons a day." weights drop onto a pile of krill
 T('os_tons', (c, lt, s, X) => {
@@ -334,7 +334,7 @@ T('os_hand', (c, lt, s, X) => {
     });
     OS.sizeTag(c, '18 cm', 330, 420, pop(gt, 50.95, .25), {size:100, t});
   });
-}, s => [[.1, 'whoosh', .35], [.74, 'pop', .4]]);
+}, s => [[.74, 'pop', .4]]);
 
 // ================================================================= 47 — "Want to meet it? Like for part two!" Mauricio points at a big LIKE / PART 2 button
 T('os_like', (c, lt, s, X) => {
