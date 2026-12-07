@@ -24,6 +24,7 @@ body.preview #hud{display:block}
 <script src="templates.js"></script>
 <script src="vendor/three.min.js"></script>
 <script src="world.js"></script>
+<script src="pond.js"></script>
 <script>
 'use strict';
 // =====================================================================
@@ -106,7 +107,7 @@ function renderAt(t){
   vignette(ctx, .35); grain(ctx, t, .045);
   if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const co = {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}; (co.mode === 'ricks' ? RICKS.drawCaptionsRicks : drawCaptions)(ctx, t, CAPS, co); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
-  const f = Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
+  const f = CFG.noFade ? 0 : Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
   if (f > 0){ ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
 }
 

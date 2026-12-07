@@ -81,7 +81,16 @@ def sizzle(length=2.6):
 def wind(length=3.0):
     t = T(length); n = filt(noise(length), lo=120, hi=900, order=2)
     return norm(n) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.45 * t)) * np.minimum(1, t / 0.4) * np.minimum(1, (length - t) / 0.7) * 0.35
-SFX = {'crack': crack, 'sizzle': sizzle, 'wind': wind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+def splash(length=0.9):
+    t = T(length); n = filt(noise(length), lo=400, hi=7000)
+    bub = np.sin(2*np.pi*np.cumsum(300 + 900*np.exp(-t/0.12))/SR) * np.exp(-t/0.08) * 0.35
+    return norm(n*np.exp(-t/0.2) + bub) * np.minimum(1, t/0.004) * 0.8
+def chomp():
+    t = T(0.25); return norm(filt(noise(0.25), lo=200, hi=2500)*env(len(t), 0.002, 0.07) + np.sin(2*np.pi*140*t)*env(len(t), 0.001, 0.05)) * 0.75
+def riser(length=1.2):
+    t = T(length); f = 200 + 1800*(t/length)**2
+    return norm(np.sin(2*np.pi*np.cumsum(f)/SR)*0.5 + filt(noise(length), lo=1500)*0.5*(t/length)) * (t/length)**1.5 * 0.5
+SFX = {'splash': splash, 'chomp': chomp, 'riser': riser, 'crack': crack, 'sizzle': sizzle, 'wind': wind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
 
 
 def decode(path, start=0.0, length=None):

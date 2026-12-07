@@ -22,6 +22,9 @@ const CH = {
   captain:  {kind:'off', skin:'#EDB48E', hair:'#222222', cheek:'#E58C78', brow:'#141414', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:82, hw:76, legW:32, nose:true, mustache:true, browW:13},
   politruk: {kind:'off', skin:'#F3CDB0', hair:'#7A5634', cheek:'#EE9B86', brow:'#5A3E24', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:76, hw:72, legW:30, nose:true, glasses:true},
   ranger:   {kind:'off', skin:'#F0C29C', hair:'#4a3020', cheek:'#EE9B86', brow:'#3a2616', uni:'#5E6B34', uniL:'#76853f', gold:'#E8C547', cap:'#8a6b35', sw:72, hw:68, legW:28, nose:true, mustache:true},
+  kid:      {kind:'off', skin:'#F2C4A0', hair:'#2a1b12', cheek:'#EE9B86', brow:'#2a1b12', uni:'#D94F3D', uniL:'#e8685a', gold:'#F4D35E', cap:'#2F6FD1', sw:60, hw:64, legW:24},
+  kid2:     {kind:'off', skin:'#E2A97E', hair:'#C47A2C', cheek:'#D98870', brow:'#6b3f16', uni:'#F2C230', uniL:'#f7d45a', gold:'#ffffff', cap:'#7d3fc8', sw:60, hw:64, legW:24},
+  rescuer:  {kind:'off', skin:'#EDB48E', hair:'#1C1410', cheek:'#E58C78', brow:'#1C1410', uni:'#C93636', uniL:'#e05252', gold:'#ffffff', cap:'#F5F5F5', sw:72, hw:68, legW:28, nose:true},
   sailor:   {kind:'sailor', skin:'#F0C29C', hair:'#3A2A1C', cheek:'#EE9B86', brow:'#2E1F14', stripes:'#22307A', pants:'#2C3550', sw:66, hw:62, legW:26, nose:true},
   sailor2:  {kind:'sailor', skin:'#E2A97E', hair:'#1C1410', cheek:'#D98870', brow:'#1C1410', stripes:'#22307A', pants:'#2C3550', sw:70, hw:66, legW:26, nose:true},
 };

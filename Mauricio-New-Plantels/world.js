@@ -332,4 +332,5 @@ function drawCaptionsRicks(c, t, chunks, o = {}){
   c.shadowColor = 'transparent'; c.fillStyle = '#FFFFFF'; c.fillText(ch.text, 0, 0); c.restore();
 }
 window.RICKS = {buildRicksCaps, drawCaptionsRicks};
+window.WK = {camAt, mauState, hash, fbm, sstep, glowTex, cloudTex};
 })();
