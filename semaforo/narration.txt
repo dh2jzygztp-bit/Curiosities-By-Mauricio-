@@ -1,31 +1,31 @@
-[softly] ¿Por qué el semáforo es rojo, amarillo y verde... [short pause] si el primero del mundo... explotó?
+[softly] Why are traffic lights red, yellow and green... [short pause] when the very first one... exploded?
 
-[calm] Londres, 1868. Los carruajes atropellan gente casi a diario.
+[calm] London, 1868. Horse carriages run people over almost every day.
 
-[slowly] Un ingeniero de trenes, John Peake Knight, copia las señales de las vías.
+[slowly] A railway engineer, John Peake Knight, borrows an idea from the train tracks.
 
-[curious] Y en las vías, el rojo ya significaba "alto". [short pause] ¿Por qué rojo?
+[curious] On the railways, red already meant "stop." [short pause] But why red?
 
-[calm] Por lo mismo que el atardecer es rojo: [short pause] es la luz que más lejos viaja por el aire.
+[calm] For the same reason sunsets are red: [short pause] red light travels the farthest through the air.
 
-[slowly] Levanta una columna de hierro de seis metros... [short pause] y de noche, la ilumina con gas.
+[slowly] He builds a twenty-foot iron pillar... [short pause] and at night, he lights it with gas.
 
 [softly] Gas.
 
-[slowly] Pero por dentro, el gas se escapa... [long pause] y el 2 de enero de 1869... [short pause] explota.
+[slowly] But inside, the gas is leaking... [long pause] and on January 2nd, 1869... [short pause] it explodes.
 
-[calm] El policía queda herido. Y Londres no lo intenta de nuevo en casi sesenta años.
+[calm] The policeman running it is injured. And London doesn't try again for almost sixty years.
 
-[curious] Pero en los trenes, el verde no significaba "avanza"... significaba "precaución". [short pause] "Avanza" era blanco.
+[curious] But on the railways, green didn't mean "go"... it meant "caution." [short pause] "Go" was white.
 
-[slowly] Y una luz blanca... se confunde con cualquier farol. [short pause] Así que el verde ocupó su lugar.
+[slowly] And a white light... looks like any other street lamp. [short pause] So green took its place.
 
-[calm] En 1914, Cleveland enciende los primeros semáforos eléctricos: rojo y verde.
+[calm] In 1914, Cleveland switches on the first electric traffic lights: red and green.
 
-[curious] ¿Y el amarillo? [short pause] En 1920, un policía de Detroit, William Potts, nota que nadie alcanza a frenar... [short pause] y agrega una luz en medio.
+[curious] So where's yellow? [short pause] In 1920, a Detroit police officer, William Potts, notices nobody has time to stop... [short pause] so he adds a light in the middle.
 
-[calm] Hoy, ese amarillo dura de tres a seis segundos... [short pause] según la velocidad de la calle.
+[calm] Today, that yellow lasts three to six seconds... [short pause] depending on the speed limit.
 
-[softly] Rojo, amarillo y verde. [short pause] Tres colores que salieron de trenes... errores... [short pause] y una explosión.
+[softly] Red, yellow and green. [short pause] Three colors born from trains... mistakes... [short pause] and one explosion.
 
-[mischievously] ¿Tú frenas en el amarillo... [short pause] o aceleras?
+[mischievously] So... do you brake on yellow... [short pause] or speed up?
