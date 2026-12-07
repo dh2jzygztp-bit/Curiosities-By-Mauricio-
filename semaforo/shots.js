@@ -114,16 +114,43 @@ def('sf_knight', (c, T, C, s, M) => {
     M(170, 2000, .9, {expr:'talk', armL:'relax', armR:'point', look:[.7, -.4]});
   });
 });
-// ---------------------------------------------------------------- 6 · red = stop (17.25 – 20.10)
+// ---------------------------------------------------------------- 6 · red = stop: speeding train, signal slams to red, hard brake (17.25 – 20.10)
+const TR = {v:2600, decelAt:18.95, decelDur:.75};
+TR.S0 = TR.v*(TR.decelAt - 17.25); TR.D = TR.v*TR.decelDur/3; TR.Send = TR.S0 + TR.D;
+const trainS = T => T < TR.decelAt ? TR.v*(T - 17.25) : TR.S0 + TR.D*easeOut(prog(T, TR.decelAt, TR.decelAt + TR.decelDur));
+const trainV = T => T < TR.decelAt ? TR.v : TR.v*Math.pow(1 - prog(T, TR.decelAt, TR.decelAt + TR.decelDur), 2);
+const wrapX = (x, span) => ((x % span) + span) % span;
 def('sf_redstop', (c, T, C, s, M) => {
+  if (T >= 18.45 && T < 18.95){
+    // close-up: the signal arm slams down, the lamp goes red
+    layer(c, C, .2, () => { sky(c, '#0A0C1E', '#2A2442'); stars(c, T, .9); moon(c, 860, 380, 60); });
+    const k = clamp((T - 18.45)/.09), arm = T < 18.51 ? lerp(-.75, -.75, 0) : -.75*Math.pow(1 - clamp((T - 18.51)/.12), 2)*Math.cos((T - 18.51)*40)*(T < 18.7 ? 1 : 0);
+    layer(c, C, 1, () => { P.railSignal(c, 470, 2700, 1.9, {lamp:'red', on:T > 18.51 ? 1 : 0, arm:-arm}); });
+    if (T > 18.51){ const f = 1 - clamp((T - 18.51)/.3); c.save(); c.fillStyle = `rgba(255,40,30,${.35*f})`; c.fillRect(0, 0, W, H); c.restore(); }
+    flash(c, T, 18.45, .08, '255,255,255', .6);
+    return;
+  }
+  const S = trainS(T), v = trainV(T);
   layer(c, C, .12, () => { sky(c, '#0A0C1E', '#2A2442'); stars(c, T, .8); moon(c, 300, 420, 50); });
-  layer(c, C, .4, () => { fog(c, T, 1300, '170,180,215', .22, 20, 6); c.fillStyle = '#141320'; c.fillRect(-1400, 1380, 3900, 1400); });
+  // far hills + telegraph poles (parallax)
+  layer(c, C, .4, () => { c.fillStyle = '#141320'; c.beginPath(); c.moveTo(-1400, 1380); for (let x = -1400; x <= 2500; x += 100){ const xx = x + wrapX(S*.15, 200) - 200; c.lineTo(xx, 1300 - 60*Math.sin(x*.01)); } c.lineTo(2500, 2600); c.lineTo(-1400, 2600); c.closePath(); c.fill(); fog(c, T, 1300, '170,180,215', .2, 20, 6); });
+  layer(c, C, .75, () => { for (let i = 0; i < 6; i++){ const x = wrapX(i*520 + S*.6, 3120) - 1000; c.fillStyle = '#2A1F18'; c.fillRect(x, 980, 16, 560); c.lineWidth = 4; c.strokeStyle = OL; c.strokeRect(x, 980, 16, 560); c.fillRect(x - 50, 1000, 116, 12); c.strokeRect(x - 50, 1000, 116, 12); } });
   layer(c, C, 1, () => {
-    c.fillStyle = '#2A241F'; c.fillRect(-1400, 1500, 3900, 900); line(c, [[-1400, 1520], [2500, 1520]], 14, '#9EA3AD'); for (let x = -1400; x < 2500; x += 90){ c.fillStyle = '#4A3424'; c.fillRect(x, 1528, 50, 24); }
-    P.railSignal(c, 260, 1515, 1, {lamp:'red', arm:0});
-    const k = ph(T, 17.3, 19.75), tx = lerp(2000, 880, easeOut(k));
-    P.locomotive(c, tx, 1520, 1, {t:T, roll:-tx/130, flip:true, brake:T > 19.0 && T < 20.0 ? 1 : 0});
+    c.fillStyle = '#2A241F'; c.fillRect(-1400, 1500, 3900, 900);
+    for (let i = 0; i < 40; i++){ const x = wrapX(i*90 + S, 3600) - 1300; c.fillStyle = '#4A3424'; c.fillRect(x, 1528, 50, 24); c.lineWidth = 3; c.strokeStyle = OL; c.strokeRect(x, 1528, 50, 24); }
+    line(c, [[-1400, 1520], [2500, 1520]], 14, '#9EA3AD');
+    // the signal post arrives with the deceleration, stopping just past the nose
+    const sx = 140 - (TR.Send - S); if (sx > -300) P.railSignal(c, sx, 1515, 1, {lamp:'red', arm:0, on:1});
+    // train fixed in frame, everything else streams past
+    const brk = T > TR.decelAt && T < TR.decelAt + TR.decelDur + .1 ? 1 : 0;
+    const jolt = T > 19.68 && T < 19.95 ? Math.sin((T - 19.68)*60)*10*(1 - (T - 19.68)/.27) : 0;
+    P.locomotive(c, 720 + jolt, 1520, .95, {t:T, roll:-S/130, flip:true, brake:brk});
+    // steam burst when it stops
+    if (T > 19.62){ const k = prog(T, 19.62, 20.1); for (let i = 0; i < 9; i++){ const a = Math.PI + (i/8 - .5)*1.6; c.save(); c.globalAlpha = (1 - k)*.85; c.fillStyle = '#E8ECF4'; circle(c, 720 + Math.cos(a)*(80 + k*420), 1440 + Math.sin(a)*(40 + k*160) - k*60, 40 + k*70); c.fill(); c.lineWidth = 4; c.strokeStyle = 'rgba(60,60,70,.6)'; c.stroke(); c.restore(); } }
   });
+  // speed lines (crisp streaks), strength follows the speed
+  const sl = v/TR.v;
+  if (sl > .05){ const r = rng(Math.floor(T*30)); c.save(); c.strokeStyle = `rgba(255,255,255,${.55*sl})`; c.lineCap = 'round'; for (let i = 0; i < 18; i++){ const y = 500 + r()*1300, x = r()*W, L = 180 + r()*420*sl; c.lineWidth = 3 + r()*4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + L, y); c.stroke(); } c.restore(); }
 });
 // ---------------------------------------------------------------- 7 · "but why red?" (20.10 – 21.95)
 def('sf_whyred', (c, T, C, s, M) => {
@@ -133,33 +160,48 @@ def('sf_whyred', (c, T, C, s, M) => {
     const q = pop(T, 21.25, .25); if (q > 0){ text(c, '?', 840, 1050, 260, {color:RED, stroke:OL, strokeW:24, scale:q, rot:.15}); }
   });
 });
-// ---------------------------------------------------------------- 8 · sunsets: red travels farthest (21.95 – 26.95)
+// ---------------------------------------------------------------- 8 · sunsets → the light race: red travels farthest (21.95 – 26.95)
+function sunDisk(c, x, y, r, T, redK){
+  const core = `rgb(255,${Math.round(lerp(236, 92, redK))},${Math.round(lerp(170, 50, redK))})`;
+  soft(c, x, y, r*4, `rgba(255,${Math.round(lerp(190, 70, redK))},60,.75)`);
+  c.save(); c.translate(x, y); c.rotate(T*.35);
+  for (let i = 0; i < 18; i++){ c.rotate(TAU/18); c.fillStyle = i % 2 ? `rgba(255,${Math.round(lerp(220, 90, redK))},80,.45)` : `rgba(255,${Math.round(lerp(240, 140, redK))},120,.25)`; c.beginPath(); c.moveTo(0, 0); c.lineTo(r*3.4, -r*.32); c.lineTo(r*3.4, r*.32); c.closePath(); c.fill(); }
+  c.restore();
+  c.fillStyle = core; circle(c, x, y, r); c.fill(); c.lineWidth = 10; c.strokeStyle = OL; c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.35)'; circle(c, x - r*.3, y - r*.3, r*.35); c.fill();
+}
 def('sf_sunset', (c, T, C, s, M) => {
-  layer(c, C, .12, () => { const g = c.createLinearGradient(0, -400, 0, 1500); g.addColorStop(0, '#2A1A4A'); g.addColorStop(.55, '#C2456A'); g.addColorStop(.85, '#FF8A3A'); g.addColorStop(1, '#FFC46B'); c.fillStyle = g; c.fillRect(-1400, -1400, 3900, 4700); });
-  layer(c, C, .2, () => { soft(c, 540, 1240, 700, 'rgba(255,170,80,.6)'); c.fillStyle = '#FFE7B0'; circle(c, 540, 1240, 150); c.fill(); c.lineWidth = 8; c.strokeStyle = 'rgba(0,0,0,.25)'; c.stroke(); });
-  layer(c, C, .3, () => { c.save(); c.globalAlpha = .95; P.parliament(c, -900, 2000, 1330, 1, 3); P.bigBen(c, 220, 1330, .62, T, 0); c.fillStyle = '#1A1828'; c.fillRect(-1400, 1330, 3900, 1500); c.restore(); });
-  // light packets from the sun
+  const redK = ease(prog(T, 23.4, 24.3));
+  if (T < 24.45){
+    layer(c, C, .12, () => { const g = c.createLinearGradient(0, -400, 0, 1500); g.addColorStop(0, lerp(0, 1, redK) > .5 ? '#3A1030' : '#2A1A4A'); g.addColorStop(.55, redK > .5 ? '#D8304A' : '#C2456A'); g.addColorStop(.85, redK > .5 ? '#FF5A2A' : '#FF8A3A'); g.addColorStop(1, '#FFB45A'); c.fillStyle = g; c.fillRect(-1400, -1400, 3900, 4700); });
+    layer(c, C, .2, () => sunDisk(c, 540, 860, 230*(1 + .06*Math.sin(T*6)), T, redK));
+    layer(c, C, .3, () => { P.parliament(c, -900, 2000, 1330, 1, 3); P.bigBen(c, 170, 1330, .62, T, 0); c.fillStyle = '#1A1828'; c.fillRect(-1400, 1330, 3900, 1500); });
+    layer(c, C, .5, () => { for (let i = 0; i < 5; i++){ const k = (T*.08 + i*.21) % 1; c.fillStyle = '#20182A'; const x = -300 + k*1800, y = 700 + i*90; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 18, y - 14, x + 36, y); c.quadraticCurveTo(x + 54, y - 14, x + 72, y); c.lineWidth = 6; c.strokeStyle = '#20182A'; c.stroke(); } });
+    layer(c, C, 1, () => M(820, 2050, 1.0, {expr:T < 23.0 ? 'talk' : 'wow', armL:'pointHi', armR:'relax', look:[-.5, -.9]}));
+    return;
+  }
+  // the light race (diagram): sun left, Mauricio right, three lanes through the air
+  layer(c, C, .2, () => { const g = c.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#1A0E2A'); g.addColorStop(1, '#3A1A3A'); c.fillStyle = g; c.fillRect(-1400, -1400, 3900, 4700); });
   layer(c, C, 1, () => {
-    const k0 = 24.3, r = rng(14);
-    if (T > 22.4){
-      for (let i = 0; i < 26; i++){
-        const col = i % 3 === 0 ? 'red' : (i % 3 === 1 ? 'blue' : 'green'), st = 22.4 + r()*4.2, a = -Math.PI/2 + (r() - .5)*.5 + Math.PI;
-        const age = T - st; if (age < 0 || age > 2.2) continue;
-        let x = 540, y = 1240; const sp = 700;
-        const dirx = Math.cos(a)*.4 + (r() - .5)*.4, diry = 1;
-        const hitT = col === 'red' ? 99 : .5 + r()*.4;
-        const tt = Math.min(age, hitT); x += dirx*sp*tt; y += diry*sp*tt;
-        if (age > hitT){ const b = r()*TAU; x += Math.cos(b)*sp*(age - hitT); y += Math.sin(b)*sp*(age - hitT); }
-        const fc = col === 'red' ? '#FF3B2F' : (col === 'blue' ? '#3B8BFF' : '#2EE06A');
-        c.save(); c.globalAlpha = col === 'red' ? 1 : clamp(1.6 - age); soft(c, x, y, 70, col === 'red' ? 'rgba(255,60,40,.7)' : 'rgba(80,150,255,.5)'); c.fillStyle = fc; circle(c, x, y, col === 'red' ? 18 : 12); c.fill(); c.lineWidth = 4; c.strokeStyle = OL; c.stroke(); c.restore();
+    sunDisk(c, -40, 1180, 260, T, 1);
+    // air band + molecules
+    c.fillStyle = 'rgba(160,190,255,.08)'; c.fillRect(200, 820, 700, 720);
+    const mr = rng(12); for (let i = 0; i < 46; i++){ const x = 230 + mr()*640, y = 840 + mr()*680; c.fillStyle = '#B8C8F0'; circle(c, x + Math.sin(T*5 + i)*6, y + Math.cos(T*4 + i)*6, 9); c.fill(); c.lineWidth = 3; c.strokeStyle = OL; c.stroke(); }
+    const lanes = [['#3B8BFF', 960, 24.85, 400], ['#2EE06A', 1180, 25.15, 600], ['#FF3B2F', 1400, 25.57, 840]];
+    for (const [col, y, hitT, stopX] of lanes){
+      const x0 = 200, head = T < hitT ? lerp(x0, stopX, prog(T, 24.5, hitT)) : stopX;
+      const alive = col === '#FF3B2F' || T < hitT + .05;
+      if (alive){ c.save(); c.lineCap = 'round'; c.lineWidth = 62; c.strokeStyle = OL; c.beginPath(); c.moveTo(x0, y); c.lineTo(head, y); c.stroke(); c.lineWidth = 48; c.strokeStyle = col; c.stroke(); c.lineWidth = 12; c.strokeStyle = 'rgba(255,255,255,.7)'; c.stroke(); soft(c, head, y, 170, col === '#FF3B2F' ? 'rgba(255,60,40,.8)' : (col === '#2EE06A' ? 'rgba(40,230,110,.7)' : 'rgba(60,140,255,.7)')); c.restore(); }
+      if (col !== '#FF3B2F' && T >= hitT){ // shatter + scatter in random directions
+        const k = T - hitT, r = rng(Math.round(y));
+        for (let i = 0; i < 14; i++){ const a = r()*TAU, d = 60 + 700*k*(.4 + r()*.6); c.save(); c.globalAlpha = clamp(1.3 - k); c.fillStyle = col; circle(c, stopX + Math.cos(a)*d, y + Math.sin(a)*d, 20); c.fill(); c.lineWidth = 4; c.strokeStyle = OL; c.stroke(); c.restore(); }
+        const xk = pop(T, hitT, .2); if (xk > 0 && T < hitT + 1.2) text(c, '✕', stopX, y - 90, 90, {color:col, stroke:OL, strokeW:14, scale:xk});
       }
-      // air molecules
-      const r2 = rng(3); c.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 40; i++){ circle(c, 540 + (r2() - .5)*900, 1350 + r2()*300, 5); c.fill(); }
     }
-    // the red beam reaching the viewer
-    const bk = ph(T, k0, k0 + 1.2);
-    if (bk > 0){ c.save(); c.globalAlpha = .9; c.strokeStyle = '#FF3B2F'; c.lineWidth = 26; c.lineCap = 'round'; c.beginPath(); c.moveTo(540, 1240); c.lineTo(540 + 120*bk, 1240 + 680*bk); c.stroke(); c.lineWidth = 8; c.strokeStyle = '#FFD0C8'; c.stroke(); c.restore(); }
-    M(860, 1980, .85, {expr:'talk', armL:'point', armR:'relax', look:[-.6, -.4], flip:false});
+    // Mauricio receives the red light
+    const got = T > 25.57;
+    M(950, 1760, .78, {flip:true, expr:got ? 'starstruck' : 'wow', armL:'relax', armR:got ? 'up' : 'relax', look:[-1, 0]});
+    if (got){ const k = T - 25.57; soft(c, 860, 1400, 420*(1 - clamp(k*.8)) + 100, 'rgba(255,80,50,.8)'); if (k < .25){ c.save(); c.fillStyle = `rgba(255,60,40,${.3*(1 - k/.25)})`; c.fillRect(-1400, -1400, 3900, 4700); c.restore(); } }
   });
 });
 // ---------------------------------------------------------------- 9 · the 20-ft iron pillar rises (26.95 – 29.85)
