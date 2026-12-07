@@ -1,3 +1,8 @@
 # render by-products (sound-cue lists written by tools/build.js)
 *_events.json
 music-options/
+# temporary render segments (tools/build.js deletes them when it finishes)
+*_seg[0-9]*.mp4
+*_segs.txt
+*_mix.wav
+*_mix_music.wav
