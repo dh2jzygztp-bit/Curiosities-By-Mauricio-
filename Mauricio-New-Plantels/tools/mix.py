@@ -67,7 +67,67 @@ def alarm(length=2.0):
     return filt(s, hi=3000) * np.minimum(1, t / 0.05) * np.minimum(1, (length - t) / 0.2) * 0.22
 def rumble(length=2.0):
     t = T(length); return norm(filt(noise(length), hi=120)) * np.sin(np.pi * t / length) * 0.7
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+# ---- softer, story sounds (used by the Diorama pack)
+def snip():      # scissors: two quick metallic clicks with a ring
+    out = np.zeros(int(0.32 * SR))
+    for t0, f in ((0.0, 4200), (0.09, 3600)):
+        t = T(0.2); c = filt(noise(0.2), lo=2500, hi=9000) * env(len(t), 0.0003, 0.012) + np.sin(2 * np.pi * f * t) * env(len(t), 0.0005, 0.05) * 0.5
+        i = int(t0 * SR); out[i:i + len(t)] += c[:len(out) - i]
+    return norm(out) * 0.6
+def crack():     # glass breaking: sharp crack + bright tinkles
+    t = T(1.2); x = filt(noise(1.2), lo=1800) * env(len(t), 0.0005, 0.06)
+    for k in range(9):
+        t0 = 0.03 + k * 0.07 + rng.random() * 0.05; f = 2500 + rng.random() * 4000; tt = T(0.4); i = int(t0 * SR)
+        x[i:i + len(tt)] += (np.sin(2 * np.pi * f * tt) * env(len(tt), 0.0005, 0.08) * 0.35)[:len(x) - i]
+    return norm(x) * 0.75
+def chop():      # knife into a crunchy onion
+    t = T(0.35); thunk = np.sin(2 * np.pi * (90 + 120 * np.exp(-t / 0.015)) * t) * env(len(t), 0.001, 0.06)
+    crunch = filt(noise(0.35), lo=900, hi=6000) * env(len(t), 0.001, 0.05)
+    return norm(thunk + 0.9 * crunch) * 0.75
+def hiss():      # gas escaping: soft airy noise that swells and fades
+    t = T(1.6); x = filt(noise(1.6), lo=2500, hi=9000)
+    return norm(x) * np.sin(np.pi * t / 1.6) ** 1.5 * 0.35
+def sparkle():   # little chime run
+    out = np.zeros(int(1.0 * SR))
+    for k, f in enumerate((1568, 1976, 2349, 3136)):
+        t = T(0.7); i = int(k * 0.06 * SR); out[i:i + len(t)] += (np.sin(2 * np.pi * f * t) * env(len(t), 0.001, 0.25))[:len(out) - i]
+    return norm(out) * 0.4
+def creak():     # fridge door: low, slow rubbery creak
+    t = T(0.7); f = 180 + 60 * np.sin(2 * np.pi * 1.3 * t) + 40 * t
+    s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5
+    return filt(s, lo=150, hi=1800) * np.sin(np.pi * t / 0.7) ** 2 * 0.3
+def sniff():     # three short inhales
+    out = np.zeros(int(0.7 * SR))
+    for k in range(3):
+        t = T(0.14); x = filt(noise(0.14), lo=1500, hi=6000) * np.sin(np.pi * t / 0.14) ** 2; i = int(k * 0.2 * SR); out[i:i + len(t)] += x[:len(out) - i]
+    return norm(out) * 0.35
+def thud():      # soft heartbeat
+    out = np.zeros(int(0.6 * SR))
+    for t0, g in ((0, 1), (0.2, 0.7)):
+        t = T(0.3); x = np.sin(2 * np.pi * np.cumsum(45 + 40 * np.exp(-t / 0.03)) / SR) * env(len(t), 0.003, 0.08); i = int(t0 * SR); out[i:i + len(t)] += g * x[:len(out) - i]
+    return norm(out) * 0.8
+def riser():     # tension riser into a hit
+    t = T(1.2); x = np.zeros(len(t)); hop = 512; n = noise(1.2)
+    for i in range(0, len(n), hop):
+        seg = n[i:i + hop * 2]
+        if len(seg) < 64: break
+        fc = 300 + 5000 * (i / len(n)) ** 2; x[i:i + len(seg)] += filt(seg, lo=fc * 0.6, hi=fc * 1.5, order=2) * np.hanning(len(seg))
+    return norm(x) * (t / 1.2) ** 2 * 0.45
+def splash():    # water / tears
+    t = T(0.5); x = filt(noise(0.5), lo=600, hi=4000) * env(len(t), 0.002, 0.1)
+    drip = np.sin(2 * np.pi * np.cumsum(700 + 900 * np.exp(-t / 0.02)) / SR) * env(len(t), 0.001, 0.05)
+    return norm(x * 0.6 + drip) * 0.5
+
+
+SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble,
+       'snip': snip, 'crack': crack, 'chop': chop, 'hiss': hiss, 'sparkle': sparkle, 'creak': creak, 'sniff': sniff, 'thud': thud, 'riser': riser, 'splash': splash}
+
+
+def clean_edges(s, ms=4):
+    """fade the first/last few ms so no effect ever starts or stops with a click."""
+    s = s.copy(); k = min(len(s) // 4, int(ms / 1000 * SR))
+    if k > 0: s[:k] *= np.linspace(0, 1, k); s[-k:] *= np.linspace(1, 0, k)
+    return s
 
 
 def decode(path, start=0.0, length=None):
@@ -110,7 +170,7 @@ def main():
     cache = {}
     for t, kind, gain in json.load(open(a.events)):
         if kind not in SFX: continue
-        if kind not in cache: cache[kind] = SFX[kind]()
+        if kind not in cache: cache[kind] = clean_edges(SFX[kind]())
         s = cache[kind]; i = int(t * SR); j = min(N, i + len(s))
         if i < N: sfx[i:j] += s[:j - i] * gain
     # SFX sit a little lower when someone is talking
