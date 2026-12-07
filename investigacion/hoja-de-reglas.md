@@ -37,3 +37,9 @@ Detalle completo y dudas: `analisis-ricksclips.md`. Plantilla que las aplica: `M
 - Identidad exacta de la voz, y si hay música/efectos por palabra.
 - Colores exactos (las grabaciones recomprimen). Duración exacta de tomas (estimada).
 - Solo 6 de los 8 videos pedidos; "qué los hace virales" es hipótesis.
+
+## Reglas añadidas tras la tortuga en el estanque (ver `lecciones-aprendidas.md`)
+- **Protagonista siempre entero, nítido y nunca cortado** (ni por borde, ni por zoom macro, ni por transición). Comprobar con `tools/qa.js` antes de renderizar.
+- **Transiciones solo cuando la acción terminó** (≥ 0,85 s de remate tras salpicaduras/impactos). Corte seco solo en impactos; fundido corto (~0,2 s) en beats tranquilos.
+- **Agua con reflejos, ondas y anillos**; **entorno frondoso, variado y nítido**; sin superficies planas grises/blancas.
+- Revisar a ojo fotogramas de cada toma (inicio/mitad/final) antes del render completo.

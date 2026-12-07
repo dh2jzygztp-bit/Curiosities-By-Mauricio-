@@ -11,3 +11,10 @@
 - If an old video needs Mauricio, draw him with `MAU.mauBust` / `MAU.mauFull` from `Mauricio-New-Plantels/mauricio.js`. See `arkhipov-short/index.html` for an example.
 - Put each video in its own folder next to the kit (for example `emu-war/`), with a `video.js`. Follow `Mauricio-New-Plantels/README.md`.
 - Don't re-render a finished video unless the user asks for it.
+
+## Rules learned from real mistakes (read `investigacion/lecciones-aprendidas.md` before every video)
+
+- The hero (e.g. the turtle) is **always fully in frame, sharp and never cropped** — not by the screen edge, a macro crop (`z_`) or a transition. Run `node Mauricio-New-Plantels/tools/qa.js <video.js> 0.1` and get `QA PASS` before rendering.
+- **Never transition during an action** (splash, impact, bite). Leave ≥ 0.85 s of aftermath before the cut; cuts only on impacts, short (~0.2 s) fades on calm beats.
+- Water must have reflections, waves and ripple rings; the environment must be lush, diverse and sharp; no flat grey/white surfaces.
+- Before a full render: stills of every shot (start/middle/end) must be reviewed by eye. Mirror docs to the `animacion-estilo-rick` repo.
