@@ -1,4 +1,4 @@
-[whispers] Este semáforo... [short pause] está a punto de explotar.
+[softly] Este semáforo... [short pause] está a punto de explotar.
 
 [slowly] Y el policía que lo maneja... [short pause] no tiene ni idea.
 
@@ -10,11 +10,11 @@
 
 [slowly] Levanta una columna de hierro de seis metros... [short pause] y de noche, la ilumina con gas.
 
-[whispers] Gas.
+[softly] Gas.
 
 [slowly] Por dentro, el gas se va escapando... [long pause] y el 2 de enero de 1869...
 
-[whispers] ...explota.
+[softly] ...explota.
 
 [calm] El policía queda herido. Y Londres no lo vuelve a intentar en casi sesenta años.
 
@@ -28,6 +28,6 @@
 
 [softly] Tres colores... [short pause] nacidos de trenes, errores... y una explosión.
 
-[whispers] Así que la próxima vez que un rojo tarde demasiado... [short pause] agradece que ya no sea de gas.
+[softly] Así que la próxima vez que un rojo tarde demasiado... [short pause] agradece que ya no sea de gas.
 
 [mischievously] ¿Tú frenas en el amarillo... [short pause] o aceleras?

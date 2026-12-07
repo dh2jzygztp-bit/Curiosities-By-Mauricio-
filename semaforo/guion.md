@@ -2,7 +2,7 @@
 
 Short vertical 2D (1080×1920), **máximo 1:30**. Se hace con el kit `Mauricio-New-Plantels/`.
 
-- **Voz:** Mauricio, tranquila y lenta, casi susurrada en los momentos de tensión.
+- **Voz:** Mauricio, tranquila y lenta, suave (`[softly]`) en los momentos de tensión, sin susurros.
 - **Mauricio en la historia:** aparece dentro de cada escena, de cuerpo completo (`cast: mauricio`), caminando por el Londres de 1868 como un viajero en el tiempo. **No** sale en el círculo de la esquina (`narrator:false` en todos los `scene`).
 - **Texto para ElevenLabs:** está en `narration.txt`, ya con las etiquetas.
 - **Ajustes sugeridos en ElevenLabs:** velocidad 0.9, estabilidad media‑baja (para que las etiquetas se noten). Si el audio pasa de 1:30, recorta primero la línea de Cleveland (escena 11).
@@ -13,13 +13,13 @@ Short vertical 2D (1080×1920), **máximo 1:30**. Se hace con el kit `Mauricio-N
 
 | # | Tiempo aprox. | Voz | Imagen |
 |---|---|---|---|
-| 1 | 0:00–0:03 | [whispers] Este semáforo... está a punto de explotar. | **Frame 1 sin intro:** primerísimo plano de la lámpara de gas siseando, una llama roja que tiembla y una fuga de gas visible (humo verdoso). Zoom lento hacia la llama. SFX: siseo + tic‑tac. Texto: "1868". |
+| 1 | 0:00–0:03 | [softly] Este semáforo... está a punto de explotar. | **Frame 1 sin intro:** primerísimo plano de la lámpara de gas siseando, una llama roja que tiembla y una fuga de gas visible (humo verdoso). Zoom lento hacia la llama. SFX: siseo + tic‑tac. Texto: "1868". |
 | 2 | 0:03–0:07 | Y el policía que lo maneja... no tiene ni idea. | Paneo hacia abajo: el policía jala la palanca, sonríe torcido mientras la llama crece sobre su cabeza. Mauricio, a su lado, mira la llama y luego a cámara, serio. |
 | 3 | 0:07–0:13 | Londres, 1868. Frente al Parlamento, los carruajes atropellan gente casi a diario. | Calle con niebla y el Big Ben al fondo. Caballos negros salen de la niebla a toda velocidad; Mauricio se hace a un lado justo a tiempo. Sello: "WESTMINSTER". |
 | 4 | 0:13–0:20 | Un ingeniero de trenes, John Peake Knight, copia lo que ya funcionaba en las vías: rojo... para detenerse. | Knight frente a una vía de tren nocturna, con una linterna roja que le ilumina la cara desde abajo. Banner con su nombre. |
 | 5 | 0:20–0:26 | ¿Por qué rojo? Porque se ve desde muy lejos... y tu cerebro ya lo asocia con peligro. | Mauricio "think": la luz roja atraviesa la niebla y las demás se apagan. Íconos: ⚠️ y una gota roja. |
 | 6 | 0:26–0:31 | Levanta una columna de hierro de seis metros... y de noche, la ilumina con gas. | Contrapicado: la columna se eleva como una torre, con brazos de semáforo que se mueven como patas de araña. Mauricio, chiquito a sus pies. |
-| 7 | 0:31–0:33 | [whispers] Gas. | Corte seco a negro con solo la llama. Silencio total un instante. |
+| 7 | 0:31–0:33 | [softly] Gas. | Corte seco a negro con solo la llama. Silencio total un instante. |
 | 8 | 0:33–0:39 | Por dentro, el gas se va escapando... y el 2 de enero de 1869... | Corte transversal de la columna: el gas sube por dentro. Un cuervo en la punta ladea la cabeza. Texto de calendario: "2 ENE 1869". |
 | 9 | 0:39–0:41 | ...explota. | **Golpe:** flash blanco, shake, ¡BOOM! (SFX fuerte, aunque la voz siga bajita). El cuervo sale volando y los caballos se encabritan. Mauricio cubierto de hollín, con el pelo humeando pero **completo**. |
 | 10 | 0:41–0:46 | El policía queda herido. Y Londres no lo vuelve a intentar en casi sesenta años. | El policía tirado, con la cara tiznada y la gorra chamuscada (el pelo se ve). Contador `year` que corre de 1869 a 1926. |
