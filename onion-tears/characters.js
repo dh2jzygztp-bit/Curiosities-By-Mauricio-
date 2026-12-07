@@ -40,6 +40,7 @@ const ON = {
   innocent: {lid:['h', 'h'], mouth:'o',       brow:-.35, blush:1},
   cold:     {lid:[.15, .15], mouth:'chatter', brow:-.45, cold:1, shiver:1},
   angry:    {lid:[.3, .3],   mouth:'teeth',   brow:.9, bristle:1},
+  crazy:    {lid:[.1, .1],   mouth:'grin',    brow:1, bristle:1},   // wide, mad eyes (thumbnail)
 };
 const lidNum = v => v === 'h' ? .5 : v;
 function bulbPath(c){
@@ -112,8 +113,9 @@ DIO.art('onion', (c, a, t, lt) => {
       c.save(); eye(); c.clip();
       const lk = a.look || [0, 0];
       const ix = ex + lk[0]*18, iy = ey + 4 + lk[1]*10;
-      c.fillStyle = '#D7261E'; c.beginPath(); c.arc(ix, iy, 23, 0, TAU); c.fill(); c.lineWidth = 3; c.strokeStyle = '#5A0A08'; c.stroke();
-      c.fillStyle = '#0B0507'; c.beginPath(); c.ellipse(ix, iy, 5.5, 18, 0, 0, TAU); c.fill();
+      const ir = 23*(a.irisScale || 1);
+      c.fillStyle = '#D7261E'; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.fill(); c.lineWidth = 3; c.strokeStyle = '#5A0A08'; c.stroke();
+      c.fillStyle = '#0B0507'; c.beginPath(); c.ellipse(ix, iy, 5.5*ir/23, 18*ir/23, 0, 0, TAU); c.fill();
       c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(ix - 9, iy - 10, 6, 0, TAU); c.fill();
       // eyelid comes down from the top
       if (lidV > .01){ const ly = ey - 42 + 84*lidV; c.fillStyle = '#8E2F68'; c.fillRect(ex - 60, ey - 50, 120, ly - (ey - 50));
