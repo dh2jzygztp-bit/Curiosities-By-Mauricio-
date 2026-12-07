@@ -70,13 +70,26 @@ function poly(c, S){ c.beginPath(); S.forEach((p, i) => i ? c.lineTo(p[0], p[1])
 // ---------------------------------------------------------------- camera
 // cam: {from:[cx, cy, zoom], to:[cx, cy, zoom], at, dur}  — (cx, cy) is the world point at the centre of the screen.
 // Default: a slow push-in of 6 % on the centre. `sway` adds a tiny hand-held drift (px).
+// keys: [[t, cx, cy, zoom], ...] — the camera moves (eased) from key to key; a 5th item 'snap' jumps there instantly (a cut).
+// punch: [t, ...] — a quick, crisp zoom-in kick (no blur, no shake) to wake the viewer up. punchAmt (default .09).
 function camState(lt, d, cam = {}){
+  if (cam.keys && cam.keys.length){
+    const K = cam.keys; let i = 0; while (i < K.length - 1 && lt >= K[i + 1][0]) i++;
+    const A = K[i], B = K[i + 1];
+    if (!B || lt <= A[0] || B[4] === 'snap') return [A[1], A[2], A[3]];
+    const k = (cam.ease === 'linear' ? x => x : ease)(prog(lt, A[0], B[0]));
+    return [lerp(A[1], B[1], k), lerp(A[2], B[2], k), A[3]*Math.pow(B[3]/A[3], k)];
+  }
   const from = cam.from || [540, 960, 1], to = cam.to || [from[0], from[1], from[2]*(1 + (cam.push ?? .06))];
   const k = (cam.ease === 'linear' ? x => clamp(x) : ease)(prog(lt, cam.at ?? 0, (cam.at ?? 0) + (cam.dur ?? d)));
   return [lerp(from[0], to[0], k), lerp(from[1], to[1], k), lerp(from[2], to[2], k)];
 }
+function punchAt(lt, cam = {}){
+  let v = 0; for (const p of cam.punch || []){ const u = lt - p; if (u >= 0 && u < .45) v = Math.max(v, u < .07 ? easeOut(u/.07) : 1 - ease((u - .07)/.38)); }
+  return 1 + (cam.punchAmt ?? .09)*v;
+}
 function applyCam(c, X, lt, d, cam = {}){
-  const [cx, cy, z] = camState(lt, d, cam), sw = cam.sway ?? 3;
+  const [cx, cy, z0] = camState(lt, d, cam), z = z0*punchAt(lt, cam), sw = cam.sway ?? 3;
   c.translate(W/2 + Math.sin(X.t*.7)*sw, H/2 + Math.cos(X.t*.53)*sw); c.scale(z, z); c.translate(-cx, -cy);
 }
 
@@ -250,7 +263,7 @@ DIO.art('board', (c, a) => {
   c.fillStyle = '#7A4A22'; c.beginPath(); c.ellipse(300, -60, 24, 16, 0, 0, TAU); c.fill();
 });
 // fridge, front view. (0,0) = bottom centre. ~460 wide, ~1000 tall. open: 0..1, light: inside glow
-DIO.art('fridge', (c, a, t, lt) => {
+DIO.art('fridge', (c, a, t, lt, X) => {
   const w = 460, h = 1000, top = -h, split = -h + 300;
   const open = a.openAt != null ? ease(prog(lt, a.openAt, a.openAt + (a.openDur ?? .6)))*(a.open ?? 1) : (a.open || 0);
   const close = a.closeAt != null ? ease(prog(lt, a.closeAt, a.closeAt + .5)) : 0; const o = open*(1 - close);
@@ -262,7 +275,7 @@ DIO.art('fridge', (c, a, t, lt) => {
     c.save(); rr(c, -w/2 + 18, split + 18, w - 36, h - 300 - 36, 20); c.clip();
     c.fillStyle = '#EAF6FF'; c.fillRect(-w/2, split, w, h); glow(c, 0, split + 120, 420, 'rgba(200,240,255,.95)');
     c.strokeStyle = '#9FB8CC'; c.lineWidth = 6; for (const y of [split + 230, split + 450]){ c.beginPath(); c.moveTo(-w/2, y); c.lineTo(w/2, y); c.stroke(); }
-    if (a.inside) a.inside(c, t, lt, split); c.restore();
+    if (a.inside) a.inside(c, t, lt, split); (a.items || []).forEach((it, k) => drawActor(c, it, lt, X, k + 7)); c.restore();
     if (a.light !== false){ c.save(); c.globalCompositeOperation = 'lighter'; glow(c, w*.6, split + 300, 520, 'rgba(170,225,255,.35)', o); c.restore(); }
   }
   // doors (the lower door swings toward us: drawn as a narrowing panel on the right)
@@ -398,7 +411,7 @@ function drawSet(c, t, set){
 // spec: {set, cam, cast:[...], tags, rings, arrows, tint, dark}
 function drawWorld(c, lt, spec, X, d){
   c.save();
-  applyCam(c, X, lt, d, spec.cam);
+  applyCam(c, X, lt, d, spec.punch ? {...(spec.cam || {}), punch:spec.punch} : spec.cam);
   drawSet(c, X.t, spec.set);
   const cast = (spec.cast || []).map((a, i) => [a, i]).sort((p, q) => (p[0].z || 0) - (q[0].z || 0));
   for (const [a, i] of cast) drawActor(c, a, lt, X, i);
@@ -450,7 +463,7 @@ TPL.dive = {dur:3, quiet:true, sfx:(s, add) => { cues(s, add); add(s.at ?? 1.2, 
   if (k < 1){
     const px = s.x ?? 540, py = s.y ?? 960, z0 = A.cam?.from?.[2] ?? 1, z = z0*Math.pow(s.depth ?? 9, easeIn(prog(lt, at - len*.6, at)));
     const camA = {...(A.cam || {}), from:[lerp(A.cam?.from?.[0] ?? 540, px, easeIn(prog(lt, 0, at))), lerp(A.cam?.from?.[1] ?? 960, py, easeIn(prog(lt, 0, at))), z], to:null, push:0, sway:0};
-    c.save(); if (lt > at - len*.3) c.filter = `blur(${prog(lt, at - len*.3, at)*14}px)`; drawWorld(c, lt, {...A, cam:camA}, X, X.d); c.restore();
+    c.save(); if (s.blur && lt > at - len*.3) c.filter = `blur(${prog(lt, at - len*.3, at)*14}px)`; drawWorld(c, lt, {...A, cam:camA}, X, X.d); c.restore();
   }
   if (k > 0){
     const lb = lt - (at - len*.2), zb = lerp(.45, 1, easeOut(prog(lt, at - len*.2, at + len)));
@@ -493,5 +506,5 @@ TPL.evidence = {dur:3.5, quiet:true, sfx:(s, add) => { cues(s, add); add(.05, 'w
 }};
 
 window.DIO = DIO;
-window.DIOX = {drawWorld, drawHead, drawTag, drawRing, drawArrow, drawActor, applyCam, spline, cut, poly};
+window.DIOX = {camState, punchAt, drawWorld, drawHead, drawTag, drawRing, drawArrow, drawActor, applyCam, spline, cut, poly};
 })();

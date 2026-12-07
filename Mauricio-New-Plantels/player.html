@@ -63,7 +63,7 @@ function blinkAt(t){ return (t % 3.7) > 3.58; }
 function drawShot(c, sh, t){
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.clearRect(0, 0, W, H);
   const lt = t - sh.s;
-  if ((sh.in || 'cut') === 'cut' && sh.i > 0 && lt >= 0 && lt < .16){ const z = 1 + .05*(1 - easeOut(lt/.16)); c.translate(W/2, H/2); c.scale(z, z); c.translate(-W/2, -H/2); }
+  if ((sh.in || 'cut') === 'cut' && sh.i > 0 && !CFG.noCutKick && lt >= 0 && lt < .16){ const z = 1 + .05*(1 - easeOut(lt/.16)); c.translate(W/2, H/2); c.scale(z, z); c.translate(-W/2, -H/2); }
   const X = {t, d:sh.d, talk:l => talkAt(sh.s + l), blink:l => blinkAt(sh.s + l + sh.i*.9)};
   sh.tpl.draw(c, lt, sh, X);
   c.restore();
@@ -100,10 +100,10 @@ function renderAt(t){
   t = clamp(t, 0, TOTAL - 1e-4);
   composite(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
-  vignette(ctx, .35); grain(ctx, t, .045);
+  if ((CFG.vignette ?? .35) > 0) vignette(ctx, CFG.vignette ?? .35); if ((CFG.grain ?? .045) > 0) grain(ctx, t, CFG.grain ?? .045);
   if (CFG.captions !== false && !(CFG.headlines)){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
-  const f = Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
+  const f = Math.max(CFG.fadeIn === false ? 0 : 1 - prog(t, 0, .25), CFG.fadeOut === false ? 0 : prog(t, TOTAL - .35, TOTAL));
   if (f > 0){ ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
 }
 
