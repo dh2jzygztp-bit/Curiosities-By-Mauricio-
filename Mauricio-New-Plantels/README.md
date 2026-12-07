@@ -113,6 +113,18 @@ node tools/build.js ../my-new-video/video.js --music song.mp3 --music-start 30 -
 
 That also writes `my-new-video_with_music.mp4`, where the song is ducked under the voice automatically.
 
+### Our own track (no copyright)
+
+`music/curiosidad_loop.mp3` is an original chill lo-fi electronic track (117 BPM, D minor, 32 bars, about 66 s), made entirely by `tools/music.py`: electric piano, pad, sub bass, drum machine, synthetic vocal chops, bells and vinyl noise. No samples or existing melodies are used, so it is safe to bake into the MP4 for YouTube, TikTok and Instagram.
+
+```bash
+python3 tools/music.py                                     # music/curiosidad_loop.mp3 (seamless loop)
+python3 tools/music.py --seconds 150 --fade --out ../my-new-video/music.mp3   # exact length, fades out
+node tools/build.js ../my-new-video/video.js --music ../my-new-video/music.mp3 --music-vol 0.22
+```
+
+For a video longer than 66 s, render one with `--seconds` (the song keeps cycling through its sections) rather than looping the MP3: MP3 adds a few milliseconds of padding, so a perfect loop needs `--out loop.wav`. `--seed` changes the small random details (strum, vinyl crackle, pans).
+
 ## Requirements
 
 Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short takes about 3 minutes to render on 4 cores.
@@ -124,4 +136,4 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - `cast.js`: the story characters (Arkhipov, captain, commissar, sailors) used by `scene`.
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
-- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
+- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/music.py`: our own background track (`music/`). `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
