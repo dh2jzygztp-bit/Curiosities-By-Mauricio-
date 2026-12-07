@@ -52,8 +52,8 @@ VIDEO({
     // 5 — he throws it into the pond, camera follows the arc, splash
     {tpl:'pond', dur:1.85, in:'fade', cam:[[0, [-2.4, 1.6, 17.5], [0, 1.4, 10.5], 46], [.7, [-1.6, 1.9, 14.8], [.9, .9, 6.2], 44], [1.85, [1.5, 1.0, 8.6], [1.5, .1, 2.6], 38]],
      things:[mau(0, [[0, 'determined', 'fwd', 'fwd'], [.5, 'determined', 'fwd', 'point'], [.9, 'smug', 'hips', 'hips']], {z:MZ, x:-.2}),
-             {t:'turtle', kind:'slider', x:.4, z:12.1, y:1.15, base:0, s:.42, flip:false, to:[1.5, 2.6], at:.5, toDur:.95, lin:true, arc:2.6, spin:6.0}],
-     splash:[[1.45, 1.5, -.12, 2.6, 1.2]], rip:[[1.45, 1.5, 2.6, 1]], shake:[1.45], sfx:[[.2, 'whoosh', .8], [1.45, 'splash', 1]]},
+             {t:'turtle', kind:'slider', x:.4, z:12.1, y:1.15, base:0, s:.75, flip:false, to:[1.5, 2.6], at:.5, toDur:.95, lin:true, arc:2.6, spin:6.0}],
+     splash:[[1.45, 1.5, -.12, 2.6, 1.7]], rip:[[1.45, 1.5, 2.6, 1]], shake:[1.45], sfx:[[.2, 'whoosh', .8], [1.45, 'splash', 1]]},
     // 6 — "Happy ending." deadpan thumbs-up zoom at the lens
     {tpl:'pond', dur:1.0, in:'fade', cam:[[0, [0, 1.35, 15.6], [0, 1.3, 12.4], 42], [1, [0, 1.4, 14.0], [0, 1.32, 12.4], 30]], punch:[.1],
      things:[mau(0, [[0, 'trust', 'up', 'hips'], [.5, 'smug', 'up', 'hips']], {z:12.4})], sfx:[[.1, 'pop', .8]]},

@@ -274,10 +274,10 @@ function buildAll(){
   const snN = 700, snG = new THREE.BufferGeometry(), snP = new Float32Array(snN*3), Rs = rng(61); for (let i = 0; i < snN; i++){ snP[i*3] = (Rs() - .5)*30; snP[i*3 + 1] = Rs()*14; snP[i*3 + 2] = (Rs() - .5)*30; } snG.setAttribute('position', new THREE.BufferAttribute(snP, 3));
   const snow = new THREE.Points(snG, new THREE.PointsMaterial({color:0xffffff, size:.09, map:glowTex('rgba(255,255,255,1)','rgba(255,255,255,.8)'), transparent:true, opacity:.9, depthWrite:false, fog:false})); snow.visible = false; sc.add(snow); G.snow = snow; G.snowBase = snP.slice();
   const polN = 240, polG = new THREE.BufferGeometry(), polP = new Float32Array(polN*3), Rp = rng(67); for (let i = 0; i < polN; i++){ polP[i*3] = (Rp() - .5)*16; polP[i*3 + 1] = Rp()*5; polP[i*3 + 2] = (Rp() - .5)*16; } polG.setAttribute('position', new THREE.BufferAttribute(polP, 3));
-  const pol = new THREE.Points(polG, new THREE.PointsMaterial({color:0xfff6d0, size:.035, transparent:true, opacity:.5, depthWrite:false, blending:THREE.AdditiveBlending, fog:false})); sc.add(pol); G.pol = pol; G.polBase = polP.slice();
+  const pol = new THREE.Points(polG, new THREE.PointsMaterial({color:0xfff6d0, size:.045, map:glowTex('rgba(255,255,230,1)','rgba(255,255,200,.5)'), transparent:true, opacity:.45, depthWrite:false, blending:THREE.AdditiveBlending, fog:false})); sc.add(pol); G.pol = pol; G.polBase = polP.slice();
   // splash droplets
   const dN = 160, dG = new THREE.BufferGeometry(); dG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dN*3), 3));
-  const drops = new THREE.Points(dG, new THREE.PointsMaterial({color:0xe8f6ff, size:.1, map:glowTex('rgba(255,255,255,1)','rgba(255,255,255,.9)'), transparent:true, opacity:.95, depthWrite:false, fog:false})); drops.frustumCulled = false; sc.add(drops); G.drops = drops; G.dN = dN;
+  const drops = new THREE.Points(dG, new THREE.PointsMaterial({color:0xe8f6ff, size:.16, map:glowTex('rgba(255,255,255,1)','rgba(255,255,255,.9)'), transparent:true, opacity:.95, depthWrite:false, fog:false})); drops.frustumCulled = false; sc.add(drops); G.drops = drops; G.dN = dN;
 
   // ================= ROOM
   const rs = new THREE.Scene(); rs.background = new THREE.Color('#f6dfae'); G.scenes.room = rs;
