@@ -3,7 +3,7 @@
 // Preview: ../Mauricio-New-Plantels/player.html?v=../tortuga-estanque/video.js
 // Build:   cd ../Mauricio-New-Plantels && node tools/build.js ../tortuga-estanque/video.js --workers 4
 const MZ = 12.6;
-const mau = (x, beats, o = {}) => ({t:'mau', x, z:o.z ?? MZ, s:o.s ?? 1, beats, ...o});
+const mau = (x, beats, o = {}) => ({t:'mau', x, z:o.z ?? MZ, s:o.s ?? 1, beats, base:.14, ...o});
 const nat = (a, o = {}) => ({t:'turtle', kind:'painted', x:-2.2 + a*Math.cos(.35), z:-3.2 + a*Math.sin(.35), base:.36, s:.3, flip:a > 0, ...o});
 VIDEO({
   title: 'What happens if you dump your turtle in a pond?',
@@ -37,18 +37,18 @@ VIDEO({
   ],
   shots: [
     // 1 — HOOK: extreme close on the baby turtle, violent zoom-out to Mauricio towering behind it
-    {tpl:'pond', dur:1.25, cam:[[0, [.3, .12, 13.42], [.26, .11, 13.1], 24], [.3, [.26, .16, 13.75], [.2, .13, 13.1], 30], [.6, [.1, .5, 15.4], [.05, .7, 12.5], 42], [1.25, [0, 1.15, 18.4], [0, 1.05, 12.3], 54]], punch:[0], shake:[0],
-     things:[mau(0, [[0, 'smug', 'hips', 'relax'], [.8, 'happy', 'relax', 'wave']], {z:12.2}), {t:'turtle', kind:'baby', x:.15, z:13.1, base:.04, s:.2, flip:false, mouth:0}],
+    {tpl:'pond', dur:1.25, cam:[[0, [.3, .27, 13.42], [.26, .26, 13.1], 24], [.3, [.26, .31, 13.75], [.2, .28, 13.1], 30], [.6, [.1, .66, 15.4], [.05, .86, 12.5], 42], [1.25, [0, 1.25, 18.4], [0, 1.15, 12.3], 54]], punch:[0], shake:[0],
+     things:[mau(0, [[0, 'smug', 'hips', 'relax'], [.8, 'happy', 'relax', 'wave']], {z:12.2}), {t:'turtle', kind:'baby', x:.15, z:13.1, base:.15, s:.2, flip:false, mouth:0}],
      sfx:[[0, 'hit', .9], [.02, 'whoosh', .7]]},
     // 2 — he lets it go, proud, low angle push-in
     {tpl:'pond', dur:1.4, in:'fade', cam:[[0, [-1.2, .3, 15.4], [0, 1.4, 12.3], 52], [1.4, [-.3, .8, 13.7], [0, 1.55, 12.3], 32]],
-     things:[mau(0, [[0, 'happy', 'relax', 'relax'], [.6, 'happy', 'up', 'up'], [1.1, 'happy', 'wave', 'wave']], {z:12.3}), {t:'turtle', kind:'baby', x:.7, z:13.0, base:.04, s:.2}], sfx:[[.05, 'whoosh', .5]]},
+     things:[mau(0, [[0, 'happy', 'relax', 'relax'], [.6, 'happy', 'up', 'up'], [1.1, 'happy', 'wave', 'wave']], {z:12.3}), {t:'turtle', kind:'baby', x:.7, z:13.0, base:.15, s:.2}], sfx:[[.05, 'whoosh', .5]]},
     // 3 — coin-sized: macro on coin + baby turtle
-    {tpl:'pond', dur:1.7, in:'fade', cam:[[0, [.05, .3, 13.95], [0, .08, 12.9], 40], [1.7, [0, .22, 13.9], [0, .08, 12.9], 38]],
-     things:[{t:'coin', x:-.12, z:12.9, base:.04, s:.2}, {t:'turtle', kind:'baby', x:.12, z:12.9, base:.04, s:.18}], sfx:[[.1, 'ding', .8]]},
+    {tpl:'pond', dur:1.7, in:'fade', cam:[[0, [.05, .45, 13.95], [0, .22, 12.9], 40], [1.7, [0, .36, 13.9], [0, .22, 12.9], 38]],
+     things:[{t:'coin', x:-.12, z:12.9, base:.15, s:.2}, {t:'turtle', kind:'baby', x:.12, z:12.9, base:.15, s:.18}], sfx:[[.1, 'ding', .8]]},
     // 4 — a dinner plate: grown turtle next to a plate, crane up
-    {tpl:'pond', dur:1.85, in:'fade', cam:[[0, [0, .4, 15.9], [0, .3, 12.9], 40], [1.85, [.6, 1.3, 16.6], [0, .7, 12.5], 42]],
-     things:[mau(0, [[0, 'nope', 'hips', 'hips']], {z:11.4, s:1}), {t:'plate', x:-.42, z:12.95, base:.04, s:.36}, {t:'turtle', kind:'slider', x:.26, z:12.85, base:.04, s:.55, mouth:.1, brow:.2}], sfx:[[.05, 'whoosh', .5], [.95, 'tick', .8]]},
+    {tpl:'pond', dur:1.85, in:'fade', cam:[[0, [0, .56, 15.9], [0, .46, 12.9], 40], [1.85, [.6, 1.4, 16.6], [0, .8, 12.5], 42]],
+     things:[mau(0, [[0, 'nope', 'hips', 'hips']], {z:11.4, s:1}), {t:'plate', x:-.42, z:12.95, base:.15, s:.36}, {t:'turtle', kind:'slider', x:.26, z:12.85, base:.15, s:.55, mouth:.1, brow:.2}], sfx:[[.05, 'whoosh', .5], [.95, 'tick', .8]]},
     // 5 — he throws it into the pond, camera follows the arc, splash
     {tpl:'pond', dur:1.85, in:'fade', cam:[[0, [-2.4, 1.6, 17.5], [0, 1.4, 10.5], 46], [.7, [-1.6, 1.9, 14.8], [.9, .9, 6.2], 44], [1.85, [1.5, 1.0, 8.6], [1.5, .1, 2.6], 38]],
      things:[mau(0, [[0, 'determined', 'fwd', 'fwd'], [.5, 'determined', 'fwd', 'point'], [.9, 'smug', 'hips', 'hips']], {z:MZ, x:-.2}),
@@ -64,8 +64,8 @@ VIDEO({
     {tpl:'pond', dur:2.45, in:'fade', cam:[[0, [-1.2, .3, 10.8], [1, .25, 1.5], 42], [2.45, [.2, .35, 8.4], [1.0, .22, 3], 34]], grade:'rgba(255,70,40,.22)', vig:.5,
      things:[{t:'turtle', kind:'slider', x:1.0, z:-2.0, to:[.9, 4.6], toDur:2.4, s:.8, swim:true, brow:1, mouth:.15}], sfx:[[0, 'rumble', .55]]},
     // 9a — "The pond locals had sunny logs," natives sunbathing on the log, orbit
-    {tpl:'pond', dur:2.15, in:'fade', cam:[[0, [2.8, 1.0, 2.6], [-2.2, .5, -3.2], 40], [2.15, [-.4, .75, .6], [-2.3, .5, -3.2], 34]], bloom:1.5,
-     things:[nat(-1.4, {neck:1, brow:0}), nat(-.1, {s:.34}), {t:'frog', x:-.85 + 0, z:-2.7, base:.36, s:.32, flip:true}], sfx:[[.1, 'whoosh', .5]]},
+    {tpl:'pond', dur:2.15, in:'fade', cam:[[0, [-.4, .8, .7], [-2.2, .62, -3.2], 44], [2.15, [-2.8, .72, .4], [-2.2, .62, -3.2], 40]], bloom:1.2,
+     things:[nat(-.6, {s:.5, neck:1, brow:0}), nat(.35, {s:.54}), {t:'frog', x:-1.3, z:-2.85, base:.36, s:.5, flip:true}], sfx:[[.1, 'whoosh', .5]]},
     // 9b — "snacks," a fish leaps, then the pan finds the nesting mound
     {tpl:'pond', dur:2.1, in:'fade', cam:[[0, [-.5, .55, 6.2], [-1.4, .35, 2.2], 40], [.95, [-2.4, .7, 8.5], [-2.1, .4, 4.2], 40], [2.1, [-7.6, 1.0, 16.2], [-5.2, .3, 12.8], 36]],
      things:[{t:'fish', x:-1.5, z:2.2, base:-.12, s:.4, to:[-1.5, 2.2], at:0, toDur:.85, lin:true, arc:1.1, flip:true}, {t:'eggs', x:-5.2, z:12.8, s:.75, n:10, at:1.2, dur:.7}],
@@ -82,13 +82,19 @@ VIDEO({
     {tpl:'pond', dur:1.15, in:'fade', cam:[[0, [2.2, .4, 6.4], [1.0, .38, 3.4], 32], [1.15, [1.6, .4, 5.6], [1.0, .38, 3.4], 30]], shake:[.2, .6],
      things:[{t:'turtle', kind:'slider', x:1.0, z:3.4, s:1.0, y:.12, swim:true, z_:1.7, ax:770, ay:450, chomp:7, brow:.9}], sfx:[[.15, 'chomp', .9], [.55, 'chomp', .9]]},
     // 13 — "Dozens of eggs every year." nest fills up
-    {tpl:'pond', dur:1.8, in:'fade', cam:[[0, [-3.6, 1.5, 16.0], [-5.2, .25, 12.8], 40], [1.8, [-5.0, 1.1, 15.0], [-5.2, .2, 12.8], 34]],
-     things:[{t:'eggs', x:-5.2, z:12.8, s:1.0, n:18, at:.1, dur:1.4}, {t:'turtle', kind:'slider', x:-4.0, z:12.4, s:.5, flip:true, brow:.3}],
+    {tpl:'pond', dur:1.8, in:'fade', cam:[[0, [-3.0, 1.2, 16.2], [-4.8, .45, 12.8], 40], [1.8, [-4.6, .8, 15.2], [-5.0, .4, 12.8], 36]],
+     things:[{t:'eggs', x:-5.2, z:12.8, y:.12, s:1.5, n:18, at:.1, dur:1.4}, {t:'turtle', kind:'slider', x:-3.6, z:12.9, s:.8, flip:true, brow:.3}],
      sfx:[[.1, 'pop', .5], [.3, 'pop', .5], [.5, 'pop', .5], [.7, 'pop', .5], [.9, 'pop', .5], [1.1, 'pop', .5], [1.3, 'pop', .5]]},
-    // 14 — "It even eats fish eggs and baby frogs." chomps jelly, frog flees
-    {tpl:'pond', dur:2.45, in:'fade', cam:[[0, [5.6, .5, 9.6], [3, .22, 6.6], 36], [2.45, [2.2, .45, 9.4], [3, .22, 6.7], 34]],
-     things:[{t:'jelly', x:3.2, z:6.6, base:-.12, s:.7, tad:3}, {t:'frog', x:3.9, z:7.4, base:-.12, s:.4, to:[1.2, 8.1], at:1.3, toDur:.6, arc:.9, lin:true, flip:true}, {t:'turtle', kind:'slider', x:5.8, z:3.0, to:[3.9, 6.0], toDur:1.1, s:.55, swim:true, chomp:6, brow:.8}],
-     splash:[[1.4, 3.2, -.12, 6.6, .5]], sfx:[[1.2, 'chomp', .9], [1.65, 'chomp', .9], [1.3, 'pop', .6]]},
+    // 14a — "It even eats fish eggs" — big clear jelly of eggs, the turtle bites them
+    {tpl:'pond', dur:1.25, in:'fade', cam:[[0, [4.4, .55, 9.4], [3.4, .25, 6.6], 38], [1.25, [3.8, .45, 8.8], [3.4, .25, 6.6], 34]], shake:[.6], dof:{focus:.55, band:.5, blur:5},
+     things:[{t:'jelly', x:3.0, z:6.6, y:.02, swim:true, s:.95, eatAt:.55, eatDur:.35}, {t:'turtle', kind:'slider', x:5.6, z:5.2, to:[3.9, 6.5], toDur:.6, s:.8, swim:true, flip:true, chomp:9, brow:.9, y:.06}],
+     sfx:[[.2, 'whoosh', .5], [.6, 'chomp', 1], [.85, 'chomp', .9]]},
+    // 14b — "and baby frogs." the froglet on the lily pad hops away as the turtle lunges
+    {tpl:'pond', dur:1.2, in:'fade', cam:[[0, [2.2, .8, 9.2], [1.2, .42, 6.8], 38], [1.2, [1.6, .65, 8.6], [1.2, .42, 6.8], 34]], shake:[.62],
+     things:[{t:'tadpole', x:2.4, z:7.4, y:.03, swim:true, s:.45, ph:1}, {t:'tadpole', x:.2, z:7.6, y:.03, swim:true, s:.4, flip:true, ph:3},
+             {t:'frog', x:1.2, z:6.8, y:.0, base:-.095, s:.8, to:[-1.8, 8.6], at:.5, toDur:.55, lin:true, arc:1.0, spin:-2.5},
+             {t:'turtle', kind:'slider', x:2.7, z:4.4, to:[1.5, 6.3], at:.2, toDur:.5, s:.85, swim:true, flip:true, chomp:8, brow:1, y:.05}],
+     splash:[[.7, 1.4, -.1, 6.4, 1.2]], rip:[[.7, 1.4, 6.4, 1]], sfx:[[.15, 'whoosh', .5], [.62, 'chomp', 1], [.75, 'splash', .7]]},
     // 15 — winter: it digs into the mud at the shore
     {tpl:'pond', dur:1.75, in:'fade', winter:true, snow:1, cam:[[0, [6.2, 2.6, 15.4], [3.5, .3, 11.2], 44], [1.75, [4.4, .8, 13.6], [3.5, .25, 11.2], 34]],
      things:[{t:'turtle', kind:'slider', x:3.5, z:11.2, s:.9, base:0, baseTo:-.34, flip:true, brow:.5}], sfx:[[0, 'wind', .6], [.1, 'whoosh', .5]]},
@@ -108,7 +114,7 @@ VIDEO({
              {t:'cast', who:'ranger', x:1.6, z:-1.2, s:1, beats:[[0, 'happy', 'hips', 'fwd']]}, {t:'turtle', kind:'baby', x:2.0, z:-.9, y:.95, base:0, s:.16, mini:true}], sfx:[[.2, 'whoosh', .5], [.9, 'pop', .5], [1.3, 'pop', .5], [1.7, 'pop', .5]]},
     // 20 — "Guess where many ended up."
     {tpl:'pond', dur:1.4, in:'fade', cam:[[0, [-1.2, 1.3, 17.2], [-3, 1.4, 12.5], 46], [1.4, [-2.2, 1.5, 15.2], [-3, 1.5, 12.5], 34]],
-     things:[mau(-3, [[0, 'huh', 'point', 'hips'], [.7, 'smug', 'point', 'hips']], {z:12.5})], sfx:[[.05, 'whoosh', .5]]},
+     things:[mau(-3, [[0, 'huh', 'point', 'hips'], [.7, 'smug', 'point', 'hips']], {z:12.5, base:0})], sfx:[[.05, 'whoosh', .5]]},
     // 21 — "Ponds." turtles everywhere
     {tpl:'pond', dur:1.1, in:'fade', cam:[[0, [0, 1.4, 13.0], [0, .2, 3], 50], [1.1, [0, .9, 10.0], [0, .2, 3], 40]], punch:[0], shake:[0],
      things:[...[[-4, 3], [-2, 5.5], [1.5, 4], [4.5, 2.5], [-.5, 2], [3.5, 6], [-5.5, 6], [0, 7], [2.5, 1], [-3, .5], [5.5, 5], [-1, 4]].map((p, i) => ({t:'turtle', kind:'slider', x:p[0], z:p[1], s:.8 + (i%3)*.12, swim:true, flip:i%2 === 0, mini:true, at0:.0 + i*.05, brow:.6}))],
@@ -121,7 +127,7 @@ VIDEO({
      things:[mau(0, [[0, 'think', 'chin', 'hips']], {z:12.4})], sfx:[[.05, 'whoosh', .4]]},
     // 24 — "Call a rescue."
     {tpl:'pond', dur:1.0, in:'fade', cam:[[0, [-.1, 1.3, 18.4], [-.1, 1.2, 12.4], 48], [1, [-.1, 1.35, 16.4], [-.1, 1.25, 12.4], 42]], punch:[.05],
-     things:[{t:'cast', who:'rescuer', x:.7, z:12.6, s:1, beats:[[0, 'determined', 'hips', 'point'], [.6, 'happy', 'hips', 'point']]}, mau(-1.1, [[0, 'huh', 'hips', 'chin']], {z:12.9, s:.95})], sfx:[[.05, 'pop', .7]]},
+     things:[{t:'cast', who:'rescuer', x:.7, z:12.6, s:1, base:.14, beats:[[0, 'determined', 'hips', 'point'], [.6, 'happy', 'hips', 'point']]}, mau(-1.1, [[0, 'huh', 'hips', 'chin']], {z:12.9, s:.95})], sfx:[[.05, 'pop', .7]]},
     // 25 — "Or keep it for thirty years." calendar flips
     {tpl:'pond', dur:2.2, in:'fade', scene:'room', room:'tv', cam:[[0, [-1.2, 1.5, 6.6], [0, 1.1, -1.2], 44], [2.2, [1.2, 1.4, 5.8], [0, 1.1, -1.2], 40]],
      things:[{t:'calendar', x:-1.0, z:-1.6, y:.55, s:1.5, num:1, numTo:30, numDur:2.0}, mau(1.1, [[0, 'nope', 'hips', 'hips']], {z:-1.0, s:1}), {t:'turtle', kind:'slider', x:.1, z:-.6, s:.45, flip:false, brow:.2}],
