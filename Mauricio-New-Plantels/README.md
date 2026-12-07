@@ -119,6 +119,7 @@ That also writes `my-new-video_with_music.mp4`, where the song is ducked under t
 
 ```bash
 python3 tools/music.py                                     # music/curiosidad_loop.mp3 (seamless loop)
+python3 tools/music.py --seconds 139 --fade --out music/curiosidad_completa.mp3   # full version, 2:20
 python3 tools/music.py --seconds 150 --fade --out ../my-new-video/music.mp3   # exact length, fades out
 node tools/build.js ../my-new-video/video.js --music ../my-new-video/music.mp3 --music-vol 0.22
 ```
