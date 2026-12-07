@@ -67,7 +67,51 @@ def alarm(length=2.0):
     return filt(s, hi=3000) * np.minimum(1, t / 0.05) * np.minimum(1, (length - t) / 0.2) * 0.22
 def rumble(length=2.0):
     t = T(length); return norm(filt(noise(length), hi=120)) * np.sin(np.pi * t / length) * 0.7
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+def explosion():
+    t = T(3.2)
+    f = 28 + 90 * np.exp(-t / 0.12)
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.002, 0.9)
+    roar = filt(noise(3.2), hi=900) * env(len(t), 0.004, 0.7)
+    crack = filt(noise(3.2), lo=2000) * env(len(t), 0.0003, 0.05)
+    deb = np.zeros_like(t); r = np.random.default_rng(5)
+    for k in range(28):
+        i = int((0.25 + r.random() * 1.8) * SR); n = int(0.03 * SR)
+        if i + n < len(t): deb[i:i + n] += filt(noise(0.03), lo=1500 + r.random() * 3000) * env(n, 0.0005, 0.01) * (0.3 + 0.5 * r.random()) * np.exp(-i / SR / 1.2)
+    return norm(1.0 * sub + 0.7 * norm(roar) + 0.6 * norm(crack) + 0.25 * deb) * 0.95
+def hiss(length=1.6):
+    t = T(length); return filt(noise(length), lo=3000, hi=9000) * np.minimum(1, t / 0.25) * np.minimum(1, (length - t) / 0.3) * 0.22
+def gallop(length=2.4):
+    t = T(length); out = np.zeros_like(t)
+    for b in np.arange(0, length - 0.1, 0.36):
+        for o, a in [(0, 1), (0.07, .7), (0.14, .85)]:
+            i = int((b + o) * SR); tt = T(0.09)
+            if i + len(tt) < len(t): out[i:i + len(tt)] += (np.sin(2 * np.pi * 180 * tt) * 0.6 + filt(noise(0.09), lo=500, hi=2500) * 0.6) * env(len(tt), 0.001, 0.025) * a
+    return norm(out) * 0.6
+def heartbeat():
+    t = T(0.9); out = np.zeros_like(t)
+    for o, a in [(0, 1), (0.22, .7)]:
+        i = int(o * SR); tt = T(0.25); out[i:i + len(tt)] += np.sin(2 * np.pi * (48 + 30 * np.exp(-tt / 0.03)) * tt) * env(len(tt), 0.004, 0.07) * a
+    return norm(out) * 0.85
+def buzz(length=0.9):
+    t = T(length); s = np.sign(np.sin(2 * np.pi * 120 * t)) * 0.5 + np.sin(2 * np.pi * 240 * t) * 0.3
+    return filt(s, hi=2500) * np.minimum(1, t / 0.02) * np.minimum(1, (length - t) / 0.15) * 0.25
+def screech(length=1.1):
+    t = T(length); f = 2100 + 250 * np.sin(2 * np.pi * 7 * t) - 500 * t
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * filt(noise(length), lo=1500, hi=5000)
+    return norm(s) * np.minimum(1, t / 0.04) * np.minimum(1, (length - t) / 0.35) * 0.32
+def riser(length=2.2):
+    t = T(length); f = 120 * (8 ** (t / length))
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + filt(noise(length), lo=800, hi=6000) * 0.5 * (t / length)
+    return s * (t / length) ** 2 * 0.4
+def clank():
+    t = T(0.7); s = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in [(420, 1, .25), (1130, .6, .12), (2270, .3, .08)])
+    return norm(s + 0.4 * filt(noise(0.7), lo=2000) * env(len(t), 0.0005, 0.01)) * 0.5
+def rewind(length=0.8):
+    t = T(length); f = 2400 - 1800 * (t / length)
+    s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + filt(noise(length), lo=2000) * 0.3
+    return filt(s, hi=6000) * np.sin(np.pi * t / length) * 0.35
+SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble,
+       'explosion': explosion, 'hiss': hiss, 'gallop': gallop, 'heartbeat': heartbeat, 'buzz': buzz, 'screech': screech, 'riser': riser, 'clank': clank, 'rewind': rewind}
 
 
 def decode(path, start=0.0, length=None):
@@ -108,7 +152,10 @@ def main():
         v = decode(a.voice); voice[:min(N, len(v))] = v[:N]
     sfx = np.zeros(N)
     cache = {}
-    for t, kind, gain in json.load(open(a.events)):
+    dips = []
+    for ev in json.load(open(a.events)):
+        t, kind, gain = ev[0], ev[1], ev[2]
+        if kind.startswith('musicdip:'): dips.append((t, float(kind.split(':')[1]), gain)); continue
         if kind not in SFX: continue
         if kind not in cache: cache[kind] = SFX[kind]()
         s = cache[kind]; i = int(t * SR); j = min(N, i + len(s))
@@ -122,6 +169,10 @@ def main():
         mus = norm(mus) * 0.9
         fade = np.minimum(1, np.arange(N) / (0.4 * SR)) * np.minimum(1, (N - np.arange(N)) / (1.2 * SR))
         duck = 1 - 0.55 * np.clip(follower(voice, 0.03, 0.4) / 0.04, 0, 1) if a.voice else np.ones(N)
+        for t0, dur, lvl in dips:  # dip the music (e.g. a silent beat before a big hit), 0.12 s ramps
+            i0, i1 = int(t0 * SR), int((t0 + dur) * SR); idx = np.arange(N)
+            g = np.clip(np.minimum((idx - i0) / (0.12 * SR) + 1, (i1 - idx) / (0.12 * SR) + 1), 0, 1)
+            fade = fade * (1 - (1 - lvl) * g)
         full = clean + mus * a.music_vol * fade * duck
         write(a.out_music or a.out.replace('.wav', '_music.wav'), full * 0.9 / max(1.0, np.max(np.abs(full))))
 
