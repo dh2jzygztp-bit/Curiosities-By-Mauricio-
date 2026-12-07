@@ -371,7 +371,7 @@ function drawCaptions(c, t, chunks, o = {}){
   const ch = chunks.find(k => t >= k.s - .02 && t < k.vis); if (!ch) return;
   const size = o.size || 76, y0 = o.y || 1230, maxW = o.maxW || 900;
   c.save(); c.font = `900 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
-  const sp = c.measureText(' ').width*1.05;
+  const sp = c.measureText(' ').width*1.05 + (o.gap || 0);   // o.gap: extra space between words (captionStyle)
   // lay out ALL words of the chunk (so lines don't jump as words appear), then draw the revealed ones
   const lines = [[]]; let lw = 0;
   for (const w of ch.words){ const ww = c.measureText(w.d.toUpperCase()).width; if (lines[lines.length - 1].length && lw + sp + ww > maxW){ lines.push([]); lw = 0; } const L = lines[lines.length - 1]; L.push({w, ww}); lw += (L.length > 1 ? sp : 0) + ww; }

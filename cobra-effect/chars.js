@@ -24,7 +24,7 @@ function fo(c, fill, lw = 6){ if (fill){ c.fillStyle = fill; c.fill(); } if (lw)
 CE.ln = ln; CE.fo = fo;
 
 // ---------------------------------------------------------------- cobra colours (Naja naja: brown / black-olive back, pale belly)
-const CB = {back:'#4E3B26', backL:'#7A5C3A', backD:'#2C2016', belly:'#E9D7A8', bellyD:'#C9B07A', band:'#2A1D12', spec:'#EFE0B4', eye:'#F2B807', tongue:'#D6336C'};
+const CB = {back:'#3B2E1C', backL:'#5E4A2C', backD:'#1E160D', belly:'#D8C089', bellyD:'#B39A62', band:'#1A120A', spec:'#E8D6A4', eye:'#F5C211', tongue:'#D6336C'};
 CE.CB = CB;
 
 // a smooth tube along a spine (array of [x,y]); width w(u) (u 0 = tail, 1 = head end).
@@ -59,10 +59,12 @@ CE.bez = bez;
 
 // eye: amber iris, round black pupil, heavy brow scale (menacing). glow for dark shots.
 function cEye(c, x, y, r, o = {}){
-  if (o.glow){ glow(c, x, y, r*4.5, 'rgba(255,200,40,.55)', o.glow); }
-  c.beginPath(); c.ellipse(x, y, r, r*.92, 0, 0, TAU); fo(c, o.glow ? '#FFE066' : CB.eye, 5);
-  c.beginPath(); c.ellipse(x + (o.lx || 0)*r*.2, y, r*.42, r*.62, 0, 0, TAU); c.fillStyle = '#0B0806'; c.fill();
-  c.beginPath(); c.arc(x - r*.35, y - r*.35, r*.22, 0, TAU); c.fillStyle = '#FFFFFF'; c.fill();
+  if (o.glow){ glow(c, x, y, r*5, 'rgba(255,190,30,.6)', o.glow); }
+  c.beginPath(); c.ellipse(x, y, r, r*.9, 0, 0, TAU); fo(c, o.glow ? '#FFE45C' : CB.eye, 5);
+  c.fillStyle = 'rgba(200,90,0,.45)'; c.beginPath(); c.ellipse(x, y + r*.3, r*.8, r*.5, 0, 0, TAU); c.fill();
+  // vertical slit pupil
+  const px = x + (o.lx || 0)*r*.25; c.beginPath(); c.moveTo(px, y - r*.85); c.quadraticCurveTo(px + r*.28, y, px, y + r*.85); c.quadraticCurveTo(px - r*.28, y, px, y - r*.85); c.closePath(); c.fillStyle = '#0B0806'; c.fill();
+  c.beginPath(); c.arc(x - r*.42, y - r*.38, r*.18, 0, TAU); c.fillStyle = '#FFFFFF'; c.fill();
 }
 function xEye(c, x, y, r){ ln(c, [[x - r, y - r], [x + r, y + r]], 9, OL); ln(c, [[x + r, y - r], [x - r, y + r]], 9, OL); }
 // forked tongue from (x,y) pointing in direction ang, length L
@@ -113,12 +115,12 @@ CE.cobra = function(c, x, y, s, o = {}){
   c.save(); hoodPath(); c.clip();
   if (front){
     // pale throat, dark throat bands, belly scales, the two lateral dark spots under the hood
-    c.fillStyle = CB.belly; c.beginPath(); c.ellipse(0, 150, hw*.74, 210, 0, 0, TAU); c.fill();
+    c.fillStyle = CB.belly; c.beginPath(); c.ellipse(0, 160, hw*.56, 200, 0, 0, TAU); c.fill();
     c.fillStyle = 'rgba(160,120,60,.22)'; c.beginPath(); c.ellipse(hw*.38, 160, hw*.3, 190, 0, 0, TAU); c.fill();
     c.strokeStyle = 'rgba(120,88,40,.3)'; c.lineWidth = 2.5; for (let yy = 110; yy < hh; yy += 30){ const ww = hw*.6*Math.sqrt(Math.max(0, 1 - Math.pow((yy - 150)/210, 2))); c.beginPath(); c.moveTo(-ww, yy); c.quadraticCurveTo(0, yy + 8, ww, yy); c.stroke(); }
     c.fillStyle = CB.band; for (const [yy, th] of [[168, 34], [228, 24]]){ c.beginPath(); c.moveTo(-hw, yy); c.quadraticCurveTo(0, yy + 18, hw, yy); c.lineTo(hw, yy + th); c.quadraticCurveTo(0, yy + th + 18, -hw, yy + th); c.closePath(); c.fill(); }
     c.fillStyle = CB.band; for (const sx of [-1, 1]){ c.beginPath(); c.ellipse(sx*hw*.66, 96, 20*hood + 3, 28*hood + 3, 0, 0, TAU); c.fill(); }
-    c.strokeStyle = CB.backD; c.lineWidth = 26; hoodPath(); c.stroke();
+    c.strokeStyle = CB.backD; c.lineWidth = 40; hoodPath(); c.stroke(); c.strokeStyle = 'rgba(255,236,190,.16)'; c.lineWidth = 3; const R2 = rng(5); for (let i = 0; i < 60; i++){ const px = (R2() - .5)*hw*2, py = R2()*hh - 40; if (Math.abs(px) < hw*.5) continue; c.beginPath(); c.arc(px, py, 9, Math.PI + .4, -.4); c.stroke(); }
   } else {
     c.fillStyle = CB.backL; c.beginPath(); c.ellipse(0, 120, hw*.62, 190, 0, 0, TAU); c.globalAlpha = .45; c.fill(); c.globalAlpha = 1;
     c.strokeStyle = 'rgba(10,6,2,.3)'; c.lineWidth = 2.5; const R = rng(11); for (let i = 0; i < 110; i++){ const px = (R() - .5)*hw*2, py = R()*hh - 40; c.beginPath(); c.arc(px, py, 10, .3, Math.PI - .3); c.stroke(); }
@@ -133,40 +135,54 @@ CE.cobra = function(c, x, y, s, o = {}){
   c.restore();
   hoodPath(); c.lineWidth = 8; c.strokeStyle = OL; c.stroke();
   c.restore();
-  // ---- head
-  c.save(); c.translate(hx, hy); c.rotate((o.tilt || 0) + Math.sin(t*1.9 + (o.ph || 0))*.05); c.scale(1.18, 1.18);
-  const mouth = clamp(o.mouth || 0);
-  const headPath = () => { c.beginPath(); c.moveTo(0, -78); c.bezierCurveTo(58, -78, 74, -20, 66, 22); c.bezierCurveTo(58, 62, 30, 78, 0, 80); c.bezierCurveTo(-30, 78, -58, 62, -66, 22); c.bezierCurveTo(-74, -20, -58, -78, 0, -78); c.closePath(); };
-  if (front && mouth > .02){ c.beginPath(); c.ellipse(0, 66 + mouth*34, 58, 26 + mouth*20, 0, 0, TAU); fo(c, CB.back, 7); }
-  headPath(); fo(c, front ? CB.back : CB.back, 8);
+  // ---- head (wedge-shaped, heavy brow ridges over slit-pupil eyes, gaping jaws with long fangs)
+  c.save(); c.translate(hx, hy); c.rotate((o.tilt || 0) + Math.sin(t*1.9 + (o.ph || 0))*.05); c.scale(1.2, 1.2);
+  const hiss = o.hiss === false ? 0 : .32*Math.pow(Math.max(0, Math.sin(t*1.3 + (o.ph || 0)*2)), 6);
+  const mouth = clamp(Math.max(o.mouth || 0, hiss));
+  const headPath = () => { c.beginPath(); c.moveTo(0, -80); c.bezierCurveTo(56, -80, 78, -30, 72, 10); c.bezierCurveTo(66, 48, 34, 70, 0, 72); c.bezierCurveTo(-34, 70, -66, 48, -72, 10); c.bezierCurveTo(-78, -30, -56, -80, 0, -80); c.closePath(); };
+  const gape = mouth*86;
+  if (front && mouth > .02){
+    // lower jaw drops open
+    c.beginPath(); c.moveTo(-60, 30); c.quadraticCurveTo(-58, 70 + gape, 0, 86 + gape); c.quadraticCurveTo(58, 70 + gape, 60, 30); c.closePath(); fo(c, CB.back, 7);
+    c.beginPath(); c.moveTo(-50, 34); c.quadraticCurveTo(-48, 62 + gape*.95, 0, 74 + gape*.95); c.quadraticCurveTo(48, 62 + gape*.95, 50, 34); c.closePath(); fo(c, '#4A0E10', 5);
+    c.fillStyle = '#C9505A'; c.beginPath(); c.ellipse(0, 50 + gape*.75, 30, 10 + gape*.18, 0, 0, TAU); c.fill();
+  }
+  headPath(); fo(c, CB.back, 8);
   c.save(); headPath(); c.clip();
-  c.fillStyle = CB.backL; c.beginPath(); c.ellipse(-8, -40, 44, 30, 0, 0, TAU); c.globalAlpha = .6; c.fill(); c.globalAlpha = 1;
+  c.fillStyle = CB.backL; c.beginPath(); c.ellipse(-12, -44, 40, 26, -.2, 0, TAU); c.globalAlpha = .7; c.fill(); c.globalAlpha = 1;
+  c.fillStyle = 'rgba(255,240,200,.18)'; c.beginPath(); c.ellipse(-24, -56, 16, 8, -.4, 0, TAU); c.fill();
   // head shields (big scales)
-  c.strokeStyle = 'rgba(10,6,2,.45)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -78); c.lineTo(0, -10); c.moveTo(-40, -50); c.quadraticCurveTo(0, -30, 40, -50); c.moveTo(-30, -10); c.quadraticCurveTo(0, 4, 30, -10); c.stroke();
-  if (front){ c.fillStyle = CB.belly; c.beginPath(); c.ellipse(0, 70, 54, 26, 0, 0, TAU); c.fill(); }
+  c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -80); c.lineTo(0, -24); c.moveTo(-42, -54); c.quadraticCurveTo(0, -36, 42, -54); c.moveTo(-26, -24); c.quadraticCurveTo(0, -12, 26, -24); c.moveTo(-60, 30); c.quadraticCurveTo(0, 46, 60, 30); c.stroke();
   c.restore();
   headPath(); c.lineWidth = 8; c.strokeStyle = OL; c.stroke();
   if (front){
-    if (o.dead) { xEye(c, -36, 0, 16); xEye(c, 36, 0, 16); }
+    if (o.dead) { xEye(c, -38, 0, 16); xEye(c, 38, 0, 16); }
     else {
       const lk = o.look || [0, 0];
-      cEye(c, -36, 2, 17, {glow:o.glow, lx:lk[0]}); cEye(c, 36, 2, 17, {glow:o.glow, lx:lk[0]});
-      // angry brow scales
-      const br = o.angry ?? 1; c.fillStyle = CB.backD; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*62, -26 + br*2); c.lineTo(sx*14, -8 - br*14 + 12); c.lineTo(sx*14, -26 - br*6); c.lineTo(sx*60, -40); c.closePath(); c.fill(); c.lineWidth = 4; c.strokeStyle = OL; c.stroke(); }
+      cEye(c, -40, 2, 17, {glow:o.glow, lx:lk[0]}); cEye(c, 40, 2, 17, {glow:o.glow, lx:lk[0]});
+      // heavy brow ridges slanting down to the snout: a permanent glare
+      for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*76, -22); c.lineTo(sx*14, 2); c.lineTo(sx*12, -14); c.quadraticCurveTo(sx*44, -34, sx*74, -36); c.closePath(); fo(c, CB.backD, 4.5); }
     }
-    if (mouth > .02){ const my = 52 + mouth*26, mh = 8 + mouth*40;
-      c.beginPath(); c.ellipse(0, my, 50, mh, 0, 0, TAU); fo(c, '#5A1414', 6);
-      c.save(); c.beginPath(); c.ellipse(0, my, 50, mh, 0, 0, TAU); c.clip(); c.fillStyle = '#E8706B'; c.beginPath(); c.ellipse(0, my + mh*.8, 40, mh*.6, 0, 0, TAU); c.fill(); c.restore();
-      for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*30, my - mh*.86); c.lineTo(sx*22, my - mh*.86 + 14 + mouth*22); c.lineTo(sx*14, my - mh*.9); c.closePath(); fo(c, '#FFFFFF', 3.5); } }
-    if (mouth < .3){ c.fillStyle = OL; for (const sx of [-1, 1]){ c.beginPath(); c.ellipse(sx*12, 40, 4, 3, 0, 0, TAU); c.fill(); } }
-    if (mouth <= .02) ln(c, [[-44, 56], [0, 64], [44, 56]], 5, OL);
+    // upper jaw edge, nostrils, fangs
+    if (mouth > .02){
+      for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*26, 38); c.quadraticCurveTo(sx*24, 60 + mouth*30, sx*17, 70 + mouth*42); c.quadraticCurveTo(sx*14, 56, sx*12, 40); c.closePath(); fo(c, '#FFFDF2', 3.5); }
+    } else ln(c, [[-56, 40], [-20, 44], [0, 42], [20, 44], [56, 40]], 5, OL);
+    c.fillStyle = OL; for (const sx of [-1, 1]){ c.beginPath(); c.ellipse(sx*11, 26, 4, 3, 0, 0, TAU); c.fill(); }
     // tongue flick
     const fl = o.tongue === false ? 0 : (o.tongue === true ? 1 : Math.max(0, Math.sin(t*7 + (o.ph || 0)*3)) > .55 ? 1 : 0);
-    if (fl || mouth > .3) tongue(c, 0, 62 + mouth*44, Math.PI/2 + Math.sin(t*23)*.15, 70 + mouth*40 + Math.sin(t*31)*10, 9);
+    if (fl || mouth > .3) tongue(c, 0, 44 + gape*.6, Math.PI/2 + Math.sin(t*23)*.15, 60 + mouth*50 + Math.sin(t*31)*10, 9);
   }
   c.restore();
   c.restore();
   return {hx:x + hx*s*(o.flip ? -1 : 1), hy:y + hy*s};
+};
+
+// a cobra in a group: every one gets its own pose, size, sway and threat (some strike with jaws open)
+CE.cobraVar = function(c, x, y, s, i, t, o = {}){
+  const R = rng(i*97 + 13), k = R();
+  const strike = k < .35, back = !strike && R() < .3;
+  return CE.cobra(c, x, y, s*(.85 + R()*.35), Object.assign({t:t*(.85 + R()*.3), ph:i*1.7 + R()*3, view:back ? 'back' : 'front', mouth:strike ? .55 + .45*Math.abs(Math.sin(t*2.2 + i)) : R()*.25,
+    lean:(R() - .5)*90, tilt:(R() - .5)*.35, sway:12 + R()*22, rise:.8 + R()*.2, flip:R() > .5}, o));
 };
 
 // ---------------------------------------------------------------- slithering cobra (side view along the ground)

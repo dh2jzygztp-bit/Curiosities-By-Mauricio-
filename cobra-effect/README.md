@@ -4,7 +4,7 @@ A 51-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 
 In British India, an officer pays one rupee for every dead cobra. It works: ten, a hundred, a thousand. Then Mauricio, a local man, has an idea: why hunt cobras when you can breed them? Soon there are baskets, backyards and farms of cobras, and the British pay for all of them. When the officer finds out, he shouts "No more money!". The cobras are now worthless, so everyone lets them go, and the plan leaves more cobras than before. The twist: nobody can prove the India story happened, but in 1902 French Hanoi paid for rat tails, and people started farming rats.
 
-**Status: finished.** The video is `out/cobra-effect_with_music.mp4`. A render also writes `out/cobra-effect.mp4`, the same video without music. That file isn't committed. There's no thumbnail or `youtube.txt` yet.
+**Status: finished.** The video is `out/cobra-effect_with_music.mp4`. A render also writes `out/cobra-effect.mp4`, the same video without music. That file isn't committed. The thumbnail is `thumbnail.jpg` ("MORE COBRAS", drawn by `thumbnail.js` + `thumb.js`), and the title, description and pinned comment are in `youtube.txt`.
 
 ## Files
 
@@ -65,13 +65,15 @@ In British India, an officer pays one rupee for every dead cobra. It works: ten,
   - money rains on him at "ALL of them"
   - he panics when the cobras run free, and cries at "MORE"
   - he winks at the twist, shrugs at "nobody can prove it" and grins among the rats
-- **Scary cobras:** they're big in the frame and seen from low angles. They come at the camera with jaws open, have glowing eyes at night, and sway and hiss.
+- **Scary cobras:** they're dark olive-brown with scales, slit pupils, a heavy brow and long fangs. They're big in the frame and seen from low angles, come at the camera with jaws wide open, flick their tongues, sway, and glow-eyed at night. In groups, each one has its own pose (`CE.cobraVar`), so they never look like smiling copies. People react with fear.
+- **Captions** have extra space between words (`captionStyle.gap`, a small backward-compatible option added to the kit's `fx.js`).
 - **No blur anywhere** (`noBlur: true`). Shots change with cuts, whips, flashes and irises, never `zoom` or `swirl`.
 - **Captions** sit in the safe zone (never below `capY: 1450`) and are placed so they don't cover faces.
 - **Kid-safe:** the "dead" cobras are cartoon ones with X eyes, a stick hit is a comic "BONK!", and there's no blood.
 - **The sound:**
   - The music plays from the first frame to the last, with no drop-outs and at its normal speed. It dips gently under the voice.
-  - The sound effects are few and soft (pops, whooshes, a thud, a hiss, stamps, a ding), timed per shot and spread across the whole video. You can check this in `out/cobra-effect_events.json`.
+  - The sound effects are few and soft (whooshes, pops, hits, stamps, a ding, a sting; only the kinds CLAUDE.md allows), timed per shot and spread across the whole video. You can check this in `out/cobra-effect_events.json`.
+  - Final mix: −14.0 LUFS, true peak −1.9 dBFS (measured on one channel), no silent gaps, 50.8 s.
 
 ## Facts checked
 

@@ -266,7 +266,7 @@ SET.farm = function(c, t, level, o = {}){
     for (const [px, py, w] of [[-60, 1340, 520], [560, 1320, 560]]){
       // cobras inside, rows
       const R = rng(px + 9); const n = Math.round(9*p);
-      for (let i = 0; i < n; i++){ const cx = px + 40 + R()*(w - 80), cy = py + 30 + R()*40; CE.cobra(c, cx, cy, .2 + R()*.06, {t:t + i, view:R() > .5 ? 'front' : 'back', ph:i*1.3, sway:16, glow:o.night ? .8 : 0}); }
+      for (let i = 0; i < n; i++){ const cx = px + 40 + R()*(w - 80), cy = py + 30 + R()*40; CE.cobraVar(c, cx, cy, .27, i + px, t, {glow:o.night ? .8 : 0}); }
       // bamboo fence
       for (let x = px; x <= px + w; x += 46){ ln(c, [[x, py + 90], [x, py - 80]], 16, OL); ln(c, [[x, py + 90], [x, py - 80]], 9, o.night ? '#7A6A40' : '#C9B060'); }
       for (const yy of [py - 40, py + 40]){ ln(c, [[px - 10, yy], [px + w + 10, yy]], 14, OL); ln(c, [[px - 10, yy], [px + w + 10, yy]], 7, o.night ? '#8A7A48' : '#D9C070'); }
@@ -279,7 +279,7 @@ SET.farm = function(c, t, level, o = {}){
     const nb = Math.max(1, Math.round(spots.length*b));
     spots.slice(0, nb).forEach(([x, y, s], i) => {
       CE.basket(c, x, y, s*.85, {lid:.5 + .5*Math.sin(t*2 + i)*.3 + .3, inside:cc => {
-        cc.save(); cc.beginPath(); cc.rect(-200, -900, 400, 760); cc.clip(); CE.cobra(cc, 0, -40, .34, {t:t + i, rise:.75 + .1*Math.sin(t + i), view:i % 2 ? 'back' : 'front', ph:i, sway:14, glow:o.night ? .8 : 0}); cc.restore(); }});
+        cc.save(); cc.beginPath(); cc.rect(-200, -900, 400, 760); cc.clip(); CE.cobraVar(cc, 0, -40, .36, i + 3, t, {rise:.75 + .1*Math.sin(t + i), lean:0, glow:o.night ? .8 : 0}); cc.restore(); }});
     });
   }
 };

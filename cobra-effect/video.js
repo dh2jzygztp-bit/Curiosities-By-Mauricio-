@@ -19,7 +19,7 @@ VIDEO({
   cutSfx: false,         // every shot places its own sound effects
   vignette: .16,
   grain: .025,
-  captionStyle: {size: 80, maxW: 920},
+  captionStyle: {size: 80, maxW: 920, gap: 24},
   // the song plays from the first frame to the last with no drop-outs and no speed change;
   // it dips gently under the voice (slow attack/release, so it never pumps)
   music: {src: '../Mauricio-New-Plantels/music/scheming-weasel-faster.mp3', start: 0, vol: .19, duck: .35,
@@ -62,7 +62,7 @@ VIDEO({
   {tpl:'ce_plan', dur:1.72, in:'whip', capY:1450},
   {tpl:'ce_more', dur:1.94, in:'cut', capY:840},
   {tpl:'ce_twist', dur:1.30, in:'whip', capY:1450},
-  {tpl:'ce_nobody', dur:1.72, in:'cut', capY:1360},
+  {tpl:'ce_nobody', dur:1.72, in:'cut', capY:1450},
   {tpl:'ce_1902', dur:1.76, in:'whip', capY:1450},
   {tpl:'ce_tails', dur:2.10, in:'cut', capY:1450},
   {tpl:'ce_rats', dur:1.80, in:'cut', capY:640},

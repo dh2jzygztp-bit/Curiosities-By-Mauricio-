@@ -5,7 +5,7 @@
 // =====================================================================
 (function(){
 const {W, H, TAU, OL, FONT_T, clamp, lerp, prog, ease, easeOut, easeIn, easeBack, pop, kick, shakeXY, rng, text, glow, bigWord, stamp, burst, icon, speedLines, sparkles, menacing} = FX;
-const {poly, box, dot, line, grad, fillAll, layer, camAt, SET, P, S} = NP;
+const {poly, box, dot, line, grad, fillAll, layer, camAt, SET, P, S, shade} = NP;
 const T = S.T;
 const slam = (c, s, x, y, k, o = {}) => { if (k > 0) bigWord(c, s, x, y, k, o); };
 
@@ -28,31 +28,43 @@ T('ce_baskets', (c, lt, s, X) => {
   }});
 }, s => [[.3, 'pop', .3]]);
 
-// ================================================================= 23 — "Backyards of cobras." (aerial over the village: every backyard full of baskets)
+// ================================================================= 23 — "Backyards of cobras." (a high angle over the old Delhi rooftops: every backyard is full of baskets and rearing cobras)
+S.yardRow = function(c, t, y, sc, seed, nb){
+  const R = rng(seed), w = 520;
+  for (let k = -2; k < 4; k++){
+    const x = k*w*sc + (seed % 2)*w*sc*.5;
+    c.save(); c.translate(x, y); c.scale(sc, sc);
+    const wall = ['#C98F5A', '#D9A06A', '#E8B4B8', '#F2C14E', '#B98060'][Math.floor(R()*5)];
+    // back wall of the yard + a flat roof behind it
+    box(c, 0, -360, w, 120, shade(wall, .85), 7); box(c, 10, -470, 200, 110, wall, 7); c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(170, -470, 40, 110);
+    for (let i = 0; i < 2; i++){ c.beginPath(); c.moveTo(40 + i*80, -400); c.lineTo(40 + i*80, -430); c.quadraticCurveTo(60 + i*80, -450, 80 + i*80, -430); c.lineTo(80 + i*80, -400); c.closePath(); CE.fo(c, '#2B3A55', 4); }
+    // yard floor (seen from above at an angle)
+    c.beginPath(); c.moveTo(0, -240); c.lineTo(w, -240); c.lineTo(w, 0); c.lineTo(0, 0); c.closePath(); CE.fo(c, ['#C8995F', '#B98A55', '#D0A46A'][Math.floor(R()*3)], 7);
+    // side walls
+    box(c, -10, -250, 22, 260, shade(wall, .75), 5);
+    // laundry line or a charpoy
+    if (R() > .5){ CE.ln(c, [[30, -330], [w - 30, -310]], 3, OL); for (let i = 0; i < 3; i++){ c.save(); c.translate(80 + i*140, -326 + i*6); c.rotate(Math.sin(t*2 + i + seed)*.08); box(c, -26, 0, 52, 70, ['#E64980', '#FAB005', '#15AABF'][i], 4); c.restore(); } }
+    else { box(c, 330, -200, 160, 70, '#C9A26A', 5); }
+    // baskets with cobras rearing out
+    for (let i = 0; i < nb; i++){ const bx = 90 + i*(w - 160)/Math.max(1, nb - 1), by = -40 - (i % 2)*80;
+      CE.basket(c, bx, by, .5, {lid:1, inside:cc => CE.cobraVar(cc, 0, -40, .42, seed*5 + i + k*3, t, {rise:.85, lean:0})}); }
+    // a frightened neighbour in some yards
+    if (R() > .6) SET.walker(c, t, w - 70, -20, .55, ['ravi', 'meera', 'arjun', 'lata'][Math.floor(R()*4)], seed + k, {expr:'scared', armL:'up', armR:'up'});
+    c.restore();
+  }
+};
 T('ce_backyards', (c, lt, s, X) => {
   const gt = s.s + lt;
-  const cam = {x:lerp(-160, 160, ease(prog(lt, 0, 1.36))), y:lerp(-200, 200, ease(prog(lt, 0, 1.36))), z:1.15};
-  fillAll(c, '#B9885A');
+  const cam = camAt([[0, -120, -60, 1.18], [.7, 0, 0, 1.12], [.72, 80, 80, 1.3, 0, 'snap'], [1.36, 140, 110, 1.36]], lt);
+  layer(c, cam, .3, c => { fillAll(c, grad(c, 0, -300, 0, 900, [[0, '#8FD0F0'], [1, '#FFE1B0']])); glow(c, 820, 240, 300, 'rgba(255,240,190,.6)'); SET.domes(c, 540, 560, .7); });
+  layer(c, cam, .45, c => { for (let i = 0; i < 5; i++) NP.bird(c, ((X.t*110 + i*260) % 1700) - 300, 200 + (i % 3)*60, .5, X.t + i); NP.kite(c, 200, 300, .45, X.t, '#E03131', '#FFE14D', 2); NP.kite(c, 860, 380, .4, X.t, '#2F9E44', '#FFFFFF', 4); });
   layer(c, cam, 1, c => {
-    const R = rng(3);
-    for (let r = 0; r < 5; r++) for (let k = 0; k < 4; k++){
-      const x = -260 + k*420 + (r % 2)*60, y = -260 + r*520;
-      box(c, x, y, 380, 470, '#C8995F', 14);
-      c.strokeStyle = '#8A5A33'; c.lineWidth = 8; c.strokeRect(x + 14, y + 14, 352, 442);
-      // hut roof from above
-      c.beginPath(); c.moveTo(x + 20, y + 20); c.lineTo(x + 170, y + 20); c.lineTo(x + 170, y + 170); c.lineTo(x + 20, y + 170); c.closePath(); CE.fo(c, '#C9A24E', 6); CE.ln(c, [[x + 20, y + 20], [x + 170, y + 170]], 4, '#9C7A2E'); CE.ln(c, [[x + 170, y + 20], [x + 20, y + 170]], 4, '#9C7A2E');
-      // baskets from above, coiled cobras inside, heads up
-      for (let b = 0; b < 2; b++){ const bx = x + 270, by = y + 130 + b*190;
-        dot(c, bx, by + 40, 62, '#C7954F', 7); c.strokeStyle = 'rgba(110,70,25,.55)'; c.lineWidth = 4; c.beginPath(); c.arc(bx, by + 40, 44, 0, TAU); c.stroke(); dot(c, bx, by + 40, 30, '#3A2416', 4);
-        CE.cobra(c, bx, by + 60, .2, {t:X.t + b + r*2 + k, ph:b + r + k, view:'front', rise:.75 + .15*Math.sin(X.t*2 + b + k), sway:12}); }
-      // a neighbour seen from above (a head with hair / turban)
-      dot(c, x + 90, y + 330, 34, R() > .5 ? '#1E1612' : '#E8590C', 6);
-      // palm crowns
-      if ((r + k) % 2){ for (let i = 0; i < 6; i++){ c.save(); c.translate(x + 330, y + 420); c.rotate(i*TAU/6 + Math.sin(X.t + r)*.05); c.beginPath(); c.ellipse(0, -55, 18, 58, 0, 0, TAU); CE.fo(c, '#3E8E4E', 5); c.restore(); } }
-    }
+    S.yardRow(c, X.t, 1000, .62, 3, 3);
+    S.yardRow(c, X.t, 1420, .82, 4, 3);
+    S.yardRow(c, X.t, 1980, 1.08, 5, 3);
   });
-  P.cbanner(c, 'EVERY BACKYARD', 540, 330, pop(gt, s.s + .05, .22), {size:100});
-}, s => [[.05, 'whoosh', .35]]);
+  P.cbanner(c, 'EVERY BACKYARD', 540, 300, pop(gt, s.s + .05, .22), {size:100});
+}, s => [[.05, 'whoosh', .35], [.72, 'pop', .3]]);
 
 // ================================================================= 24 — "FARMS of cobras!" (the full cobra farm, the sign, Mauricio proud; crash zoom)
 T('ce_farms', (c, lt, s, X) => {
@@ -75,7 +87,7 @@ T('ce_payall', (c, lt, s, X) => {
     S.pile(c, 560, 1270, 700, Math.round(lerp(6, 40, prog(gt, 26.7, 27.5))), 4, {s:.5, step:36});
     S.mFs(c, 230, 1900, 1.2, s, lt, X, [[0, 'smug', 'carry|carry', [.8, 0]], [27.2, 'happy', 'give|thumb', [.8, 0]]], {p:{hold:(c) => { if (gt < 27.3) CE.basket(c, 120, -700, .7, {lid:1}); }}});
   }});
-}, s => [[.3, 'thud', .4]]);
+}, s => [[.3, 'hit', .35]]);
 
 // ================================================================= 26 — "ALL of them!" (money rains on Mauricio)
 T('ce_all', (c, lt, s, X) => {
@@ -107,7 +119,7 @@ T('ce_until', (c, lt, s, X) => {
     });
   });
   if (gt > hit){ text(c, '!', 900, 920, 200, {font:FONT_T, weight:400, color:'#E03131', stroke:OL, strokeW:24, scale:easeBack(prog(gt, hit, hit + .2))}); }
-}, s => [[.5, 'pop', .3], [.66, 'gasp', .35]]);
+}, s => [[.5, 'pop', .3], [.66, 'sting', .35]]);
 
 // ================================================================= 28 — "No more money!" (crash zoom on the furious officer; coins jump; stamp)
 T('ce_nomoney', (c, lt, s, X) => {
@@ -129,12 +141,12 @@ T('ce_thousands', (c, lt, s, X) => {
   S.frame(c, s, lt, X, [31.83], () => {
     const cam = camAt([[0, 0, 140, 1.15], [.5, 0, 140, 1.15], [.55, 0, 200, 1.0, 0, 'snap'], [1.86, 0, 220, .98]], lt);
     SET.yard(c, X.t, cam, {farm:2, night:.35, sign:true, mid:c => {
-      const R = rng(12); for (let i = 0; i < 16; i++){ const x = R()*1200 - 60, y = 1450 + R()*500; if (Math.abs(x - 540) < 200 && y > 1600) continue; CE.cobra(c, x, y, .26 + R()*.08, {t:X.t + i, ph:i, view:R() > .4 ? 'front' : 'back', sway:14}); }
+      const R = rng(12); for (let i = 0; i < 16; i++){ const x = R()*1200 - 60, y = 1450 + R()*500; if (Math.abs(x - 540) < 200 && y > 1600) continue; CE.cobraVar(c, x, y, .3, i + 40, X.t); }
       S.mFs(c, 430, 1820, 1.0, s, lt, X, [[0, 'nervous', 'shrug|shrug', [-.4, .2]], [32.4, 'oops', 'down|down', [0, .3]]], {p:{sweat:true}});
       S.v(c, 'ravi', 700, 1830, .95, s, lt, X, [[0, 'uhoh', 'down|down', [-.6, .2]]], {p:{sweat:true}});
     }});
   });
-}, s => [[.53, 'sizzle', .35]]);
+}, s => [[.53, 'rumble', .3]]);
 
 // ================================================================= 30 — "worth nothing." (empty pockets, a coin stamped ZERO)
 T('ce_nothing', (c, lt, s, X) => {
@@ -156,7 +168,7 @@ T('ce_whatdo', (c, lt, s, X) => {
     S.v(c, 'meera', 860, 1800, 1.0, s, lt, X, [[0, 'scared', 'down|down', [-.8, 0]]]);
     S.mFs(c, 540, 1840, 1.05, s, lt, X, [[0, 'nervous', 'shrug|shrug', [-.5, 0]], [34.7, 'think', 'down|chin', [.5, -.3]]]);
   }});
-}, s => [[.2, 'tick', .3]]);
+}, s => [[.2, 'piano', .3]]);
 
 // ================================================================= 32 — "We let them go." (night: lids off, cobras slither out toward you)
 T('ce_letgo', (c, lt, s, X) => {
@@ -178,7 +190,7 @@ T('ce_strike', (c, lt, s, X) => {
   CE.cobra(c, 540, 1900, 1.25, {t:X.t, view:'front', mouth:clamp(k*1.4), sway:6, rise:1});
   c.restore();
   speedLines(c, X.t, 540, 900, {n:40, inner:380, color:`rgba(255,255,255,${.7*k})`});
-}, s => [[.05, 'sizzle', .5]]);
+}, s => [[.05, 'whoosh', .45]]);
 
 // ================================================================= 34 — "EVERYWHERE!" (bazaar chaos: cobras on stalls, in pots, people flee, the officer on a cart, Mauricio runs)
 T('ce_everywhere', (c, lt, s, X) => {
@@ -187,7 +199,7 @@ T('ce_everywhere', (c, lt, s, X) => {
     const cam = camAt([[0, 0, 40, 1.0], [1.02, 40, 80, 1.08]], lt);
     SET.bazaar(c, X.t, cam, {fear:true, mid:c => {
       // cobras rising from stalls and the street
-      for (const [x, y, sc, v] of [[120, 1380, .45, 'front'], [880, 1360, .42, 'back'], [440, 1560, .5, 'front'], [1000, 1620, .55, 'front']]) CE.cobra(c, x, y, sc, {t:X.t + x, ph:x, view:v, sway:20});
+      [[120, 1380, .5], [880, 1360, .46], [300, 1500, .55], [1000, 1620, .6], [640, 1420, .42], [-40, 1700, .7]].forEach(([x, y, sc], i) => CE.cobraVar(c, x, y, sc, i + 60, X.t));
       // the officer standing on a cart, clutching his helmet
       box(c, 560, 1500, 300, 90, '#8A5A2B', 7); dot(c, 610, 1600, 40, '#5A3A1E', 6); dot(c, 810, 1600, 40, '#5A3A1E', 6);
       S.off(c, 710, 1500, .85, s, lt, X, [[0, 'terror', 'up|up', [0, .3]]], {p:{shake:.6}});
@@ -196,14 +208,16 @@ T('ce_everywhere', (c, lt, s, X) => {
       S.v(c, 'dev', lerp(200, -200, prog(lt, 0, 1)), 1900, 1.0, s, lt, X, [[0, 'terror', 'up|up', [-.8, 0]]], {p:{walk:X.t*14, hop:true, flip:true}});
       CE.snake(c, lerp(1250, 700, prog(lt, 0, 1.02)), 1960, 1.0, {t:X.t + 2, lift:.6, len:480, dir:-1});
     }});
+    // a big cobra right in front of the lens, cropped by the frame, striking at you
+    layer(c, cam, 1.15, c => CE.cobra(c, 1010, 2520, 1.5, {t:X.t, view:'front', mouth:.6 + .4*Math.abs(Math.sin(X.t*3)), lean:-80, tilt:-.2, sway:14, hiss:false}));
   }, {shake:3});
   slam(c, 'EVERYWHERE!', 540, 420, pop(gt, 37.05, .2), {size:180, color:'#FFE14D'});
-}, s => [[.05, 'crowd', .25], [.5, 'sizzle', .25]]);
+}, s => [[.05, 'boom', .35], [.5, 'rumble', .25]]);
 
 // ================================================================= 35 — "The plan to kill the cobras" (the office: cobras over the desk, the reward poster falls)
 T('ce_plan', (c, lt, s, X) => {
   const gt = s.s + lt;
-  const cam = camAt([[0, 0, -40, 1.12], [1.72, 0, 20, 1.22]], lt);
+  const cam = camAt([[0, 0, -40, 1.12], [.85, 0, -20, 1.18], [.9, 220, 120, 1.5, 0, 'snap'], [1.72, 230, 140, 1.56]], lt);
   SET.office(c, X.t, cam, {mid:c => {
     S.poster(c, 430, 640, 1.0, X.t, {fall:easeIn(prog(gt, 39.1, 39.7))});
     S.off(c, 760, 1660, 1.35, s, lt, X, [[0, 'sad', 'down|chin', [-.8, -.4]], [39.1, 'ohno', 'up|up', [-.6, 0]]]);
@@ -211,7 +225,7 @@ T('ce_plan', (c, lt, s, X) => {
     CE.snake(c, lerp(100, 700, prog(lt, 0, 1.72)), 1240, .8, {t:X.t, lift:.5, len:460});
     CE.cobra(c, 160, 1300, .55, {t:X.t, view:'front', sway:16});
   }});
-}, s => [[1.1, 'fall', .35]]);
+}, s => [[1.1, 'whoosh', .35]]);
 
 // ================================================================= 36 — "left MORE cobras than before." (BEFORE vs AFTER, MORE! stamp, Mauricio facepalm)
 T('ce_more', (c, lt, s, X) => {
@@ -221,11 +235,11 @@ T('ce_more', (c, lt, s, X) => {
     c.fillStyle = 'rgba(255,244,214,.55)'; c.fillRect(0, 0, W, H);
     // top panel: BEFORE (a few cobras)
     box(c, 60, 180, 960, 620, '#FFF4D6', 10, 26); P.cbanner(c, 'BEFORE', 540, 240, 1, {size:80});
-    for (let i = 0; i < 3; i++) CE.cobra(c, 300 + i*240, 760, .5, {t:X.t + i, ph:i, view:'front', sway:12});
+    for (let i = 0; i < 3; i++) CE.cobraVar(c, 300 + i*240, 760, .5, i + 80, X.t, {flip:false, lean:(i - 1)*30});
     // bottom panel: AFTER (a sea of cobras)
     const k = prog(gt, 39.9, 40.3);
     box(c, 60, 880, 960, 700, '#FFE3D6', 10, 26); P.cbanner(c, 'AFTER', 540, 940, 1, {size:80});
-    if (k > 0){ c.save(); c.beginPath(); c.roundRect(60, 880, 960, 700, 26); c.clip(); const R = rng(21); for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++){ const x = 110 + i*170 + (r % 2)*80 + R()*30, y = 1260 + r*130; CE.cobra(c, x, y, .32*easeBack(clamp(k*1.4 - r*.15)), {t:X.t + i + r, ph:i + r*3, view:(i + r) % 3 ? 'front' : 'back', sway:14}); } c.restore(); }
+    if (k > 0){ c.save(); c.beginPath(); c.roundRect(60, 880, 960, 700, 26); c.clip(); const R = rng(21); for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++){ const x = 110 + i*170 + (r % 2)*80 + R()*30, y = 1260 + r*130; CE.cobraVar(c, x, y, .32*easeBack(clamp(k*1.4 - r*.15)), i + r*7 + 90, X.t); } c.restore(); }
     stamp(c, 'MORE!', 760, 1160, prog(gt, hit, hit + .18), {size:150, rot:-.16});
     S.mFs(c, 170, 1880, .78, s, lt, X, [[0, 'shock', 'down|down', [.6, -.5]], [40.6, 'cry', 'down|chin', [0, 0]]]);
   });
@@ -241,16 +255,39 @@ T('ce_twist', (c, lt, s, X) => {
   P.cbanner(c, 'THE TWIST', 540, 360, pop(gt, 42.15, .22), {size:130});
 }, s => [[.02, 'whoosh', .4], [.45, 'sting', .35]]);
 
-// ================================================================= 38 — "nobody can prove it happened." (the British records: no date, no place, no proof; Mauricio shrugs)
+// ================================================================= 38 — "nobody can prove it happened." (the British record room: shelves of ledgers, papers flying, the book is empty; Mauricio shrugs)
+SET.archive = function(c, t, cam){
+  layer(c, cam, .6, c => {
+    fillAll(c, grad(c, 0, 0, 0, 1900, [[0, '#5A3A22'], [1, '#3A2414']]));
+    // back wall of shelves with ledgers
+    for (let r = 0; r < 7; r++){ const y = 120 + r*230; box(c, -300, y + 170, 1700, 26, '#7E4826', 6);
+      const R = rng(r + 3); let x = -280; while (x < 1380){ const w = 34 + R()*30, h = 120 + R()*50, col = ['#8A1E12', '#2F5A3A', '#1E2A5A', '#7A5A22', '#5A1E3A'][Math.floor(R()*5)];
+        c.save(); c.translate(x, y + 170); c.rotate(R() < .1 ? -.15 : 0); box(c, 0, -h, w, h, col, 4); CE.ln(c, [[6, -h + 20], [w - 6, -h + 20]], 4, '#E8B931'); CE.ln(c, [[6, -26], [w - 6, -26]], 4, '#E8B931'); c.restore(); x += w + 4; } }
+    // the window and its beam
+    box(c, 420, 160, 240, 300, '#FCE2B0', 10); CE.ln(c, [[540, 160], [540, 460]], 10, '#5A3A1E'); CE.ln(c, [[420, 310], [660, 310]], 10, '#5A3A1E');
+    NP.beams(c, t, 450, 300, -.25, 2, 1600, 'rgba(255,230,170,.22)');
+  });
+  layer(c, cam, 1, c => {
+    box(c, -600, 1700, 2300, 600, '#6B4423', 0); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 4; for (let x = -600; x < 1800; x += 120){ c.beginPath(); c.moveTo(x, 1700); c.lineTo(x - 100, 2300); c.stroke(); }
+    // stacks of ledgers on the floor
+    for (const [x, n] of [[90, 7], [990, 9], [200, 4], [880, 5]]) for (let i = 0; i < n; i++) box(c, x - 80 + (i % 2)*8, 1820 - i*34 - (x === 200 || x === 880 ? -60 : 0), 160, 34, ['#8A1E12', '#2F5A3A', '#1E2A5A', '#7A5A22'][i % 4], 5);
+    NP.motes(c, t, 0, 300, 1080, 1500, 50, 'rgba(255,240,200,.8)', 7);
+  });
+};
 T('ce_nobody', (c, lt, s, X) => {
   const gt = s.s + lt;
-  const cam = camAt([[0, 0, 0, 1.15], [1.72, 0, -20, 1.22]], lt);
-  SET.office(c, X.t, cam, {dark:.25, desk:true, items:false});
-  P.fileCard(c, 540, 720, easeOut(prog(gt, 43.02, 43.35)), X.t, {title:'BRITISH RECORDS', name:'COBRA BOUNTY', photoBg:'#F4E3B5',
-    photo:(c, x, y, t) => CE.cobra(c, x, y + 110, .2, {t, view:'front', sway:8}),
-    rows:[['DATE?', false, 43.6], ['PLACE?', false, 43.9], ['PROOF?', false, 44.2]]});
-  S.mFs(c, 540, 1960, 1.05, s, lt, X, [[0, 'confused', 'down|down', [0, -.5]], [43.9, 'deadpan', 'shrug|shrug', [0, 0]]]);
-}, s => [[.6, 'pop', .3], [1.2, 'pop', .3]]);
+  const cam = camAt([[0, 0, 80, 1.05], [.8, 0, 60, 1.1], [.84, 0, 330, 1.45, 0, 'snap'], [1.72, 0, 340, 1.52]], lt);
+  SET.archive(c, X.t, cam);
+  layer(c, cam, 1, c => {
+    // loose pages flying
+    const R = rng(4); for (let i = 0; i < 9; i++){ const ph = (lt*.7 + R()) % 1, x = R()*1080, y = 1500 - ph*1300; c.save(); c.translate(x + Math.sin(X.t*3 + i)*40, y); c.rotate(X.t*2 + i); box(c, -50, -36, 100, 72, '#FBF3DC', 4); c.restore(); }
+    S.mFs(c, 540, 1820, 1.05, s, lt, X, [[0, 'confused', 'hold|hold', [0, .6]], [43.84, 'deadpan', 'shrug|shrug', [0, 0]], [44.3, 'smug', 'shrug|shrug', [.3, 0]]]);
+    // the big open ledger: blank pages
+    if (gt < 43.84){ c.save(); c.translate(540, 1560); c.rotate(-.05); box(c, -230, -110, 460, 220, '#7A1E12', 8); box(c, -218, -100, 214, 200, '#FBF3DC', 5); box(c, 4, -100, 214, 200, '#FBF3DC', 5); text(c, '?', 110, 0, 120, {font:FONT_T, weight:400, color:'#C92A2A'}); c.restore(); }
+  });
+  if (gt > 43.84) P.qmarks(c, 540, 820, X.t, 3);
+  stamp(c, 'NO PROOF', 540, 560, prog(gt, 44.2, 44.38), {size:150, rot:-.12});
+}, s => [[.2, 'whoosh', .3], [1.2, 'stamp', .6]]);
 
 // ================================================================= 39 — "Except in 1902," (whip to Hanoi: crane down the French colonial street)
 T('ce_1902', (c, lt, s, X) => {
@@ -264,7 +301,7 @@ T('ce_1902', (c, lt, s, X) => {
 T('ce_tails', (c, lt, s, X) => {
   const gt = s.s + lt, hit = 47.62;
   S.frame(c, s, lt, X, [hit], () => {
-    const cam = camAt([[0, 0, 240, 1.25], [2.1, 0, 260, 1.36]], lt);
+    const cam = camAt([[0, 0, 240, 1.25], [1.0, 0, 260, 1.32], [1.05, -160, 330, 1.6, 0, 'snap'], [2.1, -170, 340, 1.66]], lt);
     SET.hanoi(c, X.t, cam, {crowd:true, mid:c => {
       S.fr(c, 660, 1700, 1.25, s, lt, X, [[0, 'happy', 'hips|offer', [-.6, .2]], [47.9, 'haha', 'hips|thumb', [-.6, .2]]]);
       // the table + tray of tails + coins
@@ -276,7 +313,7 @@ T('ce_tails', (c, lt, s, X) => {
     }});
   });
   P.cbanner(c, '1 RAT TAIL = 1 CENT', 540, 330, pop(gt, 46.6, .22), {size:96});
-}, s => [[.15, 'pop', .35], [1.4, 'clink', .4]]);
+}, s => [[.15, 'pop', .35], [1.4, 'ding', .35]]);
 
 // ================================================================= 41 — "and people started farming RATS." (a rat farm: cages, rats pour out at you; Mauricio shrugs with a grin)
 T('ce_rats', (c, lt, s, X) => {
@@ -293,7 +330,7 @@ T('ce_rats', (c, lt, s, X) => {
     }});
   });
   slam(c, 'RATS!', 540, 460, pop(gt, hit, .2), {size:240, color:'#FFE14D'});
-}, s => [[.3, 'pop', .3], [1.4, 'boing', .4]]);
+}, s => [[.3, 'pop', .3], [1.4, 'pop', .4]]);
 
 // ================================================================= 42 — the loop: the officer raising the bag, a breath before frame 0
 T('ce_loop', (c, lt, s, X) => S.hookScene(c, lt, s, X, lt - .55), null);

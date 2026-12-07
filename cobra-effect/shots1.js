@@ -39,10 +39,11 @@ S.step = (c, n, label, k) => { if (k <= 0) return; c.save(); c.translate(170, 33
 // u = seconds since the bag hits the desk (negative = before). Shot 1 and the last shot (the loop) both use it.
 const OFFX = 600, OFFY = 1660, OFFS = 1.45, CBX = 800, CBY = 1960, CBS = 1.22;
 S.hookScene = function(c, lt, s, X, u){
-  const z = ease(prog(u, .22, .7));
-  const rise = lerp(.5, 1, easeOut(prog(u, -.55, .2))), hood = lerp(.45, 1, easeOut(prog(u, .02, .32)));
+  const z = easeOut(prog(u, .16, .5));
+  const rise = lerp(.55, 1, easeOut(prog(u, -.55, .15))), hood = lerp(.6, 1, easeOut(prog(u, -.05, .25)));
   const hx = CBX + 18*Math.sin(X.t*1.9)*CBS, hy = CBY - CBS*lerp(150, 640, ease(rise));
-  const cam = {x:lerp(0, hx - 540 + 20, z), y:lerp(40, hy - 960 + 210/Math.max(1, lerp(1, 2.25, z)), z), z:lerp(1.02, 2.25, z), r:lerp(0, -.03, z)};
+  const fy = hy + 70*1.2*CBS, Z = lerp(1.02, 2.9, z);      // the fangs: the crash zoom lands on them
+  const cam = {x:lerp(0, hx - 540, z), y:lerp(40, fy - 960 + (960 - 900)/Z, z), z:Z, r:lerp(0, -.035, z)};
   const sh = shakeXY(X.t, 3 + 22*kick(u, [0], .35));
   c.save(); c.translate(sh[0], sh[1]);
   const bagY = u < 0 ? lerp(760, 1262, easeIn(prog(u, -.5, 0))) : 1262, sq = u < 0 ? 1 : 1 - .22*Math.sin(Math.min(1, u/.25)*Math.PI);
@@ -55,14 +56,14 @@ S.hookScene = function(c, lt, s, X, u){
     if (u >= 0){ const R = rng(5); for (let i = 0; i < 12; i++){ const a = -Math.PI/2 + (R() - .5)*2.2, v = 700 + R()*600, k = Math.min(u, 1.2), px = 360 + Math.cos(a)*v*k*.6, py = 1100 + Math.sin(a)*v*k + 1400*k*k;
       if (py < 1300) CE.coin(c, px, py, 26 + R()*10, {rot:u*8 + i, sx:Math.cos(u*14 + i)}); } }
     // the cobra rears up in front of the desk, facing YOU
-    CE.cobra(c, CBX, CBY, CBS, {t:X.t, rise, hood, view:'front', mouth:easeOut(prog(u, .42, .62)), sway:18, angry:1});
+    CE.cobra(c, CBX, CBY, CBS, {t:X.t, rise, hood, view:'front', mouth:lerp(.18, 1, easeOut(prog(u, .2, .42))), sway:18, hiss:false, tongue:u > .3 ? true : undefined});
   }});
   c.restore();
-  if (z > .2) speedLines(c, X.t, 540, 820, {n:34, inner:440, color:`rgba(255,255,255,${.6*clamp((z - .2)*3)})`});
+  if (z > .2) speedLines(c, X.t, 540, 900, {n:34, inner:440, color:`rgba(255,255,255,${.6*clamp((z - .2)*3)})`});
   // the rule, on screen from frame 0
   P.cbanner(c, '1 RUPEE PER DEAD COBRA', 540, 250, 1, {size:92, maxW:1000});
 };
-T('ce_hook', (c, lt, s, X) => S.hookScene(c, lt, s, X, lt - .12), s => [[.13, 'thud', .35], [.6, 'sizzle', .3]]);
+T('ce_hook', (c, lt, s, X) => S.hookScene(c, lt, s, X, lt - .12), s => [[.13, 'hit', .22], [.62, 'whoosh', .3]]);
 
 // ================================================================= 2 — "is about to make the WORST deal" (low angle from behind the cobra's hood: the spectacle; the officer grins with a coin)
 T('ce_deal', (c, lt, s, X) => {
@@ -126,7 +127,7 @@ T('ce_dead', (c, lt, s, X) => {
   // the coin flips toward the camera
   const ck = easeIn(prog(gt, 5.2, 5.8)); if (ck > 0) CE.coin(c, lerp(700, 540, ck), lerp(1000, 960, ck), lerp(50, 520, ck), {rot:gt*9, sx:Math.cos(gt*16), label:'₹1'});
   P.cbanner(c, '1 DEAD COBRA = ₹1', 540, 300, pop(gt, 4.9, .25), {size:96});
-}, s => [[.43, 'bonk', .5], [.85, 'whoosh', .35]]);
+}, s => [[.43, 'hit', .4], [.85, 'whoosh', .35]]);
 
 // ================================================================= 6 — "British India." (the bazaar: crane down from the kites)
 T('ce_india', (c, lt, s, X) => {
@@ -144,10 +145,10 @@ T('ce_streets', (c, lt, s, X) => {
     SET.bazaar(c, X.t, cam, {fear:true, mid:c => {
       S.v(c, 'ravi', lerp(330, -60, prog(lt, .2, 1.3)), 1780, 1.0, s, lt, X, [[0, 'terror', 'up|up', [.8, 0]]], {p:{walk:X.t*12, hop:true, flip:true}});
       S.v(c, 'meera', lerp(760, 1150, prog(lt, .1, 1.3)), 1800, 1.0, s, lt, X, [[0, 'terror', 'scared|scared', [-.8, 0]]], {p:{walk:X.t*12, hop:true}});
-      CE.cobra(c, 540, 1980, .95, {t:X.t, view:'front', rise:lerp(.6, 1, easeOut(prog(lt, 0, .5))), hood:lerp(.4, 1, easeOut(prog(lt, .2, .6))), mouth:prog(gt, 7.42, 7.6)*.8});
+      CE.cobra(c, 540, 2260, 1.3, {t:X.t, view:'front', rise:lerp(.6, 1, easeOut(prog(lt, 0, .5))), hood:lerp(.4, 1, easeOut(prog(lt, .2, .6))), mouth:prog(gt, 7.42, 7.6)*.8});
     }});
   });
-}, s => [[.1, 'sizzle', .35], [.6, 'gasp', .3]]);
+}, s => [[.1, 'rumble', .3], [.6, 'whoosh', .3]]);
 
 // ================================================================= 8 — "Cobras in your BED." (night, the charpoy in the yard: Mauricio sits up, a cobra pops out of his blanket)
 T('ce_bed', (c, lt, s, X) => {
@@ -165,7 +166,7 @@ T('ce_bed', (c, lt, s, X) => {
       if (r > 0) CE.cobra(c, 790, 1820, .9, {t:X.t, view:'front', rise:lerp(.2, 1, r), hood:r, glow:1, mouth:prog(gt, 9.0, 9.2)*.9});
     }});
   });
-}, s => [[.5, 'pop', .3], [.8, 'sizzle', .45]]);
+}, s => [[.5, 'pop', .3], [.8, 'sting', .35]]);
 
 // ================================================================= 9 — "The rule is simple." (the officer points at the reward poster)
 S.poster = (c, x, y, s, t, o = {}) => { c.save(); c.translate(x, y); c.rotate(o.rot ?? -.03); c.scale(s, s);
@@ -200,7 +201,7 @@ T('ce_kill', (c, lt, s, X) => {
   });
   P.impact(c, 760, 1350, prog(gt, hit, hit + .5), 'BONK!');
   S.step(c, '1', 'KILL A COBRA', pop(gt, 10.74, .22));
-}, s => [[.28, 'bonk', .55]]);
+}, s => [[.28, 'hit', .45]]);
 
 // ================================================================= 11 — "Bring it in." (step 2: he walks into the office with it on his stick)
 T('ce_bring', (c, lt, s, X) => {
@@ -264,7 +265,7 @@ T('ce_butthen', (c, lt, s, X) => {
   c.save(); c.translate(540, 1000); c.scale(z, z); c.translate(-540, -1000);
   S.mBs(c, 540, 900, 2.3, s, lt, X, [[0, 'think', 'chin', [.8, -.3]], [17.4, 'suspicious', 'chin', [.9, 0]]]);
   c.restore();
-}, s => [[.1, 'tick', .3]]);
+}, s => [[.1, 'piano', .3]]);
 
 // ================================================================= 18 — "I had an idea." (evil grin, a lightbulb pops, menacing glyphs)
 T('ce_idea', (c, lt, s, X) => {
@@ -289,7 +290,7 @@ T('ce_hunt', (c, lt, s, X) => {
   }});
   const k = prog(gt, 19.95, 20.15); if (k > 0){ c.save(); c.globalAlpha = clamp(k*3); CE.ln(c, [[200, 300], [880, 760]], 46, OL); CE.ln(c, [[200, 300], [880, 760]], 30, '#E03131'); CE.ln(c, [[880, 300], [200, 760]], 46, OL); CE.ln(c, [[880, 300], [200, 760]], 30, '#E03131'); c.restore(); }
   P.cbanner(c, 'HUNT?', 540, 360, pop(gt, 19.3, .22), {size:130});
-}, s => [[.6, 'whoosh', .4], [1.0, 'scratch', .35]]);
+}, s => [[.6, 'whoosh', .4], [1.0, 'pop', .35]]);
 
 // ================================================================= 20 — "when I can BREED them?" (eggs in a basket hatch baby cobras; Mauricio's evil grin)
 T('ce_breed', (c, lt, s, X) => {
