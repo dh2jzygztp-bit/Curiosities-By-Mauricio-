@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:'Inter Display';src:url(../../Mauricio-New-Plantels/fonts/InterDisplay-Black.otf);font-weight:900}
+@font-face{font-family:'Anton';src:url(../../Mauricio-New-Plantels/fonts/Anton.ttf)}
+@font-face{font-family:'Special Elite';src:url(../../Mauricio-New-Plantels/fonts/SpecialElite.ttf)}
+body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../../Mauricio-New-Plantels/mauricio.js"></script><script src="../../Mauricio-New-Plantels/cast.js"></script>
+<script src="../../Mauricio-New-Plantels/fx.js"></script><script src="../../Mauricio-New-Plantels/templates.js"></script>
+<script src="../world.js"></script><script src="../people.js"></script><script src="../props.js"></script>
+<script>
+const {OL} = FX; const RED = '#FF2E22';
+const mode = new URLSearchParams(location.search).get('m') || 'v';
+const cv = document.getElementById('c'); const c = cv.getContext('2d');
+function title(c, lines, cx, y0, size, maxW, align = 'center'){
+  lines.forEach((ln, i) => {
+    let sz = size; c.font = `900 ${sz}px "Inter Display"`;
+    const plain = ln.map(w => w[0]).join(' '); let tw = c.measureText(plain).width; if (tw > maxW){ sz *= maxW/tw; c.font = `900 ${sz}px "Inter Display"`; tw = c.measureText(plain).width; }
+    const sp = c.measureText(' ').width; let x = align === 'center' ? cx - tw/2 : cx; const y = y0 + i*size*1.02;
+    c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
+    for (const [w, col] of ln){ const ww = c.measureText(w).width;
+      c.lineWidth = sz*.26; c.strokeStyle = 'rgba(0,0,0,.45)'; c.strokeText(w, x + sz*.03, y + sz*.08);
+      c.lineWidth = sz*.2; c.strokeStyle = '#0B0B0B'; c.strokeText(w, x, y);
+      c.fillStyle = col; c.fillText(w, x, y); x += ww + sp; }
+  });
+}
+function scene(c, T){
+  // sky lit by the blast
+  const g = c.createLinearGradient(0, -200, 0, 1900); g.addColorStop(0, '#12061A'); g.addColorStop(.5, '#5A1414'); g.addColorStop(1, '#2A0E10'); c.fillStyle = g; c.fillRect(-2000, -2000, 6000, 6000);
+  c.save(); c.globalAlpha = .9; SFP.parliament(c, -900, 2200, 1330, 1, 3); SFP.bigBen(c, 900, 1330, .62, 2, 1); c.restore();
+  c.fillStyle = '#1A1016'; c.fillRect(-2000, 1330, 6000, 2000);
+  SFP.rowHouses(c, -900, 180, 1420, .9, 5); SFP.rowHouses(c, 980, 2300, 1420, .9, 8);
+  SF.cobbles(c, 1420, 1920, {wet:true, far:'#2A1A1E', near:'#4A2A28'});
+  SFP.gasSignal(c, 640, 1760, 1.05, {t:T, broken:true});
+  SF.explosion(c, 640, 420, .3, {s:1.55, seed:9});
+  SFC.crow(c, 1000, 260, 1.3, {t:T, fly:true});
+  c.save(); c.fillStyle = 'rgba(255,120,40,.16)'; c.fillRect(-2000, -2000, 6000, 6000); c.restore();
+}
+document.fonts.load('900 40px "Inter Display"').then(() => {
+  if (mode === 'v'){
+    cv.width = 1080; cv.height = 1920;
+    c.save(); c.translate(-60, 120); scene(c, 1.3); c.restore();
+    SF.soft(c, 360, 1300, 700, 'rgba(255,160,80,.35)');
+    SFC.mau(c, 360, 2150, 1.75, {t:1.3, expr:'shock', armL:'up', armR:'up', soot:1, noWisps:true, look:[.5, -.4]});
+    title(c, [[['FIRST', RED], ['LIGHT', '#FFFFFF']], [['EXPLODED', RED]]], 540, 250, 190, 1000);
+  } else {
+    cv.width = 1280; cv.height = 720;
+    c.save(); c.translate(1280*.62, -40); c.scale(.42, .42); c.translate(-640, 0); scene(c, 1.3); c.restore();
+    SF.soft(c, 300, 520, 420, 'rgba(255,160,80,.3)');
+    SFC.mau(c, 1020, 900, .95, {t:1.3, expr:'shock', armL:'up', armR:'up', soot:1, noWisps:true, look:[-.6, -.4]});
+    title(c, [[['FIRST', RED]], [['LIGHT', '#FFFFFF']], [['EXPLODED', RED]]], 40, 150, 150, 700, 'left');
+  }
+  window.done = true;
+});
+</script></body></html>

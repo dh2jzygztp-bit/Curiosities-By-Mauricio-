@@ -294,7 +294,7 @@ function mau(c, x, y, s, p = {}){
     c.save(); circle(c, hx, hy, R - 4*s); c.clip(); c.globalAlpha = .55*clamp(p.soot); c.fillStyle = '#1E1A1A';
     for (const [dx, dy, rx, ry] of [[-.5, .45, .35, .16], [.45, .55, .3, .14], [.55, -.2, .2, .12], [-.2, -.6, .3, .12]]){ ell(c, hx + dx*R, hy + dy*R, rx*R, ry*R, .3); c.fill(); }
     c.restore();
-    wisps(c, hx, hy - R*1.05, p.t || 0, s*1.4, 3);
+    if (!p.noWisps) wisps(c, hx, hy - R*1.05, p.t || 0, s*1.4, 3);
   }
 }
 
