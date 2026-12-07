@@ -1,0 +1,43 @@
+{
+ "style": "2.5d_cartoon",
+ "fps": 30,
+ "duration": 6,
+ "format": "9:16",
+ "notes": "Setup test, no voice. A small cobbled square: a kid walks in and waves by day, then laughs at golden hour.",
+ "scenes": [
+  {
+   "id": "plaza",
+   "type": "object",
+   "label": "Prueba",
+   "title": "¡Todo listo!",
+   "highlight": "listo",
+   "visual": "day: the kid walks into the square, stops by the tree and waves; a neighbour smiles",
+   "keys": [
+    {
+     "id": "wave",
+     "t": 1.8
+    }
+   ],
+   "transition": "cut",
+   "t0": 0,
+   "t1": 3.2
+  },
+  {
+   "id": "tarde",
+   "t0": 3.2,
+   "type": "closing",
+   "label": "Fin",
+   "title": "¡A crear!",
+   "highlight": "crear",
+   "visual": "golden hour close-up of the kid laughing, a burst; lens blur on the houses",
+   "keys": [
+    {
+     "id": "laugh",
+     "t": 4.3
+    }
+   ],
+   "transition": "cut",
+   "t1": 6
+  }
+ ]
+}

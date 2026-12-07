@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Anton';src:url(fonts/Anton.ttf)}
+html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script src="common.js"></script><script src="engine.js"></script><script src="toon.js"></script><script src="chars.js"></script><script src="world.js"></script>
+<script>
+// Thumbnail: ?w=1080&h=1920 (Shorts/TikTok cover) or ?w=1280&h=720 (YouTube)
+const q=new URLSearchParams(location.search); const TW=+(q.get('w')||1080), TH=+(q.get('h')||1920);
+const cv=document.getElementById('c'); cv.width=TW; cv.height=TH; const c=cv.getContext('2d');
+document.fonts.load('100px Anton').then(()=>{
+  const wide = TW > TH;
+  // draw the 1080x1920 world, scaled to cover
+  const off=document.createElement('canvas'); off.width=1080; off.height=1920; const o=off.getContext('2d');
+  const t=3.2, st=lakeState({t, whirl:1, spin:2.2, drain:.18, rig:{k:.45}, tug:{k:.5}, pads:0, crew:{hide:true}});
+  st.barges=Array(11).fill(0).map((_,i)=>clamp(.25+i*.07));
+  camOrbit([0,-6,0], 120, 1.55, 1.12, {roll:.18});
+  drawLakeWorld(o, st);
+  const hp = proj([0, surfY(st,0,0), 0]); const R = CAM.roll, dx = hp.x-540, dy = hp.y-960; const hx = 540 + dx*Math.cos(R) - dy*Math.sin(R), hy = 960 + dx*Math.sin(R) + dy*Math.cos(R);
+  const sc=Math.max(TW/1080, TH/1920); const ox=(TW-1080*sc)/2, oy=wide? -1920*sc*.30 : (TH-1920*sc)/2;
+  c.drawImage(off, ox, oy, 1080*sc, 1920*sc);
+  // punchy grade
+  c.fillStyle='rgba(0,30,60,.18)'; c.fillRect(0,0,TW,TH);
+  const v=c.createRadialGradient(TW/2,TH/2,Math.min(TW,TH)*.3,TW/2,TH/2,Math.max(TW,TH)*.75); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.55)'); c.fillStyle=v; c.fillRect(0,0,TW,TH);
+  const U = wide ? TH/720 : TW/1080;
+  const hole = [ox + hx*sc, oy + hy*sc];
+  // red circle around the hole + arrow
+  c.save(); c.strokeStyle='#111'; c.lineWidth=26*U; c.beginPath(); c.ellipse(hole[0],hole[1],(wide?150:200)*U,(wide?110:150)*U,-.1,0,TAU); c.stroke(); c.strokeStyle='#FF2D20'; c.lineWidth=14*U; c.stroke(); c.restore();
+  // shocked driller
+  const bx = wide ? TW*.16 : TW*.24, by = wide ? TH*1.05 : TH*.97, bs = wide ? .95*U : 1.25*U;
+  toon(c,'boss',bx,by,bs,{expr:'wow',armR:'point',armL:'up',look:[.7,-.3],sweat:.3});
+  // headline
+  if (wide){
+    txt(c,'ONE HOLE.',TW*.62,TH*.13,118*U,{color:'#FFFFFF',strokeW:22*U,rot:-.03});
+    txt(c,'LAKE GONE.',TW*.62,TH*.30,118*U,{color:'#FFD43B',strokeW:22*U,rot:-.03});
+  } else {
+    txt(c,'ONE HOLE.',TW/2,250*U,190*U,{color:'#FFFFFF',strokeW:30*U,rot:-.04});
+    txt(c,'LAKE GONE.',TW/2,470*U,190*U,{color:'#FFD43B',strokeW:30*U,rot:-.04});
+    // badge
+    c.save(); c.translate(TW*.74, TH*.80); c.rotate(.08); c.fillStyle='#FF2D20'; c.strokeStyle='#111'; c.lineWidth=10*U; rrect(c,-190*U,-70*U,380*U,140*U,24*U); c.fill(); c.stroke(); c.restore();
+    txt(c,'TRUE STORY',TW*.74,TH*.80,78*U,{color:'#FFFFFF',strokeW:14*U,rot:.08});
+    txt(c,'1980',TW*.74,TH*.70,110*U,{color:'#FFFFFF',strokeW:20*U,rot:.08});
+  }
+  window.ready=true;
+});
+</script></body></html>

@@ -1,0 +1,6 @@
+<canvas id=c width=1080 height=1900></canvas><script src="../common.js"></script><script src="../toon.js"></script><script src="../chars.js"></script><script>
+const c=document.getElementById('c').getContext('2d');c.fillStyle='#8fd0ff';c.fillRect(0,0,1080,1900);
+const L=['leo','leoJail','speedy','genius','monster','keys','guard1','guard2','farmer','cop','p1','p2','p3','p4','p5'];
+const E=['trust','sad','uhoh','think','determined','haha','happy','talk','angry','wow','happy','talk','haha','neutral','relief'];
+L.forEach((k,i)=>toon(c,k,110+(i%5)*215,600+Math.floor(i/5)*620,.9,{expr:E[i],talk:i==7?.6:0,armR:i%2?'wave':'down',armL:'hips',sweat:k=='speedy'?1.3:0}));
+</script>

@@ -1,0 +1,20 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<script type="module">
+import * as THREE from '../lib/three.module.min.js';
+const W=1080,H=1920;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.shadowMap.enabled=true; r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.fog=new THREE.Fog(0x3a0d10,2,30); s.background=new THREE.Color(0x200508);
+const cam=new THREE.PerspectiveCamera(50,W/H,.05,100);
+const mat=new THREE.MeshPhysicalMaterial({color:0xd8706a,roughness:.35,clearcoat:1,clearcoatRoughness:.15,sheen:.5,sheenColor:new THREE.Color(0xffaaaa)});
+const g=new THREE.TorusKnotGeometry(3,1,600,96); const m=new THREE.Mesh(g,mat); m.castShadow=m.receiveShadow=true; s.add(m);
+for(let i=0;i<40;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.3,48,32),mat);b.position.set(Math.random()*10-5,Math.random()*10-5,Math.random()*10-5);b.castShadow=true;s.add(b);}
+const l1=new THREE.PointLight(0xffe0c0,60,0,2);l1.position.set(2,3,6);l1.castShadow=true;s.add(l1);
+const l2=new THREE.PointLight(0x80c0ff,20);l2.position.set(-4,-2,4);s.add(l2); s.add(new THREE.HemisphereLight(0xffc0b0,0x300808,.6));
+const cv=document.createElement('canvas');cv.width=cv.height=1024;const cx=cv.getContext('2d');const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+const sp=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.MeshBasicMaterial({map:tex,transparent:true}));sp.position.set(0,0,5);s.add(sp);
+window.renderAt=t=>{cam.position.set(Math.sin(t)*12,2,Math.cos(t)*12);cam.lookAt(0,0,0);sp.lookAt(cam.position);
+ cx.clearRect(0,0,1024,1024);for(let i=0;i<300;i++){cx.beginPath();cx.arc(Math.random()*1024,Math.random()*1024,20,0,7);cx.fillStyle='#'+((Math.random()*16777215)|0).toString(16).padStart(6,'0');cx.fill();}
+ tex.needsUpdate=true; r.render(s,cam);};
+window.ready=true;
+</script></body></html>

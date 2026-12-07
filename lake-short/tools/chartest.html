@@ -1,0 +1,6 @@
+<canvas id=c width=1080 height=1300></canvas><script src="../toon.js"></script><script src="../chars.js"></script><script>
+const c=document.getElementById('c').getContext('2d');c.fillStyle='#8fd0ff';c.fillRect(0,0,1080,1300);
+const L=['boss','rough1','rough2','fisher','miner1','miner2','miner3','miner4','mauricio'];
+const E=['talk','huh','wow','haha','ohno','blown','uhoh','relief','trust'];
+L.forEach((k,i)=>toon(c,k,120+(i%5)*210,600+Math.floor(i/5)*620,.95,{expr:E[i],talk:i==0?.6:0,armR:i%2?'wave':'down',armL:'hips',pointer:k=='mauricio'}));
+</script>

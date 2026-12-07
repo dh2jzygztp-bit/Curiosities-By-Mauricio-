@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Antwerp Heist · Thumbnail</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton.ttf)}
+@font-face{font-family:'Special Elite';src:url(fonts/SpecialElite.ttf)}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+canvas{display:block;width:1080px;height:1920px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="common.js"></script>
+<script src="engine.js"></script>
+<script src="toon.js"></script>
+<script src="chars.js"></script>
+<script src="kit.js"></script>
+<script src="rooms.js"></script>
+<script src="scenes2d.js"></script>
+<script>
+'use strict';
+// YouTube Shorts thumbnail (1080x1920): the $100M vault on top, the sandwich that got them caught below,
+// Mauricio in the middle pointing at it.
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const c = cv.getContext('2d');
+const T = 47.3;
+const SPLIT = x => 1010 - x*.16 + Math.sin(x*.045)*14;   // torn edge between the two worlds
+
+function holdGem(c, x, y){ c.save(); c.translate(x, y - 10); drawDiamond(c, 26, 0); c.restore(); }
+
+function draw(){
+  // ---- bottom: forest floor + the half-eaten sandwich ----
+  c.save(); c.translate(W, 0); c.scale(-1, 1);            // mirrored: the bite faces left, Mauricio stands right
+  sandwichMacro(c, 3.3, 0, {spin0:-.1, spinV:0, z0:.9, zV:0, cy:1470});
+  c.restore();
+
+  // ---- top: the vault full of loot ----
+  c.save(); c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); for (let x = W; x >= 0; x -= 12) c.lineTo(x, SPLIT(x)); c.closePath(); c.clip();
+  camLook([.25, 1.05, -6.0], [0, .75, -10.6], {roll:-.04});
+  drawVaultWorld(c, {t:T, open:1, loot:1, lootFn:()=>1, gem:{p:[0, 2.05, -10.6], r:.75, spin:.6, tilt:.3, beam:1},
+    bags:[[-1.5, -9.2, '#2B2F33'], [1.7, -11.8, '#3A2A1E']], objs:c=>{
+      qToon([-1.45, 0, -10.2], 'monster', {expr:'haha', armR:'up', armL:'up'}, 1.8);
+      qToon([1.5, 0, -10.0], 'keys', {expr:'blown', armR:'fwd', hold:holdGem, armL:'hips'}, 1.75);
+    }});
+  // darken the ceiling so the title pops, glow behind the gem
+  const g = c.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(8,14,26,.88)'); g.addColorStop(.6, 'rgba(8,14,26,.55)'); g.addColorStop(1, 'rgba(8,14,26,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, 700);
+  const gq = proj([0, 2.05, -10.6]); if (gq){ glow(c, gq.x, gq.y, 420, 'rgba(120,220,255,.45)'); }
+  c.restore();
+  // diamonds raining around the big one
+  const R = mulberry32(7);
+  for (let i = 0; i < 16; i++){ const x = 60 + R()*960, y = 430 + R()*480, r = 14 + R()*26; if ((Math.abs(x - 530) < 210 && y > 540) || Math.hypot(x - 190, y - 790) < 190 || Math.hypot(x - 895, y - 770) < 190) continue; c.save(); c.translate(x, y); c.rotate((R() - .5)*.8); drawDiamond(c, r, 0, i % 4 === 0 ? '#FFE27A' : '#BFEFFF'); c.restore(); }
+  for (let i = 0; i < 7; i++){ const q = proj([Math.cos(i*.9)*1.4, 2.05 + Math.sin(i*1.7)*.9, -10.6 + Math.sin(i*.9)*1.4]); if (q) sparkle(c, q.x, q.y, 26 + (i%3)*12); }
+
+  // torn edge
+  c.save(); c.beginPath(); for (let x = 0; x <= W; x += 12) c.lineTo(x, SPLIT(x)); c.lineJoin = 'round';
+  c.strokeStyle = '#111'; c.lineWidth = 26; c.stroke(); c.strokeStyle = '#FFFFFF'; c.lineWidth = 12; c.stroke(); c.restore();
+
+  // ---- red circle on the bite + arrow ----
+  const bx = W - (540 + 410*.9*Math.cos(-.1) + 10), by = 1470 + 410*.9*Math.sin(-.1) + 36;
+  c.save(); c.strokeStyle = '#111'; c.lineWidth = 30; c.beginPath(); c.ellipse(bx, by, 140, 125, .2, 0, TAU); c.stroke();
+  c.strokeStyle = '#FF2A2A'; c.lineWidth = 18; c.stroke(); c.restore();
+
+  // curved arrow from the stamp to the bite
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  const ax0 = 250, ay0 = 1215, ax1 = bx + 40, ay1 = by - 150;
+  for (const [w, col] of [[30, '#111'], [16, '#FF2A2A']]){ c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w;
+    c.beginPath(); c.moveTo(ax0, ay0); c.quadraticCurveTo(ax0 - 40, ay0 + 40, ax1, ay1); c.stroke();
+    const k = w === 30 ? 1.25 : 1; c.beginPath(); c.moveTo(ax1 - 34*k, ay1 - 22*k); c.lineTo(ax1 + 6*k, ay1 + 26*k); c.lineTo(ax1 + 30*k, ay1 - 30*k); c.closePath(); c.fill(); }
+  c.restore();
+
+  // ---- Mauricio, shocked, pointing at the bite ----
+  toon(c, 'mauricio', 860, 1840, 1.12, {expr:'wow', flip:true, armR:'point', pointer:true, armL:'whoa', look:[.7, .5], tilt:.05});
+
+  // ---- text ----
+  txt(c, '$100,000,000', 540, 205, 150, {color:'#7CFC9A', strokeW:28, ls:2});
+  txt(c, 'IN DIAMONDS', 540, 345, 92, {color:'#FFFFFF', strokeW:18, ls:3});
+  stamp(c, 'CAUGHT BY THIS', 470, 1120, 100, 0, 1, {rot:-.06, col:'#FF2A2A', bg:'rgba(255,255,255,.92)'});
+}
+document.fonts.load('100px Anton').then(()=>{ draw(); window.READY = true; });
+</script>
+</body>
+</html>
