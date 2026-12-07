@@ -118,13 +118,13 @@ function buildDesert(){
   scene.add(new THREE.Mesh(tg, new THREE.MeshLambertMaterial({vertexColors:true, map:gtex})));
 
   // layered mountains (banded rock)
-  { const NA = 360, NR = 14, pos = [], cols = [], idx = [], Rm = 820, cs = [new THREE.Color('#5b3326'), new THREE.Color('#a4502e'), new THREE.Color('#d27a3c'), new THREE.Color('#e8b36a'), new THREE.Color('#f1d9a6')];
+  { const NA = 360, NR = 14, pos = [], cols = [], idx = [], Rm = 820, cs = [new THREE.Color('#4a2a22'), new THREE.Color('#8e4328'), new THREE.Color('#b9622f'), new THREE.Color('#d99a57'), new THREE.Color('#e9c58c')];
     for (let r = 0; r <= NR; r++) for (let a = 0; a <= NA; a++){ const ang = a/NA*TAU, k = r/NR; const pk = fbm(Math.cos(ang)*3.2 + 5, Math.sin(ang)*3.2 + 5, 4, 11), H0 = 40 + pk*pk*330;
       const rad = Rm - k*k*210, y = -10 + k*H0 + (k > .9 ? Math.sin(a*1.7)*5 : 0); pos.push(Math.cos(ang)*rad, y, Math.sin(ang)*rad);
       const band = (y + 10)/ (H0 + 10) + hash(Math.floor(y/9), 1, 4)*.18; const ci = clamp(band*4.2, 0, 3.999), c0 = cs[Math.floor(ci)], c1 = cs[Math.floor(ci) + 1]; const m = c0.clone().lerp(c1, ci - Math.floor(ci)); cols.push(m.r, m.g, m.b); }
     for (let r = 0; r < NR; r++) for (let a = 0; a < NA; a++){ const i0 = r*(NA + 1) + a, i1 = i0 + 1, i2 = i0 + NA + 1, i3 = i2 + 1; idx.push(i0, i2, i1, i1, i2, i3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); g.setIndex(idx); g.computeVertexNormals();
-    scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors:true, side:THREE.DoubleSide, flatShading:true, color:0x8a8a8a}))); }
+    scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.DoubleSide}))); }
 
   // props: rocks, cacti, bushes
   const rockM = new THREE.MeshLambertMaterial({color:0xb5693b, flatShading:true}), rockM2 = new THREE.MeshLambertMaterial({color:0xd4985a, flatShading:true});
@@ -152,12 +152,16 @@ function buildDesert(){
   const wg = new THREE.CircleGeometry(1, 40); { const q = wg.attributes.position; for (let i = 1; i < q.count; i++){ const a = Math.atan2(q.getY(i), q.getX(i)); const k = 1 + .22*Math.sin(a*3 + 1) + .1*Math.sin(a*5 + 2); q.setXY(i, q.getX(i)*k, q.getY(i)*k); } }
   wg.rotateX(-Math.PI/2);
   const whiteM = new THREE.MeshLambertMaterial({color:0xe9f3ff, transparent:true, opacity:.55}); const white = new THREE.Mesh(wg, whiteM); white.position.y = .004; egg.add(white);
-  const yolk = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshLambertMaterial({color:0xffb000, emissive:0x452700})); egg.add(yolk);
+  const yolk = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshPhongMaterial({color:0xffa800, emissive:0x3d2200, specular:0xffffff, shininess:110})); egg.add(yolk);
+  const eg2 = new THREE.RingGeometry(.8, 1, 48, 1); { const q = eg2.attributes.position; for (let i = 0; i < q.count; i++){ const a = Math.atan2(q.getY(i), q.getX(i)); const k = 1 + .22*Math.sin(a*3 + 1) + .1*Math.sin(a*5 + 2); q.setXY(i, q.getX(i)*k, q.getY(i)*k); } } eg2.rotateX(-Math.PI/2);
+  const edgeM = new THREE.MeshBasicMaterial({color:0xd8962f, transparent:true, opacity:0, depthWrite:false}); const edge = new THREE.Mesh(eg2, edgeM); edge.position.y = .007; egg.add(edge);
   const bubM = new THREE.MeshLambertMaterial({color:0xffffff}); const bubs = []; const Rb = rng(44);
   for (let i = 0; i < 16; i++){ const b = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6), bubM); b.userData = {a:Rb()*TAU, r:Rb()*.8, ph:Rb()*6, sz:.005 + Rb()*.012}; egg.add(b); bubs.push(b); }
   const steamTex = glowTex('rgba(255,255,255,.55)', 'rgba(255,255,255,.18)'); const steam = []; for (let i = 0; i < 14; i++){ const s = new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex, transparent:true, depthWrite:false, opacity:0, fog:false})); s.userData = {ph:i/14, ox:(Rb() - .5)*.5, oz:(Rb() - .5)*.5}; egg.add(s); steam.push(s); }
   egg.visible = false;
 
+  const dustN = 220, dustG = new THREE.BufferGeometry(), dp = new Float32Array(dustN*3), Rd = rng(77); for (let i = 0; i < dustN; i++){ dp[i*3] = (Rd() - .5)*16; dp[i*3 + 1] = Rd()*5; dp[i*3 + 2] = (Rd() - .5)*16; } dustG.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dustG, new THREE.PointsMaterial({color:0xfff0c8, size:.035, transparent:true, opacity:.55, depthWrite:false, blending:THREE.AdditiveBlending, fog:false})); scene.add(dust);
   // character billboard
   const CW = 800, CH = 1000, cvs = document.createElement('canvas'); cvs.width = CW; cvs.height = CH; const cx = cvs.getContext('2d');
   const tex = new THREE.CanvasTexture(cvs); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
@@ -169,7 +173,22 @@ function buildDesert(){
   const shadow = new THREE.Mesh(sg, shMat); shadow.rotation.order = 'YXZ'; scene.add(shadow);
   const blob = new THREE.Mesh(new THREE.CircleGeometry(.62, 24), new THREE.MeshBasicMaterial({color:0x5a2f12, transparent:true, opacity:.3, depthWrite:false})); blob.rotation.x = -Math.PI/2; blob.position.y = .012; scene.add(blob);
 
-  return {R, scene, cam, sunDir, sunSprite, clouds, sign, egg, eggParts:{eggWhole, shellA, shellB, white, whiteM, yolk, bubs, steam}, bill, shadow, blob, cvs, cx, tex, tmpV:new THREE.Vector3(), hgt, PH, PW, MS, CW, CH};
+  return {dust, dustBase:dp.slice(), R, scene, cam, sunDir, sunSprite, clouds, sign, egg, eggParts:{eggWhole, shellA, shellB, white, whiteM, yolk, bubs, steam, edge, edgeM}, bill, shadow, blob, cvs, cx, tex, tmpV:new THREE.Vector3(), hgt, PH, PW, MS, CW, CH};
+}
+
+function makeActor(g){
+  const cvs = document.createElement('canvas'); cvs.width = g.CW; cvs.height = g.CH; const cx = cvs.getContext('2d');
+  const tex = new THREE.CanvasTexture(cvs); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
+  const mk = () => { const gg = new THREE.PlaneGeometry(g.PW, g.PH); gg.translate(0, g.PH/2 - g.PH*.04, 0); return gg; };
+  const bill = new THREE.Mesh(mk(), new THREE.MeshBasicMaterial({map:tex, transparent:true, alphaTest:.04, side:THREE.DoubleSide, fog:false}));
+  const shadow = new THREE.Mesh(mk(), new THREE.MeshBasicMaterial({map:tex, color:0x000000, transparent:true, opacity:.34, alphaTest:.04, depthWrite:false, side:THREE.DoubleSide, fog:false})); shadow.rotation.order = 'YXZ';
+  const blob = new THREE.Mesh(new THREE.CircleGeometry(.62, 24), new THREE.MeshBasicMaterial({color:0x5a2f12, transparent:true, opacity:.3, depthWrite:false})); blob.rotation.x = -Math.PI/2;
+  g.scene.add(bill, shadow, blob); return {cvs, cx, tex, bill, shadow, blob};
+}
+function placeActor(g, a, x, z, sc, camPos){
+  const y0 = g.hgt(x, z); a.bill.position.set(x, y0, z); a.bill.scale.setScalar(sc); a.bill.rotation.set(0, Math.atan2(camPos.x - x, camPos.z - z), 0);
+  a.blob.position.set(x, y0 + .012, z); a.blob.scale.setScalar(sc);
+  a.shadow.position.set(x, y0 + .02, z); a.shadow.rotation.set(-Math.PI/2, Math.atan2(g.sunDir.x, g.sunDir.z) + Math.PI, 0); a.shadow.scale.set(sc, sc*1.15, sc);
 }
 
 // ------------------------------------------------------------ camera path (Catmull-Rom through keys)
@@ -199,6 +218,7 @@ function drawFork(c, hx, hy){ c.save(); c.translate(hx, hy); c.rotate(.5); c.str
   c.strokeStyle = '#17120F'; c.lineWidth = 14; for (const dx of [-14, 0, 14]){ c.beginPath(); c.moveTo(dx, -80); c.lineTo(dx, -128); c.stroke(); } c.strokeStyle = '#C9CED6'; c.lineWidth = 6; for (const dx of [-14, 0, 14]){ c.beginPath(); c.moveTo(dx, -80); c.lineTo(dx, -126); c.stroke(); } c.beginPath(); c.moveTo(-14, -82); c.lineTo(14, -82); c.stroke(); c.restore(); }
 
 const shim = document.createElement('canvas'); shim.width = W; shim.height = H;
+const dofC = document.createElement('canvas'); dofC.width = W; dofC.height = H;
 const half = document.createElement('canvas'); half.width = W/4; half.height = H/4;
 
 function mauState(s, lt, X){
@@ -215,7 +235,7 @@ TPL.world = {dur:2.5, draw(c, lt, s, X){
   cam.position.set(cp.pos[0] + Math.sin(t*1.3)*.035*sway, cp.pos[1] + Math.sin(t*1.9 + 1)*.03*sway, cp.pos[2] + Math.sin(t*.9 + 2)*.03*sway);
   cam.up.set(0, 1, 0); cam.lookAt(cp.look[0], cp.look[1], cp.look[2]); cam.rotateZ((s.roll || 0) + Math.sin(t*.8)*.012*sway); cam.fov = cp.fov; cam.updateProjectionMatrix();
   // ---- character
-  const m = s.mau || {}, st = mauState(s, lt, X), mx = m.x ?? 0, mz = m.z ?? 0, ms = m.s ?? 1;
+  const m = s.mau || {}, st = mauState(s, lt, X), mk_ = m.to ? easeOut(clamp(lt/(m.toDur ?? s.dur))) : 0, mx = lerp(m.x ?? 0, m.to ? m.to[0] : (m.x ?? 0), mk_), mz = lerp(m.z ?? 0, m.to ? m.to[1] : (m.z ?? 0), mk_), ms = m.s ?? 1, moving = m.to && mk_ < .97;
   bill.visible = shadow.visible = blob.visible = m.hide !== true;
   const y0 = g.hgt(mx, mz);
   bill.position.set(mx, y0, mz); bill.scale.setScalar(ms); bill.rotation.set(0, Math.atan2(cam.position.x - mx, cam.position.z - mz), 0);
@@ -223,8 +243,8 @@ TPL.world = {dur:2.5, draw(c, lt, s, X){
   // flattened sun shadow lying on the ground, pointing away from the sun
   shadow.position.set(mx, y0 + .02, mz); shadow.scale.set(ms, ms*1.0, ms); shadow.rotation.set(-Math.PI/2 + .02, 0, 0); shadow.rotation.order = 'YXZ'; shadow.rotation.y = Math.atan2(g.sunDir.x, g.sunDir.z) + Math.PI; shadow.rotation.x = -Math.PI/2; shadow.scale.set(ms, ms*1.15, ms);
   cx.clearRect(0, 0, g.CW, g.CH);
-  const walk = m.walk ? t*m.walk : 0;
-  const mp = {t, expr:st.expr, armL:st.armL, armR:st.armR, talk:st.talk, blink:st.blink, noShadow:true, walk:walk, hop:false, tilt:Math.sin(t*2.1)*.035 + (m.tilt || 0), headY:-st.bump*10, look:m.look, shake:m.shake || 0, lean:m.lean || 0};
+  const walk = moving ? t*11 : (m.walk ? t*m.walk : 0), bob = moving ? Math.abs(Math.sin(t*11))*14 : Math.sin(t*3.1)*3 + st.talk*5;
+  const mp = {t, expr:st.expr, armL:st.armL, armR:st.armR, talk:st.talk, blink:st.blink, noShadow:true, walk:walk, hop:false, tilt:Math.sin(t*2.1)*.035 + (m.tilt || 0), headY:-st.bump*10 - bob*.6, look:m.look, shake:m.shake || 0, lean:m.lean || 0};
   MAU.mauFull(cx, g.CW/2, g.CH*.96, g.MS, mp);
   // things held / near him, drawn in rig space
   { cx.save(); cx.translate(g.CW/2, g.CH*.96); cx.scale(g.MS, g.MS);
@@ -232,6 +252,20 @@ TPL.world = {dur:2.5, draw(c, lt, s, X){
     if (m.prop === 'plate'){ const h = armGeom(st.armL, -1); drawPlate(cx, h.hx - 4, h.hy + 6, t); const f = armGeom(st.armR, 1); drawFork(cx, f.hx, f.hy - 10); }
     cx.restore(); }
   tex.needsUpdate = true;
+  // ---- extra characters (second characters that react)
+  g.actors = g.actors || []; const ex_ = s.extras || [];
+  g.actors.forEach((a, i) => { const on = !!ex_[i]; a.bill.visible = a.shadow.visible = a.blob.visible = on; });
+  ex_.forEach((e, i) => {
+    const a = g.actors[i] || (g.actors[i] = makeActor(g)); const kk = e.to ? easeOut(clamp(lt/(e.toDur ?? s.dur))) : 0;
+    const exx = lerp(e.x, e.to ? e.to[0] : e.x, kk), ezz = lerp(e.z, e.to ? e.to[1] : e.z, kk);
+    placeActor(g, a, exx, ezz, e.s ?? 1, cam.position);
+    const b2 = beatAt(e.beats || [[0, 'neutral', 'down', 'down']], lt, .14), cur2 = b2.cur;
+    a.cx.clearRect(0, 0, g.CW, g.CH);
+    CAST.toon(a.cx, e.who, g.CW/2, g.CH*.96 - Math.sin(t*2.7 + i)*3, g.MS*(e.k ?? 1), {expr:cur2[1] || 'neutral', armL:cur2[2] || 'down', armR:cur2[3] || 'down', talk:0, blink:X.blink(lt + i), flip:e.flip, tilt:Math.sin(t*1.7 + i)*.04 + (e.tilt || 0), sweat:e.sweat});
+    a.tex.needsUpdate = true;
+  });
+  // ---- dust motes drift around the lens
+  { const dp = g.dust.geometry.attributes.position, b0 = g.dustBase; for (let i = 0; i < dp.count; i++){ dp.array[i*3] = ((b0[i*3] + t*.12*(1 + (i%5)*.2) + 8)%16) - 8 + cam.position.x; dp.array[i*3 + 1] = (b0[i*3 + 1] + Math.sin(t*.7 + i)*.15 + t*.05*(i%3))%5; dp.array[i*3 + 2] = b0[i*3 + 2] + cam.position.z; } dp.needsUpdate = true; g.dust.material.opacity = .5*(s.dust ?? 1); }
   // ---- sign / thermometer
   g.sign.visible = s.thermo !== false; if (g.sign.userData.merc) g.sign.userData.merc.scale.y = lerp(.5, 2.35, clamp((s.merc ?? 1)));
   // ---- egg
@@ -245,7 +279,7 @@ TPL.world = {dur:2.5, draw(c, lt, s, X){
     const sp = falling ? 0 : tt - land; const spread = easeOut(clamp(sp/.7)); const fry = clamp((sp - (eg.fryAfter ?? .8))/(eg.fryDur ?? 2.2));
     E.white.visible = !falling; E.white.scale.set(.05 + .5*spread, 1, .05 + .5*spread);
     E.whiteM.color.setRGB(lerp(.91, 1, fry), lerp(.95, .99, fry), lerp(1, .95, fry)); E.whiteM.opacity = lerp(.55, 1, sstep(0, .6, fry)); E.white.position.y = .005 + .002*fry;
-    E.yolk.visible = !falling; E.yolk.position.set(0, .018 + .006*Math.sin(t*14)*fry, 0); E.yolk.scale.set(.05*spread, .03*spread*(1 + .1*Math.sin(t*10)*fry), .05*spread);
+    E.edge.visible = !falling; E.edge.scale.set(.05 + .5*spread, 1, .05 + .5*spread); E.edgeM.opacity = sstep(.25, 1, fry)*.95; E.yolk.visible = !falling; E.yolk.position.set(0, .018 + .006*Math.sin(t*14)*fry, 0); E.yolk.scale.set(.05*spread, .03*spread*(1 + .1*Math.sin(t*10)*fry), .05*spread);
     for (const [i, sh] of [E.shellA, E.shellB].entries()){ sh.visible = !falling; const k = easeOut(clamp(sp/.45)); sh.scale.setScalar(.2); sh.position.set((i ? .24 : -.26)*k*1.6, .02 + Math.sin(k*Math.PI)*.18, (i ? -.06 : .08)); sh.rotation.set(i ? 2.4 : -2.2, 0, (i ? 1 : -1)*(.5 + k*.6)); }
     E.bubs.forEach(b => { const u = b.userData; const on = fry > .08 && fry < .98; b.visible = !falling && on; const cyc = (t*2.2 + u.ph)%1; const r = u.r*.42*spread; b.position.set(Math.cos(u.a)*r, .012 + .02*Math.sin(cyc*Math.PI), Math.sin(u.a)*r); b.scale.setScalar(u.sz*(.4 + .8*Math.sin(cyc*Math.PI))); });
     E.steam.forEach(sp_ => { const u = sp_.userData; const k = (t*.5 + u.ph)%1; const on = (fry > .12 ? 1 : 0)*Math.min(1, fry*3); sp_.position.set(u.ox*(1 + k), .06 + k*.9, u.oz*(1 + k)); sp_.scale.setScalar(.14 + k*.5); sp_.material.opacity = on*(1 - k)*.5*Math.min(1, k*6); });
@@ -261,11 +295,14 @@ TPL.world = {dur:2.5, draw(c, lt, s, X){
     for (let y = y0s; y < y0s + band; y += 6){ const k = Math.sin((y - y0s)/band*Math.PI); const off = Math.sin(y*.045 + t*5.5)*5*k*hz; c.drawImage(shim, 0, y, W, 6, off, y, W, 6); } }
   { const h2 = half.getContext('2d'); h2.clearRect(0, 0, half.width, half.height); h2.filter = 'blur(7px)'; h2.drawImage(shim, 0, 0, half.width, half.height); h2.filter = 'none';
     c.globalCompositeOperation = 'screen'; c.globalAlpha = .32*(s.bloom ?? 1); c.drawImage(half, 0, 0, W, H); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
+  if (s.dof){ const d = s.dof, dc = dofC.getContext('2d'); dc.clearRect(0, 0, W, H); dc.globalCompositeOperation = 'source-over'; dc.filter = `blur(${d.blur ?? 14}px)`; dc.drawImage(shim, 0, 0); dc.filter = 'none';
+    dc.globalCompositeOperation = 'destination-in'; const f = d.focus ?? .62, bw = d.band ?? .14, gr = dc.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(clamp(f - bw*1.6), 'rgba(0,0,0,1)'); gr.addColorStop(clamp(f - bw*.4), 'rgba(0,0,0,0)'); gr.addColorStop(clamp(f + bw*.4), 'rgba(0,0,0,0)'); gr.addColorStop(clamp(f + bw*1.6), 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); dc.fillStyle = gr; dc.fillRect(0, 0, W, H); dc.globalCompositeOperation = 'source-over'; c.drawImage(dofC, 0, 0); }
   // sun flare when the sun is in front of the lens
   { const v = g.tmpV.copy(g.sunDir).multiplyScalar(1000).add(cam.position).project(cam); const dir = g.tmpV.set(0, 0, -1).applyQuaternion(cam.quaternion);
     if (dir.dot(g.sunDir) > .2){ const sx = (v.x*.5 + .5)*W, sy = (-v.y*.5 + .5)*H; const dd = Math.hypot(sx - W/2, sy - H/2); const a = clamp(1.2 - dd/2000)*(s.flare ?? 1);
       const gr = c.createRadialGradient(sx, sy, 0, sx, sy, 900); gr.addColorStop(0, `rgba(255,244,214,${.85*a})`); gr.addColorStop(.12, `rgba(255,214,140,${.45*a})`); gr.addColorStop(1, 'rgba(255,190,100,0)'); c.globalCompositeOperation = 'screen'; c.fillStyle = gr; c.fillRect(0, 0, W, H);
-      c.globalAlpha = .18*a; c.fillStyle = '#fff3cf'; c.fillRect(0, sy - 5, W, 10); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; } }
+      c.globalAlpha = .18*a; c.fillStyle = '#fff3cf'; c.fillRect(0, sy - 5, W, 10); c.globalAlpha = 1;
+      for (let r = 0; r < (s.dof ? 0 : 7); r++){ const ang = Math.PI*.5 + (r - 3)*.17 + Math.sin(t*.4 + r)*.03, L = 2600; c.save(); c.translate(sx, sy); c.rotate(ang - Math.PI/2); const rg = c.createLinearGradient(0, 0, 0, L); rg.addColorStop(0, `rgba(255,236,190,${.16*a})`); rg.addColorStop(1, 'rgba(255,236,190,0)'); c.fillStyle = rg; c.beginPath(); c.moveTo(-8, 0); c.lineTo(8, 0); c.lineTo(150 + r*14, L); c.lineTo(-150 - r*14, L); c.closePath(); c.fill(); c.restore(); } c.globalCompositeOperation = 'source-over'; } }
   // warm grade + contrast
   c.globalCompositeOperation = 'soft-light'; c.fillStyle = 'rgba(255,170,70,.30)'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
   c.restore();
