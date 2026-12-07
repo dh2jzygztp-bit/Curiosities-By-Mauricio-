@@ -101,7 +101,7 @@ function renderAt(t){
   composite(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
   vignette(ctx, .35); grain(ctx, t, .045);
-  if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
+  if (CFG.captions !== false && !(CFG.headlines)){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
   const f = Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
   if (f > 0){ ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
@@ -112,8 +112,10 @@ function sfxEvents(){
   const ev = [];
   const add = (t, type, gain = 1) => { if (t >= 0 && t < TOTAL) ev.push([+t.toFixed(3), type, gain]); };
   SHOTS.forEach((s, i) => {
-    if (i > 0) add(s.s - (TRANS[s.in || 'cut'] ? .12 : 0), (s.in && s.in !== 'cut') ? (s.in === 'flash' ? 'hit' : 'whoosh') : 'tick', s.in && s.in !== 'cut' ? 1 : .5);
+    const quiet = CFG.quietCuts || s.tpl.quiet;
+    if (i > 0 && !(quiet && (s.in || 'cut') === 'cut')) add(s.s - (TRANS[s.in || 'cut'] ? .12 : 0), (s.in && s.in !== 'cut') ? (s.in === 'flash' ? 'hit' : 'whoosh') : 'tick', (s.in && s.in !== 'cut' ? 1 : .5)*(quiet ? .45 : 1));
     const T = s.s, n = s.tpl_name;
+    if (s.tpl.sfx) s.tpl.sfx(s, (dt, type, gain = 1) => add(T + dt, type, gain));
     (s.hits || []).forEach(h => add(T + h, 'hit'));
     if (n === 'react') add(T, 'boom');
     if (n === 'title') (s.lines || []).forEach((_, j) => add(T + (s.at ?? .05) + j*(s.stagger ?? .4), j === s.lines.length - 1 ? 'boom' : 'hit'));
@@ -145,16 +147,19 @@ const BASE = vsrc.includes('/') ? vsrc.slice(0, vsrc.lastIndexOf('/') + 1) : '';
 const rel = p => (!p || /^(https?:|file:|data:|\/)/.test(p)) ? p : BASE + p;
 function rebase(cfg){
   for (const k of ['voice', 'env', 'preview']) if (cfg[k]) cfg[k] = rel(cfg[k]);
+  if (cfg.use) cfg.use = cfg.use.map(rel);
   const fix = o => { if (!o) return; if (o.img) o.img = rel(o.img); if (o.src) o.src = rel(o.src); };
   cfg.shots.forEach(s => { fix(s); fix(s.a); fix(s.b); fix(s.bg); fix(s.innerBg); });
 }
 sc.onload = () => {
   rebase(CFG);
   const loadEnv = CFG.env ? new Promise(r => { const e = document.createElement('script'); e.src = CFG.env; e.onload = r; e.onerror = r; document.head.appendChild(e); }) : Promise.resolve();
+  // extra template packs (e.g. ../Mauricio-Diorama-Plantels/diorama.js), loaded in order, before the layout
+  const loadUse = (CFG.use || []).reduce((p, src) => p.then(() => new Promise(r => { const e = document.createElement('script'); e.src = src; e.onload = r; e.onerror = () => { console.error('Could not load ' + src); r(); }; document.head.appendChild(e); })), Promise.resolve());
   CFG.shots.forEach(s => { s.tpl_name = s.tpl; });
   const imgs = []; CFG.shots.forEach(s => { for (const k of ['img']) if (s[k]) imgs.push(s[k]); if (s.a?.img) imgs.push(s.a.img); if (s.b?.img) imgs.push(s.b.img); if (s.bg?.src) imgs.push(s.bg.src); });
   const imgP = imgs.map(src => new Promise(r => { const im = FX.IMG(src); if (im.complete) r(); else { im.onload = r; im.onerror = r; } }));
-  Promise.all([loadEnv, ...imgP, document.fonts.load('900 40px "Inter Display"'), document.fonts.load('40px Anton')]).then(() => {
+  Promise.all([loadEnv, loadUse.then(() => Promise.all(window.PACK_WAIT || [])), ...imgP, document.fonts.load('900 40px "Inter Display"'), document.fonts.load('40px Anton')]).then(() => {
     layout();
     window.renderAt = renderAt; window.TOTAL = TOTAL; window.FPS = FPS; window.SFX_EVENTS = sfxEvents(); window.CFG = CFG;
     window.ready = true;

@@ -44,6 +44,8 @@ A shot looks like this:
 - `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
 
+**Second animation type:** for calm videos where Mauricio lives inside one world (slow camera, top headlines, info tags), use the template pack in `../Mauricio-Diorama-Plantels/`. It runs on this player: a video script adds `use:['../Mauricio-Diorama-Plantels/diorama.js']` (any extra script files listed in `use` load before the video starts).
+
 ## The 15 templates
 
 | template | what it is | main parameters |

@@ -357,7 +357,7 @@ function mauBust(c, x, y, s, p = {}){
 }
 
 // ---------------------------------------------------------------- full-body rig
-// arm presets: [shoulder angle (0 = down, + = out/up), elbow bend, gesture]
+// arm presets: [shoulder angle (0 = down, + = out/up), elbow bend, gesture, (optional) hand angle: Math.PI = fingers up]
 const ARMS = {
   down:[.16,.04,'fist'], relax:[.22,-.18,'open'], hips:[.75,-1.9,'fist'], point:[2.05,-.15,'point'], pointHi:[2.5,-.1,'point'],
   fwd:[1.62,.1,'open'], up:[2.75,.15,'open'], wave:[2.3,.45,'open'], chin:[.3,-2.5,'chin'], fist:[.4,-.9,'fist'], thumb:[.5,-1.6,'thumb'],
@@ -384,7 +384,7 @@ function mauFull(c, x, y, s, p = {}){
     const ex = sx + side*Math.sin(a[0])*92, ey = sy + Math.cos(a[0])*92;
     const aa = a[0] + a[1];
     const hx = ex + side*Math.sin(aa)*86, hy = ey + Math.cos(aa)*86;
-    return {sx, sy, ex, ey, hx, hy, ang:Math.atan2(side*Math.sin(aa), Math.cos(aa)), g:a[2], side};
+    return {sx, sy, ex, ey, hx, hy, ang:a[3] != null ? a[3] : Math.atan2(side*Math.sin(aa), Math.cos(aa)), g:a[2], side}; // a[3]: optional hand rotation override
   };
   const AL = arm(-1), AR = arm(1);
   // torso
