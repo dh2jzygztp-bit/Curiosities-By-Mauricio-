@@ -11,6 +11,7 @@ const path = require('path');
   const rel = path.relative(path.resolve(__dirname, '..'), path.resolve(video)).split(path.sep).join('/');
   await page.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1&v=' + encodeURIComponent(rel));
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
+  await page.evaluate(() => window.warmUp && window.warmUp());
   const info = await page.evaluate(() => { let t = 0; return CFG.shots.map(s => { const o = { s: t, e: t + (s.dur ?? 2.5), n: (s.things || []).filter(x => x.t === 'turtle' && x.kind !== 'painted' && !x.mini).length, in: s.in || 'cut' }; t += s.dur ?? 2.5; return o; }); });
   await page.evaluate(() => { window.__QA_OCC = true; });
   const total = info[info.length - 1].e; const bad = [];

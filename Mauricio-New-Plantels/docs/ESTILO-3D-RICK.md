@@ -50,3 +50,14 @@ Aun así: **la composición se diseña bien**, la protección solo es la red de 
 - Tortugas/animales bebé y los planos amplios con el héroe pequeño: dar escala mínima (≥ 12 % del ancho) o acercar la cámara.
 - Tomas del nido: el prado liso se ve simple; añadir rocas, flores y juncos fuera de la zona libre.
 - Que el QA detecte también terreno/juncos tapando al héroe.
+
+## 7. Novedades del brief de retención (v2 de la tortuga)
+Nuevo en el kit (todo en `cast.js`, `mauricio.js`, `pond.js`, `world.js`):
+- **Personajes**: `{t:'cast', who:'girl'}` (niña de coletas y vestido rosa; brazos `throw`, `cock`, `cradle`, `hold`) · Mauricio con `cap:true` (gorra roja con "?") y `binos:'neck'|'eyes'` (brazos `scope`, `carry`) · `hold:'turtle'|'box'` (+`holdUntil`, `holdS`, `holdWiggle`, `holdRot`) pone un objeto en la mano del personaje.
+- **Props** (things): `arrow` (`at`,`dur` crece), `sign` (`text` con `\n`, `col`, `fg`, `hl`, `bw`,`bh`,`at`), `photo`, `bags`, `box`, `tank`, `zzz`, `food` (`eatAt`), `sparkle`, `calendar`, `coin`, `plate`; `noBlob:true` quita la sombra.
+- **Tortuga**: `sil:'#04070a'` (silueta; `silA`,`silTo`,`silAt`,`silDur`), `clipY` + `clipTo/clipAt/clipDur` (sale del barro), `chomp`, `brow`, `mouth`.
+- **Toma**: `flash:[[t,dur,color]]` (destello), `big:[[t,dur,'HUGE']]` (palabra gigante roja al centro), `photo:{at,x,y,sc,rot,label}` (foto 2D en pantalla), `tint:'rgba(3,4,8,.95)'` (pantalla oscura).
+- **Subtítulos** (`captionStyle:{mode:'ricks', y:1520, size:88, red:['tiny','wrong',...]}`): abajo, blanco con borde negro, palabras clave en rojo; una línea que empieza con `!` es una palabra enorme centrada.
+- **Música**: `node tools/build.js ../v/video.js --music ../v/audio/cancion.mp3 --music-start 8 --music-vol 0.16` → `out/NAME_with_music.mp4` (Kevin MacLeod "Sneaky Snitch", CC BY 4.0: poner la atribución en la descripción).
+- **Retiming con la voz real**: el `video.js` de la v2 define las anclas `A` (segundos de cada toma). Con el mp3: `python3 tools/voice.py ../v/voice.mp3 ../v/voice_env.js`, ajustar `A` y la lista de `captions` a las frases reales, descomentar `voice`/`env` y renderizar.
+- **Plantilla de plan** (50–55 s): ver `investigacion/lecciones-aprendidas.md` §8 (fotograma 0 acción, "Wrong." oscuro, reveal 12–15 s, subtítulos rojos, lo más raro al final, último plano = fotograma 0).

@@ -15,6 +15,7 @@ const path = require('path'), fs = require('fs');
   const relVideo = path.relative(path.resolve(__dirname, '..'), path.resolve(video)).split(path.sep).join('/');
   await page.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo));
   await page.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
+  await page.evaluate(() => window.warmUp && window.warmUp());
   let ts = times.map(Number);
   if (!ts.length) ts = await page.evaluate(() => CFG.shots.map((s, i) => { let t = 0; for (let j = 0; j < i; j++) t += CFG.shots[j].dur ?? TPL[CFG.shots[j].tpl].dur; return +(t + (s.dur ?? TPL[s.tpl].dur) * .6).toFixed(2); }));
   const files = [];

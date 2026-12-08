@@ -14,6 +14,7 @@ const path = require('path'), fs = require('fs');
   const rel = path.relative(path.resolve(__dirname, '..'), path.resolve(video)).split(path.sep).join('/');
   await page.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1&v=' + encodeURIComponent(rel));
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
+  await page.evaluate(() => window.warmUp && window.warmUp());
   const shots = await page.evaluate(() => { let t = 0; return CFG.shots.map(s => { const d = s.dur ?? TPL[s.tpl].dur, o = { s: t, d }; t += d; return o; }); });
   const tiles = [];
   for (let i = 0; i < shots.length; i++) {

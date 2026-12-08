@@ -311,25 +311,31 @@ TPL.world = {dur:2.5, draw(c, lt, s, X){
 
 // ------------------------------------------------------------ Ricks-style captions: 1-2 words at a time, original case
 function buildRicksCaps(list){
-  // list: [[start, end, 'text'], ...]  → chunks of 1-3 words, time split by word length
+  // list: [[start, end, 'text'], ...]  → chunks of 1-3 words, time split by word length. A line starting with '!' is ONE big centred word (e.g. '!HUGE').
   const out = [];
-  for (const [s, e, line] of list){
-    const words = line.trim().split(/\s+/); const wl = words.map(w => w.replace(/[^\w]/g, '').length + 1.5); const tot = wl.reduce((a, b) => a + b, 0); let acc = s; const timed = words.map((w, i) => { const d = (e - s)*wl[i]/tot, o = {w, s:acc, e:acc + d}; acc += d; return o; });
-    let cur = []; const flush = () => { if (cur.length){ out.push({text:cur.map(k => k.w).join(' '), words:cur.map(k => ({s:k.s, e:k.e})), s:cur[0].s, e:cur[cur.length - 1].e}); cur = []; } };
+  for (const [s, e, line0] of list){
+    if (/^\s*!/.test(line0)){ const tx = line0.replace(/^\s*!/, '').trim(); out.push({text:tx, ws:[tx], words:[{s, e}], s, e, big:true}); continue; }
+    const line = line0, words = line.trim().split(/\s+/); const wl = words.map(w => w.replace(/[^\w]/g, '').length + 1.5); const tot = wl.reduce((a, b) => a + b, 0); let acc = s; const timed = words.map((w, i) => { const d = (e - s)*wl[i]/tot, o = {w, s:acc, e:acc + d}; acc += d; return o; });
+    let cur = []; const flush = () => { if (cur.length){ out.push({text:cur.map(k => k.w).join(' '), ws:cur.map(k => k.w), words:cur.map(k => ({s:k.s, e:k.e})), s:cur[0].s, e:cur[cur.length - 1].e}); cur = []; } };
     for (const k of timed){ cur.push(k); const strong = /[.!?,…]$/.test(k.w); const chars = cur.map(q => q.w).join(' ').length; if (strong || cur.length >= 3 || chars >= 13) flush(); }
     flush();
   }
-  out.forEach((ch, i) => { const n = out[i + 1]; ch.vis = n ? Math.min(n.s, ch.e + .35) : ch.e + .5; });
+  out.sort((a, b) => a.s - b.s);
+  out.forEach((ch, i) => { const n = out[i + 1]; ch.vis = n ? Math.min(n.s, ch.e + .35) : ch.e + .5; if (ch.big) ch.vis = Math.min(ch.vis, ch.e + .15); });
   return out;
 }
 function drawCaptionsRicks(c, t, chunks, o = {}){
   const ch = chunks.find(k => t >= k.s - .02 && t < k.vis); if (!ch) return;
-  const size = o.size || 84, y = o.y || 1225; const k = pop(t, ch.s - .02, .1);
-  c.save(); c.font = `900 ${size}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
-  c.translate(W/2, y); const z = lerp(.86, 1, k); c.scale(z, z);
-  c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 14; c.shadowOffsetY = 6;
-  c.lineWidth = size*.2; c.strokeStyle = '#000'; c.strokeText(ch.text, 0, 0);
-  c.shadowColor = 'transparent'; c.fillStyle = '#FFFFFF'; c.fillText(ch.text, 0, 0); c.restore();
+  const red = (o.red || []).map(w => w.toLowerCase()), size = ch.big ? (o.bigSize || 300) : (o.size || 84), y = ch.big ? (o.bigY || H*.45) : (o.y || 1225); const k = pop(t, ch.s - .02, ch.big ? .16 : .1);
+  const isRed = w => ch.big || red.includes(w.toLowerCase().replace(/[^a-z0-9']/g, ''));
+  c.save(); c.font = `900 ${size}px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  const sp = c.measureText(' ').width, ws = ch.ws || [ch.text], wd = ws.map(w => c.measureText(w).width), tot = wd.reduce((a, b) => a + b, 0) + sp*(ws.length - 1);
+  c.translate(W/2, y); const z = lerp(ch.big ? .5 : .86, 1, k); c.scale(z, z); if (ch.big) c.rotate(-.05);
+  c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 14; c.shadowOffsetY = 6; let x = -tot/2;
+  ws.forEach((w, i) => { c.lineWidth = size*.2; c.strokeStyle = '#000'; c.strokeText(w, x, 0); x += wd[i] + sp; });
+  c.shadowColor = 'transparent'; x = -tot/2;
+  ws.forEach((w, i) => { c.fillStyle = isRed(w) ? '#FF2A2A' : '#FFFFFF'; c.fillText(w, x, 0); x += wd[i] + sp; });
+  c.restore();
 }
 window.RICKS = {buildRicksCaps, drawCaptionsRicks};
 window.WK = {camAt, mauState, hash, fbm, sstep, glowTex, cloudTex};

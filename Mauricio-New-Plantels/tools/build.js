@@ -34,6 +34,7 @@ async function openPage(browser) {
 }
 async function renderRange(browser, a, b, file, fps) {
   const page = await openPage(browser);
+  await page.evaluate(() => window.warmUp && window.warmUp());
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(fps), file], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = a; f < b; f++) {

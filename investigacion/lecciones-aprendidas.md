@@ -49,3 +49,23 @@ Cada regla tiene su comprobación; si no se puede comprobar, no se da por cumpli
 - **Aterrizaje del lanzamiento**: no caer sobre un nenúfar grande (queda "flotando"); elegir agua libre y dejar ≥ 0,95 s de remate (salpicadura + nado) antes de cortar.
 - **Invierno**: el suelo nunca es una losa gris lisa → textura de nieve con motas; sin flores ni pasto verde tapando al héroe.
 - **Flujo recomendado**: stills de inicio/mitad/final de cada toma en hojas de contacto (4 tomas × 3 fotos) → corregir → `qa.js` → render.
+
+## 8. Brief de retención (v2 de la tortuga) — qué hace que un Short pase del grupo de prueba
+Datos del canal: solo pasan de ~1.000 vistas los videos con **> 80 % de retención media**; los de 50–55 s retienen más que los de 63–76 s; el corte rápido no importa (menos cortes, más claros).
+- **Fotograma 0 = acción**: el gancho es la acción ya empezada (la niña lanza la tortuga, el zoom sigue a la tortuga, salpicadura justo en la palabra "pond"). **UNA sola toma, sin cortes en los primeros 3 s, nunca un fotograma negro** (`noFade:true`).
+- **"Wrong." = golpe**: corte duro a pantalla oscura + `hit`/`boom` + destello blanco de 0,14 s + media pausa de silencio (tomas de 1,3 s con `tint` oscuro, nada más).
+- **Plano REVEAL a los 12–15 s** (el más importante): el gigante en colores + palabra enorme **HUGE** al centro + foto "HERS" (`photo`, 2D en pantalla) y, en la toma siguiente, la cámara sube y se abre: el estanque lleno de tortugas (`crowd`, 40 `mini`). Corte **en el golpe** (zoom `punch` + `hit`).
+- **Primera persona**: Mauricio vuelve años después (gorra + prismáticos). La niña que la suelta es otro personaje (`girl`). Nada de narrar en tercera persona.
+- **Subtítulos abajo** (y 1520, entre 1450 y 1600), blanco con borde negro, **palabra clave en rojo** (`captionStyle.red`). El héroe debe quedar por encima de y ≈ 75 % del cuadro para que el subtítulo no lo tape.
+- **Lo más raro va al final** (el invierno / enterrada en el barro a los ~42 s) y **el último plano = el fotograma 0** (misma cámara, la niña con el brazo atrás y la tortuga en la mano) para que el Short haga bucle.
+- **Pregunta del gancho respondida después de 15 s**; héroe casi siempre en pantalla; **un video por día**; a las 24 h revisar si > 80 %: si no, anotar qué falló.
+
+### Errores técnicos de esta ronda (para no repetirlos)
+- **La cámara que "sigue" al héroe NO puede pasar pegada a otro personaje** (su cara llenó la pantalla). Si el héroe vuela 5 m, poner la cámara DELANTE (sobre el agua, mirando al muelle): el héroe vuela hacia el lente y el personaje queda atrás.
+- **Escala real de los props**: 1000 unidades de dibujo = 1,6 m · `s`. Una moneda con `s:.17` mide 7 cm (invisible). Monedas/platos/flechas `s .4–.6`; el ancho visible ≈ 0,43 × distancia de cámara → **todo el conjunto de una toma tiene que caber en ese ancho** (el ajuste automático solo protege al héroe, no a carteles/calendarios/niños).
+- **Primer fotograma de cada worker**: los sprites nuevos se crean en ese fotograma y salía un "agujero" oscuro (blob+anillo). Solución ya integrada: `window.warmUp()` (build/stills/review/qa) renderiza una vez la mitad de cada toma antes de empezar.
+- **Texto de carteles**: no fijar `size` si la línea es larga (se sale del cartel) → autoajuste por la línea más larga.
+- **Plano de primavera / animal enterrado**: añadir su zona a `noGo` (el pasto/las flores de primer plano lo tapan).
+- **Objetos en la mano** (tortuga, caja): callback `hold` del personaje (`hold:'turtle'|'box'`, `holdUntil`), así se mueve con el brazo; el objeto que sale volando es otro sprite con `until` igual al instante del lanzamiento.
+- **Siluetas** (`sil:'#04070a'`, `silA/silTo`) para "algo enorme sale del tronco" sin cara; **`clipTo`** hace que una tortuga salga del barro.
+- La foto "HERS" y las palabras enormes (`photo`, `big`) son **superposiciones 2D de pantalla**: siempre se ven, sin depender de la cámara 3D.

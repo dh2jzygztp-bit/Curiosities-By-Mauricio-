@@ -26,3 +26,12 @@
 - After the render: check frames at ±0.07 s around every cut and every action, and loudness (≈ −14 LUFS, peak < −1 dBFS).
 - Hero ≥ ~12 % of the frame width in every shot; subjects close together (visible width ≈ 0.2 × camera distance); water hero at z ≤ 7.6 when the camera is behind the dock.
 - When the user gives new feedback, add it to `investigacion/lecciones-aprendidas.md` and to this file, and mirror to the `animacion-estilo-rick` repo.
+
+## Retention rules (v2 brief — apply to every new Short; details in `investigacion/lecciones-aprendidas.md` §8)
+
+- Frame 0 is the action already running (hero in the air / mid-motion), ONE shot with no cuts in the first 3 s, never a black frame.
+- Every "twist" word gets a hard cut + hit + pause; a REVEAL shot (huge/surprising thing + giant word + camera opening) around 12–15 s; the weirdest fact at the END; last shot = frame 0 so the Short loops; 50–55 s total.
+- Mauricio narrates in the first person; guests (e.g. the girl) are separate `cast` characters.
+- Captions at the bottom (y 1520), white with black border, key words RED (`captionStyle.red`); keep the hero above ~75 % of the frame height.
+- Props: 1000 drawing units = 1.6 m × `s`; the whole composition of a shot must fit in ≈ 0.43 × camera distance (only the hero is auto-protected). A moving camera must not pass next to another character.
+- Always run `tools/review.js` (all tiles) + `tools/qa.js ... 0.2` before the render; scripts call `window.warmUp()` so the first frame of a worker is clean.

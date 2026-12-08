@@ -161,6 +161,7 @@ sc.onload = () => {
   const imgP = imgs.map(src => new Promise(r => { const im = FX.IMG(src); if (im.complete) r(); else { im.onload = r; im.onerror = r; } }));
   Promise.all([loadEnv, ...imgP, document.fonts.load('900 40px "Inter Display"'), document.fonts.load('40px Anton')]).then(() => {
     layout();
+    window.warmUp = () => { for (const sh of SHOTS) renderAt(sh.s + sh.d*.5); };   // creates every sprite/texture once, so the first frame a worker renders is clean
     window.renderAt = renderAt; window.TOTAL = TOTAL; window.FPS = FPS; window.SFX_EVENTS = sfxEvents(); window.CFG = CFG;
     window.ready = true;
     if (!params.has('render')) startPreview();
