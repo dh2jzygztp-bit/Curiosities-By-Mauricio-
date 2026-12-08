@@ -8,13 +8,14 @@ const path = require('path'), fs = require('fs');
   const [video, dir, ...times] = process.argv.slice(2);
   if (!video || !dir) { console.log('usage: node tools/stills.js <video.js> <outdir> [seconds...]'); process.exit(1); }
   fs.mkdirSync(dir, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('pageerror', e => console.log('PAGEERROR:', e.message));
   page.on('console', m => { if (m.type() === 'error') console.log('console:', m.text()); });
   const relVideo = path.relative(path.resolve(__dirname, '..'), path.resolve(video)).split(path.sep).join('/');
   await page.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo));
   await page.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
+  await page.evaluate(() => window.warmUp && window.warmUp());
   let ts = times.map(Number);
   if (!ts.length) ts = await page.evaluate(() => CFG.shots.map((s, i) => { let t = 0; for (let j = 0; j < i; j++) t += CFG.shots[j].dur ?? TPL[CFG.shots[j].tpl].dur; return +(t + (s.dur ?? TPL[s.tpl].dur) * .6).toFixed(2); }));
   const files = [];

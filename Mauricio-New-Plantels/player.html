@@ -22,6 +22,11 @@ body.preview #hud{display:block}
 <script src="cast.js"></script>
 <script src="fx.js"></script>
 <script src="templates.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="world.js"></script>
+<script src="pond.js"></script>
+<script src="buffett.js"></script>
+<script src="life.js"></script>
 <script>
 'use strict';
 // =====================================================================
@@ -38,7 +43,7 @@ const bufA = mk(), bufB = mk();
 let CFG = null, SHOTS = [], TOTAL = 0, CAPS = [], VENV = null;
 
 // transition lengths (seconds, centred on the cut)
-const TRANS = {cut:0, flash:.3, whip:.32, zoom:.4, swirl:.5, slide:.36, blur:.45, iris:.45};
+const TRANS = {cut:0, fade:.2, flash:.3, whip:.32, zoom:.4, swirl:.5, slide:.36, blur:.45, iris:.45};
 
 window.VIDEO = function(cfg){ CFG = cfg; };
 
@@ -48,7 +53,7 @@ function layout(){
   TOTAL = CFG.total ?? t;
   // captions: explicit list, or each shot's `say` spread across that shot
   const list = CFG.captions || SHOTS.filter(s => s.say).map(s => [s.s + (s.sayAt ?? .08), s.e - (s.sayEnd ?? .12), s.say]);
-  CAPS = buildCaptions(list);
+  CAPS = (CFG.captionStyle && CFG.captionStyle.mode === 'ricks') ? RICKS.buildRicksCaps(list) : buildCaptions(list);
   VENV = window.VOICE_ENV || null;
 }
 
@@ -87,6 +92,7 @@ function composite(t){
   switch (kind){
     case 'flash': put(k < .5 ? bufA : bufB); { const f = 1 - Math.abs(k - .5)*2; ctx.fillStyle = `rgba(255,255,255,${f*.95})`; ctx.fillRect(0, 0, W, H); } break;
     case 'whip': { const bl = Math.sin(k*Math.PI)*38; put(bufA, {x:-ek*W*1.15, blur:bl}); put(bufB, {x:(1 - ek)*W*1.15, blur:bl}); break; }
+    case 'fade': put(bufA); put(bufB, {alpha:ek}); break;
     case 'slide': put(bufA, {y:-ek*H}); put(bufB, {y:(1 - ek)*H}); break;
     case 'blur': put(bufA, {blur:ek*40, alpha:1 - ek}); put(bufB, {blur:(1 - ek)*40, alpha:ek}); break;
     case 'zoom': if (k < .5){ const u = easeIn(k*2); for (let g = 0; g < 4; g++) put(bufA, {z:1 + u*(2 + g*.35), alpha:g ? .3 : 1, blur:u*16}); } else { const u = 1 - easeOut((k - .5)*2); for (let g = 0; g < 3; g++) put(bufB, {z:1 + u*(1.2 + g*.3), alpha:g ? .3 : 1, blur:u*16}); } { const f = 1 - Math.abs(k - .5)*2; ctx.fillStyle = `rgba(255,255,255,${f*.6})`; ctx.fillRect(0, 0, W, H); } break;
@@ -101,9 +107,9 @@ function renderAt(t){
   composite(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
   vignette(ctx, .35); grain(ctx, t, .045);
-  if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
+  if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const co = {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}; (co.mode === 'ricks' ? RICKS.drawCaptionsRicks : drawCaptions)(ctx, t, CAPS, co); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
-  const f = Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
+  const f = CFG.noFade ? 0 : Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
   if (f > 0){ ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
 }
 
@@ -114,6 +120,7 @@ function sfxEvents(){
   SHOTS.forEach((s, i) => {
     if (i > 0) add(s.s - (TRANS[s.in || 'cut'] ? .12 : 0), (s.in && s.in !== 'cut') ? (s.in === 'flash' ? 'hit' : 'whoosh') : 'tick', s.in && s.in !== 'cut' ? 1 : .5);
     const T = s.s, n = s.tpl_name;
+    (s.sfx || []).forEach(q => add(T + q[0], q[1], q[2] ?? 1));
     (s.hits || []).forEach(h => add(T + h, 'hit'));
     if (n === 'react') add(T, 'boom');
     if (n === 'title') (s.lines || []).forEach((_, j) => add(T + (s.at ?? .05) + j*(s.stagger ?? .4), j === s.lines.length - 1 ? 'boom' : 'hit'));
@@ -156,6 +163,7 @@ sc.onload = () => {
   const imgP = imgs.map(src => new Promise(r => { const im = FX.IMG(src); if (im.complete) r(); else { im.onload = r; im.onerror = r; } }));
   Promise.all([loadEnv, ...imgP, document.fonts.load('900 40px "Inter Display"'), document.fonts.load('40px Anton')]).then(() => {
     layout();
+    window.warmUp = () => { for (const sh of SHOTS) renderAt(sh.s + sh.d*.5); };   // creates every sprite/texture once, so the first frame a worker renders is clean
     window.renderAt = renderAt; window.TOTAL = TOTAL; window.FPS = FPS; window.SFX_EVENTS = sfxEvents(); window.CFG = CFG;
     window.ready = true;
     if (!params.has('render')) startPreview();

@@ -144,6 +144,15 @@ function mauHead(c, p = {}){
   c.save(); hairPath(c); c.clip(); c.strokeStyle = M.hairL; c.lineWidth = 8; c.beginPath(); c.moveTo(-50, -86); c.quadraticCurveTo(10, -112, 70, -108); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(60, -118); c.quadraticCurveTo(92, -116, 112, -98); c.stroke(); c.restore();
   c.restore();
 
+  // explorer cap (p.cap = true | colour)
+  if (p.cap){ c.save(); c.lineJoin = 'round'; const cc = typeof p.cap === 'string' ? p.cap : '#E8412D';
+    c.fillStyle = cc; c.strokeStyle = OL; c.lineWidth = 7; c.beginPath(); c.moveTo(-108, -26); c.bezierCurveTo(-130, -140, -44, -176, 8, -174); c.bezierCurveTo(74, -176, 134, -136, 112, -26); c.quadraticCurveTo(2, -62, -108, -26); c.closePath(); c.fill(); c.stroke();
+    c.save(); c.clip(); c.fillStyle = 'rgba(0,0,0,.16)'; c.fillRect(40, -190, 120, 180); c.strokeStyle = 'rgba(255,255,255,.32)'; c.lineWidth = 9; c.beginPath(); c.moveTo(-70, -126); c.quadraticCurveTo(-10, -156, 50, -150); c.stroke(); c.restore();
+    c.beginPath(); c.arc(4, -174, 9, 0, TAU); c.fillStyle = '#fff'; c.fill(); c.stroke();
+    c.fillStyle = '#E8412D' === cc ? '#d0321f' : '#b92c1b'; c.beginPath(); c.moveTo(34, -52); c.bezierCurveTo(100, -78, 168, -66, 196, -22); c.bezierCurveTo(150, -2, 90, -22, 44, -30); c.closePath(); c.fillStyle = '#C23121'; c.fill(); c.stroke();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(-6, -96, 24, 0, TAU); c.fill(); c.lineWidth = 5; c.stroke(); c.fillStyle = OL; c.font = '900 34px "Inter Display", Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', -6, -94);
+    c.restore(); }
+
   // evil shadow over the upper face
   if (E.shadow){ c.save(); circ(c, 0, 0, R - 3); c.clip(); const g = c.createLinearGradient(0, -R, 0, 30); g.addColorStop(0, 'rgba(20,10,40,.85)'); g.addColorStop(.75, 'rgba(20,10,40,.55)'); g.addColorStop(1, 'rgba(20,10,40,0)'); c.fillStyle = g; c.fillRect(-R, -R, 2*R, R + 30); c.restore(); }
 
@@ -253,6 +262,13 @@ function mauHead(c, p = {}){
   if (E.sparkle){ c.fillStyle = '#FFD43B'; c.strokeStyle = OL; c.lineWidth = 3; for (const [x, y, ph] of [[-128, -70, 0], [130, -40, .4], [118, 70, .8], [-120, 60, .2]]){ const s = .6 + .4*Math.abs(Math.sin(t*5 + ph*6)); star(c, x, y, 18*s, 6*s, 4); c.fill(); c.stroke(); } }
   if (E.qmark){ c.font = '900 54px "Inter Display", Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 10; c.strokeStyle = OL; c.fillStyle = '#FFD43B';
     for (const [x, y, r, ph] of [[118, -118, .25, 0], [150, -60, .4, .5], [-120, -126, -.3, .3]]){ c.save(); c.translate(x, y + Math.sin(t*4 + ph*5)*6); c.rotate(r); c.strokeText('?', 0, 0); c.fillText('?', 0, 0); c.restore(); } }
+  if (p.binos === 'eyes'){ c.save(); c.lineJoin = 'round'; c.strokeStyle = OL; c.lineWidth = 8;
+    c.fillStyle = '#2a2f3a'; c.beginPath(); c.roundRect(-34, -34, 68, 30, 12); c.fill(); c.stroke();
+    for (const sx of [-1, 1]){ const x = sx*50; c.fillStyle = '#343b49'; c.beginPath(); c.roundRect(x - 44, -52, 88, 92, 26); c.fill(); c.stroke();
+      c.fillStyle = '#1b1f27'; c.beginPath(); c.arc(x, -6, 33, 0, TAU); c.fill(); c.lineWidth = 6; c.stroke();
+      const gr = c.createRadialGradient(x - 8, -16, 2, x, -6, 28); gr.addColorStop(0, '#d9f1ff'); gr.addColorStop(.5, '#5fb2f0'); gr.addColorStop(1, '#245f9e'); c.fillStyle = gr; c.beginPath(); c.arc(x, -6, 24, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(x - 9, -16, 6, 0, TAU); c.fill(); c.lineWidth = 8; }
+    c.restore(); }
   c.restore();
 }
 
@@ -361,7 +377,7 @@ function mauBust(c, x, y, s, p = {}){
 const ARMS = {
   down:[.16,.04,'fist'], relax:[.22,-.18,'open'], hips:[.75,-1.9,'fist'], point:[2.05,-.15,'point'], pointHi:[2.5,-.1,'point'],
   fwd:[1.62,.1,'open'], up:[2.75,.15,'open'], wave:[2.3,.45,'open'], chin:[.3,-2.5,'chin'], fist:[.4,-.9,'fist'], thumb:[.5,-1.6,'thumb'],
-  shrug:[1.2,-1.0,'open'], cheer:[2.7,.1,'fist'],
+  shrug:[1.2,-1.0,'open'], cheer:[2.7,.1,'fist'], scope:[2.2,1.84,'fist'], carry:[.9,-1.5,'fist'],
 };
 function fArm(a){ return typeof a === 'string' ? ARMS[a] || ARMS.down : a; }
 function mauFull(c, x, y, s, p = {}){
@@ -396,10 +412,14 @@ function mauFull(c, x, y, s, p = {}){
   c.fillStyle = M.pin; circ(c, -30, shY + 76, 15); c.fill(); c.lineWidth = 5; c.stroke();
   c.fillStyle = OL; c.font = '900 20px "Inter Display", Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', -30, shY + 77);
   c.fillStyle = M.pocket; c.beginPath(); c.rect(16, shY + 70, 28, 22); c.fill(); c.stroke();
+  if (p.binos === 'neck'){ c.strokeStyle = '#5a3b20'; c.lineWidth = 8; c.beginPath(); c.moveTo(-26, shY - 4); c.quadraticCurveTo(-34, shY + 90, -8, shY + 138); c.moveTo(26, shY - 4); c.quadraticCurveTo(34, shY + 90, 8, shY + 138); c.stroke();
+    c.strokeStyle = OL; c.lineWidth = 6; for (const sx of [-1, 1]){ c.fillStyle = '#2a2f3a'; c.beginPath(); c.roundRect(sx*22 - 17, shY + 120, 34, 58, 12); c.fill(); c.stroke(); c.fillStyle = '#5fb2f0'; c.beginPath(); c.arc(sx*22, shY + 174, 11, 0, TAU); c.fill(); c.stroke(); }
+    c.fillStyle = '#2a2f3a'; c.beginPath(); c.roundRect(-12, shY + 124, 24, 18, 6); c.fill(); c.stroke(); }
   if (p.book){ c.save(); c.translate(0, shY + 96); c.rotate(p.bookTilt || 0); c.fillStyle = '#7A2E2E'; c.lineWidth = 6; c.beginPath(); c.moveTo(-96, -52); c.lineTo(96, -52); c.lineTo(100, 46); c.lineTo(-100, 46); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#FFFDF5'; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*88, -46); c.quadraticCurveTo(sx*42, -58, 0, -42); c.lineTo(0, 40); c.quadraticCurveTo(sx*42, 30, sx*90, 40); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
   for (const A of [AL, AR]){ limb(c, [[A.sx, A.sy], [A.ex, A.ey]], 26, M.jacket, 12); limb(c, [[A.ex, A.ey], [A.hx, A.hy]], 22, M.jacket, 12); }
   if (p.pointer){ const A = AR, dx = Math.sin(A.ang), dy = Math.cos(A.ang); const Lp = 270; limb(c, [[A.hx - dx*20, A.hy - dy*20], [A.hx + dx*Lp, A.hy + dy*Lp]], 8, M.pointer, 10); ln(c, [[A.hx + dx*(Lp - 26), A.hy + dy*(Lp - 26)], [A.hx + dx*Lp, A.hy + dy*Lp]], 10, OL); }
   for (const A of [AL, AR]){ const g = (p.pointer && A.side > 0) ? 'fist' : A.g; hand(c, A.hx, A.hy, .5, Math.PI - A.ang + (A.side < 0 ? 0 : 0), g, A.side < 0, 8); }
+  if (p.hold) p.hold(c, AR.hx, AR.hy, AR);
   // neck + head
   c.fillStyle = M.skin; c.lineWidth = 6; c.beginPath(); c.rect(-14, shY - 30, 28, 32); c.fill(); c.stroke();
   c.save(); c.translate(p.headX || 0, -455 + (p.headY || 0)); c.rotate(p.tilt || 0); c.scale(.92, .92);

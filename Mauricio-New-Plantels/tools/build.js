@@ -34,6 +34,7 @@ async function openPage(browser) {
 }
 async function renderRange(browser, a, b, file, fps) {
   const page = await openPage(browser);
+  await page.evaluate(() => window.warmUp && window.warmUp());
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(fps), file], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = a; f < b; f++) {
@@ -47,7 +48,7 @@ async function renderRange(browser, a, b, file, fps) {
 
 (async () => {
   const t0 = Date.now();
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   const page = await openPage(browser);
   const info = await page.evaluate(() => ({ total: window.TOTAL, fps: window.FPS, events: window.SFX_EVENTS, voice: CFG.voice || null, title: CFG.title || '' }));
   await page.close();

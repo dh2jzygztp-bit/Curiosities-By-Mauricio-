@@ -44,6 +44,33 @@ A shot looks like this:
 - `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
 
+## 3D "Rick" style (`pond` template) — the style for new story videos
+
+Flat 2D characters inside a real 3D world (pond with reflective rippling water, dock, lush trees; a TV/pet-shop room; a globe), constant camera motion, 1–3-word captions, drawn animals (turtles, frogs, fish, eggs). First used in `../tortuga-estanque/`.
+
+- **Read first:** [`docs/ESTILO-3D-RICK.md`](docs/ESTILO-3D-RICK.md) (parameters, golden rules, pre-render checklist) and `../investigacion/lecciones-aprendidas.md` (why each rule exists).
+- **Start:** copy `videos/_template-3d.js` to `../my-video/video.js`.
+- **Check before every render:** `node tools/review.js ../my-video/video.js out/rev` (contact sheets: start / middle / end of every shot) and `node tools/qa.js ../my-video/video.js 0.2` (must say `QA PASS`).
+- **Built-in safety net:** the hero turtle and the sides of Mauricio/cast never leave the frame (the camera backs off/pans automatically); `fit:false` on a thing turns it off.
+
+### `life` — a 3D biography world (first used for Warren Buffett, `../buffett-3d/`)
+
+Same look and camera language as `pond` (cam keys, `punch`, `shake`, `big`, `tint`, `grade`, `flash`, `tags`, `count`, hero-safe framing, `qa.js`), with nine worlds for telling one person's life. `s.scene` picks one:
+
+| scene | what is there | options |
+|---|---|---|
+| `street` | Omaha street: road, sidewalk, lawns, picket fences, a row of houses, THE modest house at x 0, a white mansion with a gold gate at x −34, street sign, lamps | `time:'day'\|'dawn'\|'sepia'\|'sunset'`, `sign:['OMAHA','NEBRASKA']` |
+| `office` | 1940s stock room with an animated ticker board, or a boardroom with a long table and a city at sunset | `room:'ticker'\|'board'`, `tickerHi`, `ticker`, `tape` |
+| `mill` | brick textile mill at dusk, chimneys with smoke, flickering BERKSHIRE HATHAWAY sign | `smoke` |
+| `vault` | round vault door, coin mountains, cash stacks, falling bills | `rain` (0–1) |
+| `diner` | checkered floor, counter, stools, menu board with the price circled (no logos) | `menu:[[item, price], ...]` |
+| `hill` | snowy slope with pines and a growing $ snowball | `ball:{at, dur, r0, r1, z0, z1, x}` |
+| `globe` | space, the Earth, a round platform | |
+| `gallery` | museum hall, gold-framed portraits of the person at several ages, plaque | |
+| `stage` | dark stage, spotlight, LED screen, 3D bars by age, falling bills | `screen:{lines, seq:[[t, lines]], size}`, `bars:{at, step}`, `rain` |
+
+Things: `{t:'buf', x, z, age, ageTo, ageAt, ageDur, beats, hold, bike, cane, walk, to, toDur, flip, op, opTo, opAt, opDur, hi:true}` is Buffett (from `buffett.js`: `BUF.full`, ages 6 → 96, outfits and hair change with age). Props: `coin bill heart cert paper burger key cal sign spark`. `count:{at, dur, from, to, prefix, suffix, raw}` draws a rolling number.
+
 ## The 15 templates
 
 | template | what it is | main parameters |
@@ -122,6 +149,8 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up), `mauFull` (full body), `mauHead`, `hand`, plus the `EXPR`, `POSES` and `GEST` tables.
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
 - `cast.js`: the story characters (Arkhipov, captain, commissar, sailors) used by `scene`.
+- `buffett.js`: Warren Buffett, full body, at any age (`BUF.full(c, x, feetY, s, {age, expr, armL, armR, hold, bike, cane, walk})`, `BUF.portrait`).
+- `pond.js` + `world.js`: the 3D "Rick" pond template. `life.js`: the 3D biography template (`TPL.life`).
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
-- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
+- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/align.py` + `tools/caps.py`: per-word voice timings and ready-made captions from a known script (no speech recogniser needed). `tools/thumb.js`: thumbnail PNG from a one-shot video script. `tools/stills.js`: still frames and contact sheets.

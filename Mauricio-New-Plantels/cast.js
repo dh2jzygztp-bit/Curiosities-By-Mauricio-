@@ -2,7 +2,7 @@
 // =====================================================================
 //  MAURICIO NEW PLANTELS — guest cast (from the Arkhipov short)
 //  Full-body characters drawn in the same style as Mauricio:
-//  arkhipov, captain, politruk, sailor, sailor2.
+//  arkhipov, captain, politruk, sailor, sailor2, ranger (park ranger).
 //  Mauricio himself is NOT here: CAST.toon(c, 'mauricio', ...) draws the new Mauricio (MAU.mauFull).
 //    CAST.toon(c, who, x, feetY, scale, {expr, talk, armL, armR, flip, blink, tilt, sweat, medal})
 //  Add a new guest by adding an entry to CH (kind 'off' = officer, 'sailor').
@@ -21,7 +21,12 @@ const CH = {
   arkhipov: {kind:'off', skin:'#F2C4A0', hair:'#4A3222', cheek:'#EE9B86', brow:'#2E1F14', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:76, hw:70, legW:30, nose:true},
   captain:  {kind:'off', skin:'#EDB48E', hair:'#222222', cheek:'#E58C78', brow:'#141414', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:82, hw:76, legW:32, nose:true, mustache:true, browW:13},
   politruk: {kind:'off', skin:'#F3CDB0', hair:'#7A5634', cheek:'#EE9B86', brow:'#5A3E24', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:76, hw:72, legW:30, nose:true, glasses:true},
+  ranger:   {kind:'off', skin:'#F0C29C', hair:'#4a3020', cheek:'#EE9B86', brow:'#3a2616', uni:'#5E6B34', uniL:'#76853f', gold:'#E8C547', cap:'#8a6b35', sw:72, hw:68, legW:28, nose:true, mustache:true},
+  kid:      {kind:'off', skin:'#F2C4A0', hair:'#2a1b12', cheek:'#EE9B86', brow:'#2a1b12', uni:'#D94F3D', uniL:'#e8685a', gold:'#F4D35E', cap:'#2F6FD1', sw:60, hw:64, legW:24},
+  kid2:     {kind:'off', skin:'#E2A97E', hair:'#C47A2C', cheek:'#D98870', brow:'#6b3f16', uni:'#F2C230', uniL:'#f7d45a', gold:'#ffffff', cap:'#7d3fc8', sw:60, hw:64, legW:24},
+  rescuer:  {kind:'off', skin:'#EDB48E', hair:'#1C1410', cheek:'#E58C78', brow:'#1C1410', uni:'#C93636', uniL:'#e05252', gold:'#ffffff', cap:'#F5F5F5', sw:72, hw:68, legW:28, nose:true},
   sailor:   {kind:'sailor', skin:'#F0C29C', hair:'#3A2A1C', cheek:'#EE9B86', brow:'#2E1F14', stripes:'#22307A', pants:'#2C3550', sw:66, hw:62, legW:26, nose:true},
+  girl:     {kind:'girl', skin:'#F6CBA8', hair:'#5b3219', hairL:'#7d4a28', cheek:'#F29A8C', brow:'#3d2212', uni:'#FF5D9E', uniL:'#ff86b8', gold:'#ffffff', ribbon:'#E5222A', shoes:'#E5222A', sock:'#FFFFFF', sw:56, hw:108, legW:21, armW:20},
   sailor2:  {kind:'sailor', skin:'#E2A97E', hair:'#1C1410', cheek:'#D98870', brow:'#1C1410', stripes:'#22307A', pants:'#2C3550', sw:70, hw:66, legW:26, nose:true},
 };
 
@@ -29,6 +34,7 @@ const CH = {
 const ARMS = {
   down:[.16,.04], relax:[.22,-.18], hips:[.75,-1.9], book:[.32,-2.05], point:[2.05,-.15], pointHi:[2.5,-.1],
   fwd:[1.62,.1], wipe:[2.8,1.5], fist:[.4,-.9], up:[2.75,.15], wave:[2.3,.45], chin:[.3,-2.5],
+  cock:[2.2,1.0], throw:[1.75,.05], cradle:[.55,-2.1], hold:[1.0,-1.3],
 };
 const armOf = a => (typeof a === 'string' ? ARMS[a] : a) || ARMS.down;
 function mixArm(a, b, k){ a = armOf(a); b = armOf(b); return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k]; }
@@ -68,14 +74,15 @@ function toon(c, sp, x, y, s, p = {}){
   c.lineJoin = 'round'; c.lineCap = 'round';
   const off = S.kind !== 'mau';
   const sw = S.sw, hw = S.hw;
-  const shY = -345, hemY = off ? -160 : -170;
+  const shY = -345, hemY = S.kind === 'girl' ? -150 : (off ? -160 : -170);
   // shadow
   if (!p.noShadow){ c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(0, 0, 90, 14, 0, 0, Math.PI*2); c.fill(); }
   // legs
-  const legCol = S.kind === 'mau' ? S.pants : (S.kind === 'sailor' ? S.pants : S.uni);
+  const legCol = S.kind === 'mau' ? S.pants : (S.kind === 'sailor' ? S.pants : (S.kind === 'girl' ? S.skin : S.uni));
   const step = p.walk ? Math.sin(p.walk) * 14 : 0;
   limb(c, [[-24, hemY+6], [-28+step, -14]], S.legW, legCol);
   limb(c, [[24, hemY+6], [28-step, -14]], S.legW, legCol);
+  if (S.kind === 'girl'){ limb(c, [[-28+step*.5, -62], [-28+step, -18]], S.legW, S.sock); limb(c, [[28-step*.5, -62], [28-step, -18]], S.legW, S.sock); }
   for (const sx of [-1, 1]){
     c.fillStyle = S.shoes || '#141414'; c.strokeStyle = OUTLINE; c.lineWidth = 5;
     c.beginPath(); c.ellipse(sx*(34)+(sx<0?step:-step), -8, 32, 13, 0, 0, Math.PI*2); c.fill(); c.stroke();
@@ -91,8 +98,8 @@ function toon(c, sp, x, y, s, p = {}){
   };
   const AL = arm(-1), AR = arm(1);
   const sleeve = S.kind === 'mau' ? S.jacket : (S.kind === 'sailor' ? '#F4F4F4' : S.uni);
-  const fore = S.kind === 'mau' ? S.skin : (S.kind === 'sailor' ? S.skin : S.uni);
-  const armW = off ? 30 : 16;
+  const fore = S.kind === 'mau' ? S.skin : (S.kind === 'sailor' || S.kind === 'girl' ? S.skin : S.uni);
+  const armW = S.armW || (off ? 30 : 16);
   const drawArm = A => { limb(c, [[A.sx, A.sy], [A.ex, A.ey]], armW+ (off?0:6), sleeve); limb(c, [[A.ex, A.ey], [A.hx, A.hy]], armW, fore);
    };
   // torso
@@ -112,6 +119,13 @@ function toon(c, sp, x, y, s, p = {}){
     c.fillStyle = '#CFE86A'; c.lineWidth = 4; c.beginPath(); c.rect(14, shY+70, 26, 20); c.fill(); c.stroke();
     c.fillStyle = S.pin; c.beginPath(); c.arc(-26, shY+70, 13, 0, Math.PI*2); c.fill(); c.stroke();
     c.fillStyle = OUTLINE; c.font = 'bold 18px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', -26, shY+71);
+  } else if (S.kind === 'girl'){
+    c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(-30, shY); c.quadraticCurveTo(0, shY+58, 30, shY); c.quadraticCurveTo(0, shY+14, -30, shY); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = S.ribbon; c.beginPath(); c.moveTo(0, shY+36); c.lineTo(-24, shY+22); c.lineTo(-24, shY+52); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(0, shY+36); c.lineTo(24, shY+22); c.lineTo(24, shY+52); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#FFE16A'; c.beginPath(); c.arc(0, shY+36, 7, 0, Math.PI*2); c.fill(); c.lineWidth = 3; c.stroke();
+    c.save(); c.beginPath(); c.moveTo(-sw+14, shY); c.quadraticCurveTo(-sw, shY, -sw, shY+20); c.lineTo(-hw, hemY); c.lineTo(hw, hemY); c.lineTo(sw, shY+20); c.quadraticCurveTo(sw, shY, sw-14, shY); c.closePath(); c.clip();
+    c.fillStyle = S.uniL; c.globalAlpha = .65; for (let i = 0; i < 7; i++){ c.beginPath(); c.arc(-80 + i*27, hemY - 18 - (i%2)*26, 7, 0, Math.PI*2); c.fill(); } c.globalAlpha = 1; c.restore();
+    c.strokeStyle = '#ffffff'; c.lineWidth = 8; c.beginPath(); c.moveTo(-hw+4, hemY-6); c.lineTo(hw-4, hemY-6); c.stroke(); c.strokeStyle = OUTLINE;
   } else if (S.kind === 'off'){
     c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(-24, shY); c.lineTo(0, shY+56); c.lineTo(24, shY); c.closePath(); c.fill(); c.stroke();
     c.fillStyle = '#111'; c.beginPath(); c.moveTo(-6, shY+8); c.lineTo(6, shY+8); c.lineTo(4, shY+50); c.lineTo(0, shY+56); c.lineTo(-4, shY+50); c.closePath(); c.fill();
@@ -142,6 +156,7 @@ function toon(c, sp, x, y, s, p = {}){
     ln(c, [[A.hx + A.dir[0]*(L-26), A.hy + A.dir[1]*(L-26)], [tx, ty]], 9, OUTLINE);
   }
   for (const A of [AL, AR]){ c.fillStyle = S.kind === 'mau' ? '#FFFFFF' : S.skin; c.lineWidth = 5; c.strokeStyle = OUTLINE; c.beginPath(); c.arc(A.hx, A.hy, off ? 17 : 15, 0, Math.PI*2); c.fill(); c.stroke(); }
+  if (p.hold) p.hold(c, AR.hx, AR.hy, AR);
   // neck
   c.fillStyle = S.skin; c.lineWidth = 5; c.beginPath(); c.rect(-13, shY-28, 26, 30); c.fill(); c.stroke();
   // head
@@ -154,6 +169,7 @@ function toon(c, sp, x, y, s, p = {}){
 function head(c, S, E, p){
   const off = S.kind !== 'mau';
   c.strokeStyle = OUTLINE; c.lineWidth = 5;
+  if (S.kind === 'girl'){ for (const sx of [-1, 1]){ c.save(); c.translate(sx*104, 40); c.rotate(sx*-.28); c.fillStyle = S.hair; c.beginPath(); c.ellipse(0, 36, 36, 86, 0, 0, Math.PI*2); c.fill(); c.stroke(); c.strokeStyle = S.hairL; c.lineWidth = 6; c.beginPath(); c.moveTo(-8, -10); c.quadraticCurveTo(-14, 40, -6, 90); c.stroke(); c.restore(); c.strokeStyle = OUTLINE; c.lineWidth = 5; } }
   if (off){ for (const sx of [-1, 1]){ c.fillStyle = S.skin; c.beginPath(); c.ellipse(sx*86, 6, 15, 20, 0, 0, Math.PI*2); c.fill(); c.stroke(); } }
   c.fillStyle = S.skin; c.beginPath();
   if (off) c.ellipse(0, 0, 84, 92, 0, 0, Math.PI*2); else c.arc(0, 0, 90, 0, Math.PI*2);
@@ -171,6 +187,10 @@ function head(c, S, E, p){
     c.closePath(); c.fill(); c.stroke();
     c.strokeStyle = S.hairL; c.lineWidth = 7; c.beginPath(); c.moveTo(-40, -92); c.quadraticCurveTo(10, -110, 60, -110); c.stroke();
     c.strokeStyle = OUTLINE;
+  } else if (S.kind === 'girl'){
+    c.fillStyle = S.hair; c.beginPath(); c.moveTo(-90, -4); c.bezierCurveTo(-112, -108, -34, -128, 2, -124); c.bezierCurveTo(46, -128, 114, -100, 90, -4); c.bezierCurveTo(86, -40, 52, -66, 20, -50); c.bezierCurveTo(8, -74, -56, -66, -90, -4); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = S.hairL; c.lineWidth = 7; c.beginPath(); c.moveTo(-50, -104); c.quadraticCurveTo(0, -122, 52, -112); c.stroke(); c.strokeStyle = OUTLINE;
+    for (const sx of [-1, 1]){ c.save(); c.translate(sx*92, -52); c.rotate(sx*.5); c.fillStyle = S.ribbon; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(-24, -20); c.lineTo(-24, 20); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(24, -20); c.lineTo(24, 20); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   } else if (S.kind === 'sailor'){
     c.fillStyle = S.hair; c.beginPath(); c.moveTo(-84, -10); c.bezierCurveTo(-86, -80, 86, -80, 84, -10); c.bezierCurveTo(60, -50, -60, -50, -84, -10); c.closePath(); c.fill(); c.stroke();
     // pilotka cap
