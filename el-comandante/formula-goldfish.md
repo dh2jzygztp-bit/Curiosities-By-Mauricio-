@@ -233,3 +233,41 @@ Ya tenemos dos éxitos (*Goldfish* y *Blue Eyes*) y la regla del 80% (sección 0
 2. **Los próximos 3 videos** siguen la fórmula completa (sección 3), con temas de la tabla 3.2.
 3. **Ya hay una pista:** *Hummingbird* tenía la forma completa sin un tema del espectador y se quedó en 1.2K (57% visto), mientras que *Blue Eyes*, con tema del espectador, llegó a 6.6K (83% visto). Es una señal fuerte de que el tema es la clave.
 4. **Uno de control:** un tema histórico lejano con todo lo demás igual (duración, ritmo, bucle). Si se queda en ~1K y los otros suben, el tema es la clave.
+
+---
+
+## 6. Caso *Tortuga en el estanque* (8 de diciembre de 2026): primer video hecho con la fórmula y la regla del 80%
+
+La v1 salió con 2 vistas y se borró. La v2 se rehízo con el guion de la fórmula (carpeta `../tortuga-estanque/`). **Todavía no tiene datos de YouTube: pegar aquí el % medio visto y el CTR a las 24 h.**
+
+### 6.1 Goldfish contra Tortuga v2 (medido con ffmpeg)
+
+| | *Goldfish* | *Tortuga v2* |
+|---|---|---|
+| Duración | 54.4 s | 53.2 s |
+| Palabras y ritmo | 165, 3.07 por seg | ~169, ~3.2 por seg |
+| Cortes | 16 (0.29 por seg) | 19 (0.36 por seg) |
+| Primer corte | después de 3 s | 3.8 s |
+| "Wrong." | ~5.4 s | ~5 s |
+| Revelación | 14.6 s | 11–14 s |
+| Giro final | 42.6 s | ~40 s |
+| Bucle (similitud primer y último plano) | 0.49 | 0.66 |
+| Tema | un pez que casi todos tuvieron | una tortuga (menos común) |
+| % medio visto | **82.1%** | por medir |
+
+### 6.2 Dónde Goldfish gana (aprendizajes para los próximos videos)
+1. **La revelación se entiende sin audio.** Goldfish pone un rótulo gigante "FOOTBALL SIZE!", el pez enorme y un balón de fútbol al lado con un "=", y Mauricio con la boca abierta. En la tortuga, el plato es un óvalo diminuto y la tortuga se ve del mismo tamaño que antes. **Regla: la comparación de tamaño tiene que verse (objeto real, grande, al lado), no solo decirse.**
+2. **El personaje llena la pantalla desde el fotograma 0** (la niña ocupa ~60% del alto; el fondo no compite).
+3. **El "Wrong." es un sello rojo** estampado sobre una escena en blanco y negro. Más gráfico que oscurecer la pantalla.
+4. **El tema.** El pez dorado lo tuvo casi todo el mundo; ventaja que no se arregla editando.
+
+### 6.3 Qué se hizo bien en la tortuga
+Estanque invadido de tortugas, Mauricio en primera persona (con binoculares), "Wrong." con oscurecimiento y pausa, zoom de seguimiento al inicio con splash, bucle fuerte (0.66), miniatura con el estanque lleno y la tortuga enojada con resplandor.
+
+### 6.4 Lo que se aprendió al producirlo
+- Un video sin voz todavía se puede revisar con los fotogramas, pero la sincronía de subtítulos y voz se comprueba con audífonos.
+- Para la miniatura hay que usar **fotogramas y personajes reales del video**, no dibujos aparte (la primera versión con tortugas dibujadas no combinaba y se descartó).
+- Panel "antes" pequeño en la miniatura = ilegible en el feed: acercar el recorte y hacerlo grande.
+
+### 6.5 Pendiente de medir
+% medio visto, CTR, vistas a las 48 h y "Stayed to watch" de la tortuga. Si pasa del 80% visto con un tema menos universal, la estructura sola funciona; si se queda por debajo del 70%, el tema pesa más de lo que creemos.
