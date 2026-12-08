@@ -67,7 +67,44 @@ def alarm(length=2.0):
     return filt(s, hi=3000) * np.minimum(1, t / 0.05) * np.minimum(1, (length - t) / 0.2) * 0.22
 def rumble(length=2.0):
     t = T(length); return norm(filt(noise(length), hi=120)) * np.sin(np.pi * t / length) * 0.7
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+def stomp():
+    """a few heavy feet on wooden boards / cobbles"""
+    out = np.zeros(int(0.7 * SR))
+    for k, (dt, g) in enumerate([(0, 1), (0.17, .8), (0.33, .9), (0.5, .7)]):
+        t = T(0.18); f = 55 + 70 * np.exp(-t / 0.025)
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.002, 0.06) + 0.3 * filt(noise(0.18), lo=200, hi=1800) * env(len(t), 0.001, 0.02)
+        i = int(dt * SR); out[i:i + len(s)] += s * g
+    return norm(out) * 0.7
+def thud():
+    t = T(0.5); f = 45 + 60 * np.exp(-t / 0.04)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.003, 0.12)
+    dust = filt(noise(0.5), lo=300, hi=2500) * env(len(t), 0.004, 0.08)
+    return norm(body + 0.35 * dust) * 0.7
+def riser(length=0.9):
+    """rising filtered noise (tension under a counter)"""
+    t = T(length); n = noise(length); out = np.zeros_like(n); hop = 512
+    for i in range(0, len(n), hop):
+        seg = n[i:i + hop * 2]
+        if len(seg) < 64: break
+        fc = 400 + 3000 * (i / len(n)) ** 1.6
+        out[i:i + len(seg)] += filt(seg, lo=fc * 0.6, hi=fc * 1.4, order=2) * np.hanning(len(seg))
+    e = np.clip(t / length, 0, 1) ** 1.5 * np.minimum(1, (length - t) / 0.06)
+    return norm(out * e) * 0.4
+def crowd(length=2.0):
+    """murmur of a crowd: band-passed noise with a slow, irregular swell"""
+    t = T(length); n = filt(noise(length), lo=250, hi=1600, order=2)
+    m = 0.6 + 0.4 * np.sin(2 * np.pi * 3.1 * t) * np.sin(2 * np.pi * 0.7 * t + 1)
+    e = np.minimum(1, t / 0.35) * np.minimum(1, (length - t) / 0.5)
+    return norm(n * m * e) * 0.35
+SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble,
+       'stomp': stomp, 'thud': thud, 'riser': riser, 'crowd': crowd}
+
+
+def declick(x, ms=6):
+    """short fade-out on the tail so no effect ends on a step (no clicks)"""
+    n = min(len(x), int(ms / 1000 * SR))
+    if n > 1: x = x.copy(); x[-n:] *= np.linspace(1, 0, n)
+    return x
 
 
 def decode(path, start=0.0, length=None):
@@ -99,6 +136,7 @@ def main():
     ap.add_argument('--events', required=True); ap.add_argument('--total', type=float, required=True)
     ap.add_argument('--out', required=True); ap.add_argument('--voice')
     ap.add_argument('--sfx-vol', type=float, default=0.5)
+    ap.add_argument('--duck', type=float, default=0.35, help='how much the effects dip while the voice speaks (0..1)')
     ap.add_argument('--music'); ap.add_argument('--music-start', type=float, default=0.0)
     ap.add_argument('--music-vol', type=float, default=0.22); ap.add_argument('--out-music')
     a = ap.parse_args()
@@ -110,12 +148,15 @@ def main():
     cache = {}
     for t, kind, gain in json.load(open(a.events)):
         if kind not in SFX: continue
-        if kind not in cache: cache[kind] = SFX[kind]()
+        if kind not in cache: cache[kind] = declick(SFX[kind]())
         s = cache[kind]; i = int(t * SR); j = min(N, i + len(s))
         if i < N: sfx[i:j] += s[:j - i] * gain
     # SFX sit a little lower when someone is talking
     duck_v = np.clip(follower(voice) / 0.05, 0, 1) if a.voice else np.zeros(N)
-    clean = voice + sfx * a.sfx_vol * (1 - 0.35 * duck_v)
+    clean = voice + sfx * a.sfx_vol * (1 - a.duck * duck_v)
+    edge = np.ones(N); nf = min(N, int(0.004 * SR)); ne = min(N, int(0.03 * SR))
+    edge[:nf] = np.linspace(0, 1, nf); edge[N - ne:] = np.linspace(1, 0, ne)   # no click at the very start / end
+    clean = clean * edge
     write(a.out, clean * 0.9 / max(1.0, np.max(np.abs(clean))))
     if a.music:
         m = decode(a.music, a.music_start, a.total); mus = np.zeros(N); mus[:min(N, len(m))] = m[:N]

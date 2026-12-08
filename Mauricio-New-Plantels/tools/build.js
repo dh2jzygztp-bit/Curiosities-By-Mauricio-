@@ -49,7 +49,7 @@ async function renderRange(browser, a, b, file, fps) {
   const t0 = Date.now();
   const browser = await chromium.launch();
   const page = await openPage(browser);
-  const info = await page.evaluate(() => ({ total: window.TOTAL, fps: window.FPS, events: window.SFX_EVENTS, voice: CFG.voice || null, title: CFG.title || '' }));
+  const info = await page.evaluate(() => ({ total: window.TOTAL, fps: window.FPS, events: window.SFX_EVENTS, voice: CFG.voice || null, title: CFG.title || '', sfxVol: CFG.sfxVol ?? null, sfxDuck: CFG.sfxDuck ?? null }));
   await page.close();
   const frames = Math.round(info.total * info.fps);
   console.log(`${name}: "${info.title}" ${info.total.toFixed(2)} s, ${frames} frames, ${WORKERS} workers`);
@@ -70,6 +70,8 @@ async function renderRange(browser, a, b, file, fps) {
   const mix = path.join(OUT, `${name}_mix.wav`), mixM = path.join(OUT, `${name}_mix_music.wav`);
   const py = ['tools/mix.py', '--events', evFile, '--total', String(info.total), '--out', mix];
   if (info.voice) py.push('--voice', path.join(ROOT, info.voice));
+  if (info.sfxVol != null) py.push('--sfx-vol', String(info.sfxVol));   // video script: sfxVol (default 0.5)
+  if (info.sfxDuck != null) py.push('--duck', String(info.sfxDuck));   // video script: sfxDuck, how much SFX dip under the voice (default 0.35)
   const music = opt('music');
   if (music) py.push('--music', path.resolve(music), '--music-start', opt('music-start', '0'), '--music-vol', opt('music-vol', '0.22'), '--out-music', mixM);
   execFileSync('python3', py, { cwd: ROOT, stdio: 'inherit' });

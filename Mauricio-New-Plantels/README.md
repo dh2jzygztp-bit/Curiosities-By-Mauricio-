@@ -42,7 +42,7 @@ A shot looks like this:
 - `say`: the caption. Words pop in one by one, and `*stars*` make a word red. Write `1962|nineteensixtytwo` to show "1962" but time it like the spoken words.
 - `capY:560`: move the captions of this shot up or down (the default is 1230, mid-screen), so they don't cover a face.
 - `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
-- `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
+- `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles). The story sets `street`, `hall` and `road` are in `sets.js` (see *Story sets* below).
 
 ## The 15 templates
 
@@ -61,7 +61,7 @@ A shot looks like this:
 | `versus` | top vs bottom with a VS burst | `a:{label, icon, color, img}`, `b:{…}` |
 | `year` | a big number rolls up (year, count, death toll) | `from`, `to`, `label`, `icon`, `prefix`, `suffix`, `plain` |
 | `frame` | a framed painting/photo on a wall, Mauricio reacts | `img` (your picture), `icon`, `label` |
-| `outro` | question to the audience with answer buttons | `question`, `options:[['YES','#2FB344'],['NO','#E03131']]`, `cta` |
+| `outro` | question to the audience with answer buttons | `question`, `options:[['YES','#2FB344'],['NO','#E03131']]`, `cta`; timing/placement: `qAt` `qY` `optAt` `optGap` `optY` `ctaAt` `ctaY` `ctaSize` |
 | `scene` | a story stage: other characters, moving props, name banner, stamp, with Mauricio narrating from a corner badge | `cast`, `props`, `name`, `word`, `stamp`, `tint`, `narrator:false` |
 
 Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX`. Sticker icons in `talk` take `iconScale`.
@@ -69,6 +69,8 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 ## Story scenes (`scene` + cast)
 
 `scene` is for showing the story itself rather than Mauricio explaining it. The other characters come from `cast.js`: `arkhipov`, `captain`, `politruk` (commissar), `sailor`, `sailor2`, and `mauricio` (the new full-body Mauricio).
+
+Medieval / early-modern townsfolk (all with hair or hats, period clothes): `troffea` (a dancing woman, braid and coif), `townsman`, `townswoman`, `baker`, `drummer`, `fifer`, `trumpeter` (they play with `play:true`), `mayor` (robe, fur, gold chain), `councilor`, `councilor2`, `doctor` (glasses, scholar's cap). `CAST.folkRandom(seed)` makes a new random townsperson; crowds use it.
 
 ```js
 {tpl:'scene', dur:3, bg:{type:'sub', alarm:true}, name:'THE CAPTAIN', capY:1480,
@@ -80,18 +82,43 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
   - `shout` (bigger mouth), `look:[x,y]` (eye direction), `sweat`, `shake`, `tilt`, `flip`, `dim`
   - `at` (pop in at this time), `to:[x,y]` with `moveAt`/`moveDur` to walk
   - `label:'ARKHIPOV'` (name tag), `badge:{icon:'check', at:1.2}` (an icon pops above the head)
-  - Cast expressions: neutral happy talk wow think blown nope haha uhoh ohno trust huh determined angry sad relief no calm. Arms: down relax hips book point pointHi fwd wipe fist up wave chin.
+  - `dance:'wild'|'jig'|'twirl'|'sway'|'flail'|'stomp'|'tired'` (a looping dance; `ph` phase, `sp` speed, `amp`, `danceAt`/`danceEnd`, `keepArms`). Mauricio dances too.
+  - `walk:1.6` (steps per second), `fall:[at, dur]` + `fallDir:1|-1` + `stars` (collapses, with a thud), `redShoes`, `hold:'torch'|'bowl'|'book'|'stick'` (`holdL` for the other hand), `play` / `playEnd` (musicians), `depth` (parallax layer), `popSfx:false`
+  - Cast expressions: neutral happy talk wow think blown nope haha uhoh ohno trust huh determined angry sad relief no calm manic dizzy tired scared shock smug scheme play joy. Arms: down relax hips book point pointHi fwd wipe fist up wave chin.
 - **props:** an `icon` or `text` at `x, y`, with:
   - `s` (size), `at` (pops in), `to:[x,y]` + `moveAt` + `moveDur` + `ease:'in'` (falls/slides), `bob`, `wobble`, `rot`, `flip`
-  - `glow:'rgba(…)'`, `circle`, `back:true` (behind the cast), `opt` (icon options), `sfx:'whoosh'` (sound when it pops in at `at`; the default is a pop)
-- **on top:** `name` (banner: `nameAt`, `nameY`, `nameSize`), `word` (`wordAt`, `wordY`), `stamp` (`stampAt`, `stampX`, `stampY`, `stampSize`), and `tint:'rgba(0,0,0,.3)'`.
+  - `glow:'rgba(…)'`, `circle`, `back:true` (behind the cast), `opt` (icon options), `sfx:'whoosh'` (sound when it pops in at `at`; the default is a pop, `sfx:false` is silent)
+  - `nope:true` + `nopeAt` (a red "no" slash lands on it), `sparkle:true`, `depth`, `is` (icon size inside the circle). A prop with only `sparkle` draws just sparkles.
+- **crowd:** `crowd:{seed, rows:[{y, s, n, x:[x0, x1]}], dance:true|false|'tired', at:[t0, t1] (they pop in one by one), styles, exprs, expr, look, skip:[[x, y, r]] (keep a spot clear), redShoes, sweat}`. Every member has their own clothes, dance and phase.
+- **walkers:** `walkers:{n, seed, path (default FX.ROAD_PATH), u0, gap, speed, dancers}`: a procession walking along a path.
+- **counter:** `counter:{from, to, at, dur, label, x, y, size, plain, kicks}`: a number that rolls up (with a riser sound; `sfx:false` for none).
+- **camera:** `cam:[[t, fx, fy, zoom, rot, ease], ...]` keyframes (ease `io` `out` `in` `back` `lin`), `pan:[dx, dy]`, `push`, `sway`, `shake`, `hits` (with `hitZoom`, `hitShake`). Story sets have parallax: far layers move less than near ones.
+- **on top:** `name` (banner: `nameAt`, `nameY`, `nameSize`), `word` (`wordAt`, `wordY`, `wordSize`), `stamp` (`stampAt`, `stampX`, `stampY`, `stampSize`, `stampRot`), `tint:'rgba(0,0,0,.3)'`, `vignette`, `flashAt`.
 - **narrator:** Mauricio's corner badge is on by default. `narr:'happy'` changes his expression, `narrX`/`narrY` move him, and `narrator:false` hides him.
 
 **Expressions (`expr`):** neutral talk happy laugh wow shock scream cry sad angry rage smug evil think suspicious nervous oops deadpan dead dizzy starstruck love wink confused disgust determined calm
 
 **Bust poses (`pose`):** idle chin point pointUp pointOut pointLeft pointCam wave shrug facepalm cheeks stop thumbs peace fists present presentLeft mouth temple hold claws scheme
 
-**Icons (`icon`):** skull crown clock bomb bulb money fire globe book question warning check cross flag trophy ship emu soldier sub torpedo nuke mushroom thermometer (`iconOpt:{level:.9}`) calendar (`iconOpt:{month:'OCT', day:27}`) ear radio (`{dead:true}`). Your own pictures go in through `img`.
+**Icons (`icon`):** skull crown clock bomb bulb money fire globe book question warning check cross flag trophy ship emu soldier sub torpedo nuke mushroom thermometer (`iconOpt:{level:.9}`) calendar (`iconOpt:{month:'OCT', day:27}`) ear radio (`{dead:true}`), and from `sets.js`: note drum party bread (`{mold:true}`) shoe (`{color}`) brain (`{storm:true}`) scroll (`{text:'MORE\nDANCING!'}`) chapel shield candle storm. Your own pictures go in through `img`.
+
+## Story sets (`sets.js`)
+
+Full, layered cartoon backgrounds for `scene` (and any template's `bg`). No blur: depth comes from parallax, so when the camera moves, far layers move less.
+
+- `street`: a medieval town street (Strasbourg): half-timbered houses with people in the windows, the cathedral spire, cobbles, a pennant garland in front.
+  `light:'day'|'dusk'|'night'|'grey'`, `seed` (which houses), `onlookers:0..1`, `spire` (x, `null` = none), `garland:false`, `empty:true` (empty shop goods),
+  `props:[['stall', x, {goods:'bread'|'veg'|'cloth'|'empty'}], ['barrels', x], ['barrel', x], ['crates', x], ['well', x], ['cart', x], ['banner', x]]`,
+  `stage:{x, y, w, at}` (a wooden stage that slams up at `at`), `fg:[['barrel', x], ['crates', x], ['torch', x]]` (in front of everyone).
+- `hall`: a guild/council hall: gothic windows, banners, chandelier, tiled floor, and the council table in front (`tableY`, `cloth`, `items`; `front:false` hides it).
+- `road`: the countryside: mountains, the city far away, a winding road up to a chapel on a hill (`glow:true`). `FX.ROAD_PATH` is the road, for `walkers`.
+
+## Video options
+
+Besides `shots`: `voice`, `env`, `total` (exact length), `captions`, and
+- `crisp:true` (transitions without blur), `fadeIn` / `fadeOut` (seconds, default .25 / .35; 0 = none),
+- `cutSfx` (sound on plain cuts, default `'tick'`; `false` = silent), `sfxVol` (default .5), `sfxDuck` (how much effects dip under the voice, default .35).
+- Per shot: `sfx:[[time, 'stomp', gain], ...]` for extra sounds, `sfxIn` (gain of the transition sound). Sounds: whoosh pop tick hit boom stamp ding alarm rumble stomp thud riser crowd.
 
 ## Voiceover
 
@@ -100,6 +127,14 @@ python3 tools/voice.py ../my-new-video/voice.mp3 ../my-new-video/voice_env.js
 ```
 
 This makes Mauricio's mouth follow the real voice, and prints the phrase timings as a `captions:` list you can paste in and fill with the words. Then add `voice:'voice.mp3'` and `env:'voice_env.js'` to the script, and make the shot durations add up to the voice length (or set `total:` to the exact length).
+
+For cuts and hits exactly on the words, get the time of every word:
+
+```bash
+python3 tools/align.py ../my-new-video/voice.mp3 ../my-new-video/narration.txt
+```
+
+(needs `pip install pocketsphinx`). A caption line can then carry those times as a 4th element, `[start, end, 'text', [start of each word]]`, and each word pops in when it is said. `../dancing-plague/video.js` is built this way.
 
 ## Music
 
@@ -121,7 +156,8 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up), `mauFull` (full body), `mauHead`, `hand`, plus the `EXPR`, `POSES` and `GEST` tables.
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
-- `cast.js`: the story characters (Arkhipov, captain, commissar, sailors) used by `scene`.
+- `cast.js`: the story characters (Arkhipov, captain, commissar, sailors, the medieval townsfolk) and their dances, used by `scene`.
+- `sets.js`: the story sets (`street`, `hall`, `road`) and their icons.
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
-- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
+- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/align.py`: word timings. `tools/stills.js`: still frames and contact sheets.

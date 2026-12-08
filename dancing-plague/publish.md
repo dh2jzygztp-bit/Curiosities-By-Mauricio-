@@ -16,4 +16,4 @@ In July 1518 a woman began dancing in Strasbourg and couldn't stop. Within a mon
 #history #dancingplague #shorts #animation #historyfacts
 
 ## Facts to keep careful
-Strasbourg, July 1518, the woman is usually named Frau Troffea. Numbers (30 in a week, ~400 in a month) come from later chronicles; deaths are reported but disputed. The script says "say the records" for that reason.
+Strasbourg, July 1518, the woman is usually named Frau Troffea. Numbers (30 in a week, ~400 in a month) come from later chronicles; deaths are reported but disputed, so the video only says "some never got up" and shows it gently (empty shoes, a candle). The council really did hire musicians and build a stage, then banned music and sent the dancers to the shrine of St. Vitus at Saverne, where they were given red shoes. Causes are still debated (ergot in mouldy bread, stress and famine, mass psychogenic illness).

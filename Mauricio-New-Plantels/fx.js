@@ -143,6 +143,9 @@ const BG = {
 const _imgs = {};
 function IMG(src){ if (!src) return null; if (!_imgs[src]){ const i = new Image(); i.src = src; _imgs[src] = i; } return _imgs[src]; }
 function bg(c, t, o){ const spec = typeof o === 'string' ? {type:o} : (o || {}); (BG[spec.type] || BG.sunburst)(c, t, spec); }
+// optional foreground layer of a background (drawn over the characters, e.g. garlands, a table): BGF[type](c, t, o)
+const BGF = {};
+function bgFront(c, t, o){ const spec = typeof o === 'string' ? {type:o} : (o || {}); if (BGF[spec.type] && spec.front !== false) BGF[spec.type](c, t, spec); }
 
 // ---------------------------------------------------------------- overlays
 function speedLines(c, t, cx, cy, o = {}){
@@ -231,6 +234,8 @@ function grain(c, t, a = .05){ c.save(); c.globalAlpha = a; c.globalCompositeOpe
 
 // ---------------------------------------------------------------- icons
 // icon(c, name, x, y, s, t, o) — simple outlined props for bubbles, versus cards, charts...
+// More icons can be registered in FX.ICONS[name] = (c, t, o, F) => {...} (drawn at the origin, ~200 px wide).
+const ICONS = {};
 function icon(c, name, x, y, s = 1, t = 0, o = {}){
   c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = OL; c.lineWidth = 9;
   const F = (col) => { c.fillStyle = col; c.fill(); c.stroke(); };
@@ -278,7 +283,7 @@ function icon(c, name, x, y, s = 1, t = 0, o = {}){
       text(c, o.month || 'OCT', 0, -74, 46, {color:'#FFFFFF'}); text(c, String(o.day ?? 27), 0, 34, 110, {color:OL}); for (const sx of [-1, 1]){ c.lineWidth = 12; c.beginPath(); c.moveTo(sx*55, -128); c.lineTo(sx*55, -92); c.stroke(); } break; }
     case 'ear': c.beginPath(); c.moveTo(20, -100); c.bezierCurveTo(120, -100, 110, 40, 40, 60); c.bezierCurveTo(10, 70, 20, 110, -20, 110); c.bezierCurveTo(-60, 110, -60, 60, -40, 40); c.bezierCurveTo(-90, 0, -60, -100, 20, -100); c.closePath(); F('#F2C4A0'); c.beginPath(); c.moveTo(0, -50); c.bezierCurveTo(60, -60, 60, 10, 20, 20); c.stroke(); break;
     case 'radio': c.beginPath(); c.roundRect(-120, -70, 240, 160, 20); F('#6B5B4B'); c.beginPath(); c.arc(-50, 10, 46, 0, TAU); F('#ADB5BD'); c.beginPath(); c.roundRect(20, -30, 80, 30, 6); F('#FFE14D'); c.lineWidth = 8; c.beginPath(); c.moveTo(80, -70); c.lineTo(120, -150); c.stroke(); if (o.dead){ c.strokeStyle = '#E03131'; c.lineWidth = 18; c.beginPath(); c.moveTo(-140, -110); c.lineTo(140, 120); c.stroke(); } break;
-    default: c.beginPath(); c.arc(0, 0, 90, 0, TAU); F('#ADB5BD'); text(c, String(name).slice(0, 2).toUpperCase(), 0, 6, 80, {color:OL});
+    default: if (ICONS[name]) ICONS[name](c, t, o, F); else { c.beginPath(); c.arc(0, 0, 90, 0, TAU); F('#ADB5BD'); text(c, String(name).slice(0, 2).toUpperCase(), 0, 6, 80, {color:OL}); }
   }
   c.restore();
 }
@@ -289,11 +294,13 @@ function icon(c, name, x, y, s = 1, t = 0, o = {}){
 // "1962.|nineteensixtytwo" → shows 1962. but is timed like the spoken words (for numbers)
 function tokenize(str){ return str.split(/\s+/).filter(Boolean).map(w => { const [disp, spoken] = w.split('|'); const hot = /^\*.*\*[.,!?:;]*$/.test(disp); return {d:disp.replace(/\*/g, ''), hot, wl:(spoken || disp).replace(/[^A-Za-z0-9]/g, '').length}; }); }
 function buildCaptions(list){
-  // list: [[start, end, "text"], ...] → chunks with per-word times
+  // list: [[start, end, "text", [wordStart, ...]?], ...] → chunks with per-word times
   const out = [];
-  for (const [s, e, line] of list){
+  for (const [s, e, line, wt] of list){
     const toks = tokenize(line); const tot = toks.reduce((a, b) => a + b.wl + 2, 0); let acc = s;
     toks.forEach(k => { k.s = acc; acc += (e - s)*(k.wl + 2)/tot; k.e = acc; });
+    // optional 4th element: exact start time of every word (from a forced alignment)
+    if (Array.isArray(wt) && wt.length === toks.length) toks.forEach((k, j) => { k.s = wt[j]; k.e = j + 1 < toks.length ? wt[j + 1] : e; });
     let cur = []; const flush = () => { if (cur.length){ out.push({words:cur, s:cur[0].s, e:cur[cur.length - 1].e}); cur = []; } };
     for (const k of toks){ const len = cur.reduce((a, b) => a + b.d.length + 1, 0) + k.d.length; if (cur.length >= 6 || (cur.length && len > 30)) flush(); cur.push(k); if (/[.!?]$/.test(k.d) && cur.length >= 2) flush(); }
     flush();
@@ -326,6 +333,6 @@ function drawCaptions(c, t, chunks, o = {}){
 }
 
 window.FX = {W, H, TAU, OL, FONT, FONT_T, clamp, lerp, prog, ease, easeOut, easeIn, easeBack, elastic, pop, rng, kick, shakeXY, beatAt,
-  rr, glow, text, fitSize, BG, bg, IMG, speedLines, burst, menacing, stamp, banner, bigWord, card, arrow, sparkles, vignette, halftoneFrame, grain, icon,
+  rr, glow, text, fitSize, BG, BGF, bg, bgFront, IMG, ICONS, speedLines, burst, menacing, stamp, banner, bigWord, card, arrow, sparkles, vignette, halftoneFrame, grain, icon,
   buildCaptions, drawCaptions};
 })();

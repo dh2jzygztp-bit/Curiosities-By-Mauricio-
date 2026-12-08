@@ -1,0 +1,25 @@
+# The Dancing Plague (Strasbourg, 1518)
+
+A short made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit. In July 1518 a woman started dancing in a street in Strasbourg and could not stop. Within weeks hundreds joined, and the city's cure was… more dancing.
+
+**Status: finished.** `out/dancing-plague.mp4` (1080×1920, 30 fps, 45.8 s, voice + sound effects, no music).
+
+## Files
+
+- `video.js`: the video, 26 shots. Every cut, punch hit and caption word sits on a word of the voice (the times in the file are the voice's own).
+- `narration.txt`: the script as recorded (the `[tags]` are ElevenLabs directions, not spoken).
+- `voice.mp3`: the voiceover. `voice_env.js`: its loudness, for Mauricio's mouth.
+- `publish.md`: titles, description and the facts to keep careful.
+
+The townsfolk (Troffea, the musicians, the mayor and council, the doctor, the crowds) are in the kit's `cast.js`; the street, the council hall and the road to the shrine are the kit's `sets.js`.
+
+## Re-render
+
+```bash
+cd ../Mauricio-New-Plantels
+```
+```bash
+node tools/build.js ../dancing-plague/video.js
+```
+
+Word timings came from `python3 tools/align.py ../dancing-plague/voice.mp3 ../dancing-plague/narration.txt`.
