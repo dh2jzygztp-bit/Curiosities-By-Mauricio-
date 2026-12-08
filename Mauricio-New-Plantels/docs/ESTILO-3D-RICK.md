@@ -69,3 +69,7 @@ Nuevo en el kit (todo en `cast.js`, `mauricio.js`, `pond.js`, `world.js`):
 4. Tabla de anclas `A`: cada toma empieza ~0,08 s antes de su palabra; salpicaduras/golpes caen en la palabra (p. ej. splash en "pond"); ≥ 0,85 s de remate antes del corte; tomas ≤ 1,3 s con efectos cortos.
 5. `qa.js` + `review.js` (mirar TODAS las hojas) + stills de lo nuevo; luego render con `--music … --music-vol 0.13`.
 
+## 10. Arranque cerrado, escala de la revelación y miniatura (v2 final de la tortuga)
+- **Arranque**: cámara cerrada que sigue al héroe en el aire (`cam` con 6–8 claves en 0–2,3 s, `fov` 46) + empujón (`fov` 38 y cámara hacia el agua) justo en la palabra clave + 3–4 eventos `splash` (potencia 1,1–1,7) + `shake`/`rip`; luego zoom-out hasta el siguiente corte. La niña con `fit:false` para que el auto-encuadre no retroceda por ella.
+- **Escala**: `s:1` en un galápago ≈ 1,26 m; visible ≈ 0,43 × distancia de cámara. Revelación ≈ 60 % del ancho → `s≈1.3` a ~6,7 m con el plato (`s≈.75`) entero a su lado.
+- **Miniatura**: `tortuga-estanque-v2/thumb_compose.js <carpeta-de-fotogramas> <salida>` (necesita `crowd.jpg`, `coin.jpg`, `baseB.png`, `baseBH.png`); los fotogramas se sacan de `_nocap.js` (video sin subtítulos). Ver lecciones §10.5.
