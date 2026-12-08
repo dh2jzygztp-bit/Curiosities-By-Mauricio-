@@ -69,3 +69,19 @@ Datos del canal: solo pasan de ~1.000 vistas los videos con **> 80 % de retenci�
 - **Objetos en la mano** (tortuga, caja): callback `hold` del personaje (`hold:'turtle'|'box'`, `holdUntil`), así se mueve con el brazo; el objeto que sale volando es otro sprite con `until` igual al instante del lanzamiento.
 - **Siluetas** (`sil:'#04070a'`, `silA/silTo`) para "algo enorme sale del tronco" sin cara; **`clipTo`** hace que una tortuga salga del barro.
 - La foto "HERS" y las palabras enormes (`photo`, `big`) son **superposiciones 2D de pantalla**: siempre se ven, sin depender de la cámara 3D.
+
+## 9. Correcciones del usuario sobre el borrador v2 (tortuga) — aplican a TODOS los videos nuevos
+1. **La revelación debe SENTIRSE enorme.** Un "gigante" sin nada al lado se ve del mismo tamaño que las demás. Siempre poner un **objeto de comparación pegado** (plato, niña, moneda) y las tortugas nativas pequeñas visibles junto a la gigante (`nat` s .3–.4 vs `big` s 1.9, plato s 1.0 a su lado, todo DENTRO del encuadre). Escena siguiente ("no estaba sola"): **~2,5 s**, la cámara sube y se abre, **tortugas grandes en primer plano** (`fore`, con `fit:false`), golpe grave (`boom`+`hit`) al llegar y luego la cámara se queda **quieta** ≥ 0,9 s (la pausa de medio segundo la da la voz con `[pause]`). Un plano de estanque lleno con tortugas diminutas NO sirve.
+2. **El "yo" debe verse en pantalla.** Si la voz dice "I went back…", Mauricio (gorra naranja = la misma del rescate) sale desde el primer fotograma de esa frase, **en el mismo muelle del primer plano**. Para que mire AL AGUA hay que poner la cámara del lado del agua mirando al muelle (el sprite siempre mira a la cámara). Con binoculares y, al final, bajándolos y señalando/asombrado ("algo grande se acerca" = anillos en el agua).
+3. **"Wrong." (el giro) tiene que notarse**: corte duro a un plano **oscuro y rojizo** (`tint` ~.8 + `grade` rojo + `vig` .9), `hit`+`boom`, la palabra **grande y roja** (`'!Wrong.'` en captions) y **media pausa con la cámara quieta**. Nunca dejar el plano siguiente igual de claro que el anterior.
+4. **Bucle perfecto**: el último plano es EXACTAMENTE el fotograma 0 (misma cámara, misma pose, el mismo objeto en el aire en la misma posición: con `at:99` el objeto volador se queda en su punto de partida). Un plano "parecido" no basta.
+5. **Subtítulos sincronizados con la voz real, palabra a palabra**, no por frases estimadas. Sin reconocedor de voz instalable en la nube se usa `tools/align.py` (silencios + sílabas, DP) y `tools/caps.py` (trozos de 1–3 palabras con tiempos reales). Meta 50–55 s: si la voz sale larga (60 s) se acelera con `atempo` ×1,15 y se corrige la pausa que haga falta insertando silencio (`ffmpeg … atrim + anullsrc + concat`).
+6. **Lista previa a subir** (usuario): revelación con objeto de comparación y estanque lleno ~2,5 s · Mauricio visible al decir "I went back" · "Wrong." con oscurecimiento, golpe y pausa · último plano = primer plano · subtítulos sincronizados con la voz real · 50–55 s · a las 24 h ¿> 80 % medio visto? si no, anotar qué falló.
+
+### Errores técnicos de esta ronda
+- **El auto-encuadre trata como "héroe" CUALQUIER tortuga que no sea `mini` ni `painted`**: 8 tortugas grandes de primer plano hicieron retroceder la cámara y encuadrar árboles. Solución: `fit:false` en las de relleno.
+- Una cámara de arranque en la orilla (z > 5) ve arbustos/árboles de frente: mantener los arranques sobre el agua (z ≤ 4,6 en el estanque).
+- El cruce (`in:'fade'`) empieza ~0,05 s ANTES del corte: el QA marca "héroe ausente" en la muestra anterior al corte; mover el corte unas centésimas o dejar la muestra limpia.
+- Tomas con tiempo ≤ 1,3 s: acortar los efectos internos (calendario, pops) para que terminen antes del corte.
+- Una moneda/objeto fuera de ±0,43·distancia/2 queda recortado por el borde: ensanchar la cámara, no mover la historia.
+

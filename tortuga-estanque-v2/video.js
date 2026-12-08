@@ -1,15 +1,15 @@
 // "What Happens If You Dump Your TURTLE in a Pond?" — v2 (retention rebuild). Ricks-Clips style: 3D world + 2D Mauricio.
-// Brief: see ../tortuga-estanque-v2/GUION_ELEVENLABS.md · rules: ../investigacion/lecciones-aprendidas.md
-//  - frame 0 = the girl's throw (turtle already in the air, camera follows it), ONE shot, no cuts in the first 3 s, never a black frame
-//  - "Wrong." = hard cut to a dark screen + hit + half-second pause · REVEAL (giant turtle, "HERS" photo, pond full of turtles) at ~12-15 s
-//  - Mauricio in FIRST PERSON (cap + binoculars) · captions at the bottom (y 1520), white/black, key words RED · weirdest fact at the end
-//  - last shot = frame 0 (girl with her arm back, turtle in hand) → loops · 50-55 s
-// All the times below come from the anchor table A (seconds). When the real ElevenLabs voice arrives, run tools/voice.py, edit A and the
-// caption list to the real phrase times, uncomment voice/env and render. Shot-internal timings are relative to the shot start.
+// Brief: see GUION_ELEVENLABS.md · rules: ../investigacion/lecciones-aprendidas.md
+//  - frame 0 = the girl's throw (turtle already in the air, camera follows it), ONE shot, no cuts in the first 3.8 s, never a black frame; splash on the word "pond"
+//  - "Wrong." = hard cut to a DARK, red-tinted shot + hit + big red word + still half-second pause · REVEAL (giant turtle + plate/natives for scale, "HERS" photo, then 2.5 s of pond full of turtles)
+//  - Mauricio in FIRST PERSON, on the same dock as shot 1 (cap + binoculars, seen from the water) · captions at the bottom (y 1520), white/black, key words RED · weirdest fact at the end
+//  - last shot = EXACT frame 0 (girl, same camera, turtle in the air at her hand) → perfect loop
+// TIMES: real ElevenLabs voice (voice.mp3 + voice_env.js). align.json = word times from tools/align.py; the captions list below comes from tools/caps.py.
+//   voice.mp3 = takeA ×1.15 (ffmpeg atempo) + 0.25 s of silence inserted at 15.135 s (pause after "alone"). Cut points = word start − ~0.08 s.
 // Preview: ../Mauricio-New-Plantels/player.html?v=../tortuga-estanque-v2/video.js
-// Build:   cd ../Mauricio-New-Plantels && node tools/build.js ../tortuga-estanque-v2/video.js --workers 4 --music ../tortuga-estanque-v2/audio/sneaky-snitch.mp3 --music-vol 0.16
-const A = {s1:0, s2:3.2, wrong:4.7, arrive:6.0, sil:8.6, revA:11.5, revB:14.0, coin:15.7, grow:18.4, cal:20.6, steal:22.6, eat:25.2, vanish:28.0,
-           tv:29.9, shop:32.6, bags:34.3, globe:35.7, sign:37.9, twist:41.0, dig:42.8, buried:44.0, spring:45.5, rescue:47.6, tank:50.4, loop:53.4, end:54.6};
+// Build:   cd ../Mauricio-New-Plantels && node tools/build.js ../tortuga-estanque-v2/video.js --workers 4 --music ../tortuga-estanque-v2/audio/sneaky-snitch.mp3 --music-start 8 --music-vol 0.13
+const A = {s1:0, s2:3.80, wrong:5.0, arrive:6.05, sil:8.85, revA:11.15, revB:13.6, coin:16.15, grow:18.3, cal:20.35, steal:22.1, eat:24.62, vanish:27.32,
+           tv:29.4, shop:32.45, bags:33.57, globe:34.88, sign:37.24, twist:40.12, dig:42.15, buried:43.55, spring:44.85, rescue:46.17, tank:49.09, loop:52.1, end:53.2};
 const KEYS = Object.keys(A);
 const d = k => +(A[KEYS[KEYS.indexOf(k) + 1]] - A[k]).toFixed(3);
 const MZ = 12.4;
@@ -21,91 +21,134 @@ const hero = (x, z, o = {}) => ({t:'turtle', kind:'slider', x, z, s:.8, swim:tru
 const onDock = (x, z, o = {}) => ({t:'turtle', kind:'slider', x, z, base:.15, s:.5, ...o});
 // pond full of turtles (reveal B): deterministic scatter in the water + along the log
 const crowd = (() => { let sd = 7; const R = () => (sd = (sd*16807)%2147483647)/2147483647, out = [];
-  for (let i = 0; i < 40; i++){ const x = -6.5 + R()*12, z = -6.0 + R()*10.4; if (Math.hypot(x + 1.4, z - 1.2) < 2.0 || Math.hypot(x + 2.2, z + 3.2) < 1.0) continue; out.push({t:'turtle', kind:'slider', x, z, s:1.0 + R()*.6, swim:true, y:.05, flip:R() < .5, mini:true, phase:R()*9, brow:.3}); }
+  for (let i = 0; i < 56; i++){ const x = -6.5 + R()*12, z = -6.0 + R()*10.4; if (Math.hypot(x + 1.2, z - 3.2) < 3.2 || Math.hypot(x + 2.2, z + 3.2) < 1.0) continue; out.push({t:'turtle', kind:'slider', x, z, s:1.0 + R()*.6, swim:true, y:.05, flip:R() < .5, mini:true, phase:R()*9, brow:.3}); }
   for (const a of [-1.9, -.9, .2, 1.3, 2.1]) out.push({t:'turtle', kind:'slider', x:-2.2 + a*Math.cos(.35), z:-3.2 + a*Math.sin(.35), base:.36, s:.55, flip:a > 0, mini:true, brow:.3});
   return out; })();
+// big turtles in the foreground of the "pond full of turtles" shot (they sit off the camera's path so it never brushes past one)
+const fore = [[1.3, 2.8, 1.5, 0], [-1.9, 3.0, 1.5, 1], [-3.6, 3.7, 1.8, 1], [-3.4, 5.6, 1.5, 0], [3.0, 5.0, 1.6, 1], [-3.8, 2.6, 1.7, 1], [2.6, 2.2, 1.8, 0], [.6, .2, 1.8, 1], [-2.4, -1.0, 1.7, 0]]
+  .map(([x, z, s, f], i) => ({t:'turtle', kind:'slider', x, z, s, swim:true, y:.05, flip:!!f, phase:i*1.7, brow:.35, fit:false}));
 VIDEO({
   title: 'What Happens If You Dump Your TURTLE in a Pond?',
   total: A.end,
   noFade: true,
-  // voice: 'voice.mp3', env: 'voice_env.js',      // ← uncomment when the ElevenLabs mp3 is in this folder
+  voice: 'voice.mp3', env: 'voice_env.js',
   captionStyle: {mode:'ricks', y:1520, size:88, red:['tiny', 'wrong', 'huge', 'dinner', 'plate', 'thirty', 'worst', 'twist', 'never']},
   captions: [
-    [0.10, 2.10, 'She dropped her tiny turtle into a pond.'],
-    [2.30, 3.05, 'Set it free.'],
-    [3.25, 4.50, 'Happy ending, right?'],
-    [4.75, 5.35, 'Wrong.'],
-    [6.05, 8.45, 'Years later, I went back to that same pond.'],
-    [8.65, 10.55, 'Something huge slid off a log.'],
-    [11.55, 12.30, 'Same turtle.'],
-    [12.40, 14.00, 'Now the size of a dinner plate.'],
-    [14.10, 15.55, "And it wasn't alone."],
-    [15.75, 16.15, 'How?'],
-    [16.25, 18.35, "In the pet shop, it's the size of a coin."],
-    [18.45, 20.55, 'But in a pond, it keeps growing.'],
-    [20.65, 22.50, 'And it can live thirty years.'],
-    [22.65, 25.10, 'It steals the sunny logs from the native turtles.'],
-    [25.25, 26.25, 'It eats their food.'],
-    [26.35, 27.90, 'It even eats frog eggs.'],
-    [28.05, 29.80, 'Slowly, the locals disappear.'],
-    [29.95, 30.80, 'And it spread.'],
-    [30.90, 34.10, 'In the nineties, a cartoon turtle craze sold millions of them.'],
-    [34.35, 35.55, 'Then people dumped them.'],
-    [35.75, 37.80, 'Now they live on almost every continent.'],
-    [37.95, 40.90, "They're on the list of the world's worst invasive species."],
-    [41.05, 42.40, 'And the weirdest twist?'],
-    [42.85, 47.50, 'When the pond freezes, it buries itself in the mud, barely breathing, and waits for spring.'],
-    [47.65, 48.50, "Can't keep yours?"],
-    [48.55, 49.30, 'Call a rescue.'],
-    [49.35, 50.30, 'Never a pond.'],
-    [50.45, 53.30, "So if she had asked me, I'd have said: keep the tank."],
-    [53.45, 54.50, 'Now you know.'],
+    [0.10, 0.86, 'She dropped her'],
+    [0.86, 2.06, 'tiny turtle into'],
+    [2.06, 2.49, 'a pond.'],
+    [2.75, 3.63, 'Set it free.'],
+    [3.89, 4.53, 'Happy ending,'],
+    [4.53, 4.72, 'right?'],
+    [5.03, 5.68, '!Wrong.'],
+    [6.15, 6.80, 'Years later,'],
+    [6.80, 7.69, 'I went back'],
+    [7.69, 8.42, 'to that same'],
+    [8.42, 8.66, 'pond.'],
+    [8.95, 9.83, 'Something huge'],
+    [9.83, 10.58, 'slid off a'],
+    [10.58, 10.84, 'log.'],
+    [11.22, 12.04, 'Same turtle.'],
+    [12.25, 12.78, 'Now the size'],
+    [12.78, 13.49, 'of a dinner'],
+    [13.49, 13.67, 'plate.'],
+    [13.98, 14.62, 'And it wasn\'t'],
+    [14.62, 14.98, 'alone.'],
+    [15.54, 15.96, 'How?'],
+    [16.26, 16.82, 'In the pet'],
+    [16.82, 17.03, 'shop,'],
+    [17.03, 17.58, 'it\'s the size'],
+    [17.58, 18.15, 'of a coin.'],
+    [18.39, 19.04, 'But in a'],
+    [19.04, 19.34, 'pond,'],
+    [19.34, 20.20, 'it keeps growing.'],
+    [20.44, 21.15, 'And it can'],
+    [21.15, 22.02, 'live thirty years.'],
+    [22.21, 22.86, 'It steals the'],
+    [22.86, 23.60, 'sunny logs from'],
+    [23.60, 24.52, 'the native turtles.'],
+    [24.72, 25.45, 'It eats their'],
+    [25.45, 25.66, 'food.'],
+    [25.85, 26.76, 'It even eats'],
+    [26.76, 27.22, 'frog eggs.'],
+    [27.42, 27.82, 'Slowly,'],
+    [27.82, 29.23, 'the locals disappear.'],
+    [29.50, 30.37, 'And it spread.'],
+    [30.58, 31.51, 'In the nineties,'],
+    [31.51, 32.38, 'a cartoon turtle'],
+    [32.38, 33.08, 'craze sold millions'],
+    [33.08, 33.45, 'of them.'],
+    [33.65, 34.47, 'Then people dumped'],
+    [34.47, 34.71, 'them.'],
+    [34.96, 35.51, 'Now they live'],
+    [35.51, 36.58, 'on almost every'],
+    [36.58, 37.04, 'continent.'],
+    [37.32, 37.95, 'They\'re on the'],
+    [37.95, 38.57, 'list of the'],
+    [38.57, 39.00, 'world\'s worst'],
+    [39.00, 39.90, 'invasive species.'],
+    [40.16, 40.92, 'And the weirdest'],
+    [40.92, 41.12, 'twist?'],
+    [41.32, 41.92, 'When the pond'],
+    [41.92, 42.25, 'freezes,'],
+    [42.25, 43.25, 'it buries itself'],
+    [43.25, 44.01, 'in the mud,'],
+    [44.01, 45.00, 'barely breathing,'],
+    [45.00, 45.68, 'and waits for'],
+    [45.68, 45.87, 'spring.'],
+    [46.25, 47.00, 'Can\'t keep yours?'],
+    [47.20, 47.89, 'Call a rescue.'],
+    [48.10, 48.89, 'Never a pond.'],
+    [49.17, 49.80, 'So if she'],
+    [49.80, 50.43, 'had asked me,'],
+    [50.43, 51.05, 'I\'d have said:'],
+    [51.05, 51.92, 'keep the tank.'],
+    [52.18, 52.83, 'Now you know.'],
   ],
   shots: [
-    // 1 — FRAME 0: the girl's throw. The camera floats over the pond looking back at the dock: the turtle is ALREADY in the air, flying at the lens; splash on "pond"; ONE shot, 3.2 s, ≥1.35 s of calm after the splash
-    {tpl:'pond', dur:d('s1'), cam:[[0, [-.25, 1.5, 6.2], [-.4, 1.5, 11.8], 46], [.9, [-.2, 1.55, 6.0], [-.45, 1.1, 10.6], 46], [1.85, [-.15, 1.2, 5.3], [-.4, .35, 8.8], 44], [3.2, [-.1, 1.0, 4.8], [-.05, .4, 8.8], 42]],
-     things:[girl(-.35, [[0, 'happy', 'down', 'throw'], [.55, 'happy', 'down', 'wave'], [2.0, 'happy', 'relax', 'wave']], {s:1.05, fit:false}),
-             {t:'turtle', kind:'slider', x:-1.0, z:12.0, base:1.55, baseTo:-.12, s:.9, to:[-.4, 8.8], at:0, toDur:1.85, lin:true, arc:1.2, spin:4.2, until:1.85, brow:.1},
-             hero(-.4, 8.8, {to:[.4, 8.5], at:1.85, toDur:1.35, s:.8, at0:1.85, flip:true})],
-     splash:[[1.85, -.4, -.12, 8.8, 2.2]], rip:[[1.85, -.4, 8.8, 1.4]], shake:[1.85], sfx:[[0, 'whoosh', .8], [1.85, 'splash', 1]]},
+    // 1 — FRAME 0: the girl's throw. The camera floats over the pond looking back at the dock: the turtle is ALREADY in the air, flying at the lens; the SPLASH lands on the word "pond" (2.28 s); ONE shot, 3.8 s, 1.5 s of calm after the splash
+    {tpl:'pond', dur:d('s1'), cam:[[0, [-.25, 1.5, 6.2], [-.4, 1.5, 11.8], 46], [1.1, [-.2, 1.55, 6.0], [-.45, 1.1, 10.6], 46], [2.28, [-.15, 1.2, 5.3], [-.4, .35, 8.8], 44], [3.8, [-.1, 1.0, 4.8], [-.05, .4, 8.8], 42]],
+     things:[girl(-.35, [[0, 'happy', 'down', 'throw'], [.65, 'happy', 'down', 'wave'], [2.4, 'happy', 'relax', 'wave']], {s:1.05, fit:false}),
+             {t:'turtle', kind:'slider', x:-1.0, z:12.0, base:1.55, baseTo:-.12, s:.9, to:[-.4, 8.8], at:0, toDur:2.28, lin:true, arc:1.2, spin:4.2, until:2.28, brow:.1},
+             hero(-.4, 8.8, {to:[.4, 8.5], at:2.28, toDur:1.35, s:.8, at0:2.28, flip:true})],
+     splash:[[2.28, -.4, -.12, 8.8, 2.2]], rip:[[2.28, -.4, 8.8, 1.4]], shake:[2.28], sfx:[[0, 'whoosh', .8], [2.28, 'splash', 1]]},
     // 2 — "Set it free. Happy ending, right?" she waves on the dock, THE END sign, the turtle swims happily
     {tpl:'pond', dur:d('s2'), in:'cut', cam:[[0, [.05, 1.55, 17.0], [.05, 1.15, 10.2], 47], [1.5, [.05, 1.5, 16.2], [.05, 1.1, 10.0], 44]],
      things:[girl(.55, [[0, 'happy', 'relax', 'wave'], [.7, 'happy', 'up', 'wave']], {s:1, fit:false}), {t:'sign', text:'THE END', col:'#ff7fb2', x:-.6, z:11.8, base:.15, s:.55, at:.25, rot:-.05},
              hero(-.5, 7.0, {s:1.5, to:[.2, 7.3], toDur:1.5, flip:false}), {t:'sparkle', x:0, z:7.0, base:.1, s:1.4, noBlob:true, n:10}],
      sfx:[[.25, 'pop', .7], [.4, 'ding', .6]]},
-    // 3 — "Wrong." HARD CUT to a dark screen: hit, white flash, half-second pause
-    {tpl:'pond', dur:d('wrong'), in:'cut', cam:[[0, [.3, 1.5, 15], [0, 1.1, 9.8], 42], [1.3, [.3, 1.5, 14.2], [0, 1.1, 9.8], 38]], tint:'rgba(3,4,8,.955)', punch:[0], shake:[0], flash:[[0, .14, '#ffffff']], things:[],
-     sfx:[[0, 'hit', 1], [0, 'boom', .9]]},
-    // 4 — "Years later, I went back to that same pond." first person: Mauricio (cap + binoculars) walks onto the same dock
-    {tpl:'pond', dur:d('arrive'), in:'cut', cam:[[0, [.3, 1.45, 17.8], [0, 1.1, 10.8], 44], [2.6, [.1, 1.35, 15.8], [0, 1.15, 11.2], 40]],
-     things:[mau(-2.0, [[0, 'neutral', 'relax', 'relax']], {to:[.1, MZ], at:0, toDur:1.6, lin:true, walk:9, until:1.6, binos:'neck', fit:false}),
-             mau(.1, [[0, 'huh', 'scope', 'scope']], {at0:1.6, binos:'eyes', fit:false}),
-             nat(-1.4, {s:.32}), nat(.2, {s:.34}), nat(1.5, {s:.3})],
-     sfx:[[.1, 'whoosh', .4]]},
+    // 3 — "Wrong." HARD CUT: the happy dock goes DARK and red (heavy vignette), hit + boom, a big red "Wrong." (caption), then a STILL half-second pause (camera stops at .45 s)
+    {tpl:'pond', dur:d('wrong'), in:'cut', cam:[[0, [.05, 1.5, 16.8], [.05, 1.1, 10.0], 44], [.45, [.05, 1.48, 16.2], [.05, 1.1, 10.0], 42], [1.05, [.05, 1.48, 16.2], [.05, 1.1, 10.0], 42]], tint:'rgba(2,3,8,.8)', grade:'rgba(190,24,24,.5)', vig:.92, punch:[0], shake:[0],
+     things:[girl(.55, [[0, 'happy', 'relax', 'wave']], {s:1, fit:false}), {t:'sign', text:'THE END', col:'#ff7fb2', x:-.6, z:11.8, base:.15, s:.55, rot:-.05}],
+     sfx:[[0, 'hit', 1], [0, 'boom', 1]]},
+    // 4 — "Years later, I went back to that same pond." FIRST PERSON: Mauricio (cap + binoculars) stands on the SAME dock as shot 1, seen from the water so he faces the pond; binoculars up, then he lowers them and points; rings spread = something huge is coming
+    {tpl:'pond', dur:d('arrive'), in:'cut', cam:[[0, [-.35, 1.4, 8.4], [-.05, 1.35, 11.9], 46], [2.8, [-.2, 1.35, 7.4], [-.05, 1.4, 11.9], 42]],
+     things:[mau(.05, [[0, 'huh', 'scope', 'scope']], {until:1.6, binos:'eyes', fit:false}), mau(.05, [[0, 'wow', 'point', 'hips']], {at0:1.6, binos:'neck', fit:false})],
+     rip:[[1.7, -.4, 9.0, 1.2], [2.2, -.2, 8.8, 1.5]], sfx:[[.1, 'whoosh', .4], [1.6, 'rumble', .6]]},
     // 5 — "Something huge slid off a log." low shot, a huge dark silhouette slides into the water (no face yet); all action done 1.5 s before the cut
     {tpl:'pond', dur:d('sil'), in:'cut', cam:[[0, [-1.2, .6, .8], [-2.2, .55, -3.2], 42], [2.9, [-1.6, .5, .2], [-2.2, .5, -3.2], 38]], grade:'rgba(40,60,120,.30)', vig:.5,
      things:[big(.3, {s:1.6, to:[-1.0, -1.6], baseTo:-.12, at:.4, toDur:1.0, arc:.12, flip:false, sil:'#04070a', silA:.96})],
      splash:[[1.35, -1.0, -.12, -1.6, 1.5]], rip:[[1.35, -1.0, -1.6, 1.2]], shake:[1.35], sfx:[[0, 'rumble', .55], [1.35, 'splash', .9]]},
-    // 6 — REVEAL: "Same turtle. Now the size of a dinner plate." the giant turtle in full colour, HUGE, the photo of HER
-    {tpl:'pond', dur:d('revA'), in:'cut', cam:[[0, [-.9, .75, 1.7], [-2.2, .75, -3.2], 40], [2.5, [-1.2, .85, .4], [-2.2, .8, -3.2], 36]], punch:[0], shake:[0], bloom:1.4, grade:'rgba(255,160,60,.30)', flash:[[0, .1, '#ffffff']], big:[[0, 1.0, 'HUGE']], photo:{at:1.0, x:.74, y:.25, sc:.72, rot:-.12},
-     things:[big(.5, {s:1.5, brow:.9, mouth:.05, flip:true}), nat(-1.5, {s:.34})],
-     sfx:[[0, 'hit', 1], [0, 'boom', 1], [1.0, 'pop', .8], [1.0, 'ding', .6]]},
-    // 7 — "And it wasn't alone." the camera RISES and opens: the pond is full of turtles (zoom + hit)
-    {tpl:'pond', dur:d('revB'), in:'cut', cam:[[0, [-.8, 1.0, 4.4], [-2.0, .5, -3.0], 44], [1.7, [.6, 3.6, 10.4], [0, .1, -2.6], 44]], punch:[0], shake:[0], bloom:1.2,
-     things:[big(0, {s:1.5, brow:.9, flip:true}), ...crowd],
-     sfx:[[0, 'hit', 1], [.05, 'riser', .4], [.5, 'pop', .5], [.7, 'pop', .5], [.9, 'pop', .5]]},
+    // 6 — REVEAL: "Same turtle. Now the size of a dinner plate." the giant turtle (s 1.9) next to the little natives (s .3), HUGE, the photo of HER, and a dinner plate popping in beside it
+    {tpl:'pond', dur:d('revA'), in:'cut', cam:[[0, [-.8, .85, 6.2], [-1.5, .6, -3.2], 42], [2.45, [-1.0, .9, 5.2], [-1.5, .62, -3.2], 40]], punch:[0], shake:[0], bloom:1.4, grade:'rgba(255,160,60,.30)', flash:[[0, .1, '#ffffff']], big:[[0, 1.0, 'HUGE']], photo:{at:1.0, x:.74, y:.25, sc:.72, rot:-.12},
+     things:[big(-.1, {s:1.9, brow:.9, mouth:.05, flip:true}), {t:'plate', x:-1.31, z:-2.87, base:.36, s:1.0, at:1.9}, nat(-1.45, {s:.38}), nat(-1.95, {s:.34}), nat(1.75, {s:.36, flip:true})],
+     sfx:[[0, 'hit', 1], [0, 'boom', 1], [1.0, 'pop', .8], [1.0, 'ding', .6], [1.9, 'pop', .7]]},
+    // 7 — "And it wasn't alone." (2.55 s) the camera RISES and opens up: a pond FULL of turtles with big ones in the foreground; deep hit when it lands (1.4 s, on the end of "alone"), then it stays STILL (the half-second pause + "How?")
+    {tpl:'pond', dur:d('revB'), in:'cut', cam:[[0, [-.8, 1.0, 4.4], [-2.0, .5, -3.0], 44], [1.4, [.3, 4.6, 7.2], [-.2, -.2, -1.0], 46], [2.55, [.3, 4.6, 7.2], [-.2, -.2, -1.0], 46]], bloom:1.2, punch:[1.4], shake:[1.4],
+     things:[big(0, {s:1.5, brow:.9, flip:true}), ...fore, ...crowd],
+     sfx:[[0, 'hit', .7], [.05, 'riser', .6], [.5, 'pop', .5], [.8, 'pop', .5], [1.1, 'pop', .5], [1.4, 'boom', 1], [1.4, 'hit', 1]]},
     // 8a — "How? In the pet shop, it's the size of a coin." coin + baby turtle, both whole
     {tpl:'pond', dur:d('coin'), in:'cut', cam:[[0, [.05, .6, 15.2], [0, .22, 12.9], 40], [2.7, [0, .5, 14.6], [0, .22, 12.9], 38]],
      things:[{t:'coin', x:-.02, z:12.9, base:.15, s:.5}, {t:'turtle', kind:'baby', x:.3, z:12.9, base:.15, s:.32}], sfx:[[.1, 'ding', .8]]},
     // 8b — "But in a pond, it keeps growing." coin → red arrow → the grown turtle next to a dinner plate
-    {tpl:'pond', dur:d('grow'), in:'cut', cam:[[0, [0, .9, 16.2], [0, .32, 12.6], 42], [2.15, [0, .85, 15.8], [0, .34, 12.6], 40]],
+    {tpl:'pond', dur:d('grow'), in:'cut', cam:[[0, [0, .95, 17.0], [0, .32, 12.6], 44], [2.15, [0, .9, 16.6], [0, .34, 12.6], 43]],
      things:[{t:'coin', x:-.5, z:12.9, base:.15, s:.6}, {t:'turtle', kind:'baby', x:-.3, z:12.8, base:.15, s:.3}, {t:'arrow', x:.08, z:12.8, base:.28, s:.5, at:.4, dur:.6, noBlob:true},
              {t:'plate', x:.62, z:12.95, base:.15, s:.55}, {t:'turtle', kind:'slider', x:.62, z:12.85, base:.17, s:.3, sTo:.55, sAt:.9, sDur:1.0, brow:.3}],
      sfx:[[.4, 'whoosh', .6], [.9, 'riser', .4], [1.9, 'ding', .7]]},
     // 9 — "And it can live thirty years." calendar flips to 30
     {tpl:'pond', dur:d('cal'), in:'cut', cam:[[0, [0, 1.0, 16.8], [0, .72, 12.9], 44], [2.0, [.02, 1.0, 15.8], [.02, .72, 12.9], 40]],
-     things:[{t:'calendar', x:-.2, z:12.7, base:.3, s:.62, num:1, numTo:30, numDur:1.6}, onDock(.42, 12.8, {s:.5, brow:.3})],
-     sfx:[[.1, 'tick', .6], [.3, 'tick', .6], [.5, 'tick', .6], [.7, 'tick', .6], [.9, 'tick', .6], [1.1, 'tick', .6], [1.3, 'tick', .6], [1.6, 'ding', .8]]},
+     things:[{t:'calendar', x:-.2, z:12.7, base:.3, s:.62, num:1, numTo:30, numDur:1.25}, onDock(.42, 12.8, {s:.5, brow:.3})],
+     sfx:[[.1, 'tick', .6], [.3, 'tick', .6], [.5, 'tick', .6], [.7, 'tick', .6], [.9, 'tick', .6], [1.1, 'tick', .6], [1.3, 'ding', .8]]},
     // 10 — "It steals the sunny logs from the native turtles." it climbs the log, the natives splash off (action done 1.1 s before the cut)
     {tpl:'pond', dur:d('steal'), in:'cut', cam:[[0, [-1.2, 1.0, .5], [-2.2, .55, -3.2], 40], [2.6, [-2.5, .8, -.2], [-2.2, .55, -3.2], 38]], shake:[.75],
      things:[nat(-1.3, {to:[-5.0, -2.0], baseTo:-.12, at:.75, toDur:.55, arc:1.3, spin:5, lin:true}), nat(1.4, {to:[1.0, -1.2], baseTo:-.12, at:.8, toDur:.55, arc:1.3, spin:-5, lin:true}),
@@ -128,7 +171,7 @@ VIDEO({
     {tpl:'pond', dur:d('shop'), in:'cut', scene:'room', room:'shop', cam:[[0, [0, 1.3, 3.9], [0, 1.05, -1.2], 44], [1.7, [.15, 1.25, 3.2], [0, 1.05, -1.2], 42]],
      things:[{t:'cast', who:'kid', x:-.6, z:-1.2, s:1, fit:false, beats:[[0, 'happy', 'hips', 'fwd']]}, {t:'turtle', kind:'baby', x:-.25, z:-.7, y:.95, base:0, s:.7},
              {t:'cast', who:'kid2', x:.7, z:-1.2, s:1, fit:false, beats:[[0, 'wow', 'hips', 'fwd']]}, {t:'turtle', kind:'baby', x:.35, z:-.7, y:.95, base:0, s:.7, flip:true}],
-     sfx:[[0, 'whoosh', .8], [.5, 'pop', .5], [.8, 'pop', .5], [1.1, 'pop', .5]]},
+     sfx:[[0, 'whoosh', .8], [.3, 'pop', .5], [.55, 'pop', .5], [.8, 'pop', .5]]},
     // 15 — "Then people dumped them." bags of turtles, kids tip them into the pond (all splashes done .95 s before the cut)
     {tpl:'pond', dur:d('bags'), in:'cut', cam:[[0, [0, 1.6, 17.6], [0, .7, 9.6], 46], [1.4, [0, 1.45, 16.4], [0, .6, 9.4], 43]],
      things:[{t:'bags', x:-.45, z:12.2, base:.15, s:.42, n:3, at:0, gap:0, noBlob:true},
@@ -142,7 +185,7 @@ VIDEO({
      sfx:[[0, 'whoosh', .8], [.2, 'pop', .5], [.5, 'pop', .5], [.8, 'pop', .5], [1.1, 'pop', .5], [1.4, 'pop', .5], [1.7, 'pop', .5]]},
     // 17 — "They're on the list of the world's worst invasive species." the sign and the culprit
     {tpl:'pond', dur:d('sign'), in:'cut', cam:[[0, [0, 1.0, 16.6], [0, .8, 12.7], 46], [3.1, [0, 1.0, 15.9], [0, .8, 12.7], 44]], vig:.34,
-     things:[{t:'sign', text:'TOP 100\nWORST INVASIVE', col:'#b3121b', hl:1, x:-.05, z:12.1, base:.15, s:.6, at:.5, bw:960, bh:380}, onDock(.4, 12.9, {s:.5, flip:true, brow:1, mouth:.1})],
+     things:[{t:'sign', text:'TOP 100\nWORST INVASIVE', col:'#b3121b', hl:1, x:-.05, z:12.1, base:.15, s:.6, at:.5, bw:960, bh:380}, onDock(.26, 12.9, {s:.5, flip:true, brow:1, mouth:.1})],
      sfx:[[.5, 'stamp', 1], [.5, 'hit', .7]]},
     // 18 — "And the weirdest twist?" winter: the frozen pond, Mauricio asks
     {tpl:'pond', dur:d('twist'), in:'fade', winter:true, snow:1, cam:[[0, [.1, 1.5, 17.8], [0, 1.1, 10.8], 44], [1.8, [.1, 1.4, 16.8], [.05, 1.0, 10.8], 41]],
@@ -155,7 +198,7 @@ VIDEO({
      things:[{t:'turtle', kind:'slider', x:3.5, z:11.2, s:1.0, flip:false, clipY:470, brow:.8, lookx:10}, {t:'zzz', x:3.3, z:11.0, base:.62, s:.9, noBlob:true}], sfx:[[0, 'wind', .5]]},
     // 21 — "…and waits for spring." the snow is gone, the head peeks out of the mud
     {tpl:'pond', dur:d('spring'), in:'fade', cam:[[0, [3.5, .7, 14.0], [3.5, .62, 11.2], 36], [2.1, [3.5, .6, 13.2], [3.5, .62, 11.2], 32]], bloom:1.5,
-     things:[{t:'turtle', kind:'slider', x:3.5, z:11.2, s:1.0, flip:false, clipY:430, clipTo:505, clipAt:.5, clipDur:1.0, brow:.1, lookx:12, neck:1.15}, {t:'sparkle', x:3.4, z:11.0, base:.5, s:1.0, noBlob:true, n:8, seed:9}], sfx:[[.5, 'pop', .6], [.6, 'ding', .6]]},
+     things:[{t:'turtle', kind:'slider', x:3.5, z:11.2, s:1.0, flip:false, clipY:430, clipTo:505, clipAt:.15, clipDur:.9, brow:.1, lookx:12, neck:1.15}, {t:'sparkle', x:3.4, z:11.0, base:.5, s:1.0, noBlob:true, n:8, seed:9}], sfx:[[.3, 'pop', .6], [.4, 'ding', .6]]},
     // 22 — "Can't keep yours? Call a rescue. Never a pond." Mauricio carries the turtle to the rescue centre
     {tpl:'pond', dur:d('rescue'), in:'cut', cam:[[0, [.1, 1.0, 17.4], [0, 1.0, 12.4], 46], [2.8, [.1, 1.0, 16.4], [0, 1.0, 12.4], 43]],
      things:[mau(-.4, [[0, 'happy', 'carry', 'carry'], [1.2, 'determined', 'carry', 'carry']], {z:12.4, hold:'box', binos:'neck', fit:false}), {t:'sign', text:'TURTLE\nRESCUE', col:'#1f9d55', x:.72, z:12.0, base:.15, s:.5, at:.2, size:100, bw:800, bh:330}],
@@ -164,9 +207,10 @@ VIDEO({
     {tpl:'pond', dur:d('tank'), in:'cut', cam:[[0, [.1, 1.0, 17.8], [0, .95, 12.4], 46], [3.0, [.05, 1.0, 16.6], [0, .95, 12.4], 42]],
      things:[girl(-.35, [[0, 'happy', 'relax', 'hold'], [1.2, 'happy', 'up', 'hold']], {s:1, fit:false}), {t:'tank', x:.55, z:12.5, base:.15, s:.68, at:.2}],
      sfx:[[.2, 'pop', .7], [1.0, 'ding', .6]]},
-    // 24 — "Now you know." LOOP: the same frame as the start — the girl with her arm back and the turtle in her hand, about to throw
-    {tpl:'pond', dur:d('loop'), in:'cut', cam:[[0, [-.45, 1.45, 6.6], [-.4, 1.5, 11.6], 46], [1.2, [-.25, 1.5, 6.2], [-.4, 1.5, 11.8], 46]],
-     things:[girl(-.35, [[0, 'happy', 'down', 'cock'], [.5, 'determined', 'down', 'cock']], {s:1.05, fit:false, hold:'turtle', holdWiggle:22, holdRot:-.25, holdS:.3})],
+    // 24 — "Now you know." LOOP: EXACTLY the first frame of the video (same camera, same pose, the turtle hovering at her hand where frame 0 has it) → the Short loops seamlessly
+    {tpl:'pond', dur:d('loop'), in:'cut', cam:[[0, [-.25, 1.5, 6.2], [-.4, 1.5, 11.8], 46], [1.1, [-.25, 1.5, 6.2], [-.4, 1.5, 11.8], 46]],
+     things:[girl(-.35, [[0, 'happy', 'down', 'throw']], {s:1.05, fit:false}),
+             {t:'turtle', kind:'slider', x:-1.0, z:12.0, base:1.55, baseTo:-.12, s:.9, to:[-.4, 8.8], at:99, toDur:2.28, lin:true, arc:1.2, spin:4.2, until:2.28, brow:.1}],
      sfx:[[.05, 'whoosh', .5]]},
   ],
 });

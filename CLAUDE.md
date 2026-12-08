@@ -35,3 +35,6 @@
 - Captions at the bottom (y 1520), white with black border, key words RED (`captionStyle.red`); keep the hero above ~75 % of the frame height.
 - Props: 1000 drawing units = 1.6 m × `s`; the whole composition of a shot must fit in ≈ 0.43 × camera distance (only the hero is auto-protected). A moving camera must not pass next to another character.
 - Always run `tools/review.js` (all tiles) + `tools/qa.js ... 0.2` before the render; scripts call `window.warmUp()` so the first frame of a worker is clean.
+- **Voz real = alinear, no estimar**: `python3 Mauricio-New-Plantels/tools/align.py voice.mp3 units.txt align.json [--tempo 1.15 --save sped.mp3]` (tiempos por frase y palabra sin reconocedor de voz) + `tools/caps.py align.json --big N` (lista `captions` con tiempos reales). Cortes = inicio de palabra − ~0,08 s. Voz de 60 s → `atempo` ×1,15; pausas con silencio insertado.
+- **Correcciones de la v2 (detalle en lecciones §9)**: la revelación lleva objeto de comparación + nativas pequeñas visibles; el estanque lleno dura ~2,5 s con tortugas grandes en primer plano (`fit:false`) y cámara quieta tras el golpe; Mauricio sale en pantalla al decir "I" (cámara del lado del agua); "Wrong." = plano oscuro/rojizo + palabra roja grande + pausa quieta; el último plano es EXACTAMENTE el fotograma 0.
+

@@ -1,0 +1,1191 @@
+{
+ "total": 53.02,
+ "rate": 0.1995,
+ "units": [
+  {
+   "text": "She dropped her tiny turtle into a pond.",
+   "start": 0.1,
+   "end": 2.49,
+   "words": [
+    {
+     "w": "She",
+     "start": 0.1,
+     "end": 0.32
+    },
+    {
+     "w": "dropped",
+     "start": 0.32,
+     "end": 0.55
+    },
+    {
+     "w": "her",
+     "start": 0.55,
+     "end": 0.86
+    },
+    {
+     "w": "tiny",
+     "start": 0.86,
+     "end": 1.24
+    },
+    {
+     "w": "turtle",
+     "start": 1.24,
+     "end": 1.64
+    },
+    {
+     "w": "into",
+     "start": 1.64,
+     "end": 2.06
+    },
+    {
+     "w": "a",
+     "start": 2.06,
+     "end": 2.28
+    },
+    {
+     "w": "pond.",
+     "start": 2.28,
+     "end": 2.49
+    }
+   ]
+  },
+  {
+   "text": "Set it free.",
+   "start": 2.75,
+   "end": 3.63,
+   "words": [
+    {
+     "w": "Set",
+     "start": 2.75,
+     "end": 3.04
+    },
+    {
+     "w": "it",
+     "start": 3.04,
+     "end": 3.35
+    },
+    {
+     "w": "free.",
+     "start": 3.35,
+     "end": 3.63
+    }
+   ]
+  },
+  {
+   "text": "Happy ending, right?",
+   "start": 3.89,
+   "end": 4.72,
+   "words": [
+    {
+     "w": "Happy",
+     "start": 3.89,
+     "end": 4.21
+    },
+    {
+     "w": "ending,",
+     "start": 4.21,
+     "end": 4.53
+    },
+    {
+     "w": "right?",
+     "start": 4.53,
+     "end": 4.72
+    }
+   ]
+  },
+  {
+   "text": "Wrong.",
+   "start": 5.03,
+   "end": 5.68,
+   "words": [
+    {
+     "w": "Wrong.",
+     "start": 5.03,
+     "end": 5.68
+    }
+   ]
+  },
+  {
+   "text": "Years later, I went back to that same pond.",
+   "start": 6.15,
+   "end": 8.66,
+   "words": [
+    {
+     "w": "Years",
+     "start": 6.15,
+     "end": 6.39
+    },
+    {
+     "w": "later,",
+     "start": 6.39,
+     "end": 6.8
+    },
+    {
+     "w": "I",
+     "start": 6.8,
+     "end": 7.11
+    },
+    {
+     "w": "went",
+     "start": 7.11,
+     "end": 7.39
+    },
+    {
+     "w": "back",
+     "start": 7.39,
+     "end": 7.69
+    },
+    {
+     "w": "to",
+     "start": 7.69,
+     "end": 7.94
+    },
+    {
+     "w": "that",
+     "start": 7.94,
+     "end": 8.18
+    },
+    {
+     "w": "same",
+     "start": 8.18,
+     "end": 8.42
+    },
+    {
+     "w": "pond.",
+     "start": 8.42,
+     "end": 8.66
+    }
+   ]
+  },
+  {
+   "text": "Something huge slid off a log.",
+   "start": 8.95,
+   "end": 10.84,
+   "words": [
+    {
+     "w": "Something",
+     "start": 8.95,
+     "end": 9.58
+    },
+    {
+     "w": "huge",
+     "start": 9.58,
+     "end": 9.83
+    },
+    {
+     "w": "slid",
+     "start": 9.83,
+     "end": 10.08
+    },
+    {
+     "w": "off",
+     "start": 10.08,
+     "end": 10.33
+    },
+    {
+     "w": "a",
+     "start": 10.33,
+     "end": 10.58
+    },
+    {
+     "w": "log.",
+     "start": 10.58,
+     "end": 10.84
+    }
+   ]
+  },
+  {
+   "text": "Same turtle.",
+   "start": 11.22,
+   "end": 12.04,
+   "words": [
+    {
+     "w": "Same",
+     "start": 11.22,
+     "end": 11.52
+    },
+    {
+     "w": "turtle.",
+     "start": 11.52,
+     "end": 12.04
+    }
+   ]
+  },
+  {
+   "text": "Now the size of a dinner plate.",
+   "start": 12.25,
+   "end": 13.67,
+   "words": [
+    {
+     "w": "Now",
+     "start": 12.25,
+     "end": 12.43
+    },
+    {
+     "w": "the",
+     "start": 12.43,
+     "end": 12.61
+    },
+    {
+     "w": "size",
+     "start": 12.61,
+     "end": 12.78
+    },
+    {
+     "w": "of",
+     "start": 12.78,
+     "end": 12.96
+    },
+    {
+     "w": "a",
+     "start": 12.96,
+     "end": 13.15
+    },
+    {
+     "w": "dinner",
+     "start": 13.15,
+     "end": 13.49
+    },
+    {
+     "w": "plate.",
+     "start": 13.49,
+     "end": 13.67
+    }
+   ]
+  },
+  {
+   "text": "And it wasn't alone.",
+   "start": 13.98,
+   "end": 14.98,
+   "words": [
+    {
+     "w": "And",
+     "start": 13.98,
+     "end": 14.2
+    },
+    {
+     "w": "it",
+     "start": 14.2,
+     "end": 14.41
+    },
+    {
+     "w": "wasn't",
+     "start": 14.41,
+     "end": 14.62
+    },
+    {
+     "w": "alone.",
+     "start": 14.62,
+     "end": 14.98
+    }
+   ]
+  },
+  {
+   "text": "How?",
+   "start": 15.54,
+   "end": 15.96,
+   "words": [
+    {
+     "w": "How?",
+     "start": 15.54,
+     "end": 15.96
+    }
+   ]
+  },
+  {
+   "text": "In the pet shop, it's the size of a coin.",
+   "start": 16.26,
+   "end": 18.15,
+   "words": [
+    {
+     "w": "In",
+     "start": 16.26,
+     "end": 16.44
+    },
+    {
+     "w": "the",
+     "start": 16.44,
+     "end": 16.64
+    },
+    {
+     "w": "pet",
+     "start": 16.64,
+     "end": 16.82
+    },
+    {
+     "w": "shop,",
+     "start": 16.82,
+     "end": 17.03
+    },
+    {
+     "w": "it's",
+     "start": 17.03,
+     "end": 17.22
+    },
+    {
+     "w": "the",
+     "start": 17.22,
+     "end": 17.41
+    },
+    {
+     "w": "size",
+     "start": 17.41,
+     "end": 17.58
+    },
+    {
+     "w": "of",
+     "start": 17.58,
+     "end": 17.81
+    },
+    {
+     "w": "a",
+     "start": 17.81,
+     "end": 17.98
+    },
+    {
+     "w": "coin.",
+     "start": 17.98,
+     "end": 18.15
+    }
+   ]
+  },
+  {
+   "text": "But in a pond, it keeps growing.",
+   "start": 18.39,
+   "end": 20.2,
+   "words": [
+    {
+     "w": "But",
+     "start": 18.39,
+     "end": 18.59
+    },
+    {
+     "w": "in",
+     "start": 18.59,
+     "end": 18.84
+    },
+    {
+     "w": "a",
+     "start": 18.84,
+     "end": 19.04
+    },
+    {
+     "w": "pond,",
+     "start": 19.04,
+     "end": 19.34
+    },
+    {
+     "w": "it",
+     "start": 19.34,
+     "end": 19.6
+    },
+    {
+     "w": "keeps",
+     "start": 19.6,
+     "end": 19.85
+    },
+    {
+     "w": "growing.",
+     "start": 19.85,
+     "end": 20.2
+    }
+   ]
+  },
+  {
+   "text": "And it can live thirty years.",
+   "start": 20.44,
+   "end": 22.02,
+   "words": [
+    {
+     "w": "And",
+     "start": 20.44,
+     "end": 20.68
+    },
+    {
+     "w": "it",
+     "start": 20.68,
+     "end": 20.91
+    },
+    {
+     "w": "can",
+     "start": 20.91,
+     "end": 21.15
+    },
+    {
+     "w": "live",
+     "start": 21.15,
+     "end": 21.38
+    },
+    {
+     "w": "thirty",
+     "start": 21.38,
+     "end": 21.79
+    },
+    {
+     "w": "years.",
+     "start": 21.79,
+     "end": 22.02
+    }
+   ]
+  },
+  {
+   "text": "It steals the sunny logs from the native turtles.",
+   "start": 22.21,
+   "end": 24.52,
+   "words": [
+    {
+     "w": "It",
+     "start": 22.21,
+     "end": 22.41
+    },
+    {
+     "w": "steals",
+     "start": 22.41,
+     "end": 22.64
+    },
+    {
+     "w": "the",
+     "start": 22.64,
+     "end": 22.86
+    },
+    {
+     "w": "sunny",
+     "start": 22.86,
+     "end": 23.2
+    },
+    {
+     "w": "logs",
+     "start": 23.2,
+     "end": 23.4
+    },
+    {
+     "w": "from",
+     "start": 23.4,
+     "end": 23.6
+    },
+    {
+     "w": "the",
+     "start": 23.6,
+     "end": 23.8
+    },
+    {
+     "w": "native",
+     "start": 23.8,
+     "end": 24.17
+    },
+    {
+     "w": "turtles.",
+     "start": 24.17,
+     "end": 24.52
+    }
+   ]
+  },
+  {
+   "text": "It eats their food.",
+   "start": 24.72,
+   "end": 25.66,
+   "words": [
+    {
+     "w": "It",
+     "start": 24.72,
+     "end": 25.0
+    },
+    {
+     "w": "eats",
+     "start": 25.0,
+     "end": 25.23
+    },
+    {
+     "w": "their",
+     "start": 25.23,
+     "end": 25.45
+    },
+    {
+     "w": "food.",
+     "start": 25.45,
+     "end": 25.66
+    }
+   ]
+  },
+  {
+   "text": "It even eats frog eggs.",
+   "start": 25.85,
+   "end": 27.22,
+   "words": [
+    {
+     "w": "It",
+     "start": 25.85,
+     "end": 26.14
+    },
+    {
+     "w": "even",
+     "start": 26.14,
+     "end": 26.52
+    },
+    {
+     "w": "eats",
+     "start": 26.52,
+     "end": 26.76
+    },
+    {
+     "w": "frog",
+     "start": 26.76,
+     "end": 26.98
+    },
+    {
+     "w": "eggs.",
+     "start": 26.98,
+     "end": 27.22
+    }
+   ]
+  },
+  {
+   "text": "Slowly, the locals disappear.",
+   "start": 27.42,
+   "end": 29.23,
+   "words": [
+    {
+     "w": "Slowly,",
+     "start": 27.42,
+     "end": 27.82
+    },
+    {
+     "w": "the",
+     "start": 27.82,
+     "end": 28.21
+    },
+    {
+     "w": "locals",
+     "start": 28.21,
+     "end": 28.63
+    },
+    {
+     "w": "disappear.",
+     "start": 28.63,
+     "end": 29.23
+    }
+   ]
+  },
+  {
+   "text": "And it spread.",
+   "start": 29.5,
+   "end": 30.37,
+   "words": [
+    {
+     "w": "And",
+     "start": 29.5,
+     "end": 29.78
+    },
+    {
+     "w": "it",
+     "start": 29.78,
+     "end": 30.11
+    },
+    {
+     "w": "spread.",
+     "start": 30.11,
+     "end": 30.37
+    }
+   ]
+  },
+  {
+   "text": "In the nineties, a cartoon turtle craze sold millions of them.",
+   "start": 30.58,
+   "end": 33.45,
+   "words": [
+    {
+     "w": "In",
+     "start": 30.58,
+     "end": 30.78
+    },
+    {
+     "w": "the",
+     "start": 30.78,
+     "end": 30.96
+    },
+    {
+     "w": "nineties,",
+     "start": 30.96,
+     "end": 31.51
+    },
+    {
+     "w": "a",
+     "start": 31.51,
+     "end": 31.72
+    },
+    {
+     "w": "cartoon",
+     "start": 31.72,
+     "end": 32.04
+    },
+    {
+     "w": "turtle",
+     "start": 32.04,
+     "end": 32.38
+    },
+    {
+     "w": "craze",
+     "start": 32.38,
+     "end": 32.57
+    },
+    {
+     "w": "sold",
+     "start": 32.57,
+     "end": 32.75
+    },
+    {
+     "w": "millions",
+     "start": 32.75,
+     "end": 33.08
+    },
+    {
+     "w": "of",
+     "start": 33.08,
+     "end": 33.26
+    },
+    {
+     "w": "them.",
+     "start": 33.26,
+     "end": 33.45
+    }
+   ]
+  },
+  {
+   "text": "Then people dumped them.",
+   "start": 33.65,
+   "end": 34.71,
+   "words": [
+    {
+     "w": "Then",
+     "start": 33.65,
+     "end": 33.87
+    },
+    {
+     "w": "people",
+     "start": 33.87,
+     "end": 34.25
+    },
+    {
+     "w": "dumped",
+     "start": 34.25,
+     "end": 34.47
+    },
+    {
+     "w": "them.",
+     "start": 34.47,
+     "end": 34.71
+    }
+   ]
+  },
+  {
+   "text": "Now they live on almost every continent.",
+   "start": 34.96,
+   "end": 37.04,
+   "words": [
+    {
+     "w": "Now",
+     "start": 34.96,
+     "end": 35.15
+    },
+    {
+     "w": "they",
+     "start": 35.15,
+     "end": 35.33
+    },
+    {
+     "w": "live",
+     "start": 35.33,
+     "end": 35.51
+    },
+    {
+     "w": "on",
+     "start": 35.51,
+     "end": 35.69
+    },
+    {
+     "w": "almost",
+     "start": 35.69,
+     "end": 36.03
+    },
+    {
+     "w": "every",
+     "start": 36.03,
+     "end": 36.58
+    },
+    {
+     "w": "continent.",
+     "start": 36.58,
+     "end": 37.04
+    }
+   ]
+  },
+  {
+   "text": "They're on the list of the world's worst invasive species.",
+   "start": 37.32,
+   "end": 39.9,
+   "words": [
+    {
+     "w": "They're",
+     "start": 37.32,
+     "end": 37.53
+    },
+    {
+     "w": "on",
+     "start": 37.53,
+     "end": 37.74
+    },
+    {
+     "w": "the",
+     "start": 37.74,
+     "end": 37.95
+    },
+    {
+     "w": "list",
+     "start": 37.95,
+     "end": 38.16
+    },
+    {
+     "w": "of",
+     "start": 38.16,
+     "end": 38.36
+    },
+    {
+     "w": "the",
+     "start": 38.36,
+     "end": 38.57
+    },
+    {
+     "w": "world's",
+     "start": 38.57,
+     "end": 38.77
+    },
+    {
+     "w": "worst",
+     "start": 38.77,
+     "end": 39.0
+    },
+    {
+     "w": "invasive",
+     "start": 39.0,
+     "end": 39.54
+    },
+    {
+     "w": "species.",
+     "start": 39.54,
+     "end": 39.9
+    }
+   ]
+  },
+  {
+   "text": "And the weirdest twist?",
+   "start": 40.16,
+   "end": 41.12,
+   "words": [
+    {
+     "w": "And",
+     "start": 40.16,
+     "end": 40.36
+    },
+    {
+     "w": "the",
+     "start": 40.36,
+     "end": 40.56
+    },
+    {
+     "w": "weirdest",
+     "start": 40.56,
+     "end": 40.92
+    },
+    {
+     "w": "twist?",
+     "start": 40.92,
+     "end": 41.12
+    }
+   ]
+  },
+  {
+   "text": "When the pond freezes, it buries itself in the mud, barely breathing, and waits for spring.",
+   "start": 41.32,
+   "end": 45.87,
+   "words": [
+    {
+     "w": "When",
+     "start": 41.32,
+     "end": 41.52
+    },
+    {
+     "w": "the",
+     "start": 41.52,
+     "end": 41.73
+    },
+    {
+     "w": "pond",
+     "start": 41.73,
+     "end": 41.92
+    },
+    {
+     "w": "freezes,",
+     "start": 41.92,
+     "end": 42.25
+    },
+    {
+     "w": "it",
+     "start": 42.25,
+     "end": 42.54
+    },
+    {
+     "w": "buries",
+     "start": 42.54,
+     "end": 42.92
+    },
+    {
+     "w": "itself",
+     "start": 42.92,
+     "end": 43.25
+    },
+    {
+     "w": "in",
+     "start": 43.25,
+     "end": 43.44
+    },
+    {
+     "w": "the",
+     "start": 43.44,
+     "end": 43.64
+    },
+    {
+     "w": "mud,",
+     "start": 43.64,
+     "end": 44.01
+    },
+    {
+     "w": "barely",
+     "start": 44.01,
+     "end": 44.49
+    },
+    {
+     "w": "breathing,",
+     "start": 44.49,
+     "end": 45.0
+    },
+    {
+     "w": "and",
+     "start": 45.0,
+     "end": 45.19
+    },
+    {
+     "w": "waits",
+     "start": 45.19,
+     "end": 45.43
+    },
+    {
+     "w": "for",
+     "start": 45.43,
+     "end": 45.68
+    },
+    {
+     "w": "spring.",
+     "start": 45.68,
+     "end": 45.87
+    }
+   ]
+  },
+  {
+   "text": "Can't keep yours?",
+   "start": 46.25,
+   "end": 47.0,
+   "words": [
+    {
+     "w": "Can't",
+     "start": 46.25,
+     "end": 46.52
+    },
+    {
+     "w": "keep",
+     "start": 46.52,
+     "end": 46.76
+    },
+    {
+     "w": "yours?",
+     "start": 46.76,
+     "end": 47.0
+    }
+   ]
+  },
+  {
+   "text": "Call a rescue.",
+   "start": 47.2,
+   "end": 47.89,
+   "words": [
+    {
+     "w": "Call",
+     "start": 47.2,
+     "end": 47.42
+    },
+    {
+     "w": "a",
+     "start": 47.42,
+     "end": 47.64
+    },
+    {
+     "w": "rescue.",
+     "start": 47.64,
+     "end": 47.89
+    }
+   ]
+  },
+  {
+   "text": "Never a pond.",
+   "start": 48.1,
+   "end": 48.89,
+   "words": [
+    {
+     "w": "Never",
+     "start": 48.1,
+     "end": 48.45
+    },
+    {
+     "w": "a",
+     "start": 48.45,
+     "end": 48.66
+    },
+    {
+     "w": "pond.",
+     "start": 48.66,
+     "end": 48.89
+    }
+   ]
+  },
+  {
+   "text": "So if she had asked me, I'd have said: keep the tank.",
+   "start": 49.17,
+   "end": 51.92,
+   "words": [
+    {
+     "w": "So",
+     "start": 49.17,
+     "end": 49.38
+    },
+    {
+     "w": "if",
+     "start": 49.38,
+     "end": 49.59
+    },
+    {
+     "w": "she",
+     "start": 49.59,
+     "end": 49.8
+    },
+    {
+     "w": "had",
+     "start": 49.8,
+     "end": 50.0
+    },
+    {
+     "w": "asked",
+     "start": 50.0,
+     "end": 50.22
+    },
+    {
+     "w": "me,",
+     "start": 50.22,
+     "end": 50.43
+    },
+    {
+     "w": "I'd",
+     "start": 50.43,
+     "end": 50.64
+    },
+    {
+     "w": "have",
+     "start": 50.64,
+     "end": 50.84
+    },
+    {
+     "w": "said:",
+     "start": 50.84,
+     "end": 51.05
+    },
+    {
+     "w": "keep",
+     "start": 51.05,
+     "end": 51.5
+    },
+    {
+     "w": "the",
+     "start": 51.5,
+     "end": 51.71
+    },
+    {
+     "w": "tank.",
+     "start": 51.71,
+     "end": 51.92
+    }
+   ]
+  },
+  {
+   "text": "Now you know.",
+   "start": 52.18,
+   "end": 52.83,
+   "words": [
+    {
+     "w": "Now",
+     "start": 52.18,
+     "end": 52.4
+    },
+    {
+     "w": "you",
+     "start": 52.4,
+     "end": 52.61
+    },
+    {
+     "w": "know.",
+     "start": 52.61,
+     "end": 52.83
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  [
+   2.49,
+   2.75
+  ],
+  [
+   3.63,
+   3.89
+  ],
+  [
+   4.72,
+   5.03
+  ],
+  [
+   5.68,
+   6.15
+  ],
+  [
+   8.66,
+   8.95
+  ],
+  [
+   10.84,
+   11.22
+  ],
+  [
+   12.04,
+   12.25
+  ],
+  [
+   13.67,
+   13.98
+  ],
+  [
+   14.98,
+   15.54
+  ],
+  [
+   15.96,
+   16.26
+  ],
+  [
+   18.15,
+   18.39
+  ],
+  [
+   19.18,
+   19.28
+  ],
+  [
+   20.2,
+   20.44
+  ],
+  [
+   22.02,
+   22.21
+  ],
+  [
+   24.52,
+   24.72
+  ],
+  [
+   25.66,
+   25.85
+  ],
+  [
+   27.22,
+   27.42
+  ],
+  [
+   27.96,
+   28.13
+  ],
+  [
+   29.23,
+   29.5
+  ],
+  [
+   30.37,
+   30.58
+  ],
+  [
+   33.45,
+   33.65
+  ],
+  [
+   34.71,
+   34.96
+  ],
+  [
+   36.12,
+   36.21
+  ],
+  [
+   37.04,
+   37.32
+  ],
+  [
+   39.9,
+   40.16
+  ],
+  [
+   41.12,
+   41.32
+  ],
+  [
+   42.35,
+   42.45
+  ],
+  [
+   43.78,
+   43.96
+  ],
+  [
+   44.73,
+   44.9
+  ],
+  [
+   45.87,
+   46.25
+  ],
+  [
+   47.0,
+   47.2
+  ],
+  [
+   47.89,
+   48.1
+  ],
+  [
+   48.89,
+   49.17
+  ],
+  [
+   51.06,
+   51.28
+  ],
+  [
+   51.92,
+   52.18
+  ]
+ ]
+}

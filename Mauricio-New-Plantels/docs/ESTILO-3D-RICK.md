@@ -61,3 +61,11 @@ Nuevo en el kit (todo en `cast.js`, `mauricio.js`, `pond.js`, `world.js`):
 - **Música**: `node tools/build.js ../v/video.js --music ../v/audio/cancion.mp3 --music-start 8 --music-vol 0.16` → `out/NAME_with_music.mp4` (Kevin MacLeod "Sneaky Snitch", CC BY 4.0: poner la atribución en la descripción).
 - **Retiming con la voz real**: el `video.js` de la v2 define las anclas `A` (segundos de cada toma). Con el mp3: `python3 tools/voice.py ../v/voice.mp3 ../v/voice_env.js`, ajustar `A` y la lista de `captions` a las frases reales, descomentar `voice`/`env` y renderizar.
 - **Plantilla de plan** (50–55 s): ver `investigacion/lecciones-aprendidas.md` §8 (fotograma 0 acción, "Wrong." oscuro, reveal 12–15 s, subtítulos rojos, lo más raro al final, último plano = fotograma 0).
+
+## 9. Retiming con la voz real (receta que funciona, v2 de la tortuga)
+1. Guion en `units.txt` (una frase por línea, en orden). `python3 tools/align.py voice.mp3 units.txt align.json` → inicio/fin de cada frase y de cada palabra (silencios + sílabas, sin descargar modelos). Con `--tempo 1.15 --save voice.mp3` acelera la voz (meta 50–55 s).
+2. Si una pausa pedida (p. ej. media pausa tras el golpe) sale corta: insertar silencio con ffmpeg (`atrim` + `anullsrc` + `concat`) y volver a alinear.
+3. `python3 tools/caps.py align.json --big 4 > caps.txt` → pegar en `captions: [...]` (`--big` = frases de una palabra grande roja `'!Wrong.'`). `python3 tools/voice.py voice.mp3 voice_env.js` → boca.
+4. Tabla de anclas `A`: cada toma empieza ~0,08 s antes de su palabra; salpicaduras/golpes caen en la palabra (p. ej. splash en "pond"); ≥ 0,85 s de remate antes del corte; tomas ≤ 1,3 s con efectos cortos.
+5. `qa.js` + `review.js` (mirar TODAS las hojas) + stills de lo nuevo; luego render con `--music … --music-vol 0.13`.
+

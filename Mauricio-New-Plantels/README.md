@@ -133,4 +133,4 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - `cast.js`: the story characters (Arkhipov, captain, commissar, sailors) used by `scene`.
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
-- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
+- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/align.py` + `tools/caps.py`: per-word voice timings and ready-made captions from a known script (no speech recogniser needed). `tools/thumb.js`: thumbnail PNG from a one-shot video script. `tools/stills.js`: still frames and contact sheets.
