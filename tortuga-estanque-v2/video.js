@@ -141,8 +141,8 @@ VIDEO({
     {tpl:'pond', dur:d('globe'), in:'cut', scene:'globe', cam:[[0, [-7.8, 1.6, 6.2], [0, 0, 0], 40], [1.1, [0, 1.3, 10.2], [0, 0, 0], 40], [2.2, [7.6, 1.0, 6.6], [0, 0, 0], 40]], globe:{r0:1.2, spin:.55, d0:.15, dStep:.1}, things:[],
      sfx:[[0, 'whoosh', .8], [.2, 'pop', .5], [.5, 'pop', .5], [.8, 'pop', .5], [1.1, 'pop', .5], [1.4, 'pop', .5], [1.7, 'pop', .5]]},
     // 17 — "They're on the list of the world's worst invasive species." the sign and the culprit
-    {tpl:'pond', dur:d('sign'), in:'cut', cam:[[0, [0, 1.0, 16.4], [0, .8, 12.7], 46], [3.1, [0, 1.0, 15.4], [0, .8, 12.7], 42]], vig:.34,
-     things:[{t:'sign', text:'TOP 100\nWORST INVASIVE', col:'#b3121b', hl:1, x:-.1, z:12.1, base:.15, s:.82, at:.5, bw:960, bh:380}, onDock(.42, 12.6, {s:.5, flip:true, brow:1, mouth:.1})],
+    {tpl:'pond', dur:d('sign'), in:'cut', cam:[[0, [0, 1.0, 16.6], [0, .8, 12.7], 46], [3.1, [0, 1.0, 15.9], [0, .8, 12.7], 44]], vig:.34,
+     things:[{t:'sign', text:'TOP 100\nWORST INVASIVE', col:'#b3121b', hl:1, x:-.05, z:12.1, base:.15, s:.6, at:.5, bw:960, bh:380}, onDock(.4, 12.9, {s:.5, flip:true, brow:1, mouth:.1})],
      sfx:[[.5, 'stamp', 1], [.5, 'hit', .7]]},
     // 18 — "And the weirdest twist?" winter: the frozen pond, Mauricio asks
     {tpl:'pond', dur:d('twist'), in:'fade', winter:true, snow:1, cam:[[0, [.1, 1.5, 17.8], [0, 1.1, 10.8], 44], [1.8, [.1, 1.4, 16.8], [.05, 1.0, 10.8], 41]],
