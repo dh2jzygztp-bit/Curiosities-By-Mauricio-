@@ -106,12 +106,14 @@ VIDEO({
     [52.18, 52.83, 'Now you know.'],
   ],
   shots: [
-    // 1 — FRAME 0: the girl's throw. The camera floats over the pond looking back at the dock: the turtle is ALREADY in the air, flying at the lens; the SPLASH lands on the word "pond" (2.28 s); ONE shot, 3.8 s, 1.5 s of calm after the splash
-    {tpl:'pond', dur:d('s1'), cam:[[0, [-.25, 1.5, 6.2], [-.4, 1.5, 11.8], 46], [1.1, [-.2, 1.55, 6.0], [-.45, 1.1, 10.6], 46], [2.28, [-.15, 1.2, 5.3], [-.4, .35, 8.8], 44], [3.8, [-.1, 1.0, 4.8], [-.05, .4, 8.8], 42]],
+    // 1 — FRAME 0: the girl's throw, TIGHT. The turtle is already in the air and BIG (~38 % of the width) with the girl behind it; the camera TRACKS the turtle (backs away as it flies at the lens, rises and falls with it);
+    //      on the word "pond" (2.28 s) the SPLASH + a ~18 % push-in toward the water; then it slowly pulls back (zoom out) until "Set it free". ONE continuous shot, 3.8 s, no cuts.
+    {tpl:'pond', dur:d('s1'), cam:[[0, [-.5, 1.5, 8.0], [-.65, 1.6, 12.0], 46], [.57, [-.45, 1.7, 7.2], [-.7, 1.9, 11.2], 46], [1.14, [-.4, 1.65, 6.4], [-.55, 1.8, 10.4], 46], [1.71, [-.35, 1.4, 5.7], [-.45, 1.2, 9.6], 46], [2.2, [-.3, 1.0, 5.0], [-.42, .15, 8.85], 46],
+                                [2.28, [-.3, .98, 5.0], [-.42, .15, 8.8], 46], [2.55, [-.27, .8, 5.7], [-.4, .15, 8.8], 38], [3.8, [-.1, 1.1, 4.2], [-.1, .7, 9.4], 46]],
      things:[girl(-.35, [[0, 'happy', 'down', 'throw'], [.65, 'happy', 'down', 'wave'], [2.4, 'happy', 'relax', 'wave']], {s:1.05, fit:false}),
              {t:'turtle', kind:'slider', x:-1.0, z:12.0, base:1.55, baseTo:-.12, s:.9, to:[-.4, 8.8], at:0, toDur:2.28, lin:true, arc:1.2, spin:4.2, until:2.28, brow:.1},
              hero(-.4, 8.8, {to:[.4, 8.5], at:2.28, toDur:1.35, s:.8, at0:2.28, flip:true})],
-     splash:[[2.28, -.4, -.12, 8.8, 2.2]], rip:[[2.28, -.4, 8.8, 1.4]], shake:[2.28], sfx:[[0, 'whoosh', .8], [2.28, 'splash', 1]]},
+     splash:[[2.28, -.4, -.12, 8.8, 1.7], [2.30, -.55, -.12, 8.7, 1.4], [2.32, -.25, -.12, 8.9, 1.4], [2.34, -.4, -.12, 8.6, 1.1]], rip:[[2.28, -.4, 8.8, 1.8], [2.45, -.4, 8.8, 1.2]], shake:[2.28], sfx:[[0, 'whoosh', .8], [2.28, 'splash', 1]]},
     // 2 — "Set it free. Happy ending, right?" she waves on the dock, THE END sign, the turtle swims happily
     {tpl:'pond', dur:d('s2'), in:'cut', cam:[[0, [.05, 1.55, 17.0], [.05, 1.15, 10.2], 47], [1.5, [.05, 1.5, 16.2], [.05, 1.1, 10.0], 44]],
      things:[girl(.55, [[0, 'happy', 'relax', 'wave'], [.7, 'happy', 'up', 'wave']], {s:1, fit:false}), {t:'sign', text:'THE END', col:'#ff7fb2', x:-.6, z:11.8, base:.15, s:.55, at:.25, rot:-.05},
@@ -129,9 +131,9 @@ VIDEO({
     {tpl:'pond', dur:d('sil'), in:'cut', cam:[[0, [-1.2, .6, .8], [-2.2, .55, -3.2], 42], [2.9, [-1.6, .5, .2], [-2.2, .5, -3.2], 38]], grade:'rgba(40,60,120,.30)', vig:.5,
      things:[big(.3, {s:1.6, to:[-1.0, -1.6], baseTo:-.12, at:.4, toDur:1.0, arc:.12, flip:false, sil:'#04070a', silA:.96})],
      splash:[[1.35, -1.0, -.12, -1.6, 1.5]], rip:[[1.35, -1.0, -1.6, 1.2]], shake:[1.35], sfx:[[0, 'rumble', .55], [1.35, 'splash', .9]]},
-    // 6 — REVEAL: "Same turtle. Now the size of a dinner plate." the giant turtle (s 1.9) next to the little natives (s .3), HUGE, the photo of HER, and a dinner plate popping in beside it
-    {tpl:'pond', dur:d('revA'), in:'cut', cam:[[0, [-.8, .85, 6.2], [-1.5, .6, -3.2], 42], [2.45, [-1.0, .9, 5.2], [-1.5, .62, -3.2], 40]], punch:[0], shake:[0], bloom:1.4, grade:'rgba(255,160,60,.30)', flash:[[0, .1, '#ffffff']], big:[[0, 1.0, 'HUGE']], photo:{at:1.0, x:.74, y:.25, sc:.72, rot:-.12},
-     things:[big(-.1, {s:1.9, brow:.9, mouth:.05, flip:true}), {t:'plate', x:-1.31, z:-2.87, base:.36, s:1.0, at:1.9}, nat(-1.45, {s:.38}), nat(-1.95, {s:.34}), nat(1.75, {s:.36, flip:true})],
+    // 6 — REVEAL: "Same turtle. Now the size of a dinner plate." the giant turtle fills ~60 % of the width, a dinner plate right beside it (a bit smaller, in full view), HUGE, the photo of HER
+    {tpl:'pond', dur:d('revA'), in:'cut', cam:[[0, [-2.07, .8, 3.6], [-2.07, .66, -3.1], 40], [2.45, [-2.07, .84, 3.45], [-2.07, .68, -3.1], 39]], punch:[0], shake:[0], bloom:1.4, grade:'rgba(255,160,60,.30)', flash:[[0, .1, '#ffffff']], big:[[0, 1.0, 'HUGE']], photo:{at:1.0, x:.74, y:.25, sc:.72, rot:-.12},
+     things:[big(-.3, {s:1.5, brow:.9, mouth:.05, flip:true}), {t:'plate', x:-1.74, z:-2.82, base:.36, s:.6, at:1.9}],
      sfx:[[0, 'hit', 1], [0, 'boom', 1], [1.0, 'pop', .8], [1.0, 'ding', .6], [1.9, 'pop', .7]]},
     // 7 — "And it wasn't alone." (2.55 s) the camera RISES and opens up: a pond FULL of turtles with big ones in the foreground; deep hit when it lands (1.4 s, on the end of "alone"), then it stays STILL (the half-second pause + "How?")
     {tpl:'pond', dur:d('revB'), in:'cut', cam:[[0, [-.8, 1.0, 4.4], [-2.0, .5, -3.0], 44], [1.4, [.3, 4.6, 7.2], [-.2, -.2, -1.0], 46], [2.55, [.3, 4.6, 7.2], [-.2, -.2, -1.0], 46]], bloom:1.2, punch:[1.4], shake:[1.4],
@@ -208,7 +210,7 @@ VIDEO({
      things:[girl(-.35, [[0, 'happy', 'relax', 'hold'], [1.2, 'happy', 'up', 'hold']], {s:1, fit:false}), {t:'tank', x:.55, z:12.5, base:.15, s:.68, at:.2}],
      sfx:[[.2, 'pop', .7], [1.0, 'ding', .6]]},
     // 24 — "Now you know." LOOP: EXACTLY the first frame of the video (same camera, same pose, the turtle hovering at her hand where frame 0 has it) → the Short loops seamlessly
-    {tpl:'pond', dur:d('loop'), in:'cut', cam:[[0, [-.25, 1.5, 6.2], [-.4, 1.5, 11.8], 46], [1.1, [-.25, 1.5, 6.2], [-.4, 1.5, 11.8], 46]],
+    {tpl:'pond', dur:d('loop'), in:'cut', cam:[[0, [-.5, 1.5, 8.0], [-.65, 1.6, 12.0], 46], [1.1, [-.5, 1.5, 8.0], [-.65, 1.6, 12.0], 46]],
      things:[girl(-.35, [[0, 'happy', 'down', 'throw']], {s:1.05, fit:false}),
              {t:'turtle', kind:'slider', x:-1.0, z:12.0, base:1.55, baseTo:-.12, s:.9, to:[-.4, 8.8], at:99, toDur:2.28, lin:true, arc:1.2, spin:4.2, until:2.28, brow:.1}],
      sfx:[[.05, 'whoosh', .5]]},
