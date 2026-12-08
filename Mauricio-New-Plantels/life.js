@@ -247,7 +247,8 @@ function buildAll(){
     plane(sc, 40, 12, lam(0xffffff, T.curtain), 0, 6, -9); box(sc, 18, .5, 5, lam(0x221c2a), 0, .25, -6.5);
     G.screen = board(sc, 10, 5.6, 1920, 1080, (g, w, h, lt, s, t) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0e1c4a'); gr.addColorStop(1, '#2a0f3a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 2; for (let y = 0; y < h; y += 8){ g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-      let L = (s.screen && s.screen.lines) || ['WARREN', 'BUFFETT']; ((s.screen && s.screen.seq) || []).forEach(q => { if (lt >= q[0]) L = q[1]; }); g.textAlign = 'center'; g.textBaseline = 'middle'; L.forEach((l, i) => { const sz = (s.screen && s.screen.size) || 300; g.font = `900 ${sz}px ${FONT}`; g.lineWidth = 26; g.strokeStyle = '#000'; const y = h/2 + (i - (L.length - 1)/2)*sz*1.02; g.strokeText(l, w/2, y); g.fillStyle = i === L.length - 1 ? '#ffd23c' : '#ffffff'; g.fillText(l, w/2, y); }); }, 0, 3.6, -6.6);
+      let L = (s.screen && s.screen.lines) || ['WARREN', 'BUFFETT']; ((s.screen && s.screen.seq) || []).forEach(q => { if (lt >= q[0]) L = q[1]; }); g.textAlign = 'center'; g.textBaseline = 'middle'; let sz = (s.screen && s.screen.size) || 300; g.font = `900 ${sz}px ${FONT}`; while (Math.max(...L.map(l => g.measureText(l).width)) > w*(s.screen && s.screen.fit || .62) && sz > 60){ sz -= 6; g.font = `900 ${sz}px ${FONT}`; }
+      L.forEach((l, i) => { g.lineWidth = 26; g.strokeStyle = '#000'; const y = h/2 + (i - (L.length - 1)/2)*sz*1.02; g.strokeText(l, w/2, y); g.fillStyle = i === L.length - 1 ? '#ffd23c' : '#ffffff'; g.fillText(l, w/2, y); }); }, 0, 3.6, -6.6);
     box(sc, 10.4, 6, .2, lam(0x111111), 0, 3.6, -6.8);
     // 3D bars for "99 % after 50": 9 bars, ages 15..95
     G.bars = []; const bmA = lam(0x4dabf7, null, {emissive:0x0a2a44}), bmB = lam(0xffc43a, null, {emissive:0x4a2a00}); for (let i = 0; i < 9; i++){ const m = box(sc, .44, 1, .44, i < 4 ? bmA : bmB, -2.2 + i*.55, .5, -2.4); G.bars.push(m); }
@@ -258,12 +259,14 @@ function buildAll(){
   // sprite pools (billboards)
   const CLS = {charHi:{w:1600, h:2000, ph:2.12, base:'char'}, char:{w:800, h:1000, ph:2.12, base:'char'}, crit:{w:2000, h:1250, ph:1.0, base:'crit'}, mini:{w:600, h:375, ph:1.0, base:'crit'}};
   G.CLS = CLS;
+  G.blobTex = ctex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w/2, h/2, 0, w/2, h/2, w/2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.55, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
   G.sprite = (cls, i) => { const k = cls + i; if (G.pools[k]) return G.pools[k]; const C = CLS[cls]; const cvs = document.createElement('canvas'); cvs.width = C.w; cvs.height = C.h; const cx = cvs.getContext('2d');
     const tex = new THREE.CanvasTexture(cvs); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 8;
     const PW = C.ph*C.w/C.h; const gg = new THREE.PlaneGeometry(PW, C.ph); gg.translate(0, C.base === 'char' ? C.ph/2 - C.ph*.04 : C.ph*.3, 0);
     const mat = new THREE.MeshBasicMaterial({map:tex, transparent:true, alphaTest:.05, side:THREE.DoubleSide, fog:false}); const mesh = new THREE.Mesh(gg, mat); mesh.rotation.order = 'YXZ';
-    const blob = new THREE.Mesh(new THREE.CircleGeometry(.5, 24), new THREE.MeshBasicMaterial({color:0x10140a, transparent:true, opacity:.32, depthWrite:false})); blob.rotation.x = -Math.PI/2;
-    const o = {cvs, cx, tex, mesh, blob, C}; G.pools[k] = o; return o; };
+    const blob = new THREE.Mesh(new THREE.CircleGeometry(.5, 32), new THREE.MeshBasicMaterial({map:G.blobTex, color:0x000000, transparent:true, opacity:.62, depthWrite:false, fog:false})); blob.rotation.x = -Math.PI/2;
+    const shadow = new THREE.Mesh(gg, new THREE.MeshBasicMaterial({map:tex, color:0x000000, transparent:true, opacity:.3, depthWrite:false, side:THREE.DoubleSide, fog:false})); shadow.rotation.order = 'YXZ';
+    const o = {cvs, cx, tex, mesh, blob, shadow, C}; G.pools[k] = o; return o; };
   G.actors = new THREE.Group();
   return G;
 }
@@ -282,7 +285,7 @@ const DRAW = {
     L(-200, 120, '#d99a3c', 320, 140); L(-84, 40, '#5bbf4a', 345, 20); L(-46, 46, '#e63946', 338, 20); L(-2, 70, '#6b3a1e', 338, 30); L(66, 40, '#ffd43b', 345, 16); L(104, 86, '#d99a3c', 325, 50);
     c.fillStyle = '#fff3c4'; for (let i = 0; i < 9; i++){ c.beginPath(); c.ellipse(-210 + i*52, -160 + (i%3)*14, 10, 5, .3, 0, TAU); c.fill(); } c.restore(); },
   key(c, p, t){ c.save(); c.translate(500, 300); c.rotate(-.2); c.beginPath(); c.arc(-230, 0, 120, 0, TAU); fs(c, '#ffd23c', 14); c.beginPath(); c.arc(-230, 0, 50, 0, TAU); fs(c, '#8a5a00', 10); c.beginPath(); c.roundRect(-120, -36, 420, 72, 20); fs(c, '#ffd23c', 12); c.beginPath(); c.rect(200, 30, 50, 90); fs(c, '#ffd23c', 10); c.beginPath(); c.rect(110, 30, 40, 70); fs(c, '#ffd23c', 10); c.restore(); },
-  cal(c, p){ c.save(); c.translate(500, 270); c.beginPath(); c.roundRect(-300, -240, 600, 480, 30); fs(c, '#fbfaf5', 12); c.beginPath(); c.roundRect(-300, -240, 600, 130, [30, 30, 0, 0]); fs(c, '#d62828', 12); txt(c, p.month || 'DECEMBER', 0, -175, 90, '#fff'); txt(c, String(p.day ?? 1), 0, 40, 250, OL); txt(c, String(p.year ?? 2026), 0, 190, 74, '#555'); c.restore(); },
+  cal(c, p){ c.save(); c.translate(500, 270); c.beginPath(); c.roundRect(-300, -240, 600, 480, 30); fs(c, '#fbfaf5', 12); c.beginPath(); c.roundRect(-300, -240, 600, 130, [30, 30, 0, 0]); fs(c, '#d62828', 12); txt(c, p.month || 'DECEMBER', 0, -175, 90, '#fff'); if (p.day == null){ txt(c, String(p.year ?? 2026), 0, 60, 200, OL); } else { txt(c, String(p.day), 0, 40, 250, OL); txt(c, String(p.year ?? 2026), 0, 190, 74, '#555'); } c.restore(); },
   sign(c, p){ c.save(); c.translate(500, 0); c.lineWidth = 24; c.strokeStyle = '#6b4a2b'; c.beginPath(); c.moveTo(0, 500); c.lineTo(0, 200); c.stroke(); const lines = (p.text || 'SIGN').split('\n'); c.beginPath(); c.roundRect(-380, 0, 760, 240, 24); fs(c, p.col || '#1f6b3a', 12);
     lines.forEach((l, i) => txt(c, l, 0, 120 + (i - (lines.length - 1)/2)*100, lines.length > 1 ? 92 : 130, p.fg || '#fff')); c.restore(); },
   spark(c, p, t){ c.save(); c.translate(500, 300); c.rotate(t*2); c.fillStyle = '#fff6c8'; c.beginPath(); for (let i = 0; i < 8; i++){ const r = i%2 ? 50 : 200; c.lineTo(Math.cos(i/8*TAU)*r, Math.sin(i/8*TAU)*r); } c.closePath(); c.fill(); c.restore(); },
@@ -306,7 +309,7 @@ TPL.life = {dur:2.5, draw(c, lt, s, X){
   const cp = camAt(s.cam || [[0, [0, 1.4, 6], [0, 1.1, 0], 42], [1, [0, 1.4, 6], [0, 1.1, 0], 42]], lt), sway = s.sway ?? 1;
   let pz = 0, sh = 0; (s.punch || []).forEach(p => { const a = lt - p; if (a >= 0 && a < .6) pz = Math.max(pz, Math.exp(-a*8)); }); (s.shake || []).forEach(p => { const a = lt - p; if (a >= 0 && a < .6) sh = Math.max(sh, Math.exp(-a*7)); });
   cam.position.set(cp.pos[0] + Math.sin(t*1.3)*.03*sway + Math.sin(t*47)*.04*sh, cp.pos[1] + Math.sin(t*1.9 + 1)*.025*sway + Math.sin(t*53)*.04*sh, cp.pos[2] + Math.sin(t*.9 + 2)*.03*sway);
-  cam.up.set(0, 1, 0); cam.lookAt(cp.look[0], cp.look[1], cp.look[2]); cam.rotateZ((s.roll || 0) + Math.sin(t*.8)*.01*sway + Math.sin(t*41)*.01*sh); cam.fov = cp.fov*(1 - .11*pz); cam.updateProjectionMatrix();
+  cam.up.set(0, 1, 0); cam.lookAt(cp.look[0], cp.look[1], cp.look[2]); cam.rotateZ((s.roll || 0) + Math.sin(t*.8)*.01*sway + Math.sin(t*41)*.01*sh); cam.fov = cp.fov*(1 - (s.punchK ?? .11)*pz); cam.updateProjectionMatrix();
   // ---------------- per-scene animation
   if (scene === 'street'){ const T = TIMES[s.time || 'day']; const u = g.stSky.material.uniforms; u.top.value.set(T.sky[0]); u.mid.value.set(T.sky[1]); u.hor.value.set(T.sky[2]); u.sunC.value.set(T.sky[3]);
     g.stHemi.color.setHex(T.hemi[0]); g.stHemi.groundColor.setHex(T.hemi[1]); g.stHemi.intensity = T.hemi[2]; g.stSun.color.setHex(T.sun[0]); g.stSun.intensity = T.sun[1]; sc.fog.color.set(T.fog);
@@ -315,20 +318,20 @@ TPL.life = {dur:2.5, draw(c, lt, s, X){
   if (scene === 'mill'){ g.smoke.forEach((sp, i) => { const ch = g.chimneys[i%2], a = ((t*.22 + i/g.smoke.length*2) % 1); sp.position.set(ch[0] + a*6 + Math.sin(i)*.5, ch[1] + a*12, ch[2] + Math.cos(i)*.4); sp.scale.setScalar(1.5 + a*7); sp.material.opacity = .55*(1 - a)*(s.smoke ?? 1); }); }
   if (scene === 'vault' || scene === 'stage'){ const im = scene === 'vault' ? g.bills : g.stageMoney, n = im.count, M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S1 = new THREE.Vector3(1, 1, 1);
     const rate = scene === 'vault' ? (s.rain ?? 1) : (s.rain ?? 0);
-    for (let i = 0; i < n; i++){ const b = g.billSeed[i%g.billSeed.length], fall = ((b[1] - t*b[4]*1.3) % 10 + 10) % 10; const on = i < n*rate; V.set(b[0] + Math.sin(t*1.3 + b[3])*.4, on ? fall - .5 : -50, b[2] + (scene === 'stage' ? 2 : 0)); E.set(Math.sin(t*2 + b[5])*1.2, t*b[4] + b[3], Math.cos(t*1.7 + b[3])*.8); Q.setFromEuler(E); M4.compose(V, Q, S1); im.setMatrixAt(i, M4); } im.instanceMatrix.needsUpdate = true; }
+    for (let i = 0; i < n; i++){ const b = g.billSeed[i%g.billSeed.length], fall = ((b[1] - t*b[4]*1.3) % 10 + 10) % 10; const on = i < n*rate; const bx = scene === 'stage' ? Math.sign(b[0] || 1)*(2.1 + Math.abs(b[0])*.6) : b[0], bz = scene === 'stage' ? b[2]*.45 + 1.6 : b[2]; V.set(bx + Math.sin(t*1.3 + b[3])*.3, on ? fall - .5 : -50, bz); E.set(Math.sin(t*2 + b[5])*1.2, t*b[4] + b[3], Math.cos(t*1.7 + b[3])*.8); Q.setFromEuler(E); M4.compose(V, Q, S1); im.setMatrixAt(i, M4); } im.instanceMatrix.needsUpdate = true; }
   if (scene === 'hill'){ const b = s.ball || {at:0, dur:s.dur, r0:.25, r1:2.4, z0:-8, z1:8, x:0}; const k = clamp((lt - (b.at ?? 0))/(b.dur ?? s.dur)), r = (b.r0 ?? .25)*Math.pow((b.r1 ?? 2.4)/(b.r0 ?? .25), k), z = lerp(b.z0 ?? -8, b.z1 ?? 8, easeOut(k)*.4 + k*.6);
     g.ball.position.set(b.x ?? 0, g.hillY(b.x ?? 0, z) + r*.9, z); g.ball.scale.setScalar(r); g.ball.rotation.x = z/r; g.trail.position.set(b.x ?? 0, g.hillY(b.x ?? 0, (z + (b.z0 ?? -8))/2) + .06, (z + (b.z0 ?? -8))/2); g.trail.scale.set(r*1.6, Math.max(.01, z - (b.z0 ?? -8)), 1); g.trail.rotation.x = -Math.PI/2 + Math.atan(.16); }
   if (scene === 'globe'){ g.globe.rotation.y = t*.25; }
   if (scene === 'stage'){ const B = s.bars; g.bars.forEach((m, i) => { const vis = !!B; m.visible = vis; g.barLbl[i].visible = vis; if (!vis) return; const k = clamp((lt - (B.at ?? 0) - i*(B.step ?? .22))/.5), hv = i < 4 ? .08 + i*.05 : .5*Math.pow(1.62, i - 3); const hh = Math.max(.02, hv*easeOut(k)); m.scale.y = hh; m.position.y = hh/2; }); }
   g.boards.forEach(b => { if (b.sc && !isIn(b.sc, sc)) return; const {cv, g: g2} = b.tx.userData; g2.setTransform(1, 0, 0, 1, 0, 0); b.draw(g2, cv.width, cv.height, lt, s, t); b.tx.needsUpdate = true; });
   // ---------------- things (billboards)
-  const things = s.things || [], used = {}; Object.values(g.pools).forEach(o => { o.mesh.visible = false; o.blob.visible = false; });
+  const things = s.things || [], used = {}; Object.values(g.pools).forEach(o => { o.mesh.visible = false; o.blob.visible = false; o.shadow.visible = false; });
   const ground = (x, z) => scene === 'hill' ? g.hillY(x, z) - .02 : 0;
   for (let ti = 0; ti < things.length; ti++){ const th = things[ti];
     if (th.at0 != null && lt < th.at0) continue; if (th.until != null && lt >= th.until) continue;
     const isChar = th.t === 'buf', cls = isChar ? (th.hi ? 'charHi' : 'char') : (th.mini ? 'mini' : 'crit');
     const idx = used[cls] = (used[cls] ?? -1) + 1, o = g.sprite(cls, idx), C = o.C;
-    if (o.mesh.parent !== g.actors) g.actors.add(o.mesh, o.blob);
+    if (o.mesh.parent !== g.actors) g.actors.add(o.mesh, o.blob, o.shadow);
     const kk = th.to ? (th.lin ? clamp((lt - (th.at ?? 0))/(th.toDur ?? s.dur)) : ease(clamp((lt - (th.at ?? 0))/(th.toDur ?? s.dur)))) : 0;
     let x = lerp(th.x ?? 0, th.to ? th.to[0] : th.x ?? 0, kk), z = lerp(th.z ?? 0, th.to ? th.to[1] : th.z ?? 0, kk);
     const sca = lerp(th.s ?? 1, th.sTo ?? th.s ?? 1, ease(clamp((lt - (th.sAt ?? 0))/(th.sDur ?? s.dur))));
@@ -346,7 +349,9 @@ TPL.life = {dur:2.5, draw(c, lt, s, X){
       const holdFn = hp ? (cc, hx, hy) => { cc.save(); cc.translate(hx, hy); cc.rotate(hp[2]); cc.scale(hp[0], hp[0]); cc.translate(-500, -300 + hp[1]*1000); DRAW[th.hold](cc, th, t, lt); cc.restore(); } : null;
       const mscale = cls === 'charHi' ? 3 : 1.5;
       BUF.full(o.cx, C.w/2, C.h*.96, mscale, {age, t, expr:cur[1] || 'neutral', armL:cur[2] || 'down', armR:cur[3] || 'down', talk:th.talk ? X.talk(lt) : 0, blink:X.blink(lt + idx), tilt:Math.sin(t*2.1 + idx)*.035 + (th.tiltBody || 0), headY:-bump*10 + Math.sin(t*3.1)*3, look:th.look, hold:holdFn, walk:th.walk ? t*th.walk : 0, bike:th.bike, cane:th.cane, flip:th.flip});
-      o.blob.visible = !th.noBlob; o.blob.position.set(x, base + .012, z); o.blob.scale.setScalar(sca*(th.bike ? 2 : 1.25));
+      o.blob.visible = !th.noBlob; o.blob.position.set(x, base + .014, z); o.blob.scale.set(sca*(th.bike ? 2.3 : 1.5), sca*(th.bike ? 1.1 : .9), 1); o.blob.material.opacity = .62*op;
+      // cast shadow: the sprite's silhouette lying on the ground, pointing away from the camera and a little to the side (key light front-left)
+      if (!th.noBlob && s.castShadow !== false){ const sh = o.shadow; sh.visible = true; sh.position.set(x, base + .01, z); sh.scale.set(sca, sca*(s.shadowLen ?? .5), sca); sh.rotation.set(-Math.PI/2 + (scene === 'hill' ? Math.atan(.16) : 0), yaw + (s.shadowAng ?? .55), 0); sh.material.opacity = (s.shadowOp ?? .3)*op; }
     } else {
       o.cx.save(); o.cx.scale(C.w/1000, C.w/1000); if (th.flip){ o.cx.translate(1000, 0); o.cx.scale(-1, 1); } DRAW[th.t](o.cx, th, t, lt); o.cx.restore();
       if (!th.noBlob && th.base == null){ o.blob.visible = true; o.blob.position.set(x, base + .012, z); o.blob.scale.setScalar(sca*.8); }

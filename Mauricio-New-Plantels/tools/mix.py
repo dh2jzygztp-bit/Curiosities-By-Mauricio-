@@ -3,6 +3,7 @@ and (optionally) a music track ducked under the voice.
 
   python3 tools/mix.py --events out/NAME_events.json --total 44.0 --out out/NAME_mix.wav
         [--voice voice.mp3] [--music song.mp3 --music-start 12 --music-vol 0.22 --out-music out/NAME_mix_music.wav]
+        [--bed clock --bed-vol 0.3]   (synthesized bed under everything, so the video is never silent)
 
 Writes the clean mix (voice + SFX, for adding a song inside TikTok / Shorts / Reels) and, when
 --music is given, a second mix with the song under the voice (for previews, or songs you have
@@ -90,7 +91,48 @@ def chomp():
 def riser(length=1.2):
     t = T(length); f = 200 + 1800*(t/length)**2
     return norm(np.sin(2*np.pi*np.cumsum(f)/SR)*0.5 + filt(noise(length), lo=1500)*0.5*(t/length)) * (t/length)**1.5 * 0.5
-SFX = {'splash': splash, 'chomp': chomp, 'riser': riser, 'crack': crack, 'sizzle': sizzle, 'wind': wind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+def flip():
+    # a date changing: a fast roll of mechanical clicks that rises in pitch, landing on a bell
+    out = np.zeros(int(0.32 * SR) + int(1.6 * SR))
+    for k in range(8):
+        tt = T(0.03); f = 1700 + k * 160; i = int(k * 0.038 * SR)
+        out[i:i + len(tt)] += np.sin(2 * np.pi * f * tt) * env(len(tt), 0.0004, 0.006) * 0.55
+    d = ding(); i = int(0.31 * SR); out[i:i + len(d)] += d * 0.75
+    return out * 0.9
+def cash():
+    # register "ka-ching": a metallic clack, then two bright bells
+    t = T(1.0); clack = filt(noise(1.0), lo=2500, hi=9000) * env(len(t), 0.0004, 0.02)
+    bell = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in [(2093, 1, .35), (2637, .8, .3), (4186, .25, .15)])
+    b2 = np.zeros(len(t)); i = int(0.07 * SR); b2[i:] = bell[:len(t) - i]
+    return norm(clack * 0.8 + b2 * 0.7) * 0.6
+def swish():
+    return whoosh(0.24) * 0.8
+SFX = {'flip': flip, 'cash': cash, 'swish': swish, 'splash': splash, 'chomp': chomp, 'riser': riser, 'crack': crack, 'sizzle': sizzle, 'wind': wind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+
+
+def bed_clock(total, bpm=120):
+    """A synthesized 'time is running' bed (no samples, no rights needed): clock tick/tock on every beat,
+    a soft kick every two beats, a plucked bass line and a low pad. Continuous, so the video never goes silent."""
+    N = int(total * SR); out = np.zeros(N); beat = 60 / bpm
+    tk = T(0.05); tick_s = np.sin(2 * np.pi * 2600 * tk) * env(len(tk), 0.0004, 0.007); tock_s = np.sin(2 * np.pi * 1700 * tk) * env(len(tk), 0.0004, 0.009)
+    kt = T(0.35); kick = np.sin(2 * np.pi * np.cumsum(48 + 90 * np.exp(-kt / 0.03)) / SR) * env(len(kt), 0.002, 0.11)
+    bass_notes = [55.0, 55.0, 65.41, 73.42, 55.0, 55.0, 82.41, 73.42]; bt = T(beat)
+    n_beats = int(total / beat) + 1
+    for b in range(n_beats):
+        i = int(b * beat * SR)
+        def put(x, g):
+            j = min(N, i + len(x));
+            if i < N: out[i:j] += x[:j - i] * g
+        put(tick_s if b % 2 == 0 else tock_s, 0.5)
+        if b % 2 == 0: put(kick, 0.55)
+        f = bass_notes[b % len(bass_notes)]
+        put((np.sin(2 * np.pi * f * bt) + 0.35 * np.sin(4 * np.pi * f * bt)) * env(len(bt), 0.004, 0.22), 0.45)
+    t = np.arange(N) / SR
+    pad = sum(np.sin(2 * np.pi * f * t + ph) for f, ph in [(110, 0), (130.81, 1), (164.81, 2)]) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t))
+    out += filt(pad, hi=900) * 0.06
+    edge = np.minimum(1, np.arange(N) / (0.02 * SR)) * np.minimum(1, (N - np.arange(N)) / (0.02 * SR))
+    return norm(out) * edge
+BEDS = {'clock': bed_clock}
 
 
 def decode(path, start=0.0, length=None):
@@ -124,6 +166,7 @@ def main():
     ap.add_argument('--sfx-vol', type=float, default=0.5)
     ap.add_argument('--music'); ap.add_argument('--music-start', type=float, default=0.0)
     ap.add_argument('--music-vol', type=float, default=0.22); ap.add_argument('--out-music')
+    ap.add_argument('--bed', choices=sorted(BEDS)); ap.add_argument('--bed-vol', type=float, default=0.3)
     a = ap.parse_args()
     N = int(a.total * SR)
     voice = np.zeros(N)
@@ -139,6 +182,9 @@ def main():
     # SFX sit a little lower when someone is talking
     duck_v = np.clip(follower(voice) / 0.05, 0, 1) if a.voice else np.zeros(N)
     clean = voice + sfx * a.sfx_vol * (1 - 0.35 * duck_v)
+    if a.bed:  # a synthesized bed under everything, ducked under the voice (part of the clean mix: it needs no rights)
+        duck_b = (1 - 0.5 * np.clip(follower(voice, 0.03, 0.4) / 0.04, 0, 1)) if a.voice else 1.0
+        clean = clean + BEDS[a.bed](a.total) * a.bed_vol * duck_b
     write(a.out, clean * 0.9 / max(1.0, np.max(np.abs(clean))))
     if a.music:
         m = decode(a.music, a.music_start, a.total); mus = np.zeros(N); mus[:min(N, len(m))] = m[:N]
