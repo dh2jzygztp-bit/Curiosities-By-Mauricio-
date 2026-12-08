@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Tortuga thumbnail</title>
+<style>
+@font-face{font-family:'Anton';src:url(../Mauricio-New-Plantels/fonts/Anton.ttf)}
+html,body{margin:0;background:#111}canvas{display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="../Mauricio-New-Plantels/mauricio.js"></script>
+<script>
+// Thumbnail "TURTLE INVASION". ?mode=v -> 1080x1920, ?mode=h -> 1280x720.
+// Render:  node render_thumb.js   (writes thumb/thumbnail_1080x1920.jpg and thumb/thumbnail_1280x720.jpg)
+const mode = new URLSearchParams(location.search).get('mode') || 'v';
+const V = mode === 'v';
+const W = V ? 1080 : 1280, H = V ? 1920 : 720;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const c = cv.getContext('2d');
+const OL = '#17120F';
+
+function shell(c, x, y, s, o = {}){          // turtle, (x,y) = bottom centre of the shell
+  c.save(); c.translate(x, y); c.scale(s * (o.flip ? -1 : 1), s);
+  c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = OL; c.lineWidth = 9;
+  // legs
+  c.fillStyle = '#9BCB3F';
+  for (const lx of [-120, 70]){ c.beginPath(); c.ellipse(lx, -4, 50, 34, 0, 0, 7); c.fill(); c.stroke(); }
+  // head + neck
+  c.fillStyle = '#A8D44A';
+  c.beginPath(); c.ellipse(190, -108, 100, 82, -.06, 0, 7); c.fill(); c.stroke();
+  // red ear patch
+  c.fillStyle = '#E5382B'; c.beginPath(); c.ellipse(168, -78, 30, 21, .2, 0, 7); c.fill(); c.lineWidth = 6; c.stroke(); c.lineWidth = 9;
+  // eye
+  c.fillStyle = '#fff'; c.beginPath(); c.ellipse(222, -138, 30, 33, 0, 0, 7); c.fill(); c.stroke();
+  c.fillStyle = OL; c.beginPath(); c.arc(230, -134, 14, 0, 7); c.fill();
+  if (o.angry){                                    // angry brow + teeth
+    c.strokeStyle = OL; c.lineWidth = 15; c.beginPath(); c.moveTo(190, -190); c.lineTo(255, -158); c.stroke(); c.lineWidth = 9;
+    c.fillStyle = '#5A1414'; c.beginPath(); c.moveTo(210, -80); c.quadraticCurveTo(250, -40, 285, -86); c.lineTo(270, -92); c.quadraticCurveTo(250, -66, 224, -92); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#fff'; for (const tx of [226, 246, 266]){ c.beginPath(); c.moveTo(tx - 9, -86); c.lineTo(tx, -62); c.lineTo(tx + 9, -86); c.closePath(); c.fill(); }
+  } else {
+    c.strokeStyle = OL; c.lineWidth = 7; c.beginPath(); c.arc(240, -92, 22, .2, 2.2); c.stroke();
+  }
+  // shell dome
+  c.strokeStyle = OL; c.lineWidth = 9;
+  const g = c.createLinearGradient(0, -240, 0, 0); g.addColorStop(0, '#79D44A'); g.addColorStop(1, '#3F9A2C');
+  c.fillStyle = g; c.beginPath(); c.moveTo(-190, 0); c.bezierCurveTo(-190, -250, 150, -250, 160, 0); c.closePath(); c.fill(); c.stroke();
+  // shell pattern
+  c.strokeStyle = '#2B7A1F'; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(-20, -222); c.lineTo(-20, -4); c.moveTo(-120, -168); c.lineTo(80, -168); c.moveTo(-170, -88); c.lineTo(130, -88); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.ellipse(-90, -190, 50, 18, -.5, 0, 7); c.fill();
+  // belly rim
+  c.strokeStyle = OL; c.lineWidth = 9; c.fillStyle = '#F2D272'; c.beginPath(); c.roundRect(-200, -6, 370, 26, 12); c.fill(); c.stroke();
+  c.restore();
+}
+
+function outlineText(t, x, y, size, fill, stroke = 22){
+  c.font = `${size}px Anton`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.lineJoin = 'round'; c.strokeStyle = '#000'; c.lineWidth = stroke; c.strokeText(t, x, y);
+  c.fillStyle = fill; c.fillText(t, x, y);
+}
+
+function arrow(x1, y1, cx, cy, x2, y2, w){
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  const draw = (col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(cx, cy, x2, y2); c.stroke(); };
+  const ang = Math.atan2(y2 - cy, x2 - cx), hl = w * 3.2;
+  const head = (col, grow) => { c.fillStyle = col; c.beginPath(); c.moveTo(x2 + Math.cos(ang) * (hl * .55 + grow), y2 + Math.sin(ang) * (hl * .55 + grow));
+    c.lineTo(x2 + Math.cos(ang + 2.5) * (hl + grow), y2 + Math.sin(ang + 2.5) * (hl + grow)); c.lineTo(x2 + Math.cos(ang - 2.5) * (hl + grow), y2 + Math.sin(ang - 2.5) * (hl + grow)); c.closePath(); c.fill(); };
+  draw('#000', w + 18); head('#000', 14); draw('#E5252A', w); head('#E5252A', 0);
+  c.restore();
+}
+
+function coin(x, y, r){
+  c.save(); c.translate(x, y);
+  c.fillStyle = '#F5C21B'; c.strokeStyle = '#000'; c.lineWidth = 12; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.stroke();
+  c.strokeStyle = '#C9930A'; c.lineWidth = 8; c.beginPath(); c.arc(0, 0, r * .8, 0, 7); c.stroke();
+  c.fillStyle = '#C9930A'; c.font = `${r * 1.1}px Anton`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('$', 0, r * .06);
+  c.restore();
+  shell(c, x + r * .15, y - r * .52, r * .0046, {});     // tiny turtle on top of the coin
+}
+
+const img = new Image();
+img.onload = async () => {
+  await document.fonts.load('100px Anton');
+  // ---- background: the real pond, blurred, saturated, tinted
+  c.filter = 'blur(10px) saturate(1.5) brightness(.85)';
+  const sh = img.height * .66;                       // top part only: no burned-in captions
+  const sc = Math.max(W / img.width, H / sh);
+  c.drawImage(img, 0, 0, img.width, sh, (W - img.width * sc) / 2, (H - sh * sc) / 2, img.width * sc, sh * sc);
+  c.filter = 'none';
+  const rg = c.createRadialGradient(W * .5, H * .62, 60, W * .5, H * .62, Math.max(W, H) * .75);
+  rg.addColorStop(0, 'rgba(255,170,40,.38)'); rg.addColorStop(.55, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,30,0,.65)');
+  c.fillStyle = rg; c.fillRect(0, 0, W, H);
+
+  if (V){
+    // crowd of angry turtles behind
+    const crowd = [[110, 780, .46], [330, 730, .42], [570, 760, .44], [800, 720, .42], [990, 790, .46], [200, 900, .52], [880, 890, .52]];
+    for (const [x, y, s] of crowd) shell(c, x, y, s, {angry: true, flip: x > 540});
+    // title
+    outlineText('TURTLE', W / 2, 330, 360, '#FFD21F', 30);
+    outlineText('INVASION', W / 2, 590, 285, '#FFD21F', 28);
+    // giant turtle
+    shell(c, 420, 1360, 1.95, {angry: true});
+    // Mauricio, shocked, bottom right
+    c.save(); MAU.mauBust(c, 880, 1730, 1.7, {expr: 'shock', pose: 'cheeks', t: 1}); c.restore();
+    // coin + tiny turtle + arrow
+    coin(200, 1740, 120);
+    arrow(215, 1600, 130, 1480, 270, 1395, 30);
+  } else {
+    const crowd = [[720, 330, .26], [930, 300, .25], [1150, 330, .27], [560, 200, .22], [1220, 190, .22]];
+    for (const [x, y, s] of crowd) shell(c, x, y, s, {angry: true, flip: x > 900});
+    outlineText('TURTLE', 330, 260, 250, '#FFD21F', 24);
+    outlineText('INVASION', 330, 440, 150, '#FFD21F', 20);
+    shell(c, 720, 690, 1.45, {angry: true});
+    c.save(); MAU.mauBust(c, 1195, 650, .9, {expr: 'shock', pose: 'cheeks', t: 1}); c.restore();
+    coin(120, 590, 85);
+    arrow(200, 560, 290, 505, 425, 545, 22);
+  }
+  window.ready = true;
+};
+img.src = 'thumb/pond_full.jpg';
+</script></body></html>
