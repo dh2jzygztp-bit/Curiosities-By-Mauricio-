@@ -367,7 +367,7 @@ shots.push(S(0, {cam: [K(0, 600, 1400, 2.2), K(1.45, 520, 1520, 1.25, 'out'), K(
 shots.push(S(1, {cam: [K(0, 560, 1580, 1.3), K(1.6, 500, 1560, 1.95, 'lin')], sfx: [[3.0, 'pop', .6], [3.9, 'squeak', .5]],
   world(c, lt, X){ eatScene(c, X, false); }}));
 // ---- 3  4.5–5.8  "Wrong."  black & white, stamp, hard zoom
-shots.push(S(2, {bw: 1, cam: [K(0, 500, 1560, 1.5), K(.5, 500, 1560, 1.85, 'out'), K(1.3, 500, 1560, 2.05, 'lin')], hits: [4.62], shake: 6, sfx: [[4.6, 'stamp', 1], [4.62, 'boom', .6]],
+shots.push(S(2, {bw: 1, cam: [K(0, 500, 1560, 1.5), K(.5, 500, 1560, 1.85, 'out'), K(1.3, 500, 1560, 2.05, 'lin')], hits: [4.62], shake: 6, sfx: [[4.6, 'stamp', 1], [4.62, 'boom', .35]],
   world(c, lt, X){ eatScene(c, X, true); },
   ui(c, lt, X){ spot(c, .6); const k = prog(X.t, 4.6, 4.76); stamp(c, 'WRONG', 540, 760, k, {size: 260, rot: -.14}); }}));
 // ---- 4  5.8–7.3  "Years later, I went back to that same pond."  Mauricio walks, camera tracks
@@ -398,7 +398,7 @@ shots.push(S(9, {cam: [K(0, 520, 1450, 1.1), K(1.7, 520, 1440, 1.55, 'lin')], hi
     const k = pop(X.t, 16.6, .3); c.save(); c.translate(400, 1450); c.rotate(-.18 + Math.sin(X.t*2)*.03); c.scale(1.75*k, 1.75*k); A.breadSlice(c, 0, 0, 1, {}); c.restore(); },
   ui(c, lt, X){ banner(c, 'JUNK FOOD', 540, 520, prog(X.t, 17.0, 17.22), {size: 160, rot: -.05}); }}));
 // ---- 11  18.25–21.15  "It fills them up, but it has almost no nutrition."  belly puffs, bars: FULL vs 5 %
-shots.push(S(10, {cam: [K(0, 540, 1520, 1.65), K(2.9, 540, 1440, 1.1, 'lin')], hits: [20.4], sfx: [[18.4, 'squeak', .6], [18.9, 'squeak', .6], [19.05, 'pop'], [19.95, 'pop'], [20.4, 'hit']],
+shots.push(S(10, {cam: [K(0, 540, 1520, 1.65), K(2.9, 540, 1440, 1.1, 'lin')], hits: [20.4], sfx: [[18.4, 'squeak', .6], [18.9, 'squeak', .6], [19.05, 'pop'], [19.95, 'pop']],
   world(c, lt, X){ A.park(c, X.t, {}); const b = ease(prog(X.t, 18.3, 19.3)); A.duck(c, 540, 1790, 1.3, {col: 0, t: X.t, expr: X.t > 20.2 ? 'dizzy' : 'happy', belly: b, bob: 1}); },
   ui(c, lt, X){ const k1 = prog(X.t, 19.0, 19.6), k2 = prog(X.t, 19.9, 20.45);
     if (k1 > 0){ A.bar(c, 540, 330, 760, 74, ease(k1), '#2FB344', 'STOMACH'); text(c, '100%', 540, 330, 44, {color: '#fff', stroke: OL, strokeW: 10}); }
@@ -410,7 +410,7 @@ shots.push(S(11, {cam: [K(0, 330, 1580, 1.55), K(3.0, 790, 1580, 1.5, 'lin')], s
     popAt(c, X.t, 22.3, 250, 1520, 1.2, () => icon(c, 'cross', 0, 0, .9, X.t)); popAt(c, X.t, 22.75, 830, 1560, 1.2, () => icon(c, 'cross', 0, 0, .9, X.t)); },
   ui(c, lt, X){ badge(c, X, lt, 21.3, 24.0, {expr: 'think', y: 330, x: 150}); }}));
 // ---- 13  24.15–27.4  "Baby ducks that eat too much bread can grow a twisted wing."
-shots.push(S(12, {cam: [K(0, 540, 1520, 1.2), K(1.6, 560, 1520, 1.5, 'lin'), K(3.25, 520, 1500, 2.3, 'out')], hits: [26.4], sfx: [[24.7, 'crunch', .8], [25.0, 'crunch', .8], [25.35, 'crunch', .8], [25.65, 'crunch', .8], [26.4, 'squeak'], [26.45, 'hit', .8]],
+shots.push(S(12, {cam: [K(0, 540, 1520, 1.2), K(1.6, 560, 1520, 1.5, 'lin'), K(3.25, 520, 1500, 2.3, 'out')], hits: [26.4], sfx: [[24.7, 'crunch', .8], [25.0, 'crunch', .8], [25.35, 'crunch', .8], [25.65, 'crunch', .8], [26.4, 'squeak']],
   world(c, lt, X){ A.park(c, X.t, {}); A.breadSlice(c, 380, 1780, .55, {rot: -.1}); const w = ease(prog(X.t, 26.1, 26.95)); A.duck(c, 620, 1810, 1.45, {col: 3, baby: true, dir: -1, t: X.t, expr: w > .5 ? 'sad' : 'greedy', open: w < .3 ? .5 + .5*Math.abs(Math.sin(X.t*14)) : 0, belly: ease(prog(X.t, 24.3, 26)), wing: w, bob: 4});
     for (let i = 0; i < 4; i++){ const k = (X.t*2 + i*.25) % 1; if (X.t < 26) A.crumb(c, 470 + i*20, 1730 + k*50, .16, k*6 + i); } },
   ui(c, lt, X){ badge(c, X, lt, 26.0, 27.3, {expr: 'shock', y: 330, x: 930, bg: '#FFC6C6'}); }}));
@@ -435,11 +435,11 @@ shots.push(S(17, {cam: [K(0, 540, 1250, 2.2), K(2.0, 540, 1180, 1.0, 'out'), K(3
   world(c, lt, X){ const a = ease(prog(X.t, 33.2, 35.0)); A.park(c, X.t, {algae: a}); A.breadFloat(c, 300, 1250, 1.3, X.t, 1, {rotten: .9}); A.breadFloat(c, 780, 1340, 1.6, X.t, 2, {rotten: 1}); if (a > .6) A.duck(c, 520, 1150, .4, {water: true, col: 2, t: X.t, expr: 'x', bob: 2}); },
   ui(c, lt, X){ tint(c, `rgba(100,150,20,${.14*prog(X.t, 34.0, 35.0)})`); bigWord(c, 'GREEN SOUP', 540, 380, pop(X.t, 35.0, .25), {t: X.t, size: 200, color: '#B7F05A', wobble: .02}); }}));
 // ---- 19  36.15–37.35  "Rats love it too."
-shots.push(S(18, {cam: [K(0, 540, 1650, 1.25), K(1.2, 500, 1650, 1.85, 'lin')], hits: [36.2], sfx: [[36.2, 'squeak'], [36.55, 'squeak', .7], [36.9, 'squeak', .8], [36.2, 'hit', .6]],
+shots.push(S(18, {cam: [K(0, 540, 1650, 1.25), K(1.2, 500, 1650, 1.85, 'lin')], hits: [36.2], sfx: [[36.2, 'squeak'], [36.55, 'squeak', .7], [36.9, 'squeak', .8]],
   world(c, lt, X){ A.park(c, X.t, {algae: .9}); A.rat(c, 250, 1780, .95, {bread: true, t: X.t}); A.rat(c, 620, 1850, 1.1, {dir: -1, t: X.t, sneaky: true}); A.rat(c, 900, 1770, .8, {dir: -1, bread: true, t: X.t}); A.crumb(c, 450, 1800, .3, .5); A.crumb(c, 740, 1870, .25, 1.4); },
   ui(c, lt, X){ bigWord(c, 'RATS!', 540, 380, pop(X.t, 36.2, .22), {t: X.t, size: 230, color: '#FF6B6B', wobble: .02}); }}));
 // ---- 20  37.35–39.95  "Soon the whole park smells like a trash can."
-shots.push(S(19, {cam: [K(0, 560, 1560, 1.1), K(2.6, 540, 1500, 1.6, 'lin')], shake: 4, hits: [39.0], sfx: [[37.4, 'whoosh', .6], [38.0, 'squeak', .4], [39.0, 'hit', .8]],
+shots.push(S(19, {cam: [K(0, 560, 1560, 1.1), K(2.6, 540, 1500, 1.6, 'lin')], shake: 4, hits: [39.0], sfx: [[37.4, 'whoosh', .6], [38.0, 'squeak', .4]],
   world(c, lt, X){ A.park(c, X.t, {algae: .9}); A.trashCan(c, 810, 1800, 1.6, X.t); A.stink(c, 810, 1480, 1.6, X.t, 4); A.fly(c, 800, 1350, X.t); A.fly(c, 880, 1300, X.t, 2); maul(c, X, lt, 270, 1800, 1.0, {expr: 'disgust', armR: 'up', armL: 'down', lean: -.04}); },
   ui(c, lt, X){ tint(c, `rgba(110,150,20,${.16*prog(X.t, 37.4, 38.6)})`); }}));
 // ---- 21  39.95–41.25  "And the weirdest twist?" (kit react)
@@ -449,7 +449,7 @@ shots.push(S(21, {cam: [K(0, 540, 1500, 1.3), K(1.95, 540, 1450, 2.05, 'lin')], 
   world(c, lt, X){ A.park(c, X.t, {}); A.duck(c, 540, 1790, 1.25, {col: 3, t: X.t, expr: 'love', open: .3 + .3*Math.abs(Math.sin(X.t*12)), bread: true, bob: 1}); hearts(c, X, 540, 1380, 5); },
   ui(c, lt, X){ popAt(c, X.t, 42.4, 830, 480, 1.4, () => icon(c, 'warning', 0, 0, 1, X.t)); badge(c, X, lt, 41.3, 43.1, {expr: 'think', y: 330, x: 150}); }}));
 // ---- 23  43.2–45.2  "To a duck, bread is like candy."  bread = candy equation
-shots.push(S(22, {cam: [K(0, 540, 980, 1.08), K(2.0, 540, 940, 1.26, 'lin')], hits: [44.6], sfx: [[43.5, 'pop'], [44.05, 'pop'], [44.35, 'tick', .8], [44.6, 'ding'], [44.62, 'hit', .6]],
+shots.push(S(22, {cam: [K(0, 540, 980, 1.08), K(2.0, 540, 940, 1.26, 'lin')], hits: [44.6], sfx: [[43.5, 'pop'], [44.05, 'pop'], [44.35, 'tick', .8], [44.6, 'ding']],
   world(c, lt, X){ FX.bg(c, X.t, {type: 'sunburst', a: '#FFD6EC', b: '#FF9BD0'});
     popAt(c, X.t, 43.5, 540, 430, 1.1, () => A.duck(c, 0, 150, .85, {col: 3, t: X.t, expr: 'love', open: .4, bob: 1, noShadow: true}));
     popAt(c, X.t, 44.0, 290, 1000, 1.25, () => A.breadSlice(c, 0, 0, 1.15, {rot: -.08}));
@@ -471,7 +471,7 @@ shots.push(S(25, {cam: [K(0, 380, 1500, 1.75), K(1.3, 540, 1260, 1.0, 'out')], s
 shots.push(S(26, {cam: [K(0, 540, 1500, 1.0), K(2.2, 540, 1450, 1.5, 'lin')], sfx: [[49.2, 'pop', .5]],
   world(c, lt, X){ A.park(c, X.t, {dusk: .55}); A.girl(c, 250, 1800, 1.1, {t: X.t, expr: 'sad', hold: 'bread', R: [70, -40], blink: X.blink(lt)}); maul(c, X, lt, 800, 1800, 1.0, {flip: true, armR: 'hips', armL: 'shrug'}); }}));
 // ---- 28  51.35–52.15  "keep the bread."  bread goes back into her bag — hard punch
-shots.push(S(27, {cam: [K(0, 540, 1480, 1.5), K(.8, 540, 1450, 2.0, 'out')], hits: [51.4, 51.7], punch: .12, sfx: [[51.4, 'hit'], [51.7, 'hit', .8], [51.45, 'whoosh', .6]],
+shots.push(S(27, {cam: [K(0, 540, 1480, 1.5), K(.8, 540, 1450, 2.0, 'out')], hits: [51.4, 51.7], punch: .12, sfx: [, [51.45, 'whoosh', .6]],
   world(c, lt, X){ A.park(c, X.t, {dusk: .55}); A.girl(c, 330, 1800, 1.15, {t: X.t, expr: 'shock', hold: 'bread', R: [lerp(90, 20, prog(lt, 0, .3)), lerp(-60, 60, prog(lt, 0, .3))], blink: false}); maul(c, X, lt, 800, 1800, 1.05, {flip: true, expr: 'determined', armR: 'fwd', armL: 'hips'}); sparkles(c, X.t, [[560, 1250], [650, 1330]], {size: 30}); }}));
 // ---- 29  52.15–53.2  "Make a sandwich."
 shots.push(S(28, {cam: [K(0, 540, 1520, 1.3), K(1.05, 540, 1450, 1.95, 'out')], hits: [52.2], sfx: [[52.2, 'pop'], [52.22, 'ding', .8], [52.7, 'squeak', .5]],
