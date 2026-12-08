@@ -67,7 +67,25 @@ def alarm(length=2.0):
     return filt(s, hi=3000) * np.minimum(1, t / 0.05) * np.minimum(1, (length - t) / 0.2) * 0.22
 def rumble(length=2.0):
     t = T(length); return norm(filt(noise(length), hi=120)) * np.sin(np.pi * t / length) * 0.7
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+def quack():
+    t = T(0.34); f = 520 + 160 * np.sin(2 * np.pi * 9 * t) * np.exp(-t / 0.2) - 340 * (t / 0.34)
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.6 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * 0.25
+    x = filt(x * (1 + 0.5 * noise(0.34)), lo=250, hi=3200, order=2)
+    return norm(x) * env(len(t), 0.006, 0.12) * 0.55
+def splash():
+    t = T(0.55); n = filt(noise(0.55), lo=500, hi=6000, order=2)
+    return norm(n) * env(len(t), 0.004, 0.14) * 0.6
+def squeak():
+    t = T(0.22); f = 1500 + 900 * (t / 0.22)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.004, 0.07) * 0.4
+def crunch():
+    t = T(0.28); n = filt(noise(0.28), lo=900, hi=7000, order=2)
+    burst = (np.sin(2 * np.pi * 38 * t) > 0.2).astype(float)
+    return norm(n * burst) * env(len(t), 0.001, 0.07) * 0.65
+def flap():
+    t = T(0.4); n = filt(noise(0.4), lo=200, hi=1800, order=2)
+    return norm(n * (0.6 + 0.4 * np.sin(2 * np.pi * 22 * t))) * env(len(t), 0.01, 0.12) * 0.5
+SFX = {'quack': quack, 'splash': splash, 'squeak': squeak, 'crunch': crunch, 'flap': flap, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
 
 
 def decode(path, start=0.0, length=None):

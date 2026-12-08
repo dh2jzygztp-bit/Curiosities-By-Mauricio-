@@ -103,7 +103,7 @@ function renderAt(t){
   vignette(ctx, .35); grain(ctx, t, .045);
   if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
-  const f = Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
+  const f = CFG.fade === false ? 0 : Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
   if (f > 0){ ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
 }
 
@@ -115,6 +115,7 @@ function sfxEvents(){
     if (i > 0) add(s.s - (TRANS[s.in || 'cut'] ? .12 : 0), (s.in && s.in !== 'cut') ? (s.in === 'flash' ? 'hit' : 'whoosh') : 'tick', s.in && s.in !== 'cut' ? 1 : .5);
     const T = s.s, n = s.tpl_name;
     (s.hits || []).forEach(h => add(T + h, 'hit'));
+    (s.sfx || []).forEach(([h, ty, g]) => add(T + h, ty, g ?? 1));   // custom cues: sfx:[[0.4,'quack'],[1.2,'splash',.8]]
     if (n === 'react') add(T, 'boom');
     if (n === 'title') (s.lines || []).forEach((_, j) => add(T + (s.at ?? .05) + j*(s.stagger ?? .4), j === s.lines.length - 1 ? 'boom' : 'hit'));
     if (n === 'nope') add(T + (s.stampAt ?? .55), 'stamp');
