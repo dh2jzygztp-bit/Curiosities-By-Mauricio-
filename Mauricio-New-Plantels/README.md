@@ -44,6 +44,15 @@ A shot looks like this:
 - `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
 
+## 3D "Rick" style (`pond` template) — the style for new story videos
+
+Flat 2D characters inside a real 3D world (pond with reflective rippling water, dock, lush trees; a TV/pet-shop room; a globe), constant camera motion, 1–3-word captions, drawn animals (turtles, frogs, fish, eggs). First used in `../tortuga-estanque/`.
+
+- **Read first:** [`docs/ESTILO-3D-RICK.md`](docs/ESTILO-3D-RICK.md) (parameters, golden rules, pre-render checklist) and `../investigacion/lecciones-aprendidas.md` (why each rule exists).
+- **Start:** copy `videos/_template-3d.js` to `../my-video/video.js`.
+- **Check before every render:** `node tools/review.js ../my-video/video.js out/rev` (contact sheets: start / middle / end of every shot) and `node tools/qa.js ../my-video/video.js 0.2` (must say `QA PASS`).
+- **Built-in safety net:** the hero turtle and the sides of Mauricio/cast never leave the frame (the camera backs off/pans automatically); `fit:false` on a thing turns it off.
+
 ## The 15 templates
 
 | template | what it is | main parameters |
