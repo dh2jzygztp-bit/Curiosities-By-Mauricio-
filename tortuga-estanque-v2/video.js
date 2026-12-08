@@ -138,16 +138,16 @@ VIDEO({
      things:[big(0, {s:1.5, brow:.9, flip:true}), ...fore, ...crowd],
      sfx:[[0, 'hit', .7], [.05, 'riser', .6], [.5, 'pop', .5], [.8, 'pop', .5], [1.1, 'pop', .5], [1.4, 'boom', 1], [1.4, 'hit', 1]]},
     // 8a — "How? In the pet shop, it's the size of a coin." coin + baby turtle, both whole
-    {tpl:'pond', dur:d('coin'), in:'cut', cam:[[0, [.05, .6, 15.2], [0, .22, 12.9], 40], [2.7, [0, .5, 14.6], [0, .22, 12.9], 38]],
-     things:[{t:'coin', x:-.02, z:12.9, base:.15, s:.5}, {t:'turtle', kind:'baby', x:.3, z:12.9, base:.15, s:.32}], sfx:[[.1, 'ding', .8]]},
+    {tpl:'pond', dur:d('coin'), in:'cut', cam:[[0, [0, .65, 15.9], [-.02, .22, 12.9], 42], [2.15, [0, .55, 15.4], [-.02, .22, 12.9], 41]],
+     things:[{t:'coin', x:-.18, z:12.9, base:.15, s:.5}, {t:'turtle', kind:'baby', x:.14, z:12.9, base:.15, s:.32}], sfx:[[.1, 'ding', .8]]},
     // 8b — "But in a pond, it keeps growing." coin → red arrow → the grown turtle next to a dinner plate
-    {tpl:'pond', dur:d('grow'), in:'cut', cam:[[0, [0, .95, 17.0], [0, .32, 12.6], 44], [2.15, [0, .9, 16.6], [0, .34, 12.6], 43]],
-     things:[{t:'coin', x:-.5, z:12.9, base:.15, s:.6}, {t:'turtle', kind:'baby', x:-.3, z:12.8, base:.15, s:.3}, {t:'arrow', x:.08, z:12.8, base:.28, s:.5, at:.4, dur:.6, noBlob:true},
-             {t:'plate', x:.62, z:12.95, base:.15, s:.55}, {t:'turtle', kind:'slider', x:.62, z:12.85, base:.17, s:.3, sTo:.55, sAt:.9, sDur:1.0, brow:.3}],
+    {tpl:'pond', dur:d('grow'), in:'cut', cam:[[0, [0, .95, 17.4], [0, .32, 12.6], 44], [2.05, [0, .92, 17.4], [0, .33, 12.6], 44]],
+     things:[{t:'coin', x:-.42, z:12.9, base:.15, s:.6}, {t:'turtle', kind:'baby', x:-.24, z:12.8, base:.15, s:.3}, {t:'arrow', x:.06, z:12.8, base:.28, s:.5, at:.4, dur:.6, noBlob:true},
+             {t:'plate', x:.5, z:12.95, base:.15, s:.55}, {t:'turtle', kind:'slider', x:.5, z:12.85, base:.17, s:.3, sTo:.55, sAt:.9, sDur:1.0, brow:.3}],
      sfx:[[.4, 'whoosh', .6], [.9, 'riser', .4], [1.9, 'ding', .7]]},
     // 9 — "And it can live thirty years." calendar flips to 30
-    {tpl:'pond', dur:d('cal'), in:'cut', cam:[[0, [0, 1.0, 16.8], [0, .72, 12.9], 44], [2.0, [.02, 1.0, 15.8], [.02, .72, 12.9], 40]],
-     things:[{t:'calendar', x:-.2, z:12.7, base:.3, s:.62, num:1, numTo:30, numDur:1.25}, onDock(.42, 12.8, {s:.5, brow:.3})],
+    {tpl:'pond', dur:d('cal'), in:'cut', cam:[[0, [.04, 1.0, 17.3], [.04, .72, 12.9], 44], [1.75, [.04, 1.0, 16.7], [.04, .72, 12.9], 42]],
+     things:[{t:'calendar', x:-.1, z:12.7, base:.3, s:.62, num:1, numTo:30, numDur:1.25}, onDock(.36, 12.8, {s:.5, brow:.3})],
      sfx:[[.1, 'tick', .6], [.3, 'tick', .6], [.5, 'tick', .6], [.7, 'tick', .6], [.9, 'tick', .6], [1.1, 'tick', .6], [1.3, 'ding', .8]]},
     // 10 — "It steals the sunny logs from the native turtles." it climbs the log, the natives splash off (action done 1.1 s before the cut)
     {tpl:'pond', dur:d('steal'), in:'cut', cam:[[0, [-1.2, 1.0, .5], [-2.2, .55, -3.2], 40], [2.6, [-2.5, .8, -.2], [-2.2, .55, -3.2], 38]], shake:[.75],
@@ -168,7 +168,7 @@ VIDEO({
      things:[{t:'cast', who:'kid', x:-1.0, z:-1.7, s:1, fit:false, beats:[[0, 'wow', 'up', 'up']]}, {t:'cast', who:'kid2', x:1.0, z:-1.7, s:1, fit:false, beats:[[0, 'blown', 'up', 'up']]}, {t:'turtle', kind:'slider', x:0, z:-.9, base:0, s:.8}],
      sfx:[[0, 'whoosh', .8], [.9, 'ding', .6]]},
     // 14 — "…sold millions of them." PET SHOP
-    {tpl:'pond', dur:d('shop'), in:'cut', scene:'room', room:'shop', cam:[[0, [0, 1.3, 3.9], [0, 1.05, -1.2], 44], [1.7, [.15, 1.25, 3.2], [0, 1.05, -1.2], 42]],
+    {tpl:'pond', dur:d('shop'), in:'cut', scene:'room', room:'shop', cam:[[0, [0, 1.3, 4.5], [0, 1.05, -1.2], 44], [1.12, [.08, 1.27, 4.1], [0, 1.05, -1.2], 43]],
      things:[{t:'cast', who:'kid', x:-.6, z:-1.2, s:1, fit:false, beats:[[0, 'happy', 'hips', 'fwd']]}, {t:'turtle', kind:'baby', x:-.25, z:-.7, y:.95, base:0, s:.7},
              {t:'cast', who:'kid2', x:.7, z:-1.2, s:1, fit:false, beats:[[0, 'wow', 'hips', 'fwd']]}, {t:'turtle', kind:'baby', x:.35, z:-.7, y:.95, base:0, s:.7, flip:true}],
      sfx:[[0, 'whoosh', .8], [.3, 'pop', .5], [.55, 'pop', .5], [.8, 'pop', .5]]},
