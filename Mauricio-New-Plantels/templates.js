@@ -284,6 +284,23 @@ TPL.frame = {dur:3.2, draw(c, lt, s, X){
   if (s.mau !== false) MAU.mauBust(c, s.mauX ?? 860, s.headY ?? 1560, s.scale ?? 1.6, {...mau(lt, s, X, {expr:'wow', pose:'presentLeft'}), look:[-.6, -.7]});
 }};
 
+// answer buttons (YES / NO): C = {options:[[label, color]...], at, gap, y, s (size), dx (spacing), cta, ctaY, ctaSize, ctaAt}
+function choices(c, C, lt, X){
+  if (!C) return;
+  const opts = C.options || [['YES', '#2FB344'], ['NO', '#E03131']], sc = C.s ?? 1, dx = C.dx ?? 500*sc;
+  opts.forEach(([label, col], i) => {
+    const k = pop(lt, (C.at ?? .4) + i*(C.gap ?? .2), .25); if (k <= 0) return;
+    const x = 540 + (i - (opts.length - 1)/2)*dx, y = (C.y ?? 1600) + Math.sin(X.t*5 + i*Math.PI)*14*sc;
+    c.save(); c.translate(x, y); c.scale(k*sc, k*sc); c.rotate((i ? .05 : -.05));
+    c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, -190, -80, 380, 180, 40); c.fill();
+    c.fillStyle = col; c.strokeStyle = OL; c.lineWidth = 10; rr(c, -200, -100, 400, 180, 40); c.fill(); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.25)'; rr(c, -176, -86, 352, 50, 24); c.fill();
+    text(c, label, 0, -6, fitSize(c, label, 110, 340, FONT_T, 400), {font:FONT_T, weight:400, color:'#FFFFFF', stroke:OL, strokeW:14});
+    c.restore();
+  });
+  if (C.cta) text(c, C.cta, 540, C.ctaY ?? (C.y ?? 1600) + 150*sc, C.ctaSize || 48, {color:'#FFFFFF', stroke:OL, strokeW:12, alpha:clamp((lt - (C.ctaAt ?? .8))*3)});
+}
+
 // 14. OUTRO — question to the audience with two answer buttons
 TPL.outro = {dur:3.4, draw(c, lt, s, X){
   camera(c, X, lt, {push:.05, hits:s.hits});
@@ -291,16 +308,7 @@ TPL.outro = {dur:3.4, draw(c, lt, s, X){
   const q = s.question || 'WHAT WOULD YOU DO?';
   const kq = pop(lt, s.qAt ?? .05, .25); c.save(); c.translate(540, s.qY ?? 300); c.scale(kq, kq); card(c, 0, 0, 940, 300, {rot:-.02}); para(c, q.toUpperCase(), 0, 0, fitSize(c, q, 76, 1500), 840, {color:OL}); c.restore();
   MAU.mauBust(c, s.mauX ?? 540, s.headY ?? 900, s.scale ?? 2.0, mau(lt, s, X, {expr:'happy', pose:'pointCam'}));
-  const opts = s.options || [['YES', '#2FB344'], ['NO', '#E03131']];
-  opts.forEach(([label, col], i) => {
-    const k = pop(lt, (s.optAt ?? .4) + i*(s.optGap ?? .2), .25); if (k <= 0) return; const x = opts.length === 1 ? 540 : 290 + i*500, y = (s.optY ?? 1600) + Math.sin(X.t*5 + i*Math.PI)*14;
-    c.save(); c.translate(x, y); c.scale(k, k); c.rotate((i ? .05 : -.05));
-    c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, -190, -80, 380, 180, 40); c.fill();
-    c.fillStyle = col; c.strokeStyle = OL; c.lineWidth = 10; rr(c, -200, -100, 400, 180, 40); c.fill(); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,.25)'; rr(c, -176, -86, 352, 50, 24); c.fill();
-    text(c, label, 0, -6, fitSize(c, label, 110, 340, FONT_T, 400), {font:FONT_T, weight:400, color:'#FFFFFF', stroke:OL, strokeW:14});
-    c.restore();
-  });
+  choices(c, {options:s.options, at:s.optAt, gap:s.optGap, y:s.optY}, lt, X);
   if (s.cta){ text(c, s.cta, 540, s.ctaY ?? 1800, s.ctaSize || 48, {color:'#FFFFFF', stroke:OL, strokeW:12, alpha:clamp((lt - (s.ctaAt ?? .8))*3)}); }
 }};
 
@@ -397,7 +405,7 @@ function actor(c, ch, lt, X, i){
 }
 
 // a crowd of townspeople, row by row (back rows first). Each member has its own clothes, dance and phase.
-//   crowd:{seed, rows:[{y, s, n, x:[x0, x1], jy}], at:[t0, t1] (staggered pop-in), dance:true|false|'tired', styles:[...], exprs:[...], skip:[[x, y, r]], depth}
+//   crowd:{seed, rows:[{y, s, n, x:[x0, x1], jy}], at:[t0, t1] (staggered pop-in), dance:true|false|'tired', sp (speed), amp, styles:[...], exprs:[...], skip:[[x, y, r]], depth}
 const DANCES = ['wild', 'jig', 'twirl', 'sway', 'flail', 'stomp', 'wild', 'sway'];
 function buildCrowd(C){
   const r = rng((C.seed || 1)*977 + 3), out = [];
@@ -420,7 +428,7 @@ function drawCrowd(c, C, lt, X, k){
     for (const m of M){
       const kk = m.at != null ? pop(lt, m.at, .22) : 1; if (kk <= 0) continue;
       let P = {}; const dz = C.dance === false ? null : (C.dance === 'tired' ? 'tired' : m.style);
-      if (dz) P = CAST.dance(dz, X.t, m.ph, m.sp, C.amp ?? 1);
+      if (dz) P = CAST.dance(dz, X.t, m.ph, m.sp*(C.sp ?? 1), C.amp ?? 1);
       else { const sw = Math.sin(X.t*2 + m.ph); P = {armL:'down', armR:m.arms, tilt:.05*sw, bob:0}; }
       const look = C.look || (C.dance === false ? [clamp((540 - m.x)/400, -1, 1), .2] : null);
       c.save(); c.translate(m.x, m.y); c.scale(kk, kk); c.translate(-m.x, -m.y);
@@ -464,6 +472,8 @@ function counter(c, C, lt, X){
 //   camera: cam:[[t, fx, fy, zoom, rot, ease]], pan:[dx, dy], push, hits, shake, sway
 //   crowd:{...} (see buildCrowd), counter:{from, to, at, dur, label, x, y}, vignette, flashAt
 TPL.scene = {dur:3, draw(c, lt, s, X){
+  // tShift: run the shot's clock (dances, shake, flags, speed lines) shifted, e.g. -TOTAL on the last shot so it flows into frame 0 (loops)
+  if (s.tShift) X = {...X, t:X.t + s.tShift};
   const k = camState(lt, s, X);
   const B = typeof s.bg === 'string' ? {type:s.bg} : {...(s.bg || {type:'sub'})};
   B._cam = {fx:k.fx, fy:k.fy, z:k.z}; B._lt = lt;
@@ -481,17 +491,20 @@ TPL.scene = {dur:3, draw(c, lt, s, X){
   if (s.tint){ c.fillStyle = s.tint; c.fillRect(-2000, -2000, W + 4000, H + 4000); }
   c.restore();
   if (s.vignette) vignette(c, s.vignette, s.vignetteCol || '0,0,0');
+  // speedLines:{at, end, x, y, inner, color, alpha, n}: motion lines over the picture
+  const SL = s.speedLines; if (SL && lt >= (SL.at ?? -99) && lt < (SL.end ?? 99)) speedLines(c, X.t, SL.x ?? W/2, SL.y ?? H*.45, {inner:SL.inner ?? 470, color:SL.color || 'rgba(255,255,255,.8)', alpha:SL.alpha ?? .85, n:SL.n});
   // words on top move with the punch hits only
   c.save(); c.translate(W/2 + k.sh[0]*.5, H/2 + k.sh[1]*.5); c.scale(k.hz, k.hz); c.translate(-W/2, -H/2);
   counter(c, s.counter, lt, X);
   if (s.name) banner(c, s.name, 540, s.nameY ?? 300, prog(lt, s.nameAt ?? .15, (s.nameAt ?? .15) + .3), {size:s.nameSize || 104, from:s.nameFrom || -1, edge:s.nameEdge || '#E03131'});
   if (s.word) bigWord(c, s.word, W/2, s.wordY ?? 300, pop(lt, s.wordAt ?? .1, .22), {t:X.t, color:s.wordColor, wobble:s.wobble, size:s.wordSize});
   if (s.stamp) stamp(c, s.stamp, s.stampX ?? 540, s.stampY ?? 820, prog(lt, s.stampAt ?? .4, (s.stampAt ?? .4) + .2), {size:s.stampSize || 170, color:s.stampColor || '#E03131', rot:s.stampRot});
+  choices(c, s.choice, lt, X);
   c.restore();
   if (s.flashAt != null){ const f = 1 - prog(lt, s.flashAt, s.flashAt + .22); if (lt >= s.flashAt && f > 0){ c.fillStyle = `rgba(255,255,255,${f*.85})`; c.fillRect(0, 0, W, H); } }
   if (s.narrator !== false) narrator(c, lt, s, X);
 }};
 
 window.TPL = TPL;
-window.TPLX = {mau, camera, camState, applyCam, atDepth, wrap, para, sticker, img, cloud, drawCrowd, drawWalkers, counter};
+window.TPLX = {mau, camera, camState, applyCam, atDepth, wrap, para, sticker, img, cloud, drawCrowd, drawWalkers, counter, choices};
 })();

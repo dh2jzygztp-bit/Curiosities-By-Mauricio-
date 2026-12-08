@@ -49,7 +49,7 @@ async function renderRange(browser, a, b, file, fps) {
   const t0 = Date.now();
   const browser = await chromium.launch();
   const page = await openPage(browser);
-  const info = await page.evaluate(() => ({ total: window.TOTAL, fps: window.FPS, events: window.SFX_EVENTS, voice: CFG.voice || null, title: CFG.title || '', sfxVol: CFG.sfxVol ?? null, sfxDuck: CFG.sfxDuck ?? null }));
+  const info = await page.evaluate(() => ({ total: window.TOTAL, fps: window.FPS, events: window.SFX_EVENTS, voice: CFG.voice || null, title: CFG.title || '', sfxVol: CFG.sfxVol ?? null, sfxDuck: CFG.sfxDuck ?? null, crf: CFG.crf ?? 20, tune: CFG.tune || null }));
   await page.close();
   const frames = Math.round(info.total * info.fps);
   console.log(`${name}: "${info.title}" ${info.total.toFixed(2)} s, ${frames} frames, ${WORKERS} workers`);
@@ -77,11 +77,11 @@ async function renderRange(browser, a, b, file, fps) {
   execFileSync('python3', py, { cwd: ROOT, stdio: 'inherit' });
 
   const mux = (audio, out) => execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-i', audio,
-    '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',
+    '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(info.crf), ...(info.tune ? ['-tune', info.tune] : []), '-pix_fmt', 'yuv420p',   // video script: crf (default 20), tune (e.g. 'animation')
     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out], { stdio: 'inherit' });
   const outClean = path.join(OUT, `${name}.mp4`); mux(mix, outClean); console.log('→', outClean);
   if (music) { const outM = path.join(OUT, `${name}_with_music.mp4`); mux(mixM, outM); console.log('→', outM); }
-  for (const s of segs) fs.unlinkSync(s);
+  if (!has('keep')) for (const s of segs) fs.unlinkSync(s);   // --keep: leave the frame segments (to try other encoder settings)
   for (const f of [`${name}_segs.txt`, `${name}_mix.wav`, `${name}_mix_music.wav`]) { try { fs.unlinkSync(path.join(OUT, f)); } catch (e) {} }
   console.log(`done in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 })();

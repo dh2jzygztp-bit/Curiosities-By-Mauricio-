@@ -311,18 +311,21 @@ function buildCaptions(list){
 function drawCaptions(c, t, chunks, o = {}){
   const ch = chunks.find(k => t >= k.s - .02 && t < k.vis); if (!ch) return;
   const size = o.size || 76, y0 = o.y || 1230, maxW = o.maxW || 900;
+  // o.numScale: words with digits (years, counts) are drawn this much bigger
+  const szOf = w => size*(o.numScale && /\d/.test(w.d) ? o.numScale : 1);
   c.save(); c.font = `900 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
   const sp = c.measureText(' ').width*1.05;
   // lay out ALL words of the chunk (so lines don't jump as words appear), then draw the revealed ones
   const lines = [[]]; let lw = 0;
-  for (const w of ch.words){ const ww = c.measureText(w.d.toUpperCase()).width; if (lines[lines.length - 1].length && lw + sp + ww > maxW){ lines.push([]); lw = 0; } const L = lines[lines.length - 1]; L.push({w, ww}); lw += (L.length > 1 ? sp : 0) + ww; }
+  for (const w of ch.words){ const sz = szOf(w); c.font = `900 ${sz}px ${FONT}`; const ww = c.measureText(w.d.toUpperCase()).width; if (lines[lines.length - 1].length && lw + sp + ww > maxW){ lines.push([]); lw = 0; } const L = lines[lines.length - 1]; L.push({w, ww, sz}); lw += (L.length > 1 ? sp : 0) + ww; }
+  const lh = lines.map(L => Math.max(...L.map(q => q.sz))*1.08), tot = lh.reduce((a, b) => a + b, 0); let yy = y0 - tot/2;
   lines.forEach((L, li) => {
-    const total = L.reduce((a, b) => a + b.ww, 0) + sp*(L.length - 1); let x = W/2 - total/2; const y = y0 + (li - (lines.length - 1)/2)*size*1.08;
-    for (const {w, ww} of L){
+    const total = L.reduce((a, b) => a + b.ww, 0) + sp*(L.length - 1); let x = W/2 - total/2; const y = yy + lh[li]/2; yy += lh[li];
+    for (const {w, ww, sz} of L){
       if (t >= w.s - .03){
         const k = pop(t, w.s - .03, .16), word = w.d.toUpperCase();
-        c.save(); c.translate(x + ww/2, y); c.scale(lerp(.6, 1, k), lerp(.6, 1, k)); c.translate(-ww/2, 0);
-        c.lineWidth = size*.24; c.strokeStyle = '#000'; c.strokeText(word, 0, 0);
+        c.save(); c.font = `900 ${sz}px ${FONT}`; c.translate(x + ww/2, y); c.scale(lerp(.6, 1, k), lerp(.6, 1, k)); c.translate(-ww/2, 0);
+        c.lineWidth = sz*.24; c.strokeStyle = '#000'; c.strokeText(word, 0, 0);
         c.fillStyle = w.hot ? (o.hot || '#FF3B30') : '#FFFFFF'; c.fillText(word, 0, 0);
         c.restore();
       }
