@@ -8,11 +8,12 @@ VIDEO({
   // env:   'voice_env.js',
   // captions: [...],         // paste the phrase timings printed by tools/voice.py, then make the shot durations match
   shots: [
-    {tpl:'title', dur:2.7, lines:['THE GREAT', 'EMU WAR', '1932'], say:'In *1932*, Australia went to war...'},
-    {tpl:'react', dur:1.8, in:'flash', expr:'shock', word:'AGAINST BIRDS?!', say:'...against *birds*.'},
+    // HOOK first: the absurd result in the first 2 s, then the year (no title-card opener).
+    {tpl:'react', dur:2.2, in:'flash', expr:'shock', word:'LOST TO BIRDS?!', hits:[0.1], say:'The army *lost* a war... to *birds*.'},
+    {tpl:'title', dur:2.8, lines:['THE GREAT', 'EMU WAR', '1932'], say:'In *1932*, Australia sent machine guns against *20,000* emus.'},
     {tpl:'talk',  dur:3.4, in:'whip', icon:'emu', iconAt:1.1, iconPos:[220, 420],
       beats:[[0, 'talk', 'idle'], [1.1, 'wow', 'pointUp'], [2.3, 'smug', 'thumbs']],
-      say:'Yes, really. About *20,000* giant emus.'},
+      say:'Yes, really. *Giant* emus, eating everything.'},
     {tpl:'map',   dur:3.6, in:'zoom', title:'WESTERN AUSTRALIA', region:[600, 760, 230],
       pins:[[560, 700, 'FARMS'], [680, 860, 'WHEAT', '#FFB01F']], route:[[120, 260], [260, 420], [420, 560], [540, 650]], traveler:'emu',
       beats:[[0, 'talk', 'pointUp'], [2.2, 'angry', 'fists']],
