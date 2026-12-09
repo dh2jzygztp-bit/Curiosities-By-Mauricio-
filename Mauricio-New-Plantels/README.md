@@ -55,26 +55,7 @@ A shot looks like this:
 
 ## Write it so it works (from the channel's numbers)
 
-Of the first 19 shorts, 17 stopped at 900–1,550 views, the batch YouTube shows every short to as a test. Two broke out, and they share one recipe: *Why Do Goldfish Get HUGE in Lakes?* (35.6K views, 82% viewed, 113 subscribers) and *Why Do Blue Eyes Have ZERO Blue in Them* (8K, 83% viewed). Check every new video against it before you animate:
-
-1. **Topic:** an everyday thing, plus a belief almost everyone holds that is wrong. Would your grandma believe the opposite? Would someone type the question into YouTube? (26% of the goldfish views came from search.)
-2. **Title:** `Why Do [everyday thing] [ONE WORD IN CAPS]?` No emojis, no hashtags, correct grammar.
-3. **Length:** 45–55 s. None of the 11 shorts over 1:00 passed 1,550 views (60% viewed on average, against 76% for the shorter ones).
-4. **Beats:**
-
-| time | beat | goldfish example | kit shot |
-|---|---|---|---|
-| 0:00 | A person doing something, zoomed in on the action | "She dumped her tiny goldfish into a lake." | `scene` with `hits` on the action |
-| 0:02 | False happy ending, then "Wrong." | "Happy ending, right? Wrong." | `nope` |
-| 0:03–0:15 | The payoff image, with Mauricio inside the story | "I went fishing… her goldfish, now the size of a football." | `scene`, `talk` |
-| ~0:15 | **"But there's a problem…"** (new, to test) | goldfish lost viewers at 0:16–0:18 | `react` / `panic` |
-| ~0:29 | **"But there's another problem…"** (new, to test) | and again at 0:28–0:30 | `react` / `panic` |
-| last third | The weirdest fact, teased earlier | "goldfish make their own alcohol" | `react`, `title` |
-| end | Call back to the opening person, then a question for the comments. No "Subscribe". | "If she had asked me, I'd have said: keep the bowl." | `outro` |
-
-5. **Don't answer the title's question before 0:15.** *Why Can't You Breathe and Swallow at the Same Time?* answered it at 0:02 and kept only 47% of the video viewed.
-6. **Keep explanations to 2–3 short lines with a picture, no lists.** Lists were the weakest part of the goldfish short, and copying its script for turtles did not copy its success: the topic and the title matter more than the script.
-7. **Voice (ElevenLabs):** about 3 words a second, like the goldfish short (165 words in 54 s), in short sentences. Use a `[pause]` only after "Wrong.", before "But there is a problem", before the twist that answers the opening mystery and before the final twist (four at most). Put a punch line on its own line so the voice hits it. No ellipses, which ElevenLabs reads as pauses too. More pauses make the voice choppy and viewers leave. Write numbers as words.
+Every new video follows **[ESTILO_GOLDFISH.md](../ESTILO_GOLDFISH.md)** (in Spanish). It holds the whole recipe: topic and title formula, script beats with target times, ElevenLabs rules, the 1.25× voice speed-up with the silence caps (`tools/capsil.py`), the animation parameters, captions at y 1560, the loop, audio levels, the checklist, the thumbnail, and the title, description and hashtags. It is not repeated here. The reason: *Why Do Goldfish Get HUGE in Lakes?* got 35.6K views, against a median of about 1.3K for the channel's other shorts. `../goldfish-memory/` is the reference implementation.
 
 ## The 15 templates
 
@@ -171,4 +152,4 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - `fish.js`: the goldfish, aquarium and home props (see *Pets & home props* above).
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
-- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
+- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/capsil.py`: caps the early silences of a sped-up take (see ESTILO_GOLDFISH.md). `tools/stills.js`: still frames and contact sheets.

@@ -9,5 +9,6 @@
   - `PLANTILLA.md`
   - any `toon.js` copy of Mauricio
 - If an old video needs Mauricio, draw him with `MAU.mauBust` / `MAU.mauFull` from `Mauricio-New-Plantels/mauricio.js`. See `arkhipov-short/index.html` for an example.
+- Every new video follows `ESTILO_GOLDFISH.md` (the "ESTILO GOLDFISH" recipe: topic, title, script, voice, animation, captions, loop, audio, checks, thumbnail, description); `goldfish-memory/` is the reference implementation.
 - Put each video in its own folder next to the kit (for example `emu-war/`), with a `video.js`. Follow `Mauricio-New-Plantels/README.md`.
 - Don't re-render a finished video unless the user asks for it.
