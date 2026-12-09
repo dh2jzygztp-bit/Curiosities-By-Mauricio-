@@ -1,0 +1,23 @@
+diff --git a/caracoles/chars.js b/caracoles/chars.js
+index 84a7e0f..80cbaa9 100644
+--- a/caracoles/chars.js
++++ b/caracoles/chars.js
+@@ -83,15 +83,15 @@ P.snail = function(c, x, y, s, t, o = {}){
+   };
+   const eF = stalk(206, -140, .08, true), eN = stalk(236, -136, .42, false);
+   // eyes at the tips
+-  const big = ex === 'wow' || ex === 'scared' ? 1.22 : 1, ER = 30*big;
++  const big = ex === 'wow' || ex === 'scared' ? 1.22 : 1, ER = 30*big*(o.eyeS || 1), K = o.eyeS || 1;
+   const eye = ([ex2, ey2], far) => {
+     if (dark){ glow(c, ex2, ey2, 60, 'rgba(255,214,60,.55)'); dot(c, ex2, ey2, 18, '#FFD43B', 0); dot(c, ex2 + 3, ey2, 7, '#1A0F08', 0); return; }
+     dot(c, ex2, ey2, ER, far ? '#F1F3F5' : '#FFFFFF', 7);
+-    const lk = o.look || [.3, 0], pr = ex === 'scared' ? 8 : ex === 'wow' ? 12 : 15, px = ex2 + lk[0]*11, py = ey2 + lk[1]*11;
++    const lk = o.look || [.3, 0], pr = (ex === 'scared' ? 8 : ex === 'wow' ? 12 : 15)*K, px = ex2 + lk[0]*11, py = ey2 + lk[1]*11;
+     if (ex === 'love'){ c.fillStyle = '#E03131'; MAU.heart(c, px, py, 14); c.fill(); }
+     else if (ex === 'sleepy' || o.blink){ line(c, [[ex2 - 18, ey2 + 2], [ex2, ey2 + 8], [ex2 + 18, ey2 + 2]], 6); }
+     else { dot(c, px, py, pr, '#1A0F08', 0); dot(c, px + pr*.35, py - pr*.4, pr*.32, '#FFFFFF', 0); }
+-    if (ex === 'evil' || ex === 'smug'){ c.save(); c.beginPath(); c.arc(ex2, ey2, ER - 3, 0, TAU); c.clip(); c.fillStyle = col.bodyD; c.fillRect(ex2 - 40, ey2 - 40, 80, ex === 'evil' ? 34 : 38); c.restore(); line(c, [[ex2 - 30, ey2 - (ex === 'evil' ? 10 : 2)], [ex2 + 30, ey2 + (ex === 'evil' ? 4 : -2)]], 6); }
++    if (ex === 'evil' || ex === 'smug'){ c.save(); c.beginPath(); c.arc(ex2, ey2, ER - 3, 0, TAU); c.clip(); c.fillStyle = col.bodyD; c.fillRect(ex2 - 40*K, ey2 - 40*K, 80*K, (ex === 'evil' ? 34 : 38)*K); c.restore(); line(c, [[ex2 - 30*K, ey2 - (ex === 'evil' ? 10 : 2)*K], [ex2 + 30*K, ey2 + (ex === 'evil' ? 4 : -2)*K]], 6); }
+     if (ex === 'wow' || ex === 'scared'){ line(c, [[ex2 - 20, ey2 - ER - 14], [ex2 + 20, ey2 - ER - 18]], 6); }
+     if (ex === 'sad'){ line(c, [[ex2 - 22, ey2 - ER - 8], [ex2 + 16, ey2 - ER - 16]], 6); }
+   };
