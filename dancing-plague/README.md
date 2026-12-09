@@ -11,6 +11,7 @@ A short made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit. In
 - `narration.txt`: the script as recorded (the `[tags]` are ElevenLabs directions, not spoken).
 - `voice.mp3`: the voiceover. `voice_env.js`: its loudness, for Mauricio's mouth.
 - `publish.md`: titles, description and the facts to keep careful.
+- `thumbnail.jpg` (1080×1920 Shorts cover) and `thumbnail_16x9.jpg` (1280×720): "CAN'T STOP" over Troffea dancing in red shoes on the torch-lit night square. Drawn with the kit by `thumbnail.js` (`node ../dancing-plague/thumbnail.js` from the kit folder).
 
 The townsfolk (Troffea, the musicians, the mayor and council, the doctor, the crowds) are in the kit's `cast.js`; the street, the council hall and the road to the shrine are the kit's `sets.js`.
 
