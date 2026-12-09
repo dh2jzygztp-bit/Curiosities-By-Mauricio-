@@ -6,7 +6,7 @@ A short made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit, th
 
 ## Files
 
-- `narration.txt`: the script with ElevenLabs voice tags, ready to paste. Tags used: `[curious]` `[calm]` `[upbeat]` `[surprised]` `[pause]`. No `[energetic]`, no whispers. Numbers are written as words. Only three `[pause]` tags: after "Wrong.", before "But there is a problem" and before the final twist ("Two weeks later"). No ellipses either, since ElevenLabs reads them as pauses and too many make the voice choppy.
+- `narration.txt`: the script with ElevenLabs voice tags, ready to paste. Tags used: `[curious]` `[calm]` `[upbeat]` `[surprised]` `[pause]`. No `[energetic]`, no whispers. Numbers are written as words. Only four `[pause]` tags: after "Wrong.", before "But there is a problem", before the twist "And it remembered who did it." and before the final twist ("Two weeks later"). The second "Every single morning." sits on its own line so the voice lands it as a punch. No ellipses either, since ElevenLabs reads them as pauses and too many make the voice choppy.
 
 ## Timing (162 words, about 53 s at the goldfish short's pace)
 

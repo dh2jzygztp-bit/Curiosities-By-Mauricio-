@@ -65,7 +65,7 @@ Of the first 19 shorts, 17 stopped at 900–1,550 views, the batch YouTube shows
 
 5. **Don't answer the title's question before 0:15.** *Why Can't You Breathe and Swallow at the Same Time?* answered it at 0:02 and kept only 47% of the video viewed.
 6. **Keep explanations to 2–3 short lines with a picture, no lists.** Lists were the weakest part of the goldfish short, and copying its script for turtles did not copy its success: the topic and the title matter more than the script.
-7. **Voice (ElevenLabs):** about 3 words a second, like the goldfish short (165 words in 54 s), in short sentences. Use only three `[pause]` tags: after "Wrong.", before "But there is a problem" and before the final twist. No ellipses, which ElevenLabs reads as pauses too. More pauses make the voice choppy and viewers leave. Write numbers as words.
+7. **Voice (ElevenLabs):** about 3 words a second, like the goldfish short (165 words in 54 s), in short sentences. Use a `[pause]` only after "Wrong.", before "But there is a problem", before the twist that answers the opening mystery and before the final twist (four at most). Put a punch line on its own line so the voice hits it. No ellipses, which ElevenLabs reads as pauses too. More pauses make the voice choppy and viewers leave. Write numbers as words.
 
 ## The 15 templates
 
