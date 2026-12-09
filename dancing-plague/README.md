@@ -6,7 +6,8 @@ A short made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit. In
 
 ## Files
 
-- `video.js`: the video, 26 shots. Every cut, punch hit and caption word sits on a word of the voice (the times in the file are the voice's own).
+- `video.js`: the video, 27 shots. Every cut, punch hit and caption word sits on a word of the voice (the times in the file are the voice's own).
+  It opens mid-punch on the full crowd ("400 COULDN'T STOP DANCING"), then zoom-cuts to the one woman. Shots change with zoom cuts (no whips, no black bars). The last shot pulls back out to the same crowd, set and camera move as frame 0, so the end loops into the start.
 - `narration.txt`: the script as recorded (the `[tags]` are ElevenLabs directions, not spoken).
 - `voice.mp3`: the voiceover. `voice_env.js`: its loudness, for Mauricio's mouth.
 - `publish.md`: titles, description and the facts to keep careful.

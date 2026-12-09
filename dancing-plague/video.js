@@ -272,11 +272,12 @@ VIDEO({
   crisp: true,          // no blur anywhere, transitions are pure motion
   fadeIn: 0,            // the hook starts on frame 1
   fadeOut: 0,           // no fade: the last frame flows back into frame 0 (loop)
-  cutSfx: false,        // plain cuts are silent; whips whoosh, hits thump
+  cutSfx: false,        // plain cuts are silent; zoom cuts whoosh, hits thump
   sfxVol: .4,
   sfxDuck: .6,
   captions,
   captionStyle: {size:80, numScale:1.45},   // years and counts in the captions are drawn bigger
+  crf: 22.5, tune: 'animation',   // same look as crf 20, about 25% smaller (under 50 MB)
   shots,
 });
 })();

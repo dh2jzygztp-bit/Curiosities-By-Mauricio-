@@ -37,7 +37,7 @@ A shot looks like this:
 ```
 
 - `tpl`: which template (see below). `dur`: seconds (each template has a default).
-- `in`: transition into the shot: `cut` (default) `flash` `whip` `zoom` `swirl` `slide` `blur` `iris`.
+- `in`: transition into the shot: `cut` (default) `flash` `whip` `zoom` `zoomcut` `swirl` `slide` `blur` `iris`. `zoomcut` punches into the old shot and lands on the new one already zooming out: a fast cut with no gap and no blur.
 - `beats`: `[time, expression, pose]` changes during the shot. Mauricio snaps into each one with a little overshoot, cut-out style.
 - `say`: the caption. Words pop in one by one, and `*stars*` make a word red. Write `1962|nineteensixtytwo` to show "1962" but time it like the spoken words.
 - `capY:560`: move the captions of this shot up or down (the default is 1230, mid-screen), so they don't cover a face.
@@ -83,7 +83,7 @@ Medieval / early-modern townsfolk (all with hair or hats, period clothes): `trof
   - `at` (pop in at this time), `to:[x,y]` with `moveAt`/`moveDur` to walk
   - `label:'ARKHIPOV'` (name tag), `badge:{icon:'check', at:1.2}` (an icon pops above the head)
   - `dance:'wild'|'jig'|'twirl'|'sway'|'flail'|'stomp'|'tired'` (a looping dance; `ph` phase, `sp` speed, `amp`, `danceAt`/`danceEnd`, `keepArms`). Mauricio dances too.
-  - `walk:1.6` (steps per second), `fall:[at, dur]` + `fallDir:1|-1` + `stars` (collapses, with a thud), `redShoes`, `hold:'torch'|'bowl'|'book'|'stick'` (`holdL` for the other hand), `play` / `playEnd` (musicians), `depth` (parallax layer), `popSfx:false`
+  - `walk:1.6` (steps per second), `fall:[at, dur]` + `fallDir:1|-1` (1 = head lands to the left; mirrored with `flip`) + `stars` (collapses, with a thud), `redShoes`, `hold:'torch'|'bowl'|'book'|'stick'` (`holdL` for the other hand), `play` / `playEnd` (musicians), `depth` (parallax layer), `popSfx:false`
   - Cast expressions: neutral happy talk wow think blown nope haha uhoh ohno trust huh determined angry sad relief no calm manic dizzy tired scared shock smug scheme play joy. Arms: down relax hips book point pointHi fwd wipe fist up wave chin.
 - **props:** an `icon` or `text` at `x, y`, with:
   - `s` (size), `at` (pops in), `to:[x,y]` + `moveAt` + `moveDur` + `ease:'in'` (falls/slides), `bob`, `wobble`, `rot`, `flip`
@@ -92,7 +92,11 @@ Medieval / early-modern townsfolk (all with hair or hats, period clothes): `trof
 - **crowd:** `crowd:{seed, rows:[{y, s, n, x:[x0, x1]}], dance:true|false|'tired', at:[t0, t1] (they pop in one by one), styles, exprs, expr, look, skip:[[x, y, r]] (keep a spot clear), redShoes, sweat}`. Every member has their own clothes, dance and phase.
 - **walkers:** `walkers:{n, seed, path (default FX.ROAD_PATH), u0, gap, speed, dancers}`: a procession walking along a path.
 - **counter:** `counter:{from, to, at, dur, label, x, y, size, plain, kicks}`: a number that rolls up (with a riser sound; `sfx:false` for none).
-- **camera:** `cam:[[t, fx, fy, zoom, rot, ease], ...]` keyframes (ease `io` `out` `in` `back` `lin`), `pan:[dx, dy]`, `push`, `sway`, `shake`, `hits` (with `hitZoom`, `hitShake`). Story sets have parallax: far layers move less than near ones.
+- **camera:** `cam:[[t, fx, fy, zoom, rot, ease], ...]` keyframes (ease `io` `out` `in` `back` `lin`; a keyframe may sit before 0 so the shot opens mid-move), `pan:[dx, dy]`, `push`, `sway`, `shake`, `hits` (with `hitZoom`, `hitShake`). Story sets have parallax: far layers move less than near ones.
+- **crowd speed:** `crowd:{..., sp:1.25}` makes the whole crowd dance faster.
+- **speed lines:** `speedLines:{at, end, x, y, inner, color, alpha, n}`: radial motion lines (for a cover frame that already feels in motion).
+- **choice:** `choice:{options, at, gap, y, s, dx, cta, ctaY, ctaSize, ctaAt}`: the outro's YES/NO buttons on top of a scene, smaller and wherever you want them.
+- **loop:** `tShift:-total` on the last shot runs its clock so it ends at 0. Give it the same set, crowd and camera as shot 1 and the end flows straight back into the first frame.
 - **on top:** `name` (banner: `nameAt`, `nameY`, `nameSize`), `word` (`wordAt`, `wordY`, `wordSize`), `stamp` (`stampAt`, `stampX`, `stampY`, `stampSize`, `stampRot`), `tint:'rgba(0,0,0,.3)'`, `vignette`, `flashAt`.
 - **narrator:** Mauricio's corner badge is on by default. `narr:'happy'` changes his expression, `narrX`/`narrY` move him, and `narrator:false` hides him.
 
@@ -116,7 +120,9 @@ Full, layered cartoon backgrounds for `scene` (and any template's `bg`). No blur
 ## Video options
 
 Besides `shots`: `voice`, `env`, `total` (exact length), `captions`, and
-- `crisp:true` (transitions without blur), `fadeIn` / `fadeOut` (seconds, default .25 / .35; 0 = none),
+- `crisp:true` (transitions without blur), `fadeIn` / `fadeOut` (seconds, default .25 / .35; 0 = none; use 0 for a looping ending),
+- `captionStyle:{size, numScale}`: caption size, and how much bigger words with digits are (`numScale:1.45` makes years and numbers stand out),
+- `crf` (x264 quality of the final file, default 20; higher = smaller), `tune` (for example `'animation'`). `build.js --keep` keeps the rendered segments.
 - `cutSfx` (sound on plain cuts, default `'tick'`; `false` = silent), `sfxVol` (default .5), `sfxDuck` (how much effects dip under the voice, default .35).
 - Per shot: `sfx:[[time, 'stomp', gain], ...]` for extra sounds, `sfxIn` (gain of the transition sound). Sounds: whoosh pop tick hit boom stamp ding alarm rumble stomp thud riser crowd.
 

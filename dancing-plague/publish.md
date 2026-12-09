@@ -9,7 +9,7 @@ Why this one: in vidIQ "dance plague" shorts broke out this month (one at 131x i
 3. 400 People Danced Until They Dropped (1518)
 
 ## Cover
-Mauricio shocked + a dancing silhouette crowd. Text: **COULD NOT STOP** (3 words max, big, yellow).
+Frame 0 works as the default cover: the packed square of 400 mid-punch, Mauricio dancing in it, **400 / COULDN'T STOP DANCING** on top. For a custom cover: Mauricio shocked + a dancing crowd, text **COULD NOT STOP** (3 words max, big, yellow).
 
 ## Description
 In July 1518 a woman began dancing in Strasbourg and couldn't stop. Within a month, hundreds had joined. Would YOU have joined? Comment below!
