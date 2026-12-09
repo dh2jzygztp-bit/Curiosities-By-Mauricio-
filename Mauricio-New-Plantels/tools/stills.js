@@ -1,11 +1,12 @@
 // Render still frames of a video script.
 //   node tools/stills.js videos/showreel.js out/stills            -> one frame per shot (at 60%) + contact sheet
 //   node tools/stills.js videos/showreel.js out/stills 1.5 9 14   -> frames at those seconds
+//   add --nocap for frames without captions (thumbnails)
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const path = require('path'), fs = require('fs');
 (async () => {
-  const [video, dir, ...times] = process.argv.slice(2);
+  const argv = process.argv.slice(2), nocap = argv.includes('--nocap'); const [video, dir, ...times] = argv.filter(a => a !== '--nocap');
   if (!video || !dir) { console.log('usage: node tools/stills.js <video.js> <outdir> [seconds...]'); process.exit(1); }
   fs.mkdirSync(dir, { recursive: true });
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -13,7 +14,7 @@ const path = require('path'), fs = require('fs');
   page.on('pageerror', e => console.log('PAGEERROR:', e.message));
   page.on('console', m => { if (m.type() === 'error') console.log('console:', m.text()); });
   const relVideo = path.relative(path.resolve(__dirname, '..'), path.resolve(video)).split(path.sep).join('/');
-  await page.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo));
+  await page.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1' + (nocap ? '&nocap=1' : '') + '&v=' + encodeURIComponent(relVideo));
   await page.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
   await page.evaluate(() => window.warmUp && window.warmUp());
   let ts = times.map(Number);

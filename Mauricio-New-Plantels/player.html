@@ -157,6 +157,7 @@ function rebase(cfg){
 }
 sc.onload = () => {
   rebase(CFG);
+  if (params.has('nocap')) CFG.captions = [];   // clean frames for thumbnails (tools/stills.js --nocap)
   const loadEnv = CFG.env ? new Promise(r => { const e = document.createElement('script'); e.src = CFG.env; e.onload = r; e.onerror = r; document.head.appendChild(e); }) : Promise.resolve();
   CFG.shots.forEach(s => { s.tpl_name = s.tpl; });
   const imgs = []; CFG.shots.forEach(s => { for (const k of ['img']) if (s[k]) imgs.push(s[k]); if (s.a?.img) imgs.push(s.a.img); if (s.b?.img) imgs.push(s.b.img); if (s.bg?.src) imgs.push(s.bg.src); });

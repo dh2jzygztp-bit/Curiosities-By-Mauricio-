@@ -247,8 +247,12 @@ function buildAll(){
     plane(sc, 40, 12, lam(0xffffff, T.curtain), 0, 6, -9); box(sc, 18, .5, 5, lam(0x221c2a), 0, .25, -6.5);
     G.screen = board(sc, 10, 5.6, 1920, 1080, (g, w, h, lt, s, t) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0e1c4a'); gr.addColorStop(1, '#2a0f3a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 2; for (let y = 0; y < h; y += 8){ g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-      let L = (s.screen && s.screen.lines) || ['WARREN', 'BUFFETT']; ((s.screen && s.screen.seq) || []).forEach(q => { if (lt >= q[0]) L = q[1]; }); g.textAlign = 'center'; g.textBaseline = 'middle'; let sz = (s.screen && s.screen.size) || 300; g.font = `900 ${sz}px ${FONT}`; while (Math.max(...L.map(l => g.measureText(l).width)) > w*(s.screen && s.screen.fit || .62) && sz > 60){ sz -= 6; g.font = `900 ${sz}px ${FONT}`; }
-      L.forEach((l, i) => { g.lineWidth = 26; g.strokeStyle = '#000'; const y = h/2 + (i - (L.length - 1)/2)*sz*1.02; g.strokeText(l, w/2, y); g.fillStyle = i === L.length - 1 ? '#ffd23c' : '#ffffff'; g.fillText(l, w/2, y); }); }, 0, 3.6, -6.6);
+      let L = (s.screen && s.screen.lines) || ['WARREN', 'BUFFETT']; ((s.screen && s.screen.seq) || []).forEach(q => { if (lt >= q[0]) L = q[1]; }); g.textAlign = 'center'; g.textBaseline = 'middle';
+      // screen.scale: size of each line (default all 1) · screen.colors: fill of each line (default white, the last one gold)
+      const SC = (s.screen && s.screen.scale) || L.map(() => 1), CO = s.screen && s.screen.colors, wid = z => Math.max(...L.map((l, i) => { g.font = `900 ${z*SC[i]}px ${FONT}`; return g.measureText(l).width; }));
+      let sz = (s.screen && s.screen.size) || 300; while (wid(sz) > w*(s.screen && s.screen.fit || .62) && sz > 60) sz -= 6;
+      const LH = L.map((l, i) => sz*SC[i]*1.02), tot = LH.reduce((a, b) => a + b, 0); let yy = h/2 - tot/2;
+      L.forEach((l, i) => { g.font = `900 ${sz*SC[i]}px ${FONT}`; g.lineWidth = 26*Math.max(.5, SC[i]); g.strokeStyle = '#000'; const y = yy + LH[i]/2; yy += LH[i]; g.strokeText(l, w/2, y); g.fillStyle = (CO && CO[i]) || (i === L.length - 1 ? '#ffd23c' : '#ffffff'); g.fillText(l, w/2, y); }); }, 0, 3.6, -6.6);
     box(sc, 10.4, 6, .2, lam(0x111111), 0, 3.6, -6.8);
     // 3D bars for "99 % after 50": 9 bars, ages 15..95
     G.bars = []; const bmA = lam(0x4dabf7, null, {emissive:0x0a2a44}), bmB = lam(0xffc43a, null, {emissive:0x4a2a00}); for (let i = 0; i < 9; i++){ const m = box(sc, .44, 1, .44, i < 4 ? bmA : bmB, -2.2 + i*.55, .5, -2.4); G.bars.push(m); }

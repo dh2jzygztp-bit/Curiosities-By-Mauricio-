@@ -41,6 +41,8 @@ A ~46 s Short in the 3D "Rick" style (flat 2D billboards inside real Three.js wo
 - `out/buffett-3d.mp4`: the final video (voice + clock bed + sound effects), for adding a song inside the app.
 - `out/buffett-3d_with_music.mp4`: **the one to upload**: voice + sound effects + "Monkeys Spinning Monkeys" (Kevin MacLeod) ducked under the voice, in place of the clock bed. `audio/monkeys-spinning-monkeys.mp3` is the song.
 
+- `PUBLICAR.md`: title, description and thumbnails to upload. `thumb.js` renders the thumbnail frames from the stage (Buffett pointing at "99% / AFTER 50" in lights), `thumb_compose.js` finishes them → `out/thumbnail_vertical_1080x1920.png`, `out/thumbnail_horizontal_1280x720.png`.
+
 Put this credit in the description (CC BY 4.0 requires it):
 ```
 Music: "Monkeys Spinning Monkeys" by Kevin MacLeod (incompetech.com)
