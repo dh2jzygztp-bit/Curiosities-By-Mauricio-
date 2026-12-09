@@ -8,8 +8,7 @@ const {W, H, TAU, OL, clamp, lerp, prog, ease, easeOut, easeIn, pop, kick, text,
 const FT = FX.FONT_T;
 
 // ---------------------------------------------------------------- cut times (seconds, from the voice)
-const CUTS = [0, 1.40, 2.42, 3.92, 6.38, 7.40, 8.48, 10.48, 12.15, 13.70, 14.50, 15.52, 17.22, 19.30, 20.80, 23.36, 24.80, 27.40,
-              29.00, 30.72, 32.72, 33.76, 36.56, 38.20, 39.88, 40.70, 41.82, 42.90, 44.62, 46.30, 47.96, 48.84, 49.94, 51.77];
+const CUTS = [0, 1.247, 2.085, 3.468, 5.83, 6.749, 7.557, 9.477, 11.08, 12.568, 13.336, 14.315, 15.947, 17.944, 19.384, 21.842, 23.224, 25.72, 27.256, 28.907, 30.827, 31.826, 34.514, 36.088, 37.701, 38.488, 39.563, 40.6, 42.251, 43.864, 45.458, 46.303, 47.359, 49.5];
 
 // ---------------------------------------------------------------- helpers
 const boy  = (c, x, y, s, p = {}) => CAST.toon(c, 'boy', x, y, s, p);
@@ -106,10 +105,10 @@ const at = i => CUTS[i];            // start time of shot i (0-based)
 
 // 1. HOOK 0.00 — extreme close-up: the finger smacks the glass, the fish flinches (frame 0 is mid-impact)
 S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', shelfX:700, posterX:760, poster2X:1000},
-  zoom:[[0, 1.32], [.5, 1.24], [.6, 1.48, 'snap'], [1.4, 1.44]], focus:[540, 860], hits:[[0, 1.45], [.62, 1.3]], hitZoom:.2, hitShake:34, hitSound:'none',
-  sfx:[[0, 'knock', 1.2], [0, 'hit', .55], [.62, 'knock', 1.2], [.62, 'hit', .45]], capY:1480,
+  zoom:[[0, 1.32], [.48, 1.24], [.58, 1.48, 'snap'], [1.4, 1.44]], focus:[540, 860], hits:[[0, 1.45], [.595, 1.3]], hitZoom:.2, hitShake:34, hitSound:'none',
+  sfx:[[0, 'knock', 1.2], [0, 'hit', .55], [.595, 'knock', 1.2], [.595, 'hit', .45]],
   under:(c, lt, X) => {
-    const taps = [-.03, .62], j = jolt(lt, taps), sn = since(lt, taps);
+    const taps = [-.03, .595], j = jolt(lt, taps), sn = since(lt, taps);
     sideTank(c, X, (c2, g) => {
       fish(c2, 360 - j*60, 880 + j*8, 1.55, {t:X.t, expr:sn < .3 ? 'flinch' : 'scared', look:[1, 0], swim:1.6, squash:1 - j*.12, tilt:-j*.12, bubbles:sn > .3});
       taps.forEach(t0 => waterRings(c2, lt, t0, 618, 860));
@@ -117,12 +116,12 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', shelfX:700, pos
     taps.forEach(t0 => impact(c, lt, t0, 652, 860, 70));
     sideHand(c, 652 + 90*tapOff(lt, taps), 860, 1.45);
   },
-  over:(c, lt) => { sfxWord(c, lt, -.03, 'TAP!', 700, 610, {size:105, pre:.1, life:.55}); sfxWord(c, lt, .62, 'TAP!', 690, 590, {size:120, rot:.1, seed:5}); }});
+  over:(c, lt) => { sfxWord(c, lt, -.03, 'TAP!', 700, 610, {size:105, pre:.1, life:.55}); sfxWord(c, lt, .595, 'TAP!', 690, 590, {size:120, rot:.1, seed:5}); }});
 
-// 2. 1.40 "Tap, tap, tap." — reveal: the boy tapping the tank in his room; a punch on every tap
-{ const taps = [1.49, 1.67, 1.85].map(t => t - at(1));
+// 2. 1.25 "Tap, tap, tap." — reveal: the boy tapping the tank in his room; a punch on every tap
+{ const taps = [1.333, 1.506, 1.679].map(t => t - at(1));
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150}, zoom:[[0, 1.12], [1.02, 1.3]], focus:[720, 1050],
-    hits:taps.map(t => [t, 1.15]), hitZoom:.16, hitShake:26, hitSound:'none', sfx:taps.flatMap(t => [[t, 'knock', 1.2], [t, 'hit', .35]]), capY:1720,
+    hits:taps.map(t => [t, 1.15]), hitZoom:.16, hitShake:26, hitSound:'none', sfx:taps.flatMap(t => [[t, 'knock', 1.2], [t, 'hit', .35]]),
     under:(c, lt, X) => {
       const j = jolt(lt, taps), sn = since(lt, taps);
       roomTank(c, X, {x:340, y:1250, w:620, h:470, ripples:taps.map(t => [at(1) + t, 640, 1080])}, (c2, g) => {
@@ -133,10 +132,10 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', shelfX:700, pos
     over:(c, lt) => { sfxWord(c, lt, taps[0], 'TAP!', 330, 640, {size:105}); sfxWord(c, lt, taps[1], 'TAP!', 640, 520, {size:115, rot:.12, seed:6}); sfxWord(c, lt, taps[2], 'TAP!', 920, 660, {size:130, seed:8}); }});
 }
 
-// 3. 2.42 "Every single morning." — the calendar tears off day after day, tap after tap
-{ const flips = [2.50, 2.83, 3.20, 3.56].map(t => t - at(2));
+// 3. 2.08 "Every single morning." — the calendar tears off day after day, tap after tap
+{ const flips = [2.162, 2.478, 2.834, 3.179].map(t => t - at(2));
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150}, zoom:[[0, 1.0], [1.5, 1.12]], focus:[560, 900],
-    hits:flips.map(t => [t, .7]), hitSound:'none', sfx:flips.flatMap(t => [[t, 'knock', 1], [t + .02, 'whoosh', .35]]), capY:1730,
+    hits:flips.map(t => [t, .7]), hitSound:'none', sfx:flips.flatMap(t => [[t, 'knock', 1], [t + .02, 'whoosh', .35]]),
     under:(c, lt, X) => {
       const j = jolt(lt, flips), sn = since(lt, flips);
       roomTank(c, X, {x:340, y:1250, w:620, h:470, ripples:flips.map(t => [at(2) + t, 640, 1080])}, () => {
@@ -149,45 +148,45 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', shelfX:700, pos
     }});
 }
 
-// 4. 3.92 "Relax, it forgets me in three seconds." — the boy says it; a 0:03 stopwatch pops on "three seconds"
-{ const tt = 5.48 - at(3);
-  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', posterX:420, poster2X:820}, zoom:[[0, 1.04], [.95, 1.06], [1.05, 1.17, 'snap'], [2.46, 1.24]], focus:[560, 1000],
-    hits:[[.12, .5], [tt, 1.1]], hitSound:'none', sfx:[[tt, 'pop', 1], [tt, 'hit', .5]], capY:1640,
+// 4. 3.47 "Relax, it forgets me in three seconds." — the boy says it; a 0:03 stopwatch pops on "three seconds"
+{ const tt = 4.966 - at(3);
+  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', posterX:420, poster2X:820}, zoom:[[0, 1.04], [.91, 1.06], [1.01, 1.17, 'snap'], [2.36, 1.24]], focus:[560, 1000],
+    hits:[[.115, .5], [tt, 1.1]], hitSound:'none', sfx:[[tt, 'pop', 1], [tt, 'hit', .5]],
     under:(c, lt, X) => { roomTank(c, X, {x:200, y:1180, w:520, h:400, dh:420}, () => fish(c, 250, 1010, .5, {t:X.t, expr:lt > tt ? 'glare' : 'smug', look:[1, 0], swim:.8})); },
     mid:(c, lt, X) => { boy(c, 620, 2080, 2.15, {expr:lt < tt ? 'mischief' : 'haha', armL:'point', armR:'hips', talk:X.talk(lt), blink:X.blink(lt), tilt:Math.sin(X.t*2.2)*.04}); },
     over:(c, lt, X) => { const k = pop(lt, tt - .05, .22); if (k > 0){ c.save(); c.translate(860, 470); c.rotate(.12 + Math.sin(X.t*9)*.04); c.scale(k*.95, k*.95); FISH.stopwatch(c, 0, 0, 1, '0:03'); c.restore(); } }});
 }
 
-// 5. 6.38 "Harmless, right?" — Mauricio in the room, shrugging at the camera
-S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.05], [.98, 1.22]], focus:[600, 900], hits:[[.11, .6]], capY:1720,
+// 5. 5.83 "Harmless, right?" — Mauricio in the room, shrugging at the camera
+S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.05], [.88, 1.22]], focus:[600, 900], hits:[[.105, .6]],
   under:(c, lt, X) => { roomTank(c, X, {x:260, y:1170, w:500, h:390}, () => fish(c, 300, 1000, .5, {t:X.t, expr:'tired', look:[1, -.2], swim:.6})); },
-  mid:(c, lt, X) => { mau(c, 700, 1800, 1.45, {t:X.t, expr:lt < .45 ? 'calm' : 'smug', talk:X.talk(lt), blink:X.blink(lt), armL:'shrug', armR:'shrug'}); }});
+  mid:(c, lt, X) => { mau(c, 700, 1800, 1.45, {t:X.t, expr:lt < .43 ? 'calm' : 'smug', talk:X.talk(lt), blink:X.blink(lt), armL:'shrug', armR:'shrug'}); }});
 
-// 6. 7.40 "Wrong." — the fish glares straight at us; WRONG! slams down
-S.push({tpl:'scene', in:'flash', narrator:false, push:0, bg:{type:'aquarium'}, zoom:[[0, 1.25], [1.08, 1.4]], focus:[540, 980], hits:[[.08, 1.6]], hitZoom:.2, hitShake:36,
-  stamp:'WRONG!', stampAt:.06, stampY:500, stampSize:200, capY:1640,
+// 6. 6.75 "Wrong." — the fish glares straight at us; WRONG! slams down
+S.push({tpl:'scene', in:'flash', narrator:false, push:0, bg:{type:'aquarium'}, zoom:[[0, 1.25], [.81, 1.4]], focus:[540, 980], hits:[[.08, 1.6]], hitZoom:.2, hitShake:36,
+  stamp:'WRONG!', stampAt:.06, stampY:500, stampSize:200,
   under:(c, lt, X) => { darken(c, .25); fish(c, 540, 1060, 2.3, {t:X.t, expr:'glare', look:[.15, .1], swim:.6}); },
   over:(c, lt, X) => { menacing(c, X.t, {spots:[[140, 900], [950, 860], [170, 1380], [930, 1360]], size:.9}); }});
 
-// 7. 8.48 "One day, I came over for breakfast." — Mauricio walks into the kitchen
-{ const brk = 9.92 - at(6);
-  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kitchen'}, zoom:[[0, 1.0], [2.0, 1.12]], focus:[420, 1200], hits:[[brk, .7]], hitSound:'pop', capY:620,
+// 7. 7.56 "One day, I came over for breakfast." — Mauricio walks into the kitchen
+{ const brk = 8.939 - at(6);
+  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kitchen'}, zoom:[[0, 1.0], [2.0, 1.12]], focus:[420, 1200], hits:[[brk, .7]], hitSound:'pop',
     cast:[{who:'boy', x:800, y:1720, s:1.05, expr:'happy', armL:'down', armR:'wave', flip:true, beats:[[0, 'happy', 'down', 'down'], [1.0, 'happy', 'down', 'wave']]},
           {who:'mauricio', x:-220, y:1760, s:1.3, to:[330, 1760], moveAt:0, moveDur:1.05, flip:false, talk:true, beats:[[0, 'happy', 'relax', 'wave'], [1.1, 'talk', 'relax', 'point']]}],
     over:(c, lt, X) => { const k = pop(lt, brk - .05, .2); if (k > 0){ sparkles(c, X.t, [[560, 1300], [680, 1260], [610, 1380]], {size:24*k}); } }});
 }
 
-// 8. 10.48 "He walked up to the tank," — the boy walks up; the fish sees him coming
-{ const tk = 11.63 - at(7);
-  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150}, zoom:[[0, 1.0], [1.67, 1.14]], focus:[[0, 760, 1100], [1.67, 560, 1080]], hits:[[tk, .7]], capY:1730,
+// 8. 9.48 "He walked up to the tank," — the boy walks up; the fish sees him coming
+{ const tk = 10.581 - at(7);
+  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150}, zoom:[[0, 1.0], [1.67, 1.14]], focus:[[0, 760, 1100], [1.67, 560, 1080]], hits:[[tk, .7]],
     under:(c, lt, X) => { roomTank(c, X, {x:340, y:1250, w:620, h:470}, () => fish(c, 520, 1050, .62, {t:X.t, expr:lt > tk ? 'wow' : 'normal', look:[1, 0], swim:1})); },
     cast:[{who:'boy', x:1250, y:1500, s:1.2, to:[880, 1500], moveAt:0, moveDur:1.15, ease:'linear', flip:true, expr:'mischief', armL:'down', armR:'down', beats:[[0, 'mischief', 'down', 'down'], [1.2, 'mischief', 'down', [2.0, -.5]]]}]});
 }
 
-// 9. 12.15 "and the fish shot behind its little castle." — ZIP! it darts behind the castle
-{ const z = 12.46 - at(8);
-  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.0], [z, 1.02], [z + .08, 1.16, 'snap'], [1.55, 1.24]], focus:[470, 1150], hits:[[z, 1.2], [13.33 - at(8), .5]], hitSound:'none',
-    sfx:[[z - .02, 'zip', 1.2], [z + .15, 'bubble', .8], [13.33 - at(8), 'pop', .6]], capY:560,
+// 9. 11.08 "and the fish shot behind its little castle." — ZIP! it darts behind the castle
+{ const z = 11.378 - at(8);
+  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.0], [z, 1.02], [z + .08, 1.16, 'snap'], [1.55, 1.24]], focus:[470, 1150], hits:[[z, 1.2], [12.213 - at(8), .5]], hitSound:'none',
+    sfx:[[z - .02, 'zip', 1.2], [z + .15, 'bubble', .8], [12.213 - at(8), 'pop', .6]],
     under:(c, lt, X) => {
       FISH.tank(c, 540, 1760, 1020, 1300, {t:X.t, castle:{x:.3, s:.95}, castleFront:true, bubblerX:.8, seed:9}, (c2, g) => {
         const m = easeIn(prog(lt, z, z + .16)), x = lerp(780, 360, m), y = lerp(1040, 1280, m);
@@ -197,31 +196,31 @@ S.push({tpl:'scene', in:'flash', narrator:false, push:0, bg:{type:'aquarium'}, z
     }});
 }
 
-// 10. 13.70 "Hiding." — only a trembling eye peeks out from behind the castle
-S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.6], [.8, 1.78]], focus:[560, 1240], hits:[[.1, .8]], hitSound:'pop', capY:560,
+// 10. 12.57 "Hiding." — only a trembling eye peeks out from behind the castle
+S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.6], [.8, 1.78]], focus:[560, 1240], hits:[[.1, .8]], hitSound:'pop',
   under:(c, lt, X) => {
     FISH.tank(c, 540, 1760, 1020, 1300, {t:X.t, castle:{x:.3, s:.95}, castleFront:true, bubblerX:.8, seed:9}, (c2) => {
       const peek = easeOut(prog(lt, .05, .3)); fish(c2, 520 + peek*70, 1290, .8, {t:X.t, expr:'scared', look:[1, 0], swim:.4});
     });
   }});
 
-// 11. 14.50 "From him." — the boy, all innocent, right at the glass
-S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150}, zoom:[[0, 1.18], [1.02, 1.3]], focus:[760, 1000], hits:[[.1, .8]], hitSound:'none', sfx:[[.1, 'hit', .5]], capY:1720,
+// 11. 13.34 "From him." — the boy, all innocent, right at the glass
+S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150}, zoom:[[0, 1.18], [1.02, 1.3]], focus:[760, 1000], hits:[[.1, .8]], hitSound:'none', sfx:[[.1, 'hit', .5]],
   under:(c, lt, X) => { roomTank(c, X, {x:340, y:1250, w:620, h:470, castleFront:true}, () => fish(c, 250, 1130, .5, {t:X.t, expr:'scared', look:[1, 0], swim:.4})); },
   mid:(c, lt, X) => { boy(c, 860, 1500, 1.2, {flip:true, expr:'huh', armR:'wave', armL:'down', blink:X.blink(lt)}); },
   over:(c, lt) => { arrow(c, [[300, 470], [520, 560], [700, 700]], easeOut(prog(lt, .12, .4)), {color:'#FFE14D'}); }});
 
-// 12. 15.52 "But there is a problem." — PROBLEM: Mauricio, uh-oh
-{ const pb = 16.38 - at(11);
+// 12. 14.31 "But there is a problem." — PROBLEM: Mauricio, uh-oh
+{ const pb = 15.141 - at(11);
   S.push({tpl:'scene', in:'flash', narrator:false, push:0, bg:{type:'alarm'}, zoom:[[0, 1.06], [pb, 1.1], [pb + .08, 1.24, 'snap'], [1.7, 1.3]], focus:[540, 1000], hits:[[.15, .5], [pb, 1.5]], hitZoom:.18, hitShake:32,
-    stamp:'PROBLEM', stampAt:pb, stampY:430, stampSize:190, capY:1720, sfx:[[pb, 'boom', .7]],
+    stamp:'PROBLEM', stampAt:pb, stampY:430, stampSize:190, sfx:[[pb, 'boom', .7]],
     mid:(c, lt, X) => { mau(c, 540, 1800, 1.6, {t:X.t, expr:lt < pb ? 'nervous' : 'shock', talk:X.talk(lt), blink:X.blink(lt), armL:lt < pb ? 'chin' : 'up', armR:lt < pb ? 'relax' : 'up', hop:false}); }});
 }
 
-// 13. 17.22 "Goldfish don't forget in three seconds." — the 0:03 myth gets crossed out
-{ const sw = 18.12 - at(12), x = 18.9 - at(12);
+// 13. 15.95 "Goldfish don't forget in three seconds." — the 0:03 myth gets crossed out
+{ const sw = 16.811 - at(12), x = 17.56 - at(12);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'aquarium'}, zoom:[[0, 1.02], [x, 1.08], [x + .08, 1.2, 'snap'], [2.08, 1.26]], focus:[540, 900], hits:[[.11, .5], [x, 1.3]], hitSound:'none',
-    sfx:[[sw, 'pop', 1], [x, 'stamp', 1], [x, 'hit', .5]], capY:1650,
+    sfx:[[sw, 'pop', 1], [x, 'stamp', 1], [x, 'hit', .5]],
     under:(c, lt, X) => { fish(c, 540, 1160, 1.9, {t:X.t, expr:lt < x ? 'normal' : 'smug', look:[lt < x ? .3 : 0, -.6], swim:1, tilt:lt > x ? Math.sin(X.t*12)*.06*clamp(1 - (lt - x)*2) : 0}); },
     over:(c, lt, X) => {
       const k = pop(lt, sw, .22); if (k > 0){ c.save(); c.translate(540, 520); c.rotate(-.06); c.scale(k*.9, k*.9); FISH.stopwatch(c, 0, 0, 1, '0:03'); c.restore(); }
@@ -229,23 +228,23 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     }});
 }
 
-// 14. 19.30 "They remember for months." — the fish remembers HIS face; months fly by
-{ const mo = 20.21 - at(13), fl = [19.42, 19.67, 19.98, 20.21].map(t => t - at(13));
+// 14. 17.94 "They remember for months." — the fish remembers HIS face; months fly by
+{ const mo = 18.818 - at(13), fl = [18.059, 18.299, 18.597, 18.818].map(t => t - at(13));
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'aquarium'}, zoom:[[0, 1.05], [1.5, 1.18]], focus:[540, 900], hits:[[mo, 1.1]], hitSound:'none',
-    sfx:[...fl.map(t => [t, 'whoosh', .35]), [.15, 'pop', .8], [mo, 'hit', .6]], capY:1700,
-    under:(c, lt, X) => { fish(c, 470, 1280, 1.6, {t:X.t, expr:'determined', look:[.7, -.7], swim:.8}); },
+    sfx:[...fl.map(t => [t, 'whoosh', .35]), [.15, 'pop', .8], [mo, 'hit', .6]],
+    under:(c, lt, X) => { fish(c, 470, 1170, 1.6, {t:X.t, expr:'determined', look:[.7, -.7], swim:.8}); },
     over:(c, lt, X) => {
       tearCal(c, lt, 270, 560, 1.15, [['JAN', 1], ['FEB', 1], ['MAR', 1], ['APR', 1], ['MAY', 1]], fl);
-      for (let i = 0; i < 3; i++){ c.fillStyle = '#FFFFFF'; c.strokeStyle = OL; c.lineWidth = 8; const k = pop(lt, .08 + i*.05, .15); c.beginPath(); c.arc(620 + i*45, 1080 - i*70, (16 + i*8)*k, 0, TAU); c.fill(); c.stroke(); }
+      for (let i = 0; i < 3; i++){ c.fillStyle = '#FFFFFF'; c.strokeStyle = OL; c.lineWidth = 8; const k = pop(lt, .08 + i*.05, .15); c.beginPath(); c.arc(620 + i*45, 1010 - i*65, (16 + i*8)*k, 0, TAU); c.fill(); c.stroke(); }
       cloud(c, 760, 640, 230, pop(lt, .15, .25), (c2) => boy(c2, 0, 470, 1.05, {expr:'mischief', armR:TAPARM, noShadow:true}));
       bigWord(c, 'MONTHS!', 540, 1000, pop(lt, mo, .2), {t:X.t, color:'#FFE14D', size:150, rot:-.05});
     }});
 }
 
-// 15. 20.80 "Scientists taught them to push a tiny lever for food," — lab tank, lever, pellets
-{ const pu = 21.93 - at(14), fd = 22.95 - at(14);
+// 15. 19.38 "Scientists taught them to push a tiny lever for food," — lab tank, lever, pellets
+{ const pu = 20.469 - at(14), fd = 21.448 - at(14);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'lab'}, zoom:[[0, 1.0], [pu - .1, 1.04], [pu, 1.32, 'snap'], [2.56, 1.42]], focus:[640, 700], hits:[[pu, 1.0], [fd, .8]], hitSound:'none',
-    sfx:[[.1, 'whoosh', .4], [pu, 'tick', 1], [pu, 'hit', .4], [fd, 'pop', 1], [fd + .1, 'bubble', .6]], capY:1320,
+    sfx:[[.1, 'whoosh', .4], [pu, 'tick', 1], [pu, 'hit', .4], [fd, 'pop', 1], [fd + .1, 'bubble', .6]],
     under:(c, lt, X) => {
       FISH.tank(c, 520, 886, 640, 470, {t:X.t, castle:false, lid:false, bubblerX:.15, seed:12}, (c2, g) => {
         FISH.lever(c2, g.R - 70, 690, .9, easeOut(prog(lt, pu - .05, pu + .05))*(1 - prog(lt, pu + .35, pu + .6)));
@@ -258,10 +257,10 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     }});
 }
 
-// 16. 23.36 "only at the hour it worked." — DING: 8 o'clock, push, food
-{ const hr = 24.27 - at(15);
+// 16. 21.84 "only at the hour it worked." — DING: 8 o'clock, push, food
+{ const hr = 22.715 - at(15);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'lab'}, zoom:[[0, 1.12], [hr, 1.2], [hr + .08, 1.34, 'snap'], [1.44, 1.38]], focus:[540, 760], hits:[[hr, 1.2]], hitSound:'none',
-    sfx:[[hr, 'ding', 1], [hr + .05, 'hit', .4], [hr + .25, 'pop', .8]], capY:1790,
+    sfx:[[hr, 'ding', 1], [hr + .05, 'hit', .4], [hr + .25, 'pop', .8]],
     under:(c, lt, X) => {
       darken(c, .15);
       const h = lerp(7.6, 8.0, ease(prog(lt, 0, hr)));
@@ -275,12 +274,12 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     }});
 }
 
-// 17. 24.80 "In Israel, they even taught goldfish to drive." — the fish-operated car drives to the target
-{ const dr = 26.89 - at(16), is = 25.30 - at(16);
+// 17. 23.22 "In Israel, they even taught goldfish to drive." — the fish-operated car drives to the target
+{ const dr = 25.231 - at(16), is = 23.704 - at(16);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'lab', target:[820, 1640]}, zoom:[[0, 1.0], [1.6, 1.04], [dr, 1.1], [dr + .08, 1.26, 'snap'], [2.6, 1.3]],
     focus:[[0, 420, 1350], [dr, 700, 1350]], hits:[[is, .6], [dr, 1.4]], hitZoom:.16, hitShake:30, hitSound:'none',
     name:'ISRAEL', nameAt:is - .15, nameY:330, nameEdge:'#1F4FBF',
-    sfx:[[1.0, 'whoosh', .5], [dr, 'hit', .9], [dr, 'boom', .4]], capY:1000,
+    sfx:[[1.0, 'whoosh', .5], [dr, 'hit', .9], [dr, 'boom', .4]],
     under:(c, lt, X) => {
       const m = ease(prog(lt, .6, dr)), x = lerp(-120, 760, m), spin = m*16;
       if (lt > .7 && lt < dr) { c.save(); c.globalAlpha = .7; streaks(c, X.t, 1250, 1700, -1, .7); c.restore(); }
@@ -289,10 +288,10 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     }});
 }
 
-// 18. 27.40 "A fish tank on wheels!" — close-up of the car racing past, Mauricio amazed
-{ const wh = 28.26 - at(17);
+// 18. 25.72 "A fish tank on wheels!" — close-up of the car racing past, Mauricio amazed
+{ const wh = 26.546 - at(17);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'lab'}, zoom:[[0, 1.12], [1.6, 1.24]], focus:[560, 1350], hits:[[.13, .6], [wh, 1.1]], hitSound:'none',
-    sfx:[[0, 'whoosh', .7], [wh, 'pop', 1], [wh, 'hit', .5]], capY:470,
+    sfx:[[0, 'whoosh', .7], [wh, 'pop', 1], [wh, 'hit', .5]],
     under:(c, lt, X) => {
       streaks(c, X.t, 1050, 1750, -1, .75);
       const bob = Math.abs(Math.sin(X.t*14))*8;
@@ -301,21 +300,21 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     }});
 }
 
-// 19. 29.00 "But there is another problem." — ANOTHER PROBLEM: Mauricio, oh no
-{ const pb = 30.02 - at(18);
+// 19. 27.26 "But there is another problem." — ANOTHER PROBLEM: Mauricio, oh no
+{ const pb = 28.235 - at(18);
   S.push({tpl:'scene', in:'flash', narrator:false, push:0, bg:{type:'alarm'}, zoom:[[0, 1.1], [pb, 1.14], [pb + .08, 1.28, 'snap'], [1.72, 1.32]], focus:[540, 1000], hits:[[.13, .5], [pb, 1.5]], hitZoom:.18, hitShake:32,
-    stamp:'ANOTHER PROBLEM', stampAt:pb, stampY:430, stampSize:120, capY:1720, sfx:[[pb, 'boom', .7]],
+    stamp:'ANOTHER PROBLEM', stampAt:pb, stampY:430, stampSize:120, sfx:[[pb, 'boom', .7]],
     mid:(c, lt, X) => { mau(c, 540, 1800, 1.6, {t:X.t, expr:lt < pb ? 'oops' : 'scream', talk:X.talk(lt), blink:X.blink(lt), armL:'up', armR:'up'}); }});
 }
 
-// 20. 30.72 "Water carries sound better than air." — the same tap: weak rings in air, huge rings in water
+// 20. 28.91 "Water carries sound better than air." — the same tap: weak rings in air, huge rings in water
 { const tp = [.1, .9].map(t => t);
   S.push({tpl:'scene', narrator:false, push:0, bg:(c, lt, X) => {
       // top: air (the boy's room), bottom: water (the tank)
       c.save(); c.beginPath(); c.rect(0, 0, W, 950); c.clip(); c.save(); c.translate(0, -320); bg(c, X.t, {type:'kidroom', poster2X:1250}); c.restore(); c.restore();
       c.save(); c.beginPath(); c.rect(0, 970, W, 950); c.clip(); c.save(); c.translate(0, 620); bg(c, X.t, {type:'aquarium'}); c.restore(); c.restore();
     }, zoom:[[0, 1.0], [2.0, 1.08]], focus:[540, 960], hits:[[.1, .6], [.9, .9]], hitSound:'none',
-    sfx:[[.1, 'knock', .9], [.9, 'knock', 1], [.9, 'hit', .4]], capY:960,
+    sfx:[[.1, 'knock', .9], [.9, 'knock', 1], [.9, 'hit', .4]],
     under:(c, lt, X) => {
       const off = tapOff(lt, tp);
       // AIR: the finger taps a door; thin rings fade out before they reach the boy, who doesn't even notice
@@ -328,12 +327,12 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
       // WATER: the same tap on the glass; big rings rush through and hit the fish
       c.save(); c.beginPath(); c.rect(-200, 960, W + 400, 1200); c.clip();
       c.fillStyle = '#BFE3F7'; c.fillRect(-200, 960, 462, 1200);
-      tp.forEach(t0 => waterRings(c, lt, t0, 304, 1450, {a0:-Math.PI*.45, a1:Math.PI*.45, speed:1150, dur:1.0, w:16}));
+      tp.forEach(t0 => waterRings(c, lt, t0, 304, 1370, {a0:-Math.PI*.45, a1:Math.PI*.45, speed:1150, dur:1.0, w:16}));
       const hitT = tp.map(t => t + .42), j = jolt(lt, hitT), sn = since(lt, hitT);
-      fish(c, 800 + j*50, 1450, 1.1, {t:X.t, expr:sn < .35 ? 'flinch' : 'scared', flip:true, look:[1, 0], swim:1.4, squash:1 - j*.15});
+      fish(c, 800 + j*50, 1370, 1.1, {t:X.t, expr:sn < .35 ? 'flinch' : 'scared', flip:true, look:[1, 0], swim:1.4, squash:1 - j*.15});
       glassPane(c, 262, 960, 1960);
-      FISH.hand(c, 258 - 290*1.1 - 70*off, 1450 + 25*1.1, 1.1, 0);
-      tp.forEach(t0 => impact(c, lt, t0, 262, 1450, 60));
+      FISH.hand(c, 258 - 290*1.1 - 70*off, 1370 + 25*1.1, 1.1, 0);
+      tp.forEach(t0 => impact(c, lt, t0, 262, 1370, 60));
       c.restore();
       c.save(); c.fillStyle = OL; c.fillRect(-200, 946, W + 400, 28); c.restore();
       text(c, 'AIR', 620, 210, 92, {font:FT, weight:400, color:'#FFFFFF', stroke:OL, strokeW:16});
@@ -341,10 +340,10 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     }});
 }
 
-// 21. 32.72 "So to a fish, every tap" — the finger winds up... TAP
-{ const tp = 33.48 - at(20);
+// 21. 30.83 "So to a fish, every tap" — the finger winds up... TAP
+{ const tp = 31.557 - at(20);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', shelfX:700, posterX:760, poster2X:1000}, zoom:[[0, 1.2], [tp - .05, 1.32], [tp + .04, 1.6, 'snap'], [1.04, 1.64]], focus:[560, 880],
-    hits:[[tp, 1.4]], hitZoom:.2, hitShake:34, hitSound:'none', sfx:[[tp, 'knock', 1.3], [tp, 'hit', .6]], capY:1480,
+    hits:[[tp, 1.4]], hitZoom:.2, hitShake:34, hitSound:'none', sfx:[[tp, 'knock', 1.3], [tp, 'hit', .6]],
     under:(c, lt, X) => {
       const j = jolt(lt, [tp]), sn = since(lt, [tp]);
       sideTank(c, X, (c2) => { fish(c2, 300 - j*60, 880, 1.55, {t:X.t, expr:sn < .35 ? 'flinch' : 'scared', look:[1, 0], swim:1, squash:1 - j*.12}); waterRings(c2, lt, tp, 618, 860, {n:4, dur:1.0}); });
@@ -355,10 +354,10 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     over:(c, lt) => sfxWord(c, lt, tp, 'TAP!', 820, 620, {size:150})});
 }
 
-// 22. 33.76 "is like someone banging on your bedroom wall." — the fish in bed; BANG BANG BANG
-{ const bangs = [34.59, 35.15, 35.85];
+// 22. 31.83 "is like someone banging on your bedroom wall." — the fish in bed; BANG BANG BANG
+{ const bangs = [32.623, 33.16, 33.832];
   const bl = bangs.map(t => t - at(21));
-  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'bedroom', bangs}, zoom:[[0, 1.0], [2.8, 1.18]], focus:[540, 1150], hits:bl.map(t => [t, 1.3]), hitZoom:.16, hitShake:36, hitSound:'bang', capY:1800,
+  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'bedroom', bangs}, zoom:[[0, 1.0], [2.8, 1.18]], focus:[540, 1150], hits:bl.map(t => [t, 1.3]), hitZoom:.16, hitShake:36, hitSound:'bang',
     under:(c, lt, X) => {
       const j = jolt(lt, bl, .4), sn = since(lt, bl);
       FISH.bedBack(c, 520, 1560, 1.25);
@@ -368,10 +367,10 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     over:(c, lt) => { bl.forEach((t0, i) => sfxWord(c, lt, t0, 'BANG!', [260, 820, 520][i], [520, 470, 330][i], {size:130 + i*15, rot:[-.15, .12, -.05][i], seed:i + 4, color:'#FFFFFF', burst:'#E03131', life:.5})); }});
 }
 
-// 23. 36.56 "Every single morning." — no sleep: bags under the eyes, days tearing off, more bangs
-{ const bl = [36.66, 36.87, 37.23].map(t => t - at(22));
-  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'bedroom', bangs:[36.66, 36.87, 37.23]}, zoom:[[0, 1.35], [1.64, 1.5]], focus:[500, 1300], hits:bl.map(t => [t, .8]), hitSound:'none',
-    sfx:bl.map(t => [t, 'bang', .7]), capY:1780,
+// 23. 34.51 "Every single morning." — no sleep: bags under the eyes, days tearing off, more bangs
+{ const bl = [34.61, 34.811, 35.157].map(t => t - at(22));
+  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'bedroom', bangs:[34.61, 34.811, 35.157]}, zoom:[[0, 1.35], [1.64, 1.5]], focus:[500, 1300], hits:bl.map(t => [t, .8]), hitSound:'none',
+    sfx:bl.map(t => [t, 'bang', .7]),
     under:(c, lt, X) => {
       const j = jolt(lt, bl, .3);
       FISH.bedBack(c, 520, 1560, 1.25);
@@ -381,11 +380,11 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     over:(c, lt) => { tearCal(c, lt, 700, 900, .9, [['MON', 8], ['TUE', 9], ['WED', 10], ['THU', 11]], bl); }});
 }
 
-// 24. 38.20 "And it remembered who did it." — the glare; WANTED: THE TAPPER
-{ const rm = 38.82 - at(23);
+// 24. 36.09 "And it remembered who did it." — the glare; WANTED: THE TAPPER
+{ const rm = 36.683 - at(23);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'aquarium'}, zoom:[[0, 1.05], [rm, 1.1], [rm + .08, 1.24, 'snap'], [1.68, 1.3]], focus:[540, 1000], hits:[[.12, .5], [rm, 1.5]], hitZoom:.18, hitShake:30, hitSound:'none',
-    sfx:[[0, 'rumble', .8], [rm, 'stamp', 1], [rm, 'boom', .6]], capY:1760,
-    under:(c, lt, X) => { darken(c, .45); fish(c, 540, 1330, 2.0, {t:X.t, expr:'glare', look:[0, -.5], swim:.5}); },
+    sfx:[[0, 'rumble', .8], [rm, 'stamp', 1], [rm, 'boom', .6]],
+    under:(c, lt, X) => { darken(c, .45); fish(c, 540, 1170, 2.0, {t:X.t, expr:'glare', look:[0, -.5], swim:.5}); },
     over:(c, lt, X) => {
       menacing(c, X.t, {spots:[[130, 1000], [950, 960], [150, 1560], [940, 1520]], size:.85});
       const k = pop(lt, rm - .04, .22);
@@ -393,24 +392,24 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150},
     }});
 }
 
-// 25. 39.88 "So I told him:" — Mauricio talks to the boy
-S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.05], [.82, 1.14]], focus:[440, 1050], hits:[[.09, .5]], capY:560,
+// 25. 37.70 "So I told him:" — Mauricio talks to the boy
+S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.05], [.82, 1.14]], focus:[440, 1050], hits:[[.09, .5]],
   under:(c, lt, X) => { roomTank(c, X, {x:540, y:1180, w:460, h:370, dh:300}, () => fish(c, 600, 1000, .45, {t:X.t, expr:'glare', look:[1, 0], swim:.6})); },
   cast:[{who:'mauricio', x:300, y:1820, s:1.4, talk:true, expr:'determined', armL:'relax', armR:'point'},
         {who:'boy', x:860, y:1800, s:1.2, flip:true, expr:'guilty', armL:'down', armR:'down'}]});
 
-// 26. 40.70 "stop tapping." — STOP!
-{ const st = 40.80 - at(25);
+// 26. 38.49 "stop tapping." — STOP!
+{ const st = 38.584 - at(25);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.1], [st, 1.12], [st + .06, 1.3, 'snap'], [1.12, 1.34]], focus:[560, 1000], hits:[[st, 1.4]], hitZoom:.18, hitShake:30, hitSound:'none',
-    sfx:[[st, 'stamp', 1], [st, 'hit', .5]], capY:1760,
+    sfx:[[st, 'stamp', 1], [st, 'hit', .5]],
     cast:[{who:'mauricio', x:330, y:1900, s:1.6, talk:true, expr:'angry', armL:'relax', armR:'fwd', beats:[[0, 'determined', 'relax', 'point'], [st, 'angry', 'relax', 'fwd']]},
           {who:'boy', x:880, y:1820, s:1.2, flip:true, expr:'ohno', armL:'down', armR:TAPARM, beats:[[0, 'mischief', 'down', TAPARM], [st + .05, 'ohno', 'down', 'down']], shake:0}],
     over:(c, lt, X) => { const k = pop(lt, st - .03, .2); if (k > 0){ c.save(); c.translate(560, 520); c.scale(k, k); FX.burst(c, 0, 0, 260, {color:'#E03131', spikes:12, seed:9}); text(c, 'STOP!', 0, 10, 170, {font:FT, weight:400, color:'#FFFFFF', stroke:OL, strokeW:26, rot:-.06}); c.restore(); } }});
 }
 
-// 27. 41.82 "Feed it instead." — flakes sprinkle in, the fish rushes up happy
-{ const fd = 41.95 - at(26);
-  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.12], [1.08, 1.26]], focus:[560, 900], hits:[[.08, .6]], hitSound:'none', sfx:[[.08, 'pop', .8], [.35, 'bubble', .9]], capY:1560,
+// 27. 39.56 "Feed it instead." — flakes sprinkle in, the fish rushes up happy
+{ const fd = 39.688 - at(26);
+  S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.12], [1.08, 1.26]], focus:[560, 900], hits:[[.08, .6]], hitSound:'none', sfx:[[.08, 'pop', .8], [.35, 'bubble', .9]],
     under:(c, lt, X) => {
       FISH.tank(c, 540, 1820, 1000, 1150, {t:X.t, castle:{x:.25, s:.9}, bubblerX:.8, seed:6, lid:false}, (c2, g) => {
         const m = easeOut(prog(lt, .15, .75));
@@ -425,10 +424,10 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.05
     }});
 }
 
-// 28. 42.90 "Same time, every morning." — DING at 8:00, a tick on every day
-{ const dg = 42.97 - at(27), em = 43.80 - at(27), checks = [43.28, 43.80, 44.10].map(t => t - at(27));
+// 28. 40.60 "Same time, every morning." — DING at 8:00, a tick on every day
+{ const dg = 40.667 - at(27), em = 41.464 - at(27), checks = [40.965, 41.464, 41.752].map(t => t - at(27));
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.04], [1.72, 1.14]], focus:[540, 900], hits:[[dg, .9], [em, .9]], hitSound:'none',
-    sfx:[[dg, 'ding', 1], ...checks.map(t => [t, 'pop', .9])], capY:880,
+    sfx:[[dg, 'ding', 1], ...checks.map(t => [t, 'pop', .9])],
     under:(c, lt, X) => {
       roomTank(c, X, {x:540, y:1600, w:720, h:420, dh:300}, (c2, g) => { FISH.flakes(c2, X.t, 540, g.wy - 6, at(27) + .1, {n:10, fall:240, spread:150, seed:2}); fish(c2, 540, 1330, .62, {t:X.t, expr:'happy', look:[0, -1], swim:1.2, mouth:'o'}); });
     },
@@ -441,17 +440,17 @@ S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.05
     }});
 }
 
-// 29. 44.62 "Two weeks later, he walked in," — 2 WEEKS LATER; the boy walks in with the food
+// 29. 42.25 "Two weeks later, he walked in," — 2 WEEKS LATER; the boy walks in with the food
 S.push({tpl:'scene', in:'slide', narrator:false, push:0, bg:{type:'kidroom', poster2X:1150}, zoom:[[0, 1.0], [1.68, 1.12]], focus:[[0, 760, 1150], [1.68, 600, 1100]], hits:[[.12, .7]], hitSound:'none',
-  name:'2 WEEKS LATER', nameAt:.06, nameY:330, nameSize:112, capY:1730,
+  name:'2 WEEKS LATER', nameAt:.06, nameY:330, nameSize:112,
   under:(c, lt, X) => { roomTank(c, X, {x:340, y:1250, w:620, h:470}, () => fish(c, 330, 1020, .6, {t:X.t, expr:lt > 1.1 ? 'wow' : 'normal', look:[1, 0], swim:1})); },
   cast:[{who:'boy', x:1260, y:1500, s:1.2, to:[880, 1500], moveAt:.15, moveDur:1.2, ease:'linear', flip:true, expr:'calm', armL:'down', armR:'down',
          holdR:(c, x, y, a) => FISH.foodCan(c, x, y - 20, .38, 0)}]});
 
-// 30. 46.30 "and the fish swam straight to the glass." — it rushes to the front glass
-{ const ar = 47.25 - at(29);
+// 30. 43.86 "and the fish swam straight to the glass." — it rushes to the front glass
+{ const ar = 44.776 - at(29);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.0], [1.66, 1.16]], focus:[540, 1050], hits:[[ar, 1.0]], hitSound:'none',
-    sfx:[[.1, 'whoosh', .8], [ar, 'pop', 1], [ar + .05, 'bubble', .7]], capY:1660,
+    sfx:[[.1, 'whoosh', .8], [ar, 'pop', 1], [ar + .05, 'bubble', .7]],
     under:(c, lt, X) => {
       FISH.tank(c, 540, 1800, 1040, 1260, {t:X.t, castle:{x:.2, s:.8}, bubblerX:.85, seed:8, lid:false}, (c2, g) => {
         const m = easeIn(prog(lt, .1, ar)), s = lerp(.45, 1.7, m), sq = lt > ar ? 1 - .14*jolt(lt, [ar], .3) : 1;
@@ -462,26 +461,26 @@ S.push({tpl:'scene', in:'slide', narrator:false, push:0, bg:{type:'kidroom', pos
     }});
 }
 
-// 31. 47.96 "Not hiding." — the castle is empty; the fish is out, by the glass
-S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.45], [.88, 1.3]], focus:[[0, 330, 1300], [.6, 600, 1200]], hits:[[.09, .8]], hitSound:'pop', capY:620,
+// 31. 45.46 "Not hiding." — the castle is empty; the fish is out, by the glass
+S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.45], [.88, 1.3]], focus:[[0, 330, 1300], [.6, 600, 1200]], hits:[[.09, .8]], hitSound:'pop',
   under:(c, lt, X) => {
     FISH.tank(c, 540, 1800, 1040, 1260, {t:X.t, castle:{x:.2, s:.8}, castleFront:true, bubblerX:.85, seed:8, lid:false}, (c2) => fish(c2, 780, 1100, 1.0, {t:X.t, expr:'happy', look:[1, 0], swim:1.4}));
   },
   over:(c, lt, X) => { const k = pop(lt, .1, .2); if (k > 0){ c.save(); c.translate(330, 1000); c.scale(k*.5, k*.5); icon(c, 'cross', 0, 0, 1, X.t); c.restore(); } if (lt > .45) sparkles(c, X.t, [[700, 950], [930, 1000], [880, 1220]], {size:26}); }});
 
-// 32. 48.84 "Waiting for him." — face to face through the glass: hearts
-{ const wt = 48.93 - at(31);
+// 32. 46.30 "Waiting for him." — face to face through the glass: hearts
+{ const wt = 46.389 - at(31);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom', shelfX:700, posterX:760, poster2X:1000}, zoom:[[0, 1.15], [1.1, 1.3]], focus:[600, 900], hits:[[wt, 1.0]], hitSound:'none',
-    sfx:[[wt, 'pop', 1], [wt + .15, 'ding', .5]], capY:1520,
+    sfx:[[wt, 'pop', 1], [wt + .15, 'ding', .5]],
     under:(c, lt, X) => { sideTank(c, X, (c2) => fish(c2, 380, 900, 1.45, {t:X.t, expr:lt > wt ? 'love' : 'happy', look:[1, 0], swim:1.5})); },
     mid:(c, lt, X) => { boy(c, 920, 1900, 2.1, {flip:true, expr:'happy', look:[1, -.2], armL:'down', armR:'down', blink:X.blink(lt)}); },
     over:(c, lt, X) => hearts(c, X.t, 640, 780, at(31) + wt, 6)});
 }
 
-// 33. 49.94 "What does your fish remember about you?" — Mauricio asks you
-{ const rq = 50.99 - at(32);
+// 33. 47.36 "What does your fish remember about you?" — Mauricio asks you
+{ const rq = 48.367 - at(32);
   S.push({tpl:'scene', narrator:false, push:0, bg:{type:'kidroom'}, zoom:[[0, 1.0], [rq, 1.08], [rq + .08, 1.18, 'snap'], [1.83, 1.22]], focus:[620, 1000], hits:[[.09, .6], [rq, 1.0]], hitSound:'none',
-    sfx:[[rq, 'pop', 1]], capY:560,
+    sfx:[[rq, 'pop', 1]],
     under:(c, lt, X) => { roomTank(c, X, {x:260, y:1250, w:480, h:380, dh:330}, () => fish(c, 330, 1090, .5, {t:X.t, expr:'happy', look:[1, 0], swim:1.2})); },
     cast:[{who:'mauricio', x:720, y:1880, s:1.6, talk:true, beats:[[0, 'talk', 'relax', 'point'], [rq, 'smug', 'hips', 'point']]}],
     over:(c, lt, X) => { const k = pop(lt, rq - .03, .22); if (k > 0){ c.save(); c.translate(950, 820); c.rotate(.1 + Math.sin(X.t*3)*.05); c.scale(k*.7, k*.7); icon(c, 'question', 0, 0, 1, X.t); c.restore(); } }});
@@ -492,55 +491,57 @@ S.forEach((s, i) => { s.dur = +(CUTS[i + 1] - CUTS[i]).toFixed(3); });
 VIDEO({
   title: 'Why Can Goldfish REMEMBER You for Months?',
   voice: 'voice.mp3', env: 'voice_env.js',
-  total: 51.77,
+  total: 49.5,
   fadeIn: false, fadeOut: false,
+  loop: 0.3,                       // the last 0.3 s replay the run-up to frame 0: the last frame equals the first
+  captionStyle: {y: 1560},         // every caption on the same line, same size
   captions: [
-    [0.03, 1.10, 'He *tapped* on the glass.'],
-    [1.47, 2.07, '*Tap, tap, tap.*'],
-    [2.47, 3.63, 'Every *single* morning.'],
-    [4.03, 4.98, 'Relax, it forgets me'],
-    [4.98, 6.22, 'in *three seconds.*'],
-    [6.49, 7.13, 'Harmless, *right?*'],
-    [7.47, 8.07, '*Wrong.*'],
-    [8.57, 9.30, 'One day,'],
-    [9.30, 10.30, 'I came over for *breakfast.*'],
-    [10.57, 11.85, 'He walked up to the *tank,*'],
-    [11.85, 12.85, 'and the fish *shot*'],
-    [12.85, 13.47, 'behind its little *castle.*'],
-    [13.80, 14.20, '*Hiding.*'],
-    [14.60, 15.20, 'From *him.*'],
-    [15.63, 16.93, 'But there is a *problem.*'],
-    [17.33, 18.45, "Goldfish *don't* forget"],
-    [18.45, 19.13, 'in *three seconds.*'],
-    [19.40, 20.63, 'They remember for *months.*'],
-    [20.90, 21.78, 'Scientists taught them'],
-    [21.78, 22.75, 'to push a tiny *lever*'],
-    [22.75, 23.25, 'for *food,*'],
-    [23.42, 24.63, 'only at the *hour* it worked.'],
-    [24.90, 25.95, 'In *Israel,* they even'],
-    [25.95, 27.24, 'taught goldfish to *drive.*'],
-    [27.50, 28.80, 'A fish tank on *wheels!*'],
-    [29.10, 30.57, 'But there is *another problem.*'],
-    [30.83, 31.75, 'Water carries *sound*'],
-    [31.75, 32.59, 'better than *air.*'],
-    [32.82, 33.66, 'So to a fish, every *tap*'],
-    [33.83, 35.10, 'is like someone *banging*'],
-    [35.10, 36.37, 'on your *bedroom wall.*'],
-    [36.67, 37.97, 'Every *single* morning.'],
-    [38.30, 39.63, 'And it *remembered* who did it.'],
-    [39.97, 40.52, 'So I told him:'],
-    [40.79, 41.63, '*Stop tapping.*'],
-    [41.90, 42.63, '*Feed it* instead.'],
-    [43.00, 43.57, '*Same time,*'],
-    [43.80, 44.37, 'every *morning.*'],
-    [44.73, 45.55, '*Two weeks* later,'],
-    [45.55, 46.25, 'he walked in,'],
-    [46.36, 47.05, 'and the fish swam'],
-    [47.05, 47.81, '*straight* to the glass.'],
-    [48.05, 48.63, '*Not hiding.*'],
-    [48.93, 49.63, '*Waiting* for him.'],
-    [50.03, 50.90, 'What does your fish'],
-    [50.90, 51.77, '*remember* about you?'],
+    [0.03, 1.06, 'He *tapped* on the glass.'],
+    [1.31, 1.89, '*Tap, tap, tap.*'],
+    [2.13, 3.25, 'Every *single* morning.'],
+    [3.57, 4.49, 'Relax, it forgets me'],
+    [4.49, 5.68, 'in *three seconds.*'],
+    [5.93, 6.55, 'Harmless, *right?*'],
+    [6.82, 7.39, '*Wrong.*'],
+    [7.64, 8.34, 'One day,'],
+    [8.34, 9.30, 'I came over for *breakfast.*'],
+    [9.56, 10.79, 'He walked up to the *tank,*'],
+    [10.79, 11.75, 'and the fish *shot*'],
+    [11.75, 12.35, 'behind its little *castle.*'],
+    [12.66, 13.05, '*Hiding.*'],
+    [13.43, 14.01, 'From *him.*'],
+    [14.42, 15.67, 'But there is a *problem.*'],
+    [16.05, 17.13, "Goldfish *don't* forget"],
+    [17.13, 17.78, 'in *three seconds.*'],
+    [18.04, 19.22, 'They remember for *months.*'],
+    [19.48, 20.32, 'Scientists taught them'],
+    [20.32, 21.26, 'to push a tiny *lever*'],
+    [21.26, 21.74, 'for *food,*'],
+    [21.90, 23.06, 'only at the *hour* it worked.'],
+    [23.32, 24.33, 'In *Israel,* they even'],
+    [24.33, 25.57, 'taught goldfish to *drive.*'],
+    [25.82, 27.06, 'A fish tank on *wheels!*'],
+    [27.35, 28.76, 'But there is *another problem.*'],
+    [29.01, 29.90, 'Water carries *sound*'],
+    [29.90, 30.70, 'better than *air.*'],
+    [30.92, 31.73, 'So to a fish, every *tap*'],
+    [31.89, 33.11, 'is like someone *banging*'],
+    [33.11, 34.33, 'on your *bedroom wall.*'],
+    [34.62, 35.87, 'Every *single* morning.'],
+    [36.18, 37.46, 'And it *remembered* who did it.'],
+    [37.79, 38.31, 'So I told him:'],
+    [38.58, 39.38, '*Stop tapping.*'],
+    [39.64, 40.34, '*Feed it* instead.'],
+    [40.70, 41.24, '*Same time,*'],
+    [41.46, 42.01, 'every *morning.*'],
+    [42.36, 43.14, '*Two weeks* later,'],
+    [43.14, 43.82, 'he walked in,'],
+    [43.92, 44.58, 'and the fish swam'],
+    [44.58, 45.31, '*straight* to the glass.'],
+    [45.54, 46.10, '*Not hiding.*'],
+    [46.39, 47.06, '*Waiting* for him.'],
+    [47.45, 48.28, 'What does your fish'],
+    [48.28, 49.16, '*remember* about you?'],
   ],
   shots: S,
 });

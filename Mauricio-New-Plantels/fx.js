@@ -411,7 +411,7 @@ function halftoneFrame(c, o = {}){ // dotted frame like comic panels
   c.restore();
 }
 const GRAIN = (() => { const g = document.createElement('canvas'); g.width = 270; g.height = 480; const gc = g.getContext('2d'); const id = gc.createImageData(270, 480); const r = rng(99); for (let i = 0; i < id.data.length; i += 4){ const v = r()*255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); return g; })();
-function grain(c, t, a = .05){ c.save(); c.globalAlpha = a; c.globalCompositeOperation = 'overlay'; const o = Math.floor(t*24) % 4; c.drawImage(GRAIN, -o*20, -o*30, W + 120, H + 160); c.restore(); }
+function grain(c, t, a = .05){ c.save(); c.globalAlpha = a; c.globalCompositeOperation = 'overlay'; const o = ((Math.floor(t*24) % 4) + 4) % 4; c.drawImage(GRAIN, -o*20, -o*30, W + 120, H + 160); c.restore(); }
 
 // ---------------------------------------------------------------- icons
 // icon(c, name, x, y, s, t, o) — simple outlined props for bubbles, versus cards, charts...

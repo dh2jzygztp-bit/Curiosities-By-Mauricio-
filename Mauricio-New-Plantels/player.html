@@ -97,11 +97,19 @@ function composite(t){
   }
 }
 
+// seamless loop (CFG.loop = seconds): the last frames replay the run-up to frame 0 of shot 1, ending on a
+// frame identical to frame 0, so a looping player cuts from the end straight back into the start
+const lastFrameT = () => (Math.round(TOTAL*FPS) - 1)/FPS;
+const inLoop = t => CFG.loop > 0 && t > lastFrameT() - CFG.loop + 1e-6;
+
 function renderAt(t){
   t = clamp(t, 0, TOTAL - 1e-4);
-  composite(t);
+  const loop = inLoop(t), lt0 = loop ? t - lastFrameT() : t;   // in the loop window: time relative to frame 0 (<= 0)
+  if (loop){ ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1; drawShot(ctx, SHOTS[0], lt0); }
+  else composite(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
-  vignette(ctx, .35); grain(ctx, t, .045);
+  vignette(ctx, .35); grain(ctx, lt0, .045);
+  if (loop) return;   // frame 0 has no caption, label or fade, so neither does the loop window
   if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
   // black fades at the very start / end; a video can turn either off (fadeIn:false starts mid-action)
@@ -135,6 +143,7 @@ function sfxEvents(){
       (s.props || []).forEach(p => { if (p.at != null) add(T + p.at, p.sfx || 'pop', .8); if (p.to && p.sfx2) add(T + (p.moveAt ?? p.at ?? 0), p.sfx2, .8); });
       (s.cast || []).forEach(ch => { if (ch.badge) add(T + (ch.badge.at ?? .5), ch.badge.sfx || 'pop'); if (ch.at != null) add(T + ch.at, 'pop', .6); }); }
   });
+  if (CFG.loop > 0) add(lastFrameT() - CFG.loop + 1/FPS, CFG.loopSound || 'tick', .5);   // the cut into the loop window
   return ev.sort((a, b) => a[0] - b[0]);
 }
 
