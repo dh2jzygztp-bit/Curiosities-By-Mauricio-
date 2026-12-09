@@ -131,3 +131,32 @@ Todas son aptas para niños y ninguna repite los videos que ya subiste ni las 20
    - *Mapa/dato visual:* #1 (Groenlandia).
 2. `#33` (guerra de los emús) ya tiene guion en `emu-war/`; solo le falta la voz.
 3. Diseñar la miniatura primero y no escribir el guion si el "antes → después" no se entiende en un vistazo.
+
+---
+
+## Validación con vidIQ (9 dic 2026)
+
+Se hicieron 4 consultas de "outliers" de Shorts (videos que superan el promedio de su propio canal), todas con canales de menos de 100K suscriptores y engagement ≥2%. Quedaron 4 créditos hasta el 8 de enero. Los datos son de vidIQ, no verificados por mí video a video.
+
+### Lo que confirman
+| Mecanismo | Evidencia (canal, vistas, múltiplo del promedio del canal) | Ideas de la lista que apoya |
+|---|---|---|
+| **Mascota o especie soltada → plaga** | "Australia's Most Wanted Bird! The Rise of Common Myna" (1.9K subs, 999K vistas, 941×); "Why Florida Flew In Two Snake Catchers From India" (2.7K subs, 849K, 3.3×); "Why Should You Never Release a Pleco Back Into the Water?" (594 subs, 53K, 8.7×) | #3, #4, #29–32 y las pitones, lionfish y sapos de la lista anterior |
+| **Parecidos al goldfish** | "NEVER keep your goldfish in a bowl" (5.1K subs, 32.6K, 11×); "How Do Fish Get This Big???" (71K subs, 39K, 13×); "Why are there sharks in Lake Nicaragua?" (5.4K subs, 65.8K, 314×) | peces y animales en sitios inesperados |
+| **Error cotidiano de cocina** | "Stop Washing Your Chicken" (17.9K subs, 142K, 31×); "scarred plastic cutting board" (8.2K subs, 4.8M, 294×, etiquetado como IA); "Does The 5 Second Rule Really Work?" (464 subs, 23.7K, 18×) | #7 (pollo crudo), #59 (arroz), #60 |
+| **Color que no es lo que crees** | "Why Do Your Veins Look Blue?" (6K subs, 64K, 43×) | #17 (sol blanco), #70–71 (osos y aves "sin color"), ojos azules |
+| **Ojos azules** | "Why it's horrible to have blue eyes" (98K); "White Americans: where did all the blue eyes go?" (143K) | La demanda existe, pero en ángulos de identidad/polémica |
+
+### Ideas nuevas que salen de los datos
+1. **Why Are There SHARKS in a Freshwater Lake?** (Lago Nicaragua). Animal en un lugar inesperado, 314× en un canal de 5.4K.
+2. **Why Did the MYNA Bird Take Over Australia?** El mayor resultado de la búsqueda de especies soltadas (999K).
+3. **Why Did Florida Hire Snake Catchers From India?** Pitones; verificar los detalles de la contratación.
+4. **Why Do Your VEINS Look Blue?** Mismo mecanismo que ojos azules, con un gancho distinto.
+5. **Does the 5-Second Rule Really WORK?** Creencia cotidiana, 18× en un canal de 464 suscriptores.
+6. **Why Is a Scratched Cutting Board Worse?** Mucha demanda, pero la afirmación madera vs. plástico es discutida: verificar antes.
+7. **Why Do PLECOS Wreck Florida Canals?** Variante propia de la idea del pleco (ya hay uno de 53K de otro canal).
+
+### Cautelas
+- Un "outlier" es relativo al canal: un video de 142K en un canal de 18K sube mucho, pero no garantiza que a ti te vaya igual.
+- Hay competencia directa en pollo crudo y en el pleco. Habría que contar algo distinto o mejor.
+- No se midió retención ni CTR de esos videos, solo vistas, así que no sabemos si su gancho se parece al tuyo.
