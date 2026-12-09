@@ -1,0 +1,54 @@
+<!doctype html><html><head>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:Anton;src:url(../arkhipov-short/fonts/Anton.ttf)}
+body{margin:0;background:#F2EEE6}
+</style></head><body><canvas id="c" width="1600" height="1600"></canvas>
+<script src="../arkhipov-short/toon.js"></script><script>
+(async()=>{
+await document.fonts.load('900 40px Montserrat'); await document.fonts.load('40px Anton');
+const cv=document.getElementById('c'), c=cv.getContext('2d');
+c.scale(2,2); // draw in 800x800 units, 2x resolution
+const W=800, OUT='#111111', GREEN='#12291F', JACKET='#2F7D55', LIME='#A3E635', ORANGE='#F28C28', CREAM='#F2EEE6';
+// background
+c.fillStyle=GREEN; c.fillRect(0,0,W,W);
+// sunburst rays
+c.save(); c.translate(400,330); c.globalAlpha=.07; c.fillStyle=LIME;
+for(let i=0;i<24;i++){c.rotate(Math.PI/12); c.beginPath(); c.moveTo(0,0); c.lineTo(-40,-560); c.lineTo(40,-560); c.closePath(); i%2&&c.fill();}
+c.restore();
+// cream disc behind head
+c.lineWidth=8; c.strokeStyle=OUT;
+c.fillStyle=JACKET; c.beginPath(); c.arc(400,340,215,0,Math.PI*2); c.fill(); c.stroke();
+c.fillStyle=CREAM; c.beginPath(); c.arc(400,340,192,0,Math.PI*2); c.fill(); c.lineWidth=5; c.stroke();
+// floating question marks
+function q(x,y,s,rot,col){c.save();c.translate(x,y);c.rotate(rot);c.font=`900 ${s}px Montserrat`;c.textAlign='center';c.textBaseline='middle';
+ c.lineJoin='round';c.lineWidth=s*.14;c.strokeStyle=OUT;c.strokeText('?',0,0);c.fillStyle=col;c.fillText('?',0,0);c.restore();}
+// pointer stick (Signature: Professor) behind head
+c.save(); c.lineCap='round';
+const p1=[560,470], p2=[680,170];
+c.strokeStyle=OUT; c.lineWidth=22; c.beginPath(); c.moveTo(...p1); c.lineTo(...p2); c.stroke();
+c.strokeStyle='#C68B4E'; c.lineWidth=12; c.beginPath(); c.moveTo(...p1); c.lineTo(...p2); c.stroke();
+c.strokeStyle=OUT; c.lineWidth=14; c.beginPath(); c.moveTo(p2[0]-8,p2[1]+20); c.lineTo(...p2); c.stroke();
+c.restore();
+// Mauricio's head
+c.save(); c.translate(395,345); c.scale(1.55,1.55); c.lineJoin='round'; c.lineCap='round';
+head(c, CH.mauricio, {brow:[-.12,-.12,-12], eyes:'w', mouth:'grin'}, {});
+c.restore();
+// hand holding pointer
+c.lineWidth=6; c.strokeStyle=OUT; c.fillStyle='#FFFFFF'; c.beginPath(); c.arc(575,455,22,0,Math.PI*2); c.fill(); c.stroke();
+q(150,165,96,-.35,LIME); q(565,88,56,.3,ORANGE); q(110,420,54,.25,'#FFFFFF');
+// title banner
+c.save(); c.translate(400,605); c.rotate(-.035);
+c.lineWidth=8; c.strokeStyle=OUT; c.lineJoin='round';
+c.fillStyle=ORANGE; c.beginPath(); c.roundRect(-290,-56,580,104,22); c.fill(); c.stroke();
+c.font='900 82px Montserrat'; c.textAlign='center'; c.textBaseline='middle';
+c.lineWidth=14; c.strokeText('CURIOSITIES',0,0); c.fillStyle='#FFFFFF'; c.fillText('CURIOSITIES',0,0);
+c.restore();
+// by Mauricio tag
+c.save(); c.translate(400,700); c.rotate(.02);
+c.lineWidth=7; c.strokeStyle=OUT; c.fillStyle=LIME; c.beginPath(); c.roundRect(-190,-34,380,68,34); c.fill(); c.stroke();
+c.font='900 44px Montserrat'; c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=OUT; c.fillText('BY MAURICIO',0,3);
+c.restore();
+window.done=true;
+})();
+</script></body></html>

@@ -1,0 +1,5 @@
+out/seg_*
+out/segs.txt
+out/*.png
+out/*.log
+out/mix.wav

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lake Peigneur Short</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton.ttf)}
+@font-face{font-family:'Special Elite';src:url(fonts/SpecialElite.ttf)}
+@font-face{font-family:'Playfair';src:url(fonts/PlayfairBlack.ttf);font-weight:900}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+canvas{display:block;width:1080px;height:1920px}
+body.preview canvas{width:auto;height:100vh;margin:0 auto}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="common.js"></script>
+<script src="engine.js"></script>
+<script src="toon.js"></script>
+<script src="chars.js"></script>
+<script src="world.js"></script>
+<script src="mine.js"></script>
+<script src="scenes2d.js"></script>
+<script src="caps.js"></script>
+<script src="voice_env.js"></script>
+<script>
+'use strict';
+// ============================================================
+//  "The drill that swallowed a lake" — Lake Peigneur, 1980
+//  2D toon characters in a 3D world · narrator: Mauricio
+//  Deterministic renderer: window.renderAt(seconds)
+// ============================================================
+const TOTAL = 69.6;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+
+// ---------- narrator ----------
+const VENV = window.VOICE_ENV || [];
+function venv(t){ const i = Math.floor(t*30); return Math.max(VENV[i]||0, (VENV[i-1]||0)*.55, (VENV[i+1]||0)*.55); }
+const blinkAt = t => (t % 3.7) > 3.58;
+const NARR = [[0,'wow'],[1.1,'talk'],[4.3,'blown'],[7.1,'talk'],[17.3,'think'],[20.3,'wow'],[23.6,'think'],[26.4,'uhoh'],[28.5,'ohno'],[29.2,'wow'],[34.1,'blown'],[37.4,'ohno'],[40.3,'uhoh'],[45.4,'think'],[47.7,'wow'],[52.8,'relief'],[54.4,'haha'],[57.6,'think'],[59.4,'huh'],[61.4,'haha']];
+function narrExpr(t){ let e = 'talk'; for (const [s0, x] of NARR) if (t >= s0) e = x; return e; }
+function narrator(c, t){
+  const a = Math.min(easeBack(prog(t,.25,.6)), 1-prog(t,63.1,63.35)); if (a <= 0) return;
+  const x = 150, y = 1480, r = 112, k = venv(t), reading = (t % 5) < 1.4 && k < .5;
+  c.save(); c.translate(x,y); c.scale(a,a);
+  c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.arc(4,10,r,0,TAU); c.fill();
+  c.fillStyle = '#F2EEE6'; c.beginPath(); c.arc(0,0,r,0,TAU); c.fill();
+  c.save(); c.beginPath(); c.arc(0,0,r-4,0,TAU); c.clip();
+  c.fillStyle = '#E3ECD3'; for (let i=-4;i<5;i++) for (let j=-4;j<5;j++){ c.beginPath(); c.arc(i*32+(j%2)*16, j*28, 3, 0, TAU); c.fill(); }
+  toon(c,'mauricio',0,262,.62,{expr:narrExpr(t),talk:k,book:true,armL:'book',armR:'book',look:reading?[0,.8]:[0,0],tilt:Math.sin(t*2.7)*.05*k,headY:-k*5,noShadow:true,blink:blinkAt(t)});
+  c.restore();
+  c.lineWidth = 10; c.strokeStyle = '#12291F'; c.beginPath(); c.arc(0,0,r,0,TAU); c.stroke();
+  c.lineWidth = 4; c.strokeStyle = '#A3E635'; c.beginPath(); c.arc(0,0,r-8,0,TAU); c.stroke();
+  c.fillStyle = '#12291F'; rrect(c,-66,-r-18,132,34,17); c.fill();
+  txt(c,'MAURICIO',0,-r-1,21,{font:FC,weight:900,color:'#A3E635',ls:2,stroke:false,shadow:false});
+  c.restore();
+}
+
+// ---------- captions: 1–2 words, centre screen (reel style) ----------
+function captions(c, t){
+  if (t >= 63.3) return;
+  let g = null; for (let i = 0; i < CAPS.length; i++){ const s = CAPS[i][0][0], nx = CAPS[i+1] ? CAPS[i+1][0][0] : 99; const e = Math.min(nx, CAPS[i][CAPS[i].length-1][1] + .5); if (t >= s - .03 && t < e){ g = CAPS[i]; break; } }
+  if (!g) return;
+  const size = 100, y = 1185; c.save(); c.font = `900 ${size}px ${FC}`; c.textBaseline = 'middle';
+  const sp = c.measureText(' ').width, ws = g.map(w=>c.measureText(w[2]).width), tot = ws.reduce((a,b)=>a+b,0) + sp*(g.length-1);
+  const pop = easeBack(prog(t, g[0][0], g[0][0]+.1)); c.translate(540, y); c.scale(lerp(.7,1,pop), lerp(.7,1,pop)); c.translate(-540, -y);
+  let x = 540 - tot/2;
+  g.forEach((w,i)=>{ c.lineJoin='round'; c.lineWidth = 22; c.strokeStyle = '#000'; c.strokeText(w[2], x, y); c.fillStyle = w[3]==='r' ? '#FF3B30' : w[3]==='y' ? '#FFD43B' : '#FFFFFF'; c.fillText(w[2], x, y); x += ws[i] + sp; });
+  c.restore();
+}
+// big title (top), pops in
+function title(c, s, y, size, t0, t, o = {}){
+  const a = prog(t, t0, t0+.18); if (a <= 0) return;
+  const out = o.until ? 1 - prog(t, o.until-.15, o.until) : 1; if (out <= 0) return;
+  txt(c, s, 540 + (o.x||0), y, size, {color:o.col||'#FFFFFF', scale:lerp(1.5,1,easeBack(a)), alpha:Math.min(1,a*1.5)*out, ls:o.ls||3, strokeW:size*.18, rot:o.rot||0});
+}
+function arrowTo(c, x, y, t0, t, col = '#FFD43B'){
+  const a = prog(t, t0, t0+.2); if (a <= 0) return; const b = Math.sin(t*8)*10;
+  c.save(); c.translate(x, y - 40 - b); c.globalAlpha = a; c.fillStyle = col; c.strokeStyle = '#111'; c.lineWidth = 10; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(0, 0); c.lineTo(-46, -60); c.lineTo(-18, -60); c.lineTo(-18, -150); c.lineTo(18, -150); c.lineTo(18, -60); c.lineTo(46, -60); c.closePath(); c.stroke(); c.fill(); c.restore();
+}
+function pin3(c, p, label, t0, t, col = '#FFD43B'){ const pp = proj(p); if (!pp) return; withRoll(c, c=>{ arrowTo(c, pp.x, pp.y, t0, t, col); const a = prog(t, t0+.1, t0+.3); if (a>0) txt(c, label, pp.x, pp.y - 240, 58, {color:col, alpha:a, ls:2}); }); }
+function check(c, x, y, s, a){ if (a <= 0) return; c.save(); c.translate(x, y); c.scale(s*easeBack(a), s*easeBack(a)); c.fillStyle = '#2ECC71'; c.strokeStyle = '#111'; c.lineWidth = 10; c.beginPath(); c.arc(0,0,60,0,TAU); c.fill(); c.stroke(); c.strokeStyle = '#FFF'; c.lineWidth = 16; c.lineCap='round'; c.beginPath(); c.moveTo(-26,2); c.lineTo(-6,24); c.lineTo(30,-22); c.stroke(); c.restore(); }
+
+// ---------- shot helpers ----------
+const CD = [Math.cos(CANAL_A), 0, Math.sin(CANAL_A)], CN = [-Math.sin(CANAL_A), 0, Math.cos(CANAL_A)];
+const BARGE_ALL = Array(11).fill(1);
+function shakeCam(t, times, amp){ const s = shake(t, times, amp, .6); return s; }
+function lakeShot(c, st, camFn, extra){ camFn(); drawLakeWorld(c, st, extra); }
+
+// ============================================================
+//  SHOTS
+// ============================================================
+function S01(c, lt, t){ // HOOK — macro drill
+  sceneMacro(c, lt, t);
+  title(c, 'ONE HOLE...', 330, 150, .15, t, {col:'#FFFFFF'});
+  title(c, '1980', 480, 90, .6, t, {col:'#FFD43B'});
+}
+function S02(c, lt, t){ // aerial descend, the rig in the middle
+  const k = ease(lt/1.67);
+  camOrbit([0,0,0], lerp(240,130,k), 1.9+lt*.12, lerp(1.32,1.0,k));
+  drawLakeWorld(c, lakeState({t}));
+  pin3(c, [0,22,0], 'ONE HOLE', .1, lt);
+  title(c, 'ONE SINGLE HOLE', 330, 118, 2.3, t);
+}
+function S03(c, lt, t){ // flash-forward: the lake disappears
+  const st = lakeState({t, whirl:ease(prog(lt,0,1.0)), drain:lerp(0,.42,ease(prog(lt,.9,3.4))), spin:t*1.7, rig:{k:prog(lt,.4,2.0)}, tug:{k:prog(lt,.9,2.6)}, pads:0});
+  st.barges = BARGE_ALL.map((_,i)=>prog(lt,.5+i*.12,1.9+i*.12));
+  camOrbit([0,-8,0], lerp(190,150,lt/3.5), 1.2+lt*.38, 1.12, {roll:lt*.22});
+  drawLakeWorld(c, st);
+  title(c, 'AN ENTIRE LAKE', 330, 116, 3.62+.9, t);
+  stamp(c, 'GONE?', 540, 500, 120, 5.62, t);
+}
+function S04(c, lt, t){ // map + date
+  sceneMap(c, lt, t);
+  const a = prog(lt, .02, .5); const s = 'NOVEMBER 20'; const n = Math.floor(a*s.length);
+  txt(c, s.slice(0, n), 540, 260, 70, {font:FS, weight:900, color:'#6B3E1E', stroke:'#F4EBD3', strokeW:14, ls:4});
+  const b = prog(lt, 1.05, 1.25); if (b > 0) txt(c, '1980', 540, 420, 210, {font:FS, weight:900, color:'#F4EBD3', stroke:'#6B3E1E', strokeW:26, scale:lerp(1.8,1,easeOut(b)), alpha:Math.min(1,b*1.5), ls:6});
+}
+function S05(c, lt, t){ // crane down to the lake + sign
+  const k = easeIO(lt/2.0);
+  camLook([-112+k*12, lerp(50,8.5,k), -80+k*8], [lerp(0,-30,k), lerp(-10,-2,k), lerp(0,-18,k)]);
+  drawLakeWorld(c, lakeState({t}), {sign:[-87,0,-69]});
+  title(c, 'LAKE PEIGNEUR', 330, 104, 9.18, t, {col:'#FFFFFF'});
+  title(c, 'LOUISIANA, USA', 450, 62, 10.4, t, {col:'#FFD43B', ls:6});
+}
+function S06(c, lt, t){ // low glide over the water, depth pole
+  camLook([-36+lt*4, 1.4+lt*.15, 24-lt*3.5], [-9, 2.4, 9]);
+  drawLakeWorld(c, lakeState({t}));
+  const pp = proj([-9, 3.5, 9]);
+  if (pp) withRoll(c, c=>{ const a = prog(t, 12.5, 12.75); if (a > 0) txt(c, '10 FT', pp.x + 170, pp.y - 100, 120, {color:'#FFD43B', scale:lerp(1.6,1,easeBack(a)), alpha:a, rot:-.06}); });
+  title(c, 'ONLY 10 FT DEEP', 330, 104, 11.6, t);
+}
+function S07(c, lt, t){ // fisherman close-up
+  const F = {x:-28, z:-16, expr: lt < .8 ? 'haha' : 'happy', look:[.3,0], talk:0, armR:'fwd', armL:'down', headTilt:Math.sin(t*1.5)*.06};
+  camLook([-28+lerp(5.5,4,lt/1.5), lerp(2.6,2.3,lt/1.5), -16-lerp(6.5,5.2,lt/1.5)], [-27.3, 1.8, -16]);
+  drawLakeWorld(c, lakeState({t, fisher:F}));
+  title(c, 'A FISHERMAN', 330, 100, 13.9, t);
+}
+function S08(c, lt, t){ // orbit the rig
+  camOrbit([0,6.5,0], 36, .3+lt*.42, .26);
+  drawLakeWorld(c, lakeState({t, crew:{expr:'happy', armR:'wave', look:[0,0]}}));
+  pin3(c, [0,24,0], 'OIL RIG', 15.7, t, '#FFFFFF');
+}
+function S09(c, lt, t){ // the boss with his coffee — then plunge into the water
+  const mug = (c, x, y)=>{ c.save(); c.translate(x, y-30); c.fillStyle='#E8231B'; c.strokeStyle='#111'; c.lineWidth=5; rrect(c,-22,-36,44,48,6); c.fill(); c.stroke(); c.beginPath(); c.arc(24,-14,12,-1.2,1.2); c.stroke(); for(let i=0;i<3;i++){ c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=4; c.beginPath(); const yy=-50-((t*40+i*20)%50); c.moveTo(-10+i*10, yy); c.quadraticCurveTo(-2+i*10, yy-12, -10+i*10, yy-24); c.stroke(); } c.restore(); };
+  const sip = (lt % 1.6) < .8;
+  const pose = [{armR:sip?'chin':'fist', hold:mug, expr:sip?'haha':'happy', look:[-.4,0]},{},{}];
+  const dive = ease(prog(lt, 2.1, 2.95));
+  const from = [-7.8+lt*.4, lerp(3.4, 3.0, lt/2) - dive*1.2, -5.5+lt*.3], to = V3.lerp([-2.6, 2.7, -.5], [-3.5, -8, -2], dive);
+  camLook(from, to, {zoom:lerp(1, 1.25, lt/2.1), roll:dive*.3});
+  drawLakeWorld(c, lakeState({t, crew:{expr:'happy', pose}}));
+  title(c, 'NOBODY NOTICED...', 330, 104, 19.0, t, {col:'#FF3B30', until:20.1});
+  if (dive > .6){ c.fillStyle = `rgba(58,159,198,${(dive-.6)/.4})`; c.fillRect(0,0,W,H); }
+}
+function S10(c, lt, t){ // cross-section reveal
+  const k1 = ease(prog(lt, 0, 1.9)), k2 = ease(prog(lt, 2.0, 3.3));
+  const cam = {x:540, y:lerp(lerp(40, 1500, k1), 900, k2), z:lerp(lerp(2.0, 1.25, k1), .62, k2), r:lerp(.05,-.02,k1)};
+  sceneSection(c, lt, t, cam, {drillY:0, minerExpr:'neutral'});
+  title(c, 'GIANT SALT MINE', 330, 116, 22.5, t, {col:'#FFFFFF'});
+  if (t > 22.5){ const a = prog(t, 22.5, 22.7); txt(c, '⬇', 540, 470, 80, {alpha:a, color:'#FFD43B'}); }
+}
+function S11(c, lt, t){ // drill going down, depth counter
+  const d = lerp(860, 1228, ease(prog(lt, 0, 2.45)));
+  const stuck = t >= 26.2; const y = ftToY(d);
+  const sh = shake(t, [26.25], 30, .7);
+  sceneSection(c, lt, t, {x:540+sh.x, y:y-260+sh.y, z:1.55, r:Math.sin(lt*.7)*.03}, {drillY:y, stuck, minerExpr:'neutral'});
+  const n = Math.round(d/10)*10;
+  txt(c, n.toLocaleString('en-US') + ' FT', 540, 330, 150, {color: stuck ? '#FF3B30' : '#FFD43B', ls:4});
+  if (stuck) stamp(c, 'STUCK!', 540, 520, 110, 26.2, t);
+}
+function S12(c, lt, t){ // worker reacts, pipe shaking
+  const sh = shake(t, [26.6, 27.3], 0.12, .8);
+  const pose = [{expr:'huh', look:[.4,.5], armR:'chin'},{expr:'uhoh', look:[-.3,.4]},{expr:'huh', look:[.2,.5]}];
+  camLook([-6.2+sh.x, 2.1+sh.y, -3.4], [-2.6, 3.0, -.5], {zoom:lerp(1.1,1.4,lt/1.5), roll:sh.x*.4});
+  drawLakeWorld(c, lakeState({t, crew:{expr:'huh', pose}}));
+}
+function S13(c, lt, t){ // down in the mine: crack!
+  const cr = ease(prog(t, 28.6, 28.85)); const sh = shake(t, [28.62], .35, .6);
+  camLook([5.2+sh.x, 1.5+sh.y, 6.5], [lerp(1.6,.6,cr), lerp(2.6,6,cr), lerp(2,0,cr)], {zoom:lerp(1.3,1.1,cr), roll:sh.x*.3});
+  drawMineWorld(c, mineState({t, crack:cr, rocks: t>28.6?1:0, miners:[{p:[1.6,0,2], who:'miner1', pose:{expr: t<28.62 ? 'neutral' : 'wow', look:[0,-.9], armR:'down'}}, {p:[-5,0,-4], who:'miner3', pose:{expr:'neutral', look:[.4,0]}}]}));
+  stamp(c, 'CRACK!', 540, 400, 150, 28.62, t, {rot:.06});
+}
+function S14(c, lt, t){ // the bit punches through, wide low angle
+  const sh = shake(t, [29.7, 30.3], .4, .7);
+  camOrbit([0,6.5,0], 26, .9+lt*.3, -.06, {zoom:.95, roll:Math.sin(lt*.8)*.06+sh.x*.2});
+  CAM.p = V3.add(CAM.p, [sh.x, sh.y, 0]);
+  const ms = [{p:[-4.5,0,3.5], who:'miner2', pose:{expr:'blown', look:[0,-.8], armL:'up', armR:'up'}}, {p:[5,0,-2], who:'miner4', pose:{expr:'wow', look:[-.3,-.8], armR:'point'}}, {p:[-1,0,-7], who:'miner1', pose:{expr:'ohno', look:[0,-.6]}}];
+  drawMineWorld(c, mineState({t, crack:1, drill:ease(prog(lt,.15,.7)), rocks:1, water:prog(lt,1.3,2.5)*.5, flood:prog(lt,1.8,3.1)*.06, miners:ms}));
+  title(c, 'INTO THE MINE', 330, 112, 30.9, t, {col:'#FF3B30'});
+}
+function S15(c, lt, t){ // water pours in, miners run at the camera
+  camLook([-3+lt*.6, 2.4, -34+lt*3.2], [0, 5.5, 0], {zoom:1.05, roll:-.05});
+  const ms = ['miner1','miner3','miner2','miner4'].map((w,i)=>({p:[-6+i*4, 0, -6 - lt*7 - i*1.5], who:w, pose:{expr:i%2?'ohno':'wow', walk:t*16+i, armL:'up', armR:'up', look:[0,0]}}));
+  drawMineWorld(c, mineState({t, crack:1, drill:1, water:1, flood:.08+lt*.12, miners:ms}));
+  title(c, 'WATER POURS IN', 330, 108, 32.3, t);
+}
+function S16(c, lt, t){ // the whirlpool, top-down spinning
+  camOrbit([0,0,0], lerp(150,105,lt/2.9), 2.2, 1.48, {roll:-lt*.45});
+  drawLakeWorld(c, lakeState({t, whirl:ease(prog(lt,0,2.2)), spin:t*1.4, drain:.02, pads:1-prog(lt,0,1), crew:{expr:'ohno', armL:'up', armR:'up'}}));
+  stamp(c, 'WHIRLPOOL', 540, 340, 128, 36.25, t, {col:'#FFFFFF', stroke:'#0B4A6E', rot:-.05});
+}
+function S17(c, lt, t){ // the rig goes down
+  camOrbit([0,-2,0], 58, 2.5+lt*.15, .36, {roll:.05});
+  drawLakeWorld(c, lakeState({t, whirl:1, spin:t*1.6, drain:.12, rig:{k:ease(prog(lt,.1,1.25))*.98}, crew:{hide:true}}));
+  title(c, 'THE RIG?', 330, 120, 37.0, t);
+  stamp(c, 'GONE', 540, 520, 160, 38.2, t);
+}
+function S18(c, lt, t){ // 11 barges spiral down
+  const st = lakeState({t, whirl:1, spin:t*1.6, drain:.16, rig:{k:1}});
+  st.barges = BARGE_ALL.map((_,i)=>ease(prog(lt, .05+i*.07, 1.35+i*.07)));
+  camOrbit([10,-6,-14], 105, .1+lt*.22, .95, {roll:-.08});
+  drawLakeWorld(c, st);
+  const n = Math.min(11, Math.floor(prog(lt,0,1.0)*11)+1);
+  title(c, n + ' BARGES', 330, 128, 38.4, t, {col:'#FFD43B'});
+  stamp(c, 'GONE', 540, 520, 160, 39.98, t);
+}
+function S19(c, lt, t){ // shoreline collapses: trees, tugboat, land
+  const st = lakeState({t, whirl:1, spin:t*1.6, drain:lerp(.2,.3,lt/3.45), rig:{k:1}, barges:BARGE_ALL, tug:{k:ease(prog(lt,.4,2.6))}, collapse:ease(prog(lt,.1,3.3)), pads:0});
+  camLook([-22+lt*2, 12, 18], [62, -6, -8], {zoom:1.05, roll:Math.sin(lt)*.04});
+  drawLakeWorld(c, st);
+  title(c, '65 ACRES', 330, 140, 42.2, t, {col:'#FFD43B'});
+  title(c, 'OF LAND', 470, 90, 43.2, t);
+}
+function S20(c, lt, t){ // dive into the hole
+  const k = ease(lt/1.65);
+  camLook([0.01, lerp(95, 18, k), 0.01], [0, -40, 0], {roll:t*1.1, zoom:lerp(1, 1.4, k)});
+  drawLakeWorld(c, lakeState({t, whirl:1, spin:t*1.8, drain:.36, rig:{k:1}, barges:BARGE_ALL, tug:{k:1}, collapse:1, pads:0}));
+  title(c, 'SUCKED DOWN', 330, 120, 44.2, t, {col:'#FF3B30'});
+}
+function S21(c, lt, t){ // the canal flows backwards
+  const r0 = lakeR(CANAL_A);
+  const tgt = V3.add(V3.mul(CD, r0+16), [0,0,0]);
+  camOrbit(tgt, 85, CANAL_A + Math.PI*.5 + .5 - lt*.12, 1.05, {roll:.04});
+  const flow = t < 47.9 ? 1 : -2.2;
+  drawLakeWorld(c, lakeState({t, drain:lerp(.45,.62,lt/3.9), whirl:.6, spin:t*1.4, rig:{k:1}, barges:BARGE_ALL, tug:{k:1}, collapse:1, pads:0, canalFlow:flow}));
+  title(c, 'THE RIVER...', 330, 120, 45.9, t, {until:48.6});
+  if (t >= 48.6){ title(c, 'FLOWED', 300, 96, 48.6, t); stamp(c, 'BACKWARDS', 540, 450, 120, 48.74, t, {rot:-.05}); }
+}
+function S22(c, lt, t){ // the waterfall
+  const M = V3.mul(CD, lakeR(CANAL_A)), u2 = .88, rB = lakeR(CANAL_A)*rho(u2), B = [CD[0]*rB, cy(u2), CD[2]*rB];
+  const from = V3.add(V3.mul(CD, -24), [CN[0]*8, -30+lt*1.2, CN[2]*8]);
+  camLook(from, V3.add(V3.lerp(M,B,.45), [0,-2,0]), {zoom:lerp(1.0,1.12,lt/3.4), roll:-.03});
+  const fall = (c, near)=>{
+    const z = near(V3.lerp(M,B,.5), 3000); if (z < 0) return;
+    qpush(z - 30, c=>{
+      const L = [], R = []; for (let k = 0; k <= 12; k++){ const s = k/12; const u = s*u2; const r = lakeR(CANAL_A)*rho(u) + 2.5*Math.sin(s*Math.PI); const y = cy(u); const w = 7 + s*5; L.push([CD[0]*r+CN[0]*w, y, CD[2]*r+CN[2]*w]); R.push([CD[0]*r-CN[0]*w, y, CD[2]*r-CN[2]*w]); }
+      poly3(c, L.concat(R.slice().reverse()), '#5FB8DD', '#EAF7FF', 3);
+      for (let i = 0; i < 16; i++){ const lane = (i/15)*2-1; const off = (t*1.4 + i*.37) % 1; const s0 = off, s1 = Math.min(1, off+.18); const P = [s0, s1].map(s=>{ const u = s*u2; const r = lakeR(CANAL_A)*rho(u)+2.5*Math.sin(s*Math.PI); const w = (7+s*5)*lane; return [CD[0]*r+CN[0]*w, cy(u)+.05, CD[2]*r+CN[2]*w]; }); line3(c, P[0], P[1], .5, 'rgba(255,255,255,.9)'); }
+      for (let i = 0; i < 50; i++){ const a = i*2.4 + t*2, k = (t*1.5 + i*.11) % 1; const p = V3.add(B, [Math.cos(a)*k*9, Math.sin(k*Math.PI)*7, Math.sin(a)*k*9]); const pp = proj(p); if (pp){ c.fillStyle = 'rgba(240,250,255,.9)'; c.beginPath(); c.arc(pp.x, pp.y, Math.max(2, pp.s*.5), 0, TAU); c.fill(); } }
+      bbToon(c, V3.add(M, [CN[0]*16, 0, CN[2]*16]), 'boss', {expr:'blown', armR:'up', look:[.4,.6], blink:false}, 1.8);
+    });
+  };
+  drawLakeWorld(c, lakeState({t, drain:.92, whirl:.2, spin:t, rig:{k:1}, barges:BARGE_ALL, tug:{k:1}, collapse:1, pads:0, canalFlow:-2, fisher:{hide:true}}), {objs:fall});
+  // ruler
+  const a = ease(prog(t, 50.6, 51.6)); if (a > 0){ c.save(); const x = 930, y0 = 1450, y1 = lerp(1450, 520, a); c.strokeStyle='#111'; c.lineWidth=22; c.beginPath(); c.moveTo(x,y0); c.lineTo(x,y1); c.stroke(); c.strokeStyle='#FFD43B'; c.lineWidth=12; c.stroke(); for (let y = y0; y > y1; y -= 62){ c.beginPath(); c.moveTo(x-26,y); c.lineTo(x+26,y); c.strokeStyle='#111'; c.lineWidth=8; c.stroke(); } c.restore(); }
+  title(c, 'WATERFALL', 330, 120, 50.2, t);
+  title(c, '150 FT TALL', 470, 100, 50.74, t, {col:'#FFD43B'});
+}
+function S23(c, lt, t){ // all 55 miners survive
+  const hp = [ISL[0]+14, 3.2, ISL[2]+12];
+  camLook(V3.add(hp, [-11+lt*.8, 2.6, -9+lt*.5]), V3.add(hp, [-1, 1.8, 1]), {zoom:1.05});
+  const who = ['miner1','miner2','miner3','miner4','miner2','miner1','miner4','miner3'];
+  const crowd = (c, near)=>{ who.forEach((w,i)=>{ const p = V3.add(hp, [(i%4)*2.4-5.5 + (i>3?1.2:0), 0, (i>3?2.4:-1.5) + Math.sin(i)*.4]); const z = near(p, 900); if (z < 0) return; const jump = Math.max(0, Math.sin(t*7+i*1.3))*.35*(t>53.8?1:0);
+    qpush(z, c=>bbToon(c, V3.add(p,[0,jump,0]), w, {expr: t>53.8 ? (i%2?'haha':'blown') : 'relief', armL: t>53.8&&i%2 ? 'up':'hips', armR: t>53.8 ? 'wave' : 'down', lamp:0, blink:(t+i)%3.5>3.4}, 1.8)); }); };
+  drawLakeWorld(c, lakeState({t, drain:.9, rig:{k:1}, barges:BARGE_ALL, tug:{k:1}, collapse:1, pads:0, fisher:{hide:true}}), {objs:crowd});
+  const a = prog(t, 54.2, 54.45); if (a > 0){ title(c, '55 / 55', 330, 150, 54.2, t, {col:'#2ECC71'}); title(c, 'MADE IT OUT ALIVE', 480, 74, 55.2, t); }
+}
+function S24(c, lt, t){ // the drill crew too
+  const P0 = [-62, 0, -34];
+  camLook([-57+lt*.6, 2.2, -41], [-62.5, 1.6, -33.5], {zoom:1.05});
+  const crew = (c, near)=>{ ['boss','rough1','rough2'].forEach((w,i)=>{ const p = V3.add(P0, [i*2.4-2.4, 0, i*.6]); const z = near(p, 900); if (z < 0) return; qpush(z, c=>bbToon(c, p, w, {expr:['relief','haha','blown'][i], armR:'wave', armL:i==1?'up':'hips', blink:(t+i)%3.3>3.2, sweat: i===0 ? t : 0})); }); };
+  drawLakeWorld(c, lakeState({t, drain:.9, rig:{k:1}, barges:BARGE_ALL, tug:{k:1}, collapse:1, pads:0, fisher:{hide:true}}), {objs:crew});
+  title(c, 'THE DRILL CREW', 330, 108, 56.3, t);
+  check(c, 540, 500, 1.3, prog(t, 56.9, 57.2));
+}
+function S25(c, lt, t){ // suspense: the strangest part
+  const F = {x:-30, z:-20, expr:'think', look:[.5,0], rod:true, armR:'fwd', headTilt:-.08};
+  camLook([-30+lerp(9,5.5,lt/1.85), lerp(3.4,2.6,lt/1.85), -20-lerp(8,5,lt/1.85)], [-29, 1.9, -20], {zoom:lerp(1,1.2,lt/1.85)});
+  drawLakeWorld(c, lakeState({t, rig:{k:1}, barges:BARGE_ALL, tug:{k:1}, collapse:1, pads:0, fisher:F}));
+  title(c, 'THE STRANGEST PART?', 330, 100, 58.0, t, {col:'#FFD43B'});
+}
+const POPS = [60.5, 60.85, 61.15, 61.46, 61.8, 62.1, 62.4, 62.7, 63.0];
+function S26(c, lt, t){ // days later, barges pop back up
+  const popped = POPS.filter(p=>t>=p).length;
+  const F = {x:-34, z:-26, expr: popped ? (popped > 4 ? 'blown' : 'wow') : 'think', look:[.6,-.1], rod:false, armL:popped>4?'up':'down', armR:popped?'point':'fwd'};
+  camLook([-41+lt*.6, 3.6, -33+lt*.4], [2, 0, 0], {zoom:1.0, roll:.03});
+  drawLakeWorld(c, lakeState({t, rig:{k:1}, barges:BARGE_ALL, tug:{k:1}, collapse:1, pads:0, fisher:F, popped, popT:POPS}));
+  const a = prog(t, 59.4, 60.2), s = 'DAYS LATER...'; txt(c, s.slice(0, Math.ceil(a*s.length)), 540, 300, 96, {font:FTY, color:'#FFFFFF', ls:4});
+  if (popped){ const k = prog(t, POPS[popped-1], POPS[popped-1]+.15); txt(c, String(popped), 540, 520, 220, {color:'#FFD43B', scale:lerp(1.5,1,easeBack(k))}); }
+  for (const p0 of POPS){ const k = prog(t, p0, p0+.35); if (k > 0 && k < 1){ const i = POPS.indexOf(p0); txt(c, 'POP!', 220 + (i%3)*320, 700 + (i%2)*120, 80, {color:'#FFFFFF', alpha:1-k, scale:lerp(.6,1.3,k), rot:(i%2?.15:-.15)}); } }
+}
+function S27(c, lt, t){ // Mauricio asks
+  camOrbit([0,2,0], 150, 1.2+lt*.06, .5);
+  drawLakeWorld(c, lakeState({t, rig:{k:1}, barges:BARGE_ALL, tug:{k:1}, collapse:1, pads:0, popped:9, popT:POPS}));
+  c.fillStyle = 'rgba(10,20,30,.38)'; c.fillRect(0,0,W,H);
+  const ma = easeOut(prog(lt,.05,.6)), k = venv(t);
+  const ex = t < 64.9 ? 'talk' : (t < 66.1 ? 'huh' : (t < 67.4 ? 'trust' : 'think'));
+  glow(c, 540, 1350, 520, 'rgba(163,230,53,.28)');
+  toon(c, 'mauricio', 540, lerp(2700, 1880, ma), 1.45, {expr:ex, talk:k, pointer:true, armR:mixArm('down','pointHi',ease(prog(lt,.6,1.0))), armL:'hips', tilt:Math.sin(t*2.5)*.04*k, headY:-k*6, blink:blinkAt(t), look:[.1,-.5]});
+  title(c, 'NOW YOU TELL ME...', 250, 84, 63.45, t, {col:'#A3E635'});
+  title(c, 'WHO DO YOU BLAME?', 380, 104, 64.95, t);
+  const card = (x, t0, label, icon, col)=>{ const a = easeBack(prog(t, t0, t0+.25)); if (a <= 0) return; c.save(); c.translate(x, 640); c.scale(a, a); c.rotate(x < 540 ? -.05 : .05);
+    c.fillStyle = col; c.strokeStyle = '#111'; c.lineWidth = 10; rrect(c, -210, -150, 420, 300, 30); c.fill(); c.stroke();
+    icon(c); c.restore(); txt(c, label, x, 760, 54, {alpha:Math.min(1,a), ls:2}); };
+  card(290, 66.2, 'OIL COMPANY', c=>{ c.strokeStyle='#111'; c.lineWidth=10; for(const [a,b] of [[[-60,90],[0,-110]],[[60,90],[0,-110]],[[-40,30],[40,30]],[[-25,-30],[25,-30]],[[-50,60],[30,0]]]){ c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); } c.fillStyle='#111'; c.beginPath(); c.ellipse(0,100,90,16,0,0,TAU); c.fill(); }, '#F4C430');
+  card(790, 67.45, 'MAP MAKERS', c=>{ c.fillStyle='#F4EBD3'; c.strokeStyle='#111'; c.lineWidth=8; c.beginPath(); c.moveTo(-120,-80); c.lineTo(-40,-100); c.lineTo(40,-80); c.lineTo(120,-100); c.lineTo(120,90); c.lineTo(40,110); c.lineTo(-40,90); c.lineTo(-120,110); c.closePath(); c.fill(); c.stroke(); c.strokeStyle='#E8231B'; c.setLineDash([12,10]); c.beginPath(); c.moveTo(-90,60); c.quadraticCurveTo(-10,-60,60,20); c.stroke(); c.setLineDash([]); txt(c,'X',70,10,60,{color:'#E8231B',stroke:false,shadow:false}); }, '#7EC8E3');
+  const o = prog(t, 67.3, 67.5); if (o > 0) txt(c, 'or', 540, 640, 80, {alpha:o, font:FS, weight:900, color:'#FFFFFF'});
+  title(c, 'TELL ME IN THE COMMENTS', 1780, 54, 68.4, t, {col:'#FFD43B', ls:2});
+}
+
+// ---------- timeline ----------
+const SHOTS = [
+  {s:0,     e:1.95,  f:S01},
+  {s:1.95,  e:3.62,  f:S02},
+  {s:3.62,  e:7.1,   f:S03},
+  {s:7.1,   e:9.1,   f:S04, flash:true},
+  {s:9.1,   e:11.1,  f:S05},
+  {s:11.1,  e:13.55, f:S06},
+  {s:13.55, e:15.05, f:S07},
+  {s:15.05, e:17.3,  f:S08},
+  {s:17.3,  e:20.25, f:S09},
+  {s:20.25, e:23.55, f:S10},
+  {s:23.55, e:26.55, f:S11},
+  {s:26.55, e:28.05, f:S12},
+  {s:28.05, e:29.12, f:S13},
+  {s:29.12, e:32.26, f:S14, flash:true},
+  {s:32.26, e:34.12, f:S15},
+  {s:34.12, e:37.0,  f:S16, flash:true},
+  {s:37.0,  e:38.4,  f:S17},
+  {s:38.4,  e:40.3,  f:S18},
+  {s:40.3,  e:43.75, f:S19},
+  {s:43.75, e:45.4,  f:S20},
+  {s:45.4,  e:49.3,  f:S21},
+  {s:49.3,  e:52.7,  f:S22, flash:true},
+  {s:52.7,  e:56.25, f:S23},
+  {s:56.25, e:57.55, f:S24},
+  {s:57.55, e:59.4,  f:S25},
+  {s:59.4,  e:63.35, f:S26},
+  {s:63.35, e:TOTAL, f:S27, flash:true},
+];
+function renderAt(t){
+  let i = SHOTS.findIndex(s=>t < s.e); if (i < 0) i = SHOTS.length-1;
+  const sh = SHOTS[i];
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = 1; ctx.clearRect(0,0,W,H);
+  sh.f(ctx, t - sh.s, t);
+  ctx.restore();
+  // subtle vignette only (no blur)
+  const v = ctx.createRadialGradient(540,960,700,540,960,1250); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.35)'); ctx.fillStyle = v; ctx.fillRect(0,0,W,H);
+  // cut flash
+  const fl = sh.flash ? Math.max(0, 1 - (t - sh.s)/.18) : 0; if (fl > 0){ ctx.fillStyle = `rgba(255,255,255,${fl*.7})`; ctx.fillRect(0,0,W,H); }
+  narrator(ctx, t);
+  captions(ctx, t);
+  const fade = Math.max(1-prog(t,0,.12), prog(t,TOTAL-.4,TOTAL));
+  if (fade > 0){ ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0,0,W,H); }
+}
+window.renderAt = renderAt; window.TOTAL = TOTAL;
+
+Promise.all([document.fonts.load('100px Anton'),document.fonts.load('40px "Special Elite"'),document.fonts.load('900 40px Playfair'),document.fonts.load(`900 40px ${FC}`)]).then(()=>{
+  window.ready = true;
+  const q = new URLSearchParams(location.search);
+  if (q.has('t')){ renderAt(+q.get('t')); return; }
+  if (!q.has('render')){
+    document.body.classList.add('preview');
+    const au = new Audio('out/mix.wav'); let t0 = null; renderAt(0);
+    document.body.onclick = ()=>{ au.currentTime = 0; au.play(); t0 = performance.now(); };
+    (function loop(){ if (t0 !== null){ const t = au.currentTime || (performance.now()-t0)/1000; renderAt(Math.min(t, TOTAL)); } requestAnimationFrame(loop); })();
+  }
+});
+</script>
+</body>
+</html>

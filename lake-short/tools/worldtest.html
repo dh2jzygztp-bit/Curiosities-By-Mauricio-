@@ -1,0 +1,15 @@
+<canvas id=c width=1080 height=1920></canvas>
+<script src="../common.js"></script><script src="../engine.js"></script><script src="../toon.js"></script><script src="../chars.js"></script><script src="../world.js"></script>
+<script>
+const c=document.getElementById('c').getContext('2d');
+const q=new URLSearchParams(location.search); const v=+(q.get('v')||0);
+const views=[
+ ()=>{camOrbit([0,0,0],170,1.9,.75); return lakeState({t:3});},
+ ()=>{camLook([-40,2.2,-30],[0,3,0]); return lakeState({t:3});},
+ ()=>{camOrbit([0,-5,0],120,1.2,1.1,{roll:.3}); return lakeState({t:3,whirl:1,spin:2,drain:.15});},
+ ()=>{camOrbit([0,-20,0],140,2.2,.5); return lakeState({t:3,drain:.8,rig:{k:1},barges:Array(11).fill(1),tug:{k:1}});},
+ ()=>{camLook([-22,2.0,-26],[-28,1.2,-16]); return lakeState({t:3});},
+ ()=>{camLook([-14,4,-14],[0,4,0],{zoom:1.2}); return lakeState({t:3});},
+];
+const st=views[v](); drawLakeWorld(c,st);
+</script>

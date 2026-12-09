@@ -1,0 +1,4 @@
+out/*
+!out/antwerp_heist_short.mp4
+__pycache__/
+!out/thumbnail.jpg
