@@ -14,5 +14,6 @@ const KIT = path.resolve(__dirname, '../../Mauricio-New-Plantels'), OUT = __dirn
     const file = path.join(OUT, `thumb_${w}x${h}.png`); fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
     console.log(file, (fs.statSync(file).size/1e6).toFixed(2), 'MB');
   }
+  console.log(JSON.stringify(await p.evaluate(() => window.THUMB_MARGINS)));
   await b.close();
 })();

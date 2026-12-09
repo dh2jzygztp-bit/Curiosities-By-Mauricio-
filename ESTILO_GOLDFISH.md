@@ -158,7 +158,9 @@ ffmpeg -i first.png -i last.png -lavfi "[0][1]ssim;[0][1]psnr" -f null - 2>&1 | 
 **Reglas:**
 
 - Dos PNG dibujados con el kit a nitidez completa (nunca un fotograma del MP4): `thumb_1080x1920.png` (Shorts) y `thumb_1280x720.png`, cada uno de **menos de 2 MB**.
-- **2–4 palabras:** el mito tachado (blanco con contorno negro y una raya roja) y la verdad enorme en amarillo `#FFE14D` con contorno negro. En goldfish-memory: "~~3 SECONDS?~~ **MONTHS!**".
+- **2–4 palabras:** el mito tachado (blanco con contorno negro y una raya roja) y, debajo, enorme, el momento clave del video en amarillo `#FFE14D` con contorno negro grueso y sombra. En goldfish-memory: "~~3 SECONDS?~~ **WRONG!**".
+- **El texto nunca repite una palabra del título.** "MONTHS!" quedó descartado porque el título ya dice "…for Months?".
+- **Todo el texto queda a ≥ 60 px de cada borde.** Se mide sobre los píxeles de cada línea, con contorno, sombra y raya incluidos. `thumb.js` centra el bloque y lo mide solo (`window.THUMB_MARGINS`; `render.js` imprime los márgenes). En goldfish-memory, el margen mínimo es de 65 px en 1080×1920 y de 60 px en 1280×720.
 - **Cara del sujeto enorme y con emoción** (el pez con `expr:'glare'` mirando a cámara), con un estallido de luz detrás (rayos, brillo y `speedLines`). Oscurece un poco el agua detrás del texto.
 - **Fondo lleno y detallado** (el fondo `aquarium` con plantas y piedras) y **dos detalles de historia** abajo: Mauricio con `expr:'shock', pose:'stop'` y un objeto (el cartel *WANTED: THE TAPPER*).
 - **Prueba a tamaño móvil:** reduce a 180×320 y a 320×180 y compara con la original. El texto grande tiene que leerse.
