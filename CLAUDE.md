@@ -12,6 +12,21 @@
 - Don't re-render a finished video unless the user asks for it.
 - `README.md` lists every video in order. When you start or finish a video, add or update its row there.
 
+## Fast path: read this first, so the user doesn't have to re-explain
+
+- **Read `el-comandante/flujo-rapido.md` at the start of any new video.** It has the whole agreed workflow (script → 2 voice takes → words/tighten/caps → shot plan → code → stills for approval → render → audio check → deliver), the exact commands and settings, and every preference the user already stated. Apply it without asking again. The newest complete example is `caracoles/`.
+- **Save tokens:**
+  - Reply in Spanish, short.
+  - Run renders and stills in the background.
+  - Review with small contact sheets.
+  - Don't re-explain rules.
+- **Never render the full video until the user approves the stills.**
+- **The main character (snail, fish, etc.) is never covered or cut off:**
+  - nothing in front of it: no hands, flashlight beams, leaves, pots, Mauricio's bust or captions
+  - never cut by the frame edge
+  - before sending stills, check one frame per second.
+- **Captions stay between y=250 and y=1500.** The Shorts UI covers the bottom.
+
 ## Before choosing a topic or writing a script
 
 - Read **`el-comandante/formula-goldfish.md`**. *Goldfish* got 33K views while the other videos got 900–1,500. That file explains why and gives the rules and checklist for every new video: an everyday topic, a small action with a huge visible consequence, a before/after thumbnail, a first frame with action, under 60 s, and a loop.
