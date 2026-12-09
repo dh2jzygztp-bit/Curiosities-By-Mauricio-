@@ -31,19 +31,35 @@ const mouth = (c, x, y, sc) => { // fierce open jaws cut into the FRONT of the s
 const XXof = (X, t) => Object.assign({}, X, {t, talk:() => 0, blink:() => 0});
 
 S.T('sn_thumbA', (c, lt, s, X) => {
-  const SNP = window.SNP || {}, t = 1.7, SX = SNP.x ?? 566, SY = SNP.y ?? 1460, SS = SNP.s ?? 1.77, ROT = SNP.rot ?? -.75;   // rearing up towards the viewer: fills the middle of the frame
-  const g = c.createRadialGradient(540, 1250, 30, 540, 1250, 1300);
-  g.addColorStop(0, '#DDEB8A'); g.addColorStop(.3, '#7DBE5A'); g.addColorStop(.62, '#1F5C3A'); g.addColorStop(1, '#06140C');
+  const SNP = window.SNP || {}, t = 1.7, SX = SNP.x ?? 600, SY = SNP.y ?? 1525, SS = SNP.s ?? 1.94, ROT = SNP.rot ?? -.9;
+  const HX = SNP.hx ?? 560, HY = SNP.hy ?? 1290;   // centre of the snail's body: the red halo sits here
+  // 1. ONE dark-green radial field: darkest in the middle (behind the snail), a little lighter at the edges. No other bands.
+  const g = c.createRadialGradient(HX, HY, 0, HX, HY, 1250);
+  g.addColorStop(0, '#020A05'); g.addColorStop(.5, '#06281A'); g.addColorStop(1, '#10502C');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
-  // alarm-red halo: tight and saturated, right behind the teeth (mouth centre in snail space ~ (275,-55))
-  const mxs = SX + SS*(Math.cos(ROT)*275 + Math.sin(ROT)*55), mys = SY + SS*(Math.sin(ROT)*275 - Math.cos(ROT)*55);
-  const h = c.createRadialGradient(mxs, mys, 10, mxs, mys, 400);
-  h.addColorStop(0, 'rgba(255,0,0,1)'); h.addColorStop(.38, 'rgba(255,6,6,.78)'); h.addColorStop(.7, 'rgba(230,0,0,.24)'); h.addColorStop(1, 'rgba(230,0,0,0)');
+  // 2. red glow (#D40000) BEHIND THE WHOLE SNAIL, centred on its body, wide enough to cover from the shell to the teeth
+  const h = c.createRadialGradient(HX, HY, 20, HX, HY, SNP.hr ?? 560);
+  h.addColorStop(0, 'rgba(212,0,0,1)'); h.addColorStop(.45, 'rgba(212,0,0,.8)'); h.addColorStop(.8, 'rgba(212,0,0,.3)'); h.addColorStop(1, 'rgba(212,0,0,0)');
   c.fillStyle = h; c.fillRect(0, 0, W, H);
-  if (!window.NOSNAIL){ P.snail(c, SX, SY, SS, t, {expr:'evil', eyeS:1.4, heartCol:'#FF1E1E', heartS:1.35, crawl:0, noShadow:true, rot:ROT});
-  c.save(); c.translate(SX, SY); c.rotate(ROT); mouth(c, 0, 0, SS); c.restore(); }
-  const sh = c.createLinearGradient(0, H - 360, 0, H); sh.addColorStop(0, 'rgba(70,0,10,0)'); sh.addColorStop(.55, 'rgba(70,0,10,.55)'); sh.addColorStop(1, 'rgba(40,0,6,.95)');
-  c.fillStyle = sh; c.fillRect(0, H - 360, W, 360);
+  if (!window.NOSNAIL){
+    // 4. lighting: draw the snail off-screen, put it in shadow, then add a bright red rim light from the bottom-left
+    const mk = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; return k; };
+    const off = mk(), o = off.getContext('2d');
+    P.snail(o, SX, SY, SS, t, {expr:'evil', eyeS:1.4, heartCol:'#FF3A2E', heartS:1.35, crawl:0, noShadow:true, rot:ROT});
+    o.save(); o.translate(SX, SY); o.rotate(ROT); mouth(o, 0, 0, SS); o.restore();
+    const lit = mk(), l = lit.getContext('2d');
+    l.drawImage(off, 0, 0);                                   // the snail as drawn
+    l.globalCompositeOperation = 'source-atop'; l.fillStyle = 'rgba(0,0,0,.32)'; l.fillRect(0, 0, W, H);   // the rest of the figure in shadow
+    const rim = mk(), r = rim.getContext('2d');
+    r.drawImage(off, 0, 0); r.globalCompositeOperation = 'source-in'; r.fillStyle = '#FF2A1E'; r.fillRect(0, 0, W, H);   // silhouette in red
+    r.globalCompositeOperation = 'destination-out';
+    for (const d of [10, 16, 22]) r.drawImage(off, d, -d);   // erase all but the crescent facing the bottom-left
+    r.globalCompositeOperation = 'destination-in';           // strongest at the lower-left, fading to the right/top
+    const m = r.createLinearGradient(0, H, W*.85, H*.25); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(.6, 'rgba(0,0,0,.65)'); m.addColorStop(1, 'rgba(0,0,0,.25)');
+    r.fillStyle = m; r.fillRect(0, 0, W, H);
+    c.drawImage(lit, 0, 0);
+    c.save(); c.shadowColor = '#FF3020'; c.shadowBlur = 22; c.drawImage(rim, 0, 0); c.drawImage(rim, 0, 0); c.restore();
+  }
   words(c, [['18,000', 250, 290], ['SNAILS', 520, 290]], '#FFE14D');
 });
 

@@ -19,9 +19,9 @@ Reference: `caracoles-miami/` (`miniatura.png`, `thumb_shots.js`, `README.md`). 
 **Look: the "goldfish" thumbnail style** (goldfish thumbnail: `goldfish/thumbnail.js` on the video branches; also the Historias Bestiales Shorts we studied).
 - One subject, one text, one alarm colour. If an element needs explaining, remove it.
 - Text at the top: two giant words/lines in yellow `#FFE14D`, thick black outline and black drop shadow, tilted about -0.045 rad (`fitSize` + `text` from `fx.js`). Short, with a number if there is one.
-- The subject is a big character with an exaggerated face and fills the middle of the frame. No dead bands: nothing empty above or below it. About 20 px of air between the text and the subject; the subject sits about 10% from the left edge and 8% from the right.
-- Background: a plain radial gradient only. No small decorative copies of the subject, no speed lines, no flecks, no rays, no vignette.
-- Stakes: a saturated red halo concentrated right behind the dangerous part (the teeth), a dark-red shadow along the bottom edge, red instead of pink for marks like the heart. No warning triangles or sticker-style symbols.
+- The subject is a big character with an exaggerated face and fills the frame. No dead bands: nothing empty above, below or at the sides. 20-25 px of air between the text and the subject; the tail can touch the bottom edge. A steeper tilt (about 50°) gives height without width.
+- Background: one dark-green radial field only (darkest in the middle behind the subject, a little lighter at the edges). No other colour band (no brown or dark-red band along the bottom), no small decorative copies of the subject, no speed lines, no flecks, no rays, no vignette.
+- Stakes: a saturated red glow (`#D40000`) BEHIND THE WHOLE SUBJECT, centred on its body, never over or around a single part. Red instead of pink for marks like the heart. Light the subject with a bright red rim light from the bottom-left and keep the rest of the figure in shadow (draw it off-screen, darken it, then add the rim as silhouette minus the silhouette shifted up-right). No warning triangles or sticker-style symbols.
 - Don't give the subject a second focus (a jar, Mauricio, a poster). They cancel each other. A good idea for the video can be a bad idea for the image.
 - Mouths and parts must be attached to the character's own drawing, never floating shapes.
 
