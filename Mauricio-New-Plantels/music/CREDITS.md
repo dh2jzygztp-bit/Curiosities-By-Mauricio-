@@ -5,7 +5,7 @@ These are the only music tracks the videos use. They're all by Kevin MacLeod fro
 | File | Track | Length | Mood | Used in |
 |---|---|---|---|---|
 | `run-amok.mp3` | Run Amok | 1:47 | frantic, comic chase | `no-pain` |
-| `sneaky-snitch.mp3` | Sneaky Snitch | 2:17 | sneaky, playful plucked strings | `goldfish`, `hummingbird` |
+| `sneaky-snitch.mp3` | Sneaky Snitch | 2:17 | sneaky, playful plucked strings | `goldfish`, `hummingbird`, `caracoles` |
 | `investigations.mp3` | Investigations | 1:34 | curious, quirky mystery | `yamaguchi` |
 | `scheming-weasel-faster.mp3` | Scheming Weasel (faster version) | 1:29 | sneaky, comic villain | |
 | `monkeys-spinning-monkeys.mp3` | Monkeys Spinning Monkeys | 2:05 | silly, bouncy, happy | |
