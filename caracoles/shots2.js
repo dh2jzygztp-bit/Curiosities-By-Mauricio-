@@ -31,7 +31,7 @@ T('sn_eggs', (c, lt, s, X) => {
     });
     if (gt > t0 - .05){ P.counter(c, 1200*easeOut(prog(gt, t0, hit)), 540, 420, 220); label(c, 'EGGS', 540, 590, 96, pop(gt, hit, .25)); }
   });
-}, s => [[.6, 'tick', .3], [.8, 'tick', .3], [1.0, 'tick', .3], [1.28, 'ding', .6]]);
+}, s => [[.6, 'pop', .25], [1.28, 'ding', .6]]);
 
 // ================================================================= 22 — "Again and again." (the clutches clone themselves: pop, pop, pop)
 T('sn_again', (c, lt, s, X) => {
@@ -62,7 +62,7 @@ T('sn_eat', (c, lt, s, X) => {
       P.impact(c, 300, 760, prog(gt, 28.94, 29.4), 'CHOMP!', {r:130, size:62, rot:.1});
     });
   });
-}, s => [[.05, 'scrape', .4], [.44, 'pop', .45]]);
+}, s => [[.05, 'whoosh', .3], [.44, 'pop', .45]]);
 
 // ================================================================= house close-up helper (her pink stucco wall, snails on it)
 const wall = (c, X, cam, o) => {
@@ -80,7 +80,7 @@ T('sn_walls', (c, lt, s, X) => {
       P.snail(c, 760, 1700, .7, X.t, {expr:'chomp', flip:false});
     });
   });
-}, s => [[.4, 'scrape', .5], [.88, 'scrape', .45]]);
+}, s => [[.4, 'rumble', .3], [.88, 'hit', .35]]);
 
 // ================================================================= 25 — "stucco turns to dust." (a chunk of wall crumbles; Mauricio gets powdered)
 T('sn_dust', (c, lt, s, X) => {
@@ -123,7 +123,7 @@ T('sn_war', (c, lt, s, X) => {
     layer(c, cam, 1, c => { S.mFi(c, 230, 1900, 1.25, s, lt, X, [[34.3, 'determined', 'down|point', [.6, -.4]], [hit, 'angry', 'raise|raise', [.4, -.6]]]); });
     stamp(c, 'WAR!', 600, 520, prog(gt, hit, hit + .16), {color:'#D7261E', size:220, rot:-.12});
   });
-}, s => [[0, 'whoosh', .35], [.2, 'march', .35], [1.08, 'stamp', 1], [1.1, 'boom', .35]]);
+}, s => [[0, 'whoosh', .35], [1.08, 'stamp', 1], [1.1, 'boom', .35]]);
 
 // ================================================================= 28 — "Ten years." (the calendar sheds ten pages)
 T('sn_ten', (c, lt, s, X) => {
@@ -137,7 +137,7 @@ T('sn_ten', (c, lt, s, X) => {
       calPage(c, 540, 900, 2.1, String(n), 'YEARS', 1); P.snail(c, 300, 1560, .7, X.t, {expr:'sleepy'}); S.mFi(c, 820, 1720, 1.15, s, lt, X, [[35.9, 'wow', 'down|point', [-.6, -.5]], [36.3, 'determined', 'hips|hips', [-.4, -.3]]]);
     });
   });
-}, s => [[.05, 'tick', .3], [.2, 'tick', .3], [.35, 'tick', .3], [.5, 'ding', .45]]);
+}, s => [[.05, 'pop', .25], [.5, 'ding', .45]]);
 
 // ================================================================= 29 — "One million dollars." (the cash piles up)
 T('sn_million', (c, lt, s, X) => {
@@ -151,7 +151,7 @@ T('sn_million', (c, lt, s, X) => {
     });
     if (gt > 37.0) P.counter(c, 1000000*easeOut(prog(gt, 37.0, 37.6)), 540, 400, 170, {prefix:'$'});
   });
-}, s => [[.15, 'tick', .3], [.35, 'tick', .3], [.6, 'ding', .55]]);
+}, s => [[.15, 'pop', .25], [.6, 'ding', .55]]);
 
 // ================================================================= 30 — "And it worked." (victory: the last snail goes in a jar)
 T('sn_worked', (c, lt, s, X) => {
@@ -190,7 +190,7 @@ T('sn_2011', (c, lt, s, X) => {
       P.miniSnail(c, 540, 1420, 2.2, X.t, {heart:true});
     });
   });
-}, s => [[.05, 'tick', .3], [.18, 'tick', .3], [.32, 'tick', .3], [.48, 'ding', .55]]);
+}, s => [[.05, 'pop', .25], [.48, 'ding', .55]]);
 
 // ================================================================= 33 — "they came back." (a modern yard: one pops out from behind a flowerpot)
 T('sn_back', (c, lt, s, X) => {
@@ -221,7 +221,7 @@ T('sn_168k', (c, lt, s, X) => {
     });
     P.counter(c, 168000*easeOut(prog(gt, 42.12, 43.3)), 540, 400, 200); label(c, 'SNAILS', 540, 570, 90, pop(gt, 43.58, .2));
   });
-}, s => [[0, 'boom', .45], [.3, 'tick', .3], [.6, 'tick', .3], [.9, 'tick', .3], [1.5, 'ding', .55]]);
+}, s => [[0, 'boom', .45], [1.5, 'ding', .55]]);
 
 // ================================================================= 35 — "Twenty-three million dollars." (the old $1M pile next to the new tower)
 T('sn_23m', (c, lt, s, X) => {
@@ -236,7 +236,7 @@ T('sn_23m', (c, lt, s, X) => {
     });
     P.counter(c, 23000000*easeOut(prog(gt, 44.28, 45.2)), 540, 380, 150, {prefix:'$'});
   });
-}, s => [[.05, 'tick', .3], [.3, 'tick', .3], [.6, 'tick', .3], [.92, 'boom', .45]]);
+}, s => [[.05, 'pop', .25], [.92, 'boom', .45]]);
 
 // ================================================================= 36 — "One last thing." (Mauricio, finger up, wink)
 T('sn_last', (c, lt, s, X) => {
@@ -276,7 +276,7 @@ T('sn_lonely', (c, lt, s, X) => {
     if (gt > 50.0 && gt < inv) label(c, 'LONELY...', 540, 420, 110, pop(gt, 50.02, .25), '#ADB5BD');
     slam(c, 'INVASION!', 540, 420, prog(gt, inv, inv + .2), {t:X.t, color:'#FF6B6B', size:170});
   });
-}, s => [[.72, 'piano', .3], [2.0, 'march', .45], [2.02, 'boom', .4]]);
+}, s => [[.72, 'piano', .3], [2.02, 'boom', .45]]);
 
 // ================================================================= 39 — "So if she had asked me, I'd have said," (back to 1966: Mauricio crouches by the girl)
 T('sn_asked', (c, lt, s, X) => {

@@ -170,7 +170,7 @@ T('sn_crunch', (c, lt, s, X) => {
     });
   });
   c.fillStyle = 'rgba(5,8,30,.18)'; c.fillRect(0, 0, W, H);
-}, s => [[.26, 'rumble', .3], [.88, 'snap', .8], [.9, 'hit', .45]]);
+}, s => [[.26, 'rumble', .3], [.88, 'stamp', .55], [.9, 'hit', .45]]);
 
 // ================================================================= 9 — "under my boot." (he looks down... and behind him, two glowing eyes rise)
 T('sn_boot', (c, lt, s, X) => {
@@ -184,7 +184,7 @@ T('sn_boot', (c, lt, s, X) => {
     if (gt > 9.8) glow(c, 820, 1100, 300, 'rgba(255,214,60,.18)');
   });
   c.fillStyle = 'rgba(5,8,30,.15)'; c.fillRect(0, 0, W, H);
-}, s => [[.05, 'whoosh', .3], [.5, 'drone', .35], [.74, 'sting', .5]]);
+}, s => [[.05, 'whoosh', .3], [.5, 'rumble', .25], [.74, 'sting', .5]]);
 
 // ================================================================= 10 — "Same little snail." (the beam finds the PINK HEART on its shell; the old photo matches)
 T('sn_same', (c, lt, s, X) => {
@@ -238,7 +238,7 @@ T('sn_18000', (c, lt, s, X) => {
     const n = 18000*easeOut(prog(gt, out, 12.9));
     if (gt > out){ P.counter(c, n, 540, 400, 210); text(c, 'SNAILS', 540, 560, 84, {font:FONT_T, weight:400, color:'#FFFFFF', stroke:OL, strokeW:14, rot:-.04}); }
   });
-}, s => [[.2, 'boom', .45], [.3, 'tick', .3], [.5, 'tick', .3], [.66, 'tick', .3], [.8, 'ding', .55]]);
+}, s => [[.2, 'boom', .45], [.8, 'ding', .55]]);
 
 // ================================================================= 13 — "Each one as long as a banana." (paper: snail = banana)
 T('sn_banana', (c, lt, s, X) => {
@@ -345,7 +345,7 @@ T('sn_problem', (c, lt, s, X) => {
     layer(c, cam, 1, c => { S.mBi(c, 540, 1200, 2.5, s, lt, X, [[21.7, 'determined', 'idle', [0, 0]], [hit, 'angry', 'stop', [0, 0]]]); });
     slam(c, 'PROBLEM', 540, 330, prog(gt, hit, hit + .2), {t:X.t, color:'#FF6B6B', size:190});
   });
-}, s => [[.05, 'sting', .45], [.74, 'boom', .4], [.76, 'alarm', .25]]);
+}, s => [[.05, 'sting', .45], [.74, 'boom', .4]]);
 
 // ================================================================= 20 — "Every snail is both male and female." (♂ and ♀ both land on its shell)
 T('sn_both', (c, lt, s, X) => {
