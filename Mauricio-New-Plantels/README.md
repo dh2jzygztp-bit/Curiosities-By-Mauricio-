@@ -44,6 +44,28 @@ A shot looks like this:
 - `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
 
+## Write it so it works (from the channel's numbers)
+
+Of the first 19 shorts, 17 stopped at 900–1,550 views, the batch YouTube shows every short to as a test. Two broke out, and they share one recipe: *Why Do Goldfish Get HUGE in Lakes?* (35.6K views, 82% viewed, 113 subscribers) and *Why Do Blue Eyes Have ZERO Blue in Them* (8K, 83% viewed). Check every new video against it before you animate:
+
+1. **Topic:** an everyday thing, plus a belief almost everyone holds that is wrong. Would your grandma believe the opposite? Would someone type the question into YouTube? (26% of the goldfish views came from search.)
+2. **Title:** `Why Do [everyday thing] [ONE WORD IN CAPS]?` No emojis, no hashtags, correct grammar.
+3. **Length:** 45–55 s. None of the 11 shorts over 1:00 passed 1,550 views (60% viewed on average, against 76% for the shorter ones).
+4. **Beats:**
+
+| time | beat | goldfish example | kit shot |
+|---|---|---|---|
+| 0:00 | A person doing something, zoomed in on the action | "She dumped her tiny goldfish into a lake." | `scene` with `hits` on the action |
+| 0:02 | False happy ending, then "Wrong." | "Happy ending, right? Wrong." | `nope` |
+| 0:03–0:15 | The payoff image, with Mauricio inside the story | "I went fishing… her goldfish, now the size of a football." | `scene`, `talk` |
+| ~0:15 | **"But there's a problem…"** (new, to test) | goldfish lost viewers at 0:16–0:18 | `react` / `panic` |
+| ~0:29 | **"But there's another problem…"** (new, to test) | and again at 0:28–0:30 | `react` / `panic` |
+| last third | The weirdest fact, teased earlier | "goldfish make their own alcohol" | `react`, `title` |
+| end | Call back to the opening person, then a question for the comments. No "Subscribe". | "If she had asked me, I'd have said: keep the bowl." | `outro` |
+
+5. **Don't answer the title's question before 0:15.** *Why Can't You Breathe and Swallow at the Same Time?* answered it at 0:02 and kept only 47% of the video viewed.
+6. **Keep explanations to 2–3 short lines with a picture, no lists.** Lists were the weakest part of the goldfish short, and copying its script for turtles did not copy its success: the topic and the title matter more than the script.
+
 ## The 15 templates
 
 | template | what it is | main parameters |
