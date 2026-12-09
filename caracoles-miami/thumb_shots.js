@@ -14,15 +14,20 @@ const words = (c, list, col) => { for (const [word, y, h] of list){ const size =
   c.save(); c.translate(540, y); c.rotate(-.045);
   text(c, word, 14, 18, size, {font:FONT_T, weight:400, color:OL, stroke:OL, strokeW:36, ls:6});
   text(c, word, 0, 0, size, {font:FONT_T, weight:400, color:col, stroke:OL, strokeW:30, ls:6}); c.restore(); } };
-const jaws = (c, x, y, sc, rot) => { // open jaws on the snail's face (face is to the right)
-  c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc); c.lineJoin = 'round';
-  const jaw = () => { c.beginPath(); c.moveTo(0, 20); c.quadraticCurveTo(34, -34, 80, -50); c.lineTo(92, 80); c.quadraticCurveTo(40, 80, 0, 20); c.closePath(); };
+const mouth = (c, x, y, sc) => { // fierce open jaws cut into the FRONT of the snail's head, drawn in the snail's own space
+  c.save(); c.translate(x, y); c.scale(sc, sc); c.lineJoin = 'round'; c.lineCap = 'round';
+  const A = [214, -52], U = [[250, -128], [312, -122]], L = [[250, 2], [306, -2]];
+  const bz = (p0, cp, p1, u) => [(1-u)*(1-u)*p0[0] + 2*(1-u)*u*cp[0] + u*u*p1[0], (1-u)*(1-u)*p0[1] + 2*(1-u)*u*cp[1] + u*u*p1[1]];
+  const jaw = () => { c.beginPath(); c.moveTo(A[0], A[1]); c.quadraticCurveTo(U[0][0], U[0][1], U[1][0], U[1][1]); c.quadraticCurveTo(338, -62, L[1][0], L[1][1]); c.quadraticCurveTo(L[0][0], L[0][1], A[0], A[1]); c.closePath(); };
   jaw(); c.fillStyle = '#4A0A0A'; c.fill();
-  c.save(); jaw(); c.clip(); c.fillStyle = '#E8455A'; c.beginPath(); c.ellipse(56, 76, 40, 22, -.2, 0, TAU); c.fill();
-  c.fillStyle = '#FFFFFF'; c.strokeStyle = OL; c.lineWidth = 3;
-  for (let k = 0; k < 4; k++){ const u = .15 + k*.22, px = 0 + 80*u, py = 20 - 70*u - 8*Math.sin(u*Math.PI);
-    c.beginPath(); c.moveTo(px - 9, py - 5); c.lineTo(px + 2, py + 22); c.lineTo(px + 11, py - 5); c.closePath(); c.fill(); c.stroke(); }
-  c.restore(); jaw(); c.lineWidth = 7; c.strokeStyle = OL; c.stroke(); c.restore(); };
+  c.save(); jaw(); c.clip();
+  c.fillStyle = '#E8455A'; c.beginPath(); c.ellipse(262, -18, 46, 22, -.15, 0, TAU); c.fill();   // tongue
+  c.fillStyle = '#FFFFFF'; c.strokeStyle = OL; c.lineWidth = 3.5;
+  const teeth = (p0, cp, p1, ny, n) => { for (let k = 0; k < n; k++){ const u = .2 + k*(.72/(n - 1)), p = bz(p0, cp, p1, u), q = bz(p0, cp, p1, u + .03);
+    let tx = q[0] - p[0], ty = q[1] - p[1]; const tl = Math.hypot(tx, ty); tx /= tl; ty /= tl;
+    c.beginPath(); c.moveTo(p[0] - tx*11, p[1] - ty*11 - 2*ny); c.lineTo(p[0] + tx*3, p[1] + ty*3 + ny*32); c.lineTo(p[0] + tx*11, p[1] + ty*11 - 2*ny); c.closePath(); c.fill(); c.stroke(); } };
+  teeth(A, U[0], U[1], 1, 5); teeth(A, L[0], L[1], -1, 4);
+  c.restore(); jaw(); c.lineWidth = 8; c.strokeStyle = OL; c.stroke(); c.restore(); };
 const XXof = (X, t) => Object.assign({}, X, {t, talk:() => 0, blink:() => 0});
 
 S.T('sn_thumbA', (c, lt, s, X) => {
@@ -47,7 +52,7 @@ S.T('sn_thumbA', (c, lt, s, X) => {
   c.restore();
   // the giant (same pink heart on the shell)
   P.snail(c, 500, 1330, 1.4, t, {expr:'evil', crawl:0, noShadow:true});
-  jaws(c, 905, 1128, 1.25, .15);
+  mouth(c, 500, 1330, 1.4);
   // tiny snail in the jar + fat red arrow up to the giant
   glowAt(c, 860, 1690, 260, 'rgba(255,255,255,.45)', 'rgba(255,255,255,0)');
   P.jar(c, 860, 1780, .95, t, {snail:true, lid:true});
