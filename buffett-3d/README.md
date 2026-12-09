@@ -35,11 +35,11 @@ A ~46 s Short in the 3D "Rick" style (flat 2D billboards inside real Three.js wo
 ## Files
 - `video.js`: the video.
 - `narration.txt`: the lines to record.
-- `narration_elevenlabs.txt`: the same text in one paragraph, numbers written out, ready to paste into ElevenLabs.
+- `GUION_ELEVENLABS.md`: the text to paste into ElevenLabs (audio tags, numbers written out, voice settings), in the same format as `tortuga-estanque-v2`.
 - `out/buffett-3d.mp4`: the render (clock bed + sound effects, no voice yet).
 
 ## Finish it
-1. Record `narration.txt` (for example with ElevenLabs) and save it as `voice.mp3` in this folder.
+1. Record the text in `GUION_ELEVENLABS.md` with ElevenLabs and save it as `voice.mp3` in this folder.
 2. From `../Mauricio-New-Plantels`, run `tools/align.py` to get the word times, then put the real `[start, end]` of each line of `LINES` into `REAL` in `video.js`. Every cut and caption moves with it (cuts sit 0.08 s before a line's first word).
 3. Uncomment `voice` and `env` in `video.js`, then run:
 ```bash
