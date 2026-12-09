@@ -4,6 +4,7 @@ and (optionally) a music track ducked under the voice.
   python3 tools/mix.py --events out/NAME_events.json --total 44.0 --out out/NAME_mix.wav
         [--voice voice.mp3] [--music song.mp3 --music-start 12 --music-vol 0.22 --out-music out/NAME_mix_music.wav]
         [--bed clock --bed-vol 0.3]   (synthesized bed under everything, so the video is never silent)
+        [--bed-with-music]            (keep the bed in the music mix too; by default the song replaces it there)
 
 Writes the clean mix (voice + SFX, for adding a song inside TikTok / Shorts / Reels) and, when
 --music is given, a second mix with the song under the voice (for previews, or songs you have
@@ -166,6 +167,7 @@ def main():
     ap.add_argument('--sfx-vol', type=float, default=0.5)
     ap.add_argument('--music'); ap.add_argument('--music-start', type=float, default=0.0)
     ap.add_argument('--music-vol', type=float, default=0.22); ap.add_argument('--out-music')
+    ap.add_argument('--bed-with-music', action='store_true')
     ap.add_argument('--bed', choices=sorted(BEDS)); ap.add_argument('--bed-vol', type=float, default=0.3)
     a = ap.parse_args()
     N = int(a.total * SR)
@@ -182,6 +184,7 @@ def main():
     # SFX sit a little lower when someone is talking
     duck_v = np.clip(follower(voice) / 0.05, 0, 1) if a.voice else np.zeros(N)
     clean = voice + sfx * a.sfx_vol * (1 - 0.35 * duck_v)
+    base = clean                                   # voice + SFX
     if a.bed:  # a synthesized bed under everything, ducked under the voice (part of the clean mix: it needs no rights)
         duck_b = (1 - 0.5 * np.clip(follower(voice, 0.03, 0.4) / 0.04, 0, 1)) if a.voice else 1.0
         clean = clean + BEDS[a.bed](a.total) * a.bed_vol * duck_b
@@ -191,7 +194,7 @@ def main():
         mus = norm(mus) * 0.9
         fade = np.minimum(1, np.arange(N) / (0.4 * SR)) * np.minimum(1, (N - np.arange(N)) / (1.2 * SR))
         duck = 1 - 0.55 * np.clip(follower(voice, 0.03, 0.4) / 0.04, 0, 1) if a.voice else np.ones(N)
-        full = clean + mus * a.music_vol * fade * duck
+        full = (clean if a.bed_with_music else base) + mus * a.music_vol * fade * duck
         write(a.out_music or a.out.replace('.wav', '_music.wav'), full * 0.9 / max(1.0, np.max(np.abs(full))))
 
 
