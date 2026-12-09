@@ -1,7 +1,16 @@
 diff --git a/caracoles/chars.js b/caracoles/chars.js
-index 84a7e0f..80cbaa9 100644
+index 84a7e0f..a24465d 100644
 --- a/caracoles/chars.js
 +++ b/caracoles/chars.js
+@@ -66,7 +66,7 @@ P.snail = function(c, x, y, s, t, o = {}){
+   c.beginPath(); c.ellipse(0, 0, R0, R0*.96, 0, 0, TAU); c.lineWidth = 9; c.strokeStyle = OL; c.stroke();
+   if (!dark){ c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 11; c.beginPath(); c.arc(0, 0, R0*.82, -2.6, -1.9); c.stroke(); c.lineWidth = 6; c.beginPath(); c.arc(0, 0, R0*.82, -1.75, -1.55); c.stroke(); }
+   // the pink heart (her snail's mark)
+-  if (o.heart !== false && !dark){ c.save(); c.translate(-58, 46); c.rotate(.2); const hs = 28*(o.heartS || 1); c.fillStyle = '#FF6B9A'; c.strokeStyle = OL; c.lineWidth = 6; MAU.heart(c, 0, 0, hs); c.fill(); c.stroke();
++  if (o.heart !== false && !dark){ c.save(); c.translate(-58, 46); c.rotate(.2); const hs = 28*(o.heartS || 1); c.fillStyle = o.heartCol || '#FF6B9A'; c.strokeStyle = OL; c.lineWidth = 6; MAU.heart(c, 0, 0, hs); c.fill(); c.stroke();
+     c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(-hs*.4, -hs*.25, hs*.22, hs*.12, -.6, 0, TAU); c.fill(); c.restore(); }
+   c.restore();
+   // ---- bib
 @@ -83,15 +83,15 @@ P.snail = function(c, x, y, s, t, o = {}){
    };
    const eF = stalk(206, -140, .08, true), eN = stalk(236, -136, .42, false);

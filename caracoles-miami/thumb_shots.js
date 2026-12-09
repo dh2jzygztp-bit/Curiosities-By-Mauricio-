@@ -31,20 +31,16 @@ const mouth = (c, x, y, sc) => { // fierce open jaws cut into the FRONT of the s
 const XXof = (X, t) => Object.assign({}, X, {t, talk:() => 0, blink:() => 0});
 
 S.T('sn_thumbA', (c, lt, s, X) => {
-  const t = 1.7;
-  // plain radial green (one notch less saturated so the brown snail pops) — nothing else in the background
-  const g = c.createRadialGradient(540, 1050, 30, 540, 1050, 1400);
+  const t = 1.7, SX = 450, SY = 1600, SS = 1.78, ROT = -.46;   // rearing up towards the viewer: fills the middle of the frame
+  const g = c.createRadialGradient(540, 1250, 30, 540, 1250, 1300);
   g.addColorStop(0, '#DDEB8A'); g.addColorStop(.3, '#7DBE5A'); g.addColorStop(.62, '#1F5C3A'); g.addColorStop(1, '#06140C');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
-  // the snail: the star. Bigger eyes (eyeS), huge fierce teeth
-  P.snail(c, 470, 1340, 1.5, t, {expr:'evil', eyeS:1.4, crawl:0, noShadow:true});
-  mouth(c, 470, 1340, 1.5);
-  // the ONE other focus: the jar (the twist) + a fat red arrow up to the giant
-  P.jar(c, 830, 1860, 1.25, t, {snail:true, lid:true});
-  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-  const arrow = (lw, col) => { c.lineWidth = lw; c.strokeStyle = col; c.beginPath(); c.moveTo(695, 1770); c.bezierCurveTo(590, 1730, 560, 1610, 630, 1530); c.stroke(); };
-  arrow(52, OL); arrow(32, '#FF1E1E');
-  c.save(); c.translate(642, 1515); c.rotate(-.75); poly(c, [[-48, 20], [48, 20], [0, -50]], '#FF1E1E', 10); c.restore(); c.restore();
+  // alarm-red halo right behind the monster (the stakes), tight so it never turns muddy
+  const h = c.createRadialGradient(560, 1230, 20, 560, 1230, 470);
+  h.addColorStop(0, 'rgba(255,24,24,.92)'); h.addColorStop(.5, 'rgba(255,24,24,.45)'); h.addColorStop(1, 'rgba(255,24,24,0)');
+  c.fillStyle = h; c.fillRect(0, 600, W, 1300);
+  P.snail(c, SX, SY, SS, t, {expr:'evil', eyeS:1.4, heartCol:'#FF1E1E', heartS:1.35, crawl:0, noShadow:true, rot:ROT});
+  c.save(); c.translate(SX, SY); c.rotate(ROT); mouth(c, 0, 0, SS); c.restore();
   words(c, [['18,000', 250, 290], ['SNAILS', 520, 290]], '#FFE14D');
 });
 
