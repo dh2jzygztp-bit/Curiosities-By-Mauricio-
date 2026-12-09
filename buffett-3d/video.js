@@ -6,8 +6,9 @@
 //  - sound never stops: synthesized clock bed (tick/tock + bass) under everything, a whoosh/tick on every cut, a "flip" on every date, "cash" on money
 //  - stage title always fits the frame (screen.fit), bills fall at the sides, never over the letters · audio normalised to -14 LUFS
 //  - last shot ends on frame 0's camera and pose → the Short loops
-// TIMES: LINES holds an ESTIMATED length for each narration line (fast ElevenLabs pace, 0.22 s gaps). When voice.mp3 exists, put the real
-//        [start, end] of each line in REAL (from tools/align.py) and every cut moves with it (cuts sit 0.08 s before a line's first word).
+// TIMES: REAL holds the real [start, end] of each line in voice.mp3 (ElevenLabs take, pauses cut to 0.22 s, 0.45 s after "Nope."), and every
+//        cut moves with it (cuts sit 0.08 s before a line's first word). LINES' lengths are only the estimate used before the voice existed.
+// Voice: GUION_ELEVENLABS.md → voice_raw.mp3 → align.py (units.txt, --force 18:42.15,19:44.2) → tighten.py → voice.mp3 + align.json → caps.py → WORDCAPS.
 // Facts (re-check before publishing): born 30 Aug 1930, Omaha · first stock at 11 (3 shares of Cities Service preferred, $38) · paper routes as a teen ·
 //   control of Berkshire Hathaway in 1965 · ~99% of his wealth came after 50 · same Omaha house since 1958 · McDonald's breakfast ≤ $3.17 ·
 //   Giving Pledge · Greg Abel CEO from 1 Jan 2026 · Berkshire announced his death on 1 Dec 2026, at 96 · ~$158B (Bloomberg).
@@ -37,7 +38,61 @@ const LINES = [
   ['Rich is a number.', 1.2],
   ['What will you be remembered for?', 1.6],
 ];
-const REAL = null;   // later: [[s, e], ...] per line from the recorded voice
+const REAL = [[0.06, 3.65], [3.87, 5.51], [5.73, 6.87], [7.09, 8.93], [9.15, 11.25], [11.47, 14.27], [14.49, 18.96], [19.18, 20.91], [21.14, 22.73], [22.95, 25.27], [25.49, 26.09], [26.31, 26.70], [27.15, 29.10], [29.32, 31.30], [31.52, 34.26], [34.48, 37.86], [38.08, 41.10], [41.19, 42.92], [43.14, 46.13], [46.35, 47.44], [47.66, 49.13]];   // real [start, end] of each line in voice.mp3 (tools/align.py + tools/tighten.py → align.json)
+// captions: 1-3 words each, at the REAL word times (python3 tools/caps.py ../buffett-3d/align.json --big 12)
+const WORDCAPS = [
+    [0.06, 1.59, '99% of your'],
+    [1.59, 2.76, 'wealth comes after'],
+    [2.76, 3.65, 'you turn 50.'],
+    [3.87, 5.00, 'You are Warren'],
+    [5.00, 5.51, 'Buffett.'],
+    [5.73, 6.87, 'It\'s 1930.'],
+    [7.09, 7.81, 'You\'re born in'],
+    [7.81, 8.35, 'Omaha,'],
+    [8.35, 8.93, 'Nebraska.'],
+    [9.15, 9.98, 'At eleven,'],
+    [9.98, 10.71, 'you buy your'],
+    [10.71, 11.25, 'first stock.'],
+    [11.47, 12.83, 'You deliver newspapers'],
+    [12.83, 13.91, 'and save every'],
+    [13.91, 14.27, 'dollar.'],
+    [14.49, 16.10, 'In 1965 you'],
+    [16.10, 16.85, 'buy a dying'],
+    [16.85, 17.97, 'textile mill:'],
+    [17.97, 18.96, 'Berkshire Hathaway.'],
+    [19.18, 20.24, 'And it makes'],
+    [20.24, 20.91, 'you billions.'],
+    [21.14, 22.16, 'Your secret?'],
+    [22.16, 22.73, 'Patience.'],
+    [22.95, 24.08, 'Buy great companies'],
+    [24.08, 25.27, 'and hold forever.'],
+    [25.49, 26.09, 'A mansion?'],
+    [26.31, 26.70, '!Nope.'],
+    [27.15, 27.88, 'The same house'],
+    [27.88, 29.10, 'since 1958.'],
+    [29.32, 29.79, 'Breakfast?'],
+    [29.79, 30.88, 'A three-dollar'],
+    [30.88, 31.30, 'McDonald\'s.'],
+    [31.52, 32.29, 'And you promise'],
+    [32.29, 33.10, 'to give away'],
+    [33.10, 34.26, 'almost everything.'],
+    [34.48, 35.16, 'At the end'],
+    [35.16, 36.28, 'of 2025,'],
+    [36.28, 37.09, 'you hand Berkshire'],
+    [37.09, 37.86, 'to Greg Abel.'],
+    [38.08, 39.41, 'In December 2026,'],
+    [39.41, 40.37, 'you pass away'],
+    [40.37, 41.10, 'at 96.'],
+    [41.19, 42.27, 'The Oracle of'],
+    [42.27, 42.92, 'Omaha.'],
+    [43.14, 45.57, 'Worth 158 billion'],
+    [45.57, 46.13, 'dollars.'],
+    [46.35, 47.05, 'Rich is a'],
+    [47.05, 47.44, 'number.'],
+    [47.66, 48.24, 'What will you'],
+    [48.24, 48.94, 'be remembered'],
+    [48.94, 49.13, 'for?'],
+];
 const L = REAL ? LINES.map(([tx], i) => ({tx, s:REAL[i][0], e:REAL[i][1]}))
                : (() => { let t = .1; return LINES.map(([tx, d, gap = .22]) => { const o = {tx, s:+t.toFixed(3), e:+(t + d).toFixed(3)}; t += d + gap; return o; }); })();
 const END = +(L[L.length - 1].e + .6).toFixed(3);
@@ -166,9 +221,9 @@ VIDEO({
   total: END,
   noFade: true,
   bed: 'clock', bedVol: .3,
-  // voice: 'voice.mp3', env: 'voice_env.js',
+  voice: 'voice.mp3', env: 'voice_env.js',
   captionStyle: {mode:'ricks', y:1520, size:88, red:['99', 'buffett', '1930', 'omaha', 'eleven', 'stock', 'dollar', '1965', 'hathaway', 'billions', 'patience', 'forever',
                                                  'mansion', '1958', 'threedollar', 'everything', 'abel', '2026', '96', 'oracle', '158', 'remembered']},
-  captions: L.map(l => [l.s, l.e, l.tx]),
+  captions: WORDCAPS,
   shots: SH.map(([t0, fn], i) => { const dur = +((i + 1 < SH.length ? SH[i + 1][0] : END) - t0).toFixed(3); return {tpl:'life', in:'cut', dur, ...fn(dur)}; }),
 });

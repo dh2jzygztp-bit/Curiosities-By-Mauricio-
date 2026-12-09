@@ -3,7 +3,7 @@
 A ~46 s Short in the 3D "Rick" style (flat 2D billboards inside real Three.js worlds, camera always moving, 1–3-word captions), same look as `tortuga-estanque-v2`.
 **Only Buffett is on screen**, at 6, 8, 11, 14, 35, 45 → 62, 55, 66, 70, 80, 88, 90, 95 and 96 (`../Mauricio-New-Plantels/buffett.js`), in worlds made for him (`life` template, `../Mauricio-New-Plantels/life.js`).
 
-**Status: rendered with the synthesized clock bed and sound effects (−14 LUFS). The voiceover is still to record.** Times are estimated for a fast narration (0.22 s between lines).
+**Status: final render with the ElevenLabs voice (Adam – Radio Announcer, second take), the clock bed and the sound effects, at −14 LUFS.** Cuts and captions follow the real word times.
 
 ## What changed in v2 (from the review of v1)
 | problem in v1 | fix in v2 |
@@ -36,17 +36,31 @@ A ~46 s Short in the 3D "Rick" style (flat 2D billboards inside real Three.js wo
 - `video.js`: the video.
 - `narration.txt`: the lines to record.
 - `GUION_ELEVENLABS.md`: the text to paste into ElevenLabs (audio tags, numbers written out, voice settings), in the same format as `tortuga-estanque-v2`.
-- `out/buffett-3d.mp4`: the render (clock bed + sound effects, no voice yet).
+- `voice_raw.mp3`: the ElevenLabs take as it came. `voice.mp3`: the same take with every pause cut to 0.22 s (0.45 s after "Nope."), 49.3 s.
+- `units.txt`, `align.json`: the script and the real time of every line and word; `voice_env.js`: the voice loudness per frame (his mouth).
+- `out/buffett-3d.mp4`: the final video (voice + clock bed + sound effects).
 
-## Finish it
-1. Record the text in `GUION_ELEVENLABS.md` with ElevenLabs and save it as `voice.mp3` in this folder.
-2. From `../Mauricio-New-Plantels`, run `tools/align.py` to get the word times, then put the real `[start, end]` of each line of `LINES` into `REAL` in `video.js`. Every cut and caption moves with it (cuts sit 0.08 s before a line's first word).
-3. Uncomment `voice` and `env` in `video.js`, then run:
+## Change the voice
+To use another take, save it as `voice_raw.mp3` and run, from `../Mauricio-New-Plantels`:
 ```bash
-cd ../Mauricio-New-Plantels && node tools/review.js ../buffett-3d/video.js out/rev && node tools/qa.js ../buffett-3d/video.js 0.2
+python3 tools/align.py ../buffett-3d/voice_raw.mp3 ../buffett-3d/units.txt /tmp/align_raw.json
+```
+Check the printed table: a line far too fast or too slow for its words means a wrong boundary; add `--force U:T` (line U starts near T s) and run it again. In this take, "ninety-six." ends without a real pause, so the command used `--force 18:42.15,19:44.2`. Then:
+```bash
+python3 tools/tighten.py ../buffett-3d/voice_raw.mp3 /tmp/align_raw.json ../buffett-3d/voice.mp3 ../buffett-3d/align.json --max .22 --after 12:.45
 ```
 ```bash
-cd ../Mauricio-New-Plantels && node tools/build.js ../buffett-3d/video.js --workers 4
+python3 tools/caps.py ../buffett-3d/align.json --big 12
+```
+```bash
+python3 tools/voice.py ../buffett-3d/voice.mp3 ../buffett-3d/voice_env.js
+```
+Paste the printed captions into `WORDCAPS` and each line's `[start, end]` from `align.json` into `REAL` in `video.js`, then check and build:
+```bash
+node tools/qa.js ../buffett-3d/video.js 0.2
+```
+```bash
+node tools/build.js ../buffett-3d/video.js --workers 4
 ```
 
 Facts: Berkshire Hathaway announced his death on 1 Dec 2026, at 96 (the narration says "December 2026", without the day). The other numbers are the same as in `../buffett/README.md`. Check them again before publishing.

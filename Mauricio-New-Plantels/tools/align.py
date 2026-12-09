@@ -1,9 +1,13 @@
 """Align a known script to a TTS voiceover WITHOUT a speech recogniser (no model download needed).
 
-  python3 tools/align.py voice.mp3 units.txt out.json [--tempo 1.15 --save sped.mp3]
+  python3 tools/align.py voice.mp3 units.txt out.json [--tempo 1.15 --save sped.mp3] [--force 18:42.2,19:44.2]
 
 units.txt  = one script unit (sentence / caption phrase) per line, in order.
+             {SHOWN|SPOKEN} = a word shown one way and said another, e.g. {1930.|nineteen thirty.} or {99%|Ninety-nine percent}:
+             syllables come from SPOKEN, the output word (and so the caption) is SHOWN.
 --tempo X  = first time-compress the voice by X (ffmpeg atempo) and align on the result (use --save to keep it).
+--force U:T = unit U (1-based) starts at the pause nearest T seconds. Use it when the printed table is wrong somewhere
+             (a unit far too fast or too slow for its syllables): find the real start by ear or from the pitch, then re-run.
 
 How: the voice envelope gives the silences (gaps). Dynamic programming picks, for every unit, the gap where it ends so that the
 SPEECH time between two chosen gaps best matches the unit's syllable count x a global seconds-per-syllable rate (re-estimated
@@ -22,6 +26,7 @@ def opt(name, default=None):
         i = args.index(name); v = args[i + 1]; del args[i:i + 2]; return v
     return default
 tempo = float(opt('--tempo', 1.0)); save = opt('--save')
+force = {int(k) - 1: float(v) for k, v in (p.split(':') for p in opt('--force', '').split(',') if p)}
 src, units_file, out = args[:3]
 if tempo != 1.0:
     dst = save or '/tmp/_aligned_tmp.mp3'
@@ -58,12 +63,17 @@ def syl(w):
     if w.endswith('ed') and not w.endswith(('ted', 'ded')) and k > 1: k -= 1
     return max(1, k)
 units = [l.strip() for l in open(units_file, encoding='utf-8') if l.strip()]
-words = [u.split() for u in units]
-ns = np.array([sum(syl(w) for w in ws) for ws in words], dtype=float)
+def tokens(u):                                     # -> [(shown, spoken)]; {SHOWN|SPOKEN} groups stay one caption word
+    return [tuple(t[1:-1].split('|', 1)) if t.startswith('{') else (t, t) for t in re.findall(r'\{[^}]*\}|\S+', u)]
+words = [tokens(u) for u in units]
+units = [' '.join(sh for sh, _ in ws) for ws in words]
+def tsyl(tok): return sum(syl(w) for w in tok[1].split())
+ns = np.array([sum(tsyl(t) for t in ws) for ws in words], dtype=float)
 U = len(units)
 # boundaries: B[0] = start of speech, B[1..M] = gap k (cut at its middle), B[M+1] = end of speech
 pos = [first] + [(g[0] + g[1]) // 2 for g in gaps] + [last]
 glen = [0] + [(g[1] - g[0]) / 100.0 for g in gaps] + [0]
+fstart = {u: 1 + int(np.argmin([abs(p / 100.0 - t) for p in pos[1:M + 1]])) for u, t in force.items() if 0 < u < len(units) and M}
 r = speech_between(first, last) / ns.sum()
 for it in range(4):
     INF = 1e18
@@ -76,6 +86,8 @@ for it in range(4):
             best, arg = INF, 0
             for a in range(0, b):
                 if dp[u - 1][a] >= INF: continue
+                if (u - 1) in fstart and a != fstart[u - 1]: continue
+                if u in fstart and b != fstart[u]: continue
                 s = speech_between(pos[a], pos[b])
                 c = dp[u - 1][a] + ((s - pred) / (pred + .25)) ** 2 - .6 * min(glen[b], .5) * (u < U)
                 if c < best: best, arg = c, a
@@ -94,12 +106,12 @@ for u in range(U):
     s0, s1 = (a + idx[0]) / 100.0, (a + idx[-1] + 1) / 100.0
     # words spread by syllables over the unit's SPEECH time
     st, en = int(round(s0 * 100)), int(round(s1 * 100)); sp_total = speech_between(st, en)
-    wl = np.array([syl(w) + .35 for w in words[u]]); wl = wl / wl.sum()
+    wl = np.array([tsyl(w) + .35 for w in words[u]]); wl = wl / wl.sum()
     edges = np.concatenate([[0], np.cumsum(wl)]) * sp_total
     def at(sec_speech):                            # speech-time offset -> absolute time
         target = cum[st] + sec_speech * 100.0
         f = int(np.searchsorted(cum, target, side='left')); return min(max(f, st), en) / 100.0
-    ws = [{'w': words[u][k], 'start': round(at(edges[k]), 3), 'end': round(at(edges[k + 1]), 3)} for k in range(len(words[u]))]
+    ws = [{'w': words[u][k][0], 'start': round(at(edges[k]), 3), 'end': round(at(edges[k + 1]), 3)} for k in range(len(words[u]))]
     res.append({'text': units[u], 'start': round(s0, 3), 'end': round(s1, 3), 'words': ws})
 json.dump({'total': round(n / 100.0, 3), 'rate': round(r, 4), 'units': res, 'gaps': [[a / 100.0, b / 100.0] for a, b in gaps]}, open(out, 'w'), indent=1)
 print(f'{src}: {n/100:.2f} s, {M} gaps, {r*1000:.0f} ms/syllable')

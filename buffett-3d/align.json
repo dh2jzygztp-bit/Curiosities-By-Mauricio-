@@ -1,0 +1,854 @@
+{
+ "total": 49.319,
+ "rate": 0.2004,
+ "units": [
+  {
+   "text": "99% of your wealth comes after you turn 50.",
+   "start": 0.06,
+   "end": 3.65,
+   "words": [
+    {
+     "w": "99%",
+     "start": 0.06,
+     "end": 1.14
+    },
+    {
+     "w": "of",
+     "start": 1.14,
+     "end": 1.37
+    },
+    {
+     "w": "your",
+     "start": 1.37,
+     "end": 1.59
+    },
+    {
+     "w": "wealth",
+     "start": 1.59,
+     "end": 1.81
+    },
+    {
+     "w": "comes",
+     "start": 1.81,
+     "end": 2.34
+    },
+    {
+     "w": "after",
+     "start": 2.34,
+     "end": 2.76
+    },
+    {
+     "w": "you",
+     "start": 2.76,
+     "end": 2.99
+    },
+    {
+     "w": "turn",
+     "start": 2.99,
+     "end": 3.22
+    },
+    {
+     "w": "50.",
+     "start": 3.22,
+     "end": 3.65
+    }
+   ]
+  },
+  {
+   "text": "You are Warren Buffett.",
+   "start": 3.87,
+   "end": 5.51,
+   "words": [
+    {
+     "w": "You",
+     "start": 3.87,
+     "end": 4.18
+    },
+    {
+     "w": "are",
+     "start": 4.18,
+     "end": 4.49
+    },
+    {
+     "w": "Warren",
+     "start": 4.49,
+     "end": 5.0
+    },
+    {
+     "w": "Buffett.",
+     "start": 5.0,
+     "end": 5.51
+    }
+   ]
+  },
+  {
+   "text": "It's 1930.",
+   "start": 5.73,
+   "end": 6.87,
+   "words": [
+    {
+     "w": "It's",
+     "start": 5.73,
+     "end": 5.98
+    },
+    {
+     "w": "1930.",
+     "start": 5.98,
+     "end": 6.87
+    }
+   ]
+  },
+  {
+   "text": "You're born in Omaha, Nebraska.",
+   "start": 7.09,
+   "end": 8.93,
+   "words": [
+    {
+     "w": "You're",
+     "start": 7.09,
+     "end": 7.31
+    },
+    {
+     "w": "born",
+     "start": 7.31,
+     "end": 7.53
+    },
+    {
+     "w": "in",
+     "start": 7.53,
+     "end": 7.81
+    },
+    {
+     "w": "Omaha,",
+     "start": 7.81,
+     "end": 8.35
+    },
+    {
+     "w": "Nebraska.",
+     "start": 8.35,
+     "end": 8.93
+    }
+   ]
+  },
+  {
+   "text": "At eleven, you buy your first stock.",
+   "start": 9.15,
+   "end": 11.25,
+   "words": [
+    {
+     "w": "At",
+     "start": 9.15,
+     "end": 9.38
+    },
+    {
+     "w": "eleven,",
+     "start": 9.38,
+     "end": 9.98
+    },
+    {
+     "w": "you",
+     "start": 9.98,
+     "end": 10.2
+    },
+    {
+     "w": "buy",
+     "start": 10.2,
+     "end": 10.49
+    },
+    {
+     "w": "your",
+     "start": 10.49,
+     "end": 10.71
+    },
+    {
+     "w": "first",
+     "start": 10.71,
+     "end": 10.98
+    },
+    {
+     "w": "stock.",
+     "start": 10.98,
+     "end": 11.25
+    }
+   ]
+  },
+  {
+   "text": "You deliver newspapers and save every dollar.",
+   "start": 11.47,
+   "end": 14.27,
+   "words": [
+    {
+     "w": "You",
+     "start": 11.47,
+     "end": 11.69
+    },
+    {
+     "w": "deliver",
+     "start": 11.69,
+     "end": 12.21
+    },
+    {
+     "w": "newspapers",
+     "start": 12.21,
+     "end": 12.83
+    },
+    {
+     "w": "and",
+     "start": 12.83,
+     "end": 13.04
+    },
+    {
+     "w": "save",
+     "start": 13.04,
+     "end": 13.25
+    },
+    {
+     "w": "every",
+     "start": 13.25,
+     "end": 13.91
+    },
+    {
+     "w": "dollar.",
+     "start": 13.91,
+     "end": 14.27
+    }
+   ]
+  },
+  {
+   "text": "In 1965 you buy a dying textile mill: Berkshire Hathaway.",
+   "start": 14.49,
+   "end": 18.96,
+   "words": [
+    {
+     "w": "In",
+     "start": 14.49,
+     "end": 14.73
+    },
+    {
+     "w": "1965",
+     "start": 14.73,
+     "end": 15.87
+    },
+    {
+     "w": "you",
+     "start": 15.87,
+     "end": 16.1
+    },
+    {
+     "w": "buy",
+     "start": 16.1,
+     "end": 16.34
+    },
+    {
+     "w": "a",
+     "start": 16.34,
+     "end": 16.6
+    },
+    {
+     "w": "dying",
+     "start": 16.6,
+     "end": 16.85
+    },
+    {
+     "w": "textile",
+     "start": 16.85,
+     "end": 17.45
+    },
+    {
+     "w": "mill:",
+     "start": 17.45,
+     "end": 17.97
+    },
+    {
+     "w": "Berkshire",
+     "start": 17.97,
+     "end": 18.38
+    },
+    {
+     "w": "Hathaway.",
+     "start": 18.38,
+     "end": 18.96
+    }
+   ]
+  },
+  {
+   "text": "And it makes you billions.",
+   "start": 19.18,
+   "end": 20.91,
+   "words": [
+    {
+     "w": "And",
+     "start": 19.18,
+     "end": 19.48
+    },
+    {
+     "w": "it",
+     "start": 19.48,
+     "end": 19.73
+    },
+    {
+     "w": "makes",
+     "start": 19.73,
+     "end": 20.24
+    },
+    {
+     "w": "you",
+     "start": 20.24,
+     "end": 20.49
+    },
+    {
+     "w": "billions.",
+     "start": 20.49,
+     "end": 20.91
+    }
+   ]
+  },
+  {
+   "text": "Your secret? Patience.",
+   "start": 21.14,
+   "end": 22.73,
+   "words": [
+    {
+     "w": "Your",
+     "start": 21.14,
+     "end": 21.42
+    },
+    {
+     "w": "secret?",
+     "start": 21.42,
+     "end": 22.16
+    },
+    {
+     "w": "Patience.",
+     "start": 22.16,
+     "end": 22.73
+    }
+   ]
+  },
+  {
+   "text": "Buy great companies and hold forever.",
+   "start": 22.95,
+   "end": 25.27,
+   "words": [
+    {
+     "w": "Buy",
+     "start": 22.95,
+     "end": 23.21
+    },
+    {
+     "w": "great",
+     "start": 23.21,
+     "end": 23.45
+    },
+    {
+     "w": "companies",
+     "start": 23.45,
+     "end": 24.08
+    },
+    {
+     "w": "and",
+     "start": 24.08,
+     "end": 24.41
+    },
+    {
+     "w": "hold",
+     "start": 24.41,
+     "end": 24.65
+    },
+    {
+     "w": "forever.",
+     "start": 24.65,
+     "end": 25.27
+    }
+   ]
+  },
+  {
+   "text": "A mansion?",
+   "start": 25.49,
+   "end": 26.09,
+   "words": [
+    {
+     "w": "A",
+     "start": 25.49,
+     "end": 25.71
+    },
+    {
+     "w": "mansion?",
+     "start": 25.71,
+     "end": 26.09
+    }
+   ]
+  },
+  {
+   "text": "Nope.",
+   "start": 26.31,
+   "end": 26.7,
+   "words": [
+    {
+     "w": "Nope.",
+     "start": 26.31,
+     "end": 26.7
+    }
+   ]
+  },
+  {
+   "text": "The same house since 1958.",
+   "start": 27.15,
+   "end": 29.1,
+   "words": [
+    {
+     "w": "The",
+     "start": 27.15,
+     "end": 27.4
+    },
+    {
+     "w": "same",
+     "start": 27.4,
+     "end": 27.64
+    },
+    {
+     "w": "house",
+     "start": 27.64,
+     "end": 27.88
+    },
+    {
+     "w": "since",
+     "start": 27.88,
+     "end": 28.11
+    },
+    {
+     "w": "1958.",
+     "start": 28.11,
+     "end": 29.1
+    }
+   ]
+  },
+  {
+   "text": "Breakfast? A three-dollar McDonald's.",
+   "start": 29.32,
+   "end": 31.3,
+   "words": [
+    {
+     "w": "Breakfast?",
+     "start": 29.32,
+     "end": 29.79
+    },
+    {
+     "w": "A",
+     "start": 29.79,
+     "end": 30.23
+    },
+    {
+     "w": "three-dollar",
+     "start": 30.23,
+     "end": 30.88
+    },
+    {
+     "w": "McDonald's.",
+     "start": 30.88,
+     "end": 31.3
+    }
+   ]
+  },
+  {
+   "text": "And you promise to give away almost everything.",
+   "start": 31.52,
+   "end": 34.26,
+   "words": [
+    {
+     "w": "And",
+     "start": 31.52,
+     "end": 31.72
+    },
+    {
+     "w": "you",
+     "start": 31.72,
+     "end": 31.91
+    },
+    {
+     "w": "promise",
+     "start": 31.91,
+     "end": 32.29
+    },
+    {
+     "w": "to",
+     "start": 32.29,
+     "end": 32.5
+    },
+    {
+     "w": "give",
+     "start": 32.5,
+     "end": 32.7
+    },
+    {
+     "w": "away",
+     "start": 32.7,
+     "end": 33.1
+    },
+    {
+     "w": "almost",
+     "start": 33.1,
+     "end": 33.44
+    },
+    {
+     "w": "everything.",
+     "start": 33.44,
+     "end": 34.26
+    }
+   ]
+  },
+  {
+   "text": "At the end of 2025, you hand Berkshire to Greg Abel.",
+   "start": 34.48,
+   "end": 37.86,
+   "words": [
+    {
+     "w": "At",
+     "start": 34.48,
+     "end": 34.71
+    },
+    {
+     "w": "the",
+     "start": 34.71,
+     "end": 34.91
+    },
+    {
+     "w": "end",
+     "start": 34.91,
+     "end": 35.16
+    },
+    {
+     "w": "of",
+     "start": 35.16,
+     "end": 35.36
+    },
+    {
+     "w": "2025,",
+     "start": 35.36,
+     "end": 36.28
+    },
+    {
+     "w": "you",
+     "start": 36.28,
+     "end": 36.48
+    },
+    {
+     "w": "hand",
+     "start": 36.48,
+     "end": 36.71
+    },
+    {
+     "w": "Berkshire",
+     "start": 36.71,
+     "end": 37.09
+    },
+    {
+     "w": "to",
+     "start": 37.09,
+     "end": 37.31
+    },
+    {
+     "w": "Greg",
+     "start": 37.31,
+     "end": 37.51
+    },
+    {
+     "w": "Abel.",
+     "start": 37.51,
+     "end": 37.86
+    }
+   ]
+  },
+  {
+   "text": "In December 2026, you pass away at 96.",
+   "start": 38.08,
+   "end": 41.1,
+   "words": [
+    {
+     "w": "In",
+     "start": 38.08,
+     "end": 38.27
+    },
+    {
+     "w": "December",
+     "start": 38.27,
+     "end": 38.72
+    },
+    {
+     "w": "2026,",
+     "start": 38.72,
+     "end": 39.41
+    },
+    {
+     "w": "you",
+     "start": 39.41,
+     "end": 39.63
+    },
+    {
+     "w": "pass",
+     "start": 39.63,
+     "end": 40.02
+    },
+    {
+     "w": "away",
+     "start": 40.02,
+     "end": 40.37
+    },
+    {
+     "w": "at",
+     "start": 40.37,
+     "end": 40.54
+    },
+    {
+     "w": "96.",
+     "start": 40.54,
+     "end": 41.1
+    }
+   ]
+  },
+  {
+   "text": "The Oracle of Omaha.",
+   "start": 41.19,
+   "end": 42.92,
+   "words": [
+    {
+     "w": "The",
+     "start": 41.19,
+     "end": 41.42
+    },
+    {
+     "w": "Oracle",
+     "start": 41.42,
+     "end": 42.03
+    },
+    {
+     "w": "of",
+     "start": 42.03,
+     "end": 42.27
+    },
+    {
+     "w": "Omaha.",
+     "start": 42.27,
+     "end": 42.92
+    }
+   ]
+  },
+  {
+   "text": "Worth 158 billion dollars.",
+   "start": 43.14,
+   "end": 46.13,
+   "words": [
+    {
+     "w": "Worth",
+     "start": 43.14,
+     "end": 43.47
+    },
+    {
+     "w": "158",
+     "start": 43.47,
+     "end": 44.78
+    },
+    {
+     "w": "billion",
+     "start": 44.78,
+     "end": 45.57
+    },
+    {
+     "w": "dollars.",
+     "start": 45.57,
+     "end": 46.13
+    }
+   ]
+  },
+  {
+   "text": "Rich is a number.",
+   "start": 46.35,
+   "end": 47.44,
+   "words": [
+    {
+     "w": "Rich",
+     "start": 46.35,
+     "end": 46.61
+    },
+    {
+     "w": "is",
+     "start": 46.61,
+     "end": 46.84
+    },
+    {
+     "w": "a",
+     "start": 46.84,
+     "end": 47.05
+    },
+    {
+     "w": "number.",
+     "start": 47.05,
+     "end": 47.44
+    }
+   ]
+  },
+  {
+   "text": "What will you be remembered for?",
+   "start": 47.66,
+   "end": 49.13,
+   "words": [
+    {
+     "w": "What",
+     "start": 47.66,
+     "end": 47.86
+    },
+    {
+     "w": "will",
+     "start": 47.86,
+     "end": 48.05
+    },
+    {
+     "w": "you",
+     "start": 48.05,
+     "end": 48.24
+    },
+    {
+     "w": "be",
+     "start": 48.24,
+     "end": 48.43
+    },
+    {
+     "w": "remembered",
+     "start": 48.43,
+     "end": 48.94
+    },
+    {
+     "w": "for?",
+     "start": 48.94,
+     "end": 49.13
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  [
+   3.65,
+   3.87
+  ],
+  [
+   5.51,
+   5.73
+  ],
+  [
+   6.87,
+   7.09
+  ],
+  [
+   8.93,
+   9.15
+  ],
+  [
+   11.25,
+   11.47
+  ],
+  [
+   13.28,
+   13.41
+  ],
+  [
+   14.27,
+   14.49
+  ],
+  [
+   17.63,
+   17.85
+  ],
+  [
+   18.96,
+   19.18
+  ],
+  [
+   20.13,
+   20.22
+  ],
+  [
+   20.91,
+   21.14
+  ],
+  [
+   21.76,
+   21.98
+  ],
+  [
+   22.4,
+   22.5
+  ],
+  [
+   22.73,
+   22.95
+  ],
+  [
+   25.27,
+   25.49
+  ],
+  [
+   26.09,
+   26.31
+  ],
+  [
+   26.7,
+   27.15
+  ],
+  [
+   29.1,
+   29.32
+  ],
+  [
+   29.86,
+   30.04
+  ],
+  [
+   31.3,
+   31.52
+  ],
+  [
+   33.51,
+   33.65
+  ],
+  [
+   34.26,
+   34.48
+  ],
+  [
+   36.01,
+   36.12
+  ],
+  [
+   37.86,
+   38.08
+  ],
+  [
+   39.72,
+   39.94
+  ],
+  [
+   41.1,
+   41.19
+  ],
+  [
+   42.92,
+   43.14
+  ],
+  [
+   44.14,
+   44.27
+  ],
+  [
+   44.85,
+   45.07
+  ],
+  [
+   46.13,
+   46.35
+  ],
+  [
+   47.44,
+   47.66
+  ]
+ ]
+}
