@@ -1,22 +1,82 @@
 'use strict';
-// Thumbnail shot: "1 PET SNAIL = 18,000" — built with the caracoles cast (night garden, inspector Mauricio, the heart snail)
+// =====================================================================
+//  CARACOLES — thumbnails in the GOLDFISH thumbnail style (1080×1920).
+//  sn_thumbA  "18,000 SNAILS": tiny snail in its jar -> red arrow -> the SAME snail (pink heart) giant,
+//             jaws open, in a bright halo on toxic-green night, dark snails with glowing eyes behind,
+//             inspector Mauricio shocked bottom-left. Two giant yellow words with a black drop shadow.
+//  sn_thumbB  "1 SNAIL? / 18,000!"  (the "3 SECONDS? WRONG!" recipe: struck-out claim + huge yellow word, blue rays, purple menace marks)
+// =====================================================================
 (function(){
-const {W, H, TAU, OL, FONT_T, text, clamp, prog, easeOut} = FX;
-const {layer, camAt, SET, P, S} = NP;
-const T = S.T, ARM = S.ARM;
-T('sn_thumb', (c, lt, s, X) => {
-  S.frame(c, s, lt, X, [], () => {
-    const cam = {x:0, y:60, z:1.0, r:0};
-    SET.garden(c, 3, cam, {night:1, overgrown:1, damage:.3, wallSnails:90, lawnSnails:190, snailK:99, snailAt:0, snailSpread:.8, sprinkler:false});
-    layer(c, cam, 1, c => {
-      P.swarm(c, 3, -200, 1700, 1500, 300, 40, {s:.75, seed:33, persp:true, k:99, at:0, spread:.7});
-      S.mFi(c, 330, 1700, 1.25, s, lt, X, [[0, 'scream', 'hug|hug', [-.6, -.6]]],
-        {p:{hold:(cc, {AL, AR}) => { const fx = (AL.hx + AR.hx)/2, fy = (AL.hy + AR.hy)/2 + 70; P.snail(cc, fx - 20, fy, .62, 3, {expr:'smug', noShadow:true}); }}});
-    });
-    // text — white line + big yellow line, same recipe as the channel we studied
-    text(c, '1 PET SNAIL', 540, 250, 150, {font:FONT_T, weight:400, color:'#FFFFFF', stroke:OL, strokeW:26});
-    P.counter(c, 18000, 540, 520, 270);
-    P.cbanner(c, 'MIAMI 1966', 690, 1230, 1, {size:80});
-  });
-}, s => []);
+const {W, H, TAU, OL, FONT_T, fitSize, text, rng} = FX;
+const {poly, dot, line, P, S} = NP;
+const glowAt = (c, x, y, r, inner, outer) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, inner); g.addColorStop(1, outer); c.fillStyle = g; c.fillRect(x - r, y - r, r*2, r*2); };
+const words = (c, list, col) => { for (const [word, y, h] of list){ const size = fitSize(c, word, h, 990, FONT_T, 400);
+  c.save(); c.translate(540, y); c.rotate(-.045);
+  text(c, word, 14, 18, size, {font:FONT_T, weight:400, color:OL, stroke:OL, strokeW:36, ls:6});
+  text(c, word, 0, 0, size, {font:FONT_T, weight:400, color:col, stroke:OL, strokeW:30, ls:6}); c.restore(); } };
+const jaws = (c, x, y, sc, rot) => { // open jaws on the snail's face (face is to the right)
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc); c.lineJoin = 'round';
+  const jaw = () => { c.beginPath(); c.moveTo(0, 20); c.quadraticCurveTo(34, -34, 80, -50); c.lineTo(92, 80); c.quadraticCurveTo(40, 80, 0, 20); c.closePath(); };
+  jaw(); c.fillStyle = '#4A0A0A'; c.fill();
+  c.save(); jaw(); c.clip(); c.fillStyle = '#E8455A'; c.beginPath(); c.ellipse(56, 76, 40, 22, -.2, 0, TAU); c.fill();
+  c.fillStyle = '#FFFFFF'; c.strokeStyle = OL; c.lineWidth = 3;
+  for (let k = 0; k < 4; k++){ const u = .15 + k*.22, px = 0 + 80*u, py = 20 - 70*u - 8*Math.sin(u*Math.PI);
+    c.beginPath(); c.moveTo(px - 9, py - 5); c.lineTo(px + 2, py + 22); c.lineTo(px + 11, py - 5); c.closePath(); c.fill(); c.stroke(); }
+  c.restore(); jaw(); c.lineWidth = 7; c.strokeStyle = OL; c.stroke(); c.restore(); };
+const XXof = (X, t) => Object.assign({}, X, {t, talk:() => 0, blink:() => 0});
+
+S.T('sn_thumbA', (c, lt, s, X) => {
+  const t = 1.7, XX = XXof(X, t), FX0 = 560, FY0 = 1050;
+  let g = c.createRadialGradient(FX0, FY0, 30, FX0, FY0, 1400);
+  g.addColorStop(0, '#E9FF4D'); g.addColorStop(.28, '#5CD63A'); g.addColorStop(.6, '#0E6B35'); g.addColorStop(1, '#021208');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.save(); c.translate(FX0, FY0);
+  for (let i = 0; i < 36; i += 2){ const a = i*TAU/36; poly(c, [[0, 0], [Math.cos(a)*2600, Math.sin(a)*2600], [Math.cos(a + TAU/36)*2600, Math.sin(a + TAU/36)*2600]], 'rgba(255,255,200,.07)', 0); }
+  c.restore();
+  const R = rng(11); c.fillStyle = 'rgba(40,60,10,.35)'; for (let i = 0; i < 70; i++){ c.beginPath(); c.arc(R()*W, 650 + R()*1270, 3 + R()*7, 0, TAU); c.fill(); }
+  // dark snails lurking, glowing eyes
+  P.snail(c, 170, 800, .5, t, {dark:true, expr:'evil', noShadow:true});
+  P.snail(c, 960, 760, .42, t + 1, {dark:true, expr:'evil', flip:true, noShadow:true});
+  P.snail(c, 990, 1500, .5, t + 2, {dark:true, expr:'evil', flip:true, noShadow:true});
+  P.miniSnail(c, 70, 1330, .8, t, {flip:true}); P.miniSnail(c, 150, 1400, .6, t + .5, {flip:true}); P.miniSnail(c, 1010, 930, .7, t + 1);
+  glowAt(c, FX0, FY0, 620, 'rgba(255,255,220,.95)', 'rgba(255,250,170,0)');
+  c.save(); c.translate(FX0, FY0); c.lineCap = 'round';
+  for (let i = 0; i < 14; i++){ const a = i*TAU/14 + .1, r0 = 480, r1 = 570 + (i % 2)*50;
+    line(c, [[Math.cos(a)*r0, Math.sin(a)*r0*.8], [Math.cos(a)*r1, Math.sin(a)*r1*.8]], 14, OL);
+    line(c, [[Math.cos(a)*r0, Math.sin(a)*r0*.8], [Math.cos(a)*r1, Math.sin(a)*r1*.8]], 7, '#FFFFFF'); }
+  c.restore();
+  // the giant (same pink heart on the shell)
+  P.snail(c, 500, 1330, 1.4, t, {expr:'evil', crawl:0, noShadow:true});
+  jaws(c, 905, 1128, 1.25, .15);
+  // tiny snail in the jar + fat red arrow up to the giant
+  glowAt(c, 860, 1690, 260, 'rgba(255,255,255,.45)', 'rgba(255,255,255,0)');
+  P.jar(c, 860, 1780, .95, t, {snail:true, lid:true});
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  const arrow = (lw, col) => { c.lineWidth = lw; c.strokeStyle = col; c.beginPath(); c.moveTo(735, 1640); c.bezierCurveTo(640, 1600, 620, 1500, 680, 1440); c.stroke(); };
+  arrow(52, OL); arrow(32, '#FF1E1E');
+  c.save(); c.translate(690, 1425); c.rotate(-.75); poly(c, [[-48, 20], [48, 20], [0, -50]], '#FF1E1E', 10); c.restore(); c.restore();
+  // Mauricio the inspector, shocked
+  glowAt(c, 190, 1500, 340, 'rgba(255,255,255,.4)', 'rgba(255,255,255,0)');
+  S.mFi(c, 190, 2110, 1.32, s, lt, XX, [[-9, 'shock', 'stop|stop', [.6, -.7]]], {mute:true, p:{sweat:true}});
+  const v = c.createRadialGradient(540, 1050, 620, 540, 1050, 1300); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  words(c, [['18,000', 250, 290], ['SNAILS', 520, 290]], '#FFE14D');
+});
+
+S.T('sn_thumbB', (c, lt, s, X) => {
+  const t = 1.7, XX = XXof(X, t);
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#59C2E0'); g.addColorStop(.55, '#2E8FB5'); g.addColorStop(1, '#1D6B8E'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.save(); c.translate(540, 0); for (let i = 0; i < 9; i++){ poly(c, [[-60 + i*15, 0], [-700 + i*170, 1000], [-560 + i*170, 1000]], 'rgba(255,255,255,.10)', 0); } c.restore();
+  // lawn ground with tiny snails
+  c.fillStyle = '#3FA34D'; c.fillRect(0, 1560, W, 400); c.fillStyle = '#2E8B3E'; c.fillRect(0, 1560, W, 22);
+  const R = rng(5); for (let i = 0; i < 22; i++) P.miniSnail(c, R()*W, 1640 + R()*260, .55 + R()*.4, t + i, {flip:R() < .5});
+  // giant smug snail
+  P.snail(c, 600, 1530, 1.45, t, {expr:'smug', crawl:0, noShadow:true});
+  // purple menace marks
+  for (const [x, y, r] of [[120, 780, -.1], [960, 740, .1], [100, 1100, -.2]]){ c.save(); c.translate(x, y); c.rotate(r); c.lineWidth = 22; c.strokeStyle = '#8E44F0'; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-34, -40); c.lineTo(34, -40); c.lineTo(34, 10); c.moveTo(34, 10); c.lineTo(-30, 50); c.stroke(); c.restore(); }
+  S.mFi(c, 190, 2130, 1.32, s, lt, XX, [[-9, 'shock', 'stop|stop', [.6, -.7]]], {mute:true, p:{sweat:true}});
+  // text: struck-out claim, then the huge answer
+  words(c, [['1 SNAIL?', 215, 170]], '#FFFFFF');
+  c.save(); c.translate(540, 190); c.rotate(-.045); c.lineCap = 'round'; c.lineWidth = 22; c.strokeStyle = '#E03131'; c.beginPath(); c.moveTo(-440, 28); c.lineTo(440, -28); c.stroke(); c.restore();
+  words(c, [['18,000!', 470, 330]], '#FFE14D');
+});
 })();
