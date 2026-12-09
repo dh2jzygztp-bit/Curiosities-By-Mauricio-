@@ -140,6 +140,10 @@ node tools/build.js ../my-new-video/video.js --music song.mp3 --music-start 30 -
 
 That also writes `my-new-video_with_music.mp4`, where the song is ducked under the voice automatically.
 
+**Never silent: the synthesized bed.** `VIDEO({bed:'clock', bedVol:.3, ...})` (or `--bed clock`) puts a "time is running" bed under the whole video: clock tick/tock on every beat, a soft kick, a plucked bass line and a low pad, all synthesized in `tools/mix.py` (no samples, so no rights issue and no Content ID). It is ducked under the voice and stays in the clean MP4. `--bed none` turns it off for one render.
+
+Sound effects you can cue in `sfx:[[time, name, gain]]`: `whoosh swish pop tick hit boom stamp ding flip cash riser rumble wind alarm crack sizzle splash chomp`. `flip` (a click roll landing on a bell) is for every date or year change, `cash` (a register "ka-ching") for money moments. Every render is normalised to **−14 LUFS** in two measured passes.
+
 ## Requirements
 
 Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short takes about 3 minutes to render on 4 cores.
