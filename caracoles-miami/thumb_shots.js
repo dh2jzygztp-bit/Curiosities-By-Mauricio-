@@ -31,16 +31,19 @@ const mouth = (c, x, y, sc) => { // fierce open jaws cut into the FRONT of the s
 const XXof = (X, t) => Object.assign({}, X, {t, talk:() => 0, blink:() => 0});
 
 S.T('sn_thumbA', (c, lt, s, X) => {
-  const t = 1.7, SX = 450, SY = 1600, SS = 1.78, ROT = -.46;   // rearing up towards the viewer: fills the middle of the frame
+  const SNP = window.SNP || {}, t = 1.7, SX = SNP.x ?? 566, SY = SNP.y ?? 1460, SS = SNP.s ?? 1.77, ROT = SNP.rot ?? -.75;   // rearing up towards the viewer: fills the middle of the frame
   const g = c.createRadialGradient(540, 1250, 30, 540, 1250, 1300);
   g.addColorStop(0, '#DDEB8A'); g.addColorStop(.3, '#7DBE5A'); g.addColorStop(.62, '#1F5C3A'); g.addColorStop(1, '#06140C');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
-  // alarm-red halo right behind the monster (the stakes), tight so it never turns muddy
-  const h = c.createRadialGradient(560, 1230, 20, 560, 1230, 470);
-  h.addColorStop(0, 'rgba(255,24,24,.92)'); h.addColorStop(.5, 'rgba(255,24,24,.45)'); h.addColorStop(1, 'rgba(255,24,24,0)');
-  c.fillStyle = h; c.fillRect(0, 600, W, 1300);
-  P.snail(c, SX, SY, SS, t, {expr:'evil', eyeS:1.4, heartCol:'#FF1E1E', heartS:1.35, crawl:0, noShadow:true, rot:ROT});
-  c.save(); c.translate(SX, SY); c.rotate(ROT); mouth(c, 0, 0, SS); c.restore();
+  // alarm-red halo: tight and saturated, right behind the teeth (mouth centre in snail space ~ (275,-55))
+  const mxs = SX + SS*(Math.cos(ROT)*275 + Math.sin(ROT)*55), mys = SY + SS*(Math.sin(ROT)*275 - Math.cos(ROT)*55);
+  const h = c.createRadialGradient(mxs, mys, 10, mxs, mys, 400);
+  h.addColorStop(0, 'rgba(255,0,0,1)'); h.addColorStop(.38, 'rgba(255,6,6,.78)'); h.addColorStop(.7, 'rgba(230,0,0,.24)'); h.addColorStop(1, 'rgba(230,0,0,0)');
+  c.fillStyle = h; c.fillRect(0, 0, W, H);
+  if (!window.NOSNAIL){ P.snail(c, SX, SY, SS, t, {expr:'evil', eyeS:1.4, heartCol:'#FF1E1E', heartS:1.35, crawl:0, noShadow:true, rot:ROT});
+  c.save(); c.translate(SX, SY); c.rotate(ROT); mouth(c, 0, 0, SS); c.restore(); }
+  const sh = c.createLinearGradient(0, H - 360, 0, H); sh.addColorStop(0, 'rgba(70,0,10,0)'); sh.addColorStop(.55, 'rgba(70,0,10,.55)'); sh.addColorStop(1, 'rgba(40,0,6,.95)');
+  c.fillStyle = sh; c.fillRect(0, H - 360, W, 360);
   words(c, [['18,000', 250, 290], ['SNAILS', 520, 290]], '#FFE14D');
 });
 
