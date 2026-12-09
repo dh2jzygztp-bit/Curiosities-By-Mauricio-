@@ -35,6 +35,7 @@ A ~46 s Short in the 3D "Rick" style (flat 2D billboards inside real Three.js wo
 ## Files
 - `video.js`: the video.
 - `narration.txt`: the lines to record.
+- `narration_elevenlabs.txt`: the same text in one paragraph, numbers written out, ready to paste into ElevenLabs.
 - `out/buffett-3d.mp4`: the render (clock bed + sound effects, no voice yet).
 
 ## Finish it
