@@ -7,8 +7,9 @@
 [curious] How? In Miami, nothing hunts them. No cold. No enemies.
 [Calm] It's an all-you-can-eat buffet, and they just keep GROWING.
 [serious] But there is a problem. Every snail is both male and female. One can lay twelve hundred EGGS, again and again.
-[dramatic] They eat EVERYTHING. And they gnaw your WALLS for calcium, until the stucco turns to dust.
+[dramatic] They eat EVERYTHING. They gnaw your WALLS until the stucco turns to dust.
+[nervous] Some even carry a BRAIN parasite.
 [serious] So Florida declared WAR. Ten years. One million dollars. And it worked.
 [pause] [surprised] And the weirdest twist? In twenty eleven, they came BACK. One hundred sixty-eight thousand snails. Twenty-three MILLION dollars.
-[hopeful] But here is the good news: you can help. Found one? Don't touch it. Call the state. One call can save a whole neighborhood.
+[hopeful] Good news: you can help. Found one? Don't touch it. Call the state. One call saves a neighborhood.
 [playful] So if she had asked me, I'd have said: keep the JAR.
