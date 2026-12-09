@@ -38,7 +38,15 @@ A ~46 s Short in the 3D "Rick" style (flat 2D billboards inside real Three.js wo
 - `GUION_ELEVENLABS.md`: the text to paste into ElevenLabs (audio tags, numbers written out, voice settings), in the same format as `tortuga-estanque-v2`.
 - `voice_raw.mp3`: the ElevenLabs take as it came. `voice.mp3`: the same take with every pause cut to 0.22 s (0.45 s after "Nope."), 49.3 s.
 - `units.txt`, `align.json`: the script and the real time of every line and word; `voice_env.js`: the voice loudness per frame (his mouth).
-- `out/buffett-3d.mp4`: the final video (voice + clock bed + sound effects).
+- `out/buffett-3d.mp4`: the final video (voice + clock bed + sound effects), for adding a song inside the app.
+- `out/buffett-3d_with_music.mp4`: **the one to upload**: voice + sound effects + "Monkeys Spinning Monkeys" (Kevin MacLeod) ducked under the voice, in place of the clock bed. `audio/monkeys-spinning-monkeys.mp3` is the song.
+
+Put this credit in the description (CC BY 4.0 requires it):
+```
+Music: "Monkeys Spinning Monkeys" by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+```
 
 ## Change the voice
 To use another take, save it as `voice_raw.mp3` and run, from `../Mauricio-New-Plantels`:
@@ -61,6 +69,10 @@ node tools/qa.js ../buffett-3d/video.js 0.2
 ```
 ```bash
 node tools/build.js ../buffett-3d/video.js --workers 4
+```
+To change only the song or its volume (`music`, `musicStart`, `musicVol` in `video.js`), remake just the sound on the existing frames (a few seconds):
+```bash
+node tools/build.js ../buffett-3d/video.js --audio-only
 ```
 
 Facts: Berkshire Hathaway announced his death on 1 Dec 2026, at 96 (the narration says "December 2026", without the day). The other numbers are the same as in `../buffett/README.md`. Check them again before publishing.

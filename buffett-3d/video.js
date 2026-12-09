@@ -221,8 +221,8 @@ VIDEO({
   total: END,
   noFade: true,
   bed: 'clock', bedVol: .3,          // out/buffett-3d.mp4: voice + SFX + the clock bed (no song)
-  music: 'audio/sneaky-snitch.mp3', musicStart: 8, musicVol: .13,   // out/buffett-3d_with_music.mp4: the song replaces the bed (same settings as tortuga-estanque-v2)
-  // Music: "Sneaky Snitch" by Kevin MacLeod (incompetech.com), CC BY 4.0 — put the credit in the description
+  music: 'audio/monkeys-spinning-monkeys.mp3', musicStart: 0, musicVol: .13,   // out/buffett-3d_with_music.mp4: the song replaces the bed
+  // Music: "Monkeys Spinning Monkeys" by Kevin MacLeod (incompetech.com), CC BY 4.0 — put the credit in the description
   voice: 'voice.mp3', env: 'voice_env.js',
   captionStyle: {mode:'ricks', y:1520, size:88, red:['99', 'buffett', '1930', 'omaha', 'eleven', 'stock', 'dollar', '1965', 'hathaway', 'billions', 'patience', 'forever',
                                                  'mansion', '1958', 'threedollar', 'everything', 'abel', '2026', '96', 'oracle', '158', 'remembered']},
