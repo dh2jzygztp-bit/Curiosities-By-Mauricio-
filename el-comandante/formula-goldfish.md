@@ -238,7 +238,7 @@ Ya tenemos dos éxitos (*Goldfish* y *Blue Eyes*) y la regla del 80% (sección 0
 
 ## 6. Caso *Tortuga en el estanque* (8 de diciembre de 2026): primer video hecho con la fórmula y la regla del 80%
 
-La v1 salió con 2 vistas y se borró. La v2 se rehízo con el guion de la fórmula (carpeta `../tortuga-estanque/`). **Todavía no tiene datos de YouTube: pegar aquí el % medio visto y el CTR a las 24 h.**
+La v1 salió con 2 vistas y se borró. La v2 se rehízo con el guion de la fórmula (carpeta `../tortuga-estanque/`). **Primer dato (9 dic 2026, ~600 vistas): duración media de visualización 0:31 de 54 s = ~57% medio visto** (interpreté "0.31" como 0:31). Falta el CTR y la curva de retención.
 
 ### 6.1 Goldfish contra Tortuga v2 (medido con ffmpeg)
 
@@ -253,7 +253,7 @@ La v1 salió con 2 vistas y se borró. La v2 se rehízo con el guion de la fórm
 | Giro final | 42.6 s | ~40 s |
 | Bucle (similitud primer y último plano) | 0.49 | 0.66 |
 | Tema | un pez que casi todos tuvieron | una tortuga (menos común) |
-| % medio visto | **82.1%** | por medir |
+| % medio visto | **82.1%** | **~57%** (0:31 de 54 s, ~600 vistas, 9 dic) |
 
 ### 6.2 Dónde Goldfish gana (aprendizajes para los próximos videos)
 1. **La revelación se entiende sin audio.** Goldfish pone un rótulo gigante "FOOTBALL SIZE!", el pez enorme y un balón de fútbol al lado con un "=", y Mauricio con la boca abierta. En la tortuga, el plato es un óvalo diminuto y la tortuga se ve del mismo tamaño que antes. **Regla: la comparación de tamaño tiene que verse (objeto real, grande, al lado), no solo decirse.**
@@ -269,5 +269,7 @@ Estanque invadido de tortugas, Mauricio en primera persona (con binoculares), "W
 - Para la miniatura hay que usar **fotogramas y personajes reales del video**, no dibujos aparte (la primera versión con tortugas dibujadas no combinaba y se descartó).
 - Panel "antes" pequeño en la miniatura = ilegible en el feed: acercar el recorte y hacerlo grande.
 
-### 6.5 Pendiente de medir
-% medio visto, CTR, vistas a las 48 h y "Stayed to watch" de la tortuga. Si pasa del 80% visto con un tema menos universal, la estructura sola funciona; si se queda por debajo del 70%, el tema pesa más de lo que creemos.
+### 6.5 Lectura del dato y pendiente
+Con la misma estructura que Goldfish, la tortuga quedó en ~57%, muy por debajo del 80%: **la estructura sola no basta; pesan el gancho de los primeros 3 s, la revelación visible y el tema.** Una media de 31 s es compatible con que ~45% se vaya en los primeros 3 s y el resto vea casi todo, o con una caída lenta: hace falta la curva de retención y "Viewed vs. swiped away" para saber cuál.
+
+Pendiente de medir: % medio visto, CTR, vistas a las 48 h y "Stayed to watch" de la tortuga. Si pasa del 80% visto con un tema menos universal, la estructura sola funciona; si se queda por debajo del 70%, el tema pesa más de lo que creemos.
