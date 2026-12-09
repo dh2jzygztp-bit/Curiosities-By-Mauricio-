@@ -41,8 +41,17 @@ A shot looks like this:
 - `beats`: `[time, expression, pose]` changes during the shot. Mauricio snaps into each one with a little overshoot, cut-out style.
 - `say`: the caption. Words pop in one by one, and `*stars*` make a word red. Write `1962|nineteensixtytwo` to show "1962" but time it like the spoken words.
 - `capY:560`: move the captions of this shot up or down (the default is 1230, mid-screen), so they don't cover a face.
-- `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
+- `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. A hit can carry a strength, `hits:[[0.8, 1.4]]`. `hitSound:'knock'` changes its sound (`'none'` for silent camera hits). `push:0.1` sets the slow camera push-in.
+- `sfx:[[0.5, 'knock', 1.2]]`: extra sound effects at shot times (`[time, kind, gain]`). `cutSound:false` (or a kind) changes the tick on the cut into the shot.
+- Sound effects (all synthesized in `tools/mix.py`): `whoosh pop tick hit boom stamp ding alarm rumble knock` (a finger on aquarium glass) `bubble bang` (a fist on a wall) `zip` (something darting away).
+- Video options: `fadeIn:false` starts on frame 0 with no fade from black (use it for hooks that start mid-action); `fadeOut:false` keeps the last frame instead of fading out (better for loops).
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
+- Detailed home and lab backgrounds (made for the goldfish shorts, full of things to look at):
+  - `kitchen`: breakfast kitchen with a window, cabinets, wall clock, tiled backsplash, fridge with drawings, toaster, kettle, fruit bowl and a breakfast table (`floor`, `tiles:[colour, colour]`, `tableX`, `tableY`, `table:false`).
+  - `kidroom`: a kid's bedroom with starry wallpaper, bunting, window, toy shelves, dino and space posters, rug and toy box (`floor`, `wall`, `windowX`, `shelfX`, `posterX`, `poster2X`, `toyX`). Move `poster2X` away (e.g. 1150) when someone's head would sit in front of the planet poster.
+  - `lab`: a science lab in Israel: flag, whiteboard, monitors, beakers, microscope, lab floor (`floor`, `target:[x, y]` draws a target on the floor).
+  - `bedroom`: a cosy bedroom wall; `bangs:[times]` (absolute seconds) make the picture frames jump and crack the wall.
+  - `aquarium`: full-frame underwater tank: light rays, plants, rocks, gravel, bubbles (`floor`).
 
 ## Write it so it works (from the channel's numbers)
 
@@ -91,7 +100,7 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 
 ## Story scenes (`scene` + cast)
 
-`scene` is for showing the story itself rather than Mauricio explaining it. The other characters come from `cast.js`: `arkhipov`, `captain`, `politruk` (commissar), `sailor`, `sailor2`, and `mauricio` (the new full-body Mauricio).
+`scene` is for showing the story itself rather than Mauricio explaining it. The other characters come from `cast.js`: `arkhipov`, `captain`, `politruk` (commissar), `sailor`, `sailor2`, `boy` (an 8-year-old in starry pajamas and slippers, big head, bedhead hair), and `mauricio` (the new full-body Mauricio). To put Mauricio in the story as a character, use `who:'mauricio'` and `narrator:false`.
 
 ```js
 {tpl:'scene', dur:3, bg:{type:'sub', alarm:true}, name:'THE CAPTAIN', capY:1480,
@@ -103,12 +112,26 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
   - `shout` (bigger mouth), `look:[x,y]` (eye direction), `sweat`, `shake`, `tilt`, `flip`, `dim`
   - `at` (pop in at this time), `to:[x,y]` with `moveAt`/`moveDur` to walk
   - `label:'ARKHIPOV'` (name tag), `badge:{icon:'check', at:1.2}` (an icon pops above the head)
-  - Cast expressions: neutral happy talk wow think blown nope haha uhoh ohno trust huh determined angry sad relief no calm. Arms: down relax hips book point pointHi fwd wipe fist up wave chin.
+  - Cast expressions: neutral happy talk wow think blown nope haha uhoh ohno trust huh determined angry sad relief no calm mischief guilty sleepy. Arms: down relax hips book point pointHi fwd wipe fist up wave chin tap tapHi sprinkle (or your own angles, `[upper, fore]` in radians). Arms that start with `point` or `tap` show an index finger.
+  - Walking: anyone moving with `to` swings their legs while they move (`walk:true` walks in place, `walkSpeed`, `ease:'linear'` for a steady walk). `holdR(c, x, y, angle)` draws a prop in the boy's right hand.
 - **props:** an `icon` or `text` at `x, y`, with:
   - `s` (size), `at` (pops in), `to:[x,y]` + `moveAt` + `moveDur` + `ease:'in'` (falls/slides), `bob`, `wobble`, `rot`, `flip`
   - `glow:'rgba(…)'`, `circle`, `back:true` (behind the cast), `opt` (icon options), `sfx:'whoosh'` (sound when it pops in at `at`; the default is a pop)
 - **on top:** `name` (banner: `nameAt`, `nameY`, `nameSize`), `word` (`wordAt`, `wordY`), `stamp` (`stampAt`, `stampX`, `stampY`, `stampSize`), and `tint:'rgba(0,0,0,.3)'`.
 - **narrator:** Mauricio's corner badge is on by default. `narr:'happy'` changes his expression, `narrX`/`narrY` move him, and `narrator:false` hides him.
+- **camera:** `zoom` (a number, or keyframes `[[t, z], [t, z, 'snap']]`), `focus` (the zoom pivot `[x, y]`, or keyframes `[[t, x, y]]` to pan), `push`, `hits` (with strengths), `hitZoom` (punch size, .12) and `hitShake` (pixels, 24). A punch zoom on the action in the first two seconds: `zoom:[[0, 1.3], [.6, 1.5, 'snap']], focus:[x, y], hits:[[0, 1.4], [.6, 1.3]], hitZoom:.2`.
+- **your own drawing:** `under(c, lt, X, s)` runs after the background, `mid` between the cast and the front props, `over` on top (all inside the camera), and `top` after the camera (screen space). `bg` can also be a function. `X.t` is the global time, `X.talk(lt)` the voice's mouth level and `X.blink(lt)` a blink.
+
+## Pets & home props (`fish.js`)
+
+Crisp vector drawings in the kit's style (thick outline, flat colours, no blur), all pure functions of time:
+
+- `FISH.goldfish(c, x, y, s, o)`: a goldfish, `(x, y)` = body centre, facing right (`flip:true` faces left). `o`: `t`, `expr` (`normal wow scared flinch glare happy love tired smug determined`), `swim` (tail speed 0..2), `look:[x, y]`, `squash`, `tilt`, `mouth` (`o open smile smirk frown wavy grit`), `bubbles`.
+- `FISH.tank(c, x, y, w, h, o, inner)`: an aquarium standing on `(x, y)` (bottom centre) with gravel, plants, a little castle, bubbler, light rays and glass highlights. `inner(c, g)` draws the fish inside the water (`g = {L, R, T, B, wy, gTop}`). `o`: `castle:{x:.7, s:.55}` or `false`, `castleFront:true` (the fish hides behind it), `bubblerX`, `ripples:[[t0, x, y]]` (sound rings, global seconds), `lid:false`, `front(c, g)`.
+- Props: `castle`, `dresser(c, x, y, w, h)` (top surface at y), `hand(c, x, y, s, rot)` (a big kid hand pointing along +x, fingertip at about x + 290·s), `foodCan`, `flakes(c, t, x, y, t0, {n, fall, spread})`, `lever(c, x, y, s, k)`, `clock(c, x, y, r, hours, {rim})`, `fishCar` (the Israeli fish-driven tank on wheels; `{t, spin}`, `inner` draws the driver), `israelFlag`, `bedBack`/`bedFront` (draw the fish between them), `rings` (sound rings), `stopwatch(c, x, y, s, '0:03')`, `poster(c, x, y, s, k, face)` (WANTED: THE TAPPER).
+- They are also scene icons: `{icon:'goldfish', opt:{expr:'happy'}}`, `castle`, `foodcan`, `lever`, `stopwatch`, `fishcar`.
+
+See `../goldfish-memory/video.js` for a full short built with them (hook zooms, side cut-away of the glass, sound rings, split screen).
 
 **Expressions (`expr`):** neutral talk happy laugh wow shock scream cry sad angry rage smug evil think suspicious nervous oops deadpan dead dizzy starstruck love wink confused disgust determined calm
 
@@ -144,7 +167,8 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up), `mauFull` (full body), `mauHead`, `hand`, plus the `EXPR`, `POSES` and `GEST` tables.
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
-- `cast.js`: the story characters (Arkhipov, captain, commissar, sailors) used by `scene`.
+- `cast.js`: the story characters (Arkhipov, captain, commissar, sailors, the boy) used by `scene`.
+- `fish.js`: the goldfish, aquarium and home props (see *Pets & home props* above).
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
 - `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.

@@ -21,6 +21,7 @@ body.preview #hud{display:block}
 <script src="mauricio.js"></script>
 <script src="cast.js"></script>
 <script src="fx.js"></script>
+<script src="fish.js"></script>
 <script src="templates.js"></script>
 <script>
 'use strict';
@@ -103,7 +104,8 @@ function renderAt(t){
   vignette(ctx, .35); grain(ctx, t, .045);
   if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
-  const f = Math.max(1 - prog(t, 0, .25), prog(t, TOTAL - .35, TOTAL));
+  // black fades at the very start / end; a video can turn either off (fadeIn:false starts mid-action)
+  const f = Math.max(CFG.fadeIn === false ? 0 : 1 - prog(t, 0, .25), CFG.fadeOut === false ? 0 : prog(t, TOTAL - .35, TOTAL));
   if (f > 0){ ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
 }
 
@@ -112,9 +114,10 @@ function sfxEvents(){
   const ev = [];
   const add = (t, type, gain = 1) => { if (t >= 0 && t < TOTAL) ev.push([+t.toFixed(3), type, gain]); };
   SHOTS.forEach((s, i) => {
-    if (i > 0) add(s.s - (TRANS[s.in || 'cut'] ? .12 : 0), (s.in && s.in !== 'cut') ? (s.in === 'flash' ? 'hit' : 'whoosh') : 'tick', s.in && s.in !== 'cut' ? 1 : .5);
+    if (i > 0 && s.cutSound !== false) add(s.s - (TRANS[s.in || 'cut'] ? .12 : 0), s.cutSound || ((s.in && s.in !== 'cut') ? (s.in === 'flash' ? 'hit' : 'whoosh') : 'tick'), s.in && s.in !== 'cut' ? 1 : .5);
     const T = s.s, n = s.tpl_name;
-    (s.hits || []).forEach(h => add(T + h, 'hit'));
+    (s.hits || []).forEach(h => add(T + (Array.isArray(h) ? h[0] : h), s.hitSound || 'hit'));
+    (s.sfx || []).forEach(([at, type, gain]) => add(T + at, type, gain ?? 1));
     if (n === 'react') add(T, 'boom');
     if (n === 'title') (s.lines || []).forEach((_, j) => add(T + (s.at ?? .05) + j*(s.stagger ?? .4), j === s.lines.length - 1 ? 'boom' : 'hit'));
     if (n === 'nope') add(T + (s.stampAt ?? .55), 'stamp');

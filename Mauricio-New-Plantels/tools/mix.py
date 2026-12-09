@@ -67,7 +67,33 @@ def alarm(length=2.0):
     return filt(s, hi=3000) * np.minimum(1, t / 0.05) * np.minimum(1, (length - t) / 0.2) * 0.22
 def rumble(length=2.0):
     t = T(length); return norm(filt(noise(length), hi=120)) * np.sin(np.pi * t / length) * 0.7
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+def knock():
+    """A fingertip tapping aquarium glass: a sharp click plus a short glassy ring."""
+    t = T(0.35)
+    click = filt(noise(0.35), lo=1800, hi=7000) * env(len(t), 0.0003, 0.006)
+    thump = np.sin(2 * np.pi * (180 + 140 * np.exp(-t / 0.01)) * t) * env(len(t), 0.0008, 0.035)
+    ring = sum(a * np.sin(2 * np.pi * f * t) for f, a in [(2150, 1), (3420, .55), (5230, .3)]) * env(len(t), 0.0008, 0.06)
+    return norm(click * 1.2 + thump + 0.35 * ring) * 0.85
+def bubble():
+    """A few quick rising bloops."""
+    out = np.zeros(int(0.5 * SR))
+    for k, (st, f0) in enumerate([(0.0, 420), (0.11, 560), (0.2, 480), (0.31, 650)]):
+        t = T(0.09); f = f0 * (1 + 2.2 * t / 0.09)
+        b = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / 0.09) ** 2
+        i = int(st * SR); out[i:i + len(b)] += b * (0.9 - 0.12 * k)
+    return norm(out) * 0.45
+def bang():
+    """A fist banging on a wall: heavy low thud plus a rattle."""
+    t = T(0.7); f = 55 + 90 * np.exp(-t / 0.03)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.001, 0.14)
+    knockn = filt(noise(0.7), lo=200, hi=1800) * env(len(t), 0.0005, 0.05)
+    rattle = filt(noise(0.7), lo=2500, hi=8000) * env(len(t), 0.02, 0.12) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 38 * t)))
+    return norm(body + 0.8 * knockn + 0.25 * rattle) * 0.9
+def zip_():
+    """A very fast whoosh (something darting away)."""
+    return whoosh(0.22) * 1.2
+SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble,
+       'knock': knock, 'bubble': bubble, 'bang': bang, 'zip': zip_}
 
 
 def decode(path, start=0.0, length=None):

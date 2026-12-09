@@ -32,10 +32,30 @@ function mau(lt, s, X, def = {}){
   return {t:X.t, expr:b.cur[1], poseObj, talk:s.mute ? 0 : X.talk(lt), blink:X.blink(lt), headY:-bump*14,
           tilt:Math.sin(X.t*2.1)*.035 + (s.tilt || 0), look:s.look, shake:(s.tremble || 0) + (['shock', 'scream', 'rage'].includes(b.cur[1]) ? .5 : 0)};
 }
+// keyframed value: a number, or [[t, v], [t, v, 'snap'|'in'|'linear'], ...] (eased between keys)
+function keyAt(K, lt, def){
+  if (K == null) return def;
+  if (!Array.isArray(K) || !Array.isArray(K[0])) return K;
+  const val = k => k.length > 2 && typeof k[2] !== 'string' ? k.slice(1, 3) : k[1];
+  if (lt <= K[0][0]) return val(K[0]);
+  for (let i = 1; i < K.length; i++) if (lt < K[i][0]){
+    const a = K[i - 1], b = K[i], mode = typeof b[b.length - 1] === 'string' ? b[b.length - 1] : 'ease';
+    const u = prog(lt, a[0], b[0]), e = mode === 'snap' ? easeOut(u) : mode === 'in' ? FX.easeIn(u) : mode === 'linear' ? u : ease(u);
+    const va = val(a), vb = val(b);
+    return Array.isArray(va) ? [lerp(va[0], vb[0], e), lerp(va[1], vb[1], e)] : lerp(va, vb, e);
+  }
+  return val(K[K.length - 1]);
+}
+//  push     slow push-in over the shot (0.06)        hits    [t | [t, strength]] punch zoom + shake
+//  zoom     base zoom, number or keyframes [[t, z]]  focus   zoom pivot [x, y] or keyframes [[t, x, y]]
+//  hitZoom  punch size (.12)   hitShake  punch shake px (24)   shake  constant shake px
 function camera(c, X, lt, o = {}){
-  const z = (1 + (o.push ?? .06)*ease(lt/X.d))*(1 + .12*kick(lt, o.hits, .3));
-  const sh = shakeXY(X.t, (o.shake || 0) + 24*kick(lt, o.hits, .45));
-  c.translate(W/2 + sh[0], H/2 + sh[1]); c.scale(z, z); if (o.rot) c.rotate(o.rot); c.translate(-W/2, -H/2);
+  let kz = 0, ks = 0;
+  for (const h of o.hits || []){ const t0 = Array.isArray(h) ? h[0] : h, m = Array.isArray(h) ? (h[1] ?? 1) : 1; kz = Math.max(kz, m*kick(lt, [t0], .3)); ks = Math.max(ks, m*kick(lt, [t0], .45)); }
+  const z = keyAt(o.zoom, lt, 1)*(1 + (o.push ?? .06)*ease(lt/X.d))*(1 + (o.hitZoom ?? .12)*kz);
+  const sh = shakeXY(X.t, (o.shake || 0) + (o.hitShake ?? 24)*ks);
+  const [fx, fy] = keyAt(o.focus, lt, [W/2, H/2]);
+  c.translate(fx + sh[0], fy + sh[1]); c.scale(z, z); if (o.rot) c.rotate(o.rot); c.translate(-fx, -fy);
 }
 function wrap(c, str, size, maxW, font = FONT, weight = 900){
   c.save(); c.font = `${weight} ${size}px ${font}`; const words = String(str).split(' '); const lines = []; let cur = '';
@@ -341,16 +361,16 @@ function actor(c, ch, lt, X, i){
     if (isMau){ armL = b.cur[2]; armR = b.cur[3]; }
     else { armL = CAST.mixArm(b.prev[2], b.cur[2], b.k); armR = CAST.mixArm(b.prev[3], b.cur[3], b.k); }
   }
-  let x = ch.x ?? 540, y = ch.y ?? 1700;
-  if (ch.to){ const t0 = ch.moveAt ?? 0, m = ease(prog(lt, t0, t0 + (ch.moveDur ?? 1))); x = lerp(x, ch.to[0], m); y = lerp(y, ch.to[1], m); }
+  let x = ch.x ?? 540, y = ch.y ?? 1700, walk = ch.walk ? X.t*(ch.walkSpeed ?? 11) : 0;
+  if (ch.to){ const t0 = ch.moveAt ?? 0, t1 = t0 + (ch.moveDur ?? 1), m = (ch.ease === 'linear' ? (u => u) : ease)(prog(lt, t0, t1)); x = lerp(x, ch.to[0], m); y = lerp(y, ch.to[1], m); if (ch.walkMove !== false && lt > t0 && lt < t1) walk = X.t*(ch.walkSpeed ?? 11); }
   const sc = ch.s ?? 1.2;
   const talk = ch.shout ? .45 + .55*Math.abs(Math.sin(X.t*12 + i*2)) : (ch.talk ? X.talk(lt) : 0);
   const blink = ((X.t + i*1.3) % 3.7) > 3.58;
   const shake = ch.shake ? Math.sin(X.t*70 + i)*ch.shake : 0;
   c.save(); if (ch.dim) c.filter = 'brightness(.45) saturate(.5)';
   c.translate(x + shake, y); c.scale(k, k); c.translate(-x - shake, -y);
-  if (isMau) MAU.mauFull(c, x + shake, y, sc, {t:X.t, expr, talk, blink, armL, armR, flip:ch.flip, tilt:ch.tilt, hop:ch.hop, noShadow:ch.noShadow});
-  else CAST.toon(c, ch.who, x + shake, y, sc, {expr, talk, blink, armL, armR, flip:ch.flip, tilt:(ch.tilt || 0) + Math.sin(X.t*2 + i)*.02, sweat:ch.sweat ? X.t : 0, medal:ch.medal, noShadow:ch.noShadow, look:ch.look, headY:ch.shout ? -talk*6 : 0});
+  if (isMau) MAU.mauFull(c, x + shake, y, sc, {t:X.t, expr, talk, blink, armL, armR, flip:ch.flip, tilt:ch.tilt, hop:ch.hop, noShadow:ch.noShadow, walk, look:ch.look});
+  else CAST.toon(c, ch.who, x + shake, y, sc, {expr, talk, blink, armL, armR, flip:ch.flip, tilt:(ch.tilt || 0) + Math.sin(X.t*2 + i)*.02, sweat:ch.sweat ? X.t : 0, medal:ch.medal, noShadow:ch.noShadow, look:ch.look, headY:ch.shout ? -talk*6 : 0, walk, holdR:ch.holdR});
   c.restore();
   if (ch.badge){ const kb = pop(lt, ch.badge.at ?? .5, .22); if (kb > 0){ c.save(); c.translate(x, y - 700*sc + Math.sin(X.t*4 + i)*8); c.scale(kb*sc*.55, kb*sc*.55); icon(c, ch.badge.icon, 0, 0, 1, X.t, ch.badge.opt || {}); c.restore(); } }
   if (ch.label){ const kl = clamp((lt - (ch.labelAt ?? .3))*4); if (kl > 0){ c.save(); c.globalAlpha = kl; c.font = `900 40px ${FONT}`; const w = c.measureText(ch.label).width + 36; c.fillStyle = OL; rr(c, x - w/2, y + 24, w, 56, 28); c.fill(); text(c, ch.label, x, y + 52, 40, {color:'#FFFFFF'}); c.restore(); } }
@@ -360,22 +380,31 @@ function actor(c, ch, lt, X, i){
 //     with Mauricio narrating from a corner badge.
 //   cast:  [{who:'captain', x, y (feet), s, expr, armL, armR, beats:[[t, expr, armL, armR]], shout, talk, dim, at, to, badge:{icon, at}, label}]
 //   props: [{icon:'sub', x, y, s, at, to:[x,y], moveAt, moveDur, rot, wobble, bob, glow, circle, back, text}]
+//   camera: push, hits:[t | [t, strength]], hitZoom, hitShake, shake, zoom (number | [[t, z]]), focus ([x, y] | [[t, x, y]])
+//   hooks (drawn inside the camera): under(c, lt, X, s) after the background, mid(c, lt, X, s) between the cast
+//   and the front props, over(c, lt, X, s) on top; top(c, lt, X, s) is drawn after the camera (screen space).
+//   bg can also be a function(c, lt, X, s). Use narrator:false to keep Mauricio out of the corner badge.
 TPL.scene = {dur:3, draw(c, lt, s, X){
+  c.fillStyle = s.base || '#17120F'; c.fillRect(0, 0, W, H);
   c.save();
-  camera(c, X, lt, {push:s.push ?? .06, hits:s.hits, shake:s.shake});
-  bg(c, X.t, s.bg || {type:'sub'});
+  camera(c, X, lt, {push:s.push ?? .06, hits:s.hits, shake:s.shake, zoom:s.zoom, focus:s.focus, hitZoom:s.hitZoom, hitShake:s.hitShake, rot:s.rot});
+  if (typeof s.bg === 'function') s.bg(c, lt, X, s); else bg(c, X.t, s.bg || {type:'sub'});
+  if (s.under) s.under(c, lt, X, s);
   const props = s.props || [];
   props.filter(p => p.back).forEach(p => prop(c, p, lt, X));
   (s.cast || []).forEach((ch, i) => actor(c, ch, lt, X, i));
+  if (s.mid) s.mid(c, lt, X, s);
   props.filter(p => !p.back).forEach(p => prop(c, p, lt, X));
+  if (s.over) s.over(c, lt, X, s);
   if (s.tint){ c.fillStyle = s.tint; c.fillRect(-400, -400, W + 800, H + 800); }
   if (s.name) banner(c, s.name, 540, s.nameY ?? 300, prog(lt, s.nameAt ?? .15, (s.nameAt ?? .15) + .3), {size:s.nameSize || 104, from:-1, edge:s.nameEdge || '#E03131'});
   if (s.word) bigWord(c, s.word, W/2, s.wordY ?? 300, pop(lt, s.wordAt ?? .1, .22), {t:X.t, color:s.wordColor, wobble:s.wobble});
   if (s.stamp) stamp(c, s.stamp, s.stampX ?? 540, s.stampY ?? 820, prog(lt, s.stampAt ?? .4, (s.stampAt ?? .4) + .2), {size:s.stampSize || 170, color:s.stampColor || '#E03131'});
   c.restore();
+  if (s.top) s.top(c, lt, X, s);
   if (s.narrator !== false) narrator(c, lt, s, X);
 }};
 
 window.TPL = TPL;
-window.TPLX = {mau, camera, wrap, para, sticker, img, cloud};
+window.TPLX = {mau, camera, keyAt, actor, prop, wrap, para, sticker, img, cloud};
 })();

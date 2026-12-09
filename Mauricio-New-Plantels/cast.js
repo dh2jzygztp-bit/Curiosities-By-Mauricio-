@@ -2,12 +2,15 @@
 // =====================================================================
 //  MAURICIO NEW PLANTELS — guest cast (from the Arkhipov short)
 //  Full-body characters drawn in the same style as Mauricio:
-//  arkhipov, captain, politruk, sailor, sailor2.
+//  arkhipov, captain, politruk, sailor, sailor2, and `boy` (an ~8-year-old in starry pajamas,
+//  shorter, with a bigger head and messy bedhead hair).
 //  Mauricio himself is NOT here: CAST.toon(c, 'mauricio', ...) draws the new Mauricio (MAU.mauFull).
 //    CAST.toon(c, who, x, feetY, scale, {expr, talk, armL, armR, flip, blink, tilt, sweat, medal})
 //  Add a new guest by adding an entry to CH (kind 'off' = officer, 'sailor').
 //  expr: neutral happy talk wow think blown nope haha uhoh ohno trust huh determined angry sad relief no calm
-//  arms: down relax hips book point pointHi fwd wipe fist up wave chin
+//  arms: down relax hips book point pointHi fwd wipe fist up wave chin tap tapHi sprinkle
+//  boy only: holdR(c, x, y, angle) draws a prop in his right hand; arms whose name starts with
+//  'point' or 'tap' show an index finger.
 // =====================================================================
 (function(){
 
@@ -23,12 +26,14 @@ const CH = {
   politruk: {kind:'off', skin:'#F3CDB0', hair:'#7A5634', cheek:'#EE9B86', brow:'#5A3E24', uni:'#1E2A46', uniL:'#2C3C62', gold:'#E8B931', cap:'#1A1F2C', sw:76, hw:72, legW:30, nose:true, glasses:true},
   sailor:   {kind:'sailor', skin:'#F0C29C', hair:'#3A2A1C', cheek:'#EE9B86', brow:'#2E1F14', stripes:'#22307A', pants:'#2C3550', sw:66, hw:62, legW:26, nose:true},
   sailor2:  {kind:'sailor', skin:'#E2A97E', hair:'#1C1410', cheek:'#D98870', brow:'#1C1410', stripes:'#22307A', pants:'#2C3550', sw:70, hw:66, legW:26, nose:true},
+  boy:      {kind:'kid', skin:'#F6C9A4', hair:'#6B3E1F', hairL:'#9A6236', cheek:'#F59A8A', brow:'#4A2A12', pj:'#5C9CE6', pjD:'#3F7CC4', pjStar:'#FFE066', slipper:'#FF8787', sw:60, hw:56, legW:28, nose:true, freckles:true},
 };
 
 // arm presets: [shoulder angle (0 = straight down, + = outward/up), elbow bend]
 const ARMS = {
   down:[.16,.04], relax:[.22,-.18], hips:[.75,-1.9], book:[.32,-2.05], point:[2.05,-.15], pointHi:[2.5,-.1],
   fwd:[1.62,.1], wipe:[2.8,1.5], fist:[.4,-.9], up:[2.75,.15], wave:[2.3,.45], chin:[.3,-2.5],
+  tap:[1.5,.12], tapHi:[2.4,-.7], sprinkle:[1.95,-.75],
 };
 const armOf = a => (typeof a === 'string' ? ARMS[a] : a) || ARMS.down;
 function mixArm(a, b, k){ a = armOf(a); b = armOf(b); return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k]; }
@@ -53,6 +58,9 @@ const EXPR = {
   relief:    {brow:[-.15,-.15,-6], eyes:'c', mouth:'smile'},
   no:        {brow:[.45,.45,6],  eyes:'n', mouth:'no'},
   calm:      {brow:[.08,.08,0],  eyes:'n', mouth:'flat'},
+  mischief:  {brow:[.28,-.12,-4], eyes:'n', mouth:'grin', look:[.55,-.1]},
+  guilty:    {brow:[-.38,-.38,-2], eyes:'n', mouth:'wavy', look:[-.35,.65]},
+  sleepy:    {brow:[0,0,2],     eyes:'h', mouth:'flat'},
 };
 
 function ln(c, pts, w, col){ c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.lineWidth=w; c.strokeStyle=col; c.lineCap='round'; c.lineJoin='round'; c.stroke(); }
@@ -63,6 +71,7 @@ function toon(c, sp, x, y, s, p = {}){
   if (sp === 'mauricio') return MAU.mauFull(c, x, y, s, Object.assign({}, p, {armL:CH_ARM(p.armL), armR:CH_ARM(p.armR)}));
   const S = typeof sp === 'string' ? CH[sp] : sp;
   const E = EXPR[p.expr || 'neutral'] || EXPR.neutral;
+  if (S.kind === 'kid') return kid(c, S, E, x, y, s, p);
   c.save(); c.translate(x, y); c.scale(s, s);
   if (p.flip) c.scale(-1, 1);
   c.lineJoin = 'round'; c.lineCap = 'round';
@@ -152,11 +161,11 @@ function toon(c, sp, x, y, s, p = {}){
 }
 
 function head(c, S, E, p){
-  const off = S.kind !== 'mau';
+  const off = S.kind !== 'mau', kidH = S.kind === 'kid';
   c.strokeStyle = OUTLINE; c.lineWidth = 5;
-  if (off){ for (const sx of [-1, 1]){ c.fillStyle = S.skin; c.beginPath(); c.ellipse(sx*86, 6, 15, 20, 0, 0, Math.PI*2); c.fill(); c.stroke(); } }
+  if (off){ for (const sx of [-1, 1]){ c.fillStyle = S.skin; c.beginPath(); c.ellipse(sx*(kidH ? 100 : 86), kidH ? 14 : 6, kidH ? 17 : 15, kidH ? 22 : 20, 0, 0, Math.PI*2); c.fill(); c.stroke(); } }
   c.fillStyle = S.skin; c.beginPath();
-  if (off) c.ellipse(0, 0, 84, 92, 0, 0, Math.PI*2); else c.arc(0, 0, 90, 0, Math.PI*2);
+  if (kidH) c.ellipse(0, 0, 102, 98, 0, 0, Math.PI*2); else if (off) c.ellipse(0, 0, 84, 92, 0, 0, Math.PI*2); else c.arc(0, 0, 90, 0, Math.PI*2);
   c.fill(); c.stroke();
   // hair
   if (S.kind === 'mau'){
@@ -176,16 +185,18 @@ function head(c, S, E, p){
     // pilotka cap
     c.fillStyle = S.stripes; c.beginPath(); c.moveTo(-70, -56); c.lineTo(70, -56); c.lineTo(52, -96); c.quadraticCurveTo(0, -84, -52, -96); c.closePath(); c.fill(); c.stroke();
     c.fillStyle = '#C0392B'; c.beginPath(); c.arc(0, -72, 7, 0, Math.PI*2); c.fill();
+  } else if (kidH){
+    kidHair(c, S);
   } else {
     c.fillStyle = S.hair; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*84, -40); c.quadraticCurveTo(sx*92, -10, sx*80, 8); c.lineTo(sx*70, -40); c.closePath(); c.fill(); }
   }
   // eyes
   const look = p.look || E.look || [0, 0];
   const wide = E.eyes === 'w';
-  const er = off ? 19 : 22, pr = wide ? 7 : (off ? 9 : 10);
-  const ey = off ? -6 : -8;
+  const er = kidH ? 25 : (off ? 19 : 22), pr = wide ? (kidH ? 9 : 7) : (kidH ? 12 : (off ? 9 : 10));
+  const ey = kidH ? 0 : (off ? -6 : -8);
   for (const sx of [-1, 1]){
-    const ex = sx*32;
+    const ex = sx*(kidH ? 38 : 32);
     if (p.blink || E.eyes === 'c' || (E.eyes === 'wink' && sx < 0)){
       c.lineWidth = 6; c.beginPath(); c.arc(ex, ey+6, er*.8, Math.PI*1.15, Math.PI*1.85); c.stroke(); continue;
     }
@@ -199,7 +210,7 @@ function head(c, S, E, p){
   for (const sx of [-1, 1]){
     const a = sx < 0 ? E.brow[0] : E.brow[1];
     const by = ey - er - 14 + E.brow[2] + (sx > 0 ? -5 : 0);
-    const bx = sx*32, d = Math.tan(a)*20;
+    const bx = sx*(kidH ? 38 : 32), d = Math.tan(a)*20;
     const yl = sx < 0 ? by - d : by + d, yr = sx < 0 ? by + d : by - d;
     c.beginPath(); c.moveTo(bx - 20, yl); c.quadraticCurveTo(bx, (yl + yr)/2 - 7, bx + 20, yr);
     c.stroke();
@@ -208,12 +219,13 @@ function head(c, S, E, p){
   // glasses
   if (S.glasses){ c.lineWidth = 5; for (const sx of [-1, 1]){ c.beginPath(); c.arc(sx*32, ey, er+8, 0, Math.PI*2); c.stroke(); } c.beginPath(); c.moveTo(-6, ey); c.lineTo(6, ey); c.stroke(); }
   // cheeks
-  c.fillStyle = S.cheek; c.globalAlpha = .75; for (const sx of [-1, 1]){ c.beginPath(); c.ellipse(sx*56, 30, 15, 9, 0, 0, Math.PI*2); c.fill(); } c.globalAlpha = 1;
+  c.fillStyle = S.cheek; c.globalAlpha = .75; for (const sx of [-1, 1]){ c.beginPath(); c.ellipse(sx*(kidH ? 64 : 56), kidH ? 38 : 30, 15, 9, 0, 0, Math.PI*2); c.fill(); } c.globalAlpha = 1;
+  if (S.freckles){ c.fillStyle = 'rgba(150,80,40,.55)'; for (const sx of [-1, 1]) for (const [fx, fy] of [[50, 22], [62, 16], [72, 24], [58, 30]]){ c.beginPath(); c.arc(sx*fx, fy, 3, 0, Math.PI*2); c.fill(); } }
   // nose
   if (S.nose){ c.strokeStyle = 'rgba(120,60,40,.75)'; c.lineWidth = 4; c.beginPath(); c.moveTo(2, 4); c.quadraticCurveTo(-10, 26, 6, 28); c.stroke(); c.strokeStyle = OUTLINE; }
   if (S.mustache){ c.fillStyle = '#1b1b1b'; c.beginPath(); c.moveTo(-34, 44); c.quadraticCurveTo(0, 26, 34, 44); c.quadraticCurveTo(0, 38, -34, 44); c.fill(); }
   // mouth
-  const my = 50, k = p.talk || 0;
+  const my = kidH ? 58 : 50, k = p.talk || 0;
   let m = E.mouth;
   if (k > 0.05 && !['grin', 'teeth', 'shout', 'o'].includes(m)) m = 'talk';
   c.lineWidth = 5; c.strokeStyle = OUTLINE;
@@ -272,6 +284,54 @@ function head(c, S, E, p){
     c.strokeStyle = S.gold; c.lineWidth = 4; c.beginPath(); c.moveTo(-82, -54); c.lineTo(82, -54); c.stroke(); c.strokeStyle = OUTLINE;
     c.restore();
   }
+}
+function kidHair(c, S){
+  c.fillStyle = S.hair; c.strokeStyle = OUTLINE; c.lineWidth = 5;
+  c.beginPath(); c.moveTo(-104, 6); c.bezierCurveTo(-118, -84, -62, -128, 0, -126); c.bezierCurveTo(68, -128, 118, -86, 104, 4);
+  for (const [hx, hy] of [[94, -30], [80, -44], [66, -26], [48, -58], [30, -34], [8, -62], [-14, -36], [-36, -62], [-54, -34], [-74, -52], [-88, -26], [-98, -36]]) c.lineTo(hx, hy);
+  c.closePath(); c.fill(); c.stroke();
+  // cowlick tufts
+  c.beginPath(); c.moveTo(-18, -120); c.quadraticCurveTo(-40, -176, -2, -170); c.quadraticCurveTo(-14, -146, 4, -124); c.closePath(); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(8, -124); c.quadraticCurveTo(30, -168, 52, -150); c.quadraticCurveTo(28, -144, 24, -118); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = S.hairL; c.lineWidth = 7; c.beginPath(); c.moveTo(-50, -102); c.quadraticCurveTo(0, -122, 50, -104); c.stroke(); c.strokeStyle = OUTLINE;
+}
+// ~8-year-old kid: shorter body, big head, pajamas with stars, fluffy slippers
+function kid(c, S, E, x, y, s, p){
+  c.save(); c.translate(x, y); c.scale(s, s); if (p.flip) c.scale(-1, 1);
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  const sw = S.sw, hw = S.hw, shY = -300, hemY = -150;
+  if (!p.noShadow){ c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(0, 0, 84, 13, 0, 0, Math.PI*2); c.fill(); }
+  const step = p.walk ? Math.sin(p.walk)*14 : 0;
+  limb(c, [[-22, hemY + 4], [-24 + step, -16]], S.legW, S.pj); limb(c, [[22, hemY + 4], [24 - step, -16]], S.legW, S.pj);
+  for (const sx of [-1, 1]){ const fx = sx*30 + (sx < 0 ? step : -step); c.fillStyle = S.slipper; c.strokeStyle = OUTLINE; c.lineWidth = 5; c.beginPath(); c.ellipse(fx, -10, 34, 16, 0, 0, Math.PI*2); c.fill(); c.stroke(); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(fx + sx*14, -20, 10, 0, Math.PI*2); c.fill(); c.stroke(); }
+  const arm = side => {
+    const name = side < 0 ? (p.armL || 'down') : (p.armR || 'down');
+    const [a1, a2] = armOf(name);
+    const sx = side*(sw - 12), sy = shY + 16;
+    const ex = sx + side*Math.sin(a1)*72, ey = sy + Math.cos(a1)*72;
+    const a = a1 + a2, hx = ex + side*Math.sin(a)*68, hy = ey + Math.cos(a)*68;
+    return {sx, sy, ex, ey, hx, hy, dir:[side*Math.sin(a), Math.cos(a)], finger:typeof name === 'string' && (name.startsWith('point') || name.startsWith('tap')), side};
+  };
+  const AL = arm(-1), AR = arm(1);
+  const torso = () => { c.beginPath(); c.moveTo(-sw + 16, shY); c.quadraticCurveTo(-sw, shY, -sw, shY + 22); c.lineTo(-hw - 4, hemY); c.quadraticCurveTo(0, hemY + 14, hw + 4, hemY); c.lineTo(sw, shY + 22); c.quadraticCurveTo(sw, shY, sw - 16, shY); c.closePath(); };
+  torso(); c.fillStyle = S.pj; c.fill();
+  c.save(); torso(); c.clip(); c.fillStyle = S.pjStar; for (const [sx2, sy2] of [[-30, shY + 40], [26, shY + 70], [-14, shY + 110], [34, shY + 128], [-40, shY + 96]]){ MAU.star(c, sx2, sy2, 11, 5); c.fill(); } c.fillStyle = S.pjD; c.fillRect(-sw, hemY - 14, sw*2, 14); c.restore();
+  torso(); c.strokeStyle = OUTLINE; c.lineWidth = 5; c.stroke();
+  c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(-26, shY); c.lineTo(0, shY + 34); c.lineTo(26, shY); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#FFFFFF'; for (const by of [shY + 56, shY + 92, shY + 128]){ c.beginPath(); c.arc(0, by, 6, 0, Math.PI*2); c.fill(); c.lineWidth = 3; c.stroke(); }
+  for (const A of [AL, AR]){ limb(c, [[A.sx, A.sy], [A.ex, A.ey]], 24, S.pj); limb(c, [[A.ex, A.ey], [A.hx, A.hy]], 22, S.pj); c.fillStyle = S.pjD; c.lineWidth = 4; c.beginPath(); c.arc(A.hx - A.dir[0]*8, A.hy - A.dir[1]*8, 13, 0, Math.PI*2); c.fill(); c.stroke(); }
+  if (p.holdR) p.holdR(c, AR.hx, AR.hy, Math.atan2(AR.dir[1], AR.dir[0]));
+  for (const A of [AL, AR]){
+    c.fillStyle = S.skin; c.strokeStyle = OUTLINE; c.lineWidth = 5;
+    if (A.finger){ const fx = A.hx + A.dir[0]*30, fy = A.hy + A.dir[1]*30; limb(c, [[A.hx, A.hy], [fx, fy]], 9, S.skin); }
+    c.beginPath(); c.arc(A.hx, A.hy, 16, 0, Math.PI*2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(A.hx - A.dir[1]*12*A.side, A.hy + A.dir[0]*12*A.side, 6, 8, 0, 0, Math.PI*2); c.fill(); c.stroke();
+  }
+  c.fillStyle = S.skin; c.lineWidth = 5; c.beginPath(); c.rect(-12, shY - 22, 24, 24); c.fill(); c.stroke();
+  c.save(); c.translate(p.headX || 0, -400 + (p.headY || 0)); c.rotate(p.tilt || 0);
+  head(c, S, E, p);
+  c.restore();
+  c.restore();
 }
 window.CAST = {toon, CH, EXPR, ARMS, mixArm, armOf};
 
