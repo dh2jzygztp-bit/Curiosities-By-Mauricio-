@@ -55,9 +55,9 @@ const CAM0 = [[0, 1.15, 3.9], [0, 1.0, 0], 42];   // frame 0 — the last shot e
 shot(at(0), D => ({...STAGE(['WARREN', 'BUFFETT']), cam:K(D, ...CAM0, [0, 1.48, 2.15], [0, 1.45, 0], 34),
   things:[B(0, 0, 66, [[0, 'smug', 'hips', 'relax'], [.45, 'grin', 'thumbs', 'relax']], {fit:false})],
   big:[[0, 1.35, '99%', '#FFD23C', .6]], shake:[.02], sfx:[[0, 'hit', .9], [0, 'boom', .5], [.02, 'whoosh', .8], [.35, 'cash', .7]]}));
-shot(at(0, .5), D => ({...STAGE(['YOUR', 'WEALTH'], {rain:0}), bars:{at:-.45, step:.1},
-  cam:K(D, [.7, 1.3, 6.2], [.4, 2.0, -2.4], 42, [.4, 1.4, 5.5], [.4, 2.1, -2.4]),
-  things:[B(-1.1, 1.6, 66, [[0, 'talk', 'relax', 'present'], [.6, 'smug', 'hips', 'present']])],
+shot(at(0, .5), D => ({...STAGE(['YOUR', 'WEALTH'], {rain:0}), screen:{lines:['YOUR', 'WEALTH'], size:300, fit:.22}, bars:{at:-.45, step:.1},
+  cam:K(D, [-.1, 1.4, 6.4], [-.1, 2.0, -2.4], 42, [-.3, 1.5, 5.7], [-.1, 2.1, -2.4]),
+  things:[B(-1.6, 1.6, 66, [[0, 'talk', 'relax', 'present'], [.6, 'smug', 'hips', 'present']])],
   tags:[tag('AFTER AGE 50', .12)], punch:[.12], punchK:.18, sfx:[[0, 'swish', .6], [.12, 'flip', .9]]}));
 // ---------- 1  "You are Warren Buffett."
 shot(at(1), D => ({...STAGE(['WARREN', 'BUFFETT']), cam:K(D, [.2, 2.0, 3.6], [0, 1.45, -2], 42, [-.15, 1.95, 3.2], [0, 1.45, -2]),
@@ -86,9 +86,9 @@ shot(at(5, .55), D => { const bx = t => -1.5 + 2.5*t/D, coin = c0 => ({t:'coin',
 shot(at(6), D => ({scene:'mill', exposure:1.25, cam:K(D, [-1.2, 1.3, 2.2], [-1.0, 1.25, -2], 42, [-.1, 1.3, 1.8], [-.2, 1.25, -2]),
   things:[B(-1.6, -2, 35, [[0, 'smug', 'relax', 'hold']], {hold:'key', to:[-.2, -2], toDur:D, walk:7})],
   count:{at:0, dur:.6, from:1941, to:1965, raw:true, size:140, y:.15}, tags:[badge('AGE 35')], sfx:[[0, 'flip', 1], [.05, 'swish', .5]]}));
-shot(at(6, .35), D => ({scene:'mill', exposure:1.25, cam:K(D, [1.6, .45, 2.6], [-.3, 4.5, -9], 46, [1.2, .45, 2.2], [-.3, 5.2, -9]),
+shot(at(6, .35), D => ({scene:'mill', exposure:1.25, cam:K(D, [1.0, .45, 2.6], [.2, 3.0, -9], 46, [.7, .45, 2.2], [.2, 3.4, -9]),
   things:[B(0, -2, 35, [[0, 'proud', 'hips', 'hold']], {hold:'key'})], sfx:[[0, 'swish', .5], [.1, 'rumble', .6]]}));
-shot(at(6, .72), D => ({scene:'mill', exposure:1.25, cam:K(D, [0, 1.2, 6.5], [0, 4.0, -9], 46, [0, 1.8, 10.2], [0, 6.5, -10], 48),
+shot(at(6, .72), D => ({scene:'mill', exposure:1.25, cam:K(D, [0, 1.9, 7.6], [0, 6.1, -9], 48, [0, 2.2, 10.4], [0, 6.5, -10], 48),
   things:[B(0, -2, 35, [[0, 'proud', 'hips', 'hold']], {hold:'key'})], punch:[.08], sfx:[[.08, 'stamp', 1]]}));
 // ---------- 7  "And it makes you billions."  REVEAL
 shot(at(7), D => ({scene:'vault', rain:1, bloom:1.5, cam:K(D, [0, 2.0, 6.5], [0, 1.7, -2], 46, [0, 1.6, 4.2], [0, 1.6, -2], 42),
@@ -148,15 +148,15 @@ shot(at(16, .3), D => ({scene:'street', time:'sunset', sway:.5, cam:K(D, [.9, 1.
   things:[B(.8, -2.5, 96, [[0, 'calm', 'down', 'cane'], [.15, 'happy', 'wave', 'cane']], {cane:true, flip:true, op:1, opTo:0, opAt:.55, opDur:.6})],
   sfx:[[0, 'wind', .4], [.55, 'ding', .35]]}));
 // ---------- 17  "The Oracle of Omaha."   18  "Worth 158 billion dollars."
-shot(at(17), D => ({scene:'gallery', cam:K(D, [4.2, 2.2, 2.6], [2.8, 2.6, -4], 42, [2.0, 2.0, 3.4], [.8, 2.4, -3]),
+shot(at(17), D => ({scene:'gallery', cam:K(D, [2.6, 2.75, 3.2], [.6, 2.3, -3.5], 46, [2.0, 2.7, 3.4], [.3, 2.2, -3], 41),
   things:[B(1.5, -.8, 11, [[0, 'wow', 'down', 'down']], {look:[-.5, -.8]})], sfx:[[0, 'swish', .6]]}));
-shot(at(18), D => ({scene:'gallery', cam:K(D, [.2, 3.2, 1.6], [0, 3.3, -4], 42, [.1, 3.2, 1.2], [0, 3.25, -4]),
+shot(at(18), D => ({scene:'gallery', cam:K(D, [.2, 3.85, 1.6], [0, 3.95, -4], 42, [.1, 3.85, 1.2], [0, 3.9, -4]),
   count:{at:.05, dur:D*.8, from:0, to:158, prefix:'$', suffix:' BILLION', raw:true, size:120, y:.14}, sfx:[[.05, 'flip', 1], [D*.85, 'cash', 1]]}));
-shot(at(18, .55), D => ({scene:'gallery', cam:K(D, [1.2, 1.7, 3.2], [.8, 1.9, -3], 42, [1.0, 1.6, 2.8], [.8, 1.9, -3]),
+shot(at(18, .55), D => ({scene:'gallery', cam:K(D, [.3, 1.7, 4.8], [.3, 1.9, -3], 42, [.15, 1.6, 4.4], [.15, 1.9, -3]),
   things:[B(1.5, -.8, 11, [[0, 'happy', 'down', 'thumbs']], {look:[-.5, -.8]})], count:{at:0, dur:.01, from:158, to:158, prefix:'$', suffix:' BILLION', raw:true, size:120, y:.14},
   sfx:[[0, 'swish', .5]]}));
 // ---------- 19  "Rich is a number."   20  "What will you be remembered for?"  → pulls back to frame 0 (loop)
-shot(at(19), D => ({...STAGE(['$158B']), screen:{lines:['$158B'], size:190, fit:.26}, cam:K(D, [0, 1.75, 2.3], [0, 1.55, 0], 38, [0, 1.75, 2.0], [0, 1.55, 0], 36),
+shot(at(19), D => ({...STAGE(['$158B']), screen:{lines:['$158B'], size:190, fit:.26}, cam:K(D, [0, 1.35, 2.8], [0, 1.62, 0], 42, [0, 1.35, 2.5], [0, 1.62, 0], 40),
   things:[B(0, 0, 66, [[0, 'calm', 'down', 'down']], {fit:false})], sfx:[[0, 'swish', .5]]}));
 shot(at(20), D => ({...STAGE(['WARREN', 'BUFFETT']), cam:[[0, [0, 1.3, 2.6], [0, 1.55, 0], 40], [D, ...CAM0]],
   things:[B(0, 0, 66, [[0, 'calm', 'down', 'down'], [Math.max(.2, D - .9), 'smug', 'hips', 'relax']], {fit:false})], sfx:[[0, 'whoosh', .4]]}));

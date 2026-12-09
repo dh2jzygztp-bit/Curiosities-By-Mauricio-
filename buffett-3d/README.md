@@ -10,7 +10,7 @@ A ~46 s Short in the 3D "Rick" style (flat 2D billboards inside real Three.js wo
 |---|---|
 | long silences (19 pauses > 0.35 s, the longest 2.7 s), −16.1 LUFS | a synthesized "clock" bed (tick/tock, kick, bass, pad) under the whole video, a sound on every cut, a **flip** on every date and **cash** on every money moment; gaps between lines 0.22 s (0.30 after "Nope."); two-pass normalisation to −14 LUFS |
 | weak hook ("You are Warren Buffett. It's 1930.") and Buffett at ~12 % of the frame | opens on the surprise: **"99% of your wealth comes after you turn 50."** with a hard zoom from full body to a close-up, then the gold bars; the name comes right after |
-| "WARREN BUFFETT" cut at the edges, bills over the letters | stage text always fits the frame (`screen.fit`), bills fall only at the sides, close-ups show a short word (`$158B`) |
+| "WARREN BUFFETT" cut at the edges, bills over the letters | stage text always fits the frame (`screen.fit`), bills fall only at the sides, close-ups show a short word (`$158B`, low angle so it stays in frame). Every on-screen text was checked frame by frame: the mill sign hangs in front of the roof gables, the museum plaque is smaller and sits on the portrait frame, and the cameras keep each sign whole |
 | slow: 18 cuts in 52 s | **36 shots in ~46 s** (a cut every ~1.3 s, the longest 2.3 s for the fade at his death); zoom punches |
 | flat character vs 3D world | contact shadow + cast shadow on the ground; medium shots and close-ups so he fills the frame |
 

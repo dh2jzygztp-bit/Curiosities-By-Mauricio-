@@ -81,7 +81,7 @@ async function renderRange(browser, a, b, file, fps) {
   const measure = f => { const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], { encoding: 'utf8' }); const m = (r.stderr || '').match(/\{[\s\S]*\}/); return m ? JSON.parse(m[0]) : {}; };
   const toLufs = (src, target = -14) => { const dst = src.replace(/\.wav$/, '_n.wav'); let gain = 0, I = parseFloat(measure(src).input_i);
     for (let k = 0; k < 3 && isFinite(I) && Math.abs(target - I) > .25; k++){ gain += target - I;
-      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', src, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.84:attack=4:release=60:level=0`, dst]); I = parseFloat(measure(dst).input_i); }
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', src, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.76:attack=4:release=60:level=0`, dst]); I = parseFloat(measure(dst).input_i); }
     if (!fs.existsSync(dst)) fs.copyFileSync(src, dst); console.log(`  loudness ${isFinite(I) ? I.toFixed(1) : '?'} LUFS (target ${target})`); return dst; };
   const mux = (audio, out) => execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-i', toLufs(audio),
     '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',
