@@ -1,6 +1,6 @@
 # Why Can Goldfish REMEMBER You for Months?
 
-A short made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit, the sequel to *Why Do Goldfish Get HUGE in Lakes?* (the channel's best video). A boy taps on his goldfish's glass every morning, sure it forgets him in three seconds. Mauricio is in the story as a character (full body in `scene`, `narrator:false`, never the corner badge) and tells it in first person, in a calm, slow voice.
+A short made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit, the sequel to *Why Do Goldfish Get HUGE in Lakes?* (the channel's best video). A boy taps on his goldfish's glass every morning, sure it forgets him in three seconds. Mauricio is in the story as a character (full body in `scene`, `narrator:false`, never the corner badge) and tells it in first person: a calm voice, but at the fast pace of the goldfish short (about 3 words a second, short sentences).
 
 **Status: script ready, voiceover still needed.** `video.js` comes next.
 
@@ -8,40 +8,42 @@ A short made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit, th
 
 - `narration.txt`: the script with ElevenLabs voice tags, ready to paste. Tags used: `[curious]` `[calm]` `[upbeat]` `[surprised]` `[pause]`. No `[energetic]`, no whispers. Numbers are written as words.
 
-## Timing (about 102 words, 52 s at a calm pace)
+## Timing (162 words, about 53 s at the goldfish short's pace)
+
+The goldfish short reads 165 words in about 54 s (3.06 words a second, 7 words a sentence). This script is paced the same way.
 
 | time | beat | line |
 |---|---|---|
-| 0:00 | Hook: zoom on the boy's finger tapping the glass (three taps in the pause) | He tapped on the glass. Every single morning. |
-| 0:05 | The myth, in his words | "It forgets me in three seconds anyway." |
-| 0:09 | False happy ending, then the reversal | Harmless, right? Wrong. |
-| 0:12 | Open loop: Mauricio in the room, the fish hides | When I visited, the fish hid from him. |
-| **0:15** | **Problem 1** | But there is a problem. Goldfish remember for months… levers for food… |
-| 0:25 | Weirdest fact, placed where the goldfish short lost viewers | In Israel, they even learned to drive a tank on wheels. |
-| **0:29** | **Problem 2** | But there is another problem. Every tap = someone banging on your wall. |
-| 0:36 | Answers the open loop | And it remembered who did it. |
-| **0:40** | **Resolution** | So I told him: stop tapping. Feed it. Two weeks later… it swam up to greet him. |
-| 0:48 | Question for the comments (loops back to the tap) | What does your fish remember about you? |
+| 0:00 | Hook: zoom on the boy's finger tapping the glass | He tapped on the glass. Tap, tap, tap. Every single morning. |
+| 0:04 | The myth, in his words | "Relax, it forgets me in three seconds." |
+| 0:06 | False happy ending, then the reversal | Harmless, right? Wrong. |
+| 0:08 | Open loop: Mauricio comes over, the fish hides from the boy | One day, I came over for breakfast… Hiding. From him. |
+| **0:15** | **Problem 1** | But there is a problem. Goldfish don't forget in three seconds… a lever for food, only at the hour it worked. |
+| 0:25 | Weirdest fact, placed where the goldfish short lost viewers | In Israel, they even taught goldfish to drive. A fish tank on wheels! |
+| **0:29** | **Problem 2** | But there is another problem. Water carries sound… someone banging on your bedroom wall. |
+| 0:37 | Answers the open loop | And it remembered who did it. |
+| **0:40** | **Resolution** | So I told him: stop tapping. Feed it instead… the fish swam straight to the glass. Not hiding. Waiting for him. |
+| 0:51 | Question for the comments (loops back to the tap) | What does your fish remember about you? |
 
-If "But there is a problem" lands after 0:16 in the real audio, delete the `[pause]` after "Harmless, right?". The shots will be cut to the real phrase timings either way.
+These times are estimates at the goldfish short's speed. The shots will be cut to the real phrase timings from `voice.mp3`. If the audio runs over 55 s, raise the speed a little in ElevenLabs instead of cutting lines.
 
 ## Shot plan for `video.js`
 
-1. Extreme close-up: finger taps the glass, `hits` on each tap, the fish's eye flinches.
-2. Boy in pajamas tapping, a calendar flips the mornings.
-3. Boy grinning, "3 SECONDS" bubble.
+1. Extreme close-up: the finger taps the glass three times (`hits` on each tap), the fish's eye flinches.
+2. The boy in pajamas taps again while a calendar flips the mornings.
+3. The boy grins in a "3 SECONDS" bubble.
 4. Mauricio (full body) shrugs: "Harmless, right?"
 5. `nope` with a WRONG! stamp.
-6. Living room: Mauricio and the boy walk in, the fish hides behind the castle.
+6. Kitchen: Mauricio at breakfast; the boy walks to the tank and the fish shoots behind its castle.
 7. Problem 1: Mauricio *uhoh*, word PROBLEM.
 8. `versus`: 3 SECONDS against MONTHS.
-9. The goldfish pushes a lever and a pellet drops.
+9. The goldfish pushes a lever under a clock, and a pellet drops.
 10. The fish drives a tank on wheels across the floor (big `hits` moment).
 11. Problem 2: Mauricio *ohno*, word ANOTHER PROBLEM.
-12. The fish in its bed while the wall shakes: BANG, BANG.
+12. Sound waves ripple through the water. The fish is in bed, the wall shakes: BANG, BANG.
 13. The fish glares at the boy with menacing symbols.
-14. Mauricio tells the boy to stop. The boy feeds the fish.
-15. Two weeks later: the fish swims to the glass, a heart pops up.
+14. Mauricio tells the boy to stop. The boy feeds the fish under a clock.
+15. Two weeks later: the boy walks in, the fish swims to the glass, a heart pops up.
 16. `outro`: "What does your fish remember about you?"
 
 New things the kit needs: a boy character in `cast.js`, and goldfish, fish tank, lever and wheeled-tank props.
