@@ -156,15 +156,14 @@ T('sn_call', (c, lt, s, X) => {
 T('sn_crunch', (c, lt, s, X) => {
   const gt = s.s + lt, step = 8.64;
   S.frame(c, s, lt, X, [step], () => {
-    const cam = camAt([[0, -40, 330, 1.42], [1.3, 40, 380, 1.58]], lt);
-    const mx = lerp(120, 400, easeOut(prog(gt, 7.76, step)));
-    SET.garden(c, X.t, cam, {night:1, overgrown:1, damage:.3, wallSnails:16, sprinkler:false, flamingos:true, mid:c => {
-      // the huge dark shape in the weeds, eyes switch on at "huge"
-      const ek = prog(gt, 8.02, 8.3); glow(c, 900, 1330, 560, 'rgba(255,236,170,.34)'); P.snail(c, 900, 1520, 1.15, X.t, {dark:true, alpha:.95, stalk:lerp(.3, 1, ease(ek)), noShadow:true});
-    }});
+    const cam = camAt([[0, -40, 330, 1.28], [1.3, 20, 360, 1.38]], lt);
+    const mx = lerp(120, 330, easeOut(prog(gt, 7.76, step)));
+    SET.garden(c, X.t, cam, {night:1, overgrown:1, damage:.3, wallSnails:16, sprinkler:false, flamingos:true});
     layer(c, cam, 1, c => {
+      // the huge dark shape in the weeds (whole, in frame), eyes switch on at "huge"
+      const ek = prog(gt, 8.02, 8.3); glow(c, 790, 1450, 420, 'rgba(255,236,170,.34)'); P.snail(c, 790, 1650, .72, X.t, {dark:true, alpha:.95, stalk:lerp(.3, 1, ease(ek)), noShadow:true, flip:true});
       S.mFi(c, mx, 1640, 1.28, s, lt, X, [[7.7, 'calm', 'down|torch', [.6, .2]], [8.02, 'wow', 'down|torch', [.8, 0]], [step, 'shock', 'up|torch', [.2, .8]]],
-        {p:{walk:gt < step ? X.t*9 : 0, hold:SN.torch({ang:.32, len:1100}), kneeR:gt < step - .25 ? 0 : gt < step ? .9 : 0}});
+        {p:{walk:gt < step ? X.t*9 : 0, hold:SN.torch({ang:.32, len:360}), kneeR:gt < step - .25 ? 0 : gt < step ? .9 : 0}});
       if (gt >= step){ const u = gt - step; for (let i = 0; i < 8; i++){ const a = -2.6 + i*.45, v = 260; c.save(); c.translate(mx + 50 + Math.cos(a)*v*u*1.6, 1630 + Math.sin(a)*v*u*1.6 + 600*u*u); c.rotate(u*10 + i); poly(c, [[-14, -10], [16, -6], [4, 14]], i % 2 ? '#C8702E' : '#F0A85C', 4); c.restore(); }
         P.impact(c, mx + 120, 1300, prog(gt, step, step + .5), 'CRUNCH!', {r:170, size:70, rot:-.1}); }
     });
@@ -175,13 +174,13 @@ T('sn_crunch', (c, lt, s, X) => {
 // ================================================================= 9 — "under my boot." (he looks down... and behind him, two glowing eyes rise)
 T('sn_boot', (c, lt, s, X) => {
   const gt = s.s + lt;
-  const cam = camAt([[0, 0, 300, 1.3], [1.14, 60, 260, 1.48]], lt);
+  const cam = camAt([[0, 0, 300, 1.2], [1.14, 30, 270, 1.3]], lt);
   SET.garden(c, X.t, cam, {night:1, overgrown:1, damage:.3, wallSnails:16, sprinkler:false});
   layer(c, cam, 1, c => {
     const rise = easeOut(prog(gt, 9.3, 10.0));
-    P.snail(c, 820, lerp(1900, 1620, rise), 1.55, X.t, {dark:true, alpha:.95, stalk:lerp(.4, 1.1, rise), noShadow:true, flip:true});
-    S.mFi(c, 380, 1650, 1.35, s, lt, X, [[9.06, 'confused', 'down|torch', [.2, .9]], [9.44, 'oops', 'down|torch', [.3, .9]], [9.8, 'shock', 'cheek|torch', [.9, -.4]]], {p:{hold:SN.torch({ang:1.2, len:600}), kneeR:gt < 9.5 ? .7 : 0}});
-    if (gt > 9.8) glow(c, 820, 1100, 300, 'rgba(255,214,60,.18)');
+    glow(c, 750, 1420, 380, `rgba(255,236,170,${.3*rise})`); P.snail(c, 750, lerp(1760, 1610, rise), .82, X.t, {dark:true, alpha:.95, stalk:lerp(.4, 1.1, rise), noShadow:true, flip:true});
+    S.mFi(c, 380, 1650, 1.35, s, lt, X, [[9.06, 'confused', 'down|torch', [.2, .9]], [9.44, 'oops', 'down|torch', [.3, .9]], [9.8, 'shock', 'cheek|torch', [.9, -.4]]], {p:{hold:SN.torch({ang:1.7, len:420}), kneeR:gt < 9.5 ? .7 : 0}});
+    if (gt > 9.8) glow(c, 680, 1380, 220, 'rgba(255,214,60,.18)');
   });
   c.fillStyle = 'rgba(5,8,30,.15)'; c.fillRect(0, 0, W, H);
 }, s => [[.05, 'whoosh', .3], [.5, 'rumble', .25], [.74, 'sting', .5]]);
@@ -190,17 +189,17 @@ T('sn_boot', (c, lt, s, X) => {
 T('sn_same', (c, lt, s, X) => {
   const gt = s.s + lt;
   S.frame(c, s, lt, X, [s.s + .02], () => {
-    const cam = camAt([[0, 0, 60, 1.25], [.3, 0, 0, 1.0], [.46, -160, 40, 1.45, 0, 'snap'], [1.06, -160, 40, 1.55]], lt);
+    const cam = camAt([[0, 0, 60, 1.2], [.3, 0, 0, 1.0], [.46, 0, 40, 1.12, 0, 'snap'], [1.06, 0, 40, 1.18]], lt);
     SET.macro(c, X.t, cam, {night:1, bugs:false});
     let hx = 0, hy = 0;
     layer(c, cam, 1, c => {
-      P.snail(c, 560, 1560, 2.05, X.t, {expr:'happy', look:[.4, .1]});
-      [hx, hy] = S.heartAt(560, 1560, 2.05);
-      const ck = prog(gt, 10.62, 10.95); if (ck > 0){ c.save(); c.translate(hx, hy); c.beginPath(); c.ellipse(0, 0, 110, 96, 0, -1.4, -1.4 + TAU*ck); c.lineWidth = 18; c.strokeStyle = '#E03131'; c.stroke(); c.restore(); }
+      P.snail(c, 520, 1560, 1.45, X.t, {expr:'happy', look:[.4, .1]});
+      [hx, hy] = S.heartAt(520, 1560, 1.45);
+      const ck = prog(gt, 10.62, 10.95); if (ck > 0){ c.save(); c.translate(hx, hy); c.beginPath(); c.ellipse(0, 0, 84, 74, 0, -1.4, -1.4 + TAU*ck); c.lineWidth = 18; c.strokeStyle = '#E03131'; c.stroke(); c.restore(); }
     });
     // flashlight spot on the heart (screen space)
     const z = cam.z, sx = W/2 + (hx - W/2 - cam.x)*z, sy = H/2 + (hy - H/2 - cam.y)*z;
-    S.spot(c, sx, sy, 470, .26);
+    S.spot(c, sx, sy, 520, .24);
     // the old photo: tiny snail in the jar, same heart
     const pk = pop(gt, 10.8, .3); if (pk > 0){ c.save(); c.translate(820, 560); c.rotate(.08); c.scale(pk, pk); box(c, -170, -190, 340, 390, '#FFFFFF', 8, 8); box(c, -146, -166, 292, 270, '#FFE3EC', 6, 4);
       c.save(); c.beginPath(); c.rect(-146, -166, 292, 270); c.clip(); P.jar(c, 0, 96, .95, X.t, {lid:true}); c.restore(); text(c, 'TINY!', 0, 150, 56, {font:FONT_T, weight:400, color:OL}); c.restore(); }
@@ -211,11 +210,11 @@ T('sn_same', (c, lt, s, X) => {
 T('sn_hers', (c, lt, s, X) => {
   const gt = s.s + lt;
   S.frame(c, s, lt, X, [11.44], () => {
-    const cam = camAt([[0, 40, 330, 1.5], [.78, 40, 300, 1.6]], lt);
+    const cam = camAt([[0, 40, 300, 1.3], [.78, 40, 280, 1.38]], lt);
     SET.garden(c, X.t, cam, {night:1, overgrown:1, damage:.3, wallSnails:16, sprinkler:false});
     layer(c, cam, 1, c => {
-      S.mFi(c, 470, 1640, 1.25, s, lt, X, [[11.2, 'wow', 'hug|hug', [.2, .4]], [11.44, 'shock', 'hug|hug', [.3, .5]], [11.75, 'starstruck', 'hug|hug', [.2, .4]]],
-        {p:{hold:(cc, {AL, AR}) => { const fx = (AL.hx + AR.hx)/2, fy = (AL.hy + AR.hy)/2 + 70; P.snail(cc, fx - 20, fy, .62, X.t, {expr:gt > 11.6 ? 'smug' : 'happy', noShadow:true}); }}});
+      S.mFi(c, 330, 1650, 1.25, s, lt, X, [[11.2, 'wow', 'cheek|cheek', [.6, .4]], [11.44, 'shock', 'cheek|cheek', [.7, .5]], [11.75, 'starstruck', 'down|point', [.7, .4]]]);
+      P.snail(c, 720, 1660, .7, X.t, {expr:gt > 11.6 ? 'smug' : 'happy', look:[-.5, -.2]});
     });
     P.cbanner(c, 'HER SNAIL!', 540, 330, prog(gt, 11.4, 11.62), {size:112});
     const pk = pop(gt, 11.55, .3); if (pk > 0){ c.save(); c.translate(830, 760); c.rotate(-.08); c.scale(pk*.8, pk*.8); box(c, -150, -180, 300, 360, '#FFFFFF', 8, 8); box(c, -128, -158, 256, 250, '#FFE3EC', 6, 4);
@@ -296,8 +295,8 @@ T('sn_nocold', (c, lt, s, X) => {
         const sk = prog(gt, at, at + .18); if (sk > 0){ c.save(); c.scale(.72, .72); icon(c, 'cross', 0, -60, 1.6*easeBack(sk)); c.restore(); } text(c, label, 0, 150, 62, {font:FONT_T, weight:400, color:'#FFFFFF', stroke:OL, strokeW:11}); c.restore(); };
       card(300, 1000, b1, c => { for (let i = 0; i < 6; i++){ c.save(); c.translate(0, -40); c.rotate(i*TAU/6); line(c, [[0, 0], [0, -100]], 18, OL); line(c, [[0, 0], [0, -100]], 10, '#74C0FC'); line(c, [[-26, -66], [0, -46], [26, -66]], 8, '#74C0FC'); c.restore(); } }, 'COLD');
       card(780, 1000, b2, c => { NP.bird(c, -10, -40, 2.2, X.t, '#495057'); }, 'ENEMIES');
-      P.snail(c, 520, 1640, .8, X.t, {expr:'smug', look:[-.3, -.4]});
-      S.mBi(c, 920, 1580, 1.3, s, lt, X, [[17.5, 'nervous', 'cheeks', [-.6, -.3]], [18.4, 'wow', 'shrug', [-.6, -.3]]], {p:{sweat:true}});
+      P.snail(c, 330, 1650, .8, X.t, {expr:'smug', look:[-.3, -.4]});
+      S.mBi(c, 890, 1640, 1.1, s, lt, X, [[17.5, 'nervous', 'cheeks', [-.6, -.3]], [18.4, 'wow', 'shrug', [-.6, -.3]]], {p:{sweat:true}});
     });
   });
 }, s => [[.22, 'stamp', .8], [.84, 'stamp', .8]]);
@@ -305,14 +304,14 @@ T('sn_nocold', (c, lt, s, X) => {
 // ================================================================= 17 — "It's an all-you-can-eat buffet." (the yard is a feast; the snail wears a bib)
 T('sn_buffet', (c, lt, s, X) => {
   const gt = s.s + lt;
-  const cam = camAt([[0, -60, 260, 1.3], [1.26, 30, 260, 1.36]], lt);
+  const cam = camAt([[0, -20, 240, 1.18], [1.26, 20, 250, 1.24]], lt);
   SET.garden(c, X.t, cam, {sprinkler:false});
   layer(c, cam, 1, c => {
     // leaves and petals drifting into its mouth
-    const R = rng(4); for (let i = 0; i < 10; i++){ const ph = (X.t*.55 + i/10) % 1, fx = lerp(1250, 800, ph), fy = 1250 + Math.sin(i*2.3)*220*(1 - ph) + Math.sin(X.t*3 + i)*14; if (ph > .95) continue;
+    const R = rng(4); for (let i = 0; i < 10; i++){ const ph = (X.t*.55 + i/10) % 1, fx = lerp(1150, 620, ph), fy = lerp(1150, 1470, ph) + Math.sin(i*2.3)*200*(1 - ph) + Math.sin(X.t*3 + i)*14; if (ph > .95) continue;
       c.save(); c.translate(fx, fy); c.rotate(X.t + i); c.beginPath(); c.ellipse(0, 0, 18, 36, 0, 0, TAU); c.fillStyle = i % 3 ? '#51CF66' : '#FA5252'; c.fill(); c.lineWidth = 5; c.strokeStyle = OL; c.stroke(); c.restore(); }
-    P.snail(c, 470, 1640, 1.05, X.t, {expr:'chomp', bib:true});
-    S.mBi(c, 880, 1660, 1.45, s, lt, X, [[18.9, 'happy', 'thumbs', [-.6, -.4]], [19.66, 'starstruck', 'thumbs', [-.6, -.5]]]);
+    P.snail(c, 350, 1620, .95, X.t, {expr:'chomp', bib:true});
+    S.mBi(c, 860, 1640, 1.15, s, lt, X, [[18.9, 'happy', 'thumbs', [-.6, -.4]], [19.66, 'starstruck', 'thumbs', [-.6, -.5]]]);
   });
   P.cbanner(c, 'ALL YOU CAN EAT!', 540, 330, prog(gt, 19.6, 19.85), {size:104});
 }, s => [[.2, 'pop', .4], [.74, 'pop', .4], [.74, 'sparkle', .5]]);
@@ -326,10 +325,10 @@ T('sn_grow', (c, lt, s, X) => {
     layer(c, cam, 1, c => {
       let sz = .4; const lab = ['S', 'M', 'L', 'XL!']; let li = -1;
       steps.forEach((t0, i) => { const k = easeBack(prog(gt, t0, t0 + .2)); sz += k*[.2, .22, .25, .3][i]; if (gt >= t0) li = i; });
-      P.snail(c, 470, 1500, sz, X.t, {expr:li >= 3 ? 'smug' : 'happy'});
-      P.tape(c, 160, 1560, Math.max(320, 470 + 270*sz), 1560, X.t);
+      P.snail(c, 560, 1420, sz, X.t, {expr:li >= 3 ? 'smug' : 'happy'});
+      P.tape(c, 200, 1480, Math.max(380, 560 + 270*sz), 1480, X.t);
       if (li >= 0) P.tag(c, lab[li], 820, 420, pop(gt, steps[li], .2), {t:X.t, size:li === 3 ? 110 : 80, color:li === 3 ? '#E03131' : '#1C7ED6'});
-      S.mBi(c, 880, 1640, 1.4, s, lt, X, [[20.2, 'happy', 'idle', [-.7, -.2]], [20.6, 'wow', 'idle', [-.8, -.3]], [21.0, 'shock', 'cheeks', [-.8, -.4]]]);
+      S.mBi(c, 190, 1740, 1.2, s, lt, X, [[20.2, 'happy', 'idle', [.7, -.4]], [20.6, 'wow', 'idle', [.8, -.5]], [21.0, 'shock', 'cheeks', [.8, -.5]]]);
     });
   });
 }, s => [[.14, 'pop', .4], [.4, 'pop', .45], [.66, 'pop', .5], [.88, 'boom', .35]]);

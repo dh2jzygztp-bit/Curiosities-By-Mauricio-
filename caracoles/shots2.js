@@ -77,7 +77,7 @@ T('sn_walls', (c, lt, s, X) => {
     wall(c, X, cam, {damage:easeOut(prog(gt, 29.6, 30.9))*.7, snails:34});
     layer(c, cam, 1, c => {
       S.mFi(c, 300, 1760, 1.35, s, lt, X, [[29.4, 'wow', 'down|point', [.6, -.6]], [30.3, 'shock', 'cheek|cheek', [.6, -.6]]]);
-      P.snail(c, 760, 1700, .7, X.t, {expr:'chomp', flip:false});
+      P.snail(c, 680, 1700, .7, X.t, {expr:'evil', look:[.3, -.5]});
     });
   });
 }, s => [[.4, 'rumble', .3], [.88, 'hit', .35]]);
@@ -196,14 +196,15 @@ T('sn_2011', (c, lt, s, X) => {
 T('sn_back', (c, lt, s, X) => {
   const gt = s.s + lt, hit = 41.32;
   S.frame(c, s, lt, X, [hit], () => {
-    const cam = camAt([[0, 20, 220, 1.3], [1.08, 40, 240, 1.42]], lt);
+    const cam = camAt([[0, 20, 200, 1.18], [1.08, 30, 220, 1.26]], lt);
     SET.garden(c, X.t, cam, {year:'11'});
     layer(c, cam, 1, c => {
-      const up = easeBack(prog(gt, 41.2, 41.45));
-      P.snail(c, lerp(760, 690, up), 1660, .95, X.t, {expr:'evil', stalk:lerp(.2, 1.1, up)});
+      const jk = prog(gt, 41.2, 41.45), up = easeBack(jk);
+      // before the jump only its eyes peek over the rim; then it hops out IN FRONT of the pot
       // the flowerpot
-      c.save(); c.translate(820, 1680); poly(c, [[-150, -220], [150, -220], [110, 0], [-110, 0]], '#E8590C', 8); box(c, -170, -250, 340, 50, '#D9480F', 8, 8); for (let i = 0; i < 5; i++){ c.save(); c.translate(-80 + i*40, -250); c.rotate(-.6 + i*.3 + Math.sin(X.t + i)*.05); c.beginPath(); c.ellipse(0, -80, 24, 80, 0, 0, TAU); c.fillStyle = '#40C057'; c.fill(); c.lineWidth = 5; c.strokeStyle = OL; c.stroke(); c.restore(); } c.restore();
-      S.mFi(c, 300, 1660, 1.3, s, lt, X, [[41.0, 'calm', 'down|down', [.6, 0]], [hit, 'shock', 'cheek|cheek', [.8, .2]]]);
+      c.save(); c.translate(880, 1680); poly(c, [[-150, -220], [150, -220], [110, 0], [-110, 0]], '#E8590C', 8); box(c, -170, -250, 340, 50, '#D9480F', 8, 8); for (let i = 0; i < 5; i++){ c.save(); c.translate(-80 + i*40, -250); c.rotate(-.6 + i*.3 + Math.sin(X.t + i)*.05); c.beginPath(); c.ellipse(0, -80, 24, 80, 0, 0, TAU); c.fillStyle = '#40C057'; c.fill(); c.lineWidth = 5; c.strokeStyle = OL; c.stroke(); c.restore(); } c.restore();
+      if (jk > 0) P.snail(c, lerp(860, 620, up), 1700 - Math.sin(Math.PI*clamp(jk))*260, .9, X.t, {expr:'evil', stalk:1.1});
+      S.mFi(c, 260, 1660, 1.3, s, lt, X, [[41.0, 'calm', 'down|down', [.6, 0]], [hit, 'shock', 'cheek|cheek', [.8, .2]]]);
     });
     stamp(c, "THEY'RE BACK!", 560, 520, prog(gt, hit + .05, hit + .2), {color:'#D7261E', size:130, rot:-.1});
   });
