@@ -17,3 +17,11 @@ In July 1518 a woman began dancing in Strasbourg and couldn't stop. Within a mon
 
 ## Facts to keep careful
 Strasbourg, July 1518, the woman is usually named Frau Troffea. Numbers (30 in a week, ~400 in a month) come from later chronicles; deaths are reported but disputed, so the video only says "some never got up" and shows it gently (empty shoes, a candle). The council really did hire musicians and build a stage, then banned music and sent the dancers to the shrine of St. Vitus at Saverne, where they were given red shoes. Causes are still debated (ergot in mouldy bread, stress and famine, mass psychogenic illness).
+
+## Music (required credit: paste in the YouTube description)
+Upload `out/dancing-plague_with_music.mp4` (music mixed under the voice, ducked while he speaks).
+The song is CC BY 4.0, so the description MUST include:
+
+Music: "Pixel Peeker Polka - faster" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
