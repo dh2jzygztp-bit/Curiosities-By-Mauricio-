@@ -36,7 +36,7 @@ Oldest first. Each folder has its own README; the upload file has the YouTube ti
 | 16 | [`hummingbird/`](hummingbird/) | Why Do Hummingbirds Almost DIE Every Night? | 49 s | New Plantels kit | finished | `out/hummingbird_with_music.mp4` | `youtube.txt`, `thumbnail.jpg` |
 | 17 | [`ocean-sizes/`](ocean-sizes/) | How BIG Are Ocean Creatures Compared to YOU? | 53 s | New Plantels kit | finished | `out/ocean-sizes_with_music.mp4` | no `youtube.txt` or thumbnail yet |
 | 18 | [`cobra-effect/`](cobra-effect/) | Why Paying for Dead Cobras Made MORE Cobras | 51 s | New Plantels kit | finished | `out/cobra-effect_with_music.mp4` | `thumbnail.jpg` ("MORE COBRAS") and `youtube.txt` ready |
-| 19 | [`caracoles/`](caracoles/) | Why Did One Pet Snail Become 18,000 in Miami? (giant African land snail, 1966) | 55 s | New Plantels kit | finished | `out/caracoles_with_music.mp4` | no `youtube.txt` or thumbnail yet |
+| 19 | [`caracoles/`](caracoles/) | Why Did One Pet Snail Become 18,000 in Miami? (giant African land snail, 1966) | 55 s | New Plantels kit | finished | `out/caracoles_with_music.mp4` | `youtube.txt` ready, no thumbnail yet |
 
 `gustloff/GUION.md` is an earlier script for the same story, with Mauricio staging and lip-sync notes.
 
