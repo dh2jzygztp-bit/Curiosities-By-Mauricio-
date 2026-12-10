@@ -156,7 +156,7 @@ T('rb_same', (c, lt, s, X) => {
   const gt = s.s + lt, kz = ease(prog(lt, 0, 1.1)), cam = {x:lerp(0, 20, kz), y:lerp(0, -20, kz), z:lerp(1.0, 1.06, kz), r:0};
   SET.paper(c, X.t, cam, {bg:'#FFE9B8'});
   layer(c, cam, 1, c => {
-    S.mBH(c, 270, 950, 2.0, s, lt, X, [[9.9, 'happy', 'point', [.9, 0]], [10.4, 'smug', 'point', [.9, -.2]]]);
+    S.mBH(c, 300, 950, 1.9, s, lt, X, [[9.9, 'happy', 'point', [.9, 0]], [10.4, 'smug', 'point', [.9, -.2]]]);
     const k = easeBack(prog(lt, .05, .35)); c.save(); c.translate(690, 600); c.scale(k, k); P.rabbit(c, 0, 0, .95, X.t, {expr:'happy', ears:.7}); c.restore();
     const kc = prog(lt, .45, .7); if (kc > 0){ c.save(); c.translate(684, 594); c.strokeStyle = '#E03131'; c.lineWidth = 12; c.beginPath(); c.arc(0, 0, 62*easeOut(kc), 0, TAU*easeOut(kc)); c.stroke(); c.restore(); }
   });
