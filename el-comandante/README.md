@@ -54,6 +54,7 @@ Convertido en reglas:
 - **Espacios amplios pero llenos:** sin huecos vacíos y todo vivo. Gente al fondo, partículas, pájaros, cometas, vapor, etc.
 - **Caras de Mauricio bien hechas y naturales.** Calidad antes que cantidad de escenas. Las animaciones del cuerpo humano tienen que estar bien hechas.
 - **El final** dice "Now you know", y el último plano es igual al primero para que el reel se repita en bucle.
+- **Variante del final, para conseguir comentarios** (la pidió el usuario con *rabbits-australia*): en vez de "Now you know" (y sin "like and subscribe"), el video cierra con **una pregunta concreta que invita a comentar**, por ejemplo "Be honest: would YOU have opened that box?". Que sea barata de contestar y que no suene a petición. El último plano sigue siendo igual al primero, para el bucle.
 - **La música** sale solo de las pistas de Kevin MacLeod en `Mauricio-New-Plantels/music/`, con el crédito en la descripción.
 - **Apto para menores:** sin sangre, los cuchillos como truco de magia y la muerte nunca se muestra.
 
@@ -155,5 +156,6 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 |---|---|---|---|
 | `no-pain/` | Un niño en Pakistán que no sentía dolor (CIPA, gen SCN9A, analgésico de 2025) | "What would YOUR life be like if you couldn't feel pain?" | **Terminado:** `out/no-pain_with_music.mp4`, `thumbnail.jpg`, `youtube.txt` |
 | `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 52 planos en 71 s. El derrame del té es el gancho, el segundo destello y el final, así el bucle es perfecto. |
+| `rabbits-australia/` | 24 conejos soltados en Australia en 1859 que se volvieron cientos de millones (estructura "Goldfish": una acción pequeña con una consecuencia enorme) | "He let 24 rabbits loose on his farm… just for fun." | **Terminado:** `out/rabbits-australia_with_music.mp4`, `youtube.txt`. Toma "Adam – Radio Announcer" a 1.225× (55 s), música "Scheming Weasel (faster)", 41 planos en 55 s. El plano del gancho (el granjero abre la caja) es también el último, así el bucle es perfecto. **Cierra con una pregunta para comentar**, no con "Now you know". |
 
 Los siguientes temas están en `ideas.md`.

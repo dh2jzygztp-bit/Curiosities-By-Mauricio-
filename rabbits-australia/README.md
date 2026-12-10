@@ -1,0 +1,60 @@
+# 24 Rabbits Became 200 Million in Australia
+
+A 55-second vertical short made with the [Mauricio New Plantels](../Mauricio-New-Plantels/) kit, in the "El Comandante" style (see [`el-comandante/README.md`](../el-comandante/README.md)) and the "Goldfish" story structure: a small everyday action with a huge, visible consequence. In 1859 a farmer released 24 rabbits "just for fun". Mauricio narrates it, and acts in it: the neighbors call him years later and the whole hill moves under his boots.
+
+**Status: finished.** The video is `out/rabbits-australia_with_music.mp4`. A render also writes `out/rabbits-australia.mp4`, the same video without music. That file isn't committed.
+
+## Files
+
+- `video.js`: the video. 41 shots, the captions with exact word timings, the music and the transitions.
+- `base.js`: shared helpers copied from the Goldfish short (2.5D layers, camera, banners, tags, the `S` shot helpers).
+- `chars.js`: the props and cast for this story: the rabbit (side view, with a heart-shaped patch so it's "the same little rabbit"), small rabbits and swarms, the crate, a wombat, the virus and vial, flying cash, the rabbit-proof fence, a handset, dust and hearts, plus Mauricio's outback hat and helmet and the farmer and neighbor guests.
+- `sets.js`: the sets: the 1859 farm, the red outback (green, bare or dusk), the burrow cutaway and a paper backdrop.
+- `shots1.js`, `shots2.js`: the shot templates, timed to the voice. `S.hookScene` (the farmer opens the crate and 24 rabbits burst out) is the first shot and the very last frames, so the reel loops.
+- `voice.mp3`, `voice_env.js`: the ElevenLabs take ("Adam – Radio Announcer", stability 50, similarity 75, v4), with the pauses tightened and sped up 1.225× so the video is 55 s. `voice_take_original.mp3` is the untouched take (69.5 s). This take speaks slowly (about 2.4 words per second), which is why it needs more speed-up than the 1.07–1.09× used in other videos. To redo it from the kit folder, run `python3 tools/tighten.py ../rabbits-australia/voice_take_original.mp3 ../rabbits-australia/words_raw.json ../rabbits-australia/voice.mp3 --tempo 1.225 --keep "right?=0.30" "wrong.=0.34" "boots.=0.30" "problem.=0.30" "twist?=0.30" "back.=0.26" "thing.=0.20"`.
+- `narration_elevenlabs.txt`: the script that was pasted into ElevenLabs, with the emotion tags.
+- `words.json`, `captions.txt`, `caps.json`: the word timings of `voice.mp3`, the caption lines, and the captions built by `tools/caps.py`.
+- `youtube.txt`: the title, description (with the music credit and 5 hashtags) and a pinned comment.
+
+## How it's made
+
+- **Hook in the first frame:** the farmer is already moving at frame 0, standing by a closed crate marked "24 RABBITS". The voice says "He let twenty-four rabbits loose…" and the lid flies open on a crash zoom.
+- **Mauricio** is drawn with `mauricio.js` from the kit, full-body or bust, never inside a circle. He wears an outback hat, answers the neighbor's phone call, stands on the burrows' grass, wears a helmet for "war" and ends up asking the viewer the final question.
+- **No blur anywhere** (`noBlur: true`). Shots change with cuts, whips, flashes, irises and slides. Depth comes from parallax layers and camera moves.
+- **Fast pacing:** 41 shots in 55 s, about one every 1.3 s.
+- **Kid-safe:** no blood and no deaths on screen. "It killed most of them" is shown with a falling counter and an emptier field.
+- **It loops:** no fade at the start or end. The last 0.38 s (`rb_loop`) is the first frame again.
+- **It ends on a question,** not on "like and subscribe": "Be honest: would YOU have opened that box?" The card has YES and NO buttons, to invite a comment.
+- **Music:** "Scheming Weasel (faster version)" by Kevin MacLeod, ducked under the voice. The credit is in `youtube.txt`.
+
+## What the video claims, and how sure we are
+
+- **24 rabbits, Christmas Day 1859, Barwon Park, Thomas Austin:** the classic account (Cambridge, Smithsonian). Some sources (National Geographic, the National Museum of Australia) say 13.
+- **About 200 million rabbits today, all descended from his:** UNSW/PNAS 2022 for the descent. The 200 million figure has no clear primary source.
+- **600 million at the peak, in the late 1940s:** a single source (National Museum of Australia).
+- **Up to A$200 million a year to agriculture:** ABARES / PestSmart, at the high end of the range.
+- **321 threatened species affected:** a single source (invasives.org.au).
+- **The rabbit-proof fence, about 2,000 miles (3,256 km), 1901–1907:** Australian Geographic and Wikipedia. Rabbits had already crossed it before it was finished.
+- **Myxomatosis in 1950 killed most rabbits, and the survivors' offspring resisted it:** widely reported, but we didn't check a primary source.
+- **A doe can get pregnant the same day she gives birth:** a well-known rabbit biology fact, not checked against a primary source.
+- "His neighbors called me" is a storytelling device: Mauricio is a character, not a witness.
+
+## Render
+
+From the kit folder:
+
+```bash
+cd ../Mauricio-New-Plantels
+```
+
+```bash
+node tools/build.js ../rabbits-australia/video.js
+```
+
+That takes about 6 minutes and writes `out/rabbits-australia_with_music.mp4` (and the no-music copy).
+
+To see every shot as a contact sheet first:
+
+```bash
+node tools/stills.js ../rabbits-australia/video.js ../rabbits-australia/out/stills
+```

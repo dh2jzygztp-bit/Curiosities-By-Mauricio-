@@ -1,0 +1,8 @@
+# Render by-products: the no-music copy, the event log, thumbnail stills and the render's temporary segments.
+# Only out/rabbits-australia_with_music.mp4 is kept in git.
+out/rabbits-australia.mp4
+out/rabbits-australia_events.json
+out/rabbits-australia_seg*.mp4
+out/rabbits-australia_mix*.wav
+out/thumb/
+out/rabbits-australia_segs.txt
