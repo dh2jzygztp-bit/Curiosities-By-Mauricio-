@@ -14,7 +14,7 @@
 
 ## Fast path: read this first, so the user doesn't have to re-explain
 
-- **Read `el-comandante/flujo-rapido.md` at the start of any new video.** It has the whole agreed workflow (script → 2 voice takes → words/tighten/caps → shot plan → code → stills for approval → render → audio check → deliver), the exact commands and settings, and every preference the user already stated. Apply it without asking again. The newest complete example is `caracoles/`.
+- **Read `el-comandante/flujo-rapido.md` at the start of any new video.** Ready-to-paste prompts for a new session are in `el-comandante/prompts.md`. It has the whole agreed workflow (script → 2 voice takes → words/tighten/caps → shot plan → code → stills for approval → render → audio check → deliver), the exact commands and settings, and every preference the user already stated. Apply it without asking again. The newest complete example is `caracoles/`.
 - **Save tokens:**
   - Reply in Spanish, short.
   - Run renders and stills in the background.
