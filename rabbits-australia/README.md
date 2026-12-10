@@ -7,7 +7,7 @@ A 55-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 ## Files
 
 - `video.js`: the video. 41 shots, the captions with exact word timings, the music and the transitions.
-- `base.js`: shared helpers copied from the Goldfish short (2.5D layers, camera, banners, tags, the `S` shot helpers).
+- `base.js`: shared helpers copied from the Goldfish short (2.5D layers, camera, banners, tags, the `S` shot helpers). It also holds `NP.SAFE = {z:.9, y:110}`, which pulls every world camera back a little and tilts it down, so the action sits inside the Shorts safe zone (see below).
 - `chars.js`: the props and cast for this story: the rabbit (side view, with a heart-shaped patch so it's "the same little rabbit"), small rabbits and swarms, the crate, a wombat, the virus and vial, flying cash, the rabbit-proof fence, a handset, dust and hearts, plus Mauricio's outback hat and helmet and the farmer and neighbor guests.
 - `sets.js`: the sets: the 1859 farm, the red outback (green, bare or dusk), the burrow cutaway and a paper backdrop.
 - `shots1.js`, `shots2.js`: the shot templates, timed to the voice. `S.hookScene` (the farmer opens the crate and 24 rabbits burst out) is the first shot and the very last frames, so the reel loops.
@@ -22,6 +22,7 @@ A 55-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - **Mauricio** is drawn with `mauricio.js` from the kit, full-body or bust, never inside a circle. He wears an outback hat, answers the neighbor's phone call, stands on the burrows' grass, wears a helmet for "war" and ends up asking the viewer the final question.
 - **No blur anywhere** (`noBlur: true`). Shots change with cuts, whips, flashes, irises and slides. Depth comes from parallax layers and camera moves.
 - **Fast pacing:** 41 shots in 55 s, about one every 1.3 s.
+- **Made for the YouTube Shorts screen:** the player draws its own interface over the video (the top bar above y 190, the title and subscribe area below y 1500, and the like/comment/share buttons at x > 950 for y 900–1500, all of this approximate for a 1080×1920 canvas). So the captions sit at `capY` 1250 (two shots differ: `rb_boots` 1020, so the rabbits at his boots stay visible, and `rb_burrow` 1330, below the tunnel), with `captionStyle: {size: 76, maxW: 860}` so long chunks stay out of the button column. Faces, feet and the key objects sit between y 250 and 1480: `NP.SAFE` in `base.js` moves every world camera, and the busts, the crate, the YES/NO card, the "321" shot, the burrow and a few more shots were laid out again by hand. The first version had the captions at y 1750–1860, hidden by the Shorts interface. `tools/safezone.py` in the kit draws these zones over `tools/stills.js` frames.
 - **Kid-safe:** no blood and no deaths on screen. "It killed most of them" is shown with a falling counter and an emptier field.
 - **It loops:** no fade at the start or end. The last 0.38 s (`rb_loop`) is the first frame again.
 - **It ends on a question,** not on "like and subscribe": "Be honest: would YOU have opened that box?" The card has YES and NO buttons, to invite a comment.

@@ -53,6 +53,13 @@ Convertido en reglas:
 - **Sin blur en ningún sitio** (`noBlur: true`). La profundidad viene de las capas 2.5D y los movimientos de cámara.
 - **Espacios amplios pero llenos:** sin huecos vacíos y todo vivo. Gente al fondo, partículas, pájaros, cometas, vapor, etc.
 - **Caras de Mauricio bien hechas y naturales.** Calidad antes que cantidad de escenas. Las animaciones del cuerpo humano tienen que estar bien hechas.
+- **Zona segura de YouTube Shorts** (la pidió el usuario con *rabbits-australia*: "los subtítulos están muy abajo, recuerda que el formato es un Short"). El lienzo es de 1080×1920, pero la app de Shorts dibuja su interfaz encima: la barra de arriba (y < ~190), el título, el canal y el botón de suscribirse abajo (y > ~1500) y los botones de like, comentarios y compartir a la derecha (x > ~950, entre y 900 y 1500). Esos números son una aproximación; la interfaz cambia con las versiones de la app. Por eso:
+  - **Subtítulos:** `capY` ≈ **1250** (nunca por debajo de ~1380) y `captionStyle: {size: 76, maxW: 860}`, para que las frases largas no lleguen a la columna de botones.
+  - **Caras, pies y acción** entre y ≈ 250 y ≈ 1480. En los bustos, el centro de la cabeza en y ≈ 900–1050, para que la barbilla quede por encima del subtítulo.
+  - **Objetos clave** (la caja, los números, los botones SÍ/NO) por encima de y ≈ 1500 y fuera de x > 950. **Banners y números grandes** a partir de y ≈ 260.
+  - **Si un plano pide otro `capY`** para no tapar algo (por ejemplo, los conejos a los pies de Mauricio), cámbialo solo en ese plano. En *rabbits-australia* fueron 1020 y 1330.
+  - **En el código:** `rabbits-australia/base.js` tiene `NP.SAFE = {z: .9, y: 110}`, que aleja y baja un poco todas las cámaras del mundo (`NP.camAt`), para que Mauricio y la acción queden en esa franja.
+  - **Para comprobarlo:** `tools/safezone.py` (en el kit) dibuja las zonas rojas y la caja del subtítulo sobre los fotogramas de `tools/stills.js`.
 - **El final** dice "Now you know", y el último plano es igual al primero para que el reel se repita en bucle.
 - **Variante del final, para conseguir comentarios** (la pidió el usuario con *rabbits-australia*): en vez de "Now you know" (y sin "like and subscribe"), el video cierra con **una pregunta concreta que invita a comentar**, por ejemplo "Be honest: would YOU have opened that box?". Que sea barata de contestar y que no suene a petición. El último plano sigue siendo igual al primero, para el bucle.
 - **La música** sale solo de las pistas de Kevin MacLeod en `Mauricio-New-Plantels/music/`, con el crédito en la descripción.
@@ -68,7 +75,7 @@ Esto sale de los 6 fotogramas que estudiamos:
 - **2.5D:** escenarios muy detallados, paleta cálida, rayos de luz suaves y movimientos de cámara lentos con parallax. Ellos desenfocan el fondo; **nosotros no** (regla del usuario).
 - **Texto:**
   - **Banner superior:** caja crema con mayúsculas rojas gruesas, para lugares, edades y títulos. En el kit es `P.cbanner` (`no-pain/props.js`).
-  - **Subtítulos:** en el centro de la pantalla, 1–3 palabras a la vez, mayúsculas blancas con contorno negro y la **palabra clave en rojo** (`*palabra*`).
+  - **Subtítulos:** 1–3 palabras a la vez, mayúsculas blancas con contorno negro y la **palabra clave en rojo** (`*palabra*`). Van en el tercio de abajo pero **dentro de la zona segura de Shorts** (`capY` ≈ 1250 de 1920; la mitad exacta de la pantalla es 960), nunca pegados al borde de abajo, donde los tapa el título del Short.
 - **Tarjetas de papel** con barra roja arriba, como su documento "URGENTE". En el kit es `P.fileCard`.
 - **Símbolos de emoción:** gotas de sudor, venas de enfado y nubes de polvo.
 
@@ -116,7 +123,7 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 5. **La música:**
    - Ajustes: `tempo: 1.08`, `vol: .2`, `duck: .5`.
    - Se corta en los golpes de la historia: "Wrong." (con un rayado de disco), "Nothing.", "He didn't survive." (con una nota de piano) y justo antes del giro.
-6. **Revisar antes de renderizar:** `tools/stills.js` hace una hoja de contactos de todos los planos. Corrige los subtítulos que tapen caras, las etiquetas mal puestas y cualquier hueco vacío.
+6. **Revisar antes de renderizar:** `tools/stills.js` hace una hoja de contactos de todos los planos. Corrige los subtítulos que tapen caras, las etiquetas mal puestas y cualquier hueco vacío. Después pasa los fotogramas por `tools/safezone.py`: ningún subtítulo, cara u objeto clave debe quedar en las zonas rojas que tapa la interfaz de Shorts.
 7. **El render:** `node tools/build.js ../VIDEO/video.js` tarda unos 7 minutos para 70 s y escribe `out/VIDEO_with_music.mp4`.
 
 ---
@@ -156,6 +163,6 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
 |---|---|---|---|
 | `no-pain/` | Un niño en Pakistán que no sentía dolor (CIPA, gen SCN9A, analgésico de 2025) | "What would YOUR life be like if you couldn't feel pain?" | **Terminado:** `out/no-pain_with_music.mp4`, `thumbnail.jpg`, `youtube.txt` |
 | `yamaguchi/` | Tsutomu Yamaguchi, que sobrevivió a Hiroshima y a Nagasaki y vivió hasta los 93 | "What would YOU do if you survived an atomic bomb, and then a second one hit?" | **Terminado:** `out/yamaguchi_with_music.mp4`, `thumbnail.jpg` ("BOMBED TWICE"), `youtube.txt`. Toma B, música "Investigations", 52 planos en 71 s. El derrame del té es el gancho, el segundo destello y el final, así el bucle es perfecto. |
-| `rabbits-australia/` | 24 conejos soltados en Australia en 1859 que se volvieron cientos de millones (estructura "Goldfish": una acción pequeña con una consecuencia enorme) | "He let 24 rabbits loose on his farm… just for fun." | **Terminado:** `out/rabbits-australia_with_music.mp4`, `youtube.txt`. Toma "Adam – Radio Announcer" a 1.225× (55 s), música "Scheming Weasel (faster)", 41 planos en 55 s. El plano del gancho (el granjero abre la caja) es también el último, así el bucle es perfecto. **Cierra con una pregunta para comentar**, no con "Now you know". |
+| `rabbits-australia/` | 24 conejos soltados en Australia en 1859 que se volvieron cientos de millones (estructura "Goldfish": una acción pequeña con una consecuencia enorme) | "He let 24 rabbits loose on his farm… just for fun." | **Terminado:** `out/rabbits-australia_with_music.mp4`, `youtube.txt`. Toma "Adam – Radio Announcer" a 1.225× (55 s), música "Scheming Weasel (faster)", 41 planos en 55 s. El plano del gancho (el granjero abre la caja) es también el último, así el bucle es perfecto. **Cierra con una pregunta para comentar**, no con "Now you know". **Subtítulos y acción dentro de la zona segura de Shorts** (`capY` 1250). |
 
 Los siguientes temas están en `ideas.md`.

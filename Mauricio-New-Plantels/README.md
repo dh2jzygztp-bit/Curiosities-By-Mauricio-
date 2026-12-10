@@ -40,7 +40,7 @@ A shot looks like this:
 - `in`: transition into the shot: `cut` (default) `flash` `whip` `zoom` `swirl` `slide` `blur` `iris`.
 - `beats`: `[time, expression, pose]` changes during the shot. Mauricio snaps into each one with a little overshoot, cut-out style.
 - `say`: the caption. Words pop in one by one, and `*stars*` make a word red. Write `1962|nineteensixtytwo` to show "1962" but time it like the spoken words.
-- `capY:560`: move the captions of this shot up or down (the default is 1230, mid-screen), so they don't cover a face.
+- `capY:560`: move the captions of this shot up or down (the default is 1230), so they don't cover a face. For a YouTube Short keep them between about 1100 and 1380: the Shorts player covers the top bar (y < 190), the title/channel/subscribe area (y > 1500) and the button column (x > 950, y 900–1500), so a caption near the bottom edge is hidden. `captionStyle: {size:76, maxW:860}` keeps long chunks out of the button column. Check with `tools/safezone.py`.
 - `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
 - `cam:[[0, 1.3, 0, 300], [1.2, 1, 0, 0], [2, 1.6, -100, 500, 0, 'snap']]`: camera moves inside the shot (see *Camera moves* below).
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
@@ -161,7 +161,7 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - `sets.js`: story backgrounds (palace, plaster, cityNight, desert, mideast) and their props/icons.
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
-- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets.
+- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets. `tools/safezone.py`: draws the YouTube Shorts safe zone (top bar, bottom title area, button column) and the caption box over those stills, to check that no caption, face or key object is covered.
 - Voice and captions, in this order (see `../no-pain/` for a worked example):
   1. `tools/words.py`: word-by-word timings of a voice (needs `pip install faster-whisper`).
   2. `tools/tighten.py`: shortens the gaps between words, keeps the pauses you name, and can speed it up with `--tempo`. Run `words.py` again afterwards.

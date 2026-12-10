@@ -21,12 +21,16 @@ Object.assign(NP, {path, poly, box, dot, line, grad, fillAll, shade});
 
 // ---------------------------------------------------------------- camera
 // keys: [[t, x, y, z, r], ...] (eased between keys).  x/y = where the camera looks (offset from centre)
+// YouTube Shorts SAFE ZONE: the player covers the top ~190 px and everything below ~1500 px (title / channel / subscribe),
+// and the like / comment / share buttons sit at x > 950. So every world camera is pulled back a little (z) and tilted down (y):
+// faces, feet and the action end up between y 250 and y 1480, and the captions (capY ~1250) sit on the ground, under the chins.
+NP.SAFE = {z:.9, y:110};
 NP.camAt = function(keys, lt){
   keys = keys || [[0, 0, 0, 1, 0]];
   let i = 0; while (i < keys.length - 1 && lt >= keys[i + 1][0]) i++;
   const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
   const k = b === a ? 0 : ease(prog(lt, a[0], b[0]));
-  return {x:lerp(a[1], b[1], k), y:lerp(a[2], b[2], k), z:lerp(a[3] ?? 1, b[3] ?? 1, k), r:lerp(a[4] || 0, b[4] || 0, k)};
+  return {x:lerp(a[1], b[1], k), y:lerp(a[2], b[2], k) + NP.SAFE.y, z:lerp(a[3] ?? 1, b[3] ?? 1, k)*NP.SAFE.z, r:lerp(a[4] || 0, b[4] || 0, k)};
 };
 NP.layer = function(c, cam, f, fn){
   c.save(); c.translate(W/2, H/2); if (cam.r) c.rotate(cam.r*f);
