@@ -144,8 +144,8 @@ T('rb_boots', (c, lt, s, X) => {
   c.save(); c.translate(sh[0], sh[1]);
   SET.outback(c, X.t, cam, {green:0, bare:1});
   layer(c, cam, 1, c => {
-    S.mH(c, 540, 1740, 1.7, s, lt, X, [[8.54, 'shock', 'up|up', [0, 1]], [9.3, 'scream', 'flail|flail', [0, 1]]]);
-    const Rn = rng(5); for (let i = 0; i < 9; i++){ const t0 = .15 + i*.12, u = lt - t0; if (u < 0) continue; const px = 120 + (i*113 % 840), py = 1725 + (i % 3)*55, up = Math.sin(clamp(u*2.4, 0, 1)*Math.PI)*260;
+    S.mH(c, 540, 1770, 1.7, s, lt, X, [[8.54, 'shock', 'up|up', [0, 1]], [9.3, 'scream', 'flail|flail', [0, 1]]]);
+    const Rn = rng(5); for (let i = 0; i < 9; i++){ const t0 = .15 + i*.12, u = lt - t0; if (u < 0) continue; const px = 120 + (i*113 % 840), py = 1755 + (i % 3)*55, up = Math.sin(clamp(u*2.4, 0, 1)*Math.PI)*260;
       P.dust(c, px, py, .6, clamp(u*1.4), 5, i); P.rabbit(c, px, py - up, .3, X.t, {expr:i % 2 ? 'wow' : 'happy', flip:i % 2, hop:up > 60 ? .6 : 0}); }
   });
   c.restore();
@@ -196,7 +196,7 @@ T('rb_seven', (c, lt, s, X) => {
     const pos = [[170, 1340, .42, 0], [330, 1420, .44, 0], [760, 1420, .44, 1], [880, 1340, .42, 1], [210, 1640, .46, 0], [870, 1640, .46, 1], [540, 1665, .42, 0]];
     pos.forEach(([px, py, ps, fl], i) => { const k = easeBack(prog(lt, .25 + i*.17, .5 + i*.17)); if (k <= 0) return; c.save(); c.translate(px, py); c.scale(k, k); P.rabbit(c, 0, 0, ps, X.t + i, {expr:i % 3 ? 'happy' : 'smug', flip:!!fl}); c.restore(); });
   });
-  P.cbanner(c, '1 PERSON = 7 RABBITS', 540, 340, prog(lt, .1, .35), {size:88});
+  P.cbanner(c, '1 PERSON = 7 RABBITS', 540, 312, prog(lt, .1, .35), {size:88});
 }, s => [[.3, 'pop', .3], [.5, 'pop', .3], [.7, 'pop', .3], [.9, 'pop', .3], [1.1, 'pop', .3], [1.3, 'pop', .3], [1.5, 'pop', .3]]);
 
 // ================================================================= 14 — "How?" (Mauricio thinks)
@@ -264,10 +264,10 @@ T('rb_breed', (c, lt, s, X) => {
 T('rb_problem', (c, lt, s, X) => {
   const gt = s.s + lt; SET.paper(c, X.t, {x:0, y:0, z:1, r:0}, {bg:'#FF8A80', ray:'rgba(255,255,255,.28)'});
   const al = .5 + .5*Math.sin(X.t*12); c.fillStyle = `rgba(224,49,49,${.15 + .15*al})`; c.fillRect(0, 0, W, H);
-  const k = ease(prog(lt, 0, 1.5)); c.save(); c.translate(540, 930); c.scale(1 + k*.1, 1 + k*.1); c.translate(-540, -930);
-  S.mBH(c, 540, 930, 1.9, s, lt, X, [[20.98, 'nervous', 'idle'], [21.8, 'shock', 'fists']], {p:{sweat:1}}); c.restore();
-  icon(c, 'warning', 540, 330, 1.1 + .06*Math.sin(X.t*10), X.t);
-  stamp(c, 'PROBLEM!', 540, 560, prog(lt, .55, .75), {color:'#FFFFFF', size:140, rot:-.08});
+  const k = ease(prog(lt, 0, 1.5)); c.save(); c.translate(540, 945); c.scale(1 + k*.1, 1 + k*.1); c.translate(-540, -945);
+  S.mBH(c, 540, 945, 1.9, s, lt, X, [[20.98, 'nervous', 'idle'], [21.8, 'shock', 'fists']], {p:{sweat:1}}); c.restore();
+  icon(c, 'warning', 540, 300, 1.1 + .06*Math.sin(X.t*10), X.t);
+  stamp(c, 'PROBLEM!', 540, 530, prog(lt, .55, .75), {color:'#FFFFFF', size:140, rot:-.08});
 }, s => [[0, 'alarm', .6], [.55, 'stamp', .9]]);
 
 // ================================================================= 20 — "They eat everything." (evil swarm, close-up)

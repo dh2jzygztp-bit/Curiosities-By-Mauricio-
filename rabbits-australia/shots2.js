@@ -81,7 +81,7 @@ T('rb_321', (c, lt, s, X) => {
   paper(c, X.t, '#FFD6D6', 'rgba(255,90,90,.25)');
   const al = .5 + .5*Math.sin(X.t*10); icon(c, 'warning', 150, 520, .8 + .04*al, X.t); icon(c, 'warning', 930, 520, .8 + .04*al, X.t);
   RB.num(c, String(Math.round(RB.grow(1, 321, k))), 540, 550, 300, pop(lt, 0, .2), '#FFC93C');
-  P.cbanner(c, 'SPECIES IN DANGER', 540, 750, prog(lt, 1.0, 1.25), {size:84});
+  P.cbanner(c, 'SPECIES IN DANGER', 540, 722, prog(lt, 1.0, 1.25), {size:84});
   for (let i = 0; i < 6; i++){ const kk = pop(lt, 1.1 + i*.1, .2); if (kk > 0){ c.save(); c.translate([120, 240, 130, 900, 800, 910][i], [900, 1000, 1110, 900, 1010, 1120][i]); c.scale(kk, kk); dot(c, 0, 0, 56, ['#FFB4A2', '#FFE08A', '#B5E48C', '#A0C4FF', '#D0B8FF', '#FFC6FF'][i], 6); text(c, '?', 0, 4, 64, {font:FONT_T, weight:400, color:OL}); c.restore(); } }
   layer(c, {x:0, y:0, z:1, r:0}, 1, c => { S.mBH(c, 540, 1030, 1.6, s, lt, X, [[30.9, 'shock', 'idle'], [31.9, 'sad', 'idle']]); });
 }, s => [[.05, 'alarm', .45], [1.0, 'stamp', .7]]);
@@ -151,7 +151,7 @@ T('rb_virus', (c, lt, s, X) => {
   RB.num(c, String(Math.round(lerp(1900, 1950, ease(k)))), 540, 380, 250, pop(lt, 0, .2), '#FFE14D');
   layer(c, camAt([[0, 0, 0, 1], [2.1, 0, 0, 1.05]], lt), 1, c => {
     S.g(c, 'scientist', 290, 1610, 1.7, s, lt, X, [[41.92, 'proud', 'pres|down'], [43.0, 'determined', 'up|down']], {p:{hold:(c, {AR}) => P.vial(c, AR.hx, AR.hy - 50, .55, .3)}});
-    const kv = easeBack(prog(lt, .8, 1.3)); c.save(); c.translate(770, 870 + Math.sin(X.t*3)*20); c.scale(kv, kv); P.virus(c, 0, 0, .9, X.t); c.restore();
+    const kv = easeBack(prog(lt, .8, 1.3)); c.save(); c.translate(770, 848 + Math.sin(X.t*3)*20); c.scale(kv, kv); P.virus(c, 0, 0, .9, X.t); c.restore();
     S.mH(c, 800, 1640, 1.1, s, lt, X, [[41.92, 'wow', 'down|down', [-.8, 0]], [43.2, 'nervous', 'cheek|cheek']]);
   });
 }, s => [[0, 'whoosh', .4], [.8, 'sting', .5]]);
@@ -220,7 +220,7 @@ T('rb_keep', (c, lt, s, X) => {
     P.crate(c, lerp(650, 440, k), 1520, .85, 0, X.t, {});
     sparkles(c, X.t, [[160, 820], [920, 760], [260, 1050], [880, 1120]], {size:30});
   });
-  P.cbanner(c, 'KEEP THE BOX!', 540, 330, prog(lt, .35, .6), {size:112});
+  P.cbanner(c, 'KEEP THE BOX!', 540, 300, prog(lt, .35, .6), {size:112});
 }, s => [[.4, 'ding', .5], [.9, 'pop', .4]]);
 
 // ================================================================= 40 — "Be honest. Would you have opened that box?" (the question card; the last frame is the hook's first)

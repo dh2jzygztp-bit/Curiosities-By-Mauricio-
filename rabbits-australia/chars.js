@@ -183,11 +183,37 @@ P.fence = function(c, x0, x1, y, k, t, o = {}){
 P.xeyes = function(c, x, y, s){ for (const sx of [-1, 1]) line(c, [[x + sx*30 - 12*s, y - 12*s], [x + sx*30 + 12*s, y + 12*s]], 7), line(c, [[x + sx*30 + 12*s, y - 12*s], [x + sx*30 - 12*s, y + 12*s]], 7); };
 
 // ---------------------------------------------------------------- Mauricio's gear (drawn on his head: radius-100 head coordinates)
-RB.hat = (cc, t) => {  // outback hat
-  cc.beginPath(); cc.moveTo(-80, -60); cc.bezierCurveTo(-90, -158, 90, -158, 80, -60); cc.closePath(); fillOL(cc, '#B98A52', 6);
-  cc.fillStyle = '#5A3A1C'; cc.beginPath(); cc.moveTo(-82, -70); cc.quadraticCurveTo(0, -92, 82, -70); cc.lineTo(81, -58); cc.quadraticCurveTo(0, -80, -81, -58); cc.closePath(); cc.fill(); cc.lineWidth = 4; cc.strokeStyle = OL; cc.stroke();
-  cc.beginPath(); cc.moveTo(-150, -40); cc.quadraticCurveTo(0, -100, 150, -40); cc.quadraticCurveTo(158, -22, 140, -20); cc.quadraticCurveTo(0, -72, -140, -20); cc.quadraticCurveTo(-158, -22, -150, -40); cc.closePath(); fillOL(cc, '#C99C62', 6);
-  for (const k of [-70, -30, 10, 50, 90]){ line(cc, [[k, -34 + Math.abs(k)*.06], [k - 6, 4 + Math.sin(t*5 + k)*3]], 3); dot(cc, k - 6, 8 + Math.sin(t*5 + k)*3, 6, '#5A3A1C', 3); }
+RB.hat = (cc, t) => {  // outback hat: felt crown with a centre dent, dark band, a wide lens-shaped brim with the tips curled up a little. Sits above the brows so every expression stays readable.
+  const BR = '#B07B45', BRD = '#8A5A2D', BAND = '#3F2A19', BANDL = '#7A5535';
+  cc.save(); cc.lineJoin = 'round'; cc.lineCap = 'round';
+  // the soft shadow the brim throws on the forehead (clipped to the head)
+  cc.save(); cc.beginPath(); cc.arc(0, 0, 96, 0, TAU); cc.clip();
+  const g = cc.createLinearGradient(0, -72, 0, -44); g.addColorStop(0, 'rgba(40,30,70,.30)'); g.addColorStop(1, 'rgba(40,30,70,0)');
+  cc.fillStyle = g; cc.beginPath(); cc.moveTo(-152, -84); cc.bezierCurveTo(-130, -72, -64, -64, 0, -64); cc.bezierCurveTo(64, -64, 130, -72, 152, -84); cc.lineTo(152, -20); cc.lineTo(-152, -20); cc.closePath(); cc.fill(); cc.restore();
+  // brim: the front edge dips a little in the middle, the tips are rounded
+  const brim = () => { cc.beginPath(); cc.moveTo(-148, -86);
+    cc.bezierCurveTo(-128, -72, -64, -64, 0, -64); cc.bezierCurveTo(64, -64, 128, -72, 148, -86);
+    cc.quadraticCurveTo(160, -94, 146, -102);
+    cc.bezierCurveTo(124, -112, 70, -118, 0, -118); cc.bezierCurveTo(-70, -118, -124, -112, -146, -102);
+    cc.quadraticCurveTo(-160, -94, -148, -86); cc.closePath(); };
+  brim(); cc.fillStyle = BR; cc.fill();
+  cc.save(); brim(); cc.clip();
+  cc.fillStyle = BRD; cc.globalAlpha = .5; cc.beginPath(); cc.moveTo(36, -130); cc.bezierCurveTo(80, -100, 120, -90, 170, -86); cc.lineTo(170, -50); cc.lineTo(56, -50); cc.closePath(); cc.fill(); cc.globalAlpha = 1;
+  cc.strokeStyle = 'rgba(255,255,255,.2)'; cc.lineWidth = 5; cc.beginPath(); cc.moveTo(-136, -92); cc.bezierCurveTo(-112, -102, -80, -108, -48, -110); cc.stroke();
+  cc.strokeStyle = BRD; cc.lineWidth = 3; cc.beginPath(); cc.moveTo(-138, -87); cc.bezierCurveTo(-118, -75, -62, -71, 0, -71); cc.bezierCurveTo(62, -71, 118, -75, 138, -87); cc.stroke();
+  cc.restore();
+  brim(); cc.lineWidth = 6; cc.strokeStyle = OL; cc.stroke();
+  // crown with the pinch in the middle of the top
+  const crown = () => { cc.beginPath(); cc.moveTo(-70, -92); cc.bezierCurveTo(-73, -110, -67, -128, -57, -139); cc.bezierCurveTo(-49, -149, -30, -149, -20, -143); cc.quadraticCurveTo(0, -133, 20, -143); cc.bezierCurveTo(30, -149, 49, -149, 57, -139); cc.bezierCurveTo(67, -128, 73, -110, 70, -92); cc.quadraticCurveTo(0, -68, -70, -92); cc.closePath(); };
+  crown(); cc.fillStyle = BR; cc.fill();
+  cc.save(); crown(); cc.clip();
+  cc.fillStyle = BRD; cc.globalAlpha = .5; cc.beginPath(); cc.moveTo(34, -165); cc.bezierCurveTo(60, -136, 54, -108, 66, -66); cc.lineTo(100, -66); cc.lineTo(100, -165); cc.closePath(); cc.fill(); cc.globalAlpha = 1;
+  cc.fillStyle = BAND; cc.beginPath(); cc.moveTo(-90, -88); cc.quadraticCurveTo(0, -64, 90, -88); cc.lineTo(90, -106); cc.quadraticCurveTo(0, -82, -90, -106); cc.closePath(); cc.fill();
+  cc.strokeStyle = BANDL; cc.lineWidth = 2.5; cc.beginPath(); cc.moveTo(-90, -106); cc.quadraticCurveTo(0, -82, 90, -106); cc.stroke();
+  cc.strokeStyle = 'rgba(255,255,255,.28)'; cc.lineWidth = 5; cc.beginPath(); cc.moveTo(-58, -126); cc.bezierCurveTo(-52, -137, -42, -143, -30, -143); cc.stroke();
+  cc.restore();
+  crown(); cc.lineWidth = 6; cc.strokeStyle = OL; cc.stroke();
+  cc.restore();
 };
 RB.helmet = (cc, t) => {  // army helmet for the "declared WAR" shot
   cc.beginPath(); cc.moveTo(-100, -30); cc.bezierCurveTo(-110, -150, 110, -150, 100, -30); cc.quadraticCurveTo(0, -52, -100, -30); cc.closePath(); fillOL(cc, '#6B7B44', 7);
