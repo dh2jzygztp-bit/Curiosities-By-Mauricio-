@@ -18,7 +18,7 @@ VIDEO({
   vignette: .18,
   grain: .03,
   captionStyle: {size: 80, maxW: 920},
-  music: {src: '../Mauricio-New-Plantels/music/scheming-weasel-faster.mp3', start: 0, vol: .22, duck: .5,
+  music: {src: '../Mauricio-New-Plantels/music/scheming-weasel-faster.mp3', start: 0, vol: .32, duck: .5,
           duckAttack: .15, duckRelease: .9, fadeIn: .02, fadeOut: .35},
   shots: [
   {tpl:'rb_hook', dur:1.10, in:'cut', capY:1850},
