@@ -15,6 +15,7 @@ A 55-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - `narration_elevenlabs.txt`: the script that was pasted into ElevenLabs, with the emotion tags.
 - `words.json`, `captions.txt`, `caps.json`: the word timings of `voice.mp3`, the caption lines, and the captions built by `tools/caps.py`.
 - `youtube.txt`: the title, description (with the music credit and 5 hashtags) and a pinned comment.
+- `thumbnail.jpg`: the YouTube thumbnail (1080×1920). `thumb.js` + `thumbnail.js` draw Mauricio's layer with the kit, and `thumbnail/` holds the picture, the scripts and the layers (see "Thumbnail" below).
 
 ## How it's made
 
@@ -40,6 +41,30 @@ A 55-second vertical short made with the [Mauricio New Plantels](../Mauricio-New
 - **Myxomatosis in 1950 killed most rabbits, and the survivors' offspring resisted it:** widely reported, but we didn't check a primary source.
 - **A doe can get pregnant the same day she gives birth:** a well-known rabbit biology fact, not checked against a primary source.
 - "His neighbors called me" is a storytelling device: Mauricio is a character, not a witness.
+
+## Thumbnail
+
+The user brought a cartoon picture (red banner "24 RABBITS = 200 MILLION", a farm, four rabbits, an open crate) with a different character in the middle, and asked to **change only the character for Mauricio**. Everything else in `thumbnail.jpg` is the user's picture, pixel for pixel.
+
+- Mauricio is the one from the video: white head, green jacket with the "?" pin, orange trousers, white gloves, and the new outback hat. His face is wide eyes + the big laugh, arms up and open, legs apart so the right foot lands beside the crate. `thumb.js` is the shot template (`rb_thumb`) and `thumbnail.js` the one-shot video that renders it. Both pose and size are constants at the top of `thumb.js` (feet `x:545, y:1802`, scale `2.15`: the hat just touches the red banner, and the gloves stay inside the frame).
+- The old character was painted out of the picture by `thumbnail/clean_background.py` (a one-off made for this picture: mask by colour inside a hand-made region of interest, OpenCV inpainting for hills and grass, a fitted colour model for the open sky, the banner's black edge rebuilt from its own profile, and the crate's bottom-left corner redrawn where the old boot covered it). The result is `thumbnail/background_clean.png`, so Mauricio can be re-posed or resized without redoing that work.
+- `thumbnail/original.jpg` is the picture as the user sent it. `thumbnail/mauricio.png` is Mauricio's layer on a transparent background. `thumbnail/compose.py` pastes it on the clean picture and adds a soft shadow under each shoe.
+
+To change his pose or size, edit the constants in `thumb.js` (or pass `'{"s":2.0,"x":520}'` as the 3rd argument of `render_mau.js`), then, from the kit folder:
+
+```bash
+cd ../Mauricio-New-Plantels
+```
+
+```bash
+node ../rabbits-australia/thumbnail/render_mau.js ../rabbits-australia/thumbnail.js ../rabbits-australia/thumbnail/mauricio.png
+```
+
+```bash
+python3 ../rabbits-australia/thumbnail/compose.py
+```
+
+`clean_background.py` needs numpy, scipy, opencv-python(-headless) and Pillow, and only has to be run again if `original.jpg` changes.
 
 ## Render
 

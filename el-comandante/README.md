@@ -136,6 +136,7 @@ Todos los comandos se ejecutan desde `Mauricio-New-Plantels/`. Los detalles est�
   - Solo **2 palabras, en un solo color**: amarillo `#FFE14D` con contorno negro grueso.
   - Debajo va la escena más fuerte (el niño riéndose sobre las brasas) con Mauricio en shock delante.
   - Se dibuja con el kit, igual que el video (`no-pain/thumb.js`). El título y la miniatura dicen lo mismo con palabras distintas.
+  - **Si el usuario trae su propia imagen para la miniatura** (pasó con *rabbits-australia*: un banner rojo con "24 RABBITS = 200 MILLION" y otro personaje en medio), se respeta tal cual y **solo se cambia al personaje por Mauricio**, con el mismo sombrero y la misma cara que en el video. Se limpia el fondo donde estaba el personaje viejo y se dibuja a Mauricio con el kit encima. El ejemplo, con todos los pasos y scripts, está en `rabbits-australia/thumbnail/` (`clean_background.py`, `render_mau.js`, `compose.py`) y `rabbits-australia/thumb.js`.
 - **La descripción:**
   - Lleva el gancho, 2–3 frases de la historia y "Now you know."
   - Después, el **crédito de la música**.
