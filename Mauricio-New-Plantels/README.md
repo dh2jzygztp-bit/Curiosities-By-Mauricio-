@@ -5,7 +5,7 @@ A library of **ready-made Mauricio shots** for vertical shorts (1080×1920, 30 f
 You write a video as a list of shots, and the kit animates, captions, adds sound effects and renders it to MP4.
 
 - **Watch it:** `out/showreel.mp4` is a 44 s short about the Great Emu War (1932) that uses the first 14 templates (`scene` is not in it yet). A small "TEMPLATE · name" chip at the top tells you which one you're seeing.
-- **Look up the character:** `docs/sheet_expr.png` (27 expressions), `docs/sheet_poses.png` (22 arm poses), `docs/sheet_hands.png` (7 hand gestures), `docs/sheet_full.png` (full-body Mauricio), `docs/sheet_tall.png` (the tall Mauricio, see *The tall Mauricio* below).
+- **Look up the character:** `docs/sheet_expr.png` (27 expressions), `docs/sheet_poses.png` (22 arm poses), `docs/sheet_hands.png` (7 hand gestures), `docs/sheet_full.png` (full-body Mauricio), and the toon Mauricio (see *The toon Mauricio* below): `docs/sheet_tall.png` (12 full-body poses), `docs/sheet_toon_arms.png` (16 more arm presets), `docs/sheet_toon_faces.png` (27 expressions) and `docs/sheet_toon_busts.png` (close-ups, 22 poses).
 
 ## Make a new video
 
@@ -75,9 +75,9 @@ These go at the top level of `VIDEO({...})`, next to `shots` (see `../no-pain/vi
 | `frame` | a framed painting/photo on a wall, Mauricio reacts | `img` (your picture), `icon`, `label` |
 | `outro` | question to the audience with answer buttons | `question`, `options:[['YES','#2FB344'],['NO','#E03131']]`, `cta` |
 | `scene` | a story stage: other characters, moving props, name banner, stamp, with Mauricio narrating from a corner badge | `cast`, `props`, `name`, `word`, `stamp`, `tint`, `cam`, `narrBeats`, `narrator:false` |
-| `hero` | the tall Mauricio full body in the middle, like a thumbnail: arms wide, big word above | `beats:[[t, expr, armL, armR]]`, `scale`, `word`, `name`, `over` (a hat) |
-| `walk` | the tall Mauricio walks over a scrolling countryside (or crosses the frame) | `dir`, `speed`, `ground`, `hills`, `deco:'trees'/'cacti'`, `from`/`to`, `beats` |
-| `present` | the tall Mauricio on one side points at a big picture / icon / text card | `side`, `img`, `icon`, `text`, `aim`, `cardFill`, `beats` |
+| `hero` | the toon Mauricio full body in the middle, like a thumbnail: arms wide, big word above | `beats:[[t, expr, armL, armR]]`, `scale`, `word`, `name`, `over` (a hat) |
+| `walk` | the toon Mauricio walks over a scrolling countryside (or crosses the frame) | `dir`, `speed`, `ground`, `hills`, `deco:'trees'/'cacti'`, `from`/`to`, `beats` |
+| `present` | the toon Mauricio on one side points at a big picture / icon / text card | `side`, `img`, `icon`, `text`, `aim`, `cardFill`, `beats` |
 
 Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX`. Sticker icons in `talk` take `iconScale`.
 
@@ -92,7 +92,7 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 ```
 
 - **cast:** `who`, `x`, `y` (where the feet are), `s` (size), `expr`, `armL`/`armR`, and `beats:[[time, expr, armL, armR]]` for changes. Also:
-  - `shout` (bigger mouth), `look:[x,y]` (eye direction), `sweat`, `shake`, `tilt`, `flip`, `dim`, `style:'tall'` (for `who:'mauricio'`: the tall rig, arms from `MAU.TALL_ARMS`)
+  - `shout` (bigger mouth), `look:[x,y]` (eye direction), `sweat`, `shake`, `tilt`, `flip`, `dim`, `style:'tall'` (for `who:'mauricio'`: the toon rig, arms from `MAU.TALL_ARMS`)
   - `at` (pop in at this time), `to:[x,y]` with `moveAt`/`moveDur` to walk
   - `label:'ARKHIPOV'` (name tag), `badge:{icon:'check', at:1.2}` (an icon pops above the head)
   - Cast expressions: neutral happy talk wow think blown nope haha uhoh ohno trust huh determined angry sad relief no calm. Arms: down relax hips book point pointHi fwd wipe fist up wave chin.
@@ -104,17 +104,19 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 - **narrator:** Mauricio's corner badge is on by default. `narr:'happy'` changes his expression, `narrBeats:[[0, 'wow'], [1.2, 'scream']]` changes it during the shot (with a little bump), `narrX`/`narrY`/`narrR` move and size him, and `narrator:false` hides him.
 - **writing:** a prop `{write:'MENE', x, y, size:250, at, writeAt, dur:1.9}` writes the word letter by letter with a glowing ghost hand (`hand:false` hides it, `handScale`, `handStay`, `color`, `ls` letter spacing).
 
-## The tall Mauricio (`mauricio-tall.js`)
+## The toon Mauricio (`style:'tall'`, `mauricio-tall.js`)
 
-A second look for the same Mauricio, drawn like the cartoon the user liked: a **big head** on a **tall thin body**, long orange legs, **chunky boots**, an open green field jacket (collar, two chest pockets, the "?" pin) over a cream shirt, long arms and big spread-finger gloves. It has the same face (all 27 expressions), jacket, trousers and gloves, so it is clearly the same character. See `docs/sheet_tall.png` and watch `out/tall-demo.mp4` (`videos/tall-demo.js`).
+A second look for the same Mauricio, drawn in the style of the cartoon on the first *rabbits-australia* thumbnail (the user's reference picture, original in `../rabbits-australia/thumbnail/original.jpg`): a **big round head** with **huge white eyes and tall black oval pupils**, short thick floating eyebrows and a **giant open grin** (white teeth band, dark mouth, pink tongue); **one thick outline** and flat colours everywhere; a short open green field jacket (notched lapels, two flap pockets, the "?" pin) over a cream shirt, with **wide sleeves and rolled cuffs**, then **thin black noodle forearms** and long-fingered white gloves; **very long thin orange trousers** and **big round boots**. It is still Mauricio (white head, dark tuft, green jacket, orange trousers, white gloves), and all 27 expressions work. See `docs/sheet_tall.png`, `docs/sheet_toon_arms.png`, `docs/sheet_toon_faces.png`, `docs/sheet_toon_busts.png` and watch `out/tall-demo.mp4` (`videos/tall-demo.js`).
 
-Use it when Mauricio acts in a wide set (hero poses, walking, a long silhouette next to other characters). The classic chunky Mauricio stays the default.
+**Use it for new videos.** The classic chunky Mauricio stays the default only so that the finished videos keep rendering exactly as before.
 
-- **Switch a shot to it:** `style:'tall'` on a `scene` cast member (`{who:'mauricio', style:'tall', …}`) or on a `board` shot. `VIDEO({style:'tall'})` makes every full-body Mauricio tall; a cast member or shot can still say `style:'classic'`. `s` / `scale` means the same in both styles (the **same head size** on screen), so the tall body simply grows downwards: it is about 20 % taller.
+- **Switch it on:** `VIDEO({style:'tall'})` (`'toon'` means the same) makes **every** Mauricio the toon one: the full-body ones (`board`, `scene` cast, `hero`, `walk`, `present`) **and the close-ups** (`talk`, `react`, `think`, `nope`, `menacing`, `panic`, `outro`, `versus`, `frame`, and the narrator badge in `scene`). A single shot, or a `scene` cast member (`{who:'mauricio', style:'tall', …}`), can choose its own with `style:'tall'` or `style:'classic'`. `s` / `scale` means the same in both styles (the **same head size** on screen), so the toon body simply grows downwards: it is about 20 % taller.
 - **New shots:** `hero`, `walk` and `present` (table above). All three take `beats:[[time, expr, armL, armR], …]`: the arms swing from one preset to the next with a small overshoot. Other common keys: `scale`, `x`/`y` (where his feet are), `word`, `name`, `bg`, `props`, `fg`, `hits`, `over` (a hat or glasses: `(c, t) => {…}` drawn in head coordinates, radius 100).
-- **Arms** (`armL` / `armR`): a preset name or `[shoulder angle, elbow bend, 'glove', inFrontOfTheHead]`. Presets (`MAU.TALL_ARMS`): `down relax low bow hips fist thumb chin cheek cheeks mouth point pointHi fwd out wide vee up wave cheer cheerL hooray shrug hug clap beg hold cross`. Gloves: open fist point thumb peace chin claw. `MAU.tallReach(x, y, 'down'/'out'/'up'/'in')` returns the arm that puts the wrist on a point (feet at 0,0, x outwards), for grabbing a prop or pointing at something. `present` uses it to aim his finger at the card.
-- **Legs and body:** `legL`/`legR` (swing the leg out), `kneeL`/`kneeR` (0..1 lift the foot), `walk` (phase in radians; use `X.t*9`: the free arms swing and the body bobs), `hop`, `lean`, `tilt`, `flip`, `pointer`, `hold(c, {AL, AR})` (a prop in his hands), `shake`, `noShadow`.
-- **In your own code:** `MAU.tallFull(c, x, y, s, params)` draws him (`s = 1` is about 800 px from the soles to the top of the head). Multiply `s` by `MAU.TALL_K` (.84) to get the same head size as `MAU.mauFull`.
+- **Close-ups:** the same pose names as the classic bust (`MAU.POSES`: `idle point pointUp pointOut chin wave shrug facepalm cheeks stop thumbs peace fists present mouth temple hold claws scheme…`). The arm is solved with the toon rig, so a pointing arm shows the wide sleeve and then the thin noodle forearm.
+- **Arms** (`armL` / `armR`, full body): a preset name or `[shoulder angle, elbow bend, 'glove', inFrontOfTheHead]`. Presets (`MAU.TALL_ARMS`): `down relax low bow hips fist thumb chin cheek cheeks mouth point pointHi fwd out wide vee up wave cheer cheerL hooray shrug hug clap beg hold cross`. Gloves: open fist point thumb peace chin claw. `MAU.tallReach(x, y, 'down'/'out'/'up'/'in')` returns the arm that puts the wrist on a point (feet at 0,0, x outwards), for grabbing a prop or pointing at something. `present` uses it to aim his finger at the card.
+- **Legs and body:** `legL`/`legR` (swing the leg out; 0 is already a slight outward stance), `kneeL`/`kneeR` (0..1 lift the foot), `walk` (phase in radians; use `X.t*9`: the free arms swing and the body bobs), `hop`, `lean`, `tilt`, `flip`, `pointer`, `hold(c, {AL, AR})` (a prop in his hands), `shake`, `noShadow`.
+- **In your own code:** `MAU.tallFull(c, x, y, s, params)` draws him full body (`s = 1` is about 800 px from the soles to the top of the head; multiply `s` by `MAU.TALL_K` (.84) to get the same head size as `MAU.mauFull`). `MAU.tallBust(c, x, y, s, params)` is the close-up, with the same arguments as `MAU.mauBust` (and `MAU.mauBust(…, {style:'tall'})` calls it). `MAU.toonHead(c, params)` draws just the head (same params as `MAU.mauHead`, including `hair`, `hairBack` and `over`) and `MAU.toonHand(c, x, y, s, rot, gesture)` a glove.
+- **A hat:** `over` is drawn in head space after the face. The eyebrows sit between y = -72 and -45, so lift a brim a little (about 12 units) or the brows hide under it; `../rabbits-australia/thumb.js` shows it with the outback hat.
 - **Walking scenery:** `walk` draws grass, hills and trees (or a desert with `ground:'#E2B65C', hills:'#F0D18A', deco:'cacti'`). For a real set, give `walk` your own `bg` and `deco:'none'`.
 
 ## Babylon sets and the robe cast (`sets.js`)
@@ -172,12 +174,12 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 ## Files
 
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up), `mauFull` (full body), `mauHead`, `hand`, plus the `EXPR`, `POSES` and `GEST` tables.
-- `mauricio-tall.js`: the tall Mauricio: `MAU.tallFull` (full body), `MAU.TALL_ARMS`, `MAU.tallReach`, `MAU.tallMixArm`. It reuses `mauHead`, so faces are identical. `tools/sheet.html?m=tall` redraws `docs/sheet_tall.png`.
+- `mauricio-tall.js`: the toon Mauricio: `MAU.toonHead` (face, 27 expressions), `MAU.toonHand`, `MAU.tallFull` (full body), `MAU.tallBust` (close-up), `MAU.TALL_ARMS`, `MAU.tallReach`, `MAU.tallMixArm`. `tools/sheet.html?m=tall`, `tall2`, `toonexpr` and `toonbust` redraw the four `docs/sheet_*` pictures of it (render each with the size written in `sheet.html`).
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
 - `cast.js`: the story characters used by `scene`: Arkhipov, captain, commissar, sailors, and the Babylon robe cast.
 - `sets.js`: story backgrounds (palace, plaster, cityNight, desert, mideast) and their props/icons.
 - `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
-- `templates-tall.js`: `hero`, `walk` and `present`, the three shots for the tall Mauricio.
+- `templates-tall.js`: `hero`, `walk` and `present`, the three full-body shots for the toon Mauricio.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
 - `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets. `tools/safezone.py`: draws the YouTube Shorts safe zone (top bar, bottom title area, button column) and the caption box over those stills, to check that no caption, face or key object is covered.
 - Voice and captions, in this order (see `../no-pain/` for a worked example):

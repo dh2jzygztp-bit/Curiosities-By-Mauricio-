@@ -29,7 +29,7 @@ function mau(lt, s, X, def = {}){
   const b = beatAt(beats, lt, .15);
   const poseObj = MAU.mixPose(b.prev[2], b.cur[2], b.k);
   const bump = 1 - clamp(b.since/.14);
-  return {t:X.t, expr:b.cur[1], poseObj, talk:s.mute ? 0 : X.talk(lt), blink:X.blink(lt), headY:-bump*14,
+  return {t:X.t, expr:b.cur[1], poseObj, style:mauStyle(s.style), talk:s.mute ? 0 : X.talk(lt), blink:X.blink(lt), headY:-bump*14,
           tilt:Math.sin(X.t*2.1)*.035 + (s.tilt || 0), look:s.look, shake:(s.tremble || 0) + (['shock', 'scream', 'rage'].includes(b.cur[1]) ? .5 : 0)};
 }
 function camera(c, X, lt, o = {}){
@@ -63,7 +63,7 @@ function camMove(c, K, lt){
 // Mauricio's full body in either style. `style:'tall'` = the long-limbed rig of mauricio-tall.js; anything else = the
 // classic chunky one. `sc` means the same in both (same head size on screen), so a shot can switch style without moving.
 // A video can make every full-body Mauricio tall with VIDEO({style:'tall'}); a shot or a cast member can override it.
-function mauStyle(...o){ for (const v of o) if (v) return v; return (typeof CFG !== 'undefined' && CFG && CFG.style) || 'classic'; }
+function mauStyle(...o){ const v = o.find(Boolean) || (typeof CFG !== 'undefined' && CFG && CFG.style) || 'classic'; return v === 'toon' ? 'tall' : v; }
 function mauBody(c, style, x, y, sc, p){
   if (mauStyle(style) === 'tall' && MAU.tallFull) MAU.tallFull(c, x, y, sc*MAU.TALL_K, p); else MAU.mauFull(c, x, y, sc, p);
 }
@@ -346,7 +346,7 @@ function narrator(c, lt, s, X){
   c.save(); c.beginPath(); c.arc(0, 0, r - 5, 0, TAU); c.clip(); c.fillStyle = s.narrBg || '#7BD3F7'; c.fillRect(-r, -r, 2*r, 2*r);
   let ne = s.narr || 'talk', since = 9; if (s.narrBeats) for (const [bt, be] of s.narrBeats) if (lt >= bt){ ne = be; since = lt - bt; }
   const bump = 1 - clamp(since/.14);
-  MAU.mauBust(c, 0, -2 - bump*10, .62, {t:X.t, expr:ne, talk:X.talk(lt), blink:X.blink(lt), pose:'idle', tilt:Math.sin(X.t*2.3)*.06, shake:['shock', 'scream'].includes(ne) ? .6 : 0});
+  MAU.mauBust(c, 0, -2 - bump*10, .62, {t:X.t, style:mauStyle(s.style), expr:ne, talk:X.talk(lt), blink:X.blink(lt), pose:'idle', tilt:Math.sin(X.t*2.3)*.06, shake:['shock', 'scream'].includes(ne) ? .6 : 0});
   c.restore();
   c.lineWidth = 10; c.strokeStyle = OL; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke();
   c.lineWidth = 4; c.strokeStyle = '#A3E635'; c.beginPath(); c.arc(0, 0, r - 9, 0, TAU); c.stroke();

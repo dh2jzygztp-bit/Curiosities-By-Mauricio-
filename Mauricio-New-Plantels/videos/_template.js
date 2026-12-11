@@ -6,9 +6,11 @@
 //   • a new shot every 2–4 s, and a new pose/expression ("beats") about every second
 //   • one *red* keyword per caption line
 //   • use `react` shots (1.5–2 s) right after a surprising fact
-//   • the tall Mauricio (big head, long legs, boots): VIDEO({style:'tall'}) for the full-body shots, or the `hero`, `walk` and `present` shots (see the README)
+//   • `style:'tall'` below is the new toon Mauricio (huge eyes, big grin, long legs, boots) in every shot, close-ups included.
+//     Delete that line only to get the old chunky Mauricio. Extra shots for him: `hero`, `walk`, `present` (see the README)
 VIDEO({
   title: 'My video',
+  style: 'tall',
   // voice: 'voice.mp3',       // the voiceover (ElevenLabs etc.) — paths are relative to this file
   // env:   'voice_env.js',    // made by: python3 tools/voice.py voice.mp3 voice_env.js
   // captions: [[0.00, 2.10, 'Did you know...'], ...],   // exact timings from tools/voice.py (else each shot's `say` is used)

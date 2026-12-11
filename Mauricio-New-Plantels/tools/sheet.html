@@ -9,6 +9,19 @@ document.fonts.load('900 30px "Inter Display"').then(()=>{
 if(mode==='expr'){
   const E=Object.keys(MAU.EXPR); const cols=7, cw=300, chh=330; cv.width=cols*cw; cv.height=Math.ceil(E.length/cols)*chh;
   E.forEach((e,i)=>{const x=(i%cols)*cw+cw/2, y=Math.floor(i/cols)*chh+150; c.save(); c.translate(x,y); c.scale(1.05,1.05); MAU.mauHead(c,{expr:e,t:.3}); c.restore(); lab(e,x,y+150);});
+}else if(mode==='toonbust'){   // the toon bust (MAU.mauBust with style:'tall') in every classic pose
+  const P=Object.keys(MAU.POSES); const cols=6, cw=360, chh=520; cv.width=cols*cw; cv.height=Math.ceil(P.length/cols)*chh;
+  P.forEach((pn,i)=>{const x=(i%cols)*cw+cw/2, y=Math.floor(i/cols)*chh; c.save(); c.beginPath(); c.rect(x-cw/2+4,y+4,cw-8,chh-8); c.clip(); c.fillStyle='#DDE7F0'; c.fill(); MAU.mauBust(c,x,y+230,.6,{style:'tall',pose:pn,expr:'talk',t:.3}); c.restore(); lab(pn,x,y+chh-20);});
+}else if(mode==='tall2'){   // the rest of the tall arm presets
+  const A=[['hug','hug','love'],['clap','clap','happy'],['beg','beg','sad'],['hold','hold','think'],
+           ['cross','cross','smug'],['mouth','mouth','oops'],['cheek','cheek','think'],['up','up','laugh'],
+           ['vee','vee','wow'],['wave','hips','wink'],['hooray','hooray','laugh'],['bow','bow','calm'],
+           ['relax','relax','neutral'],['pointHi','down','wow'],['out','out','talk'],['low','fwd','confused']];
+  const cols=4, cw=520, chh=640; cv.width=cols*cw; cv.height=Math.ceil(A.length/cols)*chh;
+  A.forEach(([l,r,e],i)=>{const x=(i%cols)*cw+cw/2, y=Math.floor(i/cols)*chh; MAU.tallFull(c,x,y+chh-40,.6,{armL:l,armR:r,expr:e,t:.3}); lab(e+'  '+l+' / '+r,x,y+30);});
+}else if(mode==='toonexpr'){   // every expression on the toon head (mauricio-tall.js)
+  const E=Object.keys(MAU.EXPR); const cols=7, cw=300, chh=330; cv.width=cols*cw; cv.height=Math.ceil(E.length/cols)*chh;
+  E.forEach((e,i)=>{const x=(i%cols)*cw+cw/2, y=Math.floor(i/cols)*chh+150; c.save(); c.translate(x,y); c.scale(1.05,1.05); MAU.toonHead(c,{expr:e,t:.3}); c.restore(); lab(e,x,y+150);});
 }else if(mode==='poses'){
   const P=Object.keys(MAU.POSES); const cols=6, cw=360, chh=520; cv.width=cols*cw; cv.height=Math.ceil(P.length/cols)*chh;
   P.forEach((pn,i)=>{const x=(i%cols)*cw+cw/2, y=Math.floor(i/cols)*chh; c.save(); c.beginPath(); c.rect(x-cw/2+4,y+4,cw-8,chh-8); c.clip(); c.fillStyle='#DDE7F0'; c.fill(); MAU.mauBust(c,x,y+230,.6,{pose:pn,expr:'talk',t:.3}); c.restore(); lab(pn,x,y+chh-20);});

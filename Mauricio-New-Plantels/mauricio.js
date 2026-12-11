@@ -448,5 +448,5 @@ function mauFull(c, x, y, s, p = {}){
   c.restore();
 }
 
-window.MAU = {OL, M, EXPR, GEST, ARMP, POSES, ARMS, mauHead, mauBust, mauFull, hand, mixPose, mixArm, poseOf, star, heart, limb, ln, circ};
+window.MAU = {OL, M, EXPR, GEST, ARMP, POSES, ARMS, mauHead, mauBust, mauFull, hand, mixPose, mixArm, poseOf, armOf, star, heart, limb, ln, circ, hairPath, laughK};
 })();
