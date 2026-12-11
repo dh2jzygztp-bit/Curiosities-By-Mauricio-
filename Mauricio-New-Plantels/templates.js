@@ -60,6 +60,13 @@ function camMove(c, K, lt){
   const z = Math.max(1, st.z)*(1 + .06*st.punch);
   c.translate(W/2, H/2); c.scale(z, z); if (st.r) c.rotate(st.r); c.translate(-W/2 - st.x, -H/2 - st.y);
 }
+// Mauricio's full body in either style. `style:'tall'` = the long-limbed rig of mauricio-tall.js; anything else = the
+// classic chunky one. `sc` means the same in both (same head size on screen), so a shot can switch style without moving.
+// A video can make every full-body Mauricio tall with VIDEO({style:'tall'}); a shot or a cast member can override it.
+function mauStyle(...o){ for (const v of o) if (v) return v; return (typeof CFG !== 'undefined' && CFG && CFG.style) || 'classic'; }
+function mauBody(c, style, x, y, sc, p){
+  if (mauStyle(style) === 'tall' && MAU.tallFull) MAU.tallFull(c, x, y, sc*MAU.TALL_K, p); else MAU.mauFull(c, x, y, sc, p);
+}
 function wrap(c, str, size, maxW, font = FONT, weight = 900){
   c.save(); c.font = `${weight} ${size}px ${font}`; const words = String(str).split(' '); const lines = []; let cur = '';
   for (const w of words){ const tst = cur ? cur + ' ' + w : w; if (c.measureText(tst).width > maxW && cur){ lines.push(cur); cur = w; } else cur = tst; }
@@ -257,7 +264,8 @@ TPL.board = {dur:3.6, draw(c, lt, s, X){
   });
   const p = mau(lt, s, X, {expr:'talk'});
   const tap = Math.sin(X.t*9)*.06;
-  MAU.mauFull(c, s.mauX ?? 800, 1880, s.scale ?? 1.55, {...p, armR:[2.35 + tap, -.25, 'point'], armL:s.armL || 'hips', pointer:true, flip:true});
+  const tall = mauStyle(s.style) === 'tall';
+  mauBody(c, s.style, s.mauX ?? (tall ? 770 : 800), tall ? 1850 : 1880, s.scale ?? (tall ? 1.38 : 1.55), {...p, armR:tall ? [2.2 + tap, -.1, 'point'] : [2.35 + tap, -.25, 'point'], armL:s.armL || 'hips', pointer:true, flip:true});
 }};
 
 // 11. VERSUS — top vs bottom with a VS badge
@@ -392,7 +400,7 @@ function writeOn(c, p, lt, X){
     FX.icon(c, 'ghosthand', penX + 20, penY - 10 + (1 - hk)*-120, (p.handScale ?? 1.25)*(.85 + .15*hk), X.t, {alpha:hk, writing:k > 0 && k < 1});
   }
 }
-function actor(c, ch, lt, X, i){
+function actor(c, ch, lt, X, i, shot = {}){
   const k = ch.at != null ? pop(lt, ch.at, .25) : 1; if (k <= 0) return;
   const isMau = ch.who === 'mauricio';
   let expr = ch.expr || (isMau ? 'talk' : 'neutral'), armL = ch.armL || 'down', armR = ch.armR || 'down';
@@ -410,13 +418,14 @@ function actor(c, ch, lt, X, i){
   const shake = ch.shake ? Math.sin(X.t*70 + i)*ch.shake : 0;
   c.save(); if (ch.dim) c.filter = 'brightness(.45) saturate(.5)';
   c.translate(x + shake, y); c.scale(k, k); c.translate(-x - shake, -y);
-  if (isMau) MAU.mauFull(c, x + shake, y, sc, {t:X.t, expr, talk, blink, armL, armR, flip:ch.flip, tilt:(ch.tilt || 0) + Math.sin(X.t*2.2)*.04, hop:ch.hop, noShadow:ch.noShadow, pointer:ch.pointer, book:ch.book, look:ch.look, walk:ch.to && lt > (ch.moveAt ?? 0) && lt < (ch.moveAt ?? 0) + (ch.moveDur ?? 1) ? X.t*11 : 0});
+  const tall = isMau && mauStyle(ch.style, shot.style) === 'tall';
+  if (isMau) mauBody(c, tall ? 'tall' : 'classic', x + shake, y, sc, {t:X.t, expr, talk, blink, armL, armR, flip:ch.flip, tilt:(ch.tilt || 0) + Math.sin(X.t*2.2)*.04, hop:ch.hop, noShadow:ch.noShadow, pointer:ch.pointer, book:ch.book, look:ch.look, walk:ch.to && lt > (ch.moveAt ?? 0) && lt < (ch.moveAt ?? 0) + (ch.moveDur ?? 1) ? X.t*11 : 0});
   else { const moving = ch.to && lt > (ch.moveAt ?? 0) && lt < (ch.moveAt ?? 0) + (ch.moveDur ?? 1);
     const sway = ch.sway ? Math.sin(X.t*(ch.swaySpeed || 2.4) + i*1.7)*ch.sway : 0;
     CAST.toon(c, ch.who, x + shake, y, sc, {expr, talk, blink, armL, armR, flip:ch.flip, tilt:(ch.tilt || 0) + Math.sin(X.t*2 + i)*.02 + sway, sweat:ch.sweat ? X.t : 0, medal:ch.medal, noShadow:ch.noShadow, look:ch.look,
       headY:(ch.shout ? -talk*6 : 0) + (ch.bob ? -Math.abs(Math.sin(X.t*(ch.bobSpeed || 5) + i))*ch.bob : 0), hold:ch.hold, holdL:ch.holdL, holdS:ch.holdS, holdRot:ch.holdRot, armsFront:ch.armsFront, knock:ch.knock ? X.t : 0, walk:moving || ch.walking ? X.t*11 : 0, lean:ch.lean, t:X.t}); }
   c.restore();
-  if (ch.badge){ const kb = pop(lt, ch.badge.at ?? .5, .22); if (kb > 0){ c.save(); c.translate(x, y - 700*sc + Math.sin(X.t*4 + i)*8); c.scale(kb*sc*.55, kb*sc*.55); icon(c, ch.badge.icon, 0, 0, 1, X.t, ch.badge.opt || {}); c.restore(); } }
+  if (ch.badge){ const kb = pop(lt, ch.badge.at ?? .5, .22); if (kb > 0){ c.save(); c.translate(x, y - (tall ? 840 : 700)*sc + Math.sin(X.t*4 + i)*8); c.scale(kb*sc*.55, kb*sc*.55); icon(c, ch.badge.icon, 0, 0, 1, X.t, ch.badge.opt || {}); c.restore(); } }
   if (ch.label){ const kl = clamp((lt - (ch.labelAt ?? .3))*4); if (kl > 0){ c.save(); c.globalAlpha = kl; c.font = `900 40px ${FONT}`; const w = c.measureText(ch.label).width + 36; c.fillStyle = OL; rr(c, x - w/2, y + 24, w, 56, 28); c.fill(); text(c, ch.label, x, y + 52, 40, {color:'#FFFFFF'}); c.restore(); } }
 }
 
@@ -430,7 +439,7 @@ TPL.scene = {dur:3, draw(c, lt, s, X){
   bg(c, X.t, s.bg || {type:'sub'});
   const props = s.props || [];
   props.filter(p => p.back).forEach(p => prop(c, p, lt, X));
-  (s.cast || []).forEach((ch, i) => actor(c, ch, lt, X, i));
+  (s.cast || []).forEach((ch, i) => actor(c, ch, lt, X, i, s));
   props.filter(p => !p.back).forEach(p => prop(c, p, lt, X));
   if (s.tint){ c.fillStyle = s.tint; c.fillRect(-400, -400, W + 800, H + 800); }
   (s.fg || []).forEach(p => prop(c, p, lt, X));
@@ -447,5 +456,5 @@ TPL.scene = {dur:3, draw(c, lt, s, X){
 }};
 
 window.TPL = TPL;
-window.TPLX = {mau, camera, wrap, para, sticker, img, cloud};
+window.TPLX = {mau, camera, wrap, para, sticker, img, cloud, prop, actor, mauBody, mauStyle};
 })();

@@ -6,6 +6,7 @@
 //   • a new shot every 2–4 s, and a new pose/expression ("beats") about every second
 //   • one *red* keyword per caption line
 //   • use `react` shots (1.5–2 s) right after a surprising fact
+//   • the tall Mauricio (big head, long legs, boots): VIDEO({style:'tall'}) for the full-body shots, or the `hero`, `walk` and `present` shots (see the README)
 VIDEO({
   title: 'My video',
   // voice: 'voice.mp3',       // the voiceover (ElevenLabs etc.) — paths are relative to this file

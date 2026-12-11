@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:'Inter Display';src:url(../fonts/InterDisplay-Black.otf);font-weight:900}
 body{margin:0;background:#F2EEE6}</style></head><body><canvas id="c"></canvas>
-<script src="../mauricio.js"></script><script>
+<script src="../mauricio.js"></script><script src="../mauricio-tall.js"></script><script>
 const q=new URLSearchParams(location.search), mode=q.get('m')||'expr';
 const c=document.getElementById('c').getContext('2d'), cv=c.canvas;
 const lab=(s,x,y)=>{c.font='900 28px "Inter Display"';c.textAlign='center';c.fillStyle='#17120F';c.fillText(s,x,y);};
@@ -19,6 +19,12 @@ if(mode==='expr'){
   const A=[['down','down','talk'],['hips','point','happy'],['chin','down','think'],['up','up','starstruck'],['shrug','shrug','confused'],['wave','fist','wink'],['cheer','cheer','laugh'],['down','pointHi','smug']];
   cv.width=A.length*260; cv.height=700;
   A.forEach(([l,r,e],i)=>{MAU.mauFull(c,130+i*260,660,.95,{armL:l,armR:r,expr:e,t:.3,pointer:i===7}); lab(e,130+i*260,30);});
+}else if(mode==='tall'){   // the long-limbed Mauricio (mauricio-tall.js): armL / armR presets + expression
+  const A=[['down','down','talk'],['hips','point','happy'],['chin','down','think'],['wide','wide','laugh'],
+           ['shrug','shrug','confused'],['thumb','hips','wink'],['cheer','cheer','starstruck'],['fist','fist','determined'],
+           ['hips','hips','smug'],['fwd','fwd','scream'],['cheeks','cheeks','love'],['low','low','sad']];
+  const cols=4, cw=520, chh=640; cv.width=cols*cw; cv.height=Math.ceil(A.length/cols)*chh;
+  A.forEach(([l,r,e],i)=>{const x=(i%cols)*cw+cw/2, y=Math.floor(i/cols)*chh; MAU.tallFull(c,x,y+chh-40,.6,{armL:l,armR:r,expr:e,t:.3}); lab(e+'  '+l+' / '+r,x,y+30);});
 }
 window.done=true;});
 </script></body></html>

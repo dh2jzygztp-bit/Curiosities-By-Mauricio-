@@ -6,7 +6,7 @@ Animated history and science Shorts (vertical 1080×1920, 30 fps) starring Mauri
 
 | folder | what it is |
 |---|---|
-| [`Mauricio-New-Plantels/`](Mauricio-New-Plantels/) | The template kit: the Mauricio character, the shot templates, the story cast, captions, sound effects, music and the renderer. **Every new video is built with it.** |
+| [`Mauricio-New-Plantels/`](Mauricio-New-Plantels/) | The template kit: the Mauricio character (the classic chunky one and a tall one), the shot templates, the story cast, captions, sound effects, music and the renderer. **Every new video is built with it.** |
 | [`el-comandante/`](el-comandante/) | The playbook for viral Shorts: hooks, the rules for every video, the ElevenLabs script format, upload steps and topic ideas. |
 | [`logo/`](logo/) | The channel logo (`logo.png`). |
 | [`_archive/`](_archive/) | Old templates and an early test. Kept for reference only; don't use them for new videos. |

@@ -2,7 +2,7 @@
 
 ## Use the new Mauricio templates for every video
 
-- Make every new video with **`Mauricio-New-Plantels/`** (the "New Plantels" kit). That covers the new Mauricio rig (`mauricio.js`), the shot templates (`templates.js`), the story cast (`cast.js`), captions, sound effects and `tools/build.js`.
+- Make every new video with **`Mauricio-New-Plantels/`** (the "New Plantels" kit). That covers the new Mauricio rig (`mauricio.js`, and its tall version `mauricio-tall.js`), the shot templates (`templates.js`, `templates-tall.js`), the story cast (`cast.js`), captions, sound effects and `tools/build.js`.
 - Do **not** use the old templates or the old Mauricio drawing:
   - anything in `_archive/` (`_archive/short-template/`, `_archive/PLANTILLA_SHORT_MAURICIO.md`, `_archive/hello-cartoon/`)
   - any `PLANTILLA.md` (for example `tregua-1914-short/PLANTILLA.md`)
