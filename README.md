@@ -31,7 +31,7 @@ Oldest first. Each folder has its own README; the upload file has the YouTube ti
 | 11 | [`no-pain/`](no-pain/) | The Boy Who Felt No Pain | 69 s | New Plantels kit | finished | `out/no-pain_with_music.mp4` | `youtube.txt` |
 | 12 | [`yamaguchi/`](yamaguchi/) | What Would YOU Do If You Survived TWO Atomic Bombs? (Tsutomu Yamaguchi, 1945) | 70 s | New Plantels kit | finished | `out/yamaguchi_with_music.mp4` | `youtube.txt` |
 | 13 | [`rabbits-australia/`](rabbits-australia/) | 24 Rabbits Became 200 MILLION in Australia (Thomas Austin, 1859) | 55 s | New Plantels kit | finished | `out/rabbits-australia_with_music.mp4` | `youtube.txt`, `thumbnail.jpg` |
-| 14 | [`koi-giant/`](koi-giant/) | He Dumped a Tiny Koi Into a Lake (koi get HUGE) | 52 s | New Plantels kit | voice + captions done, not rendered yet (needs a koi sprite) | | |
+| 14 | [`koi-giant/`](koi-giant/) | He Dumped a Tiny Koi Into a Lake… and It Grew HUGE (why koi get huge in lakes) | 52 s | New Plantels kit | finished | `out/koi-giant_with_music.mp4` | `youtube.txt`, `thumbnail.jpg` |
 
 `gustloff/GUION.md` is an earlier script for the same story, with Mauricio staging and lip-sync notes.
 
