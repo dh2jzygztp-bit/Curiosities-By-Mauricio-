@@ -1,4 +1,4 @@
-# They Gave a Spider Caffeine… and Its Web Fell Apart — título, descripción y miniaturas (**video v4** = guion v2 + voz nueva de ElevenLabs: 60 fps · araña neón sin trébol · Mauricio con cara y una gota de cafeína que cae en el s 5,8 · preguntas en los s 28,8 / 35,5 / 45,0; ver `../arana-cafeina-v4/PLAN_TOMAS.md`) · **miniatura recomendada: E** (abajo) · guion: `GUION_v2.md`
+# They Gave a Spider Caffeine… and Its Web Fell Apart — título, descripción y miniaturas (**video v4** = guion v2 + voz nueva de ElevenLabs: 60 fps · araña neón sin trébol · Mauricio con cara y una gota de cafeína que cae en el s 5,8 · preguntas en los s 28,8 / 35,5 / 45,0; ver `../arana-cafeina-v4/PLAN_TOMAS.md`) · **miniatura recomendada: F** (la de TU prompt escrito; abajo) · E y D siguen como alternativas · guion: `GUION_v2.md`
 
 ## Título (sin spoiler, ≤60)
 
@@ -90,7 +90,7 @@ mkdir -p /tmp/thbD && cp /tmp/thd/t001.76.png /tmp/thbD/D.png && cp /tmp/thd/t00
 python3 -I ../arana-cafeina/thumbs.py /tmp/thbD ../arana-cafeina/thumbs
 ```
 
-## Miniatura E (la recomendada ahora: corrige la D tras la revisión de vidIQ que pegaste)
+## Miniatura E (alternativa: corrige la D tras la revisión de vidIQ que pegaste)
 
 Qué dijo la revisión de la D (resumida): la araña ocupa ≈ 80 % del encuadre y no hay tensión en ningún sitio; el símbolo radiactivo no tiene sentido en un video de cafeína (parece un bicho mutante, no un experimento con drogas); los granos de café están repartidos sin criterio y compiten con el texto. Arreglo propuesto: la araña sigue enorme pero con los **ojos de espiral** en primerísimo plano, una **taza de café humeante pequeña en una esquina con una flecha**, y fuera el símbolo. El chiste es el contraste «araña gigante + taza».
 
@@ -107,6 +107,26 @@ mkdir -p /tmp/thbE && cp /tmp/the/t001.79.png /tmp/thbE/E.png && cp /tmp/the/t00
 python3 -I ../arana-cafeina/thumbs.py /tmp/thbE ../arana-cafeina/thumbs
 ```
 La flecha se mueve sin tocar el código añadiendo al final `Ev=x0,y0,x1,y1,x2,y2` (cola, punto de curva y punta, en píxeles de la imagen final; `Eh=…` para la horizontal).
+
+## Miniatura F (la recomendada: sigue tu prompt escrito, línea por línea)
+
+Tu especificación (resumida): vertical 9:16 de 1080×1920; «CAFFEINE SPIDER» en **dos líneas**, amarillo `#FFD400` con borde negro grueso, en el 30 % superior y centrado; debajo **UNA** araña de dibujos animados, grande y centrada en el 55 % central, de cuerpo verde brillante con ocho patas, dos ojos enormes con **espirales marrón**, sonrisa abierta con el interior rojo oscuro, que sostiene con las patas delanteras un **platillo blanco con una taza roja pequeña** (no mayor que un ojo) y **tres hilos de vapor**; vectorial limpio con contornos negros gruesos, colores planos y solo un sombreado cel sutil; fondo **plano `#1A0F1E`** con un resplandor radial muy sutil tras la cabeza; y la lista de «NO» (flecha, varias arañas, granos, rayos, salpicaduras, telarañas, estantes, otros textos, degradados, brillos, destellos, sombras, texturas, adornos, patas de más, manos humanas).
+
+- **Archivos:** `thumbs/thumb_F_v.{png,jpg}` (1080×1920; PNG 0,37 MB / JPG 0,21 MB) y `thumbs/thumb_F_h.{png,jpg}` (1280×720; **extra**: la tarjeta vertical centrada sobre el mismo `#1A0F1E`, sin cortes ni recortes; PNG 0,14 MB / JPG 0,06 MB). Todos < 2 MB. Tu prompt es vertical, así que la **v** es la miniatura; la **h** solo existe por si YouTube pide 16:9 (la araña queda pequeña ahí).
+- **Es un render real del kit** (`_thumbF.js`, escena `web`, la araña neón del video con opciones nuevas opt-in) y `thumbs.py` (modo F) solo añade el título: sin banda oscura, sin viñeta, sin sombra y sin flecha. Nada está dibujado aparte.
+- **Medido sobre el PNG final (no a ojo):** título con relleno exactamente `#FFD400` (255,212,0), contorno negro de 24 px, de y 20 a 546 (la zona del 30 % es y < 576) y centrado en x = 541; la araña ocupa x 62–1017 e y 577–1637 = **55,3 %** de la altura (la banda pedida es 576–1632), centrada en x = 540; un solo componente conexo debajo del título (= una araña); fondo lejano de **un único color** `(26,15,30)` = `#1A0F1E`, sin textura ni grano; el resplandor sube como mucho (+12,+6,+14) sobre ese fondo; cuerpo de la taza ≈ 112 px frente a un ojo de ≈ 125–135 px (no es mayor que un ojo); ocho patas, cuatro por lado, contadas a mano.
+- **Reparto de color** (medido): fondo morado 60 %, contorno casi negro 15 %, verde 11 %, amarillo 11 % (el título), rojo de la taza 0,3 %; además blanco 0,8 % (platillo, vapor, ojos, dientes) y marrón/rojo oscuro 0,9 % (espirales, café, interior de la boca), que tu propio texto pide.
+- **Dónde me aparté del dibujo de siempre para obedecer tu lista de «NO»:** quité los 4 ojitos de la frente y los pedipalpos (para que no haya «patas de más» ni ojos que compitan con los dos enormes), las manchas del abdomen, las cerdas de las patas, el brillo neón y la marca oscura bajo la boca. La araña conserva el diseño del video (verde radiactivo, patas con articulaciones).
+- **Lo que tu texto pide y prohíbe a la vez:** «sin degradados ni brillos» frente a «resplandor radial muy sutil detrás de la cabeza» → dejé UN solo resplandor lila apenas visible (el que pides) y nada más; «paleta de cuatro colores» frente a «platillo blanco, vapor blanco, espirales marrones» → esos blancos y marrones son los que el propio prompt exige.
+- **Revisada a 180×320 y 320×180** (la cara, las espirales y la taza roja se leen; el vapor casi no, porque pides que sea fino y la taza pequeña). **No pude comprobar desde la nube** cómo se ve en el feed de un móvil real, qué recorte hace YouTube ni el CTR: la prueba de verdad es comparar E y F en YouTube Studio pasadas unas 24–48 h. **No se re-renderizó el video** (esto solo es miniatura; los videos terminados no se tocan).
+
+Cómo regenerarla (una carpeta que solo tenga F.png solo genera la F):
+```bash
+cd Mauricio-New-Plantels && node tools/stills.js ../arana-cafeina/_thumbF.js /tmp/thf 1.428 --png   # t001.43.png
+mkdir -p /tmp/thbF && cp /tmp/thf/t001.43.png /tmp/thbF/F.png
+python3 -I ../arana-cafeina/thumbs.py /tmp/thbF ../arana-cafeina/thumbs
+```
+Las palabras se cambian en `F_WORDS` de `thumbs.py`; la pose de la araña, la taza y los colores, en los parámetros de `SP()` de `_thumbF.js` (opciones documentadas en la cabecera de `web-art.js` y en §17 de `ESTILO-3D-RICK.md`).
 
 ## Evaluación de las miniaturas de Historias Bestiales (referencia)
 **Muestra y límite honesto:** el orden «Populares» del canal no se puede leer sin la API privada de YouTube (no la usé). Analicé los **6 Shorts con más vistas entre los 48 más recientes visibles en la página pública de Shorts** (no son «los 5 más vistos de toda la historia del canal»): caracol «concha de hierro» (202 mil), tuátara padre a los 111 años (102 mil), serpiente de 13 m (75 mil), ballenas con patas (63 mil), elefanta casi dos años (63 mil) y tiburón que camina (60 mil).
