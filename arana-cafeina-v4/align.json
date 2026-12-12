@@ -1,0 +1,1111 @@
+{
+ "total": 54.16,
+ "rate": 0.2105,
+ "units": [
+  {
+   "text": "In nineteen ninety-five, NASA needed a cheap way to test drugs.",
+   "start": 0.03,
+   "end": 3.61,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.03,
+     "end": 0.24
+    },
+    {
+     "w": "nineteen",
+     "start": 0.24,
+     "end": 0.76
+    },
+    {
+     "w": "ninety-five,",
+     "start": 0.76,
+     "end": 1.5
+    },
+    {
+     "w": "NASA",
+     "start": 1.5,
+     "end": 1.86
+    },
+    {
+     "w": "needed",
+     "start": 1.86,
+     "end": 2.26
+    },
+    {
+     "w": "a",
+     "start": 2.26,
+     "end": 2.46
+    },
+    {
+     "w": "cheap",
+     "start": 2.46,
+     "end": 2.7
+    },
+    {
+     "w": "way",
+     "start": 2.7,
+     "end": 2.93
+    },
+    {
+     "w": "to",
+     "start": 2.93,
+     "end": 3.18
+    },
+    {
+     "w": "test",
+     "start": 3.18,
+     "end": 3.39
+    },
+    {
+     "w": "drugs.",
+     "start": 3.39,
+     "end": 3.61
+    }
+   ]
+  },
+  {
+   "text": "They used spiders.",
+   "start": 3.81,
+   "end": 5.01,
+   "words": [
+    {
+     "w": "They",
+     "start": 3.81,
+     "end": 4.12
+    },
+    {
+     "w": "used",
+     "start": 4.12,
+     "end": 4.49
+    },
+    {
+     "w": "spiders.",
+     "start": 4.49,
+     "end": 5.01
+    }
+   ]
+  },
+  {
+   "text": "A dose of caffeine.",
+   "start": 5.21,
+   "end": 6.52,
+   "words": [
+    {
+     "w": "A",
+     "start": 5.21,
+     "end": 5.53
+    },
+    {
+     "w": "dose",
+     "start": 5.53,
+     "end": 5.79
+    },
+    {
+     "w": "of",
+     "start": 5.79,
+     "end": 6.08
+    },
+    {
+     "w": "caffeine.",
+     "start": 6.08,
+     "end": 6.52
+    }
+   ]
+  },
+  {
+   "text": "Her perfect wheel fell apart.",
+   "start": 6.72,
+   "end": 8.48,
+   "words": [
+    {
+     "w": "Her",
+     "start": 6.72,
+     "end": 7.05
+    },
+    {
+     "w": "perfect",
+     "start": 7.05,
+     "end": 7.48
+    },
+    {
+     "w": "wheel",
+     "start": 7.48,
+     "end": 7.73
+    },
+    {
+     "w": "fell",
+     "start": 7.73,
+     "end": 8.0
+    },
+    {
+     "w": "apart.",
+     "start": 8.0,
+     "end": 8.48
+    }
+   ]
+  },
+  {
+   "text": "Four drugs.",
+   "start": 8.69,
+   "end": 9.56,
+   "words": [
+    {
+     "w": "Four",
+     "start": 8.69,
+     "end": 9.12
+    },
+    {
+     "w": "drugs.",
+     "start": 9.12,
+     "end": 9.56
+    }
+   ]
+  },
+  {
+   "text": "Where would caffeine rank?",
+   "start": 9.76,
+   "end": 10.95,
+   "words": [
+    {
+     "w": "Where",
+     "start": 9.76,
+     "end": 10.01
+    },
+    {
+     "w": "would",
+     "start": 10.01,
+     "end": 10.28
+    },
+    {
+     "w": "caffeine",
+     "start": 10.28,
+     "end": 10.7
+    },
+    {
+     "w": "rank?",
+     "start": 10.7,
+     "end": 10.95
+    }
+   ]
+  },
+  {
+   "text": "A web is perfect geometry.",
+   "start": 11.15,
+   "end": 12.95,
+   "words": [
+    {
+     "w": "A",
+     "start": 11.15,
+     "end": 11.38
+    },
+    {
+     "w": "web",
+     "start": 11.38,
+     "end": 11.6
+    },
+    {
+     "w": "is",
+     "start": 11.6,
+     "end": 11.95
+    },
+    {
+     "w": "perfect",
+     "start": 11.95,
+     "end": 12.38
+    },
+    {
+     "w": "geometry.",
+     "start": 12.38,
+     "end": 12.95
+    }
+   ]
+  },
+  {
+   "text": "So a computer can score the damage.",
+   "start": 13.15,
+   "end": 14.98,
+   "words": [
+    {
+     "w": "So",
+     "start": 13.15,
+     "end": 13.34
+    },
+    {
+     "w": "a",
+     "start": 13.34,
+     "end": 13.55
+    },
+    {
+     "w": "computer",
+     "start": 13.55,
+     "end": 14.03
+    },
+    {
+     "w": "can",
+     "start": 14.03,
+     "end": 14.21
+    },
+    {
+     "w": "score",
+     "start": 14.21,
+     "end": 14.44
+    },
+    {
+     "w": "the",
+     "start": 14.44,
+     "end": 14.62
+    },
+    {
+     "w": "damage.",
+     "start": 14.62,
+     "end": 14.98
+    }
+   ]
+  },
+  {
+   "text": "The more toxic the drug, the more broken the web.",
+   "start": 15.17,
+   "end": 17.75,
+   "words": [
+    {
+     "w": "The",
+     "start": 15.17,
+     "end": 15.37
+    },
+    {
+     "w": "more",
+     "start": 15.37,
+     "end": 15.59
+    },
+    {
+     "w": "toxic",
+     "start": 15.59,
+     "end": 16.0
+    },
+    {
+     "w": "the",
+     "start": 16.0,
+     "end": 16.2
+    },
+    {
+     "w": "drug,",
+     "start": 16.2,
+     "end": 16.56
+    },
+    {
+     "w": "the",
+     "start": 16.56,
+     "end": 16.76
+    },
+    {
+     "w": "more",
+     "start": 16.76,
+     "end": 16.99
+    },
+    {
+     "w": "broken",
+     "start": 16.99,
+     "end": 17.35
+    },
+    {
+     "w": "the",
+     "start": 17.35,
+     "end": 17.55
+    },
+    {
+     "w": "web.",
+     "start": 17.55,
+     "end": 17.75
+    }
+   ]
+  },
+  {
+   "text": "Normally, she spins a perfect wheel.",
+   "start": 17.95,
+   "end": 20.05,
+   "words": [
+    {
+     "w": "Normally,",
+     "start": 17.95,
+     "end": 18.54
+    },
+    {
+     "w": "she",
+     "start": 18.54,
+     "end": 18.78
+    },
+    {
+     "w": "spins",
+     "start": 18.78,
+     "end": 19.07
+    },
+    {
+     "w": "a",
+     "start": 19.07,
+     "end": 19.37
+    },
+    {
+     "w": "perfect",
+     "start": 19.37,
+     "end": 19.82
+    },
+    {
+     "w": "wheel.",
+     "start": 19.82,
+     "end": 20.05
+    }
+   ]
+  },
+  {
+   "text": "On marijuana, she quit halfway.",
+   "start": 20.25,
+   "end": 22.2,
+   "words": [
+    {
+     "w": "On",
+     "start": 20.25,
+     "end": 20.5
+    },
+    {
+     "w": "marijuana,",
+     "start": 20.5,
+     "end": 21.34
+    },
+    {
+     "w": "she",
+     "start": 21.34,
+     "end": 21.58
+    },
+    {
+     "w": "quit",
+     "start": 21.58,
+     "end": 21.81
+    },
+    {
+     "w": "halfway.",
+     "start": 21.81,
+     "end": 22.2
+    }
+   ]
+  },
+  {
+   "text": "On speed, she left giant holes.",
+   "start": 22.4,
+   "end": 24.6,
+   "words": [
+    {
+     "w": "On",
+     "start": 22.4,
+     "end": 22.77
+    },
+    {
+     "w": "speed,",
+     "start": 22.77,
+     "end": 23.08
+    },
+    {
+     "w": "she",
+     "start": 23.08,
+     "end": 23.42
+    },
+    {
+     "w": "left",
+     "start": 23.42,
+     "end": 23.76
+    },
+    {
+     "w": "giant",
+     "start": 23.76,
+     "end": 24.07
+    },
+    {
+     "w": "holes.",
+     "start": 24.07,
+     "end": 24.6
+    }
+   ]
+  },
+  {
+   "text": "On a sedative, she fell asleep mid-web.",
+   "start": 24.8,
+   "end": 27.12,
+   "words": [
+    {
+     "w": "On",
+     "start": 24.8,
+     "end": 25.03
+    },
+    {
+     "w": "a",
+     "start": 25.03,
+     "end": 25.24
+    },
+    {
+     "w": "sedative,",
+     "start": 25.24,
+     "end": 25.94
+    },
+    {
+     "w": "she",
+     "start": 25.94,
+     "end": 26.15
+    },
+    {
+     "w": "fell",
+     "start": 26.15,
+     "end": 26.36
+    },
+    {
+     "w": "asleep",
+     "start": 26.36,
+     "end": 26.76
+    },
+    {
+     "w": "mid-web.",
+     "start": 26.76,
+     "end": 27.12
+    }
+   ]
+  },
+  {
+   "text": "Three broken webs.",
+   "start": 27.34,
+   "end": 28.64,
+   "words": [
+    {
+     "w": "Three",
+     "start": 27.34,
+     "end": 27.68
+    },
+    {
+     "w": "broken",
+     "start": 27.68,
+     "end": 28.29
+    },
+    {
+     "w": "webs.",
+     "start": 28.29,
+     "end": 28.64
+    }
+   ]
+  },
+  {
+   "text": "But was caffeine worse than speed?",
+   "start": 28.83,
+   "end": 30.6,
+   "words": [
+    {
+     "w": "But",
+     "start": 28.83,
+     "end": 29.11
+    },
+    {
+     "w": "was",
+     "start": 29.11,
+     "end": 29.38
+    },
+    {
+     "w": "caffeine",
+     "start": 29.38,
+     "end": 29.8
+    },
+    {
+     "w": "worse",
+     "start": 29.8,
+     "end": 30.07
+    },
+    {
+     "w": "than",
+     "start": 30.07,
+     "end": 30.36
+    },
+    {
+     "w": "speed?",
+     "start": 30.36,
+     "end": 30.6
+    }
+   ]
+  },
+  {
+   "text": "Yes.",
+   "start": 30.83,
+   "end": 31.35,
+   "words": [
+    {
+     "w": "Yes.",
+     "start": 30.83,
+     "end": 31.35
+    }
+   ]
+  },
+  {
+   "text": "NASA's computer ranked it dead last: just a few random threads.",
+   "start": 31.47,
+   "end": 35.31,
+   "words": [
+    {
+     "w": "NASA's",
+     "start": 31.47,
+     "end": 31.95
+    },
+    {
+     "w": "computer",
+     "start": 31.95,
+     "end": 32.57
+    },
+    {
+     "w": "ranked",
+     "start": 32.57,
+     "end": 32.91
+    },
+    {
+     "w": "it",
+     "start": 32.91,
+     "end": 33.16
+    },
+    {
+     "w": "dead",
+     "start": 33.16,
+     "end": 33.41
+    },
+    {
+     "w": "last:",
+     "start": 33.41,
+     "end": 33.85
+    },
+    {
+     "w": "just",
+     "start": 33.85,
+     "end": 34.12
+    },
+    {
+     "w": "a",
+     "start": 34.12,
+     "end": 34.37
+    },
+    {
+     "w": "few",
+     "start": 34.37,
+     "end": 34.62
+    },
+    {
+     "w": "random",
+     "start": 34.62,
+     "end": 35.07
+    },
+    {
+     "w": "threads.",
+     "start": 35.07,
+     "end": 35.31
+    }
+   ]
+  },
+  {
+   "text": "But was NASA the first?",
+   "start": 35.46,
+   "end": 36.78,
+   "words": [
+    {
+     "w": "But",
+     "start": 35.46,
+     "end": 35.74
+    },
+    {
+     "w": "was",
+     "start": 35.74,
+     "end": 35.96
+    },
+    {
+     "w": "NASA",
+     "start": 35.96,
+     "end": 36.33
+    },
+    {
+     "w": "the",
+     "start": 36.33,
+     "end": 36.55
+    },
+    {
+     "w": "first?",
+     "start": 36.55,
+     "end": 36.78
+    }
+   ]
+  },
+  {
+   "text": "No.",
+   "start": 37.0,
+   "end": 37.33,
+   "words": [
+    {
+     "w": "No.",
+     "start": 37.0,
+     "end": 37.33
+    }
+   ]
+  },
+  {
+   "text": "In nineteen forty-eight, a zoologist wanted spiders to weave at a decent hour.",
+   "start": 37.53,
+   "end": 41.61,
+   "words": [
+    {
+     "w": "In",
+     "start": 37.53,
+     "end": 37.74
+    },
+    {
+     "w": "nineteen",
+     "start": 37.74,
+     "end": 38.24
+    },
+    {
+     "w": "forty-eight,",
+     "start": 38.24,
+     "end": 38.6
+    },
+    {
+     "w": "a",
+     "start": 38.6,
+     "end": 38.89
+    },
+    {
+     "w": "zoologist",
+     "start": 38.89,
+     "end": 39.4
+    },
+    {
+     "w": "wanted",
+     "start": 39.4,
+     "end": 39.77
+    },
+    {
+     "w": "spiders",
+     "start": 39.77,
+     "end": 40.16
+    },
+    {
+     "w": "to",
+     "start": 40.16,
+     "end": 40.4
+    },
+    {
+     "w": "weave",
+     "start": 40.4,
+     "end": 40.6
+    },
+    {
+     "w": "at",
+     "start": 40.6,
+     "end": 40.8
+    },
+    {
+     "w": "a",
+     "start": 40.8,
+     "end": 41.06
+    },
+    {
+     "w": "decent",
+     "start": 41.06,
+     "end": 41.41
+    },
+    {
+     "w": "hour.",
+     "start": 41.41,
+     "end": 41.61
+    }
+   ]
+  },
+  {
+   "text": "Peter Witt gave them stimulants.",
+   "start": 41.81,
+   "end": 43.41,
+   "words": [
+    {
+     "w": "Peter",
+     "start": 41.81,
+     "end": 42.18
+    },
+    {
+     "w": "Witt",
+     "start": 42.18,
+     "end": 42.39
+    },
+    {
+     "w": "gave",
+     "start": 42.39,
+     "end": 42.65
+    },
+    {
+     "w": "them",
+     "start": 42.65,
+     "end": 42.86
+    },
+    {
+     "w": "stimulants.",
+     "start": 42.86,
+     "end": 43.41
+    }
+   ]
+  },
+  {
+   "text": "The webs came out wrong.",
+   "start": 43.62,
+   "end": 44.82,
+   "words": [
+    {
+     "w": "The",
+     "start": 43.62,
+     "end": 43.86
+    },
+    {
+     "w": "webs",
+     "start": 43.86,
+     "end": 44.12
+    },
+    {
+     "w": "came",
+     "start": 44.12,
+     "end": 44.35
+    },
+    {
+     "w": "out",
+     "start": 44.35,
+     "end": 44.58
+    },
+    {
+     "w": "wrong.",
+     "start": 44.58,
+     "end": 44.82
+    }
+   ]
+  },
+  {
+   "text": "Did any drug help her?",
+   "start": 45.02,
+   "end": 46.13,
+   "words": [
+    {
+     "w": "Did",
+     "start": 45.02,
+     "end": 45.29
+    },
+    {
+     "w": "any",
+     "start": 45.29,
+     "end": 45.6
+    },
+    {
+     "w": "drug",
+     "start": 45.6,
+     "end": 45.77
+    },
+    {
+     "w": "help",
+     "start": 45.77,
+     "end": 45.95
+    },
+    {
+     "w": "her?",
+     "start": 45.95,
+     "end": 46.13
+    }
+   ]
+  },
+  {
+   "text": "Yes.",
+   "start": 46.35,
+   "end": 46.82,
+   "words": [
+    {
+     "w": "Yes.",
+     "start": 46.35,
+     "end": 46.82
+    }
+   ]
+  },
+  {
+   "text": "Witt's tiny LSD doses made her web more regular.",
+   "start": 46.98,
+   "end": 50.04,
+   "words": [
+    {
+     "w": "Witt's",
+     "start": 46.98,
+     "end": 47.25
+    },
+    {
+     "w": "tiny",
+     "start": 47.25,
+     "end": 47.73
+    },
+    {
+     "w": "LSD",
+     "start": 47.73,
+     "end": 47.99
+    },
+    {
+     "w": "doses",
+     "start": 47.99,
+     "end": 48.46
+    },
+    {
+     "w": "made",
+     "start": 48.46,
+     "end": 48.7
+    },
+    {
+     "w": "her",
+     "start": 48.7,
+     "end": 48.94
+    },
+    {
+     "w": "web",
+     "start": 48.94,
+     "end": 49.19
+    },
+    {
+     "w": "more",
+     "start": 49.19,
+     "end": 49.43
+    },
+    {
+     "w": "regular.",
+     "start": 49.43,
+     "end": 50.04
+    }
+   ]
+  },
+  {
+   "text": "The worst one is in your cup.",
+   "start": 50.26,
+   "end": 51.72,
+   "words": [
+    {
+     "w": "The",
+     "start": 50.26,
+     "end": 50.46
+    },
+    {
+     "w": "worst",
+     "start": 50.46,
+     "end": 50.66
+    },
+    {
+     "w": "one",
+     "start": 50.66,
+     "end": 50.87
+    },
+    {
+     "w": "is",
+     "start": 50.87,
+     "end": 51.07
+    },
+    {
+     "w": "in",
+     "start": 51.07,
+     "end": 51.26
+    },
+    {
+     "w": "your",
+     "start": 51.26,
+     "end": 51.5
+    },
+    {
+     "w": "cup.",
+     "start": 51.5,
+     "end": 51.72
+    }
+   ]
+  },
+  {
+   "text": "How many coffees today?",
+   "start": 51.94,
+   "end": 52.9,
+   "words": [
+    {
+     "w": "How",
+     "start": 51.94,
+     "end": 52.1
+    },
+    {
+     "w": "many",
+     "start": 52.1,
+     "end": 52.36
+    },
+    {
+     "w": "coffees",
+     "start": 52.36,
+     "end": 52.64
+    },
+    {
+     "w": "today?",
+     "start": 52.64,
+     "end": 52.9
+    }
+   ]
+  },
+  {
+   "text": "Tell me the number.",
+   "start": 53.13,
+   "end": 53.75,
+   "words": [
+    {
+     "w": "Tell",
+     "start": 53.13,
+     "end": 53.27
+    },
+    {
+     "w": "me",
+     "start": 53.27,
+     "end": 53.4
+    },
+    {
+     "w": "the",
+     "start": 53.4,
+     "end": 53.53
+    },
+    {
+     "w": "number.",
+     "start": 53.53,
+     "end": 53.75
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  [
+   3.61,
+   3.81
+  ],
+  [
+   5.01,
+   5.21
+  ],
+  [
+   6.52,
+   6.72
+  ],
+  [
+   8.48,
+   8.69
+  ],
+  [
+   9.56,
+   9.76
+  ],
+  [
+   10.95,
+   11.15
+  ],
+  [
+   11.82,
+   11.93
+  ],
+  [
+   12.95,
+   13.15
+  ],
+  [
+   14.98,
+   15.17
+  ],
+  [
+   16.39,
+   16.55
+  ],
+  [
+   17.75,
+   17.95
+  ],
+  [
+   20.05,
+   20.25
+  ],
+  [
+   21.02,
+   21.14
+  ],
+  [
+   22.2,
+   22.4
+  ],
+  [
+   24.6,
+   24.8
+  ],
+  [
+   25.56,
+   25.68
+  ],
+  [
+   27.12,
+   27.34
+  ],
+  [
+   28.64,
+   28.83
+  ],
+  [
+   30.6,
+   30.83
+  ],
+  [
+   31.35,
+   31.47
+  ],
+  [
+   33.62,
+   33.8
+  ],
+  [
+   35.31,
+   35.46
+  ],
+  [
+   36.78,
+   37.0
+  ],
+  [
+   37.33,
+   37.53
+  ],
+  [
+   41.61,
+   41.81
+  ],
+  [
+   43.41,
+   43.62
+  ],
+  [
+   44.82,
+   45.02
+  ],
+  [
+   45.16,
+   45.25
+  ],
+  [
+   46.13,
+   46.35
+  ],
+  [
+   46.82,
+   46.98
+  ],
+  [
+   50.04,
+   50.26
+  ],
+  [
+   51.72,
+   51.94
+  ],
+  [
+   52.9,
+   53.13
+  ]
+ ]
+}

@@ -1,4 +1,4 @@
-# They Gave a Spider Caffeine… and Its Web Fell Apart — título, descripción y miniaturas (v3 = v2 con gancho nuevo: 60 fps · araña radiactiva · Mauricio con cara y una gota de cafeína en los primeros 4 s) · **miniatura recomendada: E** (abajo) · **guion v2 propuesto tras la revisión de vidIQ: `GUION_v2.md`** (solo texto; el video sigue siendo el v3)
+# They Gave a Spider Caffeine… and Its Web Fell Apart — título, descripción y miniaturas (**video v4** = guion v2 + voz nueva de ElevenLabs: 60 fps · araña neón sin trébol · Mauricio con cara y una gota de cafeína que cae en el s 5,8 · preguntas en los s 28,8 / 35,5 / 45,0; ver `../arana-cafeina-v4/PLAN_TOMAS.md`) · **miniatura recomendada: E** (abajo) · guion: `GUION_v2.md`
 
 ## Título (sin spoiler, ≤60)
 
@@ -40,7 +40,7 @@ How many coffees did YOU drink today? Comment below 👇 and like for more curio
 
 (YouTube muestra los 3 primeros hashtags sobre el título; por eso van primero `#Spider #Caffeine #Shorts`.)
 
-Por qué así: la **primera línea es el gancho** (es lo que se ve sin desplegar); la pregunta final es **la misma que cierra el video** («How many coffees did you drink today?»), así el comentario responde a la voz; las «Quick notes» dicen las simplificaciones (una sola araña, LSD que no es de la NASA, informe no revisado por pares) para que nadie las use contra ti en los comentarios.
+Por qué así: la **primera línea es el gancho** (es lo que se ve sin desplegar); la pregunta final es **la misma que cierra el video** (v4: «How many coffees today? Tell me the number.»), así el comentario responde a la voz; las «Quick notes» dicen las simplificaciones (una sola araña, LSD que no es de la NASA, informe no revisado por pares) para que nadie las use contra ti en los comentarios.
 
 Comentario fijado (opcional, para abrir la conversación):
 
@@ -52,7 +52,7 @@ Be honest: how many coffees did you drink today? ☕👇 (This spider is judging
 
 - **El informe de la NASA:** NASA Tech Brief «Using Spider-Web Patterns To Determine Toxicity» (Noever, Cronise, Relwani; Marshall Space Flight Center; abril de 1995; NTRS 19950065352). **No pude abrir el informe original**; los datos salen de resúmenes secundarios que coinciden entre sí. Las **dosis no se publicaron**. No es un artículo revisado por pares.
 - **Qué verifiqué y qué no (búsqueda web, 12-dic-2026):** confirmado en el registro de la NASA (NTRS) el título, los autores, el centro y la fecha (abril de 1995, Tech Brief); confirmado en resúmenes secundarios (ACSH y el resumen citado en un blog de 2007) que la tela con cafeína fue peor que la de benzedrina («unos pocos hilos al azar»); confirmado en el resumen de Hesselberg & Vollrath 2004 que la cafeína redujo el tamaño de la tela y aumentó la irregularidad de los radios. **Sin confirmar en la fuente original:** la lista exacta de las cuatro sustancias y lo que hizo la marihuana y el sedante (solo resúmenes secundarios que coinciden entre sí; hay quien dice que la marihuana fue de las que menos alteró la estructura). Si alguien lo discute, la respuesta honesta es «el resumen de la NASA lo ordena así y no publicó dosis».
-- **«Cafeína peor que la speed»:** el resumen de la NASA ordena la cafeína como la tela más desorganizada, por encima de la benzedrina (anfetamina). El video v3 lo dice como «NASA ranked it worst» (el guion v2: «NASA's computer ranked it dead last»).
+- **«Cafeína peor que la speed»:** el resumen de la NASA ordena la cafeína como la tela más desorganizada, por encima de la benzedrina (anfetamina). El video v3 lo decía como «NASA ranked it worst»; el v4 usa el guion v2 («NASA's computer ranked it dead last»).
 - **«She» (una sola araña):** simplificación; cada sustancia se probó con arañas distintas.
 - **El LSD no es de la NASA:** viene de Peter N. Witt (farmacólogo suizo, Tubinga). En 1948 el zoólogo H. M. Peters, molesto porque sus arañas tejían de madrugada (≈ 2–5 h), le pidió un estimulante que moviera ese horario. Con dosis muy pequeñas de LSD (≈0,1–0,3 µg) la tela salió **más regular**; el video v3 dice «more perfect» (licencia narrativa; es la línea más floja, ver al final) y «Peter Witt wanted spiders to weave by day» (impreciso: lo quería Peters y las fuentes de la búsqueda del 12-dic-2026 dicen «un horario más conveniente», no «de día»; el guion v2 lo corrige). La foto viral de telas «con LSD» tampoco es del estudio de la NASA (Snopes lo desmintió).
 - **Réplica revisada por pares:** Hesselberg & Vollrath 2004, *Physiology & Behavior* 82:519–529 (cafeína → tela más pequeña y radios más irregulares).
