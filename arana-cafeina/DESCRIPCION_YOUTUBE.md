@@ -1,4 +1,4 @@
-# They Gave a Spider Caffeine… and Its Web Fell Apart — publicación (v2: 60 fps · araña radiactiva · Mauricio)
+# They Gave a Spider Caffeine… and Its Web Fell Apart — publicación (v3 = v2 con gancho nuevo: 60 fps · araña radiactiva · Mauricio con cara y una gota de cafeína en los primeros 4 s)
 
 ## Título (sin spoiler, ≤60)
 **Her Web Looked Perfect. Then They Gave Her Coffee.** (50)

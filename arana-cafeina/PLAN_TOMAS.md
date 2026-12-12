@@ -1,11 +1,18 @@
-# PLAN DE TOMAS (v2) — They Gave a Spider Caffeine… (lo que se renderizó)
+# PLAN DE TOMAS (v3) — They Gave a Spider Caffeine… (lo que se renderizó)
 
-Estado: **v2 renderizada a 60 fps** con la MISMA voz (`voice.mp3`, 54,36 s), los mismos subtítulos alineados y los mismos 34 cortes que la v1. Todo con el kit `Mauricio-New-Plantels` (escena `web`, ver `docs/ESTILO-3D-RICK.md` §12 y §13). Código: `video.js`.
+Estado: **v3 = v2 con el gancho nuevo** (solo cambia el plano 1, 0–3,96 s). Sigue siendo 60 fps con la MISMA voz (`voice.mp3`, 54,36 s), los mismos subtítulos alineados y los mismos 34 cortes. Todo con el kit `Mauricio-New-Plantels` (escena `web`, ver `docs/ESTILO-3D-RICK.md` §12–§14). Código: `video.js` (`_v2.js` = la v2 intacta, solo para comparar).
+
+## Qué cambió en la v3 (solo el gancho)
+Motivo: con las estadísticas de YouTube Studio el eslabón más débil era el gancho (la v2 abría con la fórmula de «te lo insinúo» y sin ninguna persona con cara). Cambios, y nada más:
+- **Mauricio con cara en el primer segundo**: asoma desde abajo a los 0,4 s (cara centrada, ojos a y≈1150 px, sobre el subtítulo que va en y 1520) y mira a la araña; se agacha a 1,5–1,85 s.
+- **Una gota de cafeína cae sobre la araña**: un cuentagotas cuelga sobre ella, la gota ámbar crece (0,26–0,66 s), cae y la alcanza JUSTO en la palabra «caffeine» (0,93 s: el mismo `ding` y el mismo empujón de zoom que la v2, ahora con destello suave, salpicadura y chispas); la araña pasa a modo hiperactivo (ojos muy abiertos, vibra) y la cámara se lanza sobre ella a 1,5–2,25 s.
+- **Intacto a propósito**: el FOTOGRAMA 0 (idéntico píxel a píxel a la v2: el bucle apunta a él), la voz, los subtítulos, los 33 cortes, las preguntas de los s 29/35/45 y la última toma (bucle). Los fotogramas 238–3261 del master son una copia bit a bit de la v2 y el audio es el mismo flujo.
+- Se renderizó solo el rango 0–237 (`tools/rerender.js`, ≈3 min) y se empalmó en el master (`tools/splice.sh … 0 3.96667 …`; el corte cae en un fotograma clave).
 
 ## Qué cambió respecto a la v1 (lo que pediste)
 - **60 fps de verdad** (`VIDEO({fps:60})`): cada fotograma es un instante distinto del tiempo y no hay fotogramas duplicados (medido sobre el archivo final: 0 repetidos en 3.162 pares; tabla «Medidas del master» abajo).
 - **La araña radiactiva (neón) está EN PANTALLA EN LAS 34 TOMAS**, grande, con halo y un color por droga (cafeína verde ácido, marihuana cian, speed naranja, sedante violeta, LSD dorado; los mismos colores que las placas de la pared del laboratorio). Nueva pose «confundida» (ojos desiguales, «?», gota de sudor).
-- **Mauricio sale en 19 de las 34 tomas** (el resto son tomas de la araña a pantalla completa o de la pared de marcos), con gorra «?».
+- **Mauricio sale en 20 de las 34 tomas** (19 en la v2 + el plano 1 de la v3; el resto son tomas de la araña a pantalla completa o de la pared de marcos), con gorra «?».
 - **Mucho más detalle**: patio de residuos tóxicos (barriles RADIOACTIVE, charcos que pulsan, setas luminosas, valla, silueta de central nuclear con vapor, tuberías que gotean) y laboratorio tóxico (tanques con burbujas, rayas de peligro, estantes, consola, balizas), con luz de color por toma (verde/morado, rojo en los giros, dorado), partículas (esporas, granos de café, pastillas, chispas, vapor) y atmósfera (rayos de luz, bokeh).
 - **Referencias**: los vídeos con más vistas de `investigacion/referencias/rick_01..06` (personaje grande en cada plano, dioramas 3D densos y saturados, ángulos bajos, color fuerte, subtítulos palabra a palabra).
 - **Bucle perfecto**: la última toma es el fotograma 0 (la diferencia entre el último y el primer fotograma es la de un fotograma de movimiento).
@@ -19,7 +26,7 @@ Estado: **v2 renderizada a 60 fps** con la MISMA voz (`voice.mp3`, 54,36 s), los
 ## Tomas
 | # | s (inicio → fin, duración) | dónde | Mauricio | qué se ve | sfx |
 |---|---|---|---|---|---|
-| 1 | 0,00 → 3,96 (3,96 s) | patio tóxico (verde y morado) | — | **FOTOGRAMA 0:** la araña neón tejiendo una red brillante en el patio tóxico, con granos de café, gotas, vapor y esporas ya en el aire. UNA toma sin cortes de 3,96 s; empujón de zoom en «caffeine». | ding, whoosh |
+| 1 | 0,00 → 3,96 (3,96 s) | patio tóxico (verde y morado) | Mauricio (0,4 → 1,85 s) | **FOTOGRAMA 0 (idéntico a la v2):** la araña neón tejiendo su red brillante, con granos de café, gotas, vapor y esporas ya en el aire. **v3:** la cámara se abre, Mauricio asoma con cara bajo un cuentagotas, cae una gota ámbar sobre la araña en «caffeine» (destello + chispas + zoom) y la araña se vuelve hiperactiva; Mauricio se agacha y la cámara se lanza sobre ella. UNA toma sin cortes de 3,96 s. | ding, whoosh (los mismos de la v2: el audio no se tocó) |
 | 2 | 3,96 → 4,67 (0,71 s) | patio tóxico DORADO | — | «More energy.»: patio dorado, la araña vibra, chispas. | riser |
 | 3 | 4,67 → 5,54 (0,87 s) | patio tóxico (verde y morado) | — | «More focus.»: la cara, ojos muy abiertos, fija. | tick |
 | 4 | 5,54 → 7,00 (1,46 s) | patio tóxico DORADO | Mauricio | «A better web, right?»: dorado, rueda perfecta, la araña neón grande y feliz; Mauricio con cara de listillo a su lado. | ding |
@@ -70,9 +77,27 @@ Las tres preguntas ancla (por petición del dueño): **s 29 / 35 / 45** → P1 c
 | Render | 1.945 s (≈ 32 min) con 4 workers |
 | Archivos | `out/arana-cafeina_preview.mp4` (720×1280, 60 fps, 18,1 MB) va al repo; el master (64 MB) no se sube a git |
 
-Lo que NO se pudo comprobar desde la nube: oír de verdad la mezcla (sincronía percibida y volumen real en el móvil), verla a tamaño de móvil (180×320) y cómo la recomprime YouTube a 60 fps.
+### Medidas de la v3 (sobre el archivo empalmado, no estimadas)
+| qué | resultado |
+|---|---|
+| Formato | 1080×1920, **60 fps** constantes, **3.262 fotogramas** (igual que la v2), 54,37 s; H.264 High, AAC 192 kbit/s; master 67,8 MB (el plano nuevo va a crf 20 y pesa 12,4 MB; los otros 3.024 fotogramas no se recomprimieron) |
+| Qué es idéntico a la v2 | los fotogramas 238–3261 (3.024; contando desde 0) son **idénticos bit a bit** (md5 por fotograma) y el audio decodificado tiene el MISMO md5; ninguna decodificación completa da errores |
+| Cuadro 0 | los PNG de `video.js` y de `_v2.js` en t = 0 son idénticos (diferencia máxima 0). Decodificados desde los dos masters difieren 2,7 de media solo por el ruido de compresión (cada master se aleja 3,1–3,5 del PNG) |
+| Cortes | los 33 cortes caen a 0–16,7 ms de lo previsto (el primero, el empalme de 3,967 s, a +6,7 ms); sin fotogramas negros |
+| Suavidad | **0 fotogramas repetidos** en 3.162 pares; diferencia media pares/impares 3,274 / 3,295; racha más larga de idénticos: 0 |
+| Bucle | último fotograma frente al fotograma 0: 2,46 (v2: 2,49); un paso normal de un fotograma al inicio es 3,43 |
+| Volumen / sincronía | no cambian (mismo audio): −15,1 LUFS, LRA 3,5 LU, pico real −1,4 dBFS; desfase voz↔mezcla 0,0 ms |
+| QA del plano | `qa.js` sobre 0–3,96 s = QA PASS (héroe siempre entero); `probe.js`: auto-encuadre activo en 11/40 muestras (v2: 23/40) y nunca con Mauricio en pantalla |
+| Kit | los cambios (`dropAt/dropGrow/dropBig` del cuentagotas, `fin` en `fly`) son opt-in: fotogramas de 30,8 / 35,0 / 46,0 / 46,3 / 50,0 s idénticos píxel a píxel entre el kit anterior + `_v2.js` y el kit nuevo + `video.js` |
+| Render | 238 fotogramas, 4 workers ≈ 3 min (`tools/rerender.js … 0 238`) |
+| Preview | `out/arana-cafeina_preview.mp4` (720×1280, 60 fps, crf 26, AAC 128 kbit/s, 18,5 MB; 3.262 fotogramas) |
+
+Lo que NO se pudo comprobar desde la nube: oír de verdad la mezcla (sincronía percibida y volumen real en el móvil), verla a tamaño de móvil (180×320), cómo la recomprime YouTube a 60 fps y, sobre todo, **si el gancho nuevo mejora la retención**: eso solo lo dicen las estadísticas de YouTube Studio tras publicarlo (comparar el % que ve los primeros 3 s y el «vistos vs. se desliza» con los de la v2).
 
 ## Cómo se reconstruye
+**Solo el gancho (v3)**: `cd Mauricio-New-Plantels && node tools/rerender.js ../arana-cafeina/video.js 0 238 /tmp/patch.mp4 --workers 4` y `bash tools/splice.sh ../arana-cafeina/out/arana-cafeina.mp4 /tmp/patch.mp4 0 3.96667 /tmp/arana-cafeina_v3.mp4` (el audio sale del master anterior; el corte 3,967 s es un fotograma clave). Para comparar contra la v2: `_v2.js` (renderizar los mismos tiempos con `tools/stills.js … --png`).
+
+**Todo el video**:
 1. `cd Mauricio-New-Plantels && node tools/review.js ../arana-cafeina/video.js /tmp/rev` (mirar TODAS las hojas, ≥2 rondas) → `node tools/qa.js ../arana-cafeina/video.js 0.2` (QA PASS) → `node tools/probe.js ../arana-cafeina/video.js .3` (ninguna toma con Mauricio con el auto-encuadre activo; solo las tomas 1 y 3, con la araña sola, lo usan).
 2. Render: `node tools/build.js ../arana-cafeina/video.js --workers 4` (3262 fotogramas a 60 fps, en segundo plano).
 3. Miniaturas: `_thumb.js` + `thumbs.py` (ver `DESCRIPCION_YOUTUBE.md`).
