@@ -1,4 +1,4 @@
-# They Gave a Spider Caffeine… and Its Web Fell Apart — título, descripción y miniaturas (v3 = v2 con gancho nuevo: 60 fps · araña radiactiva · Mauricio con cara y una gota de cafeína en los primeros 4 s)
+# They Gave a Spider Caffeine… and Its Web Fell Apart — título, descripción y miniaturas (v3 = v2 con gancho nuevo: 60 fps · araña radiactiva · Mauricio con cara y una gota de cafeína en los primeros 4 s) · **miniatura recomendada: E** (abajo) · **guion v2 propuesto tras la revisión de vidIQ: `GUION_v2.md`** (solo texto; el video sigue siendo el v3)
 
 ## Título (sin spoiler, ≤60)
 
@@ -31,7 +31,7 @@ How many coffees did YOU drink today? Comment below 👇 and like for more curio
 • The study: a short 1995 NASA technical brief (Marshall Space Flight Center; Noever, Cronise & Relwani) that tested spider webs as a cheap toxicity screen. It used European garden spiders and four substances: marijuana, benzedrine (an amphetamine, "speed"), chloral hydrate (a sedative) and caffeine.
 • Caffeine gave the most disorganized web, worse than benzedrine. NASA didn't publish the doses, and the brief is not a peer-reviewed paper.
 • "She" is one character to tell the story; in the real tests, each drug went to different spiders.
-• The LSD part is not NASA's. It comes from Peter Witt, a pharmacologist who began testing drugs on spiders in 1948 (a zoologist wanted them to weave by day). In his work, very small doses of LSD made webs more regular, while other drugs made them worse.
+• The LSD part is not NASA's. It comes from Peter Witt, a pharmacologist who began testing drugs on spiders in 1948, when a zoologist asked for a drug that would change the hour his spiders wove (it didn't, but the webs came out distorted). In Witt's later work, very small doses of LSD made webs more regular, while other drugs made them worse.
 • A later peer-reviewed study (Hesselberg & Vollrath, 2004) also found that caffeine changed web geometry: smaller webs with more irregular spokes.
 • Relax — this is about spiders, not advice for people or for your coffee.
 
@@ -52,11 +52,11 @@ Be honest: how many coffees did you drink today? ☕👇 (This spider is judging
 
 - **El informe de la NASA:** NASA Tech Brief «Using Spider-Web Patterns To Determine Toxicity» (Noever, Cronise, Relwani; Marshall Space Flight Center; abril de 1995; NTRS 19950065352). **No pude abrir el informe original**; los datos salen de resúmenes secundarios que coinciden entre sí. Las **dosis no se publicaron**. No es un artículo revisado por pares.
 - **Qué verifiqué y qué no (búsqueda web, 12-dic-2026):** confirmado en el registro de la NASA (NTRS) el título, los autores, el centro y la fecha (abril de 1995, Tech Brief); confirmado en resúmenes secundarios (ACSH y el resumen citado en un blog de 2007) que la tela con cafeína fue peor que la de benzedrina («unos pocos hilos al azar»); confirmado en el resumen de Hesselberg & Vollrath 2004 que la cafeína redujo el tamaño de la tela y aumentó la irregularidad de los radios. **Sin confirmar en la fuente original:** la lista exacta de las cuatro sustancias y lo que hizo la marihuana y el sedante (solo resúmenes secundarios que coinciden entre sí; hay quien dice que la marihuana fue de las que menos alteró la estructura). Si alguien lo discute, la respuesta honesta es «el resumen de la NASA lo ordena así y no publicó dosis».
-- **«Cafeína peor que la speed»:** el resumen de la NASA ordena la cafeína como la tela más desorganizada, por encima de la benzedrina (anfetamina). El video lo dice como «NASA's computer ranked it worst».
+- **«Cafeína peor que la speed»:** el resumen de la NASA ordena la cafeína como la tela más desorganizada, por encima de la benzedrina (anfetamina). El video v3 lo dice como «NASA ranked it worst» (el guion v2: «NASA's computer ranked it dead last»).
 - **«She» (una sola araña):** simplificación; cada sustancia se probó con arañas distintas.
-- **El LSD no es de la NASA:** viene de Peter N. Witt (farmacólogo suizo; 1948, a petición del zoólogo H. M. Peters, que quería arañas tejiendo de día). Con dosis muy pequeñas (≈0,1–0,3 µg) la tela salió **más regular**; el video dice «more perfect» (licencia narrativa; es la línea más floja, ver al final). La foto viral de telas «con LSD» tampoco es del estudio de la NASA (Snopes lo desmintió).
+- **El LSD no es de la NASA:** viene de Peter N. Witt (farmacólogo suizo, Tubinga). En 1948 el zoólogo H. M. Peters, molesto porque sus arañas tejían de madrugada (≈ 2–5 h), le pidió un estimulante que moviera ese horario. Con dosis muy pequeñas de LSD (≈0,1–0,3 µg) la tela salió **más regular**; el video v3 dice «more perfect» (licencia narrativa; es la línea más floja, ver al final) y «Peter Witt wanted spiders to weave by day» (impreciso: lo quería Peters y las fuentes de la búsqueda del 12-dic-2026 dicen «un horario más conveniente», no «de día»; el guion v2 lo corrige). La foto viral de telas «con LSD» tampoco es del estudio de la NASA (Snopes lo desmintió).
 - **Réplica revisada por pares:** Hesselberg & Vollrath 2004, *Physiology & Behavior* 82:519–529 (cafeína → tela más pequeña y radios más irregulares).
-- **«It failed» (1948):** Witt les dio anfetamina para que tejieran de día; siguieron tejiendo de noche y peor. Por eso el video dice que «falló».
+- **«It failed» (1948):** el estimulante no cambió el horario (siguieron tejiendo de madrugada) y las telas salieron anormales. **Las fuentes no coinciden en qué droga fue** (anfetamina o dextroanfetamina, cafeína, estricnina, morfina, mescalina…), por eso el guion v2 dice solo «stimulants». Por eso el video v3 dice que «falló».
 
 ## Miniaturas v2 (fotogramas REALES del kit, sin subtítulos)
 Salen de una escena 3D dedicada, `_thumb.js` (la misma araña neón, el mismo patio tóxico y el mismo Mauricio del vídeo), renderizada con `tools/stills.js`. Solo se añaden encima el título, la viñeta y la tarjeta horizontal (`thumbs.py`). Nada está dibujado aparte.
@@ -90,6 +90,24 @@ mkdir -p /tmp/thbD && cp /tmp/thd/t001.76.png /tmp/thbD/D.png && cp /tmp/thd/t00
 python3 -I ../arana-cafeina/thumbs.py /tmp/thbD ../arana-cafeina/thumbs
 ```
 
+## Miniatura E (la recomendada ahora: corrige la D tras la revisión de vidIQ que pegaste)
+
+Qué dijo la revisión de la D (resumida): la araña ocupa ≈ 80 % del encuadre y no hay tensión en ningún sitio; el símbolo radiactivo no tiene sentido en un video de cafeína (parece un bicho mutante, no un experimento con drogas); los granos de café están repartidos sin criterio y compiten con el texto. Arreglo propuesto: la araña sigue enorme pero con los **ojos de espiral** en primerísimo plano, una **taza de café humeante pequeña en una esquina con una flecha**, y fuera el símbolo. El chiste es el contraste «araña gigante + taza».
+
+- **Qué cambió respecto a la D:** (1) los **ojos de espiral** son lo más grande de la imagen (la cabeza llena el ancho; las espirales van en marrón café); (2) **sin símbolo radiactivo** (`mark:false`: el abdomen lleva la mancha normal; el neón se queda); (3) **sin granos de café** (solo una mota verde de fondo); (4) **una taza roja pequeña con vapor**, abajo a la derecha, y una **flecha roja curva** que la señala; (5) mismas dos palabras, «CAFFEINE / SPIDER», en amarillo.
+- **Archivos:** `thumbs/thumb_E_v.{png,jpg}` (1080×1920; PNG 1,3 MB / JPG 0,3 MB) y `thumbs/thumb_E_h.{png,jpg}` (1280×720: un corte 16:9 del render vertical con el título en una línea; PNG 0,7 MB / JPG 0,2 MB). Todos < 2 MB. **La D no se borra**: sigue en `thumbs/` como alternativa.
+- **Es un render real del kit** (`_thumbE.js`, escena `web`, el mismo patio tóxico y la misma araña neón del video). Solo se añaden la banda oscura, la viñeta, el título y la flecha (`thumbs.py`). Nada está dibujado aparte.
+- **Instantes elegidos a mano:** t = 1,789 s (vertical) y 3,712 s (horizontal): la gota de sudor del medio es invisible (`k ≈ 0,985`) y el vapor de la taza se ve.
+- **Revisada a 180×320 y 320×180.** **No pude comprobar desde la nube** cómo se ve en el feed de un móvil real, qué recorte hace YouTube de la tarjeta 16:9 ni el CTR: la prueba de verdad es comparar D y E en YouTube Studio pasadas unas 24–48 h.
+
+Cómo regenerarla (una carpeta que solo tenga E.png y Eh.png solo genera la E):
+```bash
+cd Mauricio-New-Plantels && node tools/stills.js ../arana-cafeina/_thumbE.js /tmp/the 1.789 3.712 --png   # t001.79.png, t003.71.png
+mkdir -p /tmp/thbE && cp /tmp/the/t001.79.png /tmp/thbE/E.png && cp /tmp/the/t003.71.png /tmp/thbE/Eh.png
+python3 -I ../arana-cafeina/thumbs.py /tmp/thbE ../arana-cafeina/thumbs
+```
+La flecha se mueve sin tocar el código añadiendo al final `Ev=x0,y0,x1,y1,x2,y2` (cola, punto de curva y punta, en píxeles de la imagen final; `Eh=…` para la horizontal).
+
 ## Evaluación de las miniaturas de Historias Bestiales (referencia)
 **Muestra y límite honesto:** el orden «Populares» del canal no se puede leer sin la API privada de YouTube (no la usé). Analicé los **6 Shorts con más vistas entre los 48 más recientes visibles en la página pública de Shorts** (no son «los 5 más vistos de toda la historia del canal»): caracol «concha de hierro» (202 mil), tuátara padre a los 111 años (102 mil), serpiente de 13 m (75 mil), ballenas con patas (63 mil), elefanta casi dos años (63 mil) y tiburón que camina (60 mil).
 
@@ -110,4 +128,4 @@ Cómo lo apliqué (y en qué me aparto a propósito):
 - Me aparto en el estilo: es el 3D de «Rick» del canal (no su dibujo a mano) y el título va en inglés porque el Short es en inglés.
 
 ## Línea más débil del guion
-"Did any drug help her?" / "Yes!" — el giro del LSD (≈44–45 s) es la línea que menos se apoya en un dato concreto; conviene reforzarla con una cifra si se vuelve a grabar.
+"Did any drug help her?" / "Yes!" — el giro del LSD (≈44–45 s) es la línea que menos se apoya en un dato concreto; conviene reforzarla con una cifra si se vuelve a grabar. → En el **guion v2** (`GUION_v2.md`) queda como «Yes. Witt's tiny LSD doses made her web more regular.» (atribuido a Witt, «regular» en vez de «perfect»); la cifra concreta (≈ 0,1–0,3 µg) no se dice en voz alta porque no la pude comprobar en la fuente original.
