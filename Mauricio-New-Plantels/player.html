@@ -153,7 +153,7 @@ sc.onload = () => {
   const loadEnv = CFG.env ? new Promise(r => { const e = document.createElement('script'); e.src = CFG.env; e.onload = r; e.onerror = r; document.head.appendChild(e); }) : Promise.resolve();
   CFG.shots.forEach(s => { s.tpl_name = s.tpl; });
   const imgs = []; CFG.shots.forEach(s => { for (const k of ['img']) if (s[k]) imgs.push(s[k]); if (s.a?.img) imgs.push(s.a.img); if (s.b?.img) imgs.push(s.b.img); if (s.bg?.src) imgs.push(s.bg.src); });
-  const imgP = imgs.map(src => new Promise(r => { const im = FX.IMG(src); if (im.complete) r(); else { im.onload = r; im.onerror = r; } }));
+  const imgP = imgs.map(src => new Promise(r => { const im = FX.IMG(src); if (im.complete) r(); else { im.addEventListener('load', r); im.addEventListener('error', r); } }));
   Promise.all([loadEnv, ...imgP, document.fonts.load('900 40px "Inter Display"'), document.fonts.load('40px Anton')]).then(() => {
     layout();
     window.renderAt = renderAt; window.TOTAL = TOTAL; window.FPS = FPS; window.SFX_EVENTS = sfxEvents(); window.CFG = CFG;

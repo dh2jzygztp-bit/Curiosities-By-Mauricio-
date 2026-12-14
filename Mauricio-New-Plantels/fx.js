@@ -138,7 +138,7 @@ const BG = {
     c.fillStyle = 'rgba(200,235,250,.5)'; STARS.forEach((s, i) => { const y = ((s.y + 400 + t*(20 + s.r*8)) % (H + 200)) - 100; c.beginPath(); c.arc(s.x, y, s.r*.8, 0, TAU); c.fill(); });
     c.strokeStyle = 'rgba(200,240,255,.55)'; c.lineWidth = 3; for (let i = 0; i < 14; i++){ const x = (i*137) % W, y = H - ((t*140 + i*211) % (H + 200)); c.beginPath(); c.arc(x + Math.sin(t*3 + i)*10, y, 6 + (i % 4)*3, 0, TAU); c.stroke(); }
   },
-  image(c, t, o){ const img = IMG(o.src); BG.solid(c, t, {color:o.color || '#222'}); if (img && img.complete && img.naturalWidth){ const k = Math.max(W/img.naturalWidth, H/img.naturalHeight)*(o.zoom || 1); const w = img.naturalWidth*k, h = img.naturalHeight*k; c.save(); if (o.blur) c.filter = `blur(${o.blur}px)`; c.drawImage(img, (W - w)/2, (H - h)/2, w, h); c.restore(); } },
+  image(c, t, o){ const img = IMG(o.src); BG.solid(c, t, {color:o.color || '#222'}); if (img && img.complete && img.naturalWidth){ const k = Math.max(W/img.naturalWidth, H/img.naturalHeight)*(o.zoom || 1); const w = img.naturalWidth*k, h = img.naturalHeight*k; c.save(); if (o.blur) c.filter = `blur(${o.blur}px)`; c.drawImage(img, (W - w)/2, (H - h)/2, w, h); c.restore(); if (o.dim){ c.fillStyle = `rgba(0,10,20,${o.dim})`; c.fillRect(0, 0, W, H); } } },
 };
 const _imgs = {};
 function IMG(src){ if (!src) return null; if (!_imgs[src]){ const i = new Image(); i.src = src; _imgs[src] = i; } return _imgs[src]; }
