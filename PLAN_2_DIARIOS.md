@@ -6,7 +6,7 @@ Duración del primer ciclo: **14 días = 28 videos** (sin cambiar el molde a mit
 ## 1. Por qué (datos de YouTube Studio, 4–15 dic 2026)
 
 - Goldfish: 39.975 views, "se quedaron para mirar" 75,4 %, CTR 6 %.
-- Sloth: ~1.050 views, "se quedaron para mirar" 47,3 %. Cuadro 0 casi negro, 1 solo corte en 21 s, primera frase de 19 palabras.
+- Sloth: ~1.050 views, "se quedaron para mirar" 47,3 %. Cuadro 0 casi negro (se aclara en ~0,3 s) y primera frase de 19 palabras. Su ritmo de planos (~25 planos de 1,1–2,9 s) es parecido al de HB, así que el ritmo no es el defecto.
 - Tortuga (2.063) y caracol (1.621): copiaron la estructura del goldfish, con el mismo volumen (-14 LUFS), ritmo y cortes, y no despegaron. La técnica no explica la diferencia; el tema o el empaque sí pueden.
 - Hasta ahora cada video usó un estilo distinto (vector plano, 3D, ilustrado oscuro). Con el molde fijo se podrá comparar sin ruido.
 
@@ -27,7 +27,7 @@ Duración del primer ciclo: **14 días = 28 videos** (sin cambiar el molde a mit
 **Reglas de producción (todas se revisan antes de subir):**
 - Fotograma 0 con imagen y color completos (brillo medio > 100). Nada de negro ni fundido de entrada.
 - Subtítulo desde 0,0 s, una palabra clave en rojo, `capY` ≤ 1450.
-- Un corte o movimiento de cámara cada ≤ 3 s; al menos 3 cortes en los primeros 10 s.
+- Un plano nuevo cada 1,3–2,5 s (se cuenta en el `video.js`, no con detectores automáticos, que fallan con fondos parecidos).
 - Volumen ~-14 LUFS, voz "Adam – Radio Announcer".
 - Sin muerte, sin guerra, sin "Did you know", sin "This sounds made up".
 
