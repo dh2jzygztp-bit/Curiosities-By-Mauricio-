@@ -407,15 +407,33 @@ function thumbText(c, txt, x, y, size, col, rot = 0){
 S.thumb = (c, t, lt, k, s, X, mp) => {
   tealBg(c, 2, 1, 540, .1, true);
   rays(c, 2, 540, -40, 5, 1900, {a0: 1.75, da: .12, alpha: .16});
+  // danger glow from the right (where the jaguar lurks)
+  c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = (() => { const g = c.createRadialGradient(900, 1250, 0, 900, 1250, 700); g.addColorStop(0, 'rgba(255,70,40,.55)'); g.addColorStop(1, 'rgba(255,70,40,0)'); return g; })(); c.fillRect(0, 600, W, 1320); c.restore();
   c.fillStyle = lg(c, 0, 1500, 0, H, [[0, 'rgba(40,28,14,0)'], [.4, '#3A2A16'], [1, '#150D06']]); c.fillRect(0, 1500, W, 420);
-  eyesGlow(c, 150, 1000, 1.5, 1.3, '215,240,60', 1);
-  jaguar(c, {x: 810, y: 1190, s: 1.0, t: 1.0});
-  sloth(c, {x: 400, y: 1520, s: 1.95, pose: 'idle', t: 1.6, scared: 1.6, blink: 0, worry: 1});
+  eyesGlow(c, 130, 1010, 1.5, 1.3, '215,240,60', 1);
+  // jaguar in shadow so it looms instead of looking cute
+  { const o = document.createElement('canvas'); o.width = W; o.height = H; const q = o.getContext('2d'); jaguar(q, {x: 810, y: 1190, s: 1.05, t: 1.0}); q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(8,14,22,.5)'; q.fillRect(0, 0, W, H); c.drawImage(o, 0, 0);
+    c.save(); c.globalAlpha = .45; eyesGlow(c, 810, 1156, 2.0, 1.0, '215,240,60', 0); c.restore(); }
+  // sloth: cool rim light from the left via offscreen tint
+  { const o = document.createElement('canvas'); o.width = W; o.height = H; const q = o.getContext('2d'); sloth(q, {x: 400, y: 1520, s: 1.95, pose: 'idle', t: 1.6, scared: 1.6, blink: 0, worry: 1});
+    q.globalCompositeOperation = 'source-atop'; const g = q.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(255,225,150,.22)'); g.addColorStop(.7, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,10,20,.3)'); q.fillStyle = g; q.fillRect(0, 0, W, H);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 40; c.shadowOffsetX = 14; c.shadowOffsetY = 10; c.drawImage(o, 0, 0); c.restore(); }
+  // sweat drops + shake lines
+  c.fillStyle = '#9BE3FF'; c.strokeStyle = '#0B3B50'; c.lineWidth = 4;
+  [[690, 860, 1], [730, 940, .8], [80, 900, .9]].forEach(([x, y, z]) => { c.save(); c.translate(x, y); c.scale(z, z); c.beginPath(); c.moveTo(0, -40); c.quadraticCurveTo(34, 8, 0, 30); c.quadraticCurveTo(-34, 8, 0, -40); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.ellipse(-8, 6, 6, 10, 0, 0, TAU); c.fill(); c.restore(); c.fillStyle = '#9BE3FF'; });
+  c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 8; c.lineCap = 'round';
+  [[-1, 0], [-1, 1], [-1, -1]].forEach(([d, j]) => { c.beginPath(); c.moveTo(40, 1080 + j*70); c.lineTo(10, 1080 + j*70 + 10); c.stroke(); });
+  // poop + moths (the twist)
   poopPile(c, 850, 1830, .85, 2, 1, 0);
+  moth(c, 760, 1640, .6, 1.3, 0, -.4); moth(c, 930, 1590, .5, 1.7, 2, .3); moth(c, 840, 1520, .42, 2.1, 4, 0);
+  arrow(c, 560, 1500, 760, 1730, '#E83A2F', 18, 56);
   vig(c, .6);
-  c.save(); c.filter = 'saturate(1.5) contrast(1.1) brightness(1.06)'; c.drawImage(c.canvas, 0, 0); c.restore();
+  c.save(); c.filter = 'saturate(1.5) contrast(1.12) brightness(1.06)'; c.drawImage(c.canvas, 0, 0); c.restore();
   thumbText(c, 'DEADLY', 540, 200, 330, '#F5C542', -.03);
   thumbText(c, 'POOP TRIP!', 540, 450, 280, '#FFFFFF', .025);
+  // badge
+  c.save(); c.translate(910, 700); c.rotate(.2); c.fillStyle = '#E83A2F'; c.strokeStyle = '#0B0B0B'; c.lineWidth = 10; c.beginPath(); for (let i = 0; i < 24; i++){ const a = i/24*TAU, r = i % 2 ? 98 : 124; c.lineTo(Math.cos(a)*r, Math.sin(a)*r); } c.closePath(); c.fill(); c.stroke(); c.restore();
+  thumbText(c, '1x', 910, 678, 72, '#FFFFFF', .2); thumbText(c, 'WEEK', 910, 736, 56, '#FFFFFF', .2);
   grain(c, 1);
 };
 Object.assign(ANI.scenes, S);
