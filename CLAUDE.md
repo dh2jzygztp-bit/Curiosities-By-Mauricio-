@@ -11,3 +11,4 @@
 - If an old video needs Mauricio, draw him with `MAU.mauBust` / `MAU.mauFull` from `Mauricio-New-Plantels/mauricio.js`. See `arkhipov-short/index.html` for an example.
 - Put each video in its own folder next to the kit (for example `emu-war/`), with a `video.js`. Follow `Mauricio-New-Plantels/README.md`.
 - Don't re-render a finished video unless the user asks for it.
+- For animal/curiosity Shorts in the Historias Bestiales look, follow `Mauricio-New-Plantels/ESTILO_ILUSTRADO.md` (reference video: `horse-v5/`).
