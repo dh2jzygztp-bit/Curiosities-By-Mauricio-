@@ -299,7 +299,7 @@ TPL.still = {dur:3, draw(c, lt, s, X){
   const sh = shakeXY(X.t, 24*kick(lt, s.hits, .4));
   c.save(); c.translate(W/2 + dx + sh[0], H/2 + dy + sh[1]); c.scale(z, z); c.translate(-W/2, -H/2);
   const im = s.img && IMG(s.img);
-  if (s.art && window.ANI && ANI.scenes[s.art]){ ANI.scenes[s.art](c, X.t, lt, k, s); }
+  if (s.art && window.ANI && ANI.scenes[s.art]){ ANI.scenes[s.art](c, X.t, lt, k, s, X, mau(lt, s, X, {expr:s.narr || 'talk', pose:s.pose || 'idle'})); }
   else if (im && im.complete && im.naturalWidth){
     const kk = Math.max(W/im.naturalWidth, H/im.naturalHeight)*1.04, w = im.naturalWidth*kk, h = im.naturalHeight*kk; c.drawImage(im, (W - w)/2, (H - h)/2, w, h);
   } else {

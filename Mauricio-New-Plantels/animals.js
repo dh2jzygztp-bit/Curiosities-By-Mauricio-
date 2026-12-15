@@ -202,12 +202,12 @@ function tealBg(c, t, k, warmX = 900, a = .5, trees = false){
 }
 // dark foreground framing (leaves + trunk edge, blurry-dark like the crab scene) for depth
 function fgFrame(c, t, k, side = 3){
-  c.save(); c.fillStyle = 'rgba(2,12,15,.94)';
+  c.save(); c.fillStyle = 'rgba(2,12,15,.94)'; const _fg = (side & 1) && (side & 2) ? 0 : 0;
   const sw = Math.sin(t*1.1)*10;
-  if (side & 1){ c.beginPath(); c.moveTo(-40, -40); c.lineTo(190 + sw*.3, -40); c.bezierCurveTo(130, 200, 210 + sw, 330, 90, 520); c.bezierCurveTo(60, 700, 10, 800, -40, 880); c.closePath(); c.fill();
-    for (let i = 0; i < 5; i++){ c.beginPath(); c.moveTo(60, 120 + i*110); c.quadraticCurveTo(250 + sw + i*30, 150 + i*100, 330 + i*20 + sw*2, 300 + i*120); c.quadraticCurveTo(200 + sw, 250 + i*100, 60, 200 + i*110); c.fill(); } }
-  if (side & 2){ c.beginPath(); c.moveTo(W + 40, -40); c.lineTo(W - 220 + sw*.3, -40); c.bezierCurveTo(W - 120, 200, W - 250 - sw, 300, W - 100, 480); c.bezierCurveTo(W - 40, 600, W - 60, 700, W + 40, 760); c.closePath(); c.fill();
-    for (let i = 0; i < 4; i++){ c.beginPath(); c.moveTo(W - 80, 80 + i*120); c.quadraticCurveTo(W - 300 - sw - i*30, 120 + i*110, W - 380 - i*20 - sw*2, 280 + i*120); c.quadraticCurveTo(W - 220 - sw, 220 + i*110, W - 80, 170 + i*120); c.fill(); } }
+  if (side & 1){ c.save(); c.translate(-95, -60); c.beginPath(); c.moveTo(-40, -40); c.lineTo(190 + sw*.3, -40); c.bezierCurveTo(130, 200, 210 + sw, 330, 90, 520); c.bezierCurveTo(60, 700, 10, 800, -40, 880); c.closePath(); c.fill();
+    for (let i = 0; i < 5; i++){ c.beginPath(); c.moveTo(60, 120 + i*110); c.quadraticCurveTo(250 + sw + i*30, 150 + i*100, 330 + i*20 + sw*2, 300 + i*120); c.quadraticCurveTo(200 + sw, 250 + i*100, 60, 200 + i*110); c.fill(); } c.restore(); }
+  if (side & 2){ c.save(); c.translate(140, -60); c.beginPath(); c.moveTo(W + 40, -40); c.lineTo(W - 220 + sw*.3, -40); c.bezierCurveTo(W - 120, 200, W - 250 - sw, 300, W - 100, 480); c.bezierCurveTo(W - 40, 600, W - 60, 700, W + 40, 760); c.closePath(); c.fill();
+    for (let i = 0; i < 4; i++){ c.beginPath(); c.moveTo(W - 80, 80 + i*120); c.quadraticCurveTo(W - 300 - sw - i*30, 120 + i*110, W - 380 - i*20 - sw*2, 280 + i*120); c.quadraticCurveTo(W - 220 - sw, 220 + i*110, W - 80, 170 + i*120); c.fill(); } c.restore(); }
   c.restore(); }
 function litter(c, y0, y1, seed = 21){ const r = rng(seed); for (let i = 0; i < 70; i++){ const x = r()*W, y = y0 + (y1 - y0)*Math.pow(r(), .8), sz = 14 + (y - y0)/(y1 - y0)*34*(.6 + r());
   c.fillStyle = ['#7A5A2A', '#5E4420', '#8F6A32', '#3F2E16'][i % 4]; c.globalAlpha = .55; c.beginPath(); c.ellipse(x, y, sz*1.6, sz*.6, r()*3, 0, TAU); c.fill(); c.globalAlpha = 1; } }
@@ -435,5 +435,5 @@ FX.BG.art = (c, t, o) => {
   if (o.dim){ c.fillStyle = `rgba(0,8,16,${o.dim})`; c.fillRect(-300, -300, W + 600, H + 600); }
 };
 
-window.ANI = {horse, scenes};
+window.ANI = {horse, scenes, H:{lg, F, T, texPat, limb, rays, dust, bokeh, fog, vig, grain, tealBg, forest, fgFrame, litter, tag, measure, arrow, cross, noSign, pop2, blinkAt, grass, GOLD, OUTL}};
 })();
