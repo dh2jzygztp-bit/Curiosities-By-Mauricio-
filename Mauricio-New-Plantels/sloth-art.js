@@ -396,6 +396,27 @@ S.dusk = (c, t, lt, k) => {
   for (let i = 0; i < 4; i++) moth(c, 680 + Math.sin(t*2 + i)*140, 1560 - k*900 + 180 + i*70, .8, t, i, 0);
   END(c, t, k, .55);
 };
+
+// ---- Thumbnail (Historias Bestiales format: teal bg, big saturated animal, 2-4 yellow words, outline) ----
+function thumbText(c, txt, x, y, size, col, rot = 0){
+  c.save(); c.translate(x, y); c.rotate(rot); c.font = `900 ${size}px Impact, 'Arial Black', sans-serif`; { const w = c.measureText(txt).width; if (w > 960){ size *= 960/w; c.font = `900 ${size}px Impact, 'Arial Black', sans-serif`; } } c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.lineJoin = 'round'; c.lineWidth = size*.2; c.strokeStyle = '#0B0B0B'; c.strokeText(txt, 6, 10); c.fillStyle = '#0B0B0B'; c.fillText(txt, 6, 10);
+  c.strokeStyle = '#0B0B0B'; c.lineWidth = size*.16; c.strokeText(txt, 0, 0); c.fillStyle = col; c.fillText(txt, 0, 0); c.restore();
+}
+S.thumb = (c, t, lt, k, s, X, mp) => {
+  tealBg(c, 2, 1, 540, .12, true);
+  rays(c, 2, 540, -40, 5, 1900, {a0: 1.75, da: .12, alpha: .16});
+  c.fillStyle = lg(c, 0, 1350, 0, H, [[0, 'rgba(40,28,14,0)'], [.35, '#3A2A16'], [1, '#150D06']]); c.fillRect(0, 1350, W, 570);
+  eyesGlow(c, 130, 1330, 1.25, 1.3, '215,240,60', 1); eyesGlow(c, 950, 1290, 1.1, 2.2, '255,150,40', 3);
+  sloth(c, {x: 540, y: 1200, s: 1.45, pose: 'crawl', t: 1.6, scared: 1, rate: 1});
+  poopPile(c, 560, 1690, 1.2, 2, 1, 0);
+  fog(c, 1500, .12, '150,200,190'); vig(c, .55);
+  c.save(); c.filter = 'saturate(1.5) contrast(1.1) brightness(1.04)'; c.drawImage(c.canvas, 0, 0); c.restore();
+  thumbText(c, 'DEADLY', 540, 210, 330, '#F5C542', -.03);
+  thumbText(c, 'POOP TRIP!', 540, 470, 280, '#FFFFFF', .025);
+  mauIn(c, 170, 1700, 1.15, {talk: 0, blink: 0, expr: 'wow', pose: 'idle'});
+  grain(c, 1);
+};
 Object.assign(ANI.scenes, S);
 ANI.sloth = sloth; ANI.jaguar = jaguar; ANI.harpy = harpy; ANI.anaconda = anaconda; ANI.moth = moth;
 })();
