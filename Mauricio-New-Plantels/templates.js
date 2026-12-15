@@ -284,6 +284,41 @@ TPL.frame = {dur:3.2, draw(c, lt, s, X){
   if (s.mau !== false) MAU.mauBust(c, s.mauX ?? 860, s.headY ?? 1560, s.scale ?? 1.6, {...mau(lt, s, X, {expr:'wow', pose:'presentLeft'}), look:[-.6, -.7]});
 }};
 
+// 16. STILL — full-frame cinematic picture (AI image / photo) with slow camera move. The cheap "documentary" look:
+//     one picture per shot, no character animation. Put the picture in `img`. With no picture it draws a deep-water
+//     placeholder so the video still renders.
+//   art      name of a drawn scene from animals.js ('horseHead' | 'horseEat' | 'horseSick' | 'horseDawn')
+//   img      picture (cover-fit, any aspect)       motion   'in' | 'out' | 'left' | 'right' | 'up' | 'down'
+//   zoom     total zoom amount (0.18)              tint     'rgba(0,20,40,.25)' colour grade
+//   word     big slam word, wordAt, wordY, wordColor    stat   big yellow number/label under the caption area
+//   mau      true = small Mauricio reaction badge in a corner (expr: narr)
+TPL.still = {dur:3, draw(c, lt, s, X){
+  const d = X.d, k = ease(lt/d), m = s.motion || 'in', Z = s.zoom ?? .18;
+  const z = m === 'out' ? 1 + Z*(1 - k) : 1 + Z*(['left', 'right', 'up', 'down'].includes(m) ? .5 : k);
+  const dx = m === 'left' ? -90*(k - .5) : m === 'right' ? 90*(k - .5) : 0, dy = m === 'up' ? -110*(k - .5) : m === 'down' ? 110*(k - .5) : 0;
+  const sh = shakeXY(X.t, 24*kick(lt, s.hits, .4));
+  c.save(); c.translate(W/2 + dx + sh[0], H/2 + dy + sh[1]); c.scale(z, z); c.translate(-W/2, -H/2);
+  const im = s.img && IMG(s.img);
+  if (s.art && window.ANI && ANI.scenes[s.art]){ ANI.scenes[s.art](c, X.t, lt, k, s, X, mau(lt, s, X, {expr:s.narr || 'talk', pose:s.pose || 'idle'})); }
+  else if (im && im.complete && im.naturalWidth){
+    const kk = Math.max(W/im.naturalWidth, H/im.naturalHeight)*1.04, w = im.naturalWidth*kk, h = im.naturalHeight*kk; c.drawImage(im, (W - w)/2, (H - h)/2, w, h);
+  } else {
+    bg(c, X.t, s.bg || {type:'deep'});
+    if (s.icon) icon(c, s.icon, W/2, 820 + Math.sin(X.t*1.4)*18, s.iconScale ?? 3, X.t, s.iconOpt || {});
+  }
+  c.restore();
+  if (s.tint){ c.fillStyle = s.tint; c.fillRect(0, 0, W, H); }
+  // drifting dust / marine snow so even a still picture feels alive
+  c.save(); c.fillStyle = 'rgba(255,255,255,.35)';
+  const r = rng(7 + (s.seed || 0)); for (let i = 0; i < 26; i++){ const x = r()*W, y0 = r()*H, sp = 18 + r()*40, sz = 2 + r()*4; c.globalAlpha = .25 + .5*r(); c.beginPath(); c.arc((x + Math.sin(X.t*.8 + i)*30 + W)%W, (y0 - X.t*sp + H*10)%H, sz, 0, TAU); c.fill(); }
+  c.restore();
+  vignette(c, .75);
+  const fade = s.noFade ? 1 : Math.min(1, lt/.18); if (fade < 1){ c.fillStyle = `rgba(0,0,0,${.35*(1 - fade)})`; c.fillRect(0, 0, W, H); }
+  if (s.word) bigWord(c, s.word, W/2, s.wordY ?? 330, pop(lt, s.wordAt ?? .1, .2), {t:X.t, color:s.wordColor || '#FFE14D', wobble:.02});
+  if (s.stat){ const k2 = pop(lt, s.statAt ?? .4, .25); c.save(); c.translate(W/2, s.statY ?? 640); c.scale(k2, k2); text(c, s.stat, 0, 0, fitSize(c, s.stat, s.statSize ?? 190, 960), {color:'#FFE14D', stroke:OL, strokeW:18, weight:900}); c.restore(); }
+  if (s.mau) MAU.mauBust(c, s.mauX ?? 880, s.mauY ?? 1640, s.mauScale ?? 1.05, {...mau(lt, s, X, {expr:s.narr || 'talk', pose:'idle'}), headY:0});
+}};
+
 // 14. OUTRO — question to the audience with two answer buttons
 TPL.outro = {dur:3.4, draw(c, lt, s, X){
   camera(c, X, lt, {push:.05, hits:s.hits});
