@@ -304,6 +304,13 @@ function buildCaptions(list){
 function drawCaptions(c, t, chunks, o = {}){
   const ch = chunks.find(k => t >= k.s - .02 && t < k.vis); if (!ch) return;
   const size = o.size || 76, y0 = o.y || 1230, maxW = o.maxW || 900;
+  if (o.one){ // one word at a time, centred, soft shadow (documentary style); hot words use o.hot
+    const ws = ch.words; let cur = null; for (let i = 0; i < ws.length; i++) if (t >= ws[i].s - .03) cur = ws[i];
+    if (!cur) return; const k = pop(t, cur.s - .03, .12), word = cur.d.toUpperCase(), sz = size*(o.oneScale || 1);
+    c.save(); c.font = `900 ${sz}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineJoin = 'round'; c.translate(W/2, y0); c.scale(lerp(.85, 1, k), lerp(.85, 1, k));
+    c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 18; c.shadowOffsetY = 4; c.lineWidth = sz*.1; c.strokeStyle = 'rgba(0,0,0,.55)'; c.strokeText(word, 0, 0);
+    c.fillStyle = cur.hot ? (o.hot || '#F5C542') : '#FFFFFF'; c.fillText(word, 0, 0); c.restore(); return;
+  }
   c.save(); c.font = `900 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
   const sp = c.measureText(' ').width*1.05;
   // lay out ALL words of the chunk (so lines don't jump as words appear), then draw the revealed ones
