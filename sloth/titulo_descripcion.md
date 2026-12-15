@@ -16,7 +16,7 @@ Follow along for more strange animal stories every day! 🐾
 #shorts #sloth #animals #costarica #animalfacts #wildlife #curiosities #nature
 
 # Miniatura
-`sloth/thumbnail.png` (1080×1920): fondo verde-azulado, perezoso grande, texto amarillo/blanco con contorno negro "DEADLY POOP TRIP!", ojos de jaguar al acecho, Mauricio asustado. (Formato HB: 2–4 palabras + "!").
+`sloth/thumbnail.png` (1080×1920): fondo verde-azulado, perezoso grande, texto amarillo/blanco con contorno negro "DEADLY POOP TRIP!", perezoso aterrado en primer plano y jaguar acechando. (Formato HB: 2–4 palabras + "!").
 
 # Antes de publicar
 Verifica los datos (Costa Rica, bajada semanal, la mayoría de las muertes en ese viaje, teoría polillas–algas).
