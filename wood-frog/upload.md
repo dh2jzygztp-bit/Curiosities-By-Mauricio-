@@ -8,21 +8,20 @@ Miniatura: `thumbnail.png` (1080×1920). Se genera con `S.wThumb` en `../Maurici
 cd Mauricio-New-Plantels && node tools/thumb.js ../wood-frog/video.js ../wood-frog/thumbnail.png wThumb
 ```
 
-- Molde HB: escena cómic completa en tonos verde-azulado (bosque nevado con abetos), "FROZEN SOLID!" amarillo de borde a borde arriba, un solo animal cómic con contorno negro y párpados a media asta ("ya lo he visto todo").
-- Lupa con aro amarillo y flecha sobre su corazón: el corazón congelado y la línea del pulso plana. Es el giro, y el título lo dice con palabras.
+- Molde HB: escena cómic completa en tonos verde-azulado (bosque nevado con abetos), "FROZEN FROG" amarillo de borde a borde arriba, un solo animal cómic con contorno negro y párpados a media asta ("ya lo he visto todo"), dentro de su bloque de hielo agrietado.
+- Sin lupa: la rana ocupa toda la mitad de abajo.
 
 ## Título (62 caracteres)
 
 This frog's heart stops all winter… then it comes back to life
 
 - Abre con la sorpresa ("This frog's heart stops"), así que no se corta en el teléfono.
-- No repite el "FROZEN SOLID!" de la miniatura; se suman: la miniatura dice que se congela y el título, que el corazón se para y vuelve.
+- No repite la miniatura ("FROZEN FROG"); se suman: la miniatura dice qué es y el título, que el corazón se para y vuelve.
 - Lo que promete llega enseguida: "…and comes back to life" se oye en el segundo 2–3, y el corazón que se para, en el 15.
-- Cambia el borrador del guion, que repetía "freezes solid" y chocaba con la miniatura.
 
 ### Alternativas
 
-- This frog freezes solid every winter… and comes back to life (repite la primera frase, pero también la miniatura)
+- This frog freezes solid every winter… and comes back to life (repite la primera frase del video)
 - This frog has no heartbeat for months… then it wakes up
 
 ## Descripción (pegar tal cual, sin hashtags, como HB)

@@ -129,7 +129,7 @@ function crystal(c, x, y, r, a){ c.beginPath(); for (let i = 0; i < 6; i++){ con
   const bx = x + ca*r*.55, by = y + sa*r*.55; c.moveTo(bx, by); c.lineTo(bx + Math.cos(aa + .8)*r*.3, by + Math.sin(aa + .8)*r*.3); c.moveTo(bx, by); c.lineTo(bx + Math.cos(aa - .8)*r*.3, by + Math.sin(aa - .8)*r*.3); } c.stroke(); }
 function wFrog(c, o = {}){
   const t = o.t || 0, s = o.s || 1, z = clamp(o.frz || 0), hop = clamp(o.hop || 0), lid = clamp(o.lid ?? 0);
-  const col = k => mix(FRN[k], FRZ[k], z);
+  const P = o.pal || FRN, col = k => mix(P[k], FRZ[k], z);
   c.save(); c.translate(o.x || 0, o.y || 0); if (o.rot) c.rotate(o.rot); c.scale(o.flip ? -s : s, s); c.globalAlpha *= o.alpha ?? 1;
   // soft contact shadow
   if (!o.noShadow){ const sh = c.createRadialGradient(0, 0, 10, 0, 0, 300); sh.addColorStop(0, 'rgba(30,40,60,.3)'); sh.addColorStop(1, 'rgba(30,40,60,0)'); c.save(); c.scale(1, .16); c.fillStyle = sh; c.beginPath(); c.arc(-10, 0, 300, 0, TAU); c.fill(); c.restore(); }
@@ -165,11 +165,12 @@ function wFrog(c, o = {}){
 //  o: x y s t rot hop ice(0..1 how much of the body is ice) thaw(0..1 ice gone from the core outwards) heart liver brain (glow 0..1) beat(0..1) sugar(0..1)
 function xFrog(c, o = {}){
   const t = o.t || 0, s = o.s || 1, hop = clamp(o.hop || 0), ice = clamp(o.ice || 0), thaw = clamp(o.thaw || 0), L = legJ(hop), A = armJ(hop);
-  c.save(); c.translate(o.x || 0, o.y || 0); if (o.rot) c.rotate(o.rot); c.scale(s, s); c.globalAlpha *= o.alpha ?? 1;
+  const TT = o.tint || {};
+  c.save(); c.translate(o.x || 0, o.y || 0); if (o.rot) c.rotate(o.rot); c.scale(o.flip ? -s : s, s); c.globalAlpha *= o.alpha ?? 1;
   const sil = () => { c.beginPath(); frogBody(c); capsule(c, L.H, L.K, 50, 30, 1); capsule(c, L.K, L.A, 30, 18, 1); capsule(c, L.A, L.T, 17, 8, 1); capsule(c, A.S, A.W, 24, 13, 1); };
-  sil(); c.fillStyle = 'rgba(12,40,66,.82)'; c.fill();
+  sil(); c.fillStyle = TT.fill || 'rgba(12,40,66,.82)'; c.fill();
   c.save(); sil(); c.clip();
-  const core = c.createRadialGradient(HEART[0], HEART[1], 10, HEART[0], HEART[1], 320); core.addColorStop(0, 'rgba(60,120,170,.35)'); core.addColorStop(1, 'rgba(60,120,170,0)'); c.fillStyle = core; c.fillRect(-700, -260, 1100, 400);
+  const core = c.createRadialGradient(HEART[0], HEART[1], 10, HEART[0], HEART[1], 320); core.addColorStop(0, `rgba(${TT.core || '60,120,170'},.35)`); core.addColorStop(1, `rgba(${TT.core || '60,120,170'},0)`); c.fillStyle = core; c.fillRect(-700, -260, 1100, 400);
   // skeleton
   c.strokeStyle = 'rgba(220,240,255,.28)'; c.lineWidth = 7; c.lineCap = 'round';
   c.beginPath(); c.moveTo(-150, -96); c.bezierCurveTo(-60, -130, 40, -130, 120, -118); c.stroke();
@@ -182,21 +183,22 @@ function xFrog(c, o = {}){
   // warm core while thawing
   if (thaw > 0){ const R = 40 + thaw*420, g = c.createRadialGradient(HEART[0], HEART[1], 0, HEART[0], HEART[1], R); g.addColorStop(0, `rgba(255,170,120,${.35*(1 - thaw*.4)})`); g.addColorStop(.85, 'rgba(255,170,120,.12)'); g.addColorStop(1, 'rgba(255,170,120,0)'); c.fillStyle = g; c.fillRect(-700, -260, 1100, 400); }
   // organs
-  const glow = (x, y, R, rgb, a) => { if (a <= 0) return; c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(${rgb},${.7*a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - R, y - R, R*2, R*2); c.restore(); };
+  const SK = o.spk || 1;
+  const glow = (x, y, R, rgb, a) => { if (a <= 0) return; R *= SK; c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(${rgb},${.7*a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - R, y - R, R*2, R*2); c.restore(); };
   const lv = o.liver || 0; c.fillStyle = mix('#7A3A22', '#E8942E', lv); c.beginPath(); c.ellipse(LIVER[0], LIVER[1], 54, 24, -.08, 0, TAU); c.fill(); glow(LIVER[0], LIVER[1], 120, '255,190,80', lv);
   const ht = o.heart || 0, bt = 1 + .16*(o.beat || 0); c.save(); c.translate(HEART[0], HEART[1]); c.scale(.17*bt, .17*bt); heartPath(c); c.fillStyle = mix('#5A2230', '#F0443A', ht); c.fill(); c.restore(); glow(HEART[0], HEART[1], 110*bt, '255,80,70', ht);
   const bn = o.brain || 0; c.fillStyle = mix('#5A3A55', '#FFB6D0', bn); c.beginPath(); c.ellipse(BRAIN[0], BRAIN[1], 28, 15, -.1, 0, TAU); c.fill(); glow(BRAIN[0], BRAIN[1], 110, '255,190,230', bn);
   // sugar sparkles spread from the liver
   const sg = o.sugar || 0; if (sg > 0){ const r = rng(23); c.save(); c.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 90; i++){ const [tx, ty] = frostPts()[i % frostPts().length], f = clamp(sg*1.6 - r()*.6), x = lerp(LIVER[0], tx, f) + Math.sin(t*3 + i)*3, y = lerp(LIVER[1], ty, f) + Math.cos(t*2.6 + i)*3, R = 5 + r()*6;
+    for (let i = 0; i < 90; i++){ const [tx, ty] = frostPts()[i % frostPts().length], f = clamp(sg*1.6 - r()*.6), x = lerp(LIVER[0], tx, f) + Math.sin(t*3 + i)*3, y = lerp(LIVER[1], ty, f) + Math.cos(t*2.6 + i)*3, R = (5 + r()*6)*SK;
       const g = c.createRadialGradient(x, y, 0, x, y, R*2.2); g.addColorStop(0, 'rgba(255,236,150,.95)'); g.addColorStop(1, 'rgba(255,190,60,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, R*2.2, 0, TAU); c.fill(); } c.restore(); }
   // ice crystals: outside first (d = distance from the heart)
   if (ice > 0){ c.strokeStyle = 'rgba(235,250,255,.9)'; c.lineWidth = 2.6; c.lineCap = 'round';
     const pts = frostPts().concat(legPts(L)); for (const [x, y, q] of pts){ const d = clamp(Math.hypot(x - HEART[0], y - HEART[1])/430); if (d >= 1 - ice && d >= thaw*1.05) crystal(c, x, y, 8 + q*10, q*4); } }
   c.restore();
-  sil(); c.save(); c.shadowColor = 'rgba(140,220,255,.9)'; c.shadowBlur = 18; c.strokeStyle = 'rgba(170,230,255,.9)'; c.lineWidth = 4; c.stroke(); c.restore();
+  sil(); c.save(); c.shadowColor = TT.glow || 'rgba(140,220,255,.9)'; c.shadowBlur = 18; c.strokeStyle = TT.edge || 'rgba(170,230,255,.9)'; c.lineWidth = 4; c.stroke(); c.restore();
   // eye ring
-  c.strokeStyle = 'rgba(200,240,255,.7)'; c.lineWidth = 4; c.beginPath(); c.arc(EYE[0], EYE[1], 30, 0, TAU); c.stroke();
+  c.strokeStyle = TT.edge || 'rgba(200,240,255,.7)'; c.lineWidth = 4; c.beginPath(); c.arc(EYE[0], EYE[1], 30, 0, TAU); c.stroke();
   c.restore();
 }
 function legPts(L){ const out = []; for (const [a, b, rr] of [[L.H, L.K, 40], [L.K, L.A, 24], [L.A, L.T, 12]]) for (let i = 0; i < 7; i++){ const f = (i + .5)/7, q = ((i*37 + rr) % 10)/10; out.push([lerp(a[0], b[0], f), lerp(a[1], b[1], f) + (q - .5)*rr, q]); } return out; }
@@ -537,10 +539,19 @@ S.wSugar = (c, t, lt, k) => {
   c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#0E3354'], [1, '#05172A']]); c.fillRect(-300, -300, W + 600, H + 600);
   // soft golden bokeh drifting up behind the frog once the sugar flows
   const bk = seg(t, 18.0, 18.8)*(1 - cut*.6); if (bk > 0){ c.save(); c.globalCompositeOperation = 'lighter'; const r = rng(17); for (let i = 0; i < 16; i++){ const bx = r()*W, by = (r()*H*1.2 - (t - 17.6)*(40 + r()*60)) % (H*1.2), rr = 30 + r()*70, gb = c.createRadialGradient(bx, by, 0, bx, by, rr); gb.addColorStop(0, `rgba(255,200,90,${.22*bk})`); gb.addColorStop(1, 'rgba(255,200,90,0)'); c.fillStyle = gb; c.fillRect(bx - rr, by - rr, rr*2, rr*2); } c.restore(); }
-  if (cut < 1){ c.save(); const FS = 2.0, FX = 420, FY = 1120, z = lerp(1 + .08*seg(t, 17.62, 19.6), 2.6, cut); camera(c, lerp(540, FX + LIVER[0]*FS, cut), lerp(960, FY + LIVER[1]*FS, cut), z); c.globalAlpha = 1 - cut*.8;
-    xFrog(c, {x: FX, y: FY, s: FS, t, ice: .67, liver: seg(t, 17.7, 18.1), sugar: seg(t, 18.05, 19.4), heart: .35, beat: 0});
+  // crash zoom into the liver on "sugar" (19.06), the sugar bursts out through the body, then a dive into the cells
+  const FS = 2.0, FX = 420, FY = 1120, LXw = FX + LIVER[0]*FS, LYw = FY + LIVER[1]*FS, zu = clamp((t - 18.8)/.3);
+  if (cut < 1){ const zb = t < 18.8 ? 1 + .08*seg(t, 17.62, 18.8) : 1.08 + 1.92*backOut(zu), z = (zb + .12*seg(t, 19.15, 19.6))*(1 + .9*cut*cut);
+    c.save(); c.translate(W/2, H/2); c.rotate(-.05*Math.sin(zu*Math.PI)); c.translate(-W/2, -H/2); camera(c, lerp(540, LXw, easeOut(zu)), lerp(960, LYw, easeOut(zu)), z); c.globalAlpha = 1 - cut*.8;
+    xFrog(c, {x: FX, y: FY, s: FS, t, ice: .67, liver: seg(t, 17.7, 18.1), sugar: seg(t, 18.05, 19.4), heart: .35, beat: 0, spk: Math.min(1, 1.5/z)});
+    if (t > 19.0){ const r = rng(29), bu = clamp((t - 19.02)/.7); c.save(); c.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 46; i++){ const a = r()*TAU, d = easeOut(bu)*(60 + r()*240), x = LXw + Math.cos(a)*d, y = LYw + Math.sin(a)*d*.6, R = 2.5 + r()*3.5, al = (1 - bu)*.95;
+        const g = c.createRadialGradient(x, y, 0, x, y, R*2.4); g.addColorStop(0, `rgba(255,232,140,${al})`); g.addColorStop(1, 'rgba(255,190,60,0)'); c.fillStyle = g; c.fillRect(x - R*2.4, y - R*2.4, R*4.8, R*4.8); }
+      const fl = clamp(1 - (t - 19.02)/.5), gg = c.createRadialGradient(LXw, LYw, 0, LXw, LYw, 260); gg.addColorStop(0, `rgba(255,210,100,${.35*fl})`); gg.addColorStop(1, 'rgba(255,210,100,0)'); c.fillStyle = gg; c.fillRect(LXw - 260, LYw - 260, 520, 520); c.restore(); }
     c.restore(); }
-  if (cut > 0){ c.save(); c.globalAlpha = cut;
+  speedLines(c, 540, 960, .9*Math.sin(zu*Math.PI)*(t < 19.2 ? 1 : 0), 9);
+  const fl2 = t > 19.0 ? clamp(1 - (t - 19.0)/.28) : 0; if (fl2 > 0){ c.fillStyle = `rgba(255,248,225,${.45*fl2})`; c.fillRect(0, 0, W, H); }
+  if (cut > 0){ c.save(); c.globalAlpha = cut; camera(c, 540, 960, lerp(1.4, 1, easeOut(seg(t, 19.7, 20.4))));
     c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#123B5E'], [1, '#0A2440']]); c.fillRect(0, 0, W, H);
     // ice crystals growing between the cells
     c.strokeStyle = 'rgba(225,248,255,.9)'; c.lineWidth = 4; c.lineCap = 'round'; const r = rng(21);
@@ -578,37 +589,96 @@ S.wOct = (c, t, lt, k) => {
 };
 
 // 28.14–33.1 "Wild frogs had about 10 times more sugar in their hearts than frogs frozen in a lab."
+// two frogs of different colours nose to nose: a golden wild one in the snow, a green lab one on a bench.
+// On "10" a crash zoom (3x in a third of a second) goes through their skin to their hearts: the wild heart
+// floods with gold sugar, the lab one gets a trickle and frosts over.
+const WILD = {s0:'#EDB062', s1:'#C9772E', s2:'#8A4A1C', belly:'#F6E6C4', mask:'#4A2414', band:'#7A3A14', eye0:'#FCE08A', eye1:'#D9962F', eye2:'#5E3410'};
+const LABF = {s0:'#BFD9B2', s1:'#7FA884', s2:'#4A7258', belly:'#EEF5E8', mask:'#2C4A3C', band:'#4A6B58', eye0:'#EEE8B6', eye1:'#A89C58', eye2:'#45402A'};
+const XWILD = {fill: 'rgba(66,32,8,.84)', edge: 'rgba(255,196,96,.95)', glow: 'rgba(255,170,60,.9)', core: '255,170,80'};
+const XLAB = {fill: 'rgba(8,50,44,.84)', edge: 'rgba(130,255,205,.9)', glow: 'rgba(90,240,190,.9)', core: '90,220,180'};
+const splitX = y => 600 - y/H*140;    // diagonal seam between the wild half and the lab half
+function labRoom(c, t, gy){ // a clean lab: pale tiles, a freezer and glassware out of focus, a steel bench at gy
+  c.fillStyle = lg(c, 0, -400, 0, gy, [[0, '#D3E4EC'], [1, '#F2F8FA']]); c.fillRect(-400, -400, W + 800, gy + 400);
+  c.strokeStyle = 'rgba(140,175,190,.3)'; c.lineWidth = 3; c.beginPath(); for (let y = -400; y < gy; y += 96){ c.moveTo(-400, y); c.lineTo(W + 400, y); } for (let x = -400; x < W + 400; x += 96){ c.moveTo(x, -400); c.lineTo(x, gy); } c.stroke();
+  layer(c, g => { g.fillStyle = '#FFFFFF'; g.strokeStyle = 'rgba(110,140,160,.7)'; g.lineWidth = 6; g.beginPath(); g.roundRect(790, 180, 330, 940, 18); g.fill(); g.stroke();
+    g.fillStyle = '#AFC2CE'; g.beginPath(); g.roundRect(812, 520, 18, 240, 9); g.fill(); g.fillStyle = 'rgba(200,235,250,.8)'; g.beginPath(); g.roundRect(850, 210, 250, 90, 10); g.fill();
+    for (const [x, h, col] of [[640, 160, '#7FD3C0'], [700, 110, '#9EC8F0'], [745, 140, '#F3B6C2']]){ g.fillStyle = col; g.globalAlpha = .55; g.fillRect(x - 18, gy - h*.5, 36, h*.5); g.globalAlpha = 1; g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 5; g.strokeRect(x - 20, gy - h, 40, h); } }, {blur: 6});
+  labBench(c, gy);
+}
+function heartFlow(c, hx, hy, body, n, t, t0, rate, col){ // glowing sugar specks streaming from the body into the heart
+  if (t < t0) return; const r = rng(n*7 + 3), on = clamp((t - t0)/.25); c.save(); c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++){ const [bx, by] = body[i % body.length], ph = ((t - t0)*rate + i/n) % 1, e = ph*ph, wob = Math.sin(ph*Math.PI)*(r() - .5)*90;
+    const x = lerp(bx, hx, e) + wob, y = lerp(by, hy, e) - Math.sin(ph*Math.PI)*30, R = (4 + r()*3.5)*(1 - ph*.5), a = on*Math.min(1, ph*6)*(1 - Math.max(0, ph - .85)/.15);
+    const g = c.createRadialGradient(x, y, 0, x, y, R*2.6); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - R*2.6, y - R*2.6, R*5.2, R*5.2); }
+  c.restore();
+}
+function speedLines(c, cx, cy, a, seed = 3){ if (a <= 0) return; const r = rng(seed); c.save(); c.globalAlpha = a; c.lineCap = 'round';
+  for (let i = 0; i < 54; i++){ const ang = r()*TAU, r0 = 240 + r()*260, r1 = r0 + 320 + r()*560; c.strokeStyle = i % 3 ? 'rgba(255,255,255,.85)' : 'rgba(255,214,120,.8)'; c.lineWidth = 3 + r()*8;
+    c.beginPath(); c.moveTo(cx + Math.cos(ang)*r0, cy + Math.sin(ang)*r0); c.lineTo(cx + Math.cos(ang)*r1, cy + Math.sin(ang)*r1); c.stroke(); } c.restore(); }
 S.wTen = (c, t, lt, k) => {
-  c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#DDEFF8'], [1, '#9CC1D6']]); c.fillRect(-300, -300, W + 600, H + 600);
-  const g = c.createRadialGradient(W*.85, 100, 10, W*.85, 100, 1200); g.addColorStop(0, `rgba(${WARM},.55)`); g.addColorStop(1, `rgba(${WARM},0)`); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  const vin = (x, y, R, draw, a) => { c.save(); c.globalAlpha *= a; c.shadowColor = 'rgba(20,50,80,.35)'; c.shadowBlur = 30; c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, R + 12, 0, TAU); c.fill(); c.restore();
-    c.save(); c.globalAlpha *= a; c.beginPath(); c.arc(x, y, R, 0, TAU); c.clip(); draw(); c.restore(); };
-  const aL = tin(t, 28.2, .35), aR = tin(t, 31.3, .35);
-  vin(280, 480, 205, () => { c.save(); c.translate(280 - 540*.45, 480 - 960*.45); c.scale(.45, .45); snowDay(c, t, 0, {hz: 1200, mid: false}); wFrog(c, {x: 520, y: 1330, s: 1.6, t, frz: .7, lid: .4}); c.restore(); }, aL);
-  vin(800, 480, 205, () => { c.fillStyle = '#E9F1F5'; c.fillRect(560, 240, 480, 480); labBench(c, 580); wFrog(c, {x: 775, y: 620, s: .62, t, frz: .7, lid: .4}); beaker(c, 800, 632, 330, 230, t); }, aR);
-  const hL = backOut(tin(t, 28.3, .4)), hR = backOut(tin(t, 31.4, .4));
-  if (hL > 0) bigHeart(c, 280, 1010, 1.12*hL, t, {fill: .95*seg(t, 28.6, 30.4), beat: Math.max(0, Math.sin(t*5))*.3});
-  if (hR > 0) bigHeart(c, 800, 1010, 1.12*hR, t, {fill: .1*seg(t, 31.5, 32.2), frz: .25});
-  num(c, '×10', 540, 190, 200, 'gold', tin(t, 29.4, .3));
-  END(c, t, k, {n: 26});
+  const FY = 1150, FS = .8, WX = 330, LX = 750, HY = FY + HEART[1]*FS, WH = WX + HEART[0]*FS, LH = LX - HEART[0]*FS;
+  // camera: still, then the crash zoom lands on "10" (29.42), then a slow drift toward the lab heart
+  const u = clamp((t - 29.1)/.32), zc = t < 29.1 ? 1.35 + .05*seg(t, 28.14, 29.1) : 1.4 + 1.7*backOut(u), z = zc + .14*seg(t, 29.6, 33.1);
+  const cx = 540 + 40*seg(t, 31.5, 32.3), cy = lerp(1000, HY - 10, easeOut(u)), roll = .05*Math.sin(u*Math.PI)*(t < 29.5 ? 1 : 0);
+  c.save(); c.translate(W/2, H/2); c.rotate(roll); c.translate(-W/2, -H/2); camera(c, cx, cy, z);
+  // the two halves: snowy forest (wild) and lab (frozen in a lab)
+  const half = (left, draw) => { c.save(); c.beginPath(); if (left){ c.moveTo(-500, -500); c.lineTo(splitX(-500), -500); c.lineTo(splitX(H + 500), H + 500); c.lineTo(-500, H + 500); } else { c.moveTo(splitX(-500), -500); c.lineTo(W + 500, -500); c.lineTo(W + 500, H + 500); c.lineTo(splitX(H + 500), H + 500); } c.closePath(); c.clip(); draw(); c.restore(); };
+  half(true, () => snowDay(c, t, 0, {hz: FY - 90, mid: false}));
+  half(false, () => labRoom(c, t, FY));
+  c.save(); c.strokeStyle = 'rgba(255,255,255,.95)'; c.shadowColor = 'rgba(255,255,255,.9)'; c.shadowBlur = 16; c.lineWidth = 10; c.beginPath(); c.moveTo(splitX(-500), -500); c.lineTo(splitX(H + 500), H + 500); c.stroke(); c.restore();
+  // x-ray vision: the world goes dark so the glowing bodies and hearts stand out
+  const xd = seg(t, 29.1, 29.4); if (xd > 0){ c.fillStyle = `rgba(5,16,32,${.74*xd})`; c.fillRect(-500, -500, W + 1000, H + 1000); }
+  // lab half frosts over on "frozen in a lab"
+  const lf = seg(t, 31.6, 32.4); if (lf > 0) half(false, () => { c.fillStyle = `rgba(120,190,240,${.22*lf})`; c.fillRect(-500, -500, W + 1000, H + 1000); });
+  // the frogs hop in from the sides and meet nose to nose, then the skin turns to x-ray during the zoom
+  const hp = clamp((t - 28.14)/.5), arc = Math.sin(hp*Math.PI), xa = seg(t, 29.12, 29.4);
+  const wx = lerp(-160, WX, easeOut(hp)), lx = lerp(1240, LX, easeOut(hp)), fy = FY - arc*130, blink = Math.sin(t*2.1 + 1) > .985 ? .85 : 0;
+  if (xa < 1){ wFrog(c, {x: wx, y: fy, s: FS, t, pal: WILD, hop: arc*.7, rot: -.15*arc, lid: blink, alpha: 1 - xa});
+    wFrog(c, {x: lx, y: fy, s: FS, t, pal: LABF, flip: true, hop: arc*.7, rot: .15*arc, lid: blink, alpha: 1 - xa}); }
+  if (xa > 0){ xFrog(c, {x: WX, y: FY, s: FS, t, ice: .35, tint: XWILD, alpha: xa, liver: .6 + .4*Math.sin(t*5), heart: 0});
+    xFrog(c, {x: LX, y: FY, s: FS, t, flip: true, ice: .35 + .4*lf, tint: XLAB, alpha: xa, liver: .15, heart: 0}); }
+  // hearts glowing through the skin just before the zoom, then big hearts once inside
+  const pre = seg(t, 28.7, 29.05)*(1 - xa); if (pre > 0){ c.save(); c.globalCompositeOperation = 'lighter'; for (const hx of [WH, LH]){ const R = 60 + 14*Math.sin(t*7.5), g = c.createRadialGradient(hx, HY, 0, hx, HY, R); g.addColorStop(0, `rgba(255,80,70,${.8*pre})`); g.addColorStop(1, 'rgba(255,80,70,0)'); c.fillStyle = g; c.fillRect(hx - R, HY - R, R*2, R*2); } c.restore(); }
+  if (xa > 0){ const hs = lerp(.1, .26, easeOut(clamp((t - 29.15)/.3))), bw = Math.max(0, Math.sin(t*7.2)), bl = Math.max(0, Math.sin(t*7.2 + 1.3)), wf = .95*seg(t, 29.45, 30.9);
+    const gold = c.createRadialGradient(WH, HY, 0, WH, HY, 150); gold.addColorStop(0, `rgba(255,200,80,${.28*wf})`); gold.addColorStop(1, 'rgba(255,200,80,0)'); c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = gold; c.fillRect(WH - 150, HY - 150, 300, 300); c.restore();
+    c.save(); c.globalAlpha *= xa; bigHeart(c, WH, HY, hs, t, {beat: bw, fill: wf, glow: .3 + .4*bw}); bigHeart(c, LH, HY, hs, t, {beat: bl*.6, fill: .1*seg(t, 31.3, 31.9), frz: .5*lf, glow: .2*bl*(1 - lf)}); c.restore();
+    const bodyW = frostPts().map(([x, y]) => [WX + x*FS, FY + y*FS]), bodyL = frostPts().map(([x, y]) => [LX - x*FS, FY + y*FS]);
+    heartFlow(c, WH, HY, bodyW, 52, t, 29.45, .9, '255,214,110'); heartFlow(c, LH, HY, bodyL, 7, t, 29.6, .9, '255,214,110');
+    if (lf > 0){ c.save(); c.strokeStyle = `rgba(240,250,255,${.9*lf})`; c.lineWidth = 2.4; c.lineCap = 'round'; const r = rng(41); for (let i = 0; i < 18; i++){ const a = r()*TAU, d = 50 + r()*70, gr = seg(t, 31.6 + r()*.4, 32.6); crystal(c, LH + Math.cos(a)*d, HY + Math.sin(a)*d, (6 + r()*9)*gr, r()*3); } c.restore(); } }
+  c.restore();
+  // screen space: speed lines and a flash on the zoom, the numbers
+  speedLines(c, 540, 980, .9*Math.sin(u*Math.PI)*(t < 29.5 ? 1 : 0), 5);
+  const fl = t > 29.38 ? clamp(1 - (t - 29.38)/.28) : 0; if (fl > 0){ c.fillStyle = `rgba(255,250,235,${.6*fl})`; c.fillRect(0, 0, W, H); }
+  num(c, '×10', 230, 580, 230, 'gold', tin(t, 29.42, .3), {rot: -.04});
+  num(c, '×1', 860, 580, 170, 'blue', tin(t, 31.36, .3), {rot: .04});
+  END(c, t, k, {n: 16, big: false});
 };
 
 // 33.1–38.08 "Frogs from Ohio handle about minus six Celsius. Alaskan ones, below minus 16."
 S.wOhio = (c, t, lt, k) => {
+  // camera keyframes: a punch on the cut, Ohio's thermometer on "minus six", Alaska's on "minus 16"
+  const KF = [[33.10, 540, 960, 1.25], [33.45, 540, 960, 1.0], [34.30, 540, 960, 1.0], [34.62, 400, 760, 1.12], [35.60, 400, 760, 1.12], [35.95, 690, 760, 1.12], [36.85, 690, 760, 1.12], [37.15, 690, 760, 1.18]];
+  let cam = KF[0].slice(1); for (let i = 1; i < KF.length; i++){ const [ta, ...A] = KF[i - 1], [tb, ...B] = KF[i]; if (t >= ta) cam = A.map((v, j) => lerp(v, B[j], ease((t - ta)/(tb - ta)))); }
+  c.save(); camera(c, cam[0], cam[1], cam[2]);
   // left: a mild forest (Ohio); right: Alaskan snow
-  c.save(); c.beginPath(); c.rect(-300, -300, 840, H + 600); c.clip(); c.save(); c.translate(-270, 0); autumnDay(c, t, 0, {hz: 1060, mid: false}); c.restore(); c.restore();
-  c.save(); c.beginPath(); c.rect(540, -300, 840, H + 600); c.clip(); c.save(); c.translate(270, 0); snowDay(c, t, 0, {hz: 1060, mid: false}); c.restore(); c.restore();
-  c.fillStyle = 'rgba(255,255,255,.95)'; c.fillRect(534, 0, 12, H);
+  c.save(); c.beginPath(); c.rect(-400, -400, 940, H + 800); c.clip(); c.save(); c.translate(-270, 0); autumnDay(c, t, 0, {hz: 1060, mid: false}); c.restore(); c.restore();
+  c.save(); c.beginPath(); c.rect(540, -400, 940, H + 800); c.clip(); c.save(); c.translate(270, 0); snowDay(c, t, 0, {hz: 1060, mid: false}); c.restore(); c.restore();
+  c.fillStyle = 'rgba(255,255,255,.95)'; c.fillRect(534, -400, 12, H + 800);
   // mercury: top of the tube = +10 °C, bottom = -20 °C
   const lv = v => (v + 20)/30;
   const left = lerp(lv(8), lv(-6), seg(t, 33.7, 34.6)), right = lerp(lv(8), lerp(lv(-6), lv(-16), seg(t, 36.5, 37.3)), seg(t, 33.7, 34.6));
-  const ly = thermo(c, 270, 250, 760, left, t, {cold: left < lv(0)}), ry = thermo(c, 810, 250, 760, right, t, {cold: right < lv(0)});
-  // the Ohio frog's limit
-  const lim = lerp(760, 260, lv(-6)); if (t > 34.5){ c.save(); c.globalAlpha = tin(t, 34.5, .3); c.strokeStyle = '#E8473A'; c.lineWidth = 10; c.setLineDash([22, 14]); c.beginPath(); c.moveTo(150, lim); c.lineTo(980, lim); c.stroke(); c.restore(); }
+  thermo(c, 270, 250, 760, left, t, {cold: left < lv(0)}); thermo(c, 810, 250, 760, right, t, {cold: right < lv(0)});
+  // the Ohio frog's limit: a red line that pulses when the mercury reaches it, and snaps on the Alaskan side
+  const lim = lerp(760, 260, lv(-6)), pz = t > 34.5 ? Math.max(0, 1 - (t - 34.56)/.4) : 0, brk = 36.62;
+  if (t > 34.5){ c.save(); c.globalAlpha = tin(t, 34.5, .3); c.strokeStyle = '#E8473A'; c.lineWidth = 10 + 10*pz; c.setLineDash([22, 14]); c.beginPath(); c.moveTo(150, lim); c.lineTo(t < brk ? 980 : 700, lim); c.stroke();
+    if (t >= brk){ c.globalAlpha *= clamp(1 - (t - brk)/.5); c.beginPath(); c.moveTo(740, lim + (t - brk)*260); c.lineTo(980, lim + (t - brk)*420); c.stroke(); } c.restore(); }
+  shards(c, 810, lim, brk, t, 16, {size: 22, v: 650, life: .9, seed: 12});
   num(c, '−6°C', 270, 140, 140, 'blue', tin(t, 34.5, .3));
   num(c, '−16°C', 810, 140, 140, 'blue', tin(t, 37.0, .3));
-  wFrog(c, {x: 250, y: 1200, s: .78, t, frz: seg(t, 34.0, 34.8)*.6, lid: .3});
-  wFrog(c, {x: 790, y: 1200, s: .78, t, frz: seg(t, 34.0, 37.3)*.9, lid: .3});
+  // the frogs: bigger, frost spreading over them as it gets colder
+  wFrog(c, {x: 250, y: 1180, s: .9, t, frz: seg(t, 34.0, 34.8)*.6, lid: .3 + (Math.sin(t*2.3) > .98 ? .6 : 0)});
+  wFrog(c, {x: 790, y: 1180, s: .9, t, frz: seg(t, 34.0, 37.3)*.9, lid: .3 + (Math.sin(t*1.9 + 2) > .98 ? .6 : 0)});
+  c.restore();
   END(c, t, k, {n: 20, big: false});
 };
 
@@ -703,7 +773,7 @@ S.wAsk = (c, t, lt, k, s, X, mp) => {
 
 // ------------------------------------------------------------ thumbnail (HB mould, REFERENCIA_HB.md):
 // a full comic scene in teal tones, one comic animal with a half-lidded "seen it all" look, a huge yellow claim
-// edge to edge on top, a magnifier with a yellow ring and an arrow showing the twist (its heart has stopped)
+// edge to edge on top ("FROZEN FROG")
 function thumbText(c, txt, x, y, size, col, rot = 0, maxW = 1010){
   c.save(); c.translate(x, y); c.rotate(rot); c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
   const sx = .74; const w = c.measureText(txt).width*sx; if (w > maxW) size *= maxW/w; c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.scale(sx, 1);
@@ -738,25 +808,13 @@ S.wThumb = (c) => { const t = 2;
   // falling snow
   { const q = rng(8); for (let i = 0; i < 46; i++){ const x = q()*W, y = 560 + q()*1300, rr = 3 + q()*6; c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(x, y, rr, 0, TAU); c.fill(); } }
   // the frog: big comic sticker, half-frozen, heavy-lidded "seen it all" eye, inside its ice block
-  const FX = 470, FY = 1400, FS = 1.85;
+  const FX = 470, FY = 1540, FS = 1.85;
   sticker(c, q => { TOON = 7; try { wFrog(q, {x: FX, y: FY, s: FS, t, frz: .4, lid: .44, eyeBig: 1.45, noShadow: true}); } finally { TOON = 0; } }, 11);
-  iceBlock(c, 540, 1460, 1010, 640, t, .38, {seed: 6, cseed: 4, a: .3});
-  c.save(); c.lineJoin = 'round'; c.strokeStyle = '#000'; c.lineWidth = 9; c.beginPath(); c.roundRect(35, 820, 1010, 640, 30); c.stroke(); c.restore();
-  // magnifier on its heart: frozen, and the line is flat
-  const ix = 290, iy = 1665, ir = 205, hx = FX + HEART[0]*FS, hy = FY + HEART[1]*FS;
-  c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = '#0C2C4C'; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.fill(); c.restore();
-  c.save(); c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.clip();
-  c.fillStyle = lg(c, 0, iy - ir, 0, iy + ir, [[0, '#14456E'], [1, '#08213A']]); c.fillRect(ix - ir, iy - ir, ir*2, ir*2);
-  TOON = 6; try { bigHeart(c, ix + 6, iy - 6, .78, t, {frz: .75}); } finally { TOON = 0; }
-  c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(80,255,150,.35)'; c.lineWidth = 22; c.beginPath(); c.moveTo(ix - ir, iy + 140); c.lineTo(ix + ir, iy + 140); c.stroke(); c.restore();
-  c.strokeStyle = '#000'; c.lineWidth = 16; c.beginPath(); c.moveTo(ix - ir, iy + 140); c.lineTo(ix + ir, iy + 140); c.stroke(); c.strokeStyle = '#5CFF9A'; c.lineWidth = 9; c.stroke();
-  c.restore();
-  c.strokeStyle = '#000'; c.lineWidth = 34; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.stroke(); c.strokeStyle = GOLDC; c.lineWidth = 20; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.stroke();
-  c.save(); c.lineJoin = 'round'; c.shadowColor = '#000'; c.shadowBlur = 0; for (const [dx, dy] of [[-4, -4], [4, -4], [-4, 4], [4, 4], [0, 6], [6, 0], [-6, 0], [0, -6]]){ c.save(); c.translate(dx, dy); c.globalCompositeOperation = 'source-over'; arrow(c, hx - 20, hy + 40, ix + 150, iy - ir + 10, '#000', 22, 62); c.restore(); } c.restore();
-  arrow(c, hx - 20, hy + 40, ix + 150, iy - ir + 10, GOLDC, 22, 62);
+  iceBlock(c, 540, 1600, 1010, 640, t, .38, {seed: 6, cseed: 4, a: .3});
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = '#000'; c.lineWidth = 9; c.beginPath(); c.roundRect(35, 960, 1010, 640, 30); c.stroke(); c.restore();
   c.save(); c.filter = 'saturate(1.3) contrast(1.08)'; c.drawImage(c.canvas, 0, 0); c.restore();
   thumbText(c, 'FROZEN', 540, 205, 340, GOLDC, -.02);
-  thumbText(c, 'SOLID!', 540, 500, 340, GOLDC, .015);
+  thumbText(c, 'FROG', 540, 500, 340, GOLDC, .015);
   grain(c);
 };
 
