@@ -4,8 +4,12 @@
 - Gancho (0-6 s): UNA frase que dice la afirmación más fuerte entera (spoiler primero) y la imagen del sujeto ya está en el primer fotograma. Subtítulo de una palabra desde 0.0 s.
 - Una pregunta abierta hacia los 10 s ("¿Y ella por qué se deja?", "¿Cómo se salvaron ellos?") y luego una cadena causal (porque / así que / hasta que), con un número nuevo cada ~5 s.
 - Escalada a mitad ("Hasta que fueron a por el rey del pantano").
-- Imagen nueva cada ~1.5-2.5 s, cada frase tiene su dibujo (mapa/globo, cifra "100" con ojos, regla "1,8 m", silueta contra el atardecer).
-- Final: sin CTA ni despedida. Último golpe de historia que repite el gancho ("…flotando juntos en el pantano", "…sigue aquí", "…el corazón más antiguo que se conoce").
+- Montaje (medido segundo a segundo en 2 videos de ~50 s: 11 y 14 escenas): **una escena nueva cada ~3,5-4,5 s**, pero dentro de cada escena cambia algo cada 1-2 s (la cámara viaja, aparece un objeto, algo se transforma: la roca se vuelve transparente y deja ver el pez, la lata se oxida, un contador sube). Algunas escenas duran hasta ~8 s con cámara continua. Cada frase tiene su dibujo (mapa/globo, cifra "100" con ojos, regla "1,8 m", silueta contra el atardecer).
+- Transiciones: corte seco o fundido sobre el mismo objeto (el pez en rayos X se convierte en el pez real en el mismo sitio). Nada de destellos, barridos ni desenfoques.
+- Dentro del video los animales son realistas (sin contorno negro ni cara), con desenfoque de profundidad y una luz cálida desde una esquina en casi todos los planos. El estilo cómic con contorno es solo de la miniatura.
+- Texto dentro del dibujo: solo cifras ("+1 hora", "1 año", un contador de años, "80"). Las palabras las lleva el subtítulo, que va a ~66 % de la altura (y≈1260 en 1080×1920).
+- Audio: sin música; hay silencio real entre frases.
+- Final: sin CTA ni despedida. Último golpe de historia que repite el gancho ("…flotando juntos en el pantano", "…sigue aquí", "…el corazón más antiguo que se conoce"), y la última imagen es la misma que la primera, así el Short se repite sin que se note.
 - Miniaturas: fondo verde-azulado uniforme, personaje caricaturizado saturado, 2-4 palabras en amarillo/blanco con contorno negro y signos ¡!, cifras grandes ("800 HIJOS!", "36 METROS!").
 - Interacción (4 videos): ~1-4K likes, 143-571 guardados (muchos), solo 7-49 comentarios: la gente guarda y comparte, no comenta.
 

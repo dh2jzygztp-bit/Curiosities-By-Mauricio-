@@ -1,12 +1,13 @@
 // Greenland shark short (voice: ElevenLabs take B, pauses tightened to ~0.3 s, 45.83 s).
 // Illustrated-documentary style (Historias Bestiales formula, see ../Mauricio-New-Plantels/ESTILO_ILUSTRADO.md and REFERENCIA_HB.md):
-// one picture per idea, one-word captions from 0.0 s, a crash zoom into the shark's face in the first 3 s, no fade from black.
+// few scenes that evolve inside, numbers as the only text in the picture, one-word captions from 0.0 s,
+// a crash zoom into the shark's face in the first 3 s, no fade from black, last frame = first frame (loop).
 // Scenes live in ../Mauricio-New-Plantels/greenland-art.js. Source: Nielsen et al., Science 2016 (pubmed 27516602).
 VIDEO({
-  voice:'voice.mp3', env:'voice_env.js',
-  title: 'Greenland shark: older than the United States',
-  total: 45.83, fadeIn: false,
-  captionStyle: {one:true, y:1440, size:100, hot:'#FFC72C'},
+  voice:'voice_clean.mp3', env:'voice_env.js',   // voice_clean = voice.mp3 with a gate, so the pauses are silent
+  title: "Scientists looked into a shark's eye… and found it was 400 years old",
+  total: 45.83, fadeIn: false, fadeOut: false,   // no black at either end: the last frame loops into the first
+  captionStyle: {one:true, y:1260, size:100, hot:'#FFC72C'},   // ~66 % of the height, like HB
   captions: [
     [0.00, 0.26, "This"],
     [0.26, 0.52, "shark"],
@@ -136,30 +137,23 @@ VIDEO({
     [45.26, 45.83, "*time*"],
   ],
   shots: [
-    {tpl:'still', art:'gHook', dur:1.55, motion:'in', zoom:.85, hits:[0.02], noFade:true},
-    {tpl:'still', art:'g1776', dur:1.75, in:'zoom', motion:'in', zoom:.3, hits:[0.05]},
-    {tpl:'still', art:'gName', dur:1.30, in:'whip', motion:'right', zoom:.14},
-    {tpl:'still', art:'gBlind', dur:1.02, in:'flash', motion:'in', zoom:.22, hits:[0.05]},
-    {tpl:'still', art:'gDrift', dur:2.28, in:'blur', motion:'left', zoom:.12},
-    {tpl:'still', art:'gWonder', dur:1.78, in:'whip', motion:'in', zoom:.12, beats:[[0,'think','chin'],[.9,'confused','shrug']]},
-    {tpl:'still', art:'gRings', dur:1.08, in:'whip', motion:'in', zoom:.16},
-    {tpl:'still', art:'gNoBones', dur:1.24, in:'flash', motion:'in', zoom:.14},
-    {tpl:'still', art:'g2016', dur:2.05, in:'blur', motion:'right', zoom:.12, beats:[[0,'happy','wave']]},
-    {tpl:'still', art:'gLookEye', dur:1.43, in:'zoom', motion:'in', zoom:.25},
-    {tpl:'still', art:'gLens', dur:1.72, in:'flash', motion:'out', zoom:.16},
-    {tpl:'still', art:'gBirth', dur:1.75, in:'blur', motion:'in', zoom:.16},
-    {tpl:'still', art:'gCapsule', dur:1.80, in:'whip', motion:'in', zoom:.14, hits:[0.1]},
-    {tpl:'still', art:'gLab', dur:1.73, in:'blur', motion:'left', zoom:.12, beats:[[0,'talk','pointLeft'],[1,'wow','pointLeft']]},
-    {tpl:'still', art:'g28', dur:1.30, in:'whip', motion:'out', zoom:.14},
-    {tpl:'still', art:'gSize', dur:2.67, in:'blur', motion:'left', zoom:.12, beats:[[0,'wow','idle'],[1.2,'shock','cheeks']]},
-    {tpl:'still', art:'g400', dur:2.43, in:'flash', motion:'in', zoom:.16, hits:[1.1]},
-    {tpl:'still', art:'gPlusMinus', dur:1.40, in:'whip', motion:'in', zoom:.1},
-    {tpl:'still', art:'gRange', dur:2.80, in:'blur', motion:'right', zoom:.1},
-    {tpl:'still', art:'gUSA', dur:2.60, in:'whip', motion:'in', zoom:.12, hits:[0.95]},
-    {tpl:'still', art:'gTwist', dur:1.02, in:'zoom', motion:'in', zoom:.25, hits:[0.05]},
-    {tpl:'still', art:'gBabies', dur:1.70, in:'flash', motion:'left', zoom:.12},
-    {tpl:'still', art:'g150', dur:1.40, in:'whip', motion:'in', zoom:.14, hits:[0.25]},
-    {tpl:'still', art:'gPodium', dur:2.50, in:'blur', motion:'up', zoom:.12},
-    {tpl:'still', art:'gEnd', dur:3.53, in:'flash', motion:'in', zoom:.1, beats:[[0,'talk','pointCam'],[1.9,'think','chin']]},
+    // 16 scenes, most of them evolving inside (own camera / things appearing); hard cuts, two match dissolves.
+    {tpl:'still', art:'gHook',    dur:1.55, motion:'in', zoom:.85, hits:[0.02], noFade:true},
+    {tpl:'still', art:'g1776',    dur:1.77, in:'zoom', motion:'in', zoom:.2, hits:[0.07]},
+    {tpl:'still', art:'gIntro',   dur:4.64, motion:'in', zoom:.02},
+    {tpl:'still', art:'gWonder',  capY:1480, dur:1.78, motion:'in', zoom:.08, beats:[[0,'think','chin'],[.9,'confused','shrug']]},
+    {tpl:'still', art:'gNoCount', dur:2.32, motion:'in', zoom:.08, hits:[0.5, 1.72]},
+    {tpl:'still', art:'gEyes',    dur:3.49, motion:'in', zoom:.02, hits:[0.35]},
+    {tpl:'still', art:'gLens',    dur:5.28, in:'dissolve', motion:'in', zoom:.03},
+    {tpl:'still', art:'gLab',     capY:1480, dur:1.72, motion:'left', zoom:.08, beats:[[0,'talk','pointLeft'],[1,'wow','pointLeft']]},
+    {tpl:'still', art:'g28',      dur:3.98, motion:'in', zoom:.06, hits:[0.05]},
+    {tpl:'still', art:'g400',     dur:6.63, motion:'in', zoom:.08, hits:[1.32, 4.32, 5.49]},
+    {tpl:'still', art:'gUSA',     dur:2.59, in:'dissolve', motion:'in', zoom:.08, hits:[1.4]},
+    {tpl:'still', art:'gTwist',   dur:2.70, motion:'in', zoom:.02, hits:[0.3]},
+    {tpl:'still', art:'g150',     dur:1.41, motion:'in', zoom:.1, hits:[0.8]},
+    {tpl:'still', art:'gPodium',  dur:2.52, motion:'up', zoom:.1, hits:[0.65]},
+    {tpl:'still', art:'gAsk',     capY:1480, dur:1.82, motion:'in', zoom:.06, beats:[[0,'talk','pointCam'],[1.0,'think','chin']]},
+    // ends on the opening frame (same picture, zoom back to 1) so the Short loops into itself
+    {tpl:'still', art:'gLoop',    dur:1.63, motion:'out', zoom:.12, loopAt:45.833},
   ],
 });

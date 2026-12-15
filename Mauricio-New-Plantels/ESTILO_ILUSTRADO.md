@@ -13,9 +13,9 @@ Sin vidIQ: todo se dibuja en código (0 créditos). Solo se paga la voz si se us
 - Movimiento: sujeto vivo (cabeceo, respiración, masticar, balanceo), cámara lenta (`motion` in/out/left/right, `zoom`).
 
 ## Ritmo y montaje
-- Un plano nuevo cada ~1.3–2.5 s (idealmente 1–2 s). Un plano `still` por cada idea de la voz.
-- Subtítulos de una palabra, centrados abajo (y≈1400), blancas con sombra, palabras clave en dorado: `captionStyle:{one:true,y:1400,size:92,hot:'#F5C542'}` y `*palabra*` en `captions`.
-- Cierre: Mauricio (kit nuevo) reacciona + `outro` con pregunta.
+- Una escena nueva cada ~3–4 s que evoluciona por dentro (cámara propia con `camera()`, objetos que aparecen o se transforman cada 1–2 s, según los tiempos de la voz). Cortes secos y `in:'dissolve'` sobre el mismo objeto; sin flash/whip/blur. Ejemplo: `greenland-shark/` + `greenland-art.js`.
+- Subtítulos de una palabra a ~66 % de la altura (y≈1260, como HB), blancas con sombra, palabras clave en dorado: `captionStyle:{one:true,y:1260,size:100,hot:'#FFC72C'}` y `*palabra*` en `captions`. Solo cifras dibujadas en la imagen, nunca etiquetas que repitan el subtítulo.
+- Cierre: la pregunta de Mauricio y luego el mismo plano del fotograma 0 (`fadeOut:false`), para que el Short haga bucle.
 - Estructura de guion (~24 s): gancho absurdo → giro "hasta que…" → mecanismo (qué pasa dentro) → consecuencia → dato fuerte → comparación con el espectador → pregunta final.
 
 ## Cómo hacer uno nuevo

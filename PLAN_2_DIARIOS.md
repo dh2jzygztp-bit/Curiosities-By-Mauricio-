@@ -27,7 +27,7 @@ Duración del primer ciclo: **14 días = 28 videos** (sin cambiar el molde a mit
 **Reglas de producción (todas se revisan antes de subir):**
 - Fotograma 0 con imagen y color completos (brillo medio > 100). Nada de negro ni fundido de entrada.
 - Subtítulo desde 0,0 s, una palabra clave en rojo, `capY` ≤ 1450.
-- Un plano nuevo cada 1,3–2,5 s (se cuenta en el `video.js`, no con detectores automáticos, que fallan con fondos parecidos).
+- Una escena nueva cada ~3–4 s que cambia por dentro cada 1–2 s (cámara que viaja, algo que aparece o se transforma), como HB. Se cuenta en el `video.js`, no con detectores automáticos, que fallan con fondos parecidos.
 - Volumen ~-14 LUFS, voz "Adam – Radio Announcer".
 - Sin muerte, sin guerra, sin "Did you know", sin "This sounds made up".
 
