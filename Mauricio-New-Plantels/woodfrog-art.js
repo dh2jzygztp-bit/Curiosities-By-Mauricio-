@@ -25,9 +25,10 @@ const WARM = '255,214,150', ICE = '205,240,255', GOLDC = '#FFC72C';
 const S = {};
 const MP = (mp, t) => mp || {t, expr:'talk', pose:'idle', talk:0, blink:0};
 
-// soft fill: texture + a faint dark edge, no comic outline
+// soft fill: texture + a faint dark edge, no comic outline (TOON = ink width, thumbnail only)
+let TOON = 0;
 const F = c => { const ga = c.globalAlpha; c.fill(); c.save(); c.fillStyle = texPat(c); c.globalAlpha = ga*.2; c.fill(); c.globalAlpha = ga;
-  c.lineJoin = 'round'; c.strokeStyle = 'rgba(30,20,12,.22)'; c.lineWidth = 2; c.stroke(); c.restore(); };
+  c.lineJoin = 'round'; c.strokeStyle = TOON ? '#000' : 'rgba(30,20,12,.22)'; c.lineWidth = TOON || 2; c.stroke(); c.restore(); };
 
 // ------------------------------------------------------------ camera, layers, numbers, Mauricio
 const camera = (c, cx, cy, z) => { c.translate(W/2, H/2); c.scale(z, z); c.translate(-cx, -cy); };
@@ -106,8 +107,8 @@ function limbs(c, hop, col, far){
   capsule(c, A.S, A.W, 24, 13); c.fillStyle = fill(-60, 0); F(c);
   toes(c, A.W, hop > .3 ? 1.2 : -.15, 3, 34, 7, mix(col('s1'), '#2A170B', dark + .1));
 }
-function frogEye(c, col, z, lid, lookX){
-  c.save(); c.translate(EYE[0], EYE[1]);
+function frogEye(c, col, z, lid, lookX, eb = 1){
+  c.save(); c.translate(EYE[0], EYE[1]); c.scale(eb, eb);
   c.fillStyle = mix(col('mask'), col('s1'), .35); c.beginPath(); c.arc(0, 4, 36, 0, TAU); c.fill();
   const ig = c.createRadialGradient(-6, -6, 2, 0, 0, 31); ig.addColorStop(0, col('eye0')); ig.addColorStop(.55, col('eye1')); ig.addColorStop(1, col('eye2'));
   c.fillStyle = ig; c.beginPath(); c.arc(0, 0, 30, 0, TAU); c.fill();
@@ -116,8 +117,8 @@ function frogEye(c, col, z, lid, lookX){
   c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.ellipse(-10, -12, 8, 6, -.5, 0, TAU); c.fill(); c.beginPath(); c.arc(10, 10, 3, 0, TAU); c.fill();
   if (lid > 0){ c.save(); c.beginPath(); c.arc(0, 0, 31.5, 0, TAU); c.clip(); const ly = -33 + 66*lid;
     c.fillStyle = lg(c, 0, -33, 0, 33, [[0, col('s0')], [1, col('s1')]]); c.beginPath(); c.moveTo(-40, -40); c.lineTo(40, -40); c.lineTo(40, ly); c.quadraticCurveTo(0, ly + 9, -40, ly); c.closePath(); c.fill();
-    c.strokeStyle = 'rgba(40,22,10,.6)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-40, ly); c.quadraticCurveTo(0, ly + 9, 40, ly); c.stroke(); c.restore(); }
-  c.strokeStyle = 'rgba(30,16,8,.5)'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 30.5, 0, TAU); c.stroke();
+    c.strokeStyle = TOON ? '#000' : 'rgba(40,22,10,.6)'; c.lineWidth = TOON ? TOON*.8/eb : 3; c.beginPath(); c.moveTo(-40, ly); c.quadraticCurveTo(0, ly + 9, 40, ly); c.stroke(); c.restore(); }
+  c.strokeStyle = TOON ? '#000' : 'rgba(30,16,8,.5)'; c.lineWidth = TOON ? TOON*.8/eb : 2; c.beginPath(); c.arc(0, 0, 30.5, 0, TAU); c.stroke();
   c.restore();
 }
 // frost points inside the body (local coordinates), picked once
@@ -151,7 +152,7 @@ function wFrog(c, o = {}){
   c.strokeStyle = z > .5 ? 'rgba(240,250,255,.55)' : 'rgba(255,228,184,.55)'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(150, -160); c.bezierCurveTo(60, -174, -60, -172, -176, -112); c.stroke();
   c.restore();
   limbs(c, hop, col, false);
-  frogEye(c, col, z, lid, o.lookX);
+  frogEye(c, col, z, lid, o.lookX, o.eyeBig || 1);
   // frost crystals and sparkle on the skin while frozen
   if (z > .02){ c.save(); c.strokeStyle = `rgba(250,253,255,${.85*z})`; c.lineWidth = 2.2; c.lineCap = 'round';
     for (const [x, y, q] of frostPts()) if (q < z*.55) crystal(c, x, y, 5 + q*7, q*3);
@@ -697,6 +698,66 @@ S.wAsk = (c, t, lt, k, s, X, mp) => {
   const ih = 560*seg(t, 53.85, 54.8); if (ih > 4) iceBlock(c, 540, 1560, 900, ih + 120, t, 0, {seed: 4});
   frostEdges(c, seg(t, 53.9, 54.8)*.6, t, 13);
   END(c, t, k, {n: 36});
+};
+
+
+// ------------------------------------------------------------ thumbnail (HB mould, REFERENCIA_HB.md):
+// a full comic scene in teal tones, one comic animal with a half-lidded "seen it all" look, a huge yellow claim
+// edge to edge on top, a magnifier with a yellow ring and an arrow showing the twist (its heart has stopped)
+function thumbText(c, txt, x, y, size, col, rot = 0, maxW = 1010){
+  c.save(); c.translate(x, y); c.rotate(rot); c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const sx = .74; const w = c.measureText(txt).width*sx; if (w > maxW) size *= maxW/w; c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.scale(sx, 1);
+  c.lineJoin = 'round'; c.miterLimit = 2;
+  c.strokeStyle = '#000'; c.lineWidth = size*.2; c.strokeText(txt, 0, size*.05); c.fillStyle = '#000'; c.fillText(txt, 0, size*.07);
+  c.strokeText(txt, 0, 0); c.fillStyle = col; c.fillText(txt, 0, 0);
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.save(); c.beginPath(); c.rect(-W, -size*.6, W*2, size*.34); c.clip(); c.fillText(txt, 0, 0); c.restore(); c.restore();
+}
+function sticker(c, draw, r = 10, shadow = true){ // draw off-screen, stamp a thick black silhouette around it, then the drawing
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const q = o.getContext('2d'); draw(q);
+  const sil = document.createElement('canvas'); sil.width = W; sil.height = H; const z = sil.getContext('2d'); z.drawImage(o, 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#000'; z.fillRect(0, 0, W, H);
+  c.save(); if (shadow){ c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.shadowOffsetX = 16; c.shadowOffsetY = 18; }
+  for (let i = 0; i < 24; i++){ const a = i/24*TAU; c.drawImage(sil, Math.cos(a)*r, Math.sin(a)*r); } c.restore();
+  c.drawImage(o, 0, 0);
+}
+function hatch(c, x0, y0, x1, y1, gap = 16, col = 'rgba(0,0,0,.18)', w = 3){ c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let x = x0 - (y1 - y0); x < x1; x += gap){ c.moveTo(x, y1); c.lineTo(x + (y1 - y0), y0); } c.stroke(); c.restore(); }
+S.wThumb = (c) => { const t = 2;
+  // teal winter sky, comic light shafts, far mountains
+  c.fillStyle = lg(c, 0, 0, 0, 1100, [[0, '#1C7F86'], [.55, '#38A6A2'], [1, '#8FD6CC']]); c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(220,255,245,.1)'; [[200, 120], [520, 90], [820, 150]].forEach(([x, w]) => { c.beginPath(); c.moveTo(x + 300, 0); c.lineTo(x + 300 + w, 0); c.lineTo(x - 200 + w*2, 1200); c.lineTo(x - 260, 1200); c.closePath(); c.fill(); });
+  { const pts = [], r = rng(3); for (let x = -100; x <= W + 100; x += 150) pts.push([x, 820 - 120*(.3 + r()*.7)]);
+    const mp = () => { c.beginPath(); c.moveTo(-120, 1000); pts.forEach(([x, y]) => c.lineTo(x, y)); c.lineTo(W + 120, 1000); c.closePath(); };
+    mp(); c.fillStyle = lg(c, 0, 680, 0, 900, [[0, '#BFE8E2'], [1, '#7CC2BC']]); c.fill(); c.save(); mp(); c.clip(); hatch(c, 0, 700, W, 900, 18, 'rgba(0,60,70,.18)'); c.restore();
+    c.lineJoin = 'round'; c.strokeStyle = '#000'; c.lineWidth = 7; mp(); c.stroke(); }
+  // black spruces with snow, inked
+  sticker(c, q => { for (const [x, h, w, sd] of [[60, 560, 150, 1], [230, 420, 110, 2], [880, 470, 120, 3], [1040, 600, 160, 4]]) spruce(q, x, 980, h, w, sd); }, 6, false);
+  // snowy ground with a teal shade and ink hatching
+  const gp = () => { c.beginPath(); c.moveTo(-20, 980); c.quadraticCurveTo(300, 930, 560, 965); c.quadraticCurveTo(820, 1000, W + 20, 950); c.lineTo(W + 20, H + 20); c.lineTo(-20, H + 20); c.closePath(); };
+  gp(); c.fillStyle = lg(c, 0, 940, 0, H, [[0, '#F4FCFC'], [.5, '#CDEDEB'], [1, '#86C6C4']]); c.fill();
+  c.save(); gp(); c.clip(); c.fillStyle = 'rgba(40,130,140,.22)'; [[220, 1500, 420, 50], [800, 1720, 380, 46], [300, 1830, 300, 34]].forEach(([x, y, rx, ry]) => { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.fill(); }); hatch(c, 0, 1600, W, H, 20, 'rgba(0,70,80,.14)'); c.restore();
+  gp(); c.strokeStyle = '#000'; c.lineWidth = 7; c.stroke();
+  // falling snow
+  { const q = rng(8); for (let i = 0; i < 46; i++){ const x = q()*W, y = 560 + q()*1300, rr = 3 + q()*6; c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(x, y, rr, 0, TAU); c.fill(); } }
+  // the frog: big comic sticker, half-frozen, heavy-lidded "seen it all" eye, inside its ice block
+  const FX = 470, FY = 1400, FS = 1.85;
+  sticker(c, q => { TOON = 7; try { wFrog(q, {x: FX, y: FY, s: FS, t, frz: .4, lid: .44, eyeBig: 1.45, noShadow: true}); } finally { TOON = 0; } }, 11);
+  iceBlock(c, 540, 1460, 1010, 640, t, .38, {seed: 6, cseed: 4, a: .3});
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = '#000'; c.lineWidth = 9; c.beginPath(); c.roundRect(35, 820, 1010, 640, 30); c.stroke(); c.restore();
+  // magnifier on its heart: frozen, and the line is flat
+  const ix = 290, iy = 1665, ir = 205, hx = FX + HEART[0]*FS, hy = FY + HEART[1]*FS;
+  c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = '#0C2C4C'; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.fill(); c.restore();
+  c.save(); c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.clip();
+  c.fillStyle = lg(c, 0, iy - ir, 0, iy + ir, [[0, '#14456E'], [1, '#08213A']]); c.fillRect(ix - ir, iy - ir, ir*2, ir*2);
+  TOON = 6; try { bigHeart(c, ix + 6, iy - 6, .78, t, {frz: .75}); } finally { TOON = 0; }
+  c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(80,255,150,.35)'; c.lineWidth = 22; c.beginPath(); c.moveTo(ix - ir, iy + 140); c.lineTo(ix + ir, iy + 140); c.stroke(); c.restore();
+  c.strokeStyle = '#000'; c.lineWidth = 16; c.beginPath(); c.moveTo(ix - ir, iy + 140); c.lineTo(ix + ir, iy + 140); c.stroke(); c.strokeStyle = '#5CFF9A'; c.lineWidth = 9; c.stroke();
+  c.restore();
+  c.strokeStyle = '#000'; c.lineWidth = 34; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.stroke(); c.strokeStyle = GOLDC; c.lineWidth = 20; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.stroke();
+  c.save(); c.lineJoin = 'round'; c.shadowColor = '#000'; c.shadowBlur = 0; for (const [dx, dy] of [[-4, -4], [4, -4], [-4, 4], [4, 4], [0, 6], [6, 0], [-6, 0], [0, -6]]){ c.save(); c.translate(dx, dy); c.globalCompositeOperation = 'source-over'; arrow(c, hx - 20, hy + 40, ix + 150, iy - ir + 10, '#000', 22, 62); c.restore(); } c.restore();
+  arrow(c, hx - 20, hy + 40, ix + 150, iy - ir + 10, GOLDC, 22, 62);
+  c.save(); c.filter = 'saturate(1.3) contrast(1.08)'; c.drawImage(c.canvas, 0, 0); c.restore();
+  thumbText(c, 'FROZEN', 540, 205, 340, GOLDC, -.02);
+  thumbText(c, 'SOLID!', 540, 500, 340, GOLDC, .015);
+  grain(c);
 };
 
 Object.assign(ANI.scenes, S);
