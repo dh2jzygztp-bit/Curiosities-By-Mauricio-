@@ -197,12 +197,24 @@ function forest(c, k, t){
 function tealBg(c, t, k, warmX = 900, a = .5, trees = false){
   c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#123A44'], [.55, '#0B2229'], [1, '#050F14']]); c.fillRect(-300, -300, W + 600, H + 600);
   const gl = c.createRadialGradient(warmX - k*60, 250, 20, warmX - k*60, 250, 900); gl.addColorStop(0, `rgba(255,170,80,${a})`); gl.addColorStop(1, 'rgba(255,170,80,0)'); c.fillStyle = gl; c.fillRect(0, 0, W, H);
-  if (trees) forest(c, k, t);
+  if (trees){ forest(c, k, t); litter(c, 1560, H, 21); }
   rays(c, t, warmX + 80 - k*60, -40, 7, 1900, {a0: 1.95, da: .13, alpha: .17});
 }
+// dark foreground framing (leaves + trunk edge, blurry-dark like the crab scene) for depth
+function fgFrame(c, t, k, side = 3){
+  c.save(); c.fillStyle = 'rgba(2,12,15,.94)';
+  const sw = Math.sin(t*1.1)*10;
+  if (side & 1){ c.beginPath(); c.moveTo(-40, -40); c.lineTo(190 + sw*.3, -40); c.bezierCurveTo(130, 200, 210 + sw, 330, 90, 520); c.bezierCurveTo(60, 700, 10, 800, -40, 880); c.closePath(); c.fill();
+    for (let i = 0; i < 5; i++){ c.beginPath(); c.moveTo(60, 120 + i*110); c.quadraticCurveTo(250 + sw + i*30, 150 + i*100, 330 + i*20 + sw*2, 300 + i*120); c.quadraticCurveTo(200 + sw, 250 + i*100, 60, 200 + i*110); c.fill(); } }
+  if (side & 2){ c.beginPath(); c.moveTo(W + 40, -40); c.lineTo(W - 220 + sw*.3, -40); c.bezierCurveTo(W - 120, 200, W - 250 - sw, 300, W - 100, 480); c.bezierCurveTo(W - 40, 600, W - 60, 700, W + 40, 760); c.closePath(); c.fill();
+    for (let i = 0; i < 4; i++){ c.beginPath(); c.moveTo(W - 80, 80 + i*120); c.quadraticCurveTo(W - 300 - sw - i*30, 120 + i*110, W - 380 - i*20 - sw*2, 280 + i*120); c.quadraticCurveTo(W - 220 - sw, 220 + i*110, W - 80, 170 + i*120); c.fill(); } }
+  c.restore(); }
+function litter(c, y0, y1, seed = 21){ const r = rng(seed); for (let i = 0; i < 70; i++){ const x = r()*W, y = y0 + (y1 - y0)*Math.pow(r(), .8), sz = 14 + (y - y0)/(y1 - y0)*34*(.6 + r());
+  c.fillStyle = ['#7A5A2A', '#5E4420', '#8F6A32', '#3F2E16'][i % 4]; c.globalAlpha = .55; c.beginPath(); c.ellipse(x, y, sz*1.6, sz*.6, r()*3, 0, TAU); c.fill(); c.globalAlpha = 1; } }
 // label pill with a leader line (like the labelled diagrams in documentaries)
-function tag(c, txt, x, y, tx, ty, col = '255,205,120'){
-  c.save(); c.strokeStyle = `rgba(${col},.95)`; c.lineWidth = 4; c.setLineDash([2, 12]); c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(tx, ty); c.stroke(); c.setLineDash([]);
+function tag(c, txt, x, y, tx, ty, col = '255,205,120', p = 1){
+  if (p <= 0) return; tx = x + (tx - x)*Math.min(1, p*1.4); ty = y + (ty - y)*Math.min(1, p*1.4);
+  c.save(); c.globalAlpha = Math.min(1, p*2); c.strokeStyle = `rgba(${col},.95)`; c.lineWidth = 4; c.setLineDash([2, 12]); c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(tx, ty); c.stroke(); c.setLineDash([]);
   c.fillStyle = `rgba(${col},1)`; c.beginPath(); c.arc(tx, ty, 11, 0, TAU); c.fill();
   c.font = '900 50px "Arial Black", Arial, sans-serif'; const w = c.measureText(txt).width + 56;
   c.fillStyle = 'rgba(6,20,26,.88)'; c.beginPath(); c.roundRect(x - w/2, y - 38, w, 76, 38); c.fill(); c.strokeStyle = `rgba(${col},1)`; c.lineWidth = 4; c.stroke();
@@ -236,7 +248,7 @@ scenes.horseHead = (c, t, lt, k) => {
   bokeh(c, t, 9, '255,190,110', 4);
   horse(c, {x: -770 - k*70, y: 1180 + Math.sin(t*2)*6, s: 2.1, neck: -.42 + Math.sin(t*1.7)*.03, head: .62 + Math.sin(t*2.4)*.03, blink: blinkAt(t), t, blaze: false});
   c.fillStyle = lg(c, 0, 1500, 0, H, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.65)']]); c.fillRect(0, 1500, W, 420);
-  measure(c, 160, 360, 920, 360, '~ 500 kg');
+  measure(c, 160, 360, 920, 360, '~ 500 kg'); fgFrame(c, t, k, 2);
   dust(c, t, 36, '255,210,140', 11); vig(c, .6); grain(c);
 };
 
@@ -247,20 +259,20 @@ scenes.noVomit = (c, t, lt, k) => {
   c.save(); c.translate(870, 1330); const p = 1 + Math.sin(t*5)*.03; c.scale(p, p);
   c.fillStyle = '#8FD14F'; c.beginPath(); for (let i = 0; i < 16; i++){ const a = i/16*TAU, r = (i % 2 ? 70 : 120) + Math.sin(i*3.1)*12; c.lineTo(Math.cos(a)*r, Math.sin(a)*r); } c.closePath(); c.fill();
   c.fillStyle = '#5E9E2E'; for (let i = 0; i < 7; i++){ c.beginPath(); c.arc(Math.cos(i*2.1)*46, Math.sin(i*1.7)*40, 13 + (i % 3)*5, 0, TAU); c.fill(); } c.restore();
-  noSign(c, 870, 1330, 175*pop2(lt, .5, .3), '#E8342F', 28);
+  noSign(c, 870, 1330, 175*pop2(lt, .5, .3), '#E8342F', 28); fgFrame(c, t, k, 2);
   dust(c, t, 30, '255,210,140', 12); vig(c, .6); grain(c);
 };
 
 // 3. grazing in a golden field (saturated, sunny)
 scenes.grazing = (c, t, lt, k) => {
-  c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#2F7FC4'], [.3, '#8CC4E8'], [.55, '#F6D79A'], [.56, '#6FA83A'], [1, '#2B5A1A']]); c.fillRect(-300, -300, W + 600, H + 600);
+  c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#2C5F7A'], [.3, '#6E9FB0'], [.5, '#D9C48F'], [.51, '#4F7F34'], [1, '#1F4012']]); c.fillRect(-300, -300, W + 600, H + 600);
   const sun = c.createRadialGradient(850 - k*40, 260, 10, 850 - k*40, 260, 520); sun.addColorStop(0, 'rgba(255,250,220,1)'); sun.addColorStop(.2, 'rgba(255,230,150,.7)'); sun.addColorStop(1, 'rgba(255,220,130,0)'); c.fillStyle = sun; c.fillRect(0, 0, W, 900);
   [['#6FA3C8', 1040, 120, .4], ['#4E8A55', 1120, 150, .8]].forEach(([col, y, amp, p], i) => { c.fillStyle = col; c.beginPath(); c.moveTo(-100, H); for (let x = -100; x <= W + 100; x += 40) c.lineTo(x - k*40*p, y + Math.sin(x*.004 + i*2)*amp*.3 + Math.sin(x*.012 + i)*amp*.1); c.lineTo(W + 100, H); c.closePath(); c.fill(); });
   rays(c, t, 850 - k*40, 260, 6, 1500, {a0: 1.5, da: .16, alpha: .1, col: '255,240,190'});
-  grass(c, 1200, 1500, 5, ['#4E9A2C', '#5FB236', '#3E8222'], t, 240);
-  horse(c, {x: 430 + k*40, y: 1420 + Math.sin(t*1.5)*2, s: .9, neck: .55 + Math.sin(t*1.3)*.07, head: 1.2 + Math.sin(t*4.5)*.05 + Math.max(0, Math.sin(t*1.3))*.08, blink: blinkAt(t), t, blaze: true});
-  grass(c, 1540, 1900, 8, ['#6FBE3E', '#4E9A2C', '#8ACF4A'], t, 300);
-  dust(c, t, 22, '255,245,200', 3); vig(c, .35); grain(c);
+  grass(c, 1250, 1560, 5, ['#4E9A2C', '#5FB236', '#3E8222'], t, 240);
+  horse(c, {x: 400 + k*40, y: 1400 + Math.sin(t*1.5)*2, s: .95, neck: .55 + Math.sin(t*1.3)*.07, head: 1.2 + Math.sin(t*4.5)*.05 + Math.max(0, Math.sin(t*1.3))*.08, blink: blinkAt(t), t, blaze: true});
+  grass(c, 1640, 1960, 8, ['#6FBE3E', '#4E9A2C', '#8ACF4A'], t, 300);
+  fgFrame(c, t, k, 1); dust(c, t, 22, '255,245,200', 3); vig(c, .6); grain(c);
 };
 
 // 4. bad food: a rotten apple with mould, fumes and flies
@@ -306,7 +318,7 @@ scenes.cutaway = (c, t, lt, k) => {
   const q0 = [250 + 300*Math.cos(a) - 8*Math.sin(a), -118 + 300*Math.sin(a) + 8*Math.cos(a)]; const q1 = nx(-30, 80);
   c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.lineTo(176, 40); c.stroke(); c.restore();
   c.restore();
-  tag(c, 'STOMACH', 800, 1270, 590 + k*30, 1190, '255,170,170'); tag(c, 'ONE WAY IN', 330, 330, 470 + k*30, 700);
+  tag(c, 'STOMACH', 800, 1270, 590 + k*30, 1190, '255,170,170', (lt - 1.1)/.35); tag(c, 'ONE WAY IN', 330, 330, 470 + k*30, 700, undefined, (lt - .4)/.35);
   dust(c, t, 24, '255,210,140', 14); vig(c, .55); grain(c);
 };
 
@@ -328,9 +340,9 @@ scenes.valve = (c, t, lt, k) => {
   c.beginPath(); c.moveTo(cx + 30, 905); c.quadraticCurveTo(cx + 10, 990, cx - 52, 1010); c.lineTo(cx - 40, 920); c.closePath(); c.fill(); c.stroke();
   const f = (t*.7) % 1, fy = 330 + f*720, fa = f < .85 ? 1 : 1 - (f - .85)/.15;
   c.save(); c.globalAlpha = fa; c.fillStyle = '#7A5B2E'; c.beginPath(); c.ellipse(cx - 40, fy, 46, 40, 0, 0, TAU); c.fill(); c.fillStyle = '#9CCB4A'; c.beginPath(); c.ellipse(cx - 52, fy - 8, 20, 14, .4, 0, TAU); c.fill(); c.restore();
-  arrow(c, 160, 420, 160, 760, `rgba(${GOLD},1)`, 18, 56);
-  arrow(c, 920, 900, 920, 520, '#E8342F', 18, 56); cross(c, 920, 700, 44, '#E8342F', 18);
-  tag(c, 'ONE-WAY VALVE', 330, 1010, cx - 20, 960); tag(c, 'STOMACH', 640, 1560, 700, 1330, '255,170,170');
+  if (lt > .3) arrow(c, 160, 420, 160, 420 + 340*Math.min(1, (lt - .3)/.4), `rgba(${GOLD},1)`, 18, 56);
+  if (lt > 1.2){ const q = pop2(lt, 1.2, .3); c.save(); c.translate(920, 700); c.scale(q, q); c.translate(-920, -700); arrow(c, 920, 900, 920, 520, '#E8342F', 18, 56); cross(c, 920, 700, 44, '#E8342F', 18); c.restore(); }
+  tag(c, 'ONE-WAY VALVE', 330, 1010, cx - 20, 960, undefined, (lt - .9)/.35); tag(c, 'STOMACH', 640, 1560, 700, 1330, '255,170,170', (lt - 1.5)/.35);
   dust(c, t, 22, '255,200,160', 16); vig(c, .55); grain(c);
 };
 
@@ -348,7 +360,7 @@ scenes.colic = (c, t, lt, k) => {
   c.strokeStyle = 'rgba(255,90,70,.7)'; c.lineWidth = 6; for (let i = 0; i < 3; i++){ const r = 90 + ((t*60 + i*45) % 135); c.globalAlpha = 1 - (r - 90)/135; c.beginPath(); c.arc(-70, 50, r, .3, Math.PI*2 - .3); c.stroke(); } c.globalAlpha = 1;
   c.fillStyle = 'rgba(190,220,255,.8)'; for (let i = 0; i < 6; i++){ const u = ((t*.8 + i*.17) % 1); c.beginPath(); c.ellipse(-120 + i*50, -150 + u*120, 6, 11, 0, 0, TAU); c.fill(); }
   c.restore();
-  dust(c, t, 30, '170,200,255', 13); vig(c, .7); grain(c);
+  fgFrame(c, t, k, 2); dust(c, t, 30, '170,200,255', 13); vig(c, .7); grain(c);
 };
 
 // 8. deadly fast: a clock sweeping
