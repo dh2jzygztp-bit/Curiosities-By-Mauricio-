@@ -8,3 +8,10 @@
 - Final: sin CTA ni despedida. Último golpe de historia que repite el gancho ("…flotando juntos en el pantano", "…sigue aquí", "…el corazón más antiguo que se conoce").
 - Miniaturas: fondo verde-azulado uniforme, personaje caricaturizado saturado, 2-4 palabras en amarillo/blanco con contorno negro y signos ¡!, cifras grandes ("800 HIJOS!", "36 METROS!").
 - Interacción (4 videos): ~1-4K likes, 143-571 guardados (muchos), solo 7-49 comentarios: la gente guarda y comparte, no comenta.
+
+## Miniaturas HB (cuadrícula de ~60 Shorts, grabación de pantalla)
+- Siempre el mismo molde: **fondo verde-azulado plano** (con hojas/escena apenas más oscuras), **texto amarillo gigante arriba** (condensado, mayúsculas, contorno negro grueso + sombra, 1-3 palabras, en 1-2 líneas, ocupa ~35 % superior) y **un solo animal estilo cómic abajo** (contorno negro grueso, colores planos saturados, ojos con párpados y cejas = actitud: engreído, aburrido, asustado).
+- El texto es la afirmación más sorprendente, no el tema: "¡SEGUÍA VIVO!", "¡CRÍAS EN SU BOCA!", "¡NO SON CIEGOS!", "¡36 METROS!", "¡NO ES BLANCO!", "¡SE COMIÓ A TODOS!", "¡QUEDABAN 18!". Con cifra cuando hay (36 METROS, 28.000 AÑOS, 51 KAKAPOS, 1975).
+- Detalle extra frecuente: **círculo-lupa con aro amarillo + flecha** que muestra el giro (corazón dentro de la tortuga, polen en la abeja, ADN), mini-etiquetas blancas ("90 AÑOS DESPUÉS", "1975"), calendario/reloj para tiempos.
+- Cero presentador, cero logos; el vistas en la esquina es de YouTube, no del arte.
+- Implementación en el kit: `S.thumb` en `sloth-art.js` (`thumbText`, `outlined`, `leaf`) y `node tools/thumb.js <video.js> out.png [escena]`.

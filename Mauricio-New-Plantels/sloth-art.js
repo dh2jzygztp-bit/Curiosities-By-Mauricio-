@@ -399,27 +399,49 @@ S.dusk = (c, t, lt, k) => {
 };
 
 // ---- Thumbnail (Historias Bestiales format: teal bg, big saturated animal, 2-4 yellow words, outline) ----
-function thumbText(c, txt, x, y, size, col, rot = 0){
-  c.save(); c.translate(x, y); c.rotate(rot); c.font = `900 ${size}px Impact, 'Arial Black', sans-serif`; { const w = c.measureText(txt).width; if (w > 960){ size *= 960/w; c.font = `900 ${size}px Impact, 'Arial Black', sans-serif`; } } c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.lineJoin = 'round'; c.lineWidth = size*.2; c.strokeStyle = '#0B0B0B'; c.strokeText(txt, 6, 10); c.fillStyle = '#0B0B0B'; c.fillText(txt, 6, 10);
-  c.strokeStyle = '#0B0B0B'; c.lineWidth = size*.16; c.strokeText(txt, 0, 0); c.fillStyle = col; c.fillText(txt, 0, 0); c.restore();
+function thumbText(c, txt, x, y, size, col, rot = 0, maxW = 940){
+  c.save(); c.translate(x, y); c.rotate(rot); c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const sx = .74; let w = c.measureText(txt).width*sx; if (w > maxW) size *= maxW/w; c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.scale(sx, 1);
+  c.lineJoin = 'round'; c.miterLimit = 2;
+  c.strokeStyle = '#000'; c.lineWidth = size*.2; c.strokeText(txt, 0, size*.05); c.fillStyle = '#000'; c.fillText(txt, 0, size*.07);
+  c.strokeText(txt, 0, 0); c.fillStyle = col; c.fillText(txt, 0, 0);
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.save(); c.beginPath(); c.rect(-W, -size*.6, W*2, size*.34); c.clip(); c.fillText(txt, 0, 0); c.restore(); c.restore();
 }
+// sticker outline: draw sprite offscreen, stamp a thick black silhouette around it, then the sprite
+function outlined(c, draw, r = 9, shadow = true){
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const q = o.getContext('2d'); draw(q);
+  const sil = document.createElement('canvas'); sil.width = W; sil.height = H; const z = sil.getContext('2d'); z.drawImage(o, 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#000'; z.fillRect(0, 0, W, H);
+  c.save(); if (shadow){ c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.shadowOffsetX = 16; c.shadowOffsetY = 18; }
+  for (let i = 0; i < 24; i++){ const a = i/24*TAU; c.drawImage(sil, Math.cos(a)*r, Math.sin(a)*r); } c.restore();
+  c.drawImage(o, 0, 0);
+}
+function leaf(c, x, y, len, wid, rot, col){ c.save(); c.translate(x, y); c.rotate(rot); c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(len*.5, -wid, len, 0); c.quadraticCurveTo(len*.5, wid, 0, 0); c.fill(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(len*.95, 0); c.stroke(); c.restore(); }
 S.thumb = (c, t, lt, k, s, X, mp) => {
-  tealBg(c, 2, 1, 540, .12, true);
-  rays(c, 2, 540, -40, 5, 1900, {a0: 1.75, da: .12, alpha: .2});
-  c.fillStyle = lg(c, 0, 1350, 0, H, [[0, 'rgba(40,28,14,0)'], [.35, '#3A2A16'], [1, '#150D06']]); c.fillRect(0, 1350, W, 570);
-  // eyes everywhere in the dark: the jungle is watching
-  [[110, 1000, 1.25, '215,240,60', 1], [960, 960, 1.1, '255,150,40', 3], [80, 1330, 1.35, '215,240,60', 5], [975, 1300, 1.2, '255,70,60', 7],
-   [250, 800, .7, '255,150,40', 9], [830, 780, .75, '215,240,60', 11], [40, 1560, 1.0, '255,70,60', 13], [1010, 1580, 1.0, '215,240,60', 15]]
-    .forEach(([x, y, z, col, ph]) => eyesGlow(c, x, y, z, 1.3 + ph*.4, col, ph));
-  sloth(c, {x: 540, y: 1180, s: 1.5, pose: 'crawl', t: 1.6, scared: 1.6, blink: 0, worry: 1, rate: 1});
-  poopPile(c, 560, 1700, 1.2, 2, 1, 0);
-  moth(c, 380, 1560, .55, 1.3, 0, -.4); moth(c, 760, 1520, .5, 1.7, 2, .3); moth(c, 620, 1450, .4, 2.1, 4, 0);
-  fog(c, 1500, .12, '150,200,190'); vig(c, .55);
-  c.save(); c.filter = 'saturate(1.5) contrast(1.1) brightness(1.04)'; c.drawImage(c.canvas, 0, 0); c.restore();
-  thumbText(c, 'DEADLY', 540, 210, 330, '#F5C542', -.03);
-  thumbText(c, 'POOP TRIP!', 540, 470, 280, '#FFFFFF', .025);
-  mauIn(c, 170, 1700, 1.15, {talk: 0, blink: 0, expr: 'wow', pose: 'idle'});
+  // Historias-Bestiales format: flat teal bg, comic sticker animal with thick black outline, huge yellow claim on top, circle inset with arrow
+  c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#14796E'], [.55, '#0E6159'], [1, '#093F3C']]); c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(540, 1150, 60, 540, 1150, 820); g.addColorStop(0, 'rgba(120,230,190,.38)'); g.addColorStop(1, 'rgba(120,230,190,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const r = rng(12);
+  for (let i = 0; i < 16; i++) leaf(c, r() < .5 ? -40 : W + 40, 560 + r()*1200, 360 + r()*220, 62 + r()*40, (r() < .5 ? 0 : Math.PI) + (r() - .5)*1.3, i % 2 ? '#0B5650' : '#0A4B47');
+  c.fillStyle = 'rgba(0,0,0,.10)'; for (let y = 0; y < H; y += 26) for (let x = (y/26 % 2)*13; x < W; x += 26){ c.beginPath(); c.arc(x, y, 3.2, 0, TAU); c.fill(); }
+  c.fillStyle = lg(c, 0, 1560, 0, H, [[0, 'rgba(60,40,18,0)'], [.5, '#4A341A'], [1, '#2A1C0C']]); c.fillRect(0, 1560, W, 360);
+  // jaguar lurking behind the sloth (comic outline, glowing eyes)
+  outlined(c, q => { jaguar(q, {x: 850, y: 1060, s: .78, t: 1.0}); }, 9);
+  c.save(); c.globalAlpha = .22; eyesGlow(c, 850, 1032, 1.3, 1.0, '215,240,60', 0); c.restore();
+  // the sloth
+  outlined(c, q => sloth(q, {x: 400, y: 1330, s: 1.7, pose: 'idle', t: 1.6, scared: 1.6, blink: 0, worry: 1}), 11);
+  // circle inset: the twist (moths + poop), yellow ring + arrow, like HB's magnifier insets
+  const ix = 820, iy = 1560, ir = 215;
+  c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = '#0B3A3A'; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.fill(); c.restore();
+  c.save(); c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.clip();
+  c.fillStyle = lg(c, 0, iy - ir, 0, iy + ir, [[0, '#176F66'], [1, '#0A3F3D']]); c.fillRect(ix - ir, iy - ir, ir*2, ir*2);
+  poopPile(c, ix, iy + 120, 1.05, 2, 1, 0);
+  moth(c, ix - 90, iy - 40, .95, 1.3, 0, -.4); moth(c, ix + 80, iy - 70, .8, 1.7, 2, .3); moth(c, ix + 10, iy - 140, .62, 2.1, 4, 0);
+  c.restore();
+  c.strokeStyle = '#000'; c.lineWidth = 34; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.stroke(); c.strokeStyle = '#FFC72C'; c.lineWidth = 20; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.stroke();
+  arrow(c, 600, 1240, 700, 1420, '#FFC72C', 22, 62);
+  c.save(); c.filter = 'saturate(1.25) contrast(1.06)'; c.drawImage(c.canvas, 0, 0); c.restore();
+  thumbText(c, 'DEADLY', 540, 215, 380, '#FFC72C', -.02);
+  thumbText(c, 'POOP TRIP!', 540, 520, 320, '#FFC72C', .015);
   grain(c, 1);
 };
 Object.assign(ANI.scenes, S);
