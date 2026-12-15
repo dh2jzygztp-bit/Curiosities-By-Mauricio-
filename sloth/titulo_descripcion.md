@@ -1,8 +1,8 @@
 # Título (elige uno)
 
-1. **Biologists Followed Sloths in Costa Rica… and Found Their Deadliest Moment** (recomendado: fórmula HB, dato concreto + giro)
+1. **Biologists Followed Sloths in Costa Rica… and Found Their Deadliest Moment** (recomendado)
 2. Sloths Risk Their Lives Once a Week… Just to Poop
-3. Why Sloths Leave the Safety of Trees to Poop (Scientists Aren't Sure)
+3. Why Sloths Leave the Safety of Trees to Poop (Scientists Aren't Sure)  ← el más cauto con los datos
 
 # Descripción
 
@@ -11,12 +11,12 @@ On the ground it can barely move, and jaguars, harpy eagles and anacondas are wa
 
 So why risk it? Scientists aren't sure, but one theory says it's all about moths, algae… and a free salad. 🌿
 
-Follow along for more strange animal stories every day! 🐾
+New strange animal stories every day. Follow so you don't miss the next one! 🐾
 
 #shorts #sloth #animals #costarica #animalfacts #wildlife #curiosities #nature
 
 # Miniatura
-`sloth/thumbnail.png` (1080×1920): fondo verde-azulado, perezoso grande, texto amarillo/blanco con contorno negro "DEADLY POOP TRIP!", perezoso aterrado en primer plano y jaguar acechando. (Formato HB: 2–4 palabras + "!").
+`sloth/thumbnail.png`: perezoso confiado + jaguar detrás + círculo con la popó y las polillas. Texto: DEADLY POOP TRIP!
 
 # Antes de publicar
 Verifica los datos (Costa Rica, bajada semanal, la mayoría de las muertes en ese viaje, teoría polillas–algas).
