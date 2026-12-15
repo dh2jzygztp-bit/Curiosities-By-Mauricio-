@@ -292,6 +292,7 @@ TPL.frame = {dur:3.2, draw(c, lt, s, X){
 //   zoom     total zoom amount (0.18)              tint     'rgba(0,20,40,.25)' colour grade
 //   word     big slam word, wordAt, wordY, wordColor    stat   big yellow number/label under the caption area
 //   mau      true = small Mauricio reaction badge in a corner (expr: narr)
+//   dust     false = no drifting specks (they rise; scenes with falling snow draw their own)   vig  vignette strength (.75)
 TPL.still = {dur:3, draw(c, lt, s, X){
   const d = X.d, k = ease(lt/d), m = s.motion || 'in', Z = s.zoom ?? .18;
   const z = m === 'out' ? 1 + Z*(1 - k) : 1 + Z*(['left', 'right', 'up', 'down'].includes(m) ? .5 : k);
@@ -309,10 +310,10 @@ TPL.still = {dur:3, draw(c, lt, s, X){
   c.restore();
   if (s.tint){ c.fillStyle = s.tint; c.fillRect(0, 0, W, H); }
   // drifting dust / marine snow so even a still picture feels alive
-  c.save(); c.fillStyle = 'rgba(255,255,255,.35)';
+  if (s.dust !== false){ c.save(); c.fillStyle = 'rgba(255,255,255,.35)';
   const r = rng(7 + (s.seed || 0)); for (let i = 0; i < 26; i++){ const x = r()*W, y0 = r()*H, sp = 18 + r()*40, sz = 2 + r()*4; c.globalAlpha = .25 + .5*r(); c.beginPath(); c.arc((x + Math.sin(X.t*.8 + i)*30 + W)%W, (y0 - X.t*sp + H*10)%H, sz, 0, TAU); c.fill(); }
-  c.restore();
-  vignette(c, .75);
+  c.restore(); }
+  vignette(c, s.vig ?? .75);
   const fade = s.noFade ? 1 : Math.min(1, lt/.18); if (fade < 1){ c.fillStyle = `rgba(0,0,0,${.35*(1 - fade)})`; c.fillRect(0, 0, W, H); }
   if (s.word) bigWord(c, s.word, W/2, s.wordY ?? 330, pop(lt, s.wordAt ?? .1, .2), {t:X.t, color:s.wordColor || '#FFE14D', wobble:.02});
   if (s.stat){ const k2 = pop(lt, s.statAt ?? .4, .25); c.save(); c.translate(W/2, s.statY ?? 640); c.scale(k2, k2); text(c, s.stat, 0, 0, fitSize(c, s.stat, s.statSize ?? 190, 960), {color:'#FFE14D', stroke:OL, strokeW:18, weight:900}); c.restore(); }
