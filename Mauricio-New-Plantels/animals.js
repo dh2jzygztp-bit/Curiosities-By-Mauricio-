@@ -234,7 +234,7 @@ const scenes = {};
 scenes.horseHead = (c, t, lt, k) => {
   tealBg(c, t, k, 900, .55, true);
   bokeh(c, t, 9, '255,190,110', 4);
-  horse(c, {x: -770 - k*70, y: 1180, s: 2.1, neck: -.42, head: .62, blink: blinkAt(t), t, blaze: false});
+  horse(c, {x: -770 - k*70, y: 1180 + Math.sin(t*2)*6, s: 2.1, neck: -.42 + Math.sin(t*1.7)*.03, head: .62 + Math.sin(t*2.4)*.03, blink: blinkAt(t), t, blaze: false});
   c.fillStyle = lg(c, 0, 1500, 0, H, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.65)']]); c.fillRect(0, 1500, W, 420);
   measure(c, 160, 360, 920, 360, '~ 500 kg');
   dust(c, t, 36, '255,210,140', 11); vig(c, .6); grain(c);
@@ -243,7 +243,7 @@ scenes.horseHead = (c, t, lt, k) => {
 // 2. a horse can't throw up: big head, a green splash at the mouth, red prohibition over it
 scenes.noVomit = (c, t, lt, k) => {
   tealBg(c, t, k, 900, .45, true);
-  horse(c, {x: -800 - k*50, y: 1020, s: 2.1, neck: -.5, head: .8, blink: blinkAt(t), t});
+  horse(c, {x: -800 - k*50, y: 1020, s: 2.1, neck: -.5 + Math.sin(lt*14)*.05*Math.min(1, lt*3), head: .8 + Math.sin(lt*14 + 1)*.06*Math.min(1, lt*3), blink: blinkAt(t), t});
   c.save(); c.translate(870, 1330); const p = 1 + Math.sin(t*5)*.03; c.scale(p, p);
   c.fillStyle = '#8FD14F'; c.beginPath(); for (let i = 0; i < 16; i++){ const a = i/16*TAU, r = (i % 2 ? 70 : 120) + Math.sin(i*3.1)*12; c.lineTo(Math.cos(a)*r, Math.sin(a)*r); } c.closePath(); c.fill();
   c.fillStyle = '#5E9E2E'; for (let i = 0; i < 7; i++){ c.beginPath(); c.arc(Math.cos(i*2.1)*46, Math.sin(i*1.7)*40, 13 + (i % 3)*5, 0, TAU); c.fill(); } c.restore();
@@ -258,7 +258,7 @@ scenes.grazing = (c, t, lt, k) => {
   [['#6FA3C8', 1040, 120, .4], ['#4E8A55', 1120, 150, .8]].forEach(([col, y, amp, p], i) => { c.fillStyle = col; c.beginPath(); c.moveTo(-100, H); for (let x = -100; x <= W + 100; x += 40) c.lineTo(x - k*40*p, y + Math.sin(x*.004 + i*2)*amp*.3 + Math.sin(x*.012 + i)*amp*.1); c.lineTo(W + 100, H); c.closePath(); c.fill(); });
   rays(c, t, 850 - k*40, 260, 6, 1500, {a0: 1.5, da: .16, alpha: .1, col: '255,240,190'});
   grass(c, 1200, 1500, 5, ['#4E9A2C', '#5FB236', '#3E8222'], t, 240);
-  horse(c, {x: 430 + k*40, y: 1420, s: .9, neck: .55, head: 1.2, blink: blinkAt(t), t, blaze: true});
+  horse(c, {x: 430 + k*40, y: 1420 + Math.sin(t*1.5)*2, s: .9, neck: .55 + Math.sin(t*1.3)*.07, head: 1.2 + Math.sin(t*4.5)*.05 + Math.max(0, Math.sin(t*1.3))*.08, blink: blinkAt(t), t, blaze: true});
   grass(c, 1540, 1900, 8, ['#6FBE3E', '#4E9A2C', '#8ACF4A'], t, 300);
   dust(c, t, 22, '255,245,200', 3); vig(c, .35); grain(c);
 };
@@ -342,8 +342,8 @@ scenes.colic = (c, t, lt, k) => {
   rays(c, t, 790 + k*20, 400, 6, 1800, {a0: 2.3, da: .09, w: 100, alpha: .16, col: '150,190,255'});
   c.fillStyle = lg(c, 0, 1520, 0, H, [[0, '#0D1220'], [1, '#05070E']]); c.fillRect(0, 1520, W, 400);
   hay(c, -50, W + 50, 1800, 120, 14, ['#6E7A8C', '#56627A', '#414C63']);
-  c.save(); c.translate(440 - k*40, 1450); c.scale(.98, .98);
-  horse(c, {coat: 'night', neck: .5, head: 1.25, blink: .7, t: t*.6});
+  c.save(); c.translate(520 - k*40, 1450 + Math.sin(t*2.6)*6); c.rotate(Math.sin(t*2.6)*.012); c.scale(.92, .92);
+  horse(c, {coat: 'night', neck: .5 + Math.sin(t*2.2)*.1, head: 1.25 + Math.sin(t*3.3)*.12, blink: .7, t: t*.9});
   const pulse = .5 + .5*Math.sin(t*5); const g = c.createRadialGradient(-70, 50, 10, -70, 50, 190); g.addColorStop(0, `rgba(255,60,50,${.55 + pulse*.3})`); g.addColorStop(1, 'rgba(255,60,50,0)'); c.fillStyle = g; c.fillRect(-300, -140, 480, 380);
   c.strokeStyle = 'rgba(255,90,70,.7)'; c.lineWidth = 6; for (let i = 0; i < 3; i++){ const r = 90 + ((t*60 + i*45) % 135); c.globalAlpha = 1 - (r - 90)/135; c.beginPath(); c.arc(-70, 50, r, .3, Math.PI*2 - .3); c.stroke(); } c.globalAlpha = 1;
   c.fillStyle = 'rgba(190,220,255,.8)'; for (let i = 0; i < 6; i++){ const u = ((t*.8 + i*.17) % 1); c.beginPath(); c.ellipse(-120 + i*50, -150 + u*120, 6, 11, 0, 0, TAU); c.fill(); }
@@ -407,7 +407,7 @@ scenes.dawn = (c, t, lt, k) => {
   [['#6B3A4A', 1080, 140, .6], ['#4A2A38', 1160, 200, .8], ['#2E1A24', 1260, 260, 1]].forEach(([col, y, amp, p], i) => { c.fillStyle = col; c.beginPath(); c.moveTo(-100, H); for (let x = -100; x <= W + 100; x += 40) c.lineTo(x - k*40*p, y + Math.sin(x*.004 + i*2)*amp*.35 + Math.sin(x*.011 + i)*amp*.12); c.lineTo(W + 100, H); c.closePath(); c.fill(); });
   c.fillStyle = 'rgba(40,16,30,.55)'; [[80, 1000, 120, 300], [960, 960, 90, 260]].forEach(([x, y, w, h]) => { c.beginPath(); c.ellipse(x - k*30, y, w, h, 0, 0, TAU); c.fill(); });
   fog(c, 1560 + Math.sin(t*.5)*14, .35);
-  horse(c, {x: 450 + k*30, y: 1560, s: .9, neck: -.85, head: .45, coat: 'dawn', t, blink: blinkAt(t)});
+  horse(c, {x: 450 + k*30, y: 1560, s: .9, neck: -.85 + Math.sin(t*1.1)*.04, head: .45 + Math.sin(t*1.8)*.04, coat: 'dawn', t, blink: blinkAt(t)});
   fog(c, 1800, .45); dust(c, t, 30, '255,230,180', 17); vig(c, .5); grain(c);
 };
 
