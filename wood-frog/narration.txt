@@ -1,11 +1,13 @@
 [surprised] This frog freezes solid every winter… and comes back to life.
-[curious] It's the wood frog. In Alaska, it doesn't dig deep. It just hides under leaves and snow.
-[serious] When the cold hits, ice spreads through its body. About two thirds of its water turns to ice. Then its heart stops.
+[curious] It's the Alaskan wood frog. It doesn't dig deep. It just hides under leaves and snow.
+[serious] When the cold hits, ice spreads through its body. About two thirds of its water turns to ice. Its blood freezes. Then its heart stops.
 [curious] So why doesn't it die?
-[calm] Its liver floods its body with sugar. The sugar stays inside its cells and keeps them from drying out and collapsing.
-[amazed] Alaskan wood frogs have survived being frozen below minus sixteen degrees Celsius.
-[curious] In October, they freeze and thaw ten to fifteen times… then stay frozen for the rest of winter.
-[serious] For months: no heartbeat.
+[calm] Its liver floods its body with sugar. The sugar keeps its cells from drying out and collapsing.
+[curious] In October, it freezes and thaws ten to fifteen times. Scientists think each round builds up more sugar.
+[amazed] Wild frogs had about ten times more sugar in their hearts than frogs frozen in a lab.
+[surprised] Frogs from Ohio handle about minus six Celsius. Alaskan ones, below minus sixteen.
+[serious] Then it stays frozen all winter. Months with no heartbeat.
 [amazed] In spring, it thaws from the inside out. First the heart beats. Then the brain wakes up. Then the legs move.
 [serious] And scientists still don't know exactly what restarts its heart.
+[curious] Researchers study it hoping to store human organs longer.
 [curious] If you could freeze yourself all winter, would you?
