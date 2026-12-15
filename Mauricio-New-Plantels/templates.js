@@ -287,6 +287,7 @@ TPL.frame = {dur:3.2, draw(c, lt, s, X){
 // 16. STILL — full-frame cinematic picture (AI image / photo) with slow camera move. The cheap "documentary" look:
 //     one picture per shot, no character animation. Put the picture in `img`. With no picture it draws a deep-water
 //     placeholder so the video still renders.
+//   art      name of a drawn scene from animals.js ('horseHead' | 'horseEat' | 'horseSick' | 'horseDawn')
 //   img      picture (cover-fit, any aspect)       motion   'in' | 'out' | 'left' | 'right' | 'up' | 'down'
 //   zoom     total zoom amount (0.18)              tint     'rgba(0,20,40,.25)' colour grade
 //   word     big slam word, wordAt, wordY, wordColor    stat   big yellow number/label under the caption area
@@ -298,7 +299,8 @@ TPL.still = {dur:3, draw(c, lt, s, X){
   const sh = shakeXY(X.t, 24*kick(lt, s.hits, .4));
   c.save(); c.translate(W/2 + dx + sh[0], H/2 + dy + sh[1]); c.scale(z, z); c.translate(-W/2, -H/2);
   const im = s.img && IMG(s.img);
-  if (im && im.complete && im.naturalWidth){
+  if (s.art && window.ANI && ANI.scenes[s.art]){ ANI.scenes[s.art](c, X.t, lt, k, s); }
+  else if (im && im.complete && im.naturalWidth){
     const kk = Math.max(W/im.naturalWidth, H/im.naturalHeight)*1.04, w = im.naturalWidth*kk, h = im.naturalHeight*kk; c.drawImage(im, (W - w)/2, (H - h)/2, w, h);
   } else {
     bg(c, X.t, s.bg || {type:'deep'});
