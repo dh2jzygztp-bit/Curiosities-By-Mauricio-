@@ -1,4 +1,6 @@
-# Tortuga de Fernandina: guion y plan
+# Tortuga de Fernandina: guion y plan (en espera)
+
+En espera: se eligió primero `../wood-frog/`. El guion queda listo para más adelante.
 
 El primer video hecho con la regla del primer segundo (ver `../Mauricio-New-Plantels/ESTILO_ILUSTRADO.md`, "Resultados reales").
 
