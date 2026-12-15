@@ -6,22 +6,26 @@ Miniatura: `thumbnail.png` (1080×1920). Se genera con `S.gThumb` en `../Maurici
 cd Mauricio-New-Plantels && node tools/thumb.js ../greenland-shark/video.js ../greenland-shark/thumbnail.png gThumb
 ```
 
-## Título (90 caracteres)
+## Título (62 caracteres)
 
-Scientists looked inside a Greenland shark's eye… and it was born before the United States
+This Greenland shark was born before the United States existed
 
-La miniatura ya dice "400 YEARS OLD!", así que el título no lo repite: da el contexto (los ojos) y un segundo golpe (antes de EE. UU.). Es la fórmula de HB: "[Hicieron X + contexto]… y [resultado sorprendente]".
-
-Es cierto incluso con la cifra más baja: 2016 − 272 años = 1744, antes de 1776.
+- La sorpresa va en las primeras palabras, así que no se corta en el teléfono.
+- Abre con "Greenland shark", la palabra que la gente busca.
+- Repite la primera frase del video ("This shark was swimming before the United States existed"): lo que promete el título llega en el segundo 1.
+- No repite el "400 YEARS OLD!" de la miniatura; se suman.
+- Es cierto incluso con la cifra más baja: 2016 − 272 años = 1744, antes de 1776.
 
 ### Alternativas
 
-- They tested 28 Greenland sharks… and the biggest was born before the United States
-- Scientists looked into a Greenland shark's eye… and it was about 400 years old
+- The shark that was older than the United States
+- Scientists dated a shark by its eyes… and it was born before 1776
 
 ## Descripción (pegar tal cual, sin hashtags, como HB)
 
-Only the smallest sharks still had carbon from the 1960s nuclear bomb tests in their eyes, and that's what set the clock. Source: Nielsen et al., Science (2016).
+The smallest sharks still had carbon from 1960s nuclear bomb tests locked in their eyes, and that's what let scientists date the biggest one. If you could live 400 years, what would you do first?
+
+Source: Nielsen et al., Science (2016)
 
 ## Lo que NO hay que decir
 
