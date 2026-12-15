@@ -156,13 +156,21 @@ function gShark(c, o = {}){
   else { c.lineWidth = 4.5; c.beginPath(); c.moveTo(468, 52); c.quadraticCurveTo(434, 64 + jaw*30, 380, 84); c.stroke();
     if (!X){ c.strokeStyle = 'rgba(255,240,220,.12)'; c.lineWidth = 3; c.beginPath(); c.moveTo(462, 60); c.quadraticCurveTo(430, 72, 386, 92); c.stroke(); } }
   if (!X){ c.fillStyle = 'rgba(18,14,10,.8)'; c.beginPath(); c.ellipse(478, 6, 8, 4, .3, 0, TAU); c.fill(); }
-  // eye: small, pale, cloudy ("almost blind")
-  const ex = 372, ey = -30, cl = o.eyeX ?? .7;
+  // eye: small, pale, cloudy ("almost blind"); the thumbnail can enlarge it and add a heavy lid (bored old-timer)
+  const ex = 372, ey = -30, cl = o.eyeX ?? .7, eb = toon ? (o.eyeBig || 1) : 1;
+  c.save(); c.translate(ex, ey); c.scale(eb, eb); c.translate(-ex, -ey);
   c.fillStyle = X ? 'rgba(160,235,255,.6)' : '#1C1A17'; c.beginPath(); c.ellipse(ex, ey, 24, 18, 0, 0, TAU); c.fill();
   const eg = c.createRadialGradient(ex - 3, ey - 3, 1, ex, ey, 15); eg.addColorStop(0, `rgba(235,245,245,${.35 + cl*.6})`); eg.addColorStop(1, `rgba(120,150,155,${.3 + cl*.5})`);
   c.fillStyle = eg; c.beginPath(); c.ellipse(ex, ey, 15, 12, 0, 0, TAU); c.fill();
   c.fillStyle = `rgba(10,10,10,${.75 - cl*.5})`; c.beginPath(); c.ellipse(ex + 2, ey, 5, 8, 0, 0, TAU); c.fill();
   if (!X && !toon){ c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(ex + 6, ey - 5, 3, 0, TAU); c.fill(); }
+  if (toon && o.lid && !X){ const ly = ey - 19 + 34*o.lid;
+    c.save(); c.beginPath(); c.ellipse(ex, ey, 25, 19, 0, 0, TAU); c.clip(); c.fillStyle = '#5F5B52'; c.fillRect(ex - 30, ey - 26, 60, ly - (ey - 26)); c.restore();
+    c.strokeStyle = '#120E0A'; c.lineCap = 'round'; c.lineWidth = 4.5; c.beginPath(); c.moveTo(ex - 25, ly + 1); c.quadraticCurveTo(ex, ly + 5, ex + 25, ly + 1); c.stroke();
+    c.lineWidth = 3.5; c.beginPath(); c.ellipse(ex, ey, 25, 19, 0, 0, TAU); c.stroke();
+    c.lineWidth = 4; c.beginPath(); c.moveTo(ex - 30, ey - 29); c.quadraticCurveTo(ex - 2, ey - 44, ex + 30, ey - 33); c.stroke();
+    c.lineWidth = 3; c.beginPath(); c.moveTo(ex + 34, ey - 6); c.lineTo(ex + 44, ey - 8); c.moveTo(ex + 33, ey + 4); c.lineTo(ex + 43, ey + 6); c.stroke(); }
+  c.restore();
   // the copepod that hangs from the eye of many Greenland sharks (part of why they see so little)
   if (o.parasite && !X){ const sway = Math.sin(t*2.2)*7; c.save(); c.lineCap = 'round'; c.strokeStyle = 'rgba(214,200,150,.7)'; c.lineWidth = 3.5;
     c.beginPath(); c.moveTo(ex + 6, ey + 12); c.quadraticCurveTo(ex + 3 + sway*.4, ey + 34, ex - 2 + sway, ey + 52); c.stroke();
@@ -552,19 +560,64 @@ S.gAsk = (c, t, lt, k, s, X, mp) => {
   END(c, t, k);
 };
 
-// thumbnail: HB format, comic look (flat teal, big outlined shark, yellow claim)
-S.gThumb = (c, t, lt, k) => { TOON = true; try {
-  c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#14796E'], [.55, '#0E6159'], [1, '#093F3C']]); c.fillRect(0, 0, W, H);
-  const g = c.createRadialGradient(540, 1150, 60, 540, 1150, 820); g.addColorStop(0, 'rgba(140,230,220,.35)'); g.addColorStop(1, 'rgba(140,230,220,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  c.fillStyle = 'rgba(0,0,0,.10)'; for (let y = 0; y < H; y += 26) for (let x = (y/26 % 2)*13; x < W; x += 26){ c.beginPath(); c.arc(x, y, 3.2, 0, TAU); c.fill(); }
-  const o = document.createElement('canvas'); o.width = W; o.height = H; const q = o.getContext('2d');
-  gShark(q, {x: 560, y: 1180, s: 1.0, t: 1, eyeX: .5, smirk: true, rot: -.08});
+// thumbnail, HB format (from their channel grid): a full comic scene in teal tones, one comic animal with a
+// half-lidded "seen it all" look, huge yellow claim edge to edge on top, a magnifier inset with an arrow showing the twist
+function thumbText(c, txt, x, y, size, col, rot = 0, maxW = 1010){
+  c.save(); c.translate(x, y); c.rotate(rot); c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const sx = .74; const w = c.measureText(txt).width*sx; if (w > maxW) size *= maxW/w; c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.scale(sx, 1);
+  c.lineJoin = 'round'; c.miterLimit = 2;
+  c.strokeStyle = '#000'; c.lineWidth = size*.2; c.strokeText(txt, 0, size*.05); c.fillStyle = '#000'; c.fillText(txt, 0, size*.07);
+  c.strokeText(txt, 0, 0); c.fillStyle = col; c.fillText(txt, 0, 0);
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.save(); c.beginPath(); c.rect(-W, -size*.6, W*2, size*.34); c.clip(); c.fillText(txt, 0, 0); c.restore(); c.restore();
+}
+function sticker(c, draw, r = 10, shadow = true){ // draw off-screen, stamp a thick black silhouette around it, then the drawing
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const q = o.getContext('2d'); draw(q);
   const sil = document.createElement('canvas'); sil.width = W; sil.height = H; const z = sil.getContext('2d'); z.drawImage(o, 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#000'; z.fillRect(0, 0, W, H);
-  c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.shadowOffsetY = 18; for (let i = 0; i < 24; i++){ const a = i/24*TAU; c.drawImage(sil, Math.cos(a)*11, Math.sin(a)*11); } c.restore(); c.drawImage(o, 0, 0);
-  circleInset(c, 820, 1620, 200, () => { c.fillStyle = '#0B3A3A'; c.fillRect(600, 1400, 440, 440); usFlag(c, 690, 1520, .95, 1); });
-  arrow(c, 640, 1420, 720, 1500, GOLDC, 22, 62);
-  bigText(c, '400 YEARS', 540, 230, 300, GOLDC);
-  bigText(c, 'OLD!', 540, 500, 300, GOLDC);
+  c.save(); if (shadow){ c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.shadowOffsetX = 16; c.shadowOffsetY = 18; }
+  for (let i = 0; i < 24; i++){ const a = i/24*TAU; c.drawImage(sil, Math.cos(a)*r, Math.sin(a)*r); } c.restore();
+  c.drawImage(o, 0, 0);
+}
+function hatch(c, x0, y0, x1, y1, gap = 16, col = 'rgba(0,0,0,.18)', w = 3){ c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let x = x0 - (y1 - y0); x < x1; x += gap){ c.moveTo(x, y1); c.lineTo(x + (y1 - y0), y0); } c.stroke(); c.restore(); }
+S.gThumb = (c, t, lt, k) => { TOON = true; try {
+  // water, comic light shafts
+  c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#1E9389'], [.45, '#13736C'], [1, '#0A4746']]); c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(210,255,240,.09)'; [[180, 120], [470, 90], [760, 140], [980, 80]].forEach(([x, w]) => { c.beginPath(); c.moveTo(x - w/2, 300); c.lineTo(x + w/2, 300); c.lineTo(x + w*2.6 - 260, H); c.lineTo(x - w*.6 - 260, H); c.closePath(); c.fill(); });
+  // a far shark, out of focus behind (depth)
+  layer(c, g => gShark(g, {x: 230, y: 760, s: .34, t: 2, eyeX: .5, rot: .05}), {blur: 3, alpha: .5});
+  c.fillStyle = 'rgba(16,96,92,.45)'; c.fillRect(0, 560, W, 400);
+  // ice ceiling with chunky icicles (behind the claim)
+  const r = rng(5), ice = []; for (let x = W + 20; x > -60;){ const w = 90 + r()*70; ice.push([x, w, 70 + r()*170, 330 + (r() - .5)*40, (r() - .5)*30]); x -= w; }
+  const iceP = () => { c.beginPath(); c.moveTo(-20, -20); c.lineTo(W + 20, -20); c.lineTo(W + 20, 340);
+    ice.forEach(([x, w, d, y0, e]) => { c.lineTo(x, y0); c.quadraticCurveTo(x - w*.25, y0 + d*.55, x - w*.48, y0 + d); c.quadraticCurveTo(x - w*.7, y0 + d*.45, x - w, y0 + e); });
+    c.lineTo(-20, 340); c.closePath(); };
+  iceP(); c.fillStyle = lg(c, 0, 0, 0, 560, [[0, '#F2FDFF'], [.6, '#BDE9F2'], [1, '#86CBDC']]); c.fill();
+  c.save(); iceP(); c.clip(); c.fillStyle = 'rgba(70,150,175,.3)'; ice.forEach(([x, w, d, y0]) => { c.beginPath(); c.moveTo(x - w*.62, y0 - 10); c.lineTo(x - w*.5, y0 - 10); c.lineTo(x - w*.49, y0 + d*.9); c.closePath(); c.fill(); }); c.restore();
+  iceP(); c.save(); c.lineJoin = 'round'; c.strokeStyle = '#000'; c.lineWidth = 7; c.stroke(); c.restore();
+  // marine snow and a trail of bubbles from the gills
+  { const q = rng(8); c.fillStyle = 'rgba(225,255,248,.5)'; for (let i = 0; i < 60; i++){ c.beginPath(); c.arc(q()*W, 600 + q()*1100, 2 + q()*3.5, 0, TAU); c.fill(); } }
+  // seabed: dark sand and a few boulders with ink hatching
+  c.fillStyle = lg(c, 0, 1700, 0, H, [[0, '#0C4F4B'], [1, '#062E2D']]); c.beginPath(); c.moveTo(-20, 1760); c.quadraticCurveTo(300, 1700, 560, 1750); c.quadraticCurveTo(820, 1800, W + 20, 1730); c.lineTo(W + 20, H + 20); c.lineTo(-20, H + 20); c.closePath(); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 7; c.stroke();
+  [[90, 1800, 150, 95], [400, 1835, 110, 60], [1010, 1770, 170, 110]].forEach(([x, y, rx, ry]) => { const b = () => { c.beginPath(); c.moveTo(x - rx, y + ry*.6); c.quadraticCurveTo(x - rx*1.05, y - ry*.5, x - rx*.4, y - ry*.9); c.quadraticCurveTo(x + rx*.3, y - ry*1.15, x + rx*.85, y - ry*.45); c.quadraticCurveTo(x + rx*1.15, y + ry*.2, x + rx*.9, y + ry*.7); c.closePath(); };
+    b(); c.fillStyle = lg(c, x - rx, y - ry, x + rx, y + ry, [[0, '#2C7A72'], [1, '#124C48']]); c.fill(); c.save(); b(); c.clip(); hatch(c, x, y - ry, x + rx*1.2, y + ry, 14, 'rgba(0,0,0,.3)'); c.restore(); b(); c.strokeStyle = '#000'; c.lineWidth = 7; c.stroke(); });
+  // bubbles
+  [[930, 980, 16], [960, 900, 11], [940, 830, 8], [760, 860, 14], [790, 780, 10], [770, 710, 7], [150, 1350, 13], [120, 1270, 9], [140, 1200, 6]].forEach(([x, y, rr]) => { c.fillStyle = 'rgba(220,255,250,.35)'; c.beginPath(); c.arc(x, y, rr, 0, TAU); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 4; c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - rr*.35, y - rr*.35, rr*.25, 0, TAU); c.fill(); });
+  // the shark: big comic sticker, heavy-lidded old eye, smirk, the parasite hanging from the eye
+  sticker(c, q => { gShark(q, {x: 450, y: 1060, s: 1.14, t: 1, eyeX: .5, smirk: true, rot: -.08, eyeBig: 1.9, lid: .55}); }, 11);
+  // magnifier inset: its eye holds a clock (the age was read from the eye)
+  const ix = 790, iy = 1610, ir = 205;
+  c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = '#0B3A3A'; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.fill(); c.restore();
+  c.save(); c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.clip();
+  c.fillStyle = '#5F5B52'; c.fillRect(ix - ir, iy - ir, ir*2, ir*2);
+  c.fillStyle = '#1C1A17'; c.beginPath(); c.ellipse(ix, iy, 170, 140, 0, 0, TAU); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 8; c.stroke();
+  const eg = c.createRadialGradient(ix - 30, iy - 30, 10, ix, iy, 130); eg.addColorStop(0, '#E6EEEC'); eg.addColorStop(1, '#8FA3A4'); c.fillStyle = eg; c.beginPath(); c.ellipse(ix, iy, 128, 108, 0, 0, TAU); c.fill(); c.stroke();
+  c.save(); c.globalCompositeOperation = 'lighter'; const gl = c.createRadialGradient(ix, iy, 0, ix, iy, 120); gl.addColorStop(0, 'rgba(255,210,110,.85)'); gl.addColorStop(1, 'rgba(255,170,60,0)'); c.fillStyle = gl; c.fillRect(ix - 130, iy - 130, 260, 260); c.restore();
+  clockFace(c, ix, iy, 68, 10, .35); c.strokeStyle = '#000'; c.lineWidth = 6; c.beginPath(); c.arc(ix, iy, 68, 0, TAU); c.stroke();
+  c.restore();
+  c.strokeStyle = '#000'; c.lineWidth = 34; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.stroke(); c.strokeStyle = GOLDC; c.lineWidth = 20; c.beginPath(); c.arc(ix, iy, ir, 0, TAU); c.stroke();
+  arrow(c, 935, 1160, 880, 1385, GOLDC, 22, 62);
+  c.save(); c.filter = 'saturate(1.2) contrast(1.06)'; c.drawImage(c.canvas, 0, 0); c.restore();
+  thumbText(c, '400 YEARS', 540, 200, 330, GOLDC, -.02);
+  thumbText(c, 'OLD!', 540, 470, 330, GOLDC, .015);
   grain(c);
 } finally { TOON = false; } };
 

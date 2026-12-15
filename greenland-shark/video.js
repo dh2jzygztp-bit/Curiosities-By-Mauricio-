@@ -5,7 +5,7 @@
 // Scenes live in ../Mauricio-New-Plantels/greenland-art.js. Source: Nielsen et al., Science 2016 (pubmed 27516602).
 VIDEO({
   voice:'voice_clean.mp3', env:'voice_env.js',   // voice_clean = voice.mp3 with a gate, so the pauses are silent
-  title: "Scientists looked into a shark's eye… and found it was 400 years old",
+  title: "Scientists looked inside a Greenland shark's eye… and it was born before the United States",
   total: 45.83, fadeIn: false, fadeOut: false,   // no black at either end: the last frame loops into the first
   captionStyle: {one:true, y:1260, size:100, hot:'#FFC72C'},   // ~66 % of the height, like HB
   captions: [

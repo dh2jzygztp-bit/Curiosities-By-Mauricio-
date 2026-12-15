@@ -10,12 +10,14 @@
 - Texto dentro del dibujo: solo cifras ("+1 hora", "1 año", un contador de años, "80"). Las palabras las lleva el subtítulo, que va a ~66 % de la altura (y≈1260 en 1080×1920).
 - Audio: sin música; hay silencio real entre frases.
 - Final: sin CTA ni despedida. Último golpe de historia que repite el gancho ("…flotando juntos en el pantano", "…sigue aquí", "…el corazón más antiguo que se conoce"), y la última imagen es la misma que la primera, así el Short se repite sin que se note.
-- Miniaturas: fondo verde-azulado uniforme, personaje caricaturizado saturado, 2-4 palabras en amarillo/blanco con contorno negro y signos ¡!, cifras grandes ("800 HIJOS!", "36 METROS!").
+- Miniaturas: escena cómic completa en tonos verde-azulado, personaje caricaturizado saturado, 2-4 palabras en amarillo/blanco con contorno negro y signos ¡!, cifras grandes ("800 HIJOS!", "36 METROS!").
 - Interacción (4 videos): ~1-4K likes, 143-571 guardados (muchos), solo 7-49 comentarios: la gente guarda y comparte, no comenta.
 
 ## Miniaturas HB (cuadrícula de ~60 Shorts, grabación de pantalla)
-- Siempre el mismo molde: **fondo verde-azulado plano** (con hojas/escena apenas más oscuras), **texto amarillo gigante arriba** (condensado, mayúsculas, contorno negro grueso + sombra, 1-3 palabras, en 1-2 líneas, ocupa ~35 % superior) y **un solo animal estilo cómic abajo** (contorno negro grueso, colores planos saturados, ojos con párpados y cejas = actitud: engreído, aburrido, asustado).
+- Siempre el mismo molde: **escena cómic completa en tonos verde-azulado** (selva, volcán, cueva, mar, con su suelo, rocas y luz; no es un fondo plano), **texto amarillo gigante arriba** (condensado, mayúsculas, contorno negro grueso + sombra, 1-3 palabras, en 1-2 líneas, ocupa ~35 % superior) y **un solo animal estilo cómic abajo** (contorno negro grueso, colores planos saturados, ojos con párpados y cejas = actitud: engreído, aburrido, asustado; lo más común son **párpados a media asta**, cara de "ya lo he visto todo", y sombreado a rayas de tinta).
 - El texto es la afirmación más sorprendente, no el tema: "¡SEGUÍA VIVO!", "¡CRÍAS EN SU BOCA!", "¡NO SON CIEGOS!", "¡36 METROS!", "¡NO ES BLANCO!", "¡SE COMIÓ A TODOS!", "¡QUEDABAN 18!". Con cifra cuando hay (36 METROS, 28.000 AÑOS, 51 KAKAPOS, 1975).
 - Detalle extra frecuente: **círculo-lupa con aro amarillo + flecha** que muestra el giro (corazón dentro de la tortuga, polen en la abeja, ADN), mini-etiquetas blancas ("90 AÑOS DESPUÉS", "1975"), calendario/reloj para tiempos.
 - Cero presentador, cero logos; el vistas en la esquina es de YouTube, no del arte.
 - Implementación en el kit: `S.thumb` en `sloth-art.js` (`thumbText`, `outlined`, `leaf`) y `node tools/thumb.js <video.js> out.png [escena]`.
+- Ejemplo más cercano a HB: `S.gThumb` en `greenland-art.js` (escena submarina completa, animal-pegatina con `lid` para el párpado, lupa con flecha, `thumbText` de borde a borde).
+- Título y descripción: ver `../greenland-shark/upload.md` (fórmula HB: "[Hicieron X + contexto]… y [resultado]"; la descripción añade un dato nuevo + la fuente, sin hashtags).
