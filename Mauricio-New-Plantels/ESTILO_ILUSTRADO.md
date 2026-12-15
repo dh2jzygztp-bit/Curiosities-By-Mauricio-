@@ -25,3 +25,14 @@ Sin vidIQ: todo se dibuja en código (0 créditos). Solo se paga la voz si se us
 
 ## Límites conocidos
 Animales algo rígidos (patas quietas, cuello en bloque); falta interacción entre dos personajes; sujeto más pequeño que en su estilo. Mejorar `animals.js`, no el estilo.
+
+## Resultados reales (YouTube Studio)
+| Video | Se quedaron (no deslizaron) | % visto | Luz media del fotograma 0 |
+|---|---|---|---|
+| Goldfish (40K vistas) | 75,4 % | 51 % | 133 |
+| Greenland shark (1.100 vistas) | 60 % | 57 % (26 s de 45,8) | 67 |
+| Sloth | 47,3 % | 32 % | 0 (negro) |
+
+- Mediana del canal: 37 % visto. El cuerpo del formato ilustrado funciona (Greenland es el 2.º mejor de 28).
+- El fallo está en el primer segundo: los fotogramas 0-1 oscuros, con poco contraste y sin acción pierden gente al deslizar.
+- Regla: el fotograma 0 tiene que ser luminoso (luz media ≥ 110), con contraste, con algo pasando, y mostrar ya la imagen de la afirmación (en Greenland, el barco de 1776 con el tiburón debajo llegaba en el segundo 1,55; debió ser el fotograma 0).
