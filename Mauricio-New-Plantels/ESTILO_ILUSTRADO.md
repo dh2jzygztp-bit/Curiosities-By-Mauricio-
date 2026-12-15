@@ -21,7 +21,7 @@ Sin vidIQ: todo se dibuja en código (0 créditos). Solo se paga la voz si se us
 ## Cómo hacer uno nuevo
 1. Carpeta `nombre/` junto al kit; copia `video.js` de `horse-v5/` y cambia guion, tiempos y escenas.
 2. Añade escenas nuevas en `animals.js` (`scenes.miEscena = (c,t,lt,k) => {...}`) reusando `tealBg`, `horse`/otros animales, `tag`, `fgFrame`.
-3. Revisa con `node tools/art.js <outdir> 1.5 escena1 escena2…` antes de renderizar; luego `node tools/build.js ../nombre/video.js`.
+3. Revisa con `node tools/art.js <outdir> 1.5 escena1 escena2…` y comprueba el gancho con `node tools/hook.js ../nombre/video.js` (tiene que decir "Gancho OK"); luego `node tools/build.js ../nombre/video.js`.
 
 ## Límites conocidos
 Animales algo rígidos (patas quietas, cuello en bloque); falta interacción entre dos personajes; sujeto más pequeño que en su estilo. Mejorar `animals.js`, no el estilo.
@@ -36,3 +36,4 @@ Animales algo rígidos (patas quietas, cuello en bloque); falta interacción ent
 - Mediana del canal: 37 % visto. El cuerpo del formato ilustrado funciona (Greenland es el 2.º mejor de 28).
 - El fallo está en el primer segundo: los fotogramas 0-1 oscuros, con poco contraste y sin acción pierden gente al deslizar.
 - Regla: el fotograma 0 tiene que ser luminoso (luz media ≥ 110), con contraste, con algo pasando, y mostrar ya la imagen de la afirmación (en Greenland, el barco de 1776 con el tiburón debajo llegaba en el segundo 1,55; debió ser el fotograma 0).
+- Se comprueba con `node tools/hook.js ../nombre/video.js`: mide la luz y el contraste del fotograma 0 y el movimiento entre 0 y 0,5 s, y guarda una tira de los primeros 2 s en `../nombre/hook.png`.
