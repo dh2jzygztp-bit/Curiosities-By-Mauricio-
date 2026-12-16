@@ -69,7 +69,7 @@ Está en `narration.txt`, listo para pegar. Son 163 palabras. Al ritmo de la tor
 | 6,4–9 | But how does a whole deer fit inside? | **Pregunta** que se contesta enseguida |
 | 9–13,4 | Its jaw doesn't unhinge. Its chin splits in two, held together by stretchy skin. | **Mito roto** y zoom a la mandíbula |
 | 13,4–16,3 | So its mouth opens wider than its own head. | El dato visual |
-| 16,3–19,5 | Biologists caught a fifteen-footer swallowing a full-grown deer. Seventy-seven pounds. | Escala: ahora un ciervo adulto |
+| 16,3–19,5 | They caught a fifteen-footer swallowing a full-grown deer. Seventy-seven pounds. | Escala: ahora un ciervo adulto |
 | 19,5–23,3 | In three days, its heart grows forty percent bigger to digest it. | Zoom al corazón |
 | 23,3–25,9 | But none of these pythons should be here. | **Segundo acto** |
 | 25,9–30,6 | In the eighties, a few pet pythons escaped, or were set free, into the wild. | El origen (como el goldfish) |
