@@ -2,16 +2,21 @@
 
 Video: `out/fernandina-tortoise_with_music.mp4` (50,9 s). Sin música: `out/fernandina-tortoise.mp4`.
 
-Miniatura: `thumbnail.png` (1080×1920). Se genera con `S.tThumb` en `../Mauricio-New-Plantels/tortoise-art.js`:
+Miniatura: `thumbnail.png` (1080×1920). La generó vidIQ (`vidiq_generate_thumbnail`, vertical, 22 créditos) y está ampliada desde 720×1280. Es la que elegiste.
 
-```bash
-cd Mauricio-New-Plantels && node tools/thumb.js ../fernandina-tortoise/video.js ../fernandina-tortoise/thumbnail.png tThumb
-```
+- "NOT EXTINCT" en amarillo de borde a borde arriba. Debajo, la tortuga de frente mirando a cámara, con cara seria, sobre un parche verde entre lava negra.
+- Detrás, el volcán en erupción con ríos de lava. Abajo a la derecha, una colada de lava que le ilumina un lado. Así se ve lo que está en juego.
+- Es más realista que el molde cómic de la rana; mismo texto y misma idea.
 
-- Molde HB, como la rana: escena cómic completa con contorno negro, "NOT EXTINCT" en amarillo de borde a borde arriba y un solo animal cómic con párpados a media asta ("ya lo he visto todo").
-- v2: plano cerrado de ella con la cabeza girada a cámara, mirando al espectador con cara de "ya lo he visto todo". El volcán está en erupción detrás y la lava le llega a los pies, abajo a la derecha, con su luz naranja en la cara. Así se ve lo que está en juego.
-- Sin lupa ni ADN: la tortuga ocupa toda la mitad de abajo.
-- `thumbnail_v1.png` es la primera versión (de perfil, sin lava cerca), por si quieres compararlas.
+Otras versiones, por si quieres compararlas:
+
+- `thumbnail_v2.png`: la cómic con la cabeza girada a cámara y la lava a sus pies. Se genera con `S.tThumb` en `../Mauricio-New-Plantels/tortoise-art.js`:
+
+  ```bash
+  cd Mauricio-New-Plantels && node tools/thumb.js ../fernandina-tortoise/video.js ../fernandina-tortoise/thumbnail_v2.png tThumb
+  ```
+
+- `thumbnail_v1.png`: la primera versión cómic, de perfil y sin lava cerca.
 
 ## Título (60 caracteres)
 
