@@ -1,11 +1,13 @@
 [surprised] This tortoise was supposed to be extinct for over a century.
 [serious] Her whole species was known from just one tortoise. A dead male, in a museum.
 [surprised] Then, in twenty nineteen, rangers found her. Hiding on a live volcano.
-[curious] But how do you prove she's the same species, when the only other one died in nineteen oh six?
-[calm] Scientists read that old male's DNA and compared it with hers.
+[curious] But was she really the same species? The only other one died in nineteen oh six.
+[calm] Scientists compared her DNA with that old male's.
+[serious] If they didn't match, she was just a lost tortoise from another island.
 [amazed] They matched. Same species. Different from every other tortoise in the Galápagos.
-[serious] So now we know of exactly two. One has been dead for over a century. The other is her.
+[serious] So now we know of exactly two. One is in a museum. The other is her.
 [serious] And she's a female. Without a male, her species ends with her.
+[dramatic] And the lava keeps coming.
 [surprised] But rangers found tracks. And droppings. From at least two or three more, somewhere on that volcano.
 [curious] Nobody knows yet if one of them is a male.
 [curious] If you could search that volcano, would you go looking for him?

@@ -34,18 +34,27 @@ La v1 de este guion tenía el mismo problema: su segunda frase era "In 1906, exp
 
 ## Guion para ElevenLabs v4
 
-Está en `narration.txt`, listo para pegar. Son 150 palabras. Con la voz acelerada a ~3,9 palabras/s como la rana, deberían ser unos 44–46 s; sin acelerar, unos 50 s.
+Está en `narration.txt`, listo para pegar. Son 159 palabras, para un Short de **46–55 s**:
 
-| Segundo aprox. | Frase | Qué hace |
+| Ritmo de la voz | Duración estimada |
+|---|---|
+| Como la rana (pausas de ~0,3 s, acelerada a ~3,9 palabras/s) | ~49,5 s |
+| Como el goldfish de 40K | ~53 s |
+| Como Greenland, sin acelerar | ~58 s: se pasa. Acelera la voz como en la rana |
+
+Las estimaciones salen de las palabras por segundo reales de esos tres videos, contando pausas y bucle. Después de grabar, mide la toma: si pasa de 55 s, acelérala con `atempo` como la rana.
+
+| Segundo aprox. (ritmo rana) | Frase | Qué hace |
 |---|---|---|
 | 0–3 | This tortoise was supposed to be extinct for over a century. | Gancho (se queda como estaba) |
-| 3–7 | Her whole species was known from just one tortoise. A dead male, in a museum. | **Giro**: si solo había uno y está muerto, ¿quién es ella? |
-| 7–10 | Then, in 2019, rangers found her. Hiding on a live volcano. | El hallazgo |
-| 10–15 | But how do you prove she's the same species, when the only other one died in 1906? | **Pregunta** que se contesta en el 20 |
-| 15–20 | Scientists read that old male's DNA… They matched… | La respuesta |
-| 21–28 | So now we know of exactly two… And she's a female. Without a male, her species ends with her. | **Segundo acto**: la apuesta sube |
-| 28–35 | But rangers found tracks. And droppings… Nobody knows yet if one of them is a male. | Esperanza y misterio abierto |
-| 35–38 | If you could search that volcano, would you go looking for him? | Pregunta final y bucle |
+| 3–8 | Her whole species was known from just one tortoise. A dead male, in a museum. | **Giro**: si solo había uno y está muerto, ¿quién es ella? |
+| 8–12 | Then, in 2019, rangers found her. Hiding on a live volcano. | El hallazgo |
+| 12–17 | But was she really the same species? The only other one died in 1906. | **Pregunta** que se contesta en el 23 |
+| 17–23 | Scientists compared her DNA with that old male's. If they didn't match, she was just a lost tortoise from another island. | Suspense: qué se pierde si no coincide |
+| 23–27 | They matched. Same species. Different from every other tortoise in the Galápagos. | La respuesta |
+| 27–37 | So now we know of exactly two. One is in a museum. The other is her. And she's a female. Without a male, her species ends with her. And the lava keeps coming. | **Segundo acto**: la apuesta sube |
+| 37–46 | But rangers found tracks. And droppings… Nobody knows yet if one of them is a male. | Esperanza y misterio abierto |
+| 46–49,5 | If you could search that volcano, would you go looking for him? | Pregunta final y bucle |
 
 Fuera de la voz (van a la descripción): "she's likely over fifty, but tiny, maybe because she barely had food" y "lava kept covering the island".
 
@@ -71,14 +80,16 @@ El fotograma 0 ya muestra la afirmación: una tortuga viva saliendo de un mundo 
 | 2 | Her whole species was known from just one tortoise. | Corte seco: la tortuga viva desaparece y queda su silueta vacía; zoom hacia atrás | 1 |
 | 3 | A dead male, in a museum. | Vitrina de museo con el macho disecado y una etiqueta antigua; polvo cayendo | 1906 |
 | 4 | Then, in 2019, rangers found her. Hiding on a live volcano. | Guardaparques con prismáticos; parche verde rodeado de lava negra; aparece la hembra | 2019 |
-| 5 | But how do you prove she's the same species… | Mauricio con "?"; a un lado la vitrina, al otro la hembra | — |
-| 6 | Scientists read that old male's DNA and compared it with hers. | Laboratorio: dos hebras de ADN, una de la vitrina y otra de la hembra, deslizándose una hacia la otra | — |
-| 7 | They matched. Same species… | Las dos hebras encajan; mapa de Galápagos con las otras tortugas apagadas | — |
-| 8 | So now we know of exactly two. One has been dead… The other is her. | Dos siluetas: la del museo, gris; la de ella, a color | 2 |
-| 9 | And she's a female. Without a male, her species ends with her. | Ella sola en el parche verde; la lava avanza alrededor; un reloj de arena | — |
-| 10 | But rangers found tracks. And droppings… | Huellas en ceniza volcánica que se pierden hacia el volcán | 2–3 |
-| 11 | Nobody knows yet if one of them is a male. | Siluetas con "?" escondidas entre la lava | ? |
-| 12 | If you could search that volcano, would you go looking for him? | Mauricio con prismáticos; el último fotograma es igual al primero (bucle) | — |
+| 5 | But was she really the same species? The only other one died in 1906. | Mauricio con "?"; a un lado la vitrina, al otro la hembra | 1906 |
+| 6 | Scientists compared her DNA with that old male's. | Laboratorio: dos hebras de ADN, una de la vitrina y otra de la hembra, deslizándose una hacia la otra | — |
+| 7 | If they didn't match, she was just a lost tortoise from another island. | Las hebras se frenan antes de tocarse; mapa de Galápagos con una flecha punteada desde otra isla | — |
+| 8 | They matched. Same species… | Las dos hebras encajan; las otras tortugas del mapa se apagan | — |
+| 9 | So now we know of exactly two. One is in a museum. The other is her. | Dos siluetas: la del museo, gris; la de ella, a color | 2 |
+| 10 | And she's a female. Without a male, her species ends with her. | Ella sola en el parche verde; un reloj de arena | — |
+| 11 | And the lava keeps coming. | Una colada de lava naranja avanza hacia su parche verde | — |
+| 12 | But rangers found tracks. And droppings… | Huellas en ceniza volcánica que se pierden hacia el volcán | 2–3 |
+| 13 | Nobody knows yet if one of them is a male. | Siluetas con "?" escondidas entre la lava | ? |
+| 14 | If you could search that volcano, would you go looking for him? | Mauricio con prismáticos; el último fotograma es igual al primero (bucle) | — |
 
 Entre los segundos 3 y 9 hay 2 escenas (2 y 3) más el principio de la 4.
 
@@ -96,7 +107,9 @@ Source: Jensen et al., Communications Biology (2022)
 ## Datos verificados y matices
 
 - **El macho de 1906:** la especie (*Chelonoidis phantasticus*) solo se conocía por un macho que recogió Rollo Beck en una expedición de la California Academy of Sciences en 1906. No se encontró ningún otro.
-- **"A dead male, in a museum" y "died in 1906":** se apoya en que Beck lo recogió como ejemplar para el museo de la Academia. **Comprobar en las fuentes antes de grabar** que el ejemplar sigue en la colección de la California Academy of Sciences. Si no se puede confirmar, decir "One male, found in 1906" y quitar "died in 1906" de la pregunta.
+- **"A dead male, in a museum", "died in 1906" y "One is in a museum":** se apoyan en que Beck lo recogió como ejemplar para el museo de la Academia. **Comprobar en las fuentes antes de grabar** que el ejemplar sigue en la colección de la California Academy of Sciences. Si no se puede confirmar, decir "One male, found in 1906", "The only other one was found in 1906" y "One was found in 1906".
+- **"If they didn't match, she was just a lost tortoise from another island":** es una condición. Si su ADN no coincidía con el del macho, sería de otra especie, y todas las demás especies de Galápagos viven en otras islas. No digas que alguien la llevó a Fernandina.
+- **"And the lava keeps coming":** Fernandina es un volcán activo, y la v1 ya decía que la lava fue cubriendo la isla. **Comprobar** que sigue con erupciones recientes antes de grabar; si no, decir "And that volcano is still alive".
 - **Fernanda:** la encontraron en 2019, en un parche aislado de vegetación separado por varias coladas de lava. Ahora vive en el Centro de Tortugas del Parque Nacional Galápagos.
 - **El ADN:** un estudio de 2022 en *Communications Biology* comparó su genoma con el del macho de 1906. Son parientes entre sí y distintos de todas las demás tortugas de Galápagos, así que la especie no está extinta.
 - **"Exactly two":** son los dos únicos ejemplares conocidos (Yale: el hallazgo "duplica" los miembros conocidos de la especie).
