@@ -36,7 +36,7 @@ En cada tramo donde la gente se iría pasa algo nuevo: una pregunta, un número 
 | 3–9 | **Giro:** "right now, tens of thousands of them are on the loose" (no es una, son miles, y sueltas). **Pregunta:** "how does a whole deer fit inside?" | Vista aérea del pantano lleno de siluetas |
 | 9–15 | **Mito roto:** "Its jaw doesn't unhinge" (casi todos creen que sí) | Cráneo en rayos X, la barbilla se separa |
 | 15–22 | **Escala:** de un cervatillo a un ciervo adulto de 77 lb. **Número:** el corazón +40 % | La boca se abre; corazón latiendo |
-| 22–29 | **Segundo acto:** "none of these pythons should be here", y fue culpa de mascotas (el patrón del goldfish) | Globo terráqueo: de Asia a Florida |
+| 22–29 | **Segundo acto:** "none of these pythons should be here", y fue culpa de mascotas (el patrón del goldfish) | Globo terráqueo: de Asia al pantano, sin nombres |
 | 29–35 | **Daño con número:** mapaches −99 %, y "And rabbits?" deja la pregunta en el aire | Fila de mapaches que desaparece |
 | 35–42 | **Bucle abierto:** "So humans got creative" (¿cómo?). Les pagan **por pie**. Pitones **espías** | Cinta métrica con monedas; antena en el macho |
 | 42–49 | **Remate:** **conejos robot** como cebo, justo después de que los conejos desaparecieran | Conejo robot en rayos X: motor y calefactor |
