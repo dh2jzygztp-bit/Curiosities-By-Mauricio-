@@ -31,8 +31,9 @@ const MP = (mp, t) => mp || {t, expr:'talk', pose:'idle', talk:0, blink:0};
 const poly = (c, pts) => { pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); };
 
 // soft fill: texture + a faint dark edge, no comic outline
+let TOON = 0; // ink width for the comic thumbnail; 0 in the video
 const F = c => { c.fill(); c.save(); c.fillStyle = texPat(c); c.globalAlpha *= .2; c.fill(); c.restore();
-  c.save(); c.lineJoin = 'round'; c.strokeStyle = 'rgba(30,20,12,.22)'; c.lineWidth = 2; c.stroke(); c.restore(); };
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = TOON ? '#000' : 'rgba(30,20,12,.22)'; c.lineWidth = TOON || 2; c.stroke(); c.restore(); };
 function capsule(c, a, b, r0, r1, sub){ // tapered segment with round ends
   const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ang = Math.atan2(dy, dx), d = Math.asin(clamp((r0 - r1)/L, -1, 1));
   if (!sub) c.beginPath(); else c.moveTo(a[0] + Math.cos(ang + Math.PI/2 + d)*r0, a[1] + Math.sin(ang + Math.PI/2 + d)*r0);
@@ -179,7 +180,7 @@ function tShell(c, G, col){
   const kl = c.createRadialGradient(G.ex(.35), G.top(.35) - 30, 10, G.ex(.2), G.top(.2) + 40, 380); kl.addColorStop(0, 'rgba(255,230,180,.42)'); kl.addColorStop(1, 'rgba(255,230,180,0)'); c.fillStyle = kl; c.fillRect(-320, -420, 600, 400);
   c.fillStyle = lg(c, 0, -160, 0, -70, [[0, 'rgba(10,8,6,0)'], [1, 'rgba(10,8,6,.35)']]); c.fillRect(-320, -420, 600, 400);
   c.restore();
-  c.beginPath(); poly(c, G.shell); c.strokeStyle = 'rgba(18,12,8,.55)'; c.lineWidth = 3; c.stroke();
+  c.beginPath(); poly(c, G.shell); c.strokeStyle = TOON ? '#000' : 'rgba(18,12,8,.55)'; c.lineWidth = TOON || 3; c.stroke();
 }
 function tNeck(c, G, col){
   c.beginPath(); poly(c, G.neck); c.fillStyle = lg(c, 0, G.head.hy - 40, 0, G.B[1] + 50, [[0, col('sk0')], [.5, col('sk1')], [1, col('sk2')]]); F(c);
@@ -193,7 +194,9 @@ function tEye(c, x, y, r, col, lid){
   c.fillStyle = 'rgba(30,22,15,.55)'; c.beginPath(); c.ellipse(x, y + 1, r*1.55, r*1.3, 0, 0, TAU); c.fill();
   const g = c.createRadialGradient(x - r*.3, y - r*.3, 1, x, y, r); g.addColorStop(0, '#5A3A1E'); g.addColorStop(.6, col('eye')); g.addColorStop(1, '#0E0805'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
   c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.ellipse(x - r*.35, y - r*.4, r*.3, r*.22, -.5, 0, TAU); c.fill();
-  if (lid > 0){ c.save(); c.beginPath(); c.arc(x, y, r*1.06, 0, TAU); c.clip(); c.fillStyle = col('sk1'); c.fillRect(x - r*1.2, y - r*1.2, r*2.4, r*2.4*clamp(lid)); c.restore(); }
+  if (lid > 0){ c.save(); c.beginPath(); c.arc(x, y, r*1.06, 0, TAU); c.clip(); c.fillStyle = col('sk1'); c.fillRect(x - r*1.2, y - r*1.2, r*2.4, r*2.4*clamp(lid)); c.restore();
+    if (TOON){ const ly = y - r*1.06 + r*2.12*clamp(lid); c.strokeStyle = '#000'; c.lineWidth = TOON*.5; c.beginPath(); c.moveTo(x - r*1.02, ly); c.quadraticCurveTo(x, ly + r*.22, x + r*1.02, ly); c.stroke(); } }
+  if (TOON){ c.strokeStyle = '#000'; c.lineWidth = TOON*.5; c.beginPath(); c.arc(x, y, r*1.06, 0, TAU); c.stroke(); }
   c.strokeStyle = 'rgba(25,18,12,.6)'; c.lineWidth = 2; c.beginPath(); c.arc(x, y - r*.15, r*1.25, Math.PI*1.1, Math.PI*1.9); c.stroke();
 }
 function tHead(c, G, col, o){
@@ -208,7 +211,7 @@ function tHead(c, G, col, o){
   c.fillStyle = 'rgba(60,48,34,.5)'; c.beginPath(); c.moveTo(60, -6); c.quadraticCurveTo(72, 2, 62, 14); c.quadraticCurveTo(54, 10, 56, 0); c.closePath(); c.fill();
   c.strokeStyle = 'rgba(25,18,12,.7)'; c.lineWidth = 3; c.beginPath(); c.moveTo(64, 8); c.quadraticCurveTo(40, 18, 6, 14); c.quadraticCurveTo(-10, 12, -18, 18); c.stroke();
   c.fillStyle = 'rgba(20,14,10,.8)'; c.beginPath(); c.ellipse(60, -14, 3.5, 2.5, .3, 0, TAU); c.fill();
-  tEye(c, 22, -14, 11, col, o.lid || 0);
+  tEye(c, 22, -14, 11*(o.eyeBig || 1), col, o.lid || 0);
   c.restore();
 }
 function tort(c, o = {}){
@@ -953,6 +956,67 @@ S.tSearch = (c, t, lt, k, s, X, mp) => {
   c.restore();
   speed(c, lx, ly, .8*pz, 19);
   END(c, t);
+};
+
+// ===================================================================== THUMBNAIL (HB comic mould, like wood-frog's wThumb)
+// node tools/thumb.js ../fernandina-tortoise/video.js ../fernandina-tortoise/thumbnail.png tThumb
+const GOLDC = '#FFC72C', PT = {sh0:'#6E5A40', sh1:'#B8975E', sh2:'#2E2418', seam:'#120D08', ring:'#3A2C1C', sk0:'#D2BC94', sk1:'#9C8762', sk2:'#5E503C', claw:'#2C251E', eye:'#4A260C'};
+function thumbText(c, txt, x, y, size, col, rot = 0, maxW = 1010){
+  c.save(); c.translate(x, y); c.rotate(rot); c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const sx = .74; const w = c.measureText(txt).width*sx; if (w > maxW) size *= maxW/w; c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.scale(sx, 1);
+  c.lineJoin = 'round'; c.miterLimit = 2;
+  c.strokeStyle = '#000'; c.lineWidth = size*.2; c.strokeText(txt, 0, size*.05); c.fillStyle = '#000'; c.fillText(txt, 0, size*.07);
+  c.strokeText(txt, 0, 0); c.fillStyle = col; c.fillText(txt, 0, 0);
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.save(); c.beginPath(); c.rect(-W, -size*.6, W*2, size*.34); c.clip(); c.fillText(txt, 0, 0); c.restore(); c.restore();
+}
+function sticker(c, draw, r = 10, shadow = true){ // draw off-screen, stamp a thick black silhouette around it, then the drawing
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const q = o.getContext('2d'); draw(q);
+  const sil = document.createElement('canvas'); sil.width = W; sil.height = H; const z = sil.getContext('2d'); z.drawImage(o, 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#000'; z.fillRect(0, 0, W, H);
+  c.save(); if (shadow){ c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.shadowOffsetX = 16; c.shadowOffsetY = 18; }
+  for (let i = 0; i < 24; i++){ const a = i/24*TAU; c.drawImage(sil, Math.cos(a)*r, Math.sin(a)*r); } c.restore();
+  c.drawImage(o, 0, 0);
+}
+function hatch(c, x0, y0, x1, y1, gap = 16, col = 'rgba(0,0,0,.18)', w = 3){ c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let x = x0 - (y1 - y0); x < x1; x += gap){ c.moveTo(x, y1); c.lineTo(x + (y1 - y0), y0); } c.stroke(); c.restore(); }
+function inkRiver(c, pts, w){ c.lineCap = 'round'; c.lineJoin = 'round';
+  c.save(); c.shadowColor = 'rgba(255,120,20,.9)'; c.shadowBlur = 40; c.strokeStyle = '#000'; c.lineWidth = w + 14; smooth(c, pts); c.stroke(); c.restore();
+  c.strokeStyle = '#E8460E'; c.lineWidth = w; smooth(c, pts); c.stroke(); c.strokeStyle = '#FF9A1E'; c.lineWidth = w*.6; smooth(c, pts); c.stroke(); c.strokeStyle = '#FFE680'; c.lineWidth = w*.22; smooth(c, pts); c.stroke(); }
+S.tThumb = (c) => { const t = 2.2;
+  // clear Galápagos sky, comic light shafts
+  c.fillStyle = lg(c, 0, 0, 0, 1150, [[0, '#0C66BE'], [.55, '#2A98E2'], [1, '#A2DCF4']]); c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(255,255,240,.1)'; [[150, 120], [480, 90], [800, 150]].forEach(([x, w]) => { c.beginPath(); c.moveTo(x + 300, 0); c.lineTo(x + 300 + w, 0); c.lineTo(x - 200 + w*2, 1250); c.lineTo(x - 260, 1250); c.closePath(); c.fill(); });
+  // the volcano's smoke, inked puffs
+  sticker(c, q => { for (const [x, y, R] of [[690, 700, 80], [760, 610, 105], [700, 560, 90], [840, 500, 120], [760, 430, 110], [930, 400, 130], [860, 330, 115], [1010, 300, 140]]){
+    const g = q.createRadialGradient(x - R*.35, y - R*.4, 4, x, y, R); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.7, '#DDD8D4'); g.addColorStop(1, '#B4ACA6'); q.fillStyle = g; q.beginPath(); q.arc(x, y, R, 0, TAU); q.fill(); } }, 6, false);
+  // Fernandina's La Cumbre: inked, hatched, with glowing rivers
+  const VX = 610, VB = 1080, VW = 1500, VH = 400;
+  volPath(c, VX, VB, VW, VH); c.fillStyle = lg(c, 0, VB - VH, 0, VB, [[0, '#4E423E'], [1, '#7C6C62']]); c.fill();
+  c.save(); volPath(c, VX, VB, VW, VH); c.clip(); hatch(c, 0, VB - VH, W, VB, 18, 'rgba(0,0,0,.2)');
+  c.fillStyle = lg(c, VX - VW/2, 0, VX + VW/2, 0, [[0, 'rgba(10,20,40,.3)'], [.5, 'rgba(0,0,0,0)'], [1, 'rgba(255,220,160,.22)']]); c.fillRect(0, VB - VH - 20, W, VH + 40);
+  const cg = c.createRadialGradient(VX, VB - VH, 10, VX, VB - VH, 340); cg.addColorStop(0, 'rgba(255,150,40,.9)'); cg.addColorStop(1, 'rgba(255,90,20,0)'); c.fillStyle = cg; c.fillRect(VX - 400, VB - VH - 100, 800, 500);
+  inkRiver(c, [[VX - 60, VB - VH + 10], [VX - 120, VB - VH + 120], [VX - 210, VB - VH + 220], [VX - 260, VB - 60], [VX - 330, VB + 20]], 30);
+  inkRiver(c, [[VX + 70, VB - VH + 14], [VX + 130, VB - VH + 130], [VX + 240, VB - VH + 230], [VX + 300, VB - 40], [VX + 420, VB + 20]], 26);
+  c.restore();
+  c.lineJoin = 'round'; c.strokeStyle = '#000'; c.lineWidth = 7; volPath(c, VX, VB, VW, VH); c.stroke();
+  // black lava field: hatched, pahoehoe ropes, a glowing flow snaking in from the right
+  const gp = () => { c.beginPath(); c.moveTo(-20, 1070); c.quadraticCurveTo(300, 1040, 560, 1064); c.quadraticCurveTo(820, 1090, W + 20, 1050); c.lineTo(W + 20, H + 20); c.lineTo(-20, H + 20); c.closePath(); };
+  gp(); c.fillStyle = lg(c, 0, 1050, 0, H, [[0, '#5A504A'], [.35, '#38312D'], [1, '#1C1817']]); c.fill();
+  c.save(); gp(); c.clip(); hatch(c, 0, 1060, W, H, 22, 'rgba(0,0,0,.22)');
+  c.strokeStyle = 'rgba(150,138,128,.5)'; c.lineWidth = 4; c.lineCap = 'round'; { const r = rng(9); for (let i = 0; i < 34; i++){ const y = 1110 + Math.pow(r(), 1.3)*800, sc0 = .3 + (y - 1080)/700, x = r()*W, R = (40 + r()*40)*sc0;
+    for (let k = 0; k < 3; k++){ c.beginPath(); c.ellipse(x, y + k*9*sc0, R*(1 - k*.18), R*.32*(1 - k*.18), 0, Math.PI*1.08, Math.PI*1.92); c.stroke(); } } }
+  inkRiver(c, [[1005, 1060], [1035, 1130], [1015, 1210], [1060, 1290], [1130, 1360]], 38);
+  c.restore();
+  gp(); c.strokeStyle = '#000'; c.lineWidth = 7; c.stroke();
+  // her green kipuka, bushes and grass
+  sticker(c, q => { q.fillStyle = lg(q, 0, 1560, 0, 1820, [[0, '#9CC24A'], [1, '#5E8A2C']]); q.beginPath(); q.ellipse(520, 1730, 560, 150, 0, 0, TAU); q.fill();
+    const r = rng(14); for (const [bx, by, R] of [[110, 1500, 110], [210, 1450, 90], [930, 1520, 120], [1020, 1470, 90], [40, 1580, 90], [1060, 1590, 80]]){ for (let k = 0; k < 4; k++){ const x = bx + (r() - .5)*R*1.2, y = by + (r() - .5)*R*.6, RR = R*(.55 + r()*.35);
+      const g = q.createRadialGradient(x + RR*.3, y - RR*.4, 4, x, y, RR); g.addColorStop(0, '#D8E070'); g.addColorStop(.6, '#86AC3C'); g.addColorStop(1, '#4C7226'); q.fillStyle = g; q.beginPath(); q.arc(x, y, RR, 0, TAU); q.fill(); } } }, 7, false);
+  c.save(); c.lineCap = 'round'; { const r = rng(21); for (let i = 0; i < 40; i++){ const bx = 30 + r()*1020, by = 1640 + r()*170; for (let k = 0; k < 4; k++){ const a = -Math.PI/2 + (k - 1.5)*.3, L = 26 + r()*24; c.strokeStyle = '#000'; c.lineWidth = 9; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + Math.cos(a)*L, by + Math.sin(a)*L); c.stroke(); c.strokeStyle = r() > .5 ? '#D6CC6A' : '#9CB84A'; c.lineWidth = 5; c.stroke(); } } } c.restore();
+  // Fernanda: big comic sticker, heavy-lidded "I've seen it all" eye
+  sticker(c, q => { TOON = 7; try { tort(q, {x: 430, y: 1720, s: 1.42, t, pal: PT, neck: .9, lid: .46, eyeBig: 1.9, sd: .18, noShadow: true}); } finally { TOON = 0; } }, 11);
+  c.save(); c.filter = 'saturate(1.25) contrast(1.08)'; c.drawImage(c.canvas, 0, 0); c.restore();
+  thumbText(c, 'NOT', 540, 205, 330, GOLDC, -.02);
+  thumbText(c, 'EXTINCT', 540, 480, 340, GOLDC, .015);
+  grain(c);
 };
 
 Object.assign(ANI.scenes, S);
