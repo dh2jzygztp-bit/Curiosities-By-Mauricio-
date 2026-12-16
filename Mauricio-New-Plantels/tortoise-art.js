@@ -224,7 +224,7 @@ function tort(c, o = {}){
   c.quadraticCurveTo(G.tail[0][0] - 6, G.tail[0][1] + 18, G.tail[0][0] + 10, G.tail[0][1] + 12); c.closePath(); c.fill();
   c.fillStyle = mix(col('sh2'), '#0C0907', .3); c.beginPath(); c.roundRect(G.ex(-.82), -104, G.ex(.74) - G.ex(-.82), 62, 26); c.fill();
   for (const L of G.legs) if (!L.far) tLeg(c, L, col, 0);
-  tNeck(c, G, col); tShell(c, G, col); tHead(c, G, col, o);
+  if (!o.noHead) tNeck(c, G, col); tShell(c, G, col); if (!o.noHead) tHead(c, G, col, o);
   c.restore();
 }
 // x-ray: the same silhouette, dark, with a glowing rim, the skeleton (the shell is bone, fused to the ribs and spine,
@@ -980,42 +980,95 @@ function hatch(c, x0, y0, x1, y1, gap = 16, col = 'rgba(0,0,0,.18)', w = 3){ c.s
 function inkRiver(c, pts, w){ c.lineCap = 'round'; c.lineJoin = 'round';
   c.save(); c.shadowColor = 'rgba(255,120,20,.9)'; c.shadowBlur = 40; c.strokeStyle = '#000'; c.lineWidth = w + 14; smooth(c, pts); c.stroke(); c.restore();
   c.strokeStyle = '#E8460E'; c.lineWidth = w; smooth(c, pts); c.stroke(); c.strokeStyle = '#FF9A1E'; c.lineWidth = w*.6; smooth(c, pts); c.stroke(); c.strokeStyle = '#FFE680'; c.lineWidth = w*.22; smooth(c, pts); c.stroke(); }
+// her head turned to the camera (thumbnail only): heavy-lidded "I've seen it all" eyes, flat unimpressed beak
+function comicHead(c, x, y, k, P){
+  const ink = '#000';
+  c.save(); c.translate(x, y); c.scale(k, k); c.lineJoin = 'round'; c.lineCap = 'round';
+  const hp = () => { c.beginPath(); c.moveTo(0, -150); c.bezierCurveTo(118, -152, 172, -70, 156, 4); c.bezierCurveTo(146, 60, 108, 104, 70, 134); c.quadraticCurveTo(36, 160, 0, 162); c.quadraticCurveTo(-36, 160, -70, 134); c.bezierCurveTo(-108, 104, -146, 60, -156, 4); c.bezierCurveTo(-172, -70, -118, -152, 0, -150); c.closePath(); };
+  hp(); c.fillStyle = lg(c, -40, -150, 40, 150, [[0, '#E6D3AE'], [.45, P.sk0], [1, P.sk2]]); c.fill();
+  c.save(); hp(); c.clip();
+  const cg = c.createRadialGradient(150, 60, 10, 150, 60, 200); cg.addColorStop(0, 'rgba(255,140,50,.55)'); cg.addColorStop(1, 'rgba(255,140,50,0)'); c.fillStyle = cg; c.fillRect(-160, -160, 320, 320);
+  c.strokeStyle = 'rgba(40,28,16,.55)'; c.lineWidth = 5; c.beginPath(); c.moveTo(-70, -128); c.lineTo(-30, -96); c.lineTo(30, -96); c.lineTo(70, -128); c.moveTo(-30, -96); c.lineTo(-46, -58); c.moveTo(30, -96); c.lineTo(46, -58); c.moveTo(-46, -58); c.lineTo(46, -58); c.stroke();
+  c.fillStyle = 'rgba(255,245,220,.35)'; c.beginPath(); c.ellipse(-30, -118, 60, 18, -.15, 0, TAU); c.fill();
+  c.strokeStyle = 'rgba(60,40,22,.35)'; c.lineWidth = 3; for (const sx of [-1, 1]) for (const [px, py, R] of [[128, 40, 13], [112, 66, 12], [136, 14, 11], [96, 90, 11], [140, -14, 10], [118, 8, 9], [104, 40, 9]]){ c.beginPath(); for (let q = 0; q < 6; q++){ const aa = q*TAU/6 + .3; const X = sx*px + Math.cos(aa)*R, Y = py + Math.sin(aa)*R*.85; q ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.closePath(); c.stroke(); }
+  c.restore();
+  hp(); c.strokeStyle = ink; c.lineWidth = 9; c.stroke();
+  for (const sx of [-1, 1]){ const ex = sx*80, ey = -10, r = 40;
+    c.fillStyle = 'rgba(40,26,14,.55)'; c.beginPath(); c.ellipse(ex, ey + 4, r*1.45, r*1.22, 0, 0, TAU); c.fill();
+    c.fillStyle = '#FFF6E6'; c.beginPath(); c.arc(ex, ey, r, 0, TAU); c.fill();
+    const ig = c.createRadialGradient(ex - 8 + sx*4, ey - 2, 2, ex + sx*4, ey + 6, r*.78); ig.addColorStop(0, '#C07A30'); ig.addColorStop(.6, '#7A4012'); ig.addColorStop(1, '#2A1406'); c.fillStyle = ig; c.beginPath(); c.arc(ex + sx*4, ey + 8, r*.72, 0, TAU); c.fill();
+    c.fillStyle = '#0C0603'; c.beginPath(); c.arc(ex + sx*4, ey + 10, r*.34, 0, TAU); c.fill();
+    c.fillStyle = '#FFFFFF'; c.beginPath(); c.ellipse(ex - 12 + sx*4, ey + 2, r*.2, r*.15, -.5, 0, TAU); c.fill();
+    c.save(); c.beginPath(); c.arc(ex, ey, r + 2, 0, TAU); c.clip(); c.fillStyle = lg(c, 0, ey - r, 0, ey + 4, [[0, '#E2CDA4'], [1, P.sk1]]); c.beginPath(); c.moveTo(ex - r - 4, ey - r - 4); c.lineTo(ex + r + 4, ey - r - 4); c.lineTo(ex + r + 4, ey + 2 - sx*6); c.quadraticCurveTo(ex, ey + 10, ex - r - 4, ey + 2 + sx*6); c.closePath(); c.fill(); c.restore();
+    c.strokeStyle = ink; c.lineWidth = 7; c.beginPath(); c.moveTo(ex - r, ey + 2 + sx*6); c.quadraticCurveTo(ex, ey + 10, ex + r, ey + 2 - sx*6); c.stroke();
+    c.lineWidth = 6; c.beginPath(); c.arc(ex, ey, r, 0, TAU); c.stroke();
+    c.lineWidth = 5; c.strokeStyle = 'rgba(0,0,0,.7)'; c.beginPath(); c.moveTo(ex - r*1.1, ey - r*1.12 + sx*4); c.quadraticCurveTo(ex, ey - r*1.42, ex + r*1.1, ey - r*1.12 - sx*4); c.stroke(); }
+  // muzzle and a flat, unimpressed mouth with the small hook of the beak in the middle
+  c.fillStyle = 'rgba(255,242,215,.3)'; c.beginPath(); c.ellipse(0, 70, 78, 40, 0, 0, TAU); c.fill();
+  c.fillStyle = '#120A05'; for (const sx of [-1, 1]){ c.beginPath(); c.ellipse(sx*17, 50, 7.5, 5.5, sx*.35, 0, TAU); c.fill(); }
+  c.strokeStyle = ink; c.lineWidth = 8; c.beginPath(); c.moveTo(-102, 104); c.quadraticCurveTo(-50, 96, -14, 98); c.lineTo(0, 110); c.lineTo(14, 98); c.quadraticCurveTo(50, 96, 102, 104); c.stroke();
+  c.lineWidth = 6; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*102, 104); c.quadraticCurveTo(sx*112, 110, sx*108, 122); c.stroke(); }
+  c.strokeStyle = 'rgba(40,26,14,.4)'; c.lineWidth = 4; c.beginPath(); c.moveTo(-40, 134); c.quadraticCurveTo(0, 146, 40, 134); c.stroke();
+  c.restore();
+}
+function comicNeck(c, a, b, w0, w1, bend = 60){ // a thick wrinkled neck from under the shell (a) up to the head (b)
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), nx = -Math.sin(ang), ny = Math.cos(ang), mx = (a[0] + b[0])/2 + nx*bend, my = (a[1] + b[1])/2 + ny*bend;
+  c.beginPath(); c.moveTo(a[0] + nx*w0, a[1] + ny*w0); c.quadraticCurveTo(mx + nx*(w0 + w1)/2, my + ny*(w0 + w1)/2, b[0] + nx*w1, b[1] + ny*w1); c.lineTo(b[0] - nx*w1, b[1] - ny*w1); c.quadraticCurveTo(mx - nx*(w0 + w1)/2, my - ny*(w0 + w1)/2, a[0] - nx*w0, a[1] - ny*w0); c.closePath();
+  c.fillStyle = lg(c, b[0] - w1*1.4, 0, b[0] + w1*1.2, 0, [[0, '#5E503C'], [.45, '#A8926C'], [.8, '#D6BC90'], [1, '#E8A060']]); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 9; c.stroke();
+  c.save(); c.clip(); c.strokeStyle = 'rgba(30,20,10,.55)'; c.lineWidth = 5; c.lineCap = 'round';
+  for (let i = 1; i < 9; i++){ const f = (i + .3*Math.sin(i*2.3))/9, px = lerp(a[0], b[0], f) + nx*bend*Math.sin(f*Math.PI), py = lerp(a[1], b[1], f) + ny*bend*Math.sin(f*Math.PI), w = lerp(w0, w1, f);
+    c.lineWidth = i % 2 ? 5 : 3.5; c.beginPath(); c.moveTo(px + nx*w*.95, py + ny*w*.95); c.quadraticCurveTo(px + Math.cos(ang)*22, py + Math.sin(ang)*22, px - nx*w*.6, py - ny*w*.6); c.stroke(); }
+  c.restore();
+}
 S.tThumb = (c) => { const t = 2.2;
   // clear Galápagos sky, comic light shafts
-  c.fillStyle = lg(c, 0, 0, 0, 1150, [[0, '#0C66BE'], [.55, '#2A98E2'], [1, '#A2DCF4']]); c.fillRect(0, 0, W, H);
+  c.fillStyle = lg(c, 0, 0, 0, 1150, [[0, '#0B5FB8'], [.55, '#2A98E2'], [1, '#A6DEF4']]); c.fillRect(0, 0, W, H);
   c.fillStyle = 'rgba(255,255,240,.1)'; [[150, 120], [480, 90], [800, 150]].forEach(([x, w]) => { c.beginPath(); c.moveTo(x + 300, 0); c.lineTo(x + 300 + w, 0); c.lineTo(x - 200 + w*2, 1250); c.lineTo(x - 260, 1250); c.closePath(); c.fill(); });
-  // the volcano's smoke, inked puffs
-  sticker(c, q => { for (const [x, y, R] of [[690, 700, 80], [760, 610, 105], [700, 560, 90], [840, 500, 120], [760, 430, 110], [930, 400, 130], [860, 330, 115], [1010, 300, 140]]){
-    const g = q.createRadialGradient(x - R*.35, y - R*.4, 4, x, y, R); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.7, '#DDD8D4'); g.addColorStop(1, '#B4ACA6'); q.fillStyle = g; q.beginPath(); q.arc(x, y, R, 0, TAU); q.fill(); } }, 6, false);
-  // Fernandina's La Cumbre: inked, hatched, with glowing rivers
-  const VX = 610, VB = 1080, VW = 1500, VH = 400;
-  volPath(c, VX, VB, VW, VH); c.fillStyle = lg(c, 0, VB - VH, 0, VB, [[0, '#4E423E'], [1, '#7C6C62']]); c.fill();
+  // the eruption column, inked puffs
+  sticker(c, q => { for (const [x, y, R] of [[560, 640, 90], [660, 600, 110], [520, 540, 100], [640, 480, 130], [470, 420, 120], [760, 400, 140], [600, 330, 150], [840, 290, 150], [380, 300, 130], [700, 200, 160], [960, 210, 130], [240, 240, 120]]){
+    q.fillStyle = '#D8D1CB'; q.beginPath(); q.arc(x, y, R, 0, TAU); q.fill(); }
+    for (const [x, y, R] of [[560, 640, 90], [660, 600, 110], [520, 540, 100], [640, 480, 130], [470, 420, 120], [760, 400, 140], [600, 330, 150], [840, 290, 150], [380, 300, 130], [700, 200, 160], [960, 210, 130], [240, 240, 120]]){ q.fillStyle = '#F6F2EE'; q.beginPath(); q.arc(x - R*.14, y - R*.18, R*.78, 0, TAU); q.fill(); } }, 6, false);
+  // Fernandina erupting: lava fountain, inked, hatched, glowing rivers
+  const VX = 600, VB = 1080, VW = 1600, VH = 380;
+  { const g = c.createRadialGradient(VX, VB - VH, 10, VX, VB - VH, 420); g.addColorStop(0, 'rgba(255,170,60,.95)'); g.addColorStop(1, 'rgba(255,90,20,0)'); c.fillStyle = g; c.fillRect(VX - 450, VB - VH - 420, 900, 700); }
+  sticker(c, q => { const r = rng(31); for (let i = 0; i < 16; i++){ const a = -Math.PI/2 + (r() - .5)*1.6, d = 40 + r()*170, x = VX + Math.cos(a)*d*1.3, y = VB - VH - 10 + Math.sin(a)*d, R = 10 + r()*16;
+    const g = q.createRadialGradient(x - R*.3, y - R*.3, 1, x, y, R); g.addColorStop(0, '#FFF2A0'); g.addColorStop(.5, '#FFA020'); g.addColorStop(1, '#E2420C'); q.fillStyle = g; q.beginPath(); q.arc(x, y, R, 0, TAU); q.fill(); }
+  }, 6, false);
+  volPath(c, VX, VB, VW, VH); c.fillStyle = lg(c, 0, VB - VH, 0, VB, [[0, '#4A3E3A'], [1, '#76665C']]); c.fill();
   c.save(); volPath(c, VX, VB, VW, VH); c.clip(); hatch(c, 0, VB - VH, W, VB, 18, 'rgba(0,0,0,.2)');
-  c.fillStyle = lg(c, VX - VW/2, 0, VX + VW/2, 0, [[0, 'rgba(10,20,40,.3)'], [.5, 'rgba(0,0,0,0)'], [1, 'rgba(255,220,160,.22)']]); c.fillRect(0, VB - VH - 20, W, VH + 40);
-  const cg = c.createRadialGradient(VX, VB - VH, 10, VX, VB - VH, 340); cg.addColorStop(0, 'rgba(255,150,40,.9)'); cg.addColorStop(1, 'rgba(255,90,20,0)'); c.fillStyle = cg; c.fillRect(VX - 400, VB - VH - 100, 800, 500);
-  inkRiver(c, [[VX - 60, VB - VH + 10], [VX - 120, VB - VH + 120], [VX - 210, VB - VH + 220], [VX - 260, VB - 60], [VX - 330, VB + 20]], 30);
-  inkRiver(c, [[VX + 70, VB - VH + 14], [VX + 130, VB - VH + 130], [VX + 240, VB - VH + 230], [VX + 300, VB - 40], [VX + 420, VB + 20]], 26);
+  c.fillStyle = lg(c, VX - VW/2, 0, VX + VW/2, 0, [[0, 'rgba(10,20,40,.3)'], [.5, 'rgba(0,0,0,0)'], [1, 'rgba(255,220,160,.2)']]); c.fillRect(0, VB - VH - 20, W, VH + 40);
+  { const cg = c.createRadialGradient(VX, VB - VH, 10, VX, VB - VH, 360); cg.addColorStop(0, 'rgba(255,150,40,.95)'); cg.addColorStop(1, 'rgba(255,90,20,0)'); c.fillStyle = cg; c.fillRect(VX - 400, VB - VH - 100, 800, 500); }
+  inkRiver(c, [[VX - 50, VB - VH + 10], [VX - 120, VB - VH + 120], [VX - 230, VB - VH + 220], [VX - 280, VB - 60], [VX - 360, VB + 20]], 30);
+  inkRiver(c, [[VX + 60, VB - VH + 14], [VX + 140, VB - VH + 130], [VX + 250, VB - VH + 220], [VX + 330, VB - 40], [VX + 450, VB + 20]], 28);
   c.restore();
   c.lineJoin = 'round'; c.strokeStyle = '#000'; c.lineWidth = 7; volPath(c, VX, VB, VW, VH); c.stroke();
-  // black lava field: hatched, pahoehoe ropes, a glowing flow snaking in from the right
+  // black lava field
   const gp = () => { c.beginPath(); c.moveTo(-20, 1070); c.quadraticCurveTo(300, 1040, 560, 1064); c.quadraticCurveTo(820, 1090, W + 20, 1050); c.lineTo(W + 20, H + 20); c.lineTo(-20, H + 20); c.closePath(); };
   gp(); c.fillStyle = lg(c, 0, 1050, 0, H, [[0, '#5A504A'], [.35, '#38312D'], [1, '#1C1817']]); c.fill();
   c.save(); gp(); c.clip(); hatch(c, 0, 1060, W, H, 22, 'rgba(0,0,0,.22)');
-  c.strokeStyle = 'rgba(150,138,128,.5)'; c.lineWidth = 4; c.lineCap = 'round'; { const r = rng(9); for (let i = 0; i < 34; i++){ const y = 1110 + Math.pow(r(), 1.3)*800, sc0 = .3 + (y - 1080)/700, x = r()*W, R = (40 + r()*40)*sc0;
+  c.strokeStyle = 'rgba(150,138,128,.5)'; c.lineWidth = 4; c.lineCap = 'round'; { const r = rng(9); for (let i = 0; i < 30; i++){ const y = 1110 + Math.pow(r(), 1.3)*800, sc0 = .3 + (y - 1080)/700, x = r()*W, R = (40 + r()*40)*sc0;
     for (let k = 0; k < 3; k++){ c.beginPath(); c.ellipse(x, y + k*9*sc0, R*(1 - k*.18), R*.32*(1 - k*.18), 0, Math.PI*1.08, Math.PI*1.92); c.stroke(); } } }
-  inkRiver(c, [[1005, 1060], [1035, 1130], [1015, 1210], [1060, 1290], [1130, 1360]], 38);
+  inkRiver(c, [[1050, 1080], [1040, 1180], [1080, 1260]], 34);
   c.restore();
   gp(); c.strokeStyle = '#000'; c.lineWidth = 7; c.stroke();
-  // her green kipuka, bushes and grass
-  sticker(c, q => { q.fillStyle = lg(q, 0, 1560, 0, 1820, [[0, '#9CC24A'], [1, '#5E8A2C']]); q.beginPath(); q.ellipse(520, 1730, 560, 150, 0, 0, TAU); q.fill();
-    const r = rng(14); for (const [bx, by, R] of [[110, 1500, 110], [210, 1450, 90], [930, 1520, 120], [1020, 1470, 90], [40, 1580, 90], [1060, 1590, 80]]){ for (let k = 0; k < 4; k++){ const x = bx + (r() - .5)*R*1.2, y = by + (r() - .5)*R*.6, RR = R*(.55 + r()*.35);
+  // the lava front at her feet, bottom right
+  sticker(c, q => { q.fillStyle = lg(q, 0, 1660, 0, H, [[0, '#FFB030'], [.4, '#F2600E'], [1, '#B8300A']]); q.beginPath(); q.moveTo(W + 40, 1600); q.quadraticCurveTo(930, 1640, 900, 1720); q.quadraticCurveTo(820, 1760, 840, 1830); q.quadraticCurveTo(760, 1870, 770, H + 40); q.lineTo(W + 40, H + 40); q.closePath(); q.fill();
+    q.fillStyle = 'rgba(46,24,14,.9)'; for (const [x, y, rx, ry] of [[1030, 1700, 56, 20], [960, 1790, 46, 16], [1050, 1830, 62, 22], [900, 1890, 44, 14]]){ q.beginPath(); q.ellipse(x, y, rx, ry, -.2, 0, TAU); q.fill(); } }, 8, false);
+  // her green patch and bushes, left
+  sticker(c, q => { q.fillStyle = lg(q, 0, 1700, 0, H, [[0, '#9CC24A'], [1, '#5E8A2C']]); q.beginPath(); q.ellipse(300, 1880, 640, 170, 0, 0, TAU); q.fill();
+    const r = rng(14); for (const [bx, by, R] of [[70, 1330, 120], [180, 1250, 90], [20, 1460, 100]]){ for (let k = 0; k < 4; k++){ const x = bx + (r() - .5)*R*1.2, y = by + (r() - .5)*R*.6, RR = R*(.55 + r()*.35);
       const g = q.createRadialGradient(x + RR*.3, y - RR*.4, 4, x, y, RR); g.addColorStop(0, '#D8E070'); g.addColorStop(.6, '#86AC3C'); g.addColorStop(1, '#4C7226'); q.fillStyle = g; q.beginPath(); q.arc(x, y, RR, 0, TAU); q.fill(); } } }, 7, false);
-  c.save(); c.lineCap = 'round'; { const r = rng(21); for (let i = 0; i < 40; i++){ const bx = 30 + r()*1020, by = 1640 + r()*170; for (let k = 0; k < 4; k++){ const a = -Math.PI/2 + (k - 1.5)*.3, L = 26 + r()*24; c.strokeStyle = '#000'; c.lineWidth = 9; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + Math.cos(a)*L, by + Math.sin(a)*L); c.stroke(); c.strokeStyle = r() > .5 ? '#D6CC6A' : '#9CB84A'; c.lineWidth = 5; c.stroke(); } } } c.restore();
-  // Fernanda: big comic sticker, heavy-lidded "I've seen it all" eye
-  sticker(c, q => { TOON = 7; try { tort(q, {x: 430, y: 1720, s: 1.42, t, pal: PT, neck: .9, lid: .46, eyeBig: 1.9, sd: .18, noShadow: true}); } finally { TOON = 0; } }, 11);
+  // Fernanda: shell big and close, neck rising, head turned to the camera
+  const TO = {x: 330, y: 1900, s: 1.62, t, pal: PT, sd: .18, noShadow: true, noHead: true};
+  sticker(c, q => { const nb = localW(TO, 120, -110); comicNeck(q, nb, [770, 1350], 104, 80, -70);
+    TOON = 7; try { tort(q, TO); } finally { TOON = 0; } comicHead(q, 770, 1230, 1.32, PT); }, 11);
+  // lava light from the bottom right, embers
+  c.save(); c.globalCompositeOperation = 'lighter'; { const g = c.createRadialGradient(1000, 1820, 20, 1000, 1820, 760); g.addColorStop(0, 'rgba(255,120,30,.45)'); g.addColorStop(1, 'rgba(255,120,30,0)'); c.fillStyle = g; c.fillRect(0, 1000, W, H - 1000); }
+  { const r = rng(44); for (let i = 0; i < 16; i++){ const x = 970 + r()*110, y = 1080 + r()*800, R = 4 + r()*7, g = c.createRadialGradient(x, y, 0, x, y, R*3); g.addColorStop(0, 'rgba(255,230,140,1)'); g.addColorStop(.35, 'rgba(255,140,40,.8)'); g.addColorStop(1, 'rgba(255,100,20,0)'); c.fillStyle = g; c.fillRect(x - R*3, y - R*3, R*6, R*6); } }
+  c.restore();
   c.save(); c.filter = 'saturate(1.25) contrast(1.08)'; c.drawImage(c.canvas, 0, 0); c.restore();
-  thumbText(c, 'NOT', 540, 205, 330, GOLDC, -.02);
-  thumbText(c, 'EXTINCT', 540, 480, 340, GOLDC, .015);
+  thumbText(c, 'NOT', 540, 195, 310, GOLDC, -.02);
+  thumbText(c, 'EXTINCT', 540, 455, 340, GOLDC, .015);
   grain(c);
 };
 

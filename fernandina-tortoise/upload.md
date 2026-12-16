@@ -9,8 +9,9 @@ cd Mauricio-New-Plantels && node tools/thumb.js ../fernandina-tortoise/video.js 
 ```
 
 - Molde HB, como la rana: escena cómic completa con contorno negro, "NOT EXTINCT" en amarillo de borde a borde arriba y un solo animal cómic con párpados a media asta ("ya lo he visto todo").
-- Cielo azul de Galápagos, el volcán con dos ríos de lava y humo, el campo de lava negra y ella sobre su parche verde.
+- v2: plano cerrado de ella con la cabeza girada a cámara, mirando al espectador con cara de "ya lo he visto todo". El volcán está en erupción detrás y la lava le llega a los pies, abajo a la derecha, con su luz naranja en la cara. Así se ve lo que está en juego.
 - Sin lupa ni ADN: la tortuga ocupa toda la mitad de abajo.
+- `thumbnail_v1.png` es la primera versión (de perfil, sin lava cerca), por si quieres compararlas.
 
 ## Título (60 caracteres)
 
