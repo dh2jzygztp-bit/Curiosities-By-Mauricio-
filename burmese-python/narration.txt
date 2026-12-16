@@ -1,16 +1,16 @@
 [surprised] This snake swallowed a deer heavier than itself.
-[serious] And tens of thousands of them are loose in Florida right now.
+[serious] And right now, tens of thousands of them are on the loose.
 [curious] But how does a whole deer fit inside?
 [calm] Its jaw doesn't unhinge. Its chin splits in two, held together by stretchy skin.
 [amazed] So its mouth opens wider than its own head.
 [surprised] Biologists caught a fifteen-footer swallowing a full-grown deer. Seventy-seven pounds.
 [serious] In three days, its heart grows forty percent bigger to digest it.
 [dramatic] But none of these pythons should be here.
-[serious] In the eighties, a few pet pythons escaped, or were set free, in the Everglades.
+[serious] In the eighties, a few pet pythons escaped, or were set free, into the wild.
 [serious] And they never stopped eating.
 [serious] Raccoon sightings dropped ninety-nine percent.
 [surprised] And rabbits? Scientists couldn't find a single one.
-[curious] So Florida got creative.
+[curious] So humans got creative.
 [serious] Hunters get paid by the foot.
 [surprised] Scientists turn male pythons into spies that lead them to females.
 [amazed] And now, they're testing robot rabbits as bait.
