@@ -1,7 +1,7 @@
 // Burmese python short (voice: ElevenLabs take B, pauses tightened to 0.3 s, 0.46 s before the second act, sped up 5 %, 53.9 s).
 // Illustrated-documentary style (Historias Bestiales formula, see ../Mauricio-New-Plantels/ESTILO_ILUSTRADO.md and REFERENCIA_HB.md)
-// with its own look: bright Everglades midday, gold-green sawgrass and sky-blue water, and a glowing X-ray lens.
-// Built on what the tortoise taught: frame 0 already shows the claim (the deer inside the snake) and the surprise is heard in
+// with its own look: bright midday for the hook, then low-key scenes (9–27 s) with hard key light, rim light and big cast shadows.
+// Built on what the tortoise taught: frame 0 already shows the claim (the python, jaws round a whole deer, in daylight; no X-ray) and the surprise is heard in
 // the first second; a twist and a question in 3–9 s; an anatomical crash zoom in every window where people used to leave
 // (4–9, 9–15, 15–22, 22–29, 29–35, 35–42, 42–49, 49–54); something new every ~6 s. The voice never names the place.
 // Last frame = first frame (loop). Scenes live in ../Mauricio-New-Plantels/python-art.js. Facts and sources: guion.md.
