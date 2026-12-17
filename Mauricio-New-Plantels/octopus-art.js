@@ -1132,6 +1132,25 @@ S.kAsk = (c, t, lt, k, s, X, mp) => {
 // 47.70–end: back into frame 0 (the Short loops)
 S.kLoop = (c, t, lt, k, s, X) => { const d = (X && X.d) || .58, u = clamp(lt/d), z = 1 + .12*(1 - easeOut(u));
   c.save(); c.translate(W/2, H/2); c.scale(z, z); c.translate(-W/2, -H/2); S.kHook(c, (u - 1)*.6); c.restore(); };
+// THUMBNAIL (channel format: two huge gold words on top, the animal big below): the torn mother biting her own arm,
+// the gland burning behind her eye, a red ring on the bite.
+function thumbWord(c, txt, x, y, size){ c.save(); c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const w = c.measureText(txt).width; if (w > 1000){ size *= 1000/w; c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; }
+  c.lineJoin = 'round'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 30; c.shadowOffsetY = 12; c.strokeStyle = '#0A0806'; c.lineWidth = size*.2; c.strokeText(txt, x, y);
+  c.shadowColor = 'rgba(0,0,0,0)'; c.fillStyle = lg(c, 0, y - size*.45, 0, y + size*.45, [[0, '#FFF3B0'], [.45, '#FFD23A'], [1, '#F08A12']]); c.fillText(txt, x, y);
+  c.restore(); }
+S.kThumb = (c, t) => {
+  const ex = 380, ey = 975, es = 1.95, bx = ex + 4*es, by = ey + 180*es;
+  c.save(); denBg(c, 1.3, {lx: 420, ly: 1000, lr: 1200, ceil: 40, strings: [[90, 420], [190, 470], [960, 440], [1050, 400]]}); pool2(c, 470, 1050, 1100, 1100, 1, '150,205,225');
+  octoS(c, ex, ey, es, {...KHOOK, t: 1.3, gland: 1, look: .5, dilate: .15, wave: 1});
+  c.save(); c.strokeStyle = 'rgba(255,60,50,.95)'; c.lineWidth = 16; c.shadowColor = 'rgba(255,40,30,.9)'; c.shadowBlur = 30; c.beginPath(); c.arc(bx - 6, by, 175, 0, TAU); c.stroke(); c.restore();
+  shreds(c, bx + 40, by - 60, 1.3, 0, 12, 4, true); shreds(c, ex + 198*es, ey - 175*es, 1.9, 0, 10, 6, true);
+  snow(c, 1.3, {n: 40});
+  c.restore();
+  lowKey(c, 470, 1050, 1350, {c0: 'rgb(255,250,240)', c1: 'rgb(200,215,222)', c2: 'rgb(40,60,80)', m: .55});
+  const g = c.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, 'rgba(4,14,22,.75)'); g.addColorStop(1, 'rgba(4,14,22,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 800);
+  thumbWord(c, 'EATING', 540, 250, 230); thumbWord(c, 'HERSELF', 540, 470, 230);
+};
 
 Object.assign(ANI.scenes, S);
 window.OCTART = {octo, octoS, eggs, baby, crab, rov, wall, sea, denBg, headX2, bodyXS};
