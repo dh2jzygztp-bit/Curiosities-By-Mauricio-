@@ -1,12 +1,12 @@
-[amazed] For four and a half years, this octopus guarded her eggs.
-[serious] Longer than any animal ever recorded.
-[calm] Almost a mile down, in the icy dark.
-[surprised] Crabs walked right up to her. Scientists never saw her eat.
-[curious] But would her babies ever hatch?
-[serious] They came back eighteen times. She was always there, paler each time.
+[surprised] This mom guarded her eggs for four and a half years.
+[dramatic] Then she vanished.
+[calm] Almost a mile down, scientists checked on her eighteen times.
+[surprised] Crabs walked right up to her. They never saw her eat.
+[serious] Each visit, she was paler.
+[curious] But would her babies make it?
 [amazed] Inside the eggs, tiny eyes appeared.
-[dramatic] Then one day, she was gone.
-[surprised] Her eggs were empty. They'd hatched. The biggest octopus babies ever seen.
+[surprised] On the last visit, her eggs were empty. They'd hatched.
+[amazed] The biggest octopus babies ever seen.
 [serious] Right now, two miles down, six thousand mothers guard their eggs by warm springs.
 [amazed] There, eggs hatch in under two years instead of five.
 [serious] And every one of them will die. Why?

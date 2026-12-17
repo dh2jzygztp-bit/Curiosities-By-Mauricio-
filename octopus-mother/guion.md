@@ -1,12 +1,26 @@
 # El pulpo madre de los 53 meses: guion y plan
 
-Siguiente video después de la pitón de Birmania (16 dic 2026). Es el primero escrito con las 5 reglas que salieron de las métricas de la pitón.
+Siguiente video después de la pitón de Birmania (16 dic 2026). Es el primero escrito con las 5 reglas que salieron de las métricas de la pitón. La v2 (17 dic 2026) cambia los primeros 10 segundos: la v1 caía en el mismo error que la rana y el tiburón.
 
 ## Por qué este tema
 
-- **Una sola pregunta abierta que dura:** "¿nacerán sus crías?" se abre en el segundo 12 y se contesta en el 22–24, igual que la tortuga ("¿es de la misma especie?", del 12 al 23). La tortuga es el video donde la gente vio más parte del video (~71 %).
+- **Una pregunta abierta que dura casi todo el video:** "Then she vanished" se oye en el segundo 4 y no se contesta hasta el 33 ("every one of them will die"). Dentro va otra más corta: "¿sobrevivieron sus crías?", del 15 al 20.
 - **Un récord animal del fondo del mar,** como el tiburón de Groenlandia (1.436 vistas).
 - **Imágenes que se entienden al instante:** pulpo, huevos, crías, ojos dentro del huevo. Nada de ángulos raros.
+- **Una madre:** "mom" en la primera palabra fuerte y una pregunta final sobre tus hijos. Es la historia más emocional del canal.
+
+## Por qué cambió el gancho (v2)
+
+- **Dónde se va la gente:** "Se quedaron para mirar" ronda el 60 % en la rana (59,1 %), el tiburón (60,3 %) y la pitón (60,8 %). El goldfish llegó al 75,4 %. Pero la diferencia más grande medida está entre los segundos 4 y 9: el goldfish perdió unos 14 puntos ahí, la rana y el tiburón unos 35–38 (ver `fernandina-tortoise/guion.md`).
+- **Qué se oía ahí:** el goldfish contradecía y arrancaba una historia ("Happy ending, right? Wrong."). La rana y el tiburón se paraban a presentar al animal y dónde vive.
+- **La v1 del pulpo repetía el error:** entre los segundos 4 y 9 decía "Longer than any animal ever recorded. Almost a mile down, in the icy dark." Un récord y un lugar, sin historia.
+- **La v2:**
+  - "This mom…" en vez de "This octopus…": la imagen ya muestra el pulpo; la palabra suma la emoción.
+  - **"Then she vanished."** en el segundo 3,6–4,6: un giro como el "Wrong." del goldfish, que abre el misterio más largo del video.
+  - El lugar va dentro de una acción ("Almost a mile down, scientists checked on her eighteen times"), como pedía la regla de la tortuga.
+  - El récord sale del audio (va en el título y la descripción). Dicho después de "Then she vanished" cortaba la tensión.
+  - Fotograma 0 con amenaza y movimiento: un cangrejo se acerca a los huevos.
+  - 140 palabras en vez de 150: ~46 s.
 
 ## Lo que nos enseñó la pitón
 
@@ -32,58 +46,60 @@ Siguen valiendo: un zoom anatómico por tramo, algo nuevo cada ~6 s, sin matices
 
 ## Guion para ElevenLabs v4
 
-Está en `narration.txt`, listo para pegar. Son **150 palabras**. Al ritmo de la pitón (3,0 palabras/s) dura **~50 s**, dentro de los 46–55 s.
+Está en `narration.txt`, listo para pegar. Son **140 palabras**. Al ritmo de la pitón (3,0 palabras/s) dura **~46 s**, dentro de los 46–55 s.
 
 | Segundo aprox. | Frase | Qué hace |
 |---|---|---|
-| 0–3,6 | For four and a half years, this octopus guarded her eggs. | Gancho: "four and a half years" se oye antes del 1,5 |
-| 3,6–5,6 | Longer than any animal ever recorded. | Récord |
-| 5,6–8,3 | Almost a mile down, in the icy dark. | Profundiza el gancho: dónde |
-| 8,3–11,9 | Crabs walked right up to her. Scientists never saw her eat. | Profundiza el gancho: el sacrificio |
-| 11,9–13,9 | But would her babies ever hatch? | **Pregunta 1** (se contesta en el 22–24) |
-| 13,9–17,9 | They came back eighteen times. She was always there, paler each time. | Tensión: el tiempo pasa y ella se apaga |
-| 17,9–19,9 | Inside the eggs, tiny eyes appeared. | Zoom anatómico: el embrión |
-| 19,9–21,9 | Then one day, she was gone. | **Pregunta 2** abierta antes de cerrar la 1: ¿dónde está? |
-| 21,9–25,8 | Her eggs were empty. They'd hatched. The biggest octopus babies ever seen. | **Respuesta 1** |
-| 25,8–30,5 | Right now, two miles down, six thousand mothers guard their eggs by warm springs. | **Segundo acto** con un dato de hoy |
-| 30,5–33,8 | There, eggs hatch in under two years instead of five. | Número que choca |
-| 33,8–36,4 | And every one of them will die. Why? | **Respuesta 2** y **pregunta 3** |
-| 36,4–40,4 | Two tiny glands between their eyes tell their bodies to stop eating. | Zoom anatómico: las glándulas |
-| 40,4–45,0 | Remove them, and a mother leaves her eggs, eats again, and lives for months. | **Respuesta 3** con giro |
-| 45,0–49,7 | Would you give four and a half years, and your life, for your kids? | Pregunta final y bucle a la primera frase |
+| 0–3,6 | This mom guarded her eggs for four and a half years. | Gancho: "4.5 YEARS" ya está en pantalla en el fotograma 0 |
+| 3,6–4,6 | Then she vanished. | **Giro y misterio 1** (se contesta en el 33) |
+| 4,6–7,9 | Almost a mile down, scientists checked on her eighteen times. | La investigación: el lugar va dentro de la acción |
+| 7,9–11,6 | Crabs walked right up to her. They never saw her eat. | El sacrificio |
+| 11,6–13,2 | Each visit, she was paler. | Ella se apaga |
+| 13,2–15,2 | But would her babies make it? | **Pregunta 2** |
+| 15,2–17,2 | Inside the eggs, tiny eyes appeared. | Zoom anatómico: el embrión |
+| 17,2–20,5 | On the last visit, her eggs were empty. They'd hatched. | **Respuesta 2** |
+| 20,5–22,5 | The biggest octopus babies ever seen. | Récord de las crías |
+| 22,5–27,2 | Right now, two miles down, six thousand mothers guard their eggs by warm springs. | **Segundo acto** con un dato de hoy |
+| 27,2–30,5 | There, eggs hatch in under two years instead of five. | Número que choca |
+| 30,5–33,1 | And every one of them will die. Why? | **Respuesta 1** (adónde se fue) y **pregunta 3** |
+| 33,1–37,1 | Two tiny glands between their eyes tell their bodies to stop eating. | Zoom anatómico: las glándulas |
+| 37,1–41,7 | Remove them, and a mother leaves her eggs, eats again, and lives for months. | **Respuesta 3** con giro |
+| 41,7–46,4 | Would you give four and a half years, and your life, for your kids? | Pregunta final y bucle a la primera frase |
 
 Después de grabar, mide la toma: si pasa de 55 s, acelérala con `atempo` como la tortuga.
 
-## Los primeros 2 segundos
+## Los primeros 4 segundos
 
 - **Fotograma 0:**
   - Primer plano del pulpo, morado pálido, abrazado a un racimo de huevos transparentes en forma de gota, pegados a una pared de roca.
   - Lo ilumina el foco del robot submarino: agua azul petróleo, no negra.
+  - En primer plano, un cangrejo avanza hacia los huevos; ella extiende un brazo sobre ellos.
   - Dentro de los huevos ya se adivinan los pulpitos.
   - Número grande: **4.5 YEARS** (el único texto de la imagen).
-  - Ya hay movimiento: ella ondula los brazos sobre los huevos, partículas cayendo en la luz.
+  - Ya hay movimiento: el cangrejo camina, ella ondula los brazos, caen partículas en la luz.
 - **0–1,5 s:** zoom fuerte hacia su ojo y los huevos.
+- **3,6–4,6 s ("Then she vanished"):** corte seco. El foco barre la roca y su silueta ya no está; los huevos quedan en sombra, sin mostrar si están vacíos (eso se revela en el 17).
 - **Comprobación antes de renderizar:** `node tools/hook.js ../octopus-mother/video.js` (luz ≥ 110, contraste ≥ 50, movimiento ≥ 25).
 
 ## Escenas (un zoom anatómico por tramo)
 
 | Segundos | Frase | Imagen | Número |
 |---|---|---|---|
-| 0–3,6 | For four and a half years… | Gancho de arriba | 4.5 YEARS |
-| 3,6–5,6 | Longer than any animal… | Barra de tiempo: la suya cruza la pantalla; el récord anterior (14 meses) se queda corto | 53 vs 14 meses |
-| 5,6–8,3 | Almost a mile down… | La cámara baja sin cortes por la pared del cañón, de la superficie hasta ella; un medidor de profundidad corre | 1.397 m |
-| 8,3–11,9 | Crabs walked right up… | Un cangrejo camina hasta su brazo, ella no se mueve. Rayos X de su cuerpo: el estómago vacío. Mauricio pequeño en un rincón, sorprendido | — |
-| 11,9–13,9 | But would her babies ever hatch? | Zoom a un huevo: una silueta diminuta dentro, con "?" | ? |
-| 13,9–17,9 | They came back eighteen times… | El foco del robot se enciende una y otra vez; contador de visitas 1→18; su piel pierde color en cada visita (zoom a las células de color que se apagan) | 18 |
-| 17,9–19,9 | Inside the eggs, tiny eyes appeared. | **Zoom anatómico:** dentro del huevo, el embrión con dos ojos oscuros y el saco de yema | — |
-| 19,9–21,9 | Then one day, she was gone. | La misma pared de roca, vacía; el foco barre la roca buscándola | — |
-| 21,9–25,8 | Her eggs were empty… biggest octopus babies… | Cápsulas rotas y vacías; las crías salen nadando. Comparación de tamaño con una cría de pulpo normal | ~160 |
-| 25,8–30,5 | Right now, two miles down, six thousand mothers… | La cámara sigue bajando hasta el "jardín": miles de pulpos nacarados sobre la roca, el agua tibia temblando sobre las grietas | 6,000 |
-| 30,5–33,8 | …under two years instead of five. | Dos relojes de arena: el del agua tibia se vacía rápido, el del agua fría casi no se mueve | <2 vs 5 años |
-| 33,8–36,4 | And every one of them will die. Why? | Las madres del jardín se apagan una a una; Mauricio con "?" | — |
-| 36,4–40,4 | Two tiny glands between their eyes… | **Zoom anatómico en rayos X** a la cabeza: el cerebro, y dos glándulas naranjas entre los ojos que mandan ondas al cuerpo; la boca se cierra | 2 |
-| 40,4–45,0 | Remove them, and a mother leaves her eggs… | Las glándulas se apagan en gris; la madre suelta los huevos, atrapa un cangrejo y come; un calendario suma meses | 1977 |
-| 45,0–49,7 | Would you give four and a half years…? | Mauricio con linterna frente a la pared de roca; el último fotograma es igual al primero (bucle) | — |
+| 0–3,6 | This mom guarded her eggs… | Gancho de arriba, con el cangrejo acercándose | 4.5 YEARS |
+| 3,6–4,6 | Then she vanished. | La roca sin ella; el foco la busca | — |
+| 4,6–7,9 | Almost a mile down, scientists checked on her eighteen times. | El robot submarino baja sin cortes por la pared del cañón con un medidor de profundidad; llega a ella y el contador de visitas corre 1→18 | 18 |
+| 7,9–11,6 | Crabs walked right up… They never saw her eat. | Un cangrejo camina hasta su brazo y ella no se mueve. Rayos X de su cuerpo: el estómago vacío. Mauricio pequeño en un rincón, sorprendido | — |
+| 11,6–13,2 | Each visit, she was paler. | Zoom a su piel: las células de color se apagan y pasa de morado a casi blanco | — |
+| 13,2–15,2 | But would her babies make it? | Zoom a un huevo: una silueta diminuta dentro, con "?" | ? |
+| 15,2–17,2 | Inside the eggs, tiny eyes appeared. | **Zoom anatómico:** dentro del huevo, el embrión con dos ojos oscuros y el saco de yema | — |
+| 17,2–20,5 | On the last visit, her eggs were empty. They'd hatched. | Cápsulas rotas y vacías; las crías salen nadando | ~160 |
+| 20,5–22,5 | The biggest octopus babies ever seen. | Comparación de tamaño con una cría de pulpo normal | — |
+| 22,5–27,2 | Right now, two miles down, six thousand mothers… | La cámara sigue bajando hasta el "jardín": miles de pulpos nacarados sobre la roca, el agua tibia temblando sobre las grietas | 6,000 |
+| 27,2–30,5 | …under two years instead of five. | Dos relojes de arena: el del agua tibia se vacía rápido, el del agua fría casi no se mueve | <2 vs 5 años |
+| 30,5–33,1 | And every one of them will die. Why? | Las madres del jardín se apagan una a una; Mauricio con "?" | — |
+| 33,1–37,1 | Two tiny glands between their eyes… | **Zoom anatómico en rayos X** a la cabeza: el cerebro, y dos glándulas naranjas entre los ojos que mandan ondas al cuerpo; la boca se cierra | 2 |
+| 37,1–41,7 | Remove them, and a mother leaves her eggs… | Las glándulas se apagan en gris; la madre suelta los huevos, atrapa un cangrejo y come; un calendario suma meses | 1977 |
+| 41,7–46,4 | Would you give four and a half years…? | Mauricio con linterna frente a la pared de roca; el último fotograma es igual al primero (bucle) | — |
 
 ## Título y miniatura (borrador)
 
@@ -92,13 +108,13 @@ Después de grabar, mide la toma: si pasa de 55 s, acelérala con `atempo` como 
 
 ## Datos verificados y matices
 
-- **"Four and a half years" y "longer than any animal ever recorded":** una hembra de *Graneledone boreopacifica* empolló sus huevos desde mayo de 2007 hasta septiembre de 2011: **53 meses**. Es el periodo de empollar más largo conocido de cualquier animal. El récord anterior de un pulpo era de 14 meses (*Bathypolypus arcticus*, en laboratorio). Los 53 meses son el mínimo observado: no se sabe cuándo empezó exactamente (Robison, Seibel y Drazen, *PLOS ONE*, 2014).
-- **"Almost a mile down":** estaba a 1.397 m (4.583 pies) en el cañón de Monterey, frente a California central. Una milla son 1.609 m.
-- **"Crabs walked right up to her. Scientists never saw her eat":** el artículo dice que cangrejos litódidos y camarones estaban a menudo muy cerca de ella, y que no hay ninguna prueba de que las hembras coman mientras empollan.
-- **"They came back eighteen times":** MBARI volvió al sitio 18 veces en esos cuatro años y medio.
-- **"Paler each time":** su manto pasó de morado pálido a casi blanco.
+- **"Four and a half years" (y el récord, que va en el título y la descripción):** una hembra de *Graneledone boreopacifica* empolló sus huevos desde mayo de 2007 hasta septiembre de 2011: **53 meses**. Es el periodo de empollar más largo conocido de cualquier animal. El récord anterior de un pulpo era de 14 meses (*Bathypolypus arcticus*, en laboratorio). Los 53 meses son el mínimo observado: no se sabe cuándo empezó exactamente (Robison, Seibel y Drazen, *PLOS ONE*, 2014).
+- **"Almost a mile down, scientists checked on her eighteen times":** estaba a 1.397 m (4.583 pies) en el cañón de Monterey, frente a California central. Una milla son 1.609 m.
+- **"Crabs walked right up to her. They never saw her eat":** el artículo dice que cangrejos litódidos y camarones estaban a menudo muy cerca de ella, y que no hay ninguna prueba de que las hembras coman mientras empollan.
+- **"Eighteen times":** MBARI volvió al sitio 18 veces en esos cuatro años y medio.
+- **"Each visit, she was paler":** su manto pasó de morado pálido a casi blanco.
 - **"Tiny eyes appeared":** los ojos oscuros de los embriones se veían dentro de las cápsulas hacia el mes 43.
-- **"Then one day, she was gone. Her eggs were empty":** en la visita de septiembre de 2011 ella ya no estaba, y en la roca quedaban los restos rotos de las cápsulas vacías. Por los videos calcularon que eran entre 155 y 165 huevos.
+- **"Then she vanished" y "on the last visit, her eggs were empty":** en la visita de septiembre de 2011 ella ya no estaba, y en la roca quedaban los restos rotos de las cápsulas vacías. Por los videos calcularon que eran entre 155 y 165 huevos.
 - **"The biggest octopus babies ever seen":** el artículo dice que sus crías son las más grandes y desarrolladas de todos los cefalópodos coleoideos conocidos (pulpos, calamares y sepias).
 - **"Two miles down, six thousand mothers… by warm springs":** es el "Octopus Garden", a 3.200 m (1,99 millas) junto al monte submarino Davidson, frente a California central. Son pulpos perla (*Muusoctopus robustus*), otra especie. En 2018 se contaron más de 6.000; puede haber hasta 20.000. Anidan donde sale agua tibia de las grietas (Barry et al., *Science Advances*, 2023).
 - **"Under two years instead of five":** allí los huevos tardan **1,8 años** de media. En el agua fría de alrededor (1,6 °C), los investigadores esperaban de 5 a 8 años, o más (MBARI). "Instead of five" se queda corto a propósito.
