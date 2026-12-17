@@ -110,6 +110,24 @@ Cada escena es un encuadre distinto. Hay un zoom fuerte en cada ventana donde la
 - **Miniatura:** `thumbnail.jpg`, la del usuario: "HER BRAIN KILLS HER" con el pulpo metiéndose el brazo en la boca. La primera versión ("EATING HERSELF", hecha con el arte del video) está en `thumbnail_v1.png`.
 - Descartados: "This Octopus Mom Eats Her Own Arms" (no abre ninguna pregunta), "Her own brain ordered her to die" y "Her brain has a switch that kills her after her eggs hatch" (repiten lo que dice la miniatura).
 
+## Resultados (v3, publicado el 17 dic 2026)
+
+Primeras 3 horas (18:39–21:36), 591 vistas interesadas:
+
+| Video | Se quedaron para mirar | Duración promedio | Parte vista |
+|---|---|---|---|
+| Rana | 59,1 % | 0:29 de 0:57 | ~51 % |
+| Tiburón | 60,3 % | 0:26 de 0:46 | ~57 % |
+| Tortuga | 49,7 % | 0:36 de 0:51 | ~71 % |
+| Pitón (primer día) | 60,8 % | 0:30 de 0:54 | 57 % |
+| **Pulpo v3 (3 h)** | **68,5 %** | **0:32 de 0:48** | **~67 %** |
+| Goldfish (40K, referencia) | 75,4 % | | |
+
+- Es el mejor "se quedaron para mirar" desde el goldfish, y la segunda mejor parte vista después de la tortuga. Es el primero que mejora las dos cifras a la vez.
+- 15 me gusta (2,5 %), 0 veces compartido. La pregunta final invita a comentar, no a compartir.
+- Las vistas subieron rápido entre las 20:00 y las 21:00 y después se aplanaron cerca de 590. Es la primera tanda de prueba del feed.
+- Pendiente: la curva de retención (Studio tarda hasta 2 días). Mirar sobre todo los segundos 4–9 y 22–35.
+
 ## Datos verificados y matices
 
 - **"This octopus is eating her own arms" y "Some rip off their own skin":** en laboratorio, algunas hembras de pulpo de dos manchas de California (*Octopus bimaculoides*) se arrancan trozos de piel y se comen las puntas de sus brazos mientras se consumen. El artículo lo llama "autocanibalismo de las puntas de los brazos o de las ventosas" (Wang y Ragsdale, *Journal of Experimental Biology*, 2018). No todas lo hacen.
