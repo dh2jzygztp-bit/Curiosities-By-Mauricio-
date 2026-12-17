@@ -1,5 +1,7 @@
 # Curiosities By Mauricio
 
+**Read `ESTADO.md` first:** which videos are made and published, what the channel's results taught us, and what is pending.
+
 ## Use the new Mauricio templates for every video
 
 - Make every new video with **`Mauricio-New-Plantels/`** (the "New Plantels" kit). That covers the new Mauricio rig (`mauricio.js`), the shot templates (`templates.js`), the story cast (`cast.js`), captions, sound effects and `tools/build.js`.
