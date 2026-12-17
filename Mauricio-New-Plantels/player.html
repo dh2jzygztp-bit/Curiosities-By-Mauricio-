@@ -28,6 +28,7 @@ body.preview #hud{display:block}
 <script src="tortoise-art.js"></script>
 <script src="python-art.js"></script>
 <script src="octopus-art.js"></script>
+<script src="wasp-art.js"></script>
 <script src="templates.js"></script>
 <script>
 'use strict';
@@ -118,11 +119,14 @@ function renderAt(t){
 // sound-effect cue list for tools/mix.py
 function sfxEvents(){
   const ev = [];
-  const add = (t, type, gain = 1) => { if (t >= 0 && t < TOTAL) ev.push([+t.toFixed(3), type, gain]); };
+  const add = (t, type, gain = 1, len) => { if (t >= 0 && t < TOTAL) ev.push(len ? [+t.toFixed(3), type, gain, len] : [+t.toFixed(3), type, gain]); };
+  // sound design written by hand: cfg.sfx [[time, kind, gain, length]] (absolute) and shot.sfx [[local time, kind, gain, length]]
+  (CFG.sfx || []).forEach(([t, k, g, l]) => add(t, k, g ?? 1, l));
   SHOTS.forEach((s, i) => {
-    if (i > 0){ const tr = s.in || 'cut'; add(s.s - (TRANS[tr] ? .12 : 0), tr === 'cut' ? 'tick' : tr === 'flash' ? 'hit' : 'whoosh', tr === 'cut' ? .5 : tr === 'dissolve' ? .35 : 1); }
+    if (i > 0 && !CFG.noCutSfx){ const tr = s.in || 'cut'; add(s.s - (TRANS[tr] ? .12 : 0), tr === 'cut' ? 'tick' : tr === 'flash' ? 'hit' : 'whoosh', tr === 'cut' ? .5 : tr === 'dissolve' ? .35 : 1); }
     const T = s.s, n = s.tpl_name;
     (s.hits || []).forEach(h => add(T + h, 'hit'));
+    (s.sfx || []).forEach(([h, k, g, l]) => add(T + h, k, g ?? 1, l));
     if (n === 'react') add(T, 'boom');
     if (n === 'title') (s.lines || []).forEach((_, j) => add(T + (s.at ?? .05) + j*(s.stagger ?? .4), j === s.lines.length - 1 ? 'boom' : 'hit'));
     if (n === 'nope') add(T + (s.stampAt ?? .55), 'stamp');

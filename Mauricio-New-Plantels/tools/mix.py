@@ -67,7 +67,105 @@ def alarm(length=2.0):
     return filt(s, hi=3000) * np.minimum(1, t / 0.05) * np.minimum(1, (length - t) / 0.2) * 0.22
 def rumble(length=2.0):
     t = T(length); return norm(filt(noise(length), hi=120)) * np.sin(np.pi * t / length) * 0.7
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble}
+
+
+# ---- horror / nature sound design (all synthesized, no samples, no music)
+def _place(out, s, t):
+    i = int(t * SR); j = min(len(out), i + len(s))
+    if i < len(out): out[i:j] += s[:j - i]
+def fall(length=0.9):
+    """a clump of dirt: a trickle of grains, small stones, then a dull thud on the ground"""
+    out = np.zeros(int(length * SR)); r = np.random.default_rng(3)
+    for _ in range(46):
+        t0 = r.uniform(0, 0.5) ** 1.4; g = filt(noise(0.03), lo=1800, hi=7000) * env(int(0.03 * SR), 0.0003, 0.006)
+        _place(out, g * r.uniform(0.15, 0.6), t0)
+    for _ in range(5):
+        t0 = r.uniform(0.25, 0.55); tt = T(0.08); g = np.sin(2 * np.pi * r.uniform(700, 1400) * tt) * env(len(tt), 0.0005, 0.012) + 0.6 * filt(noise(0.08), lo=900, hi=4000) * env(len(tt), 0.0005, 0.01)
+        _place(out, g * 0.5, t0)
+    tt = T(0.5); thud = np.sin(2 * np.pi * np.cumsum(55 + 70 * np.exp(-tt / 0.03)) / SR) * env(len(tt), 0.002, 0.12) + 0.5 * filt(noise(0.5), hi=400) * env(len(tt), 0.001, 0.08)
+    _place(out, thud * 1.1, 0.42)
+    return norm(out) * 0.85
+def buzz(length=1.2):
+    """wasp wings: a rough buzz around 180 Hz, wobbling in pitch and loudness"""
+    t = T(length); f = 175 + 18 * np.sin(2 * np.pi * 5.5 * t) + 8 * np.sin(2 * np.pi * 13 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR; saw = sum(np.sin(k * ph) / k for k in range(1, 14))
+    am = 0.7 + 0.3 * np.sin(2 * np.pi * 31 * t)
+    x = filt(saw * am, lo=120, hi=2600) + 0.15 * filt(noise(length), lo=300, hi=2000)
+    fade = np.minimum(1, t / 0.12) * np.minimum(1, (length - t) / 0.2)
+    return norm(x) * fade * 0.55
+def sting():
+    """a needle going in: a sharp hiss, a click and a short piercing whine falling away"""
+    t = T(0.6); f = 3200 * np.exp(-t / 0.12) + 600
+    whine = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.002, 0.16)
+    hiss = filt(noise(0.6), lo=3000) * env(len(t), 0.001, 0.05)
+    tt = T(0.6); body = np.sin(2 * np.pi * np.cumsum(90 + 120 * np.exp(-tt / 0.02)) / SR) * env(len(tt), 0.001, 0.07)
+    return norm(0.5 * whine + 0.8 * hiss + 0.9 * body) * 0.8
+def heart(length=2.0, rate=1.25):
+    """a slow, heavy heartbeat (lub-dub) for as long as asked"""
+    out = np.zeros(int(length * SR)); tt = T(0.35)
+    def thump(f0, a): return np.sin(2 * np.pi * np.cumsum(f0 + 40 * np.exp(-tt / 0.02)) / SR) * env(len(tt), 0.004, 0.09) * a
+    k = 0.0
+    while k < length:
+        _place(out, thump(48, 1.0), k); _place(out, thump(42, 0.7), k + 0.22); k += 1 / rate
+    return norm(filt(out, hi=220)) * 0.9
+def crunch():
+    """a snip of chitin: a fast run of dry cracks"""
+    out = np.zeros(int(0.35 * SR)); r = np.random.default_rng(5)
+    for k in range(9):
+        g = filt(noise(0.02), lo=1200, hi=9000) * env(int(0.02 * SR), 0.0002, 0.004)
+        _place(out, g * r.uniform(0.4, 1.0), k * 0.012 + r.uniform(0, 0.01))
+    tt = T(0.2); _place(out, np.sin(2 * np.pi * 180 * tt) * env(len(tt), 0.001, 0.03) * 0.5, 0)
+    return norm(out) * 0.8
+def squish(length=0.7):
+    """wet, slow sucking: low bubbling noise"""
+    t = T(length); x = filt(noise(length), lo=150, hi=900) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t) ** 2)
+    blips = sum(np.sin(2 * np.pi * np.cumsum(np.full(len(t), f) * (1 + 0.6 * t)) / SR) * np.exp(-((t - c) / 0.03) ** 2) for f, c in [(260, .1), (340, .28), (220, .45), (300, .6)])
+    return norm(x * env(len(t), 0.05, length * 0.6) + 0.5 * blips) * 0.6
+def scrape(length=1.0):
+    """pebbles dragged and dropped one by one"""
+    out = np.zeros(int(length * SR)); r = np.random.default_rng(9)
+    for k in range(int(length * 9)):
+        t0 = k / 9 + r.uniform(0, 0.05); tt = T(0.12)
+        g = filt(noise(0.12), lo=700, hi=3500) * env(len(tt), 0.001, 0.02) + np.sin(2 * np.pi * r.uniform(500, 900) * tt) * env(len(tt), 0.0005, 0.015) * 0.6
+        _place(out, g * r.uniform(0.4, 1.0), t0)
+    return norm(out) * 0.6
+def kick():
+    """a hard leg strike: a snap plus a punch"""
+    t = T(0.5); body = np.sin(2 * np.pi * np.cumsum(70 + 160 * np.exp(-t / 0.025)) / SR) * env(len(t), 0.001, 0.12)
+    snap = filt(noise(0.5), lo=900, hi=6000) * env(len(t), 0.0003, 0.025)
+    return norm(body + 0.9 * snap) * 0.95
+def creep(length=1.5):
+    """a rising dread: noise and two clashing tones climbing to a cut"""
+    t = T(length); u = t / length
+    f1 = 80 * 2 ** (2.5 * u); f2 = f1 * 1.06
+    tones = np.sin(2 * np.pi * np.cumsum(f1) / SR) + np.sin(2 * np.pi * np.cumsum(f2) / SR)
+    air = np.zeros_like(t); hop = 2048
+    n = noise(length)
+    for i in range(0, len(n), hop):
+        seg = n[i:i + hop * 2]
+        if len(seg) < 64: break
+        fc = 400 + 4000 * (i / len(n)) ** 2; air[i:i + len(seg)] += filt(seg, lo=fc * 0.6, hi=fc * 1.5, order=2) * np.hanning(len(seg))
+    return norm(0.5 * tones + air) * u ** 2 * np.minimum(1, (length - t) / 0.02) * 0.6
+def night(length=10.0):
+    """night ambience under everything: low wind and far-off insects, no melody"""
+    t = T(length); wind = filt(noise(length), hi=260) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t + 1) * np.sin(2 * np.pi * 0.11 * t))
+    out = norm(wind) * 0.5; r = np.random.default_rng(21)
+    for v in range(3):  # three far crickets, each chirping in bursts at its own pitch and pace
+        f0, rate = r.uniform(4200, 5600), r.uniform(1.1, 1.8); k = r.uniform(0, 1)
+        while k < length:
+            tt = T(0.16); ch = np.sin(2 * np.pi * f0 * tt) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 55 * tt))) * env(len(tt), 0.01, 0.08)
+            _place(out, ch * 0.05 * r.uniform(0.5, 1), k); k += 1 / rate + r.uniform(-0.1, 0.1)
+    fade = np.minimum(1, t / 0.05) * np.minimum(1, (length - t) / 0.3)
+    return out * fade
+def drone(length=4.0):
+    """a low, dark bed for the scenes under the ground: two beating low tones and rumble"""
+    t = T(length); x = np.sin(2 * np.pi * 46 * t) + 0.8 * np.sin(2 * np.pi * 48.5 * t) + 0.6 * norm(filt(noise(length), hi=140))
+    return norm(x) * np.minimum(1, t / 0.6) * np.minimum(1, (length - t) / 0.6) * 0.55
+
+SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble,
+       'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'scrape': scrape, 'kick': kick,
+       'creep': creep, 'night': night, 'drone': drone}
+LENGTHED = {'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone'}
 
 
 def decode(path, start=0.0, length=None):
@@ -108,10 +206,12 @@ def main():
         v = decode(a.voice); voice[:min(N, len(v))] = v[:N]
     sfx = np.zeros(N)
     cache = {}
-    for t, kind, gain in json.load(open(a.events)):
+    for e in json.load(open(a.events)):
+        t, kind, gain = e[:3]; ln = e[3] if len(e) > 3 and kind in LENGTHED else None
         if kind not in SFX: continue
-        if kind not in cache: cache[kind] = SFX[kind]()
-        s = cache[kind]; i = int(t * SR); j = min(N, i + len(s))
+        key = (kind, ln)
+        if key not in cache: cache[key] = SFX[kind](ln) if ln else SFX[kind]()
+        s = cache[key]; i = int(t * SR); j = min(N, i + len(s))
         if i < N: sfx[i:j] += s[:j - i] * gain
     # SFX sit a little lower when someone is talking
     duck_v = np.clip(follower(voice) / 0.05, 0, 1) if a.voice else np.zeros(N)

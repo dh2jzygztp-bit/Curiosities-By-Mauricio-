@@ -76,6 +76,38 @@ Después de grabar, mide la toma: si pasa de 55 s, se acelera con `atempo`.
 
 Solo números en pantalla ("3", "63%"); nada de palabras dibujadas.
 
+## Video final (v1, 17 dic 2026)
+
+- **Voz:** toma B de ElevenLabs (Liam), con las pausas recortadas a partir de los huecos entre palabras y acelerada un 4 % (49,50 s). El video dura 49,90 s: los últimos 0,40 s vuelven al fotograma 0 (bucle).
+- **Sin música:** solo efectos sintetizados en `tools/mix.py`:
+  - tierra que cae al empezar (0 s), zumbido de alas, aguijonazos, latido, crujidos, sorbos, piedras, patadas, subidas de tensión;
+  - un fondo de noche (viento y grillos lejanos) en todo el video y un zumbido grave bajo tierra.
+- **Ambiente:** suelo del bosque a contraluz de un atardecer rojo sangre, siluetas negras. El gancho arranca con el sol todavía fuerte (luz 114 en el fotograma 0, "Gancho OK") y se apaga mientras van hacia la tumba. Bajo tierra es casi negro; los rayos X son verde enfermizo.
+- **Escenas:** viven en `../Mauricio-New-Plantels/wasp-art.js`.
+
+| Tiempo | Escena | Zoom fuerte |
+|---|---|---|
+| 0–3,0 | La avispa lleva a la cucaracha por el muñón hacia la madriguera; cae tierra | Al ojo muerto en "zombie", luego dentro del agujero en "grave" |
+| 3,0–4,4 | Sus patas caminan solas | Al ojo en "stop" |
+| 4,4–6,8 | Ella cae sobre su espalda ("½") y la pica | Al aguijón en "stung" y "twice" |
+| 6,8–8,1 | Lupa de rayos X: el centro nervioso del pecho, las patas se congelan | A las patas en "legs" |
+| 8,1–9,7 | Rayos X de la cabeza: el aguijón entra al cerebro | Al cerebro en "brain" |
+| 9,7–12,4 | Le corta las antenas y bebe la gota | A la gota en "blood" |
+| 12,4–15,3 | La pasea como a un perro | A la "correa" en "stump"; aparece la madriguera en "dog" |
+| 15,3–18,4 | Mauricio; detrás, una cucaracha que se defiende | — |
+| 18,4–21,3 | Corte de la madriguera: bajan por el túnel, pone el huevo | A la pata en "lays" |
+| 21,3–23,4 | Tapa la entrada con piedras, la luz se cierra | Al ojo que aún brilla en "alive" |
+| 23,4–27,0 | "3" días; el huevo se abre y la larva bebe | A la larva en "hatches" |
+| 27,0–28,4 | Rayos X: la larva se mete en el cuerpo | En "chews" |
+| 28,4–31,9 | Dentro del abdomen: rocía y los gérmenes mueren | — |
+| 31,9–35,3 | La cáscara se raja y sale una avispa nueva | A su ojo en "crawls" |
+| 35,3–37,3 | Mauricio: ¿cómo escapan las afortunadas? | — |
+| 37,3–39,1 | La ve venir y se pone de puntillas | A las patas en "tall" |
+| 39,1–41,6 | Tres patadas en la cabeza | En cada patada |
+| 41,6–44,9 | Anillo que se llena hasta "63%" | Al número |
+| 44,9–46,8 | Una cucaracha joven no puede: picada, todo pierde el color | En "never" |
+| 46,8–49,9 | Mauricio pregunta: ¿patearías o la seguirías?; vuelve al fotograma 0 | — |
+
 ## Título y miniatura (ideas, se deciden después del video)
 
 - **Título:** "Why this cockroach follows the wasp that kills it" (abre una pregunta y repite el gancho).
