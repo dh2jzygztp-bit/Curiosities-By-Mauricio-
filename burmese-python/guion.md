@@ -134,6 +134,38 @@ In 2015, biologists in Florida found an 11-foot Burmese python that had swallowe
 
 Source: Dorcas et al., PNAS (2012)
 
+## Resultados: curva de retención (Studio, 16–17 dic 2026)
+
+Se quedaron para mirar: 61,2 %. Duración promedio: 0:30 de 0:54 (57 %). Casi todo el público es nuevo y no suscrito. La exportación de Studio da la retención segundo a segundo:
+
+| Tramo | Lo que se oye | Retención | Pierde |
+|---|---|---|---|
+| 0–4 | "This snake swallowed a deer heavier than itself" | 122 → 107 % | 15 (normal: más de 100 % = gente que lo vuelve a ver) |
+| 4–10 | "tens of thousands of them are on the loose. But how does a whole deer fit inside? Its jaw doesn't unhinge" | 107 → 73 % | **34, la peor caída** |
+| 10–22 | la barbilla, la boca, el de 15 pies, 77 lb | 73 → 54 % | 19 (1,6 por segundo) |
+| 22–30 | el corazón +40 %, "none of these pythons should be here", los años 80 | 54 → 46 % | 8 |
+| 30–51 | mapaches, conejos, pago por pie, espías, conejos robot, 23.000 | 46 → 37 % | 9 (0,45 por segundo) |
+| 51–54 | la pregunta final | 37 → 30 % | normal |
+
+- **La regla "giro + pregunta entre los segundos 3 y 9" no lo arregló.** Del segundo 4 al 9 perdió 31 puntos. La rana perdió 38, el tiburón 35 y el goldfish 14.
+- **Lo peor fue entre los segundos 5 y 7 (−7,5 por segundo):** "of them are on the loose / But how".
+  - En 3 segundos la voz cambia de tema dos veces: del ciervo a la invasión, y de vuelta al ciervo.
+  - La pantalla también cambia: de la serpiente con el ciervo a un pantano visto desde arriba, y después a Mauricio pensando.
+  - El goldfish, en cambio, sigue con la misma historia ("Happy ending, right? Wrong.").
+- **El segundo acto aguanta como el goldfish:** del segundo 30 al 51 perdió solo 9 puntos; el goldfish perdió 11 del 30 al 50. La invasión y los trucos de los humanos son la parte fuerte. Explicar la anatomía (segundos 10–22) es la parte floja.
+- **Caídas pequeñas:**
+  - "skin. So" (segundo 13, −2,7): la voz repite la misma idea con otras palabras ("its mouth opens wider than its own head").
+  - "77" (segundo 19, −2,2): 3 s dentro de una escena de 4,9 s.
+  - "a few pet pythons" (segundo 28, −2,4): la historia de cómo llegaron.
+- **Los que vuelven al canal** (unas 40 personas, muestra pequeña) aguantan mucho más: 83 % en el segundo 10, frente al 72 % de los nuevos.
+
+### Reglas que salen de esta curva
+
+1. **La segunda frase sigue con la misma imagen y la misma historia del gancho.** Nada de cambiar de tema antes del segundo 10. Si el video tiene dos temas, el segundo va en el segundo acto (hacia el segundo 25).
+2. **Mauricio no sale antes del segundo 10:** el animal se queda en pantalla.
+3. **Nunca dos frases seguidas que solo explican cómo funciona algo.** Cada una termina en una consecuencia o en un número. Tampoco se repite una idea con otras palabras.
+4. **Lo que mejor aguanta (el daño, los humanos, lo raro) va antes**, no al final.
+
 ## Datos verificados y matices
 
 - **"A deer heavier than itself":** en abril de 2015, en el Parque Estatal Collier-Seminole, la Conservancy of Southwest Florida halló una pitón hembra de 11 pies (14,29 kg, 31,5 lb) que había tragado un cervatillo de ciervo de cola blanca de 15,88 kg (35 lb). El cervatillo pesaba un 111 % de lo que pesaba la serpiente. Se publicó en *Herpetological Review* en marzo de 2018.

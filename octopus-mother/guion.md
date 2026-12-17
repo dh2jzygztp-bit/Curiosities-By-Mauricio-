@@ -119,14 +119,14 @@ Primeras 3 horas (18:39–21:36), 591 vistas interesadas:
 | Rana | 59,1 % | 0:29 de 0:57 | ~51 % |
 | Tiburón | 60,3 % | 0:26 de 0:46 | ~57 % |
 | Tortuga | 49,7 % | 0:36 de 0:51 | ~71 % |
-| Pitón (primer día) | 60,8 % | 0:30 de 0:54 | 57 % |
+| Pitón (2 días) | 61,2 % | 0:30 de 0:54 | 57 % |
 | **Pulpo v3 (3 h)** | **68,5 %** | **0:32 de 0:48** | **~67 %** |
 | Goldfish (40K, referencia) | 75,4 % | | |
 
 - Es el mejor "se quedaron para mirar" desde el goldfish, y la segunda mejor parte vista después de la tortuga. Es el primero que mejora las dos cifras a la vez.
 - 15 me gusta (2,5 %), 0 veces compartido. La pregunta final invita a comentar, no a compartir.
 - Las vistas subieron rápido entre las 20:00 y las 21:00 y después se aplanaron cerca de 590. Es la primera tanda de prueba del feed.
-- Pendiente: la curva de retención (Studio tarda hasta 2 días). Mirar sobre todo los segundos 4–9 y 22–35.
+- Pendiente: la curva de retención (Studio tarda hasta 2 días). Mirar sobre todo los segundos 4–9 y 22–35. Compararla con la pitón, que perdió 31 puntos entre los segundos 4 y 9 (ver `burmese-python/guion.md`). El pulpo sigue con el mismo animal en la segunda frase ("And her own brain told her to") y Mauricio no sale hasta el segundo 15; el único riesgo en ese tramo es que kLay dura 4,1 s (5,3–9,4).
 
 ## Datos verificados y matices
 
