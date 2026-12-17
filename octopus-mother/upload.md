@@ -10,11 +10,16 @@ cd Mauricio-New-Plantels && node tools/thumb.js ../octopus-mother/video.js ../oc
 
 ## Título (34 caracteres)
 
-This Octopus Mom Eats Her Own Arms
+Why this octopus eats her own arms
 
-- Repite la primera frase del video ("This octopus is eating her own arms"): lo que promete el título llega en el segundo 1.
-- No repite la miniatura. El título dice el horror y la miniatura dice la causa.
-- Es corto y no se corta en el teléfono.
+- Abre una pregunta (regla 1: siempre una pregunta abierta) y coincide con lo que la gente busca ("why do octopus eat their own arms").
+- Coincide con la primera frase del video ("This octopus is eating her own arms"). La respuesta llega en el segundo 3 ("And her own brain told her to"), y entonces el video abre otra pregunta.
+- La miniatura insinúa la respuesta ("HER BRAIN KILLS HER") sin cerrar la duda de por qué su cerebro haría eso.
+
+### Descartados
+
+- This Octopus Mom Eats Her Own Arms: afirma algo pero no abre ninguna pregunta.
+- Her own brain ordered her to die, y Her brain has a switch that kills her after her eggs hatch: repiten lo que dice la miniatura.
 
 ## Descripción (pegar tal cual, sin hashtags, como HB)
 

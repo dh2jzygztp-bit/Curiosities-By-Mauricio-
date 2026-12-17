@@ -8,7 +8,7 @@
 // Scenes live in ../Mauricio-New-Plantels/octopus-art.js. Facts and sources: guion.md. The rejected v2 is in v2/.
 VIDEO({
   voice:'voice.mp3', env:'voice_env.js',
-  title: "This Octopus Mom Eats Her Own Arms",
+  title: "Why this octopus eats her own arms",
   total: 48.28, fadeIn: false, fadeOut: false,   // no black at either end: the last frame loops into the first
   captionStyle: {one:true, y:1260, size:100, hot:'#FFC72C'},
   captions: [

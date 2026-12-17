@@ -106,9 +106,9 @@ Cada escena es un encuadre distinto. Hay un zoom fuerte en cada ventana donde la
 
 ## Título y miniatura (elegidos)
 
-- **Título:** "This Octopus Mom Eats Her Own Arms". Repite la primera frase del video, así que lo que promete se cumple en el primer segundo. El título y la miniatura dicen dos cosas distintas: el título, el horror; la miniatura, la causa.
+- **Título:** "Why this octopus eats her own arms" (elegido por el usuario). Abre una pregunta y repite la primera frase del video, así que lo que promete se cumple en los primeros segundos. El título y la miniatura dicen dos cosas distintas: el título, el horror; la miniatura, la causa.
 - **Miniatura:** `thumbnail.jpg`, la del usuario: "HER BRAIN KILLS HER" con el pulpo metiéndose el brazo en la boca. La primera versión ("EATING HERSELF", hecha con el arte del video) está en `thumbnail_v1.png`.
-- Descartados: "Her own brain ordered her to die" y "Her brain has a switch that kills her after her eggs hatch". El segundo es largo (58 caracteres) y repite lo que dice la miniatura.
+- Descartados: "This Octopus Mom Eats Her Own Arms" (no abre ninguna pregunta), "Her own brain ordered her to die" y "Her brain has a switch that kills her after her eggs hatch" (repiten lo que dice la miniatura).
 
 ## Datos verificados y matices
 
