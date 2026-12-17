@@ -498,290 +498,641 @@ function ring(c, x, y, R, u, col, w = 26){ c.save(); c.lineCap = 'round'; c.stro
 // a depth gauge number that rolls up while the camera dives
 const fmt = v => Math.round(v).toLocaleString('en-US');
 
-// ===================================================================== SCENES (times are the voice's: ../octopus-mother/words.json)
-// the nest on the canyon wall: she sits at (NX, NY), her eggs hang below her at (EX, EY)
-const NX = 540, NY = 760, NS = 1.12, EX = 540, EY = 1150, ES = 1.08;
-const EYE_L = [NX - 88*NS, NY - 10*NS], EYE_R = [NX + 88*NS, NY - 10*NS], MANT = [NX, NY - 150*NS];
-function nest(c, t, o = {}){
-  if (o.water !== false) sea(c, {top: '#62BED2', mid: '#2C88A4', deep: '#145474'});
-  wall(c, t, {seed: 21, lx: o.lx ?? 640, ly: o.ly ?? 900, lr: o.lr ?? 1250, c1: o.c1 || 'rgb(214,224,226)', c2: o.c2 || 'rgb(38,92,126)', keep: [540, 1000, 430]});
-  if (o.fadeTop){ c.fillStyle = lg(c, 0, -900, 0, -150, [[0, '#16577A'], [1, 'rgba(22,87,122,0)']]); c.fillRect(-1500, -1000, W + 3000, 860); }
-  if (o.eggs !== false) eggs(c, EX, EY, ES, {t, stage: o.stage ?? .45, empty: o.empty || 0});
-  if ((o.she ?? 1) > 0) octo(c, NX + (o.dx || 0), NY + (o.dy || 0), NS, {t, pale: o.pale || 0, alpha: o.she ?? 1, reach: o.reach || 0, hug: o.hug || 0, tired: o.tired || 0, look: o.look || 0, blink: o.blink || 0, len: o.len});
-  if (o.crab) crab(c, o.crab[0], o.crab[1], o.crab[2], {t, walk: o.crab[3], flip: o.crab[4]});
-  pool2(c, o.lx ?? 660, o.ly ?? 860, 760, 640, o.pool ?? .7);
-  snow(c, t, {n: 70});
-}
-// the robot sub's two floodlights from the top right, aimed at (ax, ay)
-function lamps(c, t, a, ax = NX, ay = NY + 120, x = 1180, y = 60){ const an = Math.atan2(ay - y, ax - x); beam(c, x, y, an, .3, 1900, a); beam(c, x - 120, y - 40, an + .04, .26, 1800, a*.7); }
-
-// 0–3.50 "This mom guarded her eggs for four and a half years." Frame 0: bright, wide, her on her eggs, a crab coming, 4.5 YEARS.
-// Crash zoom into her eye on "mom", down to the eggs on "eggs", slam back out on "four" with the number.
-S.oHook = (c, t, lt, k, s, X) => {
-  c.save(); cam(c, t, [[0, 540, 940, 1.0], [0.42, EYE_L[0] + 40, EYE_L[1], 2.5, 'o'], [0.95, EYE_L[0] + 40, EYE_L[1], 2.65, 'l'], [1.32, EX, EY - 10, 2.3, 'o'], [1.62, 540, 980, 1.08, 'b'], [3.5, 540, 1010, 1.2, 'l']]);
-  const cx = lerp(90, 280, seg(t, -.8, 3.5)), cy = lerp(1650, 1570, seg(t, -.8, 3.5));
-  nest(c, t, {stage: .5, reach: .35*seg(t, 2.4, 3.1), hug: .4*seg(t, 2.4, 3.1), look: -.6*seg(t, 2.2, 2.6), crab: [cx, cy, .6, t*7]});
-  lamps(c, t, .55);
-  // the crab's target: a soft gold ring on the eggs it walks to
-  dashRing(c, EX - 120, EY + 60, 150, 90, .55*seg(t, 2.2, 2.6)*(1 - seg(t, 3.3, 3.5)), '255,205,90', 6, t);
+// ===================================================================== V3: A REAL, SINISTER OCTOPUS (side / three-quarter view, facing left)
+// HB rule: animals inside the video are realistic (no outline, no cartoon face), lit from one corner, depth of field.
+// (x, y) = the eye; s scale (body ~900 px long at s 1). Options:
+//   t time, pal 'two' (pale two-spot mother) | 'deep' (purple deep-sea mother) | 'grey' (dead), pale 0..1, feed 0..1 (an arm curls into her mouth),
+//   chew 0..1 (that arm's tip ragged), tear 0..1 (torn skin on the mantle), gland 0..1 (the optic glands glow through the head),
+//   look -1..1, wave (arm sway), limp 0..1 (arms hang, dead), reach 0..1 (one arm reaches forward), alpha
+const PAL = {
+  two: {base:'#B7A59B', hi:'#EFE4DA', sh:'#4B3A3C', mot:'#6E5650', web:'#5A4644', suck:'#F1E3D8', suckIn:'#A88E86', spot:'#3BA7F2'},
+  deep: {base:'#9A6496', hi:'#E9C6E2', sh:'#371B3C', mot:'#5A2C5C', web:'#4A2648', suck:'#F2DCE8', suckIn:'#A07A98', spot:null},
+  grey: {base:'#A9A9A6', hi:'#E6E6E2', sh:'#4A4C50', mot:'#77787A', web:'#55575A', suck:'#E2E2DE', suckIn:'#9A9A98', spot:null}};
+const LT = [-.62, -.78]; // the key light comes from the top left
+function palOf(o){ const P = PAL[o.pal || 'two'], p = o.pale || 0; if (!p) return P;
+  const W2 = {base:'#E6E0DC', hi:'#FFFFFF', sh:'#8E8890', mot:'#C8C0BC', web:'#A49CA0', suck:'#FFFFFF', suckIn:'#CFC6C4', spot:P.spot};
+  const R = {}; for (const k in P) R[k] = P[k] && P[k][0] === '#' ? mix(P[k], W2[k] || P[k], p) : P[k]; return R; }
+// the arms: [base x, base y, angle deg (0 = right, 90 = down), length, curl, front?]
+const ARM2 = [
+  [118, 96, 28, 470, .55, 0], [70, 118, 52, 520, -.45, 0], [-96, 92, 188, 470, -.6, 0], [-70, 112, 160, 520, .5, 0],   // behind
+  [96, 124, 64, 560, .6, 1], [40, 136, 86, 600, -.5, 1], [-14, 138, 112, 600, .55, 1], [-58, 130, 138, 580, -.65, 1]]; // in front
+function arm2Pts(i, t, o){ const [bx, by, a0, L0, cu] = ARM2[i], N = 30, P = []; const limp = o.limp || 0;
+  let x = bx, y = by, a = lerp(a0, 90 + (a0 - 90)*.35, limp)*Math.PI/180; const L = L0*(1 - .08*limp);
+  if (o.reach && i === 7) a -= o.reach*.9;
+  for (let k = 0; k <= N; k++){ const f = k/N; P.push([x, y]);
+    const sw = Math.sin(t*(1.1 + i*.17) - k*.28 + i*2.1)*(.035 + .05*f)*(o.wave ?? 1)*(1 - .7*limp);
+    const curl = cu*(.004 + .22*Math.pow(f, 2.6))*(1 - .6*limp) + sw;
+    a += curl; x += Math.cos(a)*L/N; y += Math.sin(a)*L/N; }
+  return P; }
+// a realistic arm: tapered tube, lit edge, dark edge, a double row of suckers along the underside
+function arm2(c, P, w0, w1, C, o = {}){ const n = P.length, {Lf, Rt} = tube(c, P, w0, w1);
+  c.fillStyle = C.base; c.fill(); c.save(); c.clip();
+  // shading: per segment, the side that faces the light gets a highlight band, the other a shadow band
+  for (let k = 0; k < n - 1; k++){ const [x0, y0] = P[k], [x1, y1] = P[k + 1], dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1; let nx = -dy/l, ny = dx/l;
+    if (nx*LT[0] + ny*LT[1] < 0){ nx = -nx; ny = -ny; } const w = lerp(w0, w1, Math.pow(k/(n - 1), .8));
+    c.strokeStyle = C.hi; c.globalAlpha = .55; c.lineWidth = w*.55; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0 + nx*w*.55, y0 + ny*w*.55); c.lineTo(x1 + nx*w*.55, y1 + ny*w*.55); c.stroke();
+    c.strokeStyle = C.sh; c.globalAlpha = .6; c.lineWidth = w*.7; c.beginPath(); c.moveTo(x0 - nx*w*.75, y0 - ny*w*.75); c.lineTo(x1 - nx*w*.75, y1 - ny*w*.75); c.stroke(); }
+  c.globalAlpha = .18; c.fillStyle = texPat(c); c.fillRect(-3000, -3000, 6000, 6000);
   c.restore();
-  speed(c, W/2, H/2, .5*bump(t, .05, .4) + .45*bump(t, 1.55, .35), 11);
-  const pk = 1 + .28*bump(t, 1.6, .35);
-  num(c, '4.5', 540, 300, 270*pk, 'gold', 1);
-  num(c, 'YEARS', 540, 470, 110*pk, 'white', 1);
-  END(c, t, {n: 14, col: '220,245,255'});
-};
-// 3.50–5.28 "Then she vanished." The same wall: she fades into drifting specks, a dashed ghost is left, the light searches, the eggs sink into shadow
-S.oVanish = (c, t, lt, k, s, X) => {
-  const v = seg(t, 4.2, 4.78);
-  c.save(); cam(c, t, [[3.5, 540, 1000, 1.22], [4.15, 540, 900, 1.3, 'l'], [4.5, 540, 820, 1.55, 'b'], [5.28, 540, 820, 1.6, 'l']]);
-  nest(c, t, {stage: .5, she: 1 - v, pool: .7 - .4*v, lx: 660 + 260*Math.sin((t - 3.5)*2.2)*v, reach: .35, hug: .4});
-  // the eggs go dark: nobody can see if they are alive
-  c.save(); const sg = c.createRadialGradient(EX, EY + 40, 60, EX, EY + 40, 520); sg.addColorStop(0, `rgba(6,22,34,${.78*v})`); sg.addColorStop(1, 'rgba(6,22,34,0)'); c.fillStyle = sg; c.fillRect(EX - 600, EY - 500, 1200, 1100); c.restore();
-  // specks rising where she was
-  if (v > 0){ const r = rng(19); c.save(); c.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 160; i++){ const a = r()*TAU, d = Math.sqrt(r()), x0 = NX + Math.cos(a)*d*190*NS, y0 = NY - 120*NS + Math.sin(a)*d*260*NS, u = clamp((t - 4.2 - r()*.3)/.9);
-      if (u <= 0) continue; const x = x0 + Math.sin(u*6 + i)*30*u, y = y0 - 260*u*(.5 + r()), R = (3 + r()*7)*(1 - u*.6);
-      c.fillStyle = `rgba(${r() > .5 ? '240,200,240' : '200,240,255'},${.85*(1 - u)})`; c.beginPath(); c.arc(x, y, R, 0, TAU); c.fill(); } c.restore();
-    c.save(); c.globalAlpha = .8*v; c.strokeStyle = 'rgba(230,240,255,.9)'; c.lineWidth = 5; c.setLineDash([22, 16]); c.lineDashOffset = -t*40; c.shadowColor = 'rgba(160,230,255,.8)'; c.shadowBlur = 14;
-    c.beginPath(); c.ellipse(MANT[0], MANT[1], 168*NS, 206*NS, 0, 0, TAU); c.stroke(); c.beginPath(); c.ellipse(NX, NY + 10*NS, 132*NS, 96*NS, 0, Math.PI*.1, Math.PI*.9, true); c.stroke(); c.restore(); }
-  lamps(c, t, .5 - .15*v, NX + 300*Math.sin((t - 3.5)*2.2)*v, NY);
+  // suckers on the shadow side (the underside), two rows, smaller toward the tip
+  if (o.suckers !== false) for (let k = 3; k < n - 2; k++){ const [x0, y0] = P[k], [x1, y1] = P[k + 1], dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1; let nx = -dy/l, ny = dx/l;
+    if (nx*LT[0] + ny*LT[1] > 0){ nx = -nx; ny = -ny; } const w = lerp(w0, w1, Math.pow(k/(n - 1), .8)), R = w*.36;
+    for (const off of [.62, .98]){ const sx = x0 + nx*w*off + dx*(off > .8 ? .5 : 0), sy = y0 + ny*w*off + dy*(off > .8 ? .5 : 0), ang = Math.atan2(ny, nx);
+      c.save(); c.translate(sx, sy); c.rotate(ang); c.fillStyle = C.suck; c.beginPath(); c.ellipse(0, 0, R*.62, R, 0, 0, TAU); c.fill();
+      c.fillStyle = C.suckIn; c.beginPath(); c.ellipse(R*.1, 0, R*.3, R*.52, 0, 0, TAU); c.fill(); c.restore(); } }
+  return {Lf, Rt}; }
+// skin texture for a clipped body part: blotches, a reticulated net, little warts lit from the top left
+function skin2(c, cx, cy, rx, ry, C, seed, o = {}){ const r = rng(seed);
+  for (let i = 0; i < 30; i++){ const a = r()*TAU, d = Math.sqrt(r()), x = cx + Math.cos(a)*d*rx, y = cy + Math.sin(a)*d*ry, R = 20 + r()*50;
+    c.fillStyle = C.mot; c.globalAlpha = .22; c.beginPath(); for (let k = 0; k <= 9; k++){ const b = k/9*TAU, rr = R*(.7 + .5*r()); k ? c.lineTo(x + Math.cos(b)*rr, y + Math.sin(b)*rr*.8) : c.moveTo(x + Math.cos(b)*rr, y + Math.sin(b)*rr*.8); } c.fill(); }
+  c.globalAlpha = .2; c.strokeStyle = C.sh; c.lineWidth = 2.5;
+  for (let i = 0; i < 60; i++){ const a = r()*TAU, d = Math.sqrt(r()), x = cx + Math.cos(a)*d*rx, y = cy + Math.sin(a)*d*ry; c.beginPath(); c.moveTo(x, y);
+    c.quadraticCurveTo(x + (r() - .5)*60, y + (r() - .5)*60, x + (r() - .5)*90, y + (r() - .5)*90); c.stroke(); }
+  for (let i = 0; i < (o.warts ?? 90); i++){ const a = r()*TAU, d = Math.sqrt(r()), x = cx + Math.cos(a)*d*rx, y = cy + Math.sin(a)*d*ry, R = 3 + r()*(o.wartR || 8);
+    c.globalAlpha = .3; c.fillStyle = C.sh; c.beginPath(); c.arc(x + R*.3, y + R*.4, R*.95, 0, TAU); c.fill();
+    c.globalAlpha = .32; c.fillStyle = C.hi; c.beginPath(); c.arc(x - R*.15, y - R*.2, R*.75, 0, TAU); c.fill();
+    c.globalAlpha = .5; c.fillStyle = C.hi; c.beginPath(); c.arc(x - R*.35, y - R*.4, R*.25, 0, TAU); c.fill(); }
+  c.globalAlpha = 1; }
+// a torn patch of skin: raw pink inside, a pale curled flap at the edge
+function tearSkin(c, x, y, R, u, seed){ if (u <= 0) return; const r = rng(seed), n = 28, ph = [r()*6, r()*6, r()*6], pts = [];
+  for (let k = 0; k < n; k++){ const a = k/n*TAU, rr = R*u*(.78 + .22*Math.sin(a*2 + ph[0]) + .14*Math.sin(a*5 + ph[1]) + .08*Math.sin(a*11 + ph[2]) + .06*(r() - .5)); pts.push([x + Math.cos(a)*rr, y + Math.sin(a)*rr*.72]); }
+  const path = (dx = 0, dy = 0, k = 1) => { c.beginPath(); pts.forEach(([px, py], i) => { const X = x + (px - x)*k + dx, Y = y + (py - y)*k + dy; i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath(); };
+  c.save();
+  // the raw wound: darker at the rim (depth), wet and lighter in the middle
+  path(); const g = c.createRadialGradient(x - R*.15*u, y - R*.2*u, 2, x, y, R*u); g.addColorStop(0, '#E6A49C'); g.addColorStop(.55, '#B85F66'); g.addColorStop(1, '#6E2A36'); c.fillStyle = g; c.fill();
+  c.save(); path(); c.clip(); c.strokeStyle = 'rgba(70,16,26,.55)'; c.lineWidth = 10; path(3, 5, 1); c.stroke();
+  c.strokeStyle = 'rgba(255,220,214,.35)'; c.lineWidth = 2; for (let k = 0; k < 9; k++){ const a = r()*TAU, d = r()*R*u*.7; c.beginPath(); c.moveTo(x + Math.cos(a)*d, y + Math.sin(a)*d*.7); c.lineTo(x + Math.cos(a)*d + (r() - .5)*30, y + Math.sin(a)*d*.7 + (r() - .5)*20); c.stroke(); }
+  c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(x - R*.25*u, y - R*.22*u, R*.18*u, R*.08*u, -.4, 0, TAU); c.fill(); c.restore();
+  // the frayed skin edge, lit on the top left
+  c.strokeStyle = 'rgba(250,240,232,.85)'; c.lineWidth = 3.5; c.lineJoin = 'round'; c.beginPath(); pts.slice(n*.45, n*.95).forEach(([px, py], i) => i ? c.lineTo(px, py) : c.moveTo(px, py)); c.stroke();
+  // a flap of skin hanging off the lower edge
+  const [fx, fy] = pts[Math.floor(n*.2)], [gx, gy] = pts[Math.floor(n*.32)];
+  c.fillStyle = 'rgba(214,200,192,.96)'; c.beginPath(); c.moveTo(fx, fy); c.quadraticCurveTo(fx + R*.25*u, fy + R*.55*u, (fx + gx)/2 - R*.05*u, fy + R*.7*u); c.quadraticCurveTo(gx - R*.1*u, gy + R*.3*u, gx, gy); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(80,50,50,.4)'; c.lineWidth = 2; c.stroke();
+  c.restore(); }
+function eye2(c, x, y, R, C, o){ const t = o.t || 0;
+  // the raised bump the eye sits in, with a horn above it
+  c.fillStyle = lg(c, x - R*1.5, y - R*1.7, x + R*1.3, y + R*1.5, [[0, C.hi], [.45, C.base], [1, C.sh]]);
+  c.beginPath(); c.ellipse(x + R*.1, y + R*.05, R*1.7, R*1.45, -.2, 0, TAU); c.fill();
+  c.beginPath(); c.moveTo(x - R*.75, y - R*1.05); c.quadraticCurveTo(x - R*.35, y - R*2.35 - Math.sin(t*1.3)*4, x + R*.35, y - R*1.15); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(30,14,16,.55)'; c.beginPath(); c.ellipse(x + R*.06, y + R*.08, R*1.08, R*1.02, 0, 0, TAU); c.fill();
+  // the eyeball
+  const g = c.createRadialGradient(x - R*.25, y - R*.3, R*.05, x, y, R); g.addColorStop(0, '#F6E7B4'); g.addColorStop(.5, '#C7A45C'); g.addColorStop(.82, '#5E461C'); g.addColorStop(1, '#1C1408');
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, R, 0, TAU); c.fill();
+  c.save(); c.beginPath(); c.arc(x, y, R, 0, TAU); c.clip(); const r = rng(17);
+  for (let k = 0; k < 70; k++){ const a = r()*TAU, d0 = R*(.3 + r()*.2), d1 = R*(.7 + r()*.3); c.strokeStyle = `rgba(${r() > .5 ? '90,64,26' : '250,230,180'},${.25 + .25*r()})`; c.lineWidth = 1 + r()*2; c.beginPath(); c.moveTo(x + Math.cos(a)*d0, y + Math.sin(a)*d0); c.lineTo(x + Math.cos(a)*d1, y + Math.sin(a)*d1); c.stroke(); }
+  // the pupil: a thin black horizontal slit, a little bent
+  const lx = (o.look || 0)*R*.16, pw = R*1.5, ph = R*(.17 + .3*(o.dilate || 0));
+  c.fillStyle = '#040203'; c.beginPath(); c.moveTo(x + lx - pw/2, y + R*.04); c.quadraticCurveTo(x + lx, y - ph*1.1, x + lx + pw/2, y + R*.04); c.quadraticCurveTo(x + lx, y + ph*1.3, x + lx - pw/2, y + R*.04); c.fill();
   c.restore();
-  END(c, t, {n: 14, col: '220,245,255'});
-};
-// 5.28–9.34 "Almost a mile down, scientists checked on her eighteen times." From the ship at the surface, straight down the
-// water column (depth rolls to 1,397 m) to the wall; the robot sub's lights find her; crash zoom into her eye; 18 visits flash by
-const SURF = -4300;
-S.oDive = (c, t, lt, k, s, X) => {
-  const K = [[5.28, 540, SURF + 500, 1.0], [5.6, 540, SURF + 900, 1.0, 'i'], [6.55, 540, 700, 1.0, 'l'], [6.95, 540, 900, 1.12, 'o'], [7.35, EYE_L[0] + 10, EYE_L[1], 3.2, 'b'], [7.74, EYE_L[0] + 10, EYE_L[1], 3.35, 'l'], [8.1, 540, 930, 1.1, 'o'], [9.34, 540, 950, 1.18, 'l']];
-  const [, cy] = kf(t, K);
-  c.save(); cam(c, t, K);
-  // the water column: sunlit at the top, deep teal at the wall (never black)
-  c.fillStyle = lg(c, 0, SURF, 0, 0, [[0, '#8AD4EA'], [.25, '#3E9CC0'], [.7, '#1C6A90'], [1, '#16577A']]); c.fillRect(-1500, SURF, W + 3000, -SURF + 200);
-  surface(c, t, SURF);
-  nest(c, t, {water: false, fadeTop: true, stage: .55, reach: .35, hug: .4, pale: .05, look: .5*seg(t, 6.9, 7.2), blink: bump(t, 8.3, .25)});
-  // marine snow streaks while falling
-  const fall = clamp(1 - Math.abs(t - 6.0)/.75); if (fall > 0){ const r = rng(23); c.save(); c.strokeStyle = 'rgba(220,245,255,.35)'; c.lineCap = 'round';
-    for (let i = 0; i < 90; i++){ const x = r()*W, y = cy - 1100 + r()*2200; c.lineWidth = 2 + r()*3; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 160*fall); c.stroke(); } c.restore(); }
-  // the robot sub arrives at the wall, lights on, and comes back again and again (18 visits)
-  const visits = clamp((t - 7.74)/.9), vn = Math.floor(visits*17), onoff = t > 7.74 && t < 8.7 ? ((t*24) % 2 < 1 ? 1 : .25) : 1;
-  const ry = lerp(SURF + 1400, 360, seg(t, 5.4, 6.7));
-  rov(c, 930, ry, .55, {t, lights: seg(t, 6.6, 6.9)*onoff});
-  if (t > 6.6) lamps(c, t, .6*seg(t, 6.6, 6.95)*onoff, NX, NY + 40, 790, ry + 30);
-  // the sub's lamps glint in her eye
-  const gl = seg(t, 7.0, 7.3)*(1 - seg(t, 7.9, 8.2)); if (gl > 0){ spark(c, EYE_L[0] + 9, EYE_L[1] - 8, 14, gl); spark(c, EYE_L[0] + 3, EYE_L[1] + 2, 8, gl*.8); }
+  // the light caught in the wet eye
+  c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.ellipse(x - R*.4, y - R*.45, R*.16, R*.09, -.5, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(x + R*.4, y + R*.35, R*.08, 0, TAU); c.fill();
+  // a heavy predatory upper lid (flat, low), a thick lower lid
+  const lid = clamp(.42 + (o.tired || 0)*.25 + (o.blink || 0)*.6);
+  c.fillStyle = lg(c, x, y - R*1.4, x, y, [[0, C.hi], [1, mix(C.base, C.sh, .2)]]); c.beginPath(); c.moveTo(x - R*1.25, y - R*.05); c.quadraticCurveTo(x - R*.2, y - R*1.7, x + R*1.25, y - R*.3);
+  c.lineTo(x + R*1.1, y - R*1.0 + lid*R*1.9); c.quadraticCurveTo(x, y - R*1.12 + lid*R*1.95, x - R*1.1, y - R*.85 + lid*R*1.75); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(16,8,10,.7)'; c.lineWidth = Math.max(2, R*.09); c.beginPath(); c.moveTo(x - R*1.1, y - R*.85 + lid*R*1.75); c.quadraticCurveTo(x, y - R*1.12 + lid*R*1.95, x + R*1.1, y - R*1.0 + lid*R*1.9); c.stroke();
+  c.fillStyle = mix(C.base, C.sh, .25); c.beginPath(); c.moveTo(x - R*1.15, y + R*.45); c.quadraticCurveTo(x, y + R*.92, x + R*1.15, y + R*.4); c.quadraticCurveTo(x, y + R*1.55, x - R*1.15, y + R*.45); c.fill(); }
+function octoS(c, x, y, s, o = {}){ const t = o.t || 0, C = palOf(o), br = 1 + Math.sin(t*1.7)*.03*(1 - (o.limp || 0));
+  c.save(); c.translate(x, y); c.scale(s, s); if (o.alpha != null) c.globalAlpha *= o.alpha;
+  const AP = ARM2.map((a, i) => arm2Pts(i, t, o));
+  // arms behind (darker)
+  const Cb = {...C, base: mix(C.base, C.sh, .35), hi: mix(C.hi, C.base, .4)};
+  for (const i of [0, 1, 2, 3]) arm2(c, AP[i], 44, 4, Cb);
+  // the web: soft skin between the arm bases (curved, shaded, no hard edges)
+  c.save(); c.globalAlpha *= .92; c.fillStyle = lg(c, 0, 90, 0, 330, [[0, mix(C.base, C.sh, .45)], [1, mix(C.sh, '#0A1020', .3)]]);
+  c.beginPath(); const WB = [3, 7, 6, 5, 4, 0].map(i => AP[i][6]); c.moveTo(AP[3][1][0], AP[3][1][1]); c.lineTo(WB[0][0], WB[0][1]);
+  for (let k = 1; k < WB.length; k++){ const p = WB[k - 1], q = WB[k]; c.quadraticCurveTo((p[0] + q[0])/2, (p[1] + q[1])/2 - 40, q[0], q[1]); }
+  c.lineTo(AP[0][1][0], AP[0][1][1]); c.quadraticCurveTo(16, 60, AP[3][1][0], AP[3][1][1]); c.fill(); c.restore();
+  // the mantle: a big soft sac up and behind the head
+  c.save(); c.translate(185, -120); c.rotate(-.55); c.scale(br, br);
+  const mp = () => { c.beginPath(); c.moveTo(-230, 10); c.bezierCurveTo(-230, -130, -60, -175, 70, -160); c.bezierCurveTo(200, -145, 250, -50, 245, 10); c.bezierCurveTo(240, 90, 140, 150, 20, 145); c.bezierCurveTo(-120, 140, -230, 110, -230, 10); c.closePath(); };
+  c.fillStyle = 'rgba(8,10,16,.35)'; c.save(); c.translate(14, 22); mp(); c.fill(); c.restore();
+  mp(); c.fillStyle = lg(c, -120, -170, 120, 150, [[0, C.hi], [.42, C.base], [1, C.sh]]); c.fill();
+  c.save(); mp(); c.clip(); skin2(c, 0, -10, 240, 150, C, 31, {warts: o.pal === 'deep' ? 140 : 90, wartR: o.pal === 'deep' ? 11 : 7});
+  if (o.tear > 0){ tearSkin(c, 40, -40, 70, clamp(o.tear*1.4), 5); tearSkin(c, 150, 40, 46, clamp(o.tear*1.4 - .4), 9); tearSkin(c, -110, 60, 36, clamp(o.tear*1.4 - .7), 13); }
+  c.fillStyle = lg(c, 0, -160, 0, 150, [[0, 'rgba(0,0,0,0)'], [.7, 'rgba(0,0,0,0)'], [1, 'rgba(10,14,30,.35)']]); c.fillRect(-260, -200, 520, 380);
   c.restore();
-  const depth = clamp((cy - (SURF + 500))/(700 - (SURF + 500)));
-  if (t < 7.3) num(c, fmt(1397*depth) + ' m', 540, 300, 170, 'white', tin(t, 5.3, .2), {a: 1 - seg(t, 7.0, 7.3)});
-  if (t > 7.7) num(c, String(clamp(1 + vn, 1, 18)), 540, 330, 300, 'gold', tin(t, 7.74, .25));
-  speed(c, W/2, H/2, .45*bump(t, 7.0, .4), 12);
-  END(c, t, {n: 12, col: '220,245,255'});
-};
-// 9.34–12.42 "Crabs walked right up to her. They never saw her eat." A king crab walks up to her arm; she doesn't move.
-// The macro lens opens on her body: the stomach is empty (dashed, red); 0. Mauricio reacts from the corner.
-S.oCrab = (c, t, lt, k, s, X, mp) => {
-  c.save(); cam(c, t, [[9.34, 700, 1180, 1.5], [10.6, 640, 1150, 1.6, 'l'], [11.05, MANT[0], MANT[1] + 30, 1.85, 'b'], [12.42, MANT[0], MANT[1] + 30, 1.95, 'l']]);
-  const cw = seg(t, 9.34, 10.5);
-  nest(c, t, {stage: .55, reach: .3, hug: .5, pale: .15, look: .7, crab: [lerp(1180, 760, cw), lerp(1500, 1380, cw), .62, t*7*(1 - seg(t, 10.4, 10.6)), true]});
-  lamps(c, t, .5);
-  const L = seg(t, 10.95, 11.35);
-  if (L > 0){ const R = 420*easeOut(L); lensM(c, MANT[0], MANT[1] + 40, R, g => { g.fillStyle = 'rgba(8,30,48,.92)'; g.fillRect(MANT[0] - 500, MANT[1] - 500, 1000, 1000);
-      octoX(g, NX, NY, NS, {t, stomach: seg(t, 11.5, 11.8)}); }); ringAt(c, NX - 78*NS, NY - 177*NS, t, 11.7, 120, '255,120,100', .6);
-    num(c, 'EMPTY', NX - 78*NS, NY - 177*NS - 92, 62, 'red', tin(t, 11.76, .25)); }
+  c.strokeStyle = 'rgba(255,250,240,.7)'; c.lineWidth = 6; c.beginPath(); c.moveTo(-215, -40); c.bezierCurveTo(-190, -140, -40, -170, 80, -158); c.stroke();
+  c.strokeStyle = 'rgba(120,200,240,.35)'; c.lineWidth = 7; c.beginPath(); c.moveTo(230, 50); c.bezierCurveTo(200, 120, 120, 148, 20, 146); c.stroke();
   c.restore();
-  mauIn(c, 250, 1600, 1.0, MP(mp, t));
-  END(c, t, {n: 12, col: '220,245,255'});
-};
-// 12.42–14.42 "Each visit, she was paler." The lights come back on, visit after visit, and each time she is whiter.
-// On "paler" the lens shows the colour cells in her skin shrinking.
-S.oPale = (c, t, lt, k, s, X) => {
-  const step = t < 12.75 ? .2 : t < 13.1 ? .42 : t < 13.45 ? .64 : .78 + .17*seg(t, 13.6, 14.1), on = (t < 12.5 || (t > 12.75 && t < 12.83) || (t > 13.1 && t < 13.18) || (t > 13.45 && t < 13.53)) ? .25 : 1;
-  c.save(); cam(c, t, [[12.42, NX, NY - 40, 1.55], [13.4, NX, NY - 60, 1.7, 'l'], [13.45, MANT[0] + 50, MANT[1] + 60, 1.95, 'b'], [14.42, MANT[0] + 50, MANT[1] + 60, 2.05, 'l']]);
-  nest(c, t, {stage: .6, reach: .3, hug: .5, pale: step, tired: step, pool: .7*on});
-  lamps(c, t, .55*on);
-  shade(c, .45*(1 - on), '4,18,30');
-  const L = seg(t, 13.1, 13.4);
-  if (L > 0){ const R = 200*easeOut(L), cx = MANT[0] + 70, cy = MANT[1] - 10; lensM(c, cx, cy, R, g => skinMacro(g, cx, cy, 210, lerp(.1, 1, seg(t, 13.3, 14.2)), t), {grid: false}); }
-  c.restore();
-  END(c, t, {n: 12, col: '220,245,255'});
-};
-// 14.42–16.12 "But would her babies make it?" From her white face down into the eggs; one egg in focus; a big ?
-S.oQuestion = (c, t, lt, k, s, X, mp) => {
-  c.save(); cam(c, t, [[14.42, NX, NY + 40, 1.5], [15.0, EX + 40, EY + 20, 2.0, 'o'], [16.12, EX + 60, EY + 30, 2.35, 'l']]);
-  nest(c, t, {stage: .62, reach: .3, hug: .55, pale: .95, tired: 1, pool: .55});
-  dashRing(c, EX + 60, EY + 30, 70, 90, .85*seg(t, 15.0, 15.3), '255,205,90', 5, t);
-  lamps(c, t, .45);
-  c.restore();
-  num(c, '?', 540, 420, 330, 'gold', tin(t, 14.5, .3), {rot: Math.sin(t*2)*.08});
-  mauIn(c, 250, 1600, 1.0, MP(mp, t));
-  END(c, t, {n: 14, col: '220,245,255'});
-};
-// 16.12–18.66 "Inside the eggs, tiny eyes appeared." Macro: one egg backlit by the sub's lamps; the embryo grows; its eyes pop on "eyes"
-S.oEmbryo = (c, t, lt, k, s, X) => {
-  c.save(); cam(c, t, [[16.12, 540, 980, .78], [16.45, 540, 980, 1.0, 'b'], [17.3, 540, 1000, 1.08, 'l'], [17.62, 540, 1170, 1.55, 'b'], [18.66, 540, 1170, 1.62, 'l']]);
-  sea(c, {top: '#2E8CA8', mid: '#1A6886', deep: '#0F4560'});
-  layer(c, g => { eggs(g, 540, 820, 2.6, {t, stage: .7}); }, {blur: 14, name: 'embbg', alpha: .7});
-  pool2(c, 540, 1000, 700, 800, .9, '255,240,210');
-  lensM(c, 540, 1000, 560, g => { const bg = g.createRadialGradient(540, 1050, 40, 540, 1000, 600); bg.addColorStop(0, '#FFF3D6'); bg.addColorStop(.5, '#7FB8C4'); bg.addColorStop(1, '#16506A'); g.fillStyle = bg; g.fillRect(-100, 300, 1300, 1500);
-    embryoBig(g, 540, 1000, 1.3, lerp(.5, 1, seg(t, 16.2, 17.55)), t); }, {grid: false});
-  c.restore();
-  sparkles(c, 540, 1150, t, 17.5, 16, 260, 8);
-  END(c, t, {n: 16, col: '255,240,210'});
-};
-// 18.66–21.94 "On the last visit, her eggs were empty. They'd hatched." The lights come on: she is gone, the capsules are torn and empty.
-// On "hatched" the babies burst out of them and swim away (a flash back), ~160
-S.oEmpty = (c, t, lt, k, s, X) => {
-  const on = seg(t, 18.7, 19.0);
-  c.save(); cam(c, t, [[18.66, 540, 960, 1.05], [19.9, 540, 1000, 1.15, 'l'], [20.3, EX, EY - 10, 1.9, 'b'], [21.2, EX, EY - 40, 1.75, 'o'], [21.94, EX, EY - 160, 1.35, 'o']]);
-  nest(c, t, {she: 0, empty: 1, pool: .7*on});
-  lamps(c, t, .55*on);
-  shade(c, .55*(1 - on), '4,18,30');
-  // the babies come out of the capsules and swim up
-  const hb = clamp((t - 21.15)/.8);
-  if (hb > 0){ const r = rng(27); for (let i = 0; i < 16; i++){ const e = EGGS[Math.floor(r()*EGGS.length)], x0 = EX + e[0]*ES, y0 = EY + e[1]*ES + 40, u = easeOut(clamp(hb*1.2 - r()*.25)), dx = (r() - .5)*700, dy = -500 - r()*700;
-      baby(c, x0 + dx*u, y0 + dy*u, .3 + .12*r(), {t: t + i, a: clamp(u*3), rot: Math.atan2(dx, -dy)*.6, ph: i}); }
-    sparkles(c, EX, EY, t, 21.2, 20, 380, 4); }
-  c.restore();
-  num(c, '~160', 540, 330, 200, 'white', tin(t, 20.24, .25)*(1 - seg(t, 21.1, 21.3)));
-  END(c, t, {n: 14, col: '220,245,255'});
-};
-// 21.94–24.66 "The biggest octopus babies ever seen." Her baby next to the hatchling of an ordinary octopus: a giant next to a speck. #1
-S.oBabies = (c, t, lt, k, s, X) => {
-  c.save(); cam(c, t, [[21.94, 540, 960, .86], [22.3, 540, 960, 1.05, 'b'], [24.66, 540, 980, 1.14, 'l']]);
-  sea(c, {top: '#3FA0BC', mid: '#1D6E8E', deep: '#114B68'});
-  rays(c, 820, -200, Math.PI*.42, Math.PI*.72, 9, 2400, t, {col: '220,245,255', a: .1});
-  layer(c, g => { eggs(g, 540, 1500, 2.2, {t, empty: 1}); }, {blur: 12, name: 'babbg', alpha: .55});
-  const g1 = .35 + .65*backOut(seg(t, 21.94, 22.35));
-  // the ordinary hatchling: a see-through speck
-  baby(c, 250, 1080, .16, {t, a: .8, pale: .7});
-  dashRing(c, 250, 1060, 60, 60, .8*tin(t, 22.3, .3), '200,240,255', 4, t);
-  // hers: fully formed, ready to go
-  baby(c, 680, 940 + Math.sin(t*2)*12, 1.9*g1, {t, pale: .15});
-  c.restore();
-  num(c, '#1', 540, 330, 240, 'gold', tin(t, 22.04, .25));
-  END(c, t, {n: 18, col: '220,245,255'});
-};
-// 24.66–26.60 "Right now, two miles down," Down again, deeper, the depth rolls from 1,397 to 3,200 m; the hill appears
-const GT = -2800;
-S.oDeep = (c, t, lt, k, s, X) => {
-  const K = [[24.66, 540, GT, 1.0], [25.0, 540, GT + 300, 1.0, 'i'], [26.1, 540, 700, 1.0, 'l'], [26.6, 540, 900, 1.08, 'o']], [, cy] = kf(t, K);
-  c.save(); cam(c, t, K);
-  c.fillStyle = lg(c, 0, GT - 1000, 0, 1000, [[0, '#1E6E92'], [1, '#123F5C']]); c.fillRect(-1500, GT - 1500, W + 3000, -GT + 3500);
-  garden(c, t, {shim: .6});
-  const fall = clamp(1 - Math.abs(t - 25.5)/.7); if (fall > 0){ const r = rng(25); c.save(); c.strokeStyle = 'rgba(220,245,255,.35)'; c.lineCap = 'round';
-    for (let i = 0; i < 90; i++){ const x = r()*W, y = cy - 1100 + r()*2200; c.lineWidth = 2 + r()*3; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 180*fall); c.stroke(); } c.restore(); }
-  snow(c, t, {n: 60, box: [-200, cy - 1100, W + 200, cy + 1100]});
-  c.restore();
-  const ry = 640 + Math.sin(t*1.3)*10 - 260*seg(t, 25.9, 26.6);
-  beam(c, 618, ry + 30, Math.PI*.56, .28, 1700, .55); beam(c, 618, ry + 100, Math.PI*.5, .24, 1600, .4);
-  rov(c, 760, ry, .62, {t, lights: 1});
-  const d = clamp((cy - GT)/(700 - GT));
-  num(c, fmt(lerp(1397, 3200, d)) + ' m', 540, 300, 170, 'white', tin(t, 24.7, .2));
-  END(c, t, {n: 12, col: '220,245,255'});
-};
-// 26.60–29.80 "six thousand mothers guard their eggs by warm springs." The hill covered in pearl octopus mothers; 6,000.
-// On "warm springs" a thermal view: the cracks under them glow hot
-S.oGarden = (c, t, lt, k, s, X) => {
-  const th = seg(t, 28.6, 28.95);
-  c.save(); cam(c, t, [[26.6, 540, 900, 1.08], [27.4, 540, 1000, 1.2, 'o'], [28.6, 560, 1100, 1.3, 'l'], [28.95, 600, 1250, 1.75, 'b'], [29.8, 600, 1260, 1.82, 'l']]);
-  c.fillStyle = lg(c, 0, -400, 0, 1000, [[0, '#1E6E92'], [1, '#123F5C']]); c.fillRect(-1500, -1500, W + 3000, 2600);
-  rays(c, 760, -300, Math.PI*.4, Math.PI*.7, 8, 2600, t, {col: '200,240,255', a: .07});
-  garden(c, t, {shim: 1 - th, thermal: th*.85});
-  snow(c, t, {n: 50});
-  c.restore();
-  num(c, fmt(6000*easeOut(seg(t, 26.65, 27.4))), 540, 300, 230, 'gold', tin(t, 26.65, .25));
-  END(c, t, {n: 12, col: '220,245,255'});
-};
-// 29.80–32.94 "There, eggs hatch in under two years instead of five," Warm egg vs cold egg: the warm ring fills fast (2), the cold one crawls (5)
-S.oClock = (c, t, lt, k, s, X) => {
-  c.save(); cam(c, t, [[29.8, 540, 960, .9], [30.15, 540, 960, 1.0, 'b'], [32.2, 540, 960, 1.02, 'l'], [32.6, 780, 1000, 1.25, 'o'], [32.94, 780, 1000, 1.28, 'l']]);
-  c.fillStyle = lg(c, 0, 0, W, 0, [[0, '#7A3A1E'], [.5, '#3A3A4A'], [1, '#14466A']]); c.fillRect(-600, -600, W + 1200, H + 1200);
-  const hw = c.createRadialGradient(270, 1000, 20, 270, 1000, 620); hw.addColorStop(0, 'rgba(255,170,80,.45)'); hw.addColorStop(1, 'rgba(255,170,80,0)'); c.fillStyle = hw; c.fillRect(-400, 300, 1300, 1400);
-  const hc = c.createRadialGradient(810, 1000, 20, 810, 1000, 620); hc.addColorStop(0, 'rgba(120,200,255,.35)'); hc.addColorStop(1, 'rgba(120,200,255,0)'); c.fillStyle = hc; c.fillRect(200, 300, 1300, 1400);
-  const uw = seg(t, 30.4, 31.75), uc = .4*seg(t, 30.4, 32.9);
-  ring(c, 270, 1000, 230, uw, 'rgba(255,170,70,.95)'); ring(c, 810, 1000, 230, uc, 'rgba(120,210,255,.95)');
-  embryoBig(c, 270, 1010, .55, lerp(.2, 1, uw), t); embryoBig(c, 810, 1010, .55, lerp(.2, 1, uc), t);
-  if (uw >= 1) sparkles(c, 270, 1000, t, 31.75, 12, 240, 6);
-  c.restore();
-  num(c, '<2', 270, 560, 200, 'gold', tin(t, 31.2, .25));
-  num(c, '5', 810, 560, 200, 'blue', tin(t, 32.28, .25));
-  END(c, t, {n: 12, col: '255,235,210'});
-};
-// 32.94–35.90 "and every one of them will die. Why?" The mothers on the hill go grey, one after another; Mauricio: why?
-S.oDie = (c, t, lt, k, s, X, mp) => {
-  c.save(); cam(c, t, [[32.94, 540, 1060, 1.25], [35.2, 540, 1040, 1.12, 'l'], [35.4, 540, 1040, 1.2, 'b'], [35.9, 540, 1040, 1.22, 'l']]);
-  c.fillStyle = lg(c, 0, -400, 0, 1000, [[0, '#1E6E92'], [1, '#123F5C']]); c.fillRect(-1500, -1500, W + 3000, 2600);
-  garden(c, t, {shim: .6, grey: (i, x, y) => seg(t, 33.1 + (x/W)*.9 + (i % 5)*.05, 33.5 + (x/W)*.9 + (i % 5)*.05)});
-  snow(c, t, {n: 50});
-  c.restore();
-  shade(c, .32*seg(t, 33.3, 34.6), '6,16,26');
-  grey(c, .55*seg(t, 33.4, 34.6));
-  num(c, '?', 760, 520, 330, 'gold', tin(t, 35.28, .25), {rot: Math.sin(t*2)*.08});
-  mauIn(c, 260, 1600, 1.05, MP(mp, t));
-  END(c, t, {n: 10, col: '220,235,245'});
-};
-// 35.90–39.68 "Two tiny glands between their eyes tell their bodies to stop eating." Her face; the lens between her eyes:
-// the brain, the optic lobes, two tiny orange glands; waves run from them down the body; the mouth shuts (red X)
-S.oGland = (c, t, lt, k, s, X) => {
-  c.save(); cam(c, t, [[35.9, NX, NY - 40, 1.4], [36.3, NX, NY - 30, 1.7, 'o'], [36.6, NX, NY - 30, 2.6, 'b'], [37.6, NX, NY - 20, 2.7, 'l'], [38.0, NX, NY + 20, 1.6, 'o'], [39.68, NX, NY + 20, 1.65, 'l']]);
-  nest(c, t, {stage: .8, reach: .3, hug: .5, pale: .85, tired: .8, pool: .6});
-  lamps(c, t, .4);
-  const L = seg(t, 35.95, 36.35)*(1 - seg(t, 37.95, 38.3));
-  if (L > 0){ const R = 470*easeOut(L); lensM(c, NX, NY - 30, R, g => { g.fillStyle = 'rgba(8,30,48,.94)'; g.fillRect(NX - 600, NY - 700, 1200, 1400);
-      octoX(g, NX, NY, NS, {t, glands: seg(t, 36.5, 36.8), signal: seg(t, 37.6, 38.0)});
-      for (const sd of [-1, 1]) dashRing(g, NX + sd*46*NS, NY - 36*NS, 26, 26, .95*seg(t, 36.55, 36.8), '255,205,90', 3.5, t); }); }
-  c.restore();
-  num(c, '2', 540, 330, 260, 'gold', tin(t, 35.9, .25));
-  // "stop eating": food walks up to her face and she does not touch it (red X)
-  if (t > 38.1){ c.save(); cam(c, t, [[35.9, NX, NY - 40, 1.4], [36.3, NX, NY - 30, 1.7, 'o'], [36.6, NX, NY - 30, 2.6, 'b'], [37.6, NX, NY - 20, 2.7, 'l'], [38.0, NX, NY + 20, 1.6, 'o'], [39.68, NX, NY + 20, 1.65, 'l']]);
-    const cw = seg(t, 38.1, 38.7), u = tin(t, 38.7, .25), qx = NX + 40, qy = NY + 150;
-    crab(c, lerp(NX + 420, qx, cw), lerp(NY + 330, qy, cw), .34, {t, walk: t*7*(1 - seg(t, 38.6, 38.75)), flip: true});
-    if (u > 0){ const r = 90*backOut(u); c.lineCap = 'round'; c.globalAlpha = clamp(u*2); for (const [w, col] of [[40, 'rgba(10,12,18,.9)'], [26, '#E8473A']]){ c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(qx - r, qy - r); c.lineTo(qx + r, qy + r); c.moveTo(qx + r, qy - r); c.lineTo(qx - r, qy + r); c.stroke(); } }
+  // the head, with the eye
+  const hp = () => { c.beginPath(); c.ellipse(16, 40, 128, 112, -.25, 0, TAU); };
+  hp(); c.fillStyle = lg(c, -110, -70, 120, 150, [[0, C.hi], [.45, C.base], [1, C.sh]]); c.fill();
+  c.save(); hp(); c.clip(); skin2(c, 16, 40, 128, 112, C, 37, {warts: 40, wartR: 5}); c.restore();
+  // the blue eyespot of the two-spot octopus (a fake second eye under the real one)
+  if (C.spot){ const sx = -36, sy = 98; c.fillStyle = 'rgba(10,20,40,.8)'; c.beginPath(); c.ellipse(sx, sy, 30, 24, -.2, 0, TAU); c.fill();
+    c.strokeStyle = C.spot; c.lineWidth = 9; c.shadowColor = C.spot; c.shadowBlur = 16; c.beginPath(); c.ellipse(sx, sy, 24, 18, -.2, 0, TAU); c.stroke(); c.shadowBlur = 0; }
+  // the optic glands glowing through the skin, right behind the eye
+  const gl = o.gland || 0;
+  if (gl > 0){ const pu = .75 + .25*Math.sin(t*9); c.save(); c.globalCompositeOperation = 'lighter';
+    for (const [gx, gy] of [[58, -18], [82, 2]]){ const g = c.createRadialGradient(gx, gy, 0, gx, gy, 110*gl); g.addColorStop(0, `rgba(255,150,60,${.85*gl*pu})`); g.addColorStop(.3, `rgba(255,80,40,${.4*gl*pu})`); g.addColorStop(1, 'rgba(255,60,30,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(gx, gy, 110*gl, 0, TAU); c.fill(); c.fillStyle = `rgba(255,236,190,${gl*pu})`; c.beginPath(); c.arc(gx, gy, 9, 0, TAU); c.fill(); }
     c.restore(); }
+  eye2(c, 0, 0, 40, C, o);
+  // the front arms over everything
+  for (const i of (o.feed > 0 ? [4, 5, 6] : [4, 5, 6, 7])) arm2(c, AP[i], 50, 5, C);
+  // the beak: the dark parrot beak in the middle of the arms, open on her own arm
+  const mx = 4, my = 176, bo = o.feed > 0 ? .5 + .5*Math.abs(Math.sin(t*4)) : .2;
+  if (o.feed > 0 || o.beak){ c.fillStyle = mix(C.sh, '#120A0C', .5); c.beginPath(); c.ellipse(mx, my + 6, 62, 40, 0, 0, TAU); c.fill();
+    c.fillStyle = '#1A0E0C'; c.beginPath(); c.ellipse(mx, my, 40, 26, 0, 0, TAU); c.fill(); }
+  // the arm she is eating: from its base down, round, and back up into her beak
+  if (o.feed > 0){ const u = easeOut(clamp(o.feed)), N = 36, P = [], b0 = [-56, 140];
+    const tip = [lerp(-360, mx - 4, u), lerp(560, my + 4, u)], c1 = [-300, 330], c2 = [lerp(-460, -170, u), lerp(640, 430 + Math.sin(t*3)*14, u)];
+    for (let k = 0; k <= N; k++){ const f = k/N, a = (1 - f)**3, b = 3*(1 - f)**2*f, d = 3*(1 - f)*f*f, e = f**3; P.push([a*b0[0] + b*c1[0] + d*c2[0] + e*tip[0], a*b0[1] + b*c1[1] + d*c2[1] + e*tip[1]]); }
+    arm2(c, P, 52, 22, C);
+    // the ragged, chewed end inside the beak: torn, raw
+    if (o.chew > 0){ const pe = P[N], pq = P[N - 3], an = Math.atan2(pe[1] - pq[1], pe[0] - pq[0]); c.save(); c.translate(pe[0], pe[1]); c.rotate(an);
+      const rw = 22; c.fillStyle = '#A8404E'; c.beginPath(); c.moveTo(-10, -rw); for (let k = 0; k <= 8; k++) c.lineTo(2 + (k % 2 ? 12 : 3)*o.chew, -rw + k*2*rw/8); c.lineTo(-10, rw); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(240,170,170,.8)'; c.beginPath(); c.ellipse(0, -4, 5, 9, 0, 0, TAU); c.fill(); c.restore(); }
+    // the upper beak closing over it
+    c.save(); c.translate(mx, my - 6); c.rotate(-.15 - .25*bo); c.fillStyle = lg(c, -30, -30, 30, 20, [[0, '#4A3A30'], [1, '#0E0806']]);
+    c.beginPath(); c.moveTo(-34, -10); c.quadraticCurveTo(-6, -40, 30, -14); c.quadraticCurveTo(38, 4, 22, 18); c.quadraticCurveTo(10, 2, -34, -10); c.fill();
+    c.fillStyle = 'rgba(255,240,220,.35)'; c.beginPath(); c.ellipse(-6, -22, 12, 4, -.3, 0, TAU); c.fill(); c.restore(); }
+  c.restore(); }
+
+// ===================================================================== V3 HELPERS: egg strings, X-rays, the real embryo
+// a string of eggs hanging from the den ceiling, like rice grains in clusters: o.grow 0..1 (being laid, from the top),
+// o.hatch 0..1 (empty, torn), o.dev 0..1 (dark embryo eyes), o.n eggs
+function festoon(c, x, y, L, t, o = {}){ const g = o.grow ?? 1; if (g <= 0) return; const n = o.n || 40, r = rng(Math.round(x*7 + L)), len = L*g, em = o.hatch || 0;
+  c.save(); c.translate(x, y); c.rotate(Math.sin(t*1.1 + x*.013)*.05);
+  c.strokeStyle = 'rgba(214,204,184,.75)'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(5, len*.5, 0, len); c.stroke();
+  for (let k = 0; k < n; k++){ const f = (k + r())/n, sd = r() < .5 ? -1 : 1, ox = sd*(3 + r()*13), rot = sd*(.25 + r()*.6), sz = .75 + r()*.45, ph = r()*6;
+    const ey = f*L*.97 + 8; if (ey > len) continue;
+    c.save(); c.translate(ox*.4, ey); c.rotate(rot + Math.sin(t*1.6 + ph)*.05);
+    const ew = 7*sz, eh = 14*sz, cy = eh*.9;
+    c.strokeStyle = 'rgba(220,210,190,.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, cy - eh*.8); c.stroke();
+    const egg = () => { c.beginPath(); c.moveTo(0, cy - eh); c.bezierCurveTo(ew*1.1, cy - eh*.6, ew, cy + eh*.7, 0, cy + eh); c.bezierCurveTo(-ew, cy + eh*.7, -ew*1.1, cy - eh*.6, 0, cy - eh); };
+    if (em < 1){ c.save(); c.globalAlpha *= 1 - em; egg(); c.fillStyle = lg(c, ew, cy - eh, -ew, cy + eh, [[0, 'rgba(255,250,236,.95)'], [.6, 'rgba(232,220,196,.92)'], [1, 'rgba(160,150,132,.9)']]); c.fill();
+      if ((o.dev || 0) > 0){ c.fillStyle = `rgba(30,14,18,${.85*o.dev})`; c.beginPath(); c.arc(-ew*.35, cy + eh*.2, 1.8*sz, 0, TAU); c.arc(ew*.35, cy + eh*.2, 1.8*sz, 0, TAU); c.fill(); }
+      c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(ew*.35, cy - eh*.2, ew*.22, eh*.3, 0, 0, TAU); c.fill(); c.restore(); }
+    if (em > 0){ c.save(); c.globalAlpha *= em; egg(); c.fillStyle = 'rgba(230,236,238,.16)'; c.fill(); c.strokeStyle = 'rgba(236,240,242,.7)'; c.lineWidth = 1.4; c.stroke(); c.restore(); }
+    c.restore(); }
+  c.restore(); }
+
+// side X-ray in the frame of octoS (eye at 0, 0): see-through body, the eye, the optic lobe, the pink brain, the gland (o.gland),
+// the order going out (o.waves) and running down the arms (o.sig 0..1), the stomach (o.stomach: empty, red)
+function bodyXS(c, x, y, s, o = {}){ const t = o.t || 0; c.save(); c.translate(x, y); c.scale(s, s);
+  const film = 'rgba(150,215,255,.10)';
+  c.save(); c.translate(185, -120); c.rotate(-.55);
+    const mp = () => { c.beginPath(); c.moveTo(-230, 10); c.bezierCurveTo(-230, -130, -60, -175, 70, -160); c.bezierCurveTo(200, -145, 250, -50, 245, 10); c.bezierCurveTo(240, 90, 140, 150, 20, 145); c.bezierCurveTo(-120, 140, -230, 110, -230, 10); c.closePath(); };
+    mp(); c.fillStyle = film; c.fill(); glowPath(c, mp, 4, XC.edge, .55, 10);
+    c.fillStyle = 'rgba(214,150,90,.35)'; c.beginPath(); c.ellipse(70, -20, 92, 58, .1, 0, TAU); c.fill(); glowPath(c, () => { c.beginPath(); c.ellipse(70, -20, 92, 58, .1, 0, TAU); }, 3, '240,200,150', .55, 8);
+    const st = o.stomach || 0; c.save(); c.translate(-80, 40); c.strokeStyle = st > 0 ? `rgba(255,110,90,${.6 + .4*st})` : `rgba(${XC.bone},.7)`; c.lineWidth = 5 + 2*st; if (st > 0){ c.setLineDash([12, 9]); c.lineDashOffset = -t*30; }
+    c.shadowColor = st > 0 ? 'rgba(255,80,60,.9)' : `rgba(${XC.edge},.8)`; c.shadowBlur = 16; c.fillStyle = st > 0 ? `rgba(255,80,70,${.14 + .08*Math.sin(t*6)})` : 'rgba(190,220,255,.12)';
+    c.beginPath(); c.ellipse(0, 0, 52, 36, .2, 0, TAU); c.fill(); c.stroke(); c.restore();
+    for (const gy of [-62, 74]){ c.fillStyle = 'rgba(170,225,255,.16)'; c.beginPath(); c.ellipse(170, gy*.85, 46, 16, gy > 0 ? .35 : -.35, 0, TAU); c.fill();
+      glowPath(c, () => { c.beginPath(); c.moveTo(128, gy*.95); c.lineTo(212, gy*.7); for (let k = 0; k < 7; k++){ const px = 136 + k*11, py = lerp(gy*.95, gy*.7, k/7); c.moveTo(px, py - 12); c.lineTo(px + 3, py + 12); } }, 2.5, '170,225,255', .55, 6); }
+  c.restore();
+  const hp = () => { c.beginPath(); c.ellipse(16, 40, 128, 112, -.25, 0, TAU); }; hp(); c.fillStyle = film; c.fill(); glowPath(c, hp, 4, XC.edge, .5, 10);
+  // the arms: the order runs down them (orange from the base to the tip)
+  const sig = o.sig || 0;
+  for (let i = 0; i < 8; i++){ const P = arm2Pts(i, t, o), n = P.length; glowPath(c, () => { c.beginPath(); P.forEach(([px, py], k) => k ? c.lineTo(px, py) : c.moveTo(px, py)); }, 5, XC.edge, .35, 6);
+    if (sig > 0){ const m = Math.max(2, Math.round(n*clamp(sig*1.15 - i*.02))); c.save(); c.strokeStyle = 'rgba(255,130,60,.95)'; c.shadowColor = 'rgba(255,90,40,.9)'; c.shadowBlur = 14; c.lineWidth = 7; c.lineCap = 'round';
+      c.beginPath(); P.slice(0, m).forEach(([px, py], k) => k ? c.lineTo(px, py) : c.moveTo(px, py)); c.stroke(); c.restore(); } }
+  glowPath(c, () => { c.beginPath(); c.moveTo(20, 170); c.quadraticCurveTo(70, 90, 86, 20); c.quadraticCurveTo(96, -50, 110, -90); }, 3, XC.bone, .3, 6);
+  // optic lobe (behind the eye), the brain (pink), the eye
+  c.fillStyle = 'rgba(236,246,255,.32)'; c.beginPath(); c.ellipse(40, 2, 24, 42, .15, 0, TAU); c.fill(); glowPath(c, () => { c.beginPath(); c.ellipse(40, 2, 24, 42, .15, 0, TAU); }, 3, XC.bone, .7, 10);
+  const bg = c.createRadialGradient(80, -14, 4, 86, -6, 58); bg.addColorStop(0, 'rgba(255,236,242,.95)'); bg.addColorStop(.7, 'rgba(244,176,198,.8)'); bg.addColorStop(1, 'rgba(200,120,150,.55)');
+  const brain = () => { c.beginPath(); c.moveTo(42, -6); c.bezierCurveTo(46, -50, 110, -58, 132, -22); c.bezierCurveTo(146, 6, 120, 34, 88, 30); c.bezierCurveTo(60, 30, 40, 22, 42, -6); c.closePath(); };
+  c.save(); c.shadowColor = 'rgba(255,170,200,.8)'; c.shadowBlur = 24; brain(); c.fillStyle = bg; c.fill(); c.restore();
+  c.save(); brain(); c.clip(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(78, -34, 26, 10, -.3, 0, TAU); c.fill(); c.restore();
+  const eg = c.createRadialGradient(-10, -12, 4, 0, 0, 40); eg.addColorStop(0, 'rgba(20,40,60,.95)'); eg.addColorStop(.75, 'rgba(40,90,130,.8)'); eg.addColorStop(1, 'rgba(170,230,255,.9)');
+  c.fillStyle = eg; c.beginPath(); c.arc(0, 0, 40, 0, TAU); c.fill(); glowPath(c, () => { c.beginPath(); c.arc(0, 0, 40, 0, TAU); }, 5, XC.bone, .9, 14);
+  c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.ellipse(-14, -16, 8, 5, -.5, 0, TAU); c.fill();
+  // the optic gland on the stalk between the eye and the brain: grey when off, burning orange when on
+  const gl = o.gland ?? 0, gx = 58, gy = -30, pu = .8 + .2*Math.sin(t*10);
+  c.fillStyle = 'rgba(10,20,30,.6)'; c.beginPath(); c.arc(gx, gy, 14, 0, TAU); c.fill();
+  c.fillStyle = gl > 0 ? `rgba(255,${Math.round(lerp(200, 130, gl))},70,${.5 + .5*gl})` : 'rgba(160,178,188,.85)'; c.beginPath(); c.arc(gx, gy, 11, 0, TAU); c.fill();
+  if (gl > 0){ c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(gx, gy, 0, gx, gy, 100*gl); g.addColorStop(0, `rgba(255,140,50,${.9*gl*pu})`); g.addColorStop(1, 'rgba(255,60,30,0)'); c.fillStyle = g; c.beginPath(); c.arc(gx, gy, 100*gl, 0, TAU); c.fill(); c.restore(); }
+  const wv = o.waves || 0; if (wv > 0) for (let k = 0; k < 4; k++){ const u = (t*.8 + k/4) % 1; c.strokeStyle = `rgba(255,120,60,${.7*(1 - u)*wv})`; c.lineWidth = 6; c.beginPath(); c.arc(gx, gy, 20 + u*460, 0, TAU); c.stroke(); }
+  c.restore(); }
+
+// front X-ray of her head (0, 0 between the eyes): see-through mantle, head and arms; two real eyes (slit pupils); the optic lobes;
+// the pink brain round the gut; the two optic glands on the stalks (±58, -42). o.glands 0..1 (on), o.gone 0..1 (removed), o.eyes 0..1 (lit)
+const KGL = [58, -42];
+function headX2(c, x, y, s, o = {}){ const t = o.t || 0; c.save(); c.translate(x, y); c.scale(s, s);
+  const film = 'rgba(150,215,255,.09)';
+  // arms, fading down
+  for (let k = 0; k < 8; k++){ const bx = (k - 3.5)*46, ex = bx*2.3 + Math.sin(t*1.2 + k)*24, P = [[bx, 120], [bx*1.5, 320], [ex, 560]];
+    c.save(); c.strokeStyle = 'rgba(150,215,255,.14)'; c.lineWidth = 46 - Math.abs(k - 3.5)*3; c.lineCap = 'round'; c.beginPath(); c.moveTo(P[0][0], P[0][1]); c.quadraticCurveTo(P[1][0], P[1][1], P[2][0], P[2][1]); c.stroke(); c.restore();
+    glowPath(c, () => { c.beginPath(); c.moveTo(P[0][0], P[0][1]); c.quadraticCurveTo(P[1][0], P[1][1], P[2][0], P[2][1]); }, 3, XC.edge, .35, 6); }
+  const mant = () => { c.beginPath(); c.moveTo(-150, -110); c.bezierCurveTo(-230, -300, -150, -520, 0, -530); c.bezierCurveTo(150, -520, 230, -300, 150, -110); c.closePath(); };
+  mant(); c.fillStyle = film; c.fill(); glowPath(c, mant, 4, XC.edge, .45, 10);
+  const head = () => { c.beginPath(); c.moveTo(-150, -110); c.bezierCurveTo(-200, -130, -300, -90, -285, 10); c.bezierCurveTo(-275, 100, -180, 140, 0, 140); c.bezierCurveTo(180, 140, 275, 100, 285, 10); c.bezierCurveTo(300, -90, 200, -130, 150, -110); c.closePath(); };
+  head(); c.fillStyle = film; c.fill(); glowPath(c, head, 4, XC.edge, .55, 10);
+  const eg = o.eyes || 0;
+  const pink = (x0, y0, R0) => { const g = c.createRadialGradient(x0, y0 - R0*.4, 4, x0, y0, R0); g.addColorStop(0, 'rgba(255,238,244,.95)'); g.addColorStop(.7, 'rgba(244,178,200,.85)'); g.addColorStop(1, 'rgba(196,116,146,.7)'); return g; };
+  for (const sd of [-1, 1]){ const ex = sd*200, ey = -6, R = 74;
+    // the eye: a real octopus eye seen through the skin, gold iris, black slit pupil
+    const g = c.createRadialGradient(ex - sd*16, ey - 18, 6, ex, ey, R); g.addColorStop(0, `rgba(246,226,170,${.75 + .25*eg})`); g.addColorStop(.6, 'rgba(176,140,70,.75)'); g.addColorStop(1, 'rgba(60,70,90,.7)');
+    c.fillStyle = g; c.beginPath(); c.arc(ex, ey, R, 0, TAU); c.fill();
+    c.fillStyle = '#05080C'; c.beginPath(); c.moveTo(ex - R*.72, ey + 4); c.quadraticCurveTo(ex, ey - R*.22, ex + R*.72, ey + 4); c.quadraticCurveTo(ex, ey + R*.3, ex - R*.72, ey + 4); c.fill();
+    glowPath(c, () => { c.beginPath(); c.arc(ex, ey, R, 0, TAU); }, 6, XC.bone, .85 + .15*eg, 14 + 24*eg);
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(ex - sd*24, ey - 30, 13, 7, -.4*sd, 0, TAU); c.fill();
+    // optic nerves from the eye into the lobe
+    c.strokeStyle = 'rgba(244,190,210,.55)'; c.lineWidth = 3; for (let k = -3; k <= 3; k++){ c.beginPath(); c.moveTo(ex - sd*R*.9, ey + k*14); c.lineTo(sd*150, k*20); c.stroke(); }
+    // the optic lobe: a big pink kidney, and the stalk to the middle of the brain (the gland sits on it)
+    c.save(); c.shadowColor = 'rgba(255,170,200,.7)'; c.shadowBlur = 20; c.fillStyle = pink(sd*110, 0, 80);
+    c.beginPath(); c.moveTo(sd*80, -66); c.bezierCurveTo(sd*130, -86, sd*158, -40, sd*154, 0); c.bezierCurveTo(sd*158, 40, sd*130, 86, sd*80, 66); c.bezierCurveTo(sd*92, 30, sd*92, -30, sd*80, -66); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(sd*36, -40); c.quadraticCurveTo(sd*60, -50, sd*90, -36); c.lineTo(sd*90, -10); c.quadraticCurveTo(sd*60, -20, sd*36, -12); c.closePath(); c.fill(); c.restore(); }
+  // the central brain: a pink mass round the gut (a see-through tube), the lobe under it
+  c.save(); c.shadowColor = 'rgba(255,170,200,.8)'; c.shadowBlur = 26; c.fillStyle = pink(0, -20, 90);
+  c.beginPath(); c.moveTo(-50, 30); c.bezierCurveTo(-74, -20, -56, -92, 0, -94); c.bezierCurveTo(56, -92, 74, -20, 50, 30); c.bezierCurveTo(40, 70, -40, 70, -50, 30); c.closePath(); c.fill(); c.restore();
+  c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.ellipse(-14, -66, 22, 9, -.2, 0, TAU); c.fill();
+  c.strokeStyle = `rgba(${XC.edge},.6)`; c.lineWidth = 3; for (const sd of [-1, 1]){ c.beginPath(); c.moveTo(sd*10, 160); c.lineTo(sd*10, -110); c.stroke(); }
+  // the glands
+  const gl = o.glands ?? 0, gone = o.gone || 0, pu = .8 + .2*Math.sin(t*9);
+  for (const sd of [-1, 1]){ const gx = sd*KGL[0], gy = KGL[1], a = 1 - gone;
+    c.fillStyle = 'rgba(8,16,26,.7)'; c.beginPath(); c.arc(gx, gy, 16, 0, TAU); c.fill();
+    if (a <= 0) continue;
+    c.fillStyle = gl > 0 ? `rgba(255,${Math.round(lerp(200, 140, gl))},70,${(.5 + .5*gl)*a})` : `rgba(160,178,188,${.85*a})`; c.beginPath(); c.arc(gx, gy, 13, 0, TAU); c.fill();
+    if (gl > 0){ c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(gx, gy, 0, gx, gy, 80*gl); g.addColorStop(0, `rgba(255,140,50,${.9*gl*pu*a})`); g.addColorStop(1, 'rgba(255,60,30,0)'); c.fillStyle = g; c.beginPath(); c.arc(gx, gy, 80*gl, 0, TAU); c.fill(); c.restore(); } }
+  c.restore(); }
+
+// one egg, magnified and lit from behind: a real late embryo (st 0..1, eyes from .8): yolk at the stalk, arms curled up to it,
+// a see-through mantle speckled with colour cells that pulse, and two big eyes with a gold rim
+function embryoR(c, x, y, s, st, t){ c.save(); c.translate(x, y); c.scale(s, s); c.rotate(Math.sin(t*1.1)*.03);
+  const L = 520, Wd = 190, r = rng(44), hb = 1 + .025*Math.sin(t*9);
+  c.strokeStyle = 'rgba(230,222,204,.85)'; c.lineWidth = 14; c.beginPath(); c.moveTo(0, -L*.28); c.lineTo(0, -L*.66); c.stroke();
+  const path = () => { c.beginPath(); c.moveTo(0, -L*.3); c.bezierCurveTo(Wd*.95, -L*.12, Wd, L*.38, 0, L*.5); c.bezierCurveTo(-Wd, L*.38, -Wd*.95, -L*.12, 0, -L*.3); c.closePath(); };
+  const bk = c.createRadialGradient(0, L*.1, 20, 0, L*.12, L*.62); bk.addColorStop(0, 'rgba(255,240,210,.95)'); bk.addColorStop(.7, 'rgba(206,190,160,.9)'); bk.addColorStop(1, 'rgba(110,100,90,.9)'); path(); c.fillStyle = bk; c.fill();
+  c.save(); path(); c.clip();
+  const yk = lerp(1, .45, st); c.fillStyle = lg(c, 0, -L*.26, 0, L*.02, [[0, 'rgba(255,190,96,.95)'], [1, 'rgba(214,128,52,.9)']]); c.beginPath(); c.ellipse(0, -L*.12, Wd*.52*yk, L*.15*yk, 0, 0, TAU); c.fill();
+  const e = clamp(st/.85); c.save(); c.translate(0, L*.18); c.scale(hb, hb);
+  // eight arms curled up toward the yolk, tiny suckers
+  for (let k = 0; k < 8; k++){ const bx = (k - 3.5)*14, tip = [(k - 3.5)*30 + Math.sin(t*1.7 + k)*6, -L*.2*e - 30], c1 = [(k - 3.5)*34, -40];
+    c.strokeStyle = 'rgba(236,206,206,.8)'; c.lineWidth = 16*e + 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(bx, -10); c.quadraticCurveTo(c1[0], c1[1], tip[0], tip[1]); c.stroke();
+    c.fillStyle = 'rgba(255,240,240,.8)'; for (let q = 1; q < 5; q++){ const f = q/5, px = (1 - f)**2*bx + 2*(1 - f)*f*c1[0] + f*f*tip[0], py = (1 - f)**2*(-10) + 2*(1 - f)*f*c1[1] + f*f*tip[1]; c.beginPath(); c.arc(px + 5, py, 2.5*e + 1, 0, TAU); c.fill(); } }
+  // head and mantle: see-through, colour cells
+  const body = () => { c.beginPath(); c.ellipse(0, 10, 96*e + 22, 54*e + 14, 0, 0, TAU); c.moveTo(108*e + 26, 120); c.ellipse(0, 120, 104*e + 26, 116*e + 26, 0, 0, TAU); };
+  body(); c.fillStyle = 'rgba(246,226,224,.78)'; c.fill();
+  c.save(); body(); c.clip(); for (let i = 0; i < 70; i++){ const px = (r() - .5)*230*e, py = -30 + r()*270*e, R = (2 + r()*5)*(1 + .6*Math.sin(t*(3 + r()*4) + i))*e;
+    c.fillStyle = r() > .3 ? 'rgba(120,40,40,.75)' : 'rgba(196,110,50,.7)'; c.beginPath(); c.arc(px, py, Math.max(.5, R), 0, TAU); c.fill(); }
+  c.fillStyle = 'rgba(160,60,70,.25)'; c.beginPath(); c.ellipse(0, 130, 40*e, 60*e, 0, 0, TAU); c.fill(); c.restore();
+  // the eyes
+  const ey = clamp((st - .8)/.2);
+  for (const sd of [-1, 1]){ const ex = sd*(58*e + 10), R = lerp(12, 34, ey)*(ey > 0 ? backOut(ey) : 1);
+    if (ey <= 0){ c.strokeStyle = 'rgba(150,70,70,.5)'; c.lineWidth = 3; c.beginPath(); c.arc(ex, 6, R, 0, TAU); c.stroke(); continue; }
+    const ig = c.createRadialGradient(ex - sd*R*.2, 0, 2, ex, 6, R); ig.addColorStop(0, '#E8D49A'); ig.addColorStop(.6, '#9C7A36'); ig.addColorStop(1, '#2A1C0C');
+    c.fillStyle = '#120A08'; c.beginPath(); c.ellipse(ex, 6, R*1.08, R*.94, 0, 0, TAU); c.fill(); c.fillStyle = ig; c.beginPath(); c.ellipse(ex, 6, R, R*.86, 0, 0, TAU); c.fill();
+    c.fillStyle = '#040203'; c.beginPath(); c.moveTo(ex - R*.8, 8); c.quadraticCurveTo(ex, 6 - R*.3, ex + R*.8, 8); c.quadraticCurveTo(ex, 6 + R*.34, ex - R*.8, 8); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.ellipse(ex - sd*R*.3, 6 - R*.35, R*.22, R*.13, -.4, 0, TAU); c.fill(); }
+  c.restore();
+  c.restore();
+  c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.ellipse(Wd*.42, 0, 16, 120, -.12, 0, TAU); c.fill();
+  c.strokeStyle = 'rgba(110,96,84,.6)'; c.lineWidth = 5; path(); c.stroke();
+  c.restore(); }
+// the two-spot octopus's den: deep teal water, a hard spotlight from the top left, a rock ceiling with her egg strings, rocks below
+function denBg(c, t, o = {}){
+  c.fillStyle = lg(c, 0, -600, 0, H + 600, [[0, '#123A4E'], [.55, '#0B2738'], [1, '#06162A']]); c.fillRect(-3000, -3000, W + 6000, H + 6000);
+  layer(c, g => { const r = rng(7); for (let i = 0; i < 10; i++){ const x = -300 + r()*(W + 600), y = 200 + r()*1700, R = 160 + r()*280;
+      g.fillStyle = lg(g, x - R, y - R, x + R, y + R, [[0, '#2E5A6E'], [1, '#0A1E2E']]); g.beginPath(); g.ellipse(x, y, R, R*.7, r()*3, 0, TAU); g.fill(); } }, {blur: 20, name: 'denfar', alpha: .85});
+  rays(c, -120, -320, Math.PI*.16, Math.PI*.42, 9, 2800, t, {col: '200,235,255', a: .12});
+  const lx = o.lx ?? 440, ly = o.ly ?? 760, lr = o.lr ?? 950, lp = c.createRadialGradient(lx, ly, 20, lx, ly, lr); lp.addColorStop(0, 'rgba(150,210,230,.45)'); lp.addColorStop(1, 'rgba(150,210,230,0)');
+  c.fillStyle = lp; c.fillRect(-3000, -3000, W + 6000, H + 6000);
+  // the rock ceiling of the den (top) and the rubble (bottom)
+  if (o.ceiling !== false){ const r = rng(11), cy = o.ceil ?? 140; c.fillStyle = lg(c, 0, cy - 400, 0, cy + 120, [[0, '#0A1822'], [1, '#1E3A48']]); c.beginPath(); c.moveTo(-800, -1200); c.lineTo(-800, cy);
+    for (let x = -800; x <= W + 800; x += 80) c.lineTo(x, cy + Math.sin(x*.011)*40 + (r() - .5)*50); c.lineTo(W + 800, -1200); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(170,220,235,.35)'; c.lineWidth = 6; c.stroke(); }
+  if (o.floor !== false){ const r = rng(12); for (let i = 0; i < 9; i++){ const x = -200 + r()*(W + 400), y = (o.fy ?? 1760) + r()*220, R = 120 + r()*160;
+      c.fillStyle = lg(c, x - R*.6, y - R*.7, x + R*.6, y + R*.6, [[0, '#4C6C78'], [.5, '#21404E'], [1, '#0A1A24']]); c.beginPath(); c.ellipse(x, y, R, R*.6, (r() - .5)*.5, 0, TAU); c.fill(); } }
+  if (o.eggs !== false){ const F = o.strings || [[150, 300], [250, 360], [860, 330], [960, 280], [1040, 340]];
+    F.forEach(([fx, fl], i) => festoon(c, fx, (o.ceil ?? 140) + 10, fl, t, {grow: o.grow ? o.grow(i) : 1, hatch: o.hatch || 0, dev: o.dev || 0})); }
+}
+// steel tweezers, tips at (x, y), pointing along ang, opened by op (0..1)
+function tweezers(c, x, y, ang, op, s = 1){ c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s);
+  for (const sd of [-1, 1]){ c.fillStyle = lg(c, 0, -10, 0, 10, [[0, '#F2F5F7'], [.5, '#A9B2B9'], [1, '#5C666E']]);
+    c.beginPath(); c.moveTo(0, sd*2); c.lineTo(-520, sd*(14 + 26*op)); c.lineTo(-520, sd*(34 + 26*op)); c.lineTo(-40, sd*(8 + 4*op)); c.lineTo(0, sd*4); c.closePath(); c.fill(); }
+  c.restore(); }
+// Mauricio's prop: tweezers holding a glowing gland
+function glandProp(c){ c.save(); c.translate(150, 300); c.rotate(-.5); tweezers(c, 230, 0, 0, .1, .62);
+  c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(236, 0, 0, 236, 0, 90); g.addColorStop(0, 'rgba(255,150,60,.95)'); g.addColorStop(1, 'rgba(255,60,30,0)'); c.fillStyle = g; c.beginPath(); c.arc(236, 0, 90, 0, TAU); c.fill();
+  c.globalCompositeOperation = 'source-over'; c.fillStyle = '#FFB060'; c.beginPath(); c.arc(236, 0, 17, 0, TAU); c.fill(); c.fillStyle = '#FFF0C8'; c.beginPath(); c.arc(231, -5, 6, 0, TAU); c.fill(); c.restore(); }
+// a crab half in the dark: darker, eyes catching the light
+function crabDark(c, x, y, s, o = {}){ layer(c, g => crab(g, x, y, s, o), {filter: `brightness(${o.dim ?? .55})`, name: 'crabd'});
+  const fl = o.flip ? -1 : 1; for (const sd of [-1, 1]) spark(c, x + sd*20*s*fl, y - 96*s, 9*s + 4, .9); }
+
+// ===================================================================== V3 SCENES (voice.mp3 times, 48.28 s). Every sentence is a threat or a shock.
+// The hook octopus: her eye, her beak, the big wound on her mantle, her optic glands.
+const KEX = 430, KEY = 640, KES = 1.05;
+const KB = [KEX + 4*KES, KEY + 180*KES], KM = [KEX + 198*KES, KEY - 175*KES], KG = [KEX + 70*KES, KEY - 8*KES];
+const KHOOK = {t: 0, pal: 'two', pale: .25, feed: 1, chew: 1, tear: .75, look: -.4, wave: 1.3};
+const per = (v, p) => ((v % p) + p) % p;
+// a hatchling: a tiny real octopus, swimming mantle first (rot = direction + .58)
+function kBaby(c, x, y, s, t, o = {}){ c.save(); c.translate(x, y); c.rotate(o.rot || 0); octoS(c, 0, 0, s, {t: t*1.6 + (o.ph || 0), pal: o.pal || 'two', pale: o.pale ?? .5, wave: 2.4, alpha: o.a}); c.restore(); }
+const dirRot = (dx, dy) => Math.atan2(dy, dx) + .58;
+// flakes of torn skin drifting up from a wound; loop: they keep coming, else one burst from t0
+function shreds(c, x, y, t, t0, n = 10, seed = 5, loop = false){ const r = rng(seed);
+  for (let i = 0; i < n; i++){ const a = -Math.PI/2 + (r() - .5)*2.4, v = 50 + r()*110, ph = r()*2.6, R = 6 + r()*11;
+    const u = loop ? per(t + ph, 2.6) : t - t0 - ph*.15; if (u < 0) continue; const al = clamp(1 - u/2.6)*clamp(u*4); if (al <= 0) continue;
+    c.save(); c.translate(x + Math.cos(a)*v*u + Math.sin(t*2 + i)*10, y + Math.sin(a)*v*u - 16*u*u); c.rotate(t*1.4 + i*2);
+    c.fillStyle = `rgba(238,218,208,${.85*al})`; c.beginPath(); c.moveTo(-R, 0); c.quadraticCurveTo(0, -R*.9, R, 0); c.quadraticCurveTo(0, R*.4, -R, 0); c.fill();
+    c.fillStyle = `rgba(190,90,100,${.6*al})`; c.beginPath(); c.ellipse(0, -R*.15, R*.4, R*.18, 0, 0, TAU); c.fill(); c.restore(); } }
+// a softer low-key grade (0..1)
+function grade(c, x, y, R, a, o = {}){ if (a <= 0) return; c.save(); c.globalAlpha = clamp(a); lowKey(c, x, y, R, {c0: 'rgb(255,246,230)', c1: o.c1 || 'rgb(170,190,200)', c2: o.c2 || 'rgb(30,60,86)', m: .5}); c.restore(); }
+// the X-ray room: deep navy, a faint grid
+function xrBg(c){ c.fillStyle = lg(c, 0, -600, 0, H + 600, [[0, '#0E3048'], [1, '#04121E']]); c.fillRect(-3000, -3000, W + 6000, H + 6000);
+  c.save(); c.strokeStyle = 'rgba(120,210,255,.07)'; c.lineWidth = 2; for (let x = -1000; x < W + 1000; x += 60){ c.beginPath(); c.moveTo(x, -1500); c.lineTo(x, H + 1500); c.stroke(); }
+  for (let y = -1500; y < H + 1500; y += 60){ c.beginPath(); c.moveTo(-1000, y); c.lineTo(W + 1000, y); c.stroke(); } c.restore(); }
+// the deep canyon wall (Graneledone's home), dark rock
+const deepWall = (c, t, o = {}) => wall(c, t, {seed: o.seed || 21, ca: '#56626A', cb: '#48545C', cc: '#26323C', n: 64, sponges: 20, ...o});
+
+// 0–2.96 "This octopus is eating her own arms." Frame 0: the pale, torn mother with her own arm in her beak, eggs above her.
+// Crash zoom into the beak on "eating", a red pulse on the chewed tip on "arms".
+S.kHook = (c, t) => {
+  c.save(); const sh = bump(t, 1.16, .3);
+  cam(c, t, [[0, 482, 790, 1.34], [.5, 470, 812, 1.7, 'o'], [1.06, 466, 818, 1.78, 'l'], [1.4, KB[0] - 30, KB[1] - 40, 2.5, 'b'], [2.2, KB[0] - 40, KB[1] - 20, 2.75, 'l'], [2.96, KB[0] + 30, KB[1] - 110, 2.3, 'o']], Math.sin(t*41)*.01*sh);
+  denBg(c, t, {lx: 470, ly: 720, lr: 1150}); pool2(c, 470, 760, 1050, 1050, 1, '150,205,225');
+  octoS(c, KEX, KEY, KES, {...KHOOK, t, gland: .3 + .5*seg(t, 2.4, 2.9), dilate: .3*bump(t, 2.04, .6)});
+  ringAt(c, KB[0] - 6, KB[1], t, 2.04, 170, '255,80,70', .6);
+  shreds(c, KM[0], KM[1], t, 0, 9, 3, true);
+  snow(c, t, {n: 46});
+  c.restore();
+  speed(c, 540, 960, .75*bump(t, 1.16, .34));
+  flash(c, t, 1.16, .28, .2);
   END(c, t, {n: 10, col: '220,245,255'});
 };
-// the crab walks to the tip of her arm, she grabs it and pulls it to her mouth (41.6–42.1)
-function crabRun(t, lv){ const cw = seg(t, 40.4, 41.5), gr = seg(t, 41.6, 42.1); let x = lerp(1150, NX + 420, cw), y = lerp(1420, NY + 280, cw);
-  x = lerp(x, NX + 230*lv, gr); y = lerp(y, NY - 70*lv + 60, gr); return [x, y, .5*(1 - .85*gr), t*7*(1 - seg(t, 41.4, 41.6)), true]; }
-// 39.68–43.84 "Remove them, and a mother leaves her eggs, eats again, and lives for months." The glands pop out (1977);
-// she lets go of the eggs, her colour comes back, she catches a crab and eats; the months go by (+5)
-S.oRemove = (c, t, lt, k, s, X) => {
-  if (t < 40.34){
-    c.save(); cam(c, t, [[39.68, NX, NY - 20, 2.6], [40.34, NX, NY - 20, 2.75, 'l']]);
-    nest(c, t, {stage: .8, pale: .85, tired: .8, pool: .6});
-    lensM(c, NX, NY - 30, 470, g => { g.fillStyle = 'rgba(8,30,48,.94)'; g.fillRect(NX - 600, NY - 700, 1200, 1400); octoX(g, NX, NY, NS, {t, glands: 1, gone: seg(t, 39.75, 40.1)}); });
-    for (const sd of [-1, 1]){ const u = easeOut(clamp((t - 39.75)/.5)); if (u > 0 && u < 1){ const x = NX + sd*46*NS + sd*u*260, y = NY - 36*NS - u*220; c.save(); c.globalAlpha = 1 - u; c.fillStyle = '#FFB850'; c.beginPath(); c.arc(x, y, 9*NS, 0, TAU); c.fill(); c.restore(); } }
-    sparkles(c, NX, NY - 40, t, 39.75, 12, 120, 5);
-    c.restore();
-  } else {
-    const lv = seg(t, 40.5, 41.4), col = seg(t, 41.0, 42.4), eat = seg(t, 41.75, 42.2);
-    c.save(); cam(c, t, [[40.34, 540, 1000, 1.0], [41.5, 640, 900, 1.08, 'o'], [42.4, 700, 860, 1.18, 'o'], [43.84, 680, 880, 1.1, 'l']]);
-    nest(c, t, {stage: .8, pale: lerp(.85, .1, col), tired: .8 - .8*col, pool: .7, she: 1, dx: 230*lv, dy: -70*lv, reach: -.2*lv, len: 1 - .1*lv,
-      crab: t < 42.12 ? crabRun(t, lv) : null});
-    lamps(c, t, .5);
-    c.restore();
-    num(c, '+5', 250, 330, 240, 'gold', tin(t, 42.78, .25)); num(c, 'MONTHS', 250, 480, 80, 'white', tin(t, 42.9, .25));
-  }
-  if (t < 40.34) num(c, '1977', 540, 330, 200, 'white', tin(t, 39.75, .25));
+// 2.96–5.26 "And her own brain told her to." Up to her head; an X-ray lens opens on it; crash into the brain on "brain";
+// the gland behind her eye fires red on "told" and the order runs out through her whole body.
+S.kBrain = (c, t) => {
+  c.save(); const BR = [KEX + 86*KES, KEY + 6*KES];
+  cam(c, t, [[2.96, KB[0] + 30, KB[1] - 110, 2.3], [3.3, KEX + 60, KEY - 10, 2.2, 'o'], [3.66, BR[0] - 10, BR[1], 3.3, 'b'], [4.3, BR[0] - 20, BR[1], 3.45, 'l'], [4.8, KEX + 110, KEY + 110, 1.2, 'o'], [5.26, KEX + 110, KEY + 120, 1.12, 'l']]);
+  denBg(c, t, {lx: 470, ly: 720, lr: 1150}); pool2(c, 470, 760, 1050, 1050, 1, '150,205,225');
+  const gl = tin(t, 3.98, .18);
+  octoS(c, KEX, KEY, KES, {...KHOOK, t, gland: .6 + .4*gl});
+  const R = 250*easeOut(tin(t, 3.06, .3)) + 700*seg(t, 4.35, 4.95);
+  lensM(c, KEX + 80, KEY + 30, R, g => { bodyXS(g, KEX, KEY, KES, {t, wave: 1.3, gland: .25 + .75*gl, waves: tin(t, 4.05, .4), sig: seg(t, 4.25, 5.1)}); }, {bg: '#06202F', rim: 'rgba(255,90,70,.95)'});
+  c.restore();
+  flash(c, t, 3.98, .4, .3, '255,70,40');
+  END(c, t, {n: 10, col: '220,245,255'});
+};
+// 5.26–9.40 "The moment an octopus mom lays her eggs, a switch in her head turns on." Wide den, the mother still healthy and brown;
+// strings of eggs grow from the ceiling on "lays her eggs"; crash zoom into her head on "switch"; on "on" the glands ignite, alarm.
+const KL = {x: 520, y: 1100, s: .78};
+S.kLay = (c, t) => {
+  c.save(); const gx = KL.x + 70*KL.s, gy = KL.y - 8*KL.s;
+  cam(c, t, [[5.26, 560, 900, 1.08], [7.5, 540, 880, 1.02, 'l'], [7.92, gx, gy, 3.0, 'b'], [8.6, gx, gy, 3.12, 'l'], [9.4, gx - 20, gy + 10, 3.3, 'l']]);
+  denBg(c, t, {ceil: 330, lx: 540, ly: 820, lr: 1050, fy: 1720, strings: [[230, 360], [330, 430], [440, 380], [640, 410], [740, 450], [850, 370]], grow: i => seg(t, 6.46 + i*.08, 7.2 + i*.08)});
+  const on = tin(t, 8.68, .12);
+  octoS(c, KL.x, KL.y, KL.s, {t, pal: 'two', gland: on*(.85 + .15*Math.sin(t*14)), look: .35, wave: .8, dilate: .6*on});
+  dashRing(c, gx, gy, 58, 50, .9*seg(t, 7.95, 8.15)*(1 - on), '255,205,90', 4, t);
+  ringAt(c, gx, gy, t, 8.68, 220, '255,70,50', .6); ringAt(c, gx, gy, t, 8.9, 260, '255,70,50', .6);
+  snow(c, t, {n: 40});
+  c.restore();
+  flash(c, t, 8.68, .45, .3, '255,60,40');
+  shade(c, on*.16*(.5 + .5*Math.sin(t*16)), '150,10,0');
+  END(c, t, {n: 10, col: '220,245,255'});
+};
+// 9.40–12.36 "She stops eating. Some rip off their own skin." Profile: a crab walks right under her beak and she does not move;
+// on "rip" a crash zoom into her mantle, the wounds open and flakes of skin drift away.
+const KSV = {x: 640, y: 860, s: 1.0};
+S.kStarve = (c, t) => {
+  c.save(); const MW = [KSV.x + 198*KSV.s, KSV.y - 175*KSV.s];
+  cam(c, t, [[9.4, 520, 1000, 1.08], [10.6, 560, 980, 1.15, 'l'], [11.0, MW[0] - 10, MW[1] + 20, 2.8, 'b'], [12.36, MW[0], MW[1] + 20, 3.1, 'l']]);
+  denBg(c, t, {ceil: 40, lx: 600, ly: 800, lr: 1050, fy: 1560, strings: [[120, 380], [220, 430], [960, 420], [1060, 360]]});
+  const tr = .12 + .88*seg(t, 10.84, 11.9);
+  octoS(c, KSV.x, KSV.y, KSV.s, {t, pal: 'two', pale: .1, tired: 1, tear: tr, gland: .45, look: .3, wave: .6});
+  const cw = seg(t, 9.3, 10.5), cx = lerp(-260, 470, cw);
+  layer(c, g => crab(g, cx, 1330, .72, {t, walk: cw < 1 ? t*7 : 10.5*7}), {filter: 'brightness(.8) saturate(.85)', name: 'kcrab'});
+  dashRing(c, cx, 1300, 150, 120, .8*seg(t, 9.86, 10.1)*(1 - tin(t, 10.84, .2)), '255,205,90', 5, t);
+  shreds(c, MW[0], MW[1], t, 11.5, 14, 7);
+  shreds(c, MW[0] - 60, MW[1] + 60, t, 11.7, 8, 8);
+  snow(c, t, {n: 40});
+  c.restore();
+  speed(c, 540, 960, .6*bump(t, 10.84, .32));
+  END(c, t, {n: 10, col: '220,245,255'});
+};
+// 12.36–15.06 "And by the time her babies hatch, she's dead." High shot: the strings burst, babies swim out past her;
+// she turns grey, her arms go limp, her eye closes; a crash zoom on her dead eye on "dead".
+S.kDead = (c, t) => {
+  c.save(); const sink = seg(t, 14.0, 15.0), mx = 560, my = 1110 + 190*sink, ms = .8;
+  cam(c, t, [[12.36, 540, 780, 1.05], [13.8, 540, 880, 1.0, 'l'], [14.46, mx + 20, 1170, 1.85, 'b'], [15.06, mx + 20, 1200, 1.95, 'l']]);
+  denBg(c, t, {ceil: 220, lx: 540, ly: 700, lr: 1100, fy: 1760, hatch: tin(t, 12.98, .66), strings: [[260, 380], [360, 440], [460, 400], [640, 420], [740, 380], [840, 440]]});
+  const dg = seg(t, 13.9, 14.45), O = {t, tear: .95, tired: 1, blink: seg(t, 14.0, 14.4), limp: seg(t, 13.9, 14.8), wave: .5};
+  for (let i = 0; i < 9; i++){ const r = rng(40 + i), st = 12.98 + i*.07, u = t - st; if (u < 0) continue;
+    const sx = 260 + r()*580, sy = 560 + r()*260, dx = (r() - .5)*1200, dy = 200 + r()*600, f = easeOut(u/2.2);
+    kBaby(c, sx + dx*f, sy + dy*f, .14 + .06*r(), t, {rot: dirRot(dx, dy), ph: i, a: clamp(u*5)}); }
+  octoS(c, mx, my, ms, {...O, pal: 'two', pale: .65});
+  if (dg > 0) octoS(c, mx, my, ms, {...O, pal: 'grey', pale: .15, alpha: dg});
+  snow(c, t, {n: 40});
+  c.restore();
+  grey(c, .55*tin(t, 14.32, .25));
+  shade(c, .2*tin(t, 14.32, .3));
+  END(c, t, {n: 10, col: '220,245,255'});
+};
+// 15.06–16.86 "So how long can a mother fight it?" Mauricio, the deep-sea mother's huge eye behind him.
+S.kFight = (c, t, lt, k, s, X, mp) => {
+  c.save(); cam(c, t, [[15.06, 560, 780, 1.0], [16.86, 560, 780, 1.1, 'l']]);
+  sea(c, {top: '#2A6378', mid: '#143E52', deep: '#0A2434'});
+  layer(c, g => { deepWall(g, t, {seed: 5}); octoS(g, 470, 800, 2.5, {t, pal: 'deep', pale: .25, tired: .5, look: .7, wave: .5, gland: .5}); }, {blur: 5, name: 'kfight'});
+  grade(c, 520, 760, 1200, .8);
+  c.restore();
+  num(c, '?', 780, 400, 300, 'gold', tin(t, 15.3, .3), {rot: Math.sin(t*2)*.08});
+  mauIn(c, 290, 1620, 1.0, MP(mp, t));
   END(c, t, {n: 12, col: '220,245,255'});
 };
-// 43.84–46.50 "Would you give four and a half years, and your life, for your kids?" Mauricio in a sub's porthole, his torch on her
-S.oAsk = (c, t, lt, k, s, X, mp) => {
-  c.save(); cam(c, t, [[43.84, 540, 980, 1.25], [46.5, 540, 960, 1.12, 'l']]);
-  nest(c, t, {stage: .55, reach: .35, hug: .4, pool: .9, lx: 560, ly: 880});
-  lamps(c, t, .35);
+// 16.86–21.68 "Almost a mile down, one mom guarded her eggs for four and a half years." A dive from the ship to 1,397 m; the robot sub's
+// lights snap on and reveal a purple mother wrapped over her eggs on the wall; on "four" the years roll 2007 → 2011.
+const KSF = -3900, KDV = {x: 430, y: 1000, s: .8};
+S.kDive = (c, t) => {
+  c.save();
+  cam(c, t, [[16.86, 540, KSF + 520, 1.0], [18.15, 540, 900, 1.0], [19.6, 540, 940, 1.04, 'l'], [19.98, KDV.x + 60, KDV.y + 90, 1.45, 'b'], [21.68, KDV.x + 70, KDV.y + 90, 1.55, 'l']]);
+  c.fillStyle = lg(c, 0, KSF, 0, 2000, [[0, '#9AD6EA'], [.3, '#2F84A2'], [.68, '#124A64'], [1, '#0A2A3C']]); c.fillRect(-2000, KSF - 100, W + 4000, 6200);
+  surface(c, t, KSF);
+  layer(c, g => deepWall(g, t, {y0: -400, y1: 2400}), {blur: 3, name: 'kwall'});
+  const L = tin(t, 18.32, .1);
+  eggs(c, KDV.x - 10, KDV.y + 280, .85, {t, stage: .5});
+  octoS(c, KDV.x, KDV.y, KDV.s, {t, pal: 'deep', gland: .25, look: .5, wave: .6});
+  layer(c, g => crab(g, 880, 1560, .4, {t: t*.5, flip: true}), {filter: 'brightness(.6)', name: 'kcrab2'});
+  const rp = rov(c, lerp(1500, 930, seg(t, 17.4, 18.3)), 560, .55, {t, lights: L});
+  beam(c, rp[0], rp[1], Math.atan2(KDV.y - rp[1], KDV.x - rp[0]), .3, 1500, .75*L);
+  beam(c, rp[2], rp[3], Math.atan2(KDV.y + 200 - rp[3], KDV.x - rp[2]), .26, 1400, .6*L);
+  pool2(c, KDV.x + 60, KDV.y + 160, 700, 560, L);
+  snow(c, t, {n: 90, box: [-200, KSF, W + 200, 2200], s: 1.2});
   c.restore();
-  // the torch beam from the porthole to her
-  beam(c, 380, 1430, Math.atan2(NY - 1430, NX - 380), .2, 1200, .5, '255,246,210');
-  porthole(c, 300, 1560, 300, g => { g.fillStyle = lg(g, 0, 1260, 0, 1860, [[0, '#2C3E4C'], [1, '#141E26']]); g.fillRect(0, 1240, 620, 640);
-    mauIn(g, 300, 1500, 1.0, MP(mp, t), {prop: torchProp}); });
-  num(c, '?', 800, 420, 300, 'gold', tin(t, 44.0, .3), {rot: Math.sin(t*2)*.08});
-  END(c, t, {n: 14, col: '220,245,255'});
+  grade(c, 520, 1000, 1100, .85*seg(t, 17.9, 18.3)*(1 - .55*L));
+  const dep = seg(t, 16.95, 18.15);
+  num(c, fmt(1397*dep) + ' m', 540, 250, 150, 'blue', tin(t, 16.9, .2), {a: 1 - tin(t, 19.5, .2)});
+  num(c, String(2007 + Math.min(4, Math.floor(4.999*seg(t, 19.64, 20.7)))), 540, 260, 200, 'gold', tin(t, 19.64, .3));
+  flash(c, t, 18.32, .3, .2);
+  END(c, t, {n: 10, col: '220,245,255'});
 };
-// 46.50–end: back into frame 0 (the Short loops)
-S.oLoop = (c, t, lt, k, s, X) => { const d = (X && X.d) || .7, u = clamp(lt/d), z = 1 + .12*(1 - easeOut(u));
-  c.save(); c.translate(W/2, H/2); c.scale(z, z); c.translate(-W/2, -H/2); S.oHook(c, (u - 1)*.6, lt, k, s, X); c.restore(); };
+// 21.68–24.68 "Crabs walked right up to her. No one ever saw her eat." Low on the seabed: dark crabs close in from both sides,
+// her eye follows them; an X-ray lens on her body shows the stomach: empty (red, on "eat").
+S.kCrabs = (c, t) => {
+  c.save(); const ox = 700, oy = 640, os = .62, ST = [ox + 138*os, oy - 44*os];
+  cam(c, t, [[21.68, 540, 980, 1.0], [23.1, 560, 960, 1.07, 'l'], [23.5, ST[0] - 20, ST[1] + 10, 2.4, 'b'], [24.68, ST[0] - 20, ST[1] + 10, 2.55, 'l']]);
+  sea(c, {top: '#2A6378', mid: '#143E52', deep: '#0A2434'});
+  layer(c, g => deepWall(g, t, {seed: 9, y1: 1400}), {blur: 6, name: 'kwall'});
+  // the ledge she sits on, and the seabed in front
+  c.fillStyle = lg(c, 0, 820, 0, 1100, [[0, '#6C7A80'], [1, '#2A3840']]); c.beginPath(); c.ellipse(700, 960, 560, 150, -.05, 0, TAU); c.fill();
+  c.fillStyle = lg(c, 0, 1150, 0, 2100, [[0, '#4E5C64'], [1, '#141E26']]); c.beginPath(); c.moveTo(-800, 1220); for (let x = -800; x <= W + 800; x += 100) c.lineTo(x, 1200 + Math.sin(x*.012)*40); c.lineTo(W + 800, 3000); c.lineTo(-800, 3000); c.fill();
+  eggs(c, ox - 10, oy + 270, .62, {t, stage: .6});
+  octoS(c, ox, oy, os, {t, pal: 'deep', pale: .2, tired: .2, look: -.9 + 1.2*seg(t, 22.0, 22.9), dilate: .6, gland: .35, wave: .6});
+  const a1 = seg(t, 21.5, 22.9), a2 = seg(t, 21.8, 23.0), a3 = seg(t, 21.6, 22.7);
+  crabDark(c, lerp(-120, 330, a3), 1150, .55, {t: t*.9, dim: .55});
+  crabDark(c, lerp(-380, 190, a1), 1520, 1.3, {t: t*.7, dim: .45});
+  crabDark(c, lerp(1460, 930, a2), 1680, 1.5, {t: t*.7 + 1, dim: .4, flip: true});
+  beam(c, -100, -60, Math.atan2(oy + 60, ox + 100), .3, 1800, .55);
+  const R = 220*easeOut(tin(t, 23.4, .32));
+  lensM(c, ST[0], ST[1], R, g => bodyXS(g, ox, oy, os, {t, wave: .6, stomach: tin(t, 24.1, .25), gland: .4}), {bg: '#06202F'});
+  snow(c, t, {n: 50});
+  c.restore();
+  grade(c, 640, 760, 1150, .75*(1 - tin(t, 23.4, .3)));
+  END(c, t, {n: 10, col: '220,245,255'});
+};
+// 24.68–26.62 "Each visit, she was paler." Close on her face; the sub's lights cut out and come back, and every visit she is whiter
+// (visit 1, 6, 12, 18); on "paler" a macro lens on her skin: the colour cells shrunk to dots.
+const KPV = [[24.68, 0, 1], [25.06, .32, 6], [25.42, .6, 12], [25.72, .9, 18]];
+S.kPale = (c, t) => {
+  let pi = 0; KPV.forEach((p, i) => { if (t >= p[0]) pi = i; }); const [t0, pale, vis] = KPV[pi];
+  c.save(); const ox = 520, oy = 920, os = 1.35;
+  cam(c, t, [[24.68, ox + 120, oy - 20, 1.45], [26.62, ox + 110, oy - 30, 1.62, 'l']]);
+  sea(c, {top: '#2A6378', mid: '#143E52', deep: '#0A2434'});
+  deepWall(c, t, {seed: 13});
+  octoS(c, ox, oy, os, {t, pal: 'deep', pale, tired: .3 + .6*pale, gland: .3, look: .5, wave: .5});
+  const R = 200*easeOut(tin(t, 25.72, .3));
+  lensM(c, ox + 250, oy - 200, R, g => skinMacro(g, ox + 250, oy - 200, R, pale, t), {bg: '#E6D6D6', grid: false});
+  c.restore();
+  grade(c, 560, 820, 1100, .7);
+  const out = KPV.slice(1).some(([tt]) => t > tt - .08 && t < tt + .02);
+  if (out) shade(c, .82, '3,10,16'); flash(c, t, t0, .22, .14);
+  num(c, String(vis), 860, 300, 170, 'blue', tin(t, t0, .2));
+  END(c, t, {n: 10, col: '220,245,255'});
+};
+// 26.62–29.00 "Inside the eggs, tiny eyes appeared." Macro: one egg lit from behind by the sub; the embryo grows;
+// on "eyes" its two black eyes pop open, and so do the eyes in every egg behind it. Crash zoom on them.
+S.kEyes = (c, t) => {
+  const st = t < 27.88 ? lerp(.45, .79, seg(t, 26.62, 27.8)) : .8 + .2*tin(t, 27.88, .2);
+  c.save(); cam(c, t, [[26.62, 540, 940, 1.0], [27.7, 540, 960, 1.1, 'l'], [28.06, 540, 990, 1.95, 'b'], [29.0, 540, 985, 2.05, 'l']]);
+  c.fillStyle = lg(c, 0, 0, 0, H, [[0, '#123447'], [1, '#06161F']]); c.fillRect(-2000, -2000, W + 4000, H + 4000);
+  const bl = c.createRadialGradient(560, 820, 30, 560, 820, 1000); bl.addColorStop(0, 'rgba(255,238,205,.5)'); bl.addColorStop(1, 'rgba(255,238,205,0)'); c.fillStyle = bl; c.fillRect(-2000, -2000, W + 4000, H + 4000);
+  layer(c, g => { eggs(g, 160, 560, 1.6, {t, stage: Math.min(1, st + .05)}); eggs(g, 960, 1450, 1.8, {t, stage: Math.min(1, st + .05)}); }, {blur: 9, name: 'kegg', alpha: .9});
+  embryoR(c, 540, 900, 1.25, st, t);
+  snow(c, t, {n: 40, col: '255,240,215'});
+  c.restore();
+  flash(c, t, 27.88, .25, .2);
+  END(c, t, {n: 10, col: '255,240,215'});
+};
+// 29.00–32.36 "On the last visit, she was gone. Her eggs had hatched." Dark; the sub's lights flicker on onto the wall: nothing there.
+// A dashed outline where she sat; crash zoom on the torn, empty capsules; the babies swim at the camera on "hatched".
+S.kGone = (c, t) => {
+  c.save(); const ox = 470, oy = 860, os = .8, ex = ox - 10, ey = oy + 280;
+  cam(c, t, [[29.0, 540, 980, 1.15], [30.3, 540, 960, 1.06, 'l'], [30.6, ox + 70, oy + 70, 1.45, 'b'], [31.2, ox + 70, oy + 90, 1.5, 'l'], [31.5, ex, ey, 1.95, 'b'], [32.36, ex, ey - 30, 2.1, 'l']]);
+  sea(c, {top: '#2A6378', mid: '#143E52', deep: '#0A2434'});
+  layer(c, g => deepWall(g, t, {seed: 21}), {blur: 5, name: 'kwall'});
+  c.fillStyle = 'rgba(40,52,60,.55)'; c.beginPath(); c.ellipse(ox + 40, oy + 150, 460, 420, 0, 0, TAU); c.fill();
+  eggs(c, ex, ey, .85, {t, empty: 1});
+  const gh = seg(t, 30.38, 30.7);
+  if (gh > 0){ octoS(c, ox, oy, os, {t: 0, pal: 'deep', pale: .9, wave: 0, alpha: .09*gh}); dashRing(c, ox + 80, oy + 40, 380, 360, .85*gh, '255,205,90', 6, t); }
+  for (let i = 0; i < 5; i++){ const r = rng(90 + i), u = t - 31.6 - i*.06; if (u < 0) continue; const f = easeOut(u/1.2), dx = (r() - .5)*700, dy = -200 - r()*400;
+    kBaby(c, ex + (r() - .5)*300 + dx*f, ey + dy*f, (.08 + .1*f)*(1 + r()*.4), t, {pal: 'deep', pale: .35, rot: dirRot(dx, dy), ph: i}); }
+  const L = t < 29.24 ? 0 : t < 29.42 ? (Math.sin((t - 29.24)*70) > -.3 ? 1 : .25) : 1;
+  beam(c, 1200, 40, Math.atan2(oy - 40, ox - 1200), .34, 1800, .6*L);
+  pool2(c, ox + 40, oy + 120, 650, 520, .8*L);
+  snow(c, t, {n: 50});
+  c.restore();
+  grade(c, 560, 900, 1100, .75);
+  shade(c, .88*(1 - L), '3,10,16');
+  END(c, t, {n: 10, col: '220,245,255'});
+};
+// 32.36–35.66 "And that switch? Two tiny glands between her eyes." A scan line sweeps an X-ray of her head; the glands blink on
+// "switch"; crash zoom on "Two" ("2"); dashed rings on "glands"; her eyes light up on "between her eyes".
+const KHX = 540, KHY = 1060, KHS = 1.5, KGX = KGL[0]*KHS, KGY = KHY + KGL[1]*KHS;
+S.kSwitch = (c, t) => {
+  c.save();
+  cam(c, t, [[32.36, 540, 940, 1.0], [33.3, 540, 950, 1.08, 'l'], [33.62, KHX, KGY + 10, 2.6, 'b'], [34.35, KHX, KGY + 10, 2.75, 'l'], [34.85, KHX, KHY - 20, 1.45, 'o'], [35.66, KHX, KHY - 20, 1.4, 'l']]);
+  xrBg(c);
+  const sy = lerp(-200, 2300, seg(t, 32.36, 32.95));
+  c.save(); c.beginPath(); c.rect(-2000, -2000, W + 4000, sy + 2000); c.clip();
+  headX2(c, KHX, KHY, KHS, {t, glands: Math.max(.3, bump(t, 32.58, .4), tin(t, 33.46, .2)), eyes: seg(t, 34.78, 35.1)});
+  for (const sd of [-1, 1]) dashRing(c, KHX + sd*KGX, KGY, 40, 40, .9*seg(t, 34.12, 34.3), '255,205,90', 4, t);
+  c.restore();
+  if (sy < 2200){ c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = lg(c, 0, sy - 120, 0, sy, [[0, 'rgba(120,220,255,0)'], [1, 'rgba(160,235,255,.55)']]); c.fillRect(-2000, sy - 120, W + 4000, 124); c.restore(); }
+  c.restore();
+  num(c, '2', 540, 330, 280, 'gold', tin(t, 33.46, .3));
+  END(c, t, {n: 8, col: '170,225,255'});
+};
+// 35.66–36.98 "When scientists removed them" — 1977: two tweezers come in and pull both glands out.
+S.kRemove = (c, t) => {
+  c.save(); cam(c, t, [[35.66, KHX, KHY - 20, 1.4], [36.02, KHX, KGY + 60, 1.65, 'o'], [36.98, KHX, KGY + 50, 1.75, 'l']]);
+  xrBg(c);
+  const pl = seg(t, 36.12, 36.5);
+  headX2(c, KHX, KHY, KHS, {t, glands: 1, gone: pl, eyes: .3});
+  const inn = easeOut(tin(t, 35.72, .38)), op = .5*(1 - tin(t, 36.02, .1));
+  for (const sd of [-1, 1]){ const ang = sd > 0 ? 2.25 : .89, dx = Math.cos(ang), dy = Math.sin(ang), back = lerp(700, 0, inn) + 170*pl;
+    const tx = KHX + sd*KGX - dx*back, ty = KGY - dy*back;
+    if (pl > 0){ c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(tx, ty, 0, tx, ty, 60); g.addColorStop(0, 'rgba(255,150,60,.95)'); g.addColorStop(1, 'rgba(255,60,30,0)'); c.fillStyle = g; c.beginPath(); c.arc(tx, ty, 60, 0, TAU); c.fill(); c.restore(); }
+    tweezers(c, tx, ty, ang, op, .62); }
+  c.restore();
+  num(c, '1977', 540, 300, 170, 'gold', tin(t, 35.76, .3));
+  flash(c, t, 36.12, .3, .2);
+  END(c, t, {n: 8, col: '170,225,255'});
+};
+// 36.98–40.48 "mothers left their eggs, started eating, and lived for months." The mother slides away from her strings, snatches a crab,
+// eats it; her colour comes back; "+5.75" (months) rolls up.
+S.kFree = (c, t) => {
+  c.save(); const lv = seg(t, 37.18, 37.94), ox = lerp(660, 400, lv), oy = lerp(1040, 1060, lv), os = .72, bx = ox + 4*os, by = oy + 180*os;
+  cam(c, t, [[36.98, 600, 960, 1.05], [37.94, 520, 990, 1.1, 'o'], [38.2, 510, 1000, 1.1], [38.56, 400 - 30, 1060 + 150, 1.9, 'b'], [39.1, 400 - 20, 1060 + 140, 2.0, 'l'], [39.5, 520, 940, 1.15, 'o'], [40.48, 520, 930, 1.1, 'l']]);
+  denBg(c, t, {ceil: 240, lx: 560, ly: 800, lr: 1100, strings: [[560, 380], [660, 440], [760, 400], [870, 420]]});
+  const cw = seg(t, 37.5, 38.3), gr = seg(t, 38.35, 38.68), eat = seg(t, 38.7, 39.5);
+  const pale = lerp(.6, 0, seg(t, 38.5, 39.6));
+  octoS(c, ox, oy, os, {t, pal: 'two', pale, tear: lerp(.6, .3, seg(t, 38.5, 39.6)), tired: lerp(1, 0, seg(t, 37.0, 37.5)), reach: seg(t, 38.05, 38.35)*(1 - gr), look: -.8, beak: 1, wave: 1.2});
+  const cx = lerp(lerp(-200, 250, cw), bx - 6, gr), cy = lerp(1520, by + 30, gr), cs = .38*(1 - .55*eat);
+  if (eat < 1) crab(c, cx, cy, cs, {t, walk: gr > 0 ? t*22 : t*7, rot: gr*.8});
+  snow(c, t, {n: 40});
+  c.restore();
+  speed(c, 540, 960, .5*bump(t, 38.4, .3));
+  num(c, '+' + (5.75*seg(t, 39.18, 39.85)).toFixed(2), 540, 330, 190, 'gold', tin(t, 39.18, .3));
+  END(c, t, {n: 10, col: '220,245,255'});
+};
+// 40.48–43.34 "So why would nature build a switch that kills the mom?" Mauricio; behind him the dead mother under the hatched strings,
+// her babies swimming off.
+S.kWhy = (c, t, lt, k, s, X, mp) => {
+  c.save(); cam(c, t, [[40.48, 540, 900, 1.05], [43.34, 540, 880, 1.15, 'l']]);
+  layer(c, g => { denBg(g, t, {ceil: 200, lx: 540, ly: 700, lr: 1100, hatch: 1, strings: [[260, 380], [380, 440], [640, 420], [760, 380]]});
+    octoS(g, 560, 1180, .85, {t, pal: 'grey', pale: .1, limp: 1, blink: 1, tear: .9, gland: bump(t, 42.14, .7), wave: .3}); }, {blur: 5, name: 'kwhy'});
+  for (let i = 0; i < 4; i++){ const r = rng(70 + i), x = 200 + i*230 + Math.sin(t*1.3 + i)*30, y = 700 - per(t*90 + r()*800, 900) + 400;
+    kBaby(c, x, y, .11 + .04*r(), t, {rot: dirRot(0, -1), ph: i, pale: .45}); }
+  c.restore();
+  flash(c, t, 42.14, .3, .25, '255,60,40');
+  num(c, '?', 800, 400, 300, 'gold', tin(t, 40.7, .3), {rot: Math.sin(t*2)*.08});
+  mauIn(c, 290, 1620, 1.0, MP(mp, t));
+  END(c, t, {n: 12, col: '220,245,255'});
+};
+// 43.34–46.70 "One theory: so a starving mother doesn't eat her own babies." Low angle, from the babies: the starving mother looms
+// over them; on "starving" one arm reaches down for a baby, her pupil opens; on "doesn't" the gland flares and the arm pulls back;
+// the babies scatter on "babies".
+S.kTheory = (c, t) => {
+  c.save(); const ox = 470, oy = 540, os = 1.45;
+  cam(c, t, [[43.34, 540, 1000, 1.0], [44.3, 540, 1010, 1.05, 'l'], [44.62, 430, 1430, 1.55, 'b'], [45.0, 430, 1440, 1.6, 'l'], [45.3, ox + 100, oy + 60, 1.7, 'b'], [45.8, ox + 100, oy + 60, 1.72, 'l'], [46.2, 540, 980, 1.05, 'o'], [46.7, 540, 980, 1.02, 'l']]);
+  denBg(c, t, {ceiling: false, eggs: false, lx: 520, ly: 420, lr: 1300, fy: 1840});
+  const rc = seg(t, 44.38, 44.95)*(1 - seg(t, 45.1, 45.7));
+  octoS(c, ox, oy, os, {t, pal: 'two', pale: .55, tear: .8, look: -.3 + .9*rc, dilate: .9*rc, reach: rc, gland: .3 + .7*tin(t, 45.04, .2), wave: .9});
+  const B = [[250, 1580, .13, .2], [400, 1680, .15, 1.1], [570, 1610, .12, 2.3], [720, 1720, .16, .7], [880, 1620, .13, 1.7]];
+  B.forEach(([bx, by, bs, ph], i) => { const u = seg(t, 45.9 + i*.05, 46.55), dx = (bx < 540 ? -1 : 1)*800, dy = 260;
+    kBaby(c, bx + dx*u + Math.sin(t*2 + ph)*10, by + dy*u, bs, t, {ph, pale: .4, rot: u > 0 ? dirRot(dx, dy) : Math.sin(t + ph)*.3}); });
+  snow(c, t, {n: 40});
+  c.restore();
+  shade(c, .25*rc, '120,0,10');
+  flash(c, t, 45.04, .35, .25, '255,120,60');
+  END(c, t, {n: 10, col: '220,245,255'});
+};
+// 46.70–47.70 "If you were her, would you take it out?" Mauricio with tweezers and a glowing gland, the hook octopus behind him.
+S.kAsk = (c, t, lt, k, s, X, mp) => {
+  c.save(); cam(c, t, [[46.7, 520, 820, 1.28], [47.7, 515, 800, 1.34, 'l']]);
+  layer(c, g => { denBg(g, t, {lx: 470, ly: 720, lr: 1150}); pool2(g, 470, 760, 1050, 1050, 1, '150,205,225'); octoS(g, KEX, KEY, KES, {...KHOOK, t, gland: .8, look: .7}); }, {blur: 4, name: 'kask'});
+  c.restore();
+  num(c, '?', 820, 420, 300, 'gold', tin(t, 46.8, .3), {rot: Math.sin(t*2)*.08});
+  mauIn(c, 330, 1440, 1.0, MP(mp, t), {prop: glandProp});
+  END(c, t, {n: 12, col: '220,245,255'});
+};
+// 47.70–end: back into frame 0 (the Short loops)
+S.kLoop = (c, t, lt, k, s, X) => { const d = (X && X.d) || .58, u = clamp(lt/d), z = 1 + .12*(1 - easeOut(u));
+  c.save(); c.translate(W/2, H/2); c.scale(z, z); c.translate(-W/2, -H/2); S.kHook(c, (u - 1)*.6); c.restore(); };
 
 Object.assign(ANI.scenes, S);
-window.OCTART = {octo, eggs, baby, crab, rov, wall, sea};
+window.OCTART = {octo, octoS, eggs, baby, crab, rov, wall, sea, denBg, headX2, bodyXS};
 })();

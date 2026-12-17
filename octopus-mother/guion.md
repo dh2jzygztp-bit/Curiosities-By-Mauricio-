@@ -77,25 +77,36 @@ Después de grabar, mide la toma: si pasa de 55 s, acelérala con `atempo` como 
 - **2,5–4,5 s ("her own brain told her to"):** zoom anatómico a su cabeza; las glándulas laten en rojo.
 - **Comprobación antes de renderizar:** `node tools/hook.js ../octopus-mother/video.js` (luz ≥ 110, contraste ≥ 50, movimiento ≥ 25). El pulpo pálido y grande en el encuadre da la luz; el fondo puede ser oscuro.
 
-## Escenas (plan; los tiempos se ajustan a la toma grabada)
+## Escenas (v3 final, voz de 48,28 s)
 
-- **Gancho:** se lleva el brazo a la boca; zoom a su cabeza y a las glándulas.
-- **El interruptor:** pone los huevos, se enciende la luz naranja en la cabeza, deja de comer, la piel se rasga, se apaga junto a los huevos.
-- **¿Cuánto aguanta?:** baja el robot a 1.397 m.
-- **Depredadores:** los cangrejos la rodean y ella no se mueve.
-- **Se apaga:** cada visita está más pálida.
-- **Los ojos de los embriones:** zoom anatómico al huevo.
-- **"She was gone":** se encienden los focos, ella no está y las crías salen.
-- **Las glándulas:** el único corte de rayos X, claro y fácil de entender.
-- **1977:** se las quitan, ella abandona los huevos y come.
-- **La teoría:** una madre hambrienta mira a sus crías.
-- **Pregunta final** y bucle al fotograma 0.
+Cada escena es un encuadre distinto. Hay un zoom fuerte en cada ventana donde la gente se iba antes.
 
-Todas las tomas, salvo el gancho y el bucle, son encuadres distintos: de perfil, silueta contra el foco, primer plano de ventosas, vista desde arriba, el robot rodeándola.
+| Tiempo | Frase | Escena | Zoom fuerte |
+|---|---|---|---|
+| 0–2,96 | This octopus is eating her own arms. | Fotograma 0: la madre pálida y rasgada con su propio brazo en el pico, con los huevos colgando encima. | Al pico en "eating"; anillo rojo en la punta mordida en "arms". |
+| 2,96–5,26 | And her own brain told her to. | Lupa de rayos X sobre su cabeza: ojo, cerebro rosa y glándula. | Al cerebro en "brain"; la glándula se enciende en "told" y la orden baja naranja por los ocho brazos. |
+| 5,26–9,40 | The moment an octopus mom lays her eggs, a switch in her head turns on. | Plano general de la cueva, ella aún sana; los cordones de huevos crecen del techo. | A su cabeza en "switch"; alarma roja en "on". |
+| 9,40–12,36 | She stops eating. Some rip off their own skin. | Perfil: un cangrejo pasa bajo su pico y ella ni se mueve. | Al manto en "rip": se abren las heridas y se desprende la piel. |
+| 12,36–15,06 | And by the time her babies hatch, she's dead. | Plano alto: los huevos revientan y las crías salen; ella se vuelve gris, los brazos caen y cierra el ojo. | A su ojo muerto en "dead". |
+| 15,06–16,86 | So how long can a mother fight it? | Mauricio, con el ojo gigante de la madre de las profundidades detrás. | — |
+| 16,86–21,68 | Almost a mile down, one mom guarded her eggs for four and a half years. | Bajada desde el barco hasta 1.397 m; el robot enciende los focos sobre la madre morada; los años pasan de 2007 a 2011. | Hacia ella en "four". |
+| 21,68–24,68 | Crabs walked right up to her. No one ever saw her eat. | Plano bajo: cangrejos oscuros se acercan desde los dos lados; lupa de rayos X con el estómago vacío. | A la lupa en "No one"; el estómago se pone rojo en "eat". |
+| 24,68–26,62 | Each visit, she was paler. | Primer plano: los focos se apagan y vuelven en las visitas 1, 6, 12 y 18, y ella está cada vez más blanca. | Lupa a la piel en "paler". |
+| 26,62–29,00 | Inside the eggs, tiny eyes appeared. | Un huevo a contraluz: el embrión con sus manchas de color que laten. | A los ojos en "eyes": tienen la misma pupila rajada que su madre. |
+| 29,00–32,36 | On the last visit, she was gone. Her eggs had hatched. | Oscuro; los focos parpadean sobre la pared vacía, con su contorno punteado y las cápsulas rotas. | Al hueco en "gone"; a las cápsulas en "eggs"; las crías nadan hacia la cámara en "hatched". |
+| 32,36–35,66 | And that switch? Two tiny glands between her eyes. | Un escáner barre los rayos X de su cabeza vista de frente: el cerebro en forma de mariposa y las dos glándulas. | A las glándulas en "Two" ("2"); anillos en "glands"; los ojos se iluminan. |
+| 35,66–36,98 | When scientists removed them, | "1977": dos pinzas arrancan las glándulas. | — |
+| 36,98–40,48 | mothers left their eggs, started eating, and lived for months. | Ella deja los cordones, atrapa un cangrejo y se lo come; vuelve su color; "+5.75" (meses). | Al cangrejo en el pico. |
+| 40,48–43,34 | So why would nature build a switch that kills the mom? | Mauricio, con la madre muerta y las crías detrás. | Destello rojo en "kills". |
+| 43,34–46,70 | One theory: so a starving mother doesn't eat her own babies. | Contrapicado desde las crías: la madre hambrienta se cierne sobre ellas y un brazo baja hacia una. | Al brazo en "starving"; a la glándula en "doesn't" (el brazo se retira); las crías huyen en "babies". |
+| 46,70–47,88 | If you were her, would you take it out? | Mauricio con unas pinzas y una glándula que brilla. | — |
+| 47,88–48,28 | (fin de la pregunta) | Vuelve al fotograma 0 (bucle). | — |
+
+"+5.75" son los 5,75 meses de más que vivieron las hembras de Wodinsky (1977).
 
 ## Título y miniatura (borrador)
 
-- **Título:** por decidir después de animar. Idea: "Her own brain ordered her to die". La madre de los 4 años y medio no se comió los brazos, así que el título no puede decirlo de ella.
+- **Título:** "Her own brain ordered her to die" (el que lleva el video.js; se puede cambiar al subir). La madre de los 4 años y medio no se comió los brazos, así que el título no puede decirlo de ella.
 - **Miniatura:** el pulpo pálido con el brazo en la boca y las glándulas brillando en la cabeza.
 
 ## Datos verificados y matices
