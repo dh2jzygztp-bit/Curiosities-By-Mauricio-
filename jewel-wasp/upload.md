@@ -2,7 +2,9 @@
 
 Video: `out/jewel-wasp.mp4` (49,9 s, sin música, solo efectos de sonido).
 
-Miniatura: `thumbnail.jpg` (1080×1920). Se hace con el arte del video y el aspecto del fotograma 0: el atardecer rojo, la avispa arrastrando a la cucaracha por el muñón de la antena hacia el agujero negro, el ojo muerto marcado en rojo y "ZOMBIE ROACH" en dorado.
+Miniatura: `thumbnail.jpg` (1080×1920), la del usuario: primer plano de la cara de la cucaracha con los ojos medio cerrados de zombi, la avispa encima clavándole el aguijón en la cabeza (círculo y flecha rojos) y "ZOMBIE ROACH" en dorado. Se entiende sin leer y se lee bien en pequeño.
+
+La primera versión, hecha con el arte del video (el fotograma 0), está en `thumbnail_v1.jpg` y se genera así:
 
 ```bash
 cd Mauricio-New-Plantels && node tools/thumb.js ../jewel-wasp/video.js ../jewel-wasp/thumbnail.png wThumb

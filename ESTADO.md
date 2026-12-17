@@ -18,7 +18,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | `fernandina-tortoise/` | Terminado | `guion.md` |
 | `burmese-python/` | Publicado. Curva de retención analizada (61,2 % se quedaron; la gran caída es entre los segundos 4 y 9) | `guion.md`, sección "Resultados: curva de retención" |
 | `octopus-mother/` | v3 publicado ("Why this octopus eats her own arms", miniatura del usuario "HER BRAIN KILLS HER"). Métricas de las primeras 3 h anotadas | `guion.md`, sección "Resultados"; `upload.md` |
-| `jewel-wasp/` | v1 listo para subir: video de terror, sin música, solo efectos; miniatura "ZOMBIE ROACH"; título "Why this cockroach walks into its own grave" | `out/jewel-wasp.mp4`, `thumbnail.jpg`, `upload.md`, `guion.md` |
+| `jewel-wasp/` | v1 listo para subir: video de terror, sin música, solo efectos; miniatura del usuario "ZOMBIE ROACH" (la avispa picando la cabeza de la cucaracha); título "Why this cockroach walks into its own grave" | `out/jewel-wasp.mp4`, `thumbnail.jpg`, `upload.md`, `guion.md` |
 
 ## Reglas aprendidas (las que más pesan)
 
