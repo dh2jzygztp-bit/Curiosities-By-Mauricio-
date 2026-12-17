@@ -1,7 +1,7 @@
 # Estado del canal y próximos pasos (actualizado 17 dic 2026)
 
 Nota para retomar en una sesión nueva: qué se hizo, dónde está, qué se aprendió y qué falta.
-Todo esto vive en la rama `claude/charming-ptolemy-lnpxa0` (la rama por defecto del repositorio es otra y no lo tiene).
+Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8wkqp`), que se puso al día con `claude/charming-ptolemy-lnpxa0` el 17 dic 2026.
 
 ## Cómo trabajamos
 
