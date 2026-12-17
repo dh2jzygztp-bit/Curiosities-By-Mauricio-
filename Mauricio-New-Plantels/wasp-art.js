@@ -858,6 +858,32 @@ S.wAsk = (c, t, lt, k, s, X, mp) => {
 // 49.50–49.90 back to frame 0 (loop)
 S.wLoop = (c, t) => { S.wHook(c, Math.min(0, t - 49.90)); };
 
+// ===================================================================== THUMBNAIL (node tools/thumb.js ../jewel-wasp/video.js ../jewel-wasp/thumbnail.png wThumb)
+// the frame-0 look (the burning dusk), the wasp dragging the zombie roach by its stump into the black hole, its dead eye ringed in red
+function thumbWord(c, txt, x, y, size, pal){ c.save(); c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const w = c.measureText(txt).width; if (w > 1000){ size *= 1000/w; c.font = `900 ${size}px "Inter Display", Inter, sans-serif`; }
+  c.lineJoin = 'round'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 30; c.shadowOffsetY = 12; c.strokeStyle = '#0A0806'; c.lineWidth = size*.2; c.strokeText(txt, x, y);
+  c.shadowColor = 'rgba(0,0,0,0)'; c.fillStyle = lg(c, 0, y - size*.45, 0, y + size*.45, pal || [[0, '#FFF3B0'], [.45, '#FFD23A'], [1, '#F08A12']]); c.fillText(txt, x, y);
+  c.restore(); }
+S.wThumb = (c) => {
+  const t = 1.3, TH = {gy: 1330, rx0: 790, v: 0, sr: 1.0, sw: .88, hole: {x: 40, r: 120}}, P0 = pairAt(t, TH);
+  c.save(); cam(c, 0, [[0, P0.sx - 10, TH.gy - 150, 1.75]]);
+  floorBg(c, t, {gy: TH.gy, sx: 520, sy: TH.gy - 260, hole: TH.hole, seed: 31, glow: 1.2, bright: .75});
+  const P = drawPair(c, t, TH), eye = [P.rx - 262*TH.sr, P.ry + 10*TH.sr];
+  c.save(); c.strokeStyle = 'rgba(255,50,40,.95)'; c.lineWidth = 7; c.shadowColor = 'rgba(255,40,30,.95)'; c.shadowBlur = 24; c.beginPath(); c.arc(eye[0], eye[1], 34, 0, TAU); c.stroke(); c.restore();
+  c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(eye[0], eye[1], 2, eye[0], eye[1], 40); g.addColorStop(0, 'rgba(255,60,40,.55)'); g.addColorStop(1, 'rgba(255,60,40,0)'); c.fillStyle = g; c.fillRect(eye[0] - 50, eye[1] - 50, 100, 100); c.restore();
+  crumbs(c, TH.hole.x + 40, TH.gy - 300, .45, 0, 22, 8, 120, 1.6, TH.gy - 60);
+  nearFrame(c, t, {leaves: [[-60, 1780, 380, -.35], [1140, 1760, 340, .5]], dark: .6});
+  spores(c, t, {n: 30, col: '255,190,140'});
+  c.restore();
+  dusk(c, 540, 1100, 1300, .35, {c2: 'rgb(60,20,12)'});
+  const top = c.createLinearGradient(0, 0, 0, 760); top.addColorStop(0, 'rgba(10,4,4,.8)'); top.addColorStop(1, 'rgba(10,4,4,0)'); c.fillStyle = top; c.fillRect(0, 0, W, 760);
+  const bot = c.createLinearGradient(0, 1300, 0, H); bot.addColorStop(0, 'rgba(8,3,2,0)'); bot.addColorStop(1, 'rgba(8,3,2,.75)'); c.fillStyle = bot; c.fillRect(0, 1300, W, H - 1300);
+  thumbWord(c, 'ZOMBIE', 540, 270, 240, [[0, '#FFF3B0'], [.45, '#FFD23A'], [1, '#F08A12']]);
+  thumbWord(c, 'ROACH', 540, 500, 240, [[0, '#FFF3B0'], [.45, '#FFD23A'], [1, '#F08A12']]);
+  grain(c);
+};
+
 Object.assign(ANI.scenes, S);
 window.WASPART = {wasp, roach, roachStump, larva, egg};
 })();
