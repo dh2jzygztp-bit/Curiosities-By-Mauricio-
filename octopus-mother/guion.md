@@ -83,23 +83,27 @@ Después de grabar, mide la toma: si pasa de 55 s, acelérala con `atempo` como 
 
 ## Escenas (un zoom anatómico por tramo)
 
-| Segundos | Frase | Imagen | Número |
-|---|---|---|---|
-| 0–3,6 | This mom guarded her eggs… | Gancho de arriba, con el cangrejo acercándose | 4.5 YEARS |
-| 3,6–4,6 | Then she vanished. | La roca sin ella; el foco la busca | — |
-| 4,6–7,9 | Almost a mile down, scientists checked on her eighteen times. | El robot submarino baja sin cortes por la pared del cañón con un medidor de profundidad; llega a ella y el contador de visitas corre 1→18 | 18 |
-| 7,9–11,6 | Crabs walked right up… They never saw her eat. | Un cangrejo camina hasta su brazo y ella no se mueve. Rayos X de su cuerpo: el estómago vacío. Mauricio pequeño en un rincón, sorprendido | — |
-| 11,6–13,2 | Each visit, she was paler. | Zoom a su piel: las células de color se apagan y pasa de morado a casi blanco | — |
-| 13,2–15,2 | But would her babies make it? | Zoom a un huevo: una silueta diminuta dentro, con "?" | ? |
-| 15,2–17,2 | Inside the eggs, tiny eyes appeared. | **Zoom anatómico:** dentro del huevo, el embrión con dos ojos oscuros y el saco de yema | — |
-| 17,2–20,5 | On the last visit, her eggs were empty. They'd hatched. | Cápsulas rotas y vacías; las crías salen nadando | ~160 |
-| 20,5–22,5 | The biggest octopus babies ever seen. | Comparación de tamaño con una cría de pulpo normal | — |
-| 22,5–27,2 | Right now, two miles down, six thousand mothers… | La cámara sigue bajando hasta el "jardín": miles de pulpos nacarados sobre la roca, el agua tibia temblando sobre las grietas | 6,000 |
-| 27,2–30,5 | …under two years instead of five. | Dos relojes de arena: el del agua tibia se vacía rápido, el del agua fría casi no se mueve | <2 vs 5 años |
-| 30,5–33,1 | And every one of them will die. Why? | Las madres del jardín se apagan una a una; Mauricio con "?" | — |
-| 33,1–37,1 | Two tiny glands between their eyes… | **Zoom anatómico en rayos X** a la cabeza: el cerebro, y dos glándulas naranjas entre los ojos que mandan ondas al cuerpo; la boca se cierra | 2 |
-| 37,1–41,7 | Remove them, and a mother leaves her eggs… | Las glándulas se apagan en gris; la madre suelta los huevos, atrapa un cangrejo y come; un calendario suma meses | 1977 |
-| 41,7–46,4 | Would you give four and a half years…? | Mauricio con linterna frente a la pared de roca; el último fotograma es igual al primero (bucle) | — |
+Tiempos de la voz final (`voice.mp3`, 47,2 s). Las escenas están en `../Mauricio-New-Plantels/octopus-art.js` y las tomas en `video.js`.
+
+| Segundos | Frase | Escena | Imagen | Número |
+|---|---|---|---|---|
+| 0–3,5 | This mom guarded her eggs… | `oHook` | Fotograma 0 claro: ella sobre sus huevos, un cangrejo acercándose. Zoom fuerte a su ojo en "mom", a los huevos en "eggs", vuelta atrás de golpe en "four" | 4.5 YEARS |
+| 3,5–5,3 | Then she vanished. | `oVanish` | Se deshace en partículas; queda su contorno punteado y los huevos se hunden en la sombra | — |
+| 5,3–9,3 | Almost a mile down, scientists checked on her eighteen times. | `oDive` | Del barco en la superficie hasta la pared del cañón sin cortes; el robot llega, zoom fuerte a su ojo con el reflejo de los focos; las luces parpadean visita tras visita | 1,397 m · 1→18 |
+| 9,3–12,4 | Crabs walked right up… They never saw her eat. | `oCrab` | Un cangrejo real camina hasta ella. **Lupa anatómica:** rayos X del cuerpo, estómago vacío en rojo. Mauricio sorprendido | EMPTY |
+| 12,4–14,4 | Each visit, she was paler. | `oPale` | Cada visita está más blanca. **Lupa anatómica:** las células de color de su piel se encogen mientras se dice "paler" | — |
+| 14,4–16,1 | But would her babies make it? | `oQuestion` | De su cara blanca a un huevo marcado; Mauricio pensando | ? |
+| 16,1–18,7 | Inside the eggs, tiny eyes appeared. | `oEmbryo` | **Lupa anatómica:** un huevo a contraluz, el embrión crece y le salen los ojos en "eyes" | — |
+| 18,7–21,9 | On the last visit, her eggs were empty. They'd hatched. | `oEmpty` | Se encienden las luces: ella ya no está, cápsulas rotas; en "hatched" las crías salen nadando | ~160 |
+| 21,9–24,7 | The biggest octopus babies ever seen. | `oBabies` | Su cría junto a la cría diminuta de un pulpo normal | #1 |
+| 24,7–26,6 | Right now, two miles down, | `oDeep` | El robot vuelve a bajar, más hondo | 1,397 → 3,200 m |
+| 26,6–29,8 | six thousand mothers guard their eggs by warm springs. | `oGarden` | El "jardín": miles de madres nacaradas; en "warm springs" el calor brilla naranja en las grietas | 6,000 |
+| 29,8–32,9 | There, eggs hatch in under two years instead of five, | `oClock` | Huevo tibio contra huevo frío: el anillo naranja se llena rápido, el azul casi no avanza | <2 · 5 |
+| 32,9–35,9 | and every one of them will die. Why? | `oDie` | Las madres se apagan en gris de izquierda a derecha; Mauricio triste y luego con "?" | ? |
+| 35,9–39,7 | Two tiny glands between their eyes tell their bodies to stop eating. | `oGland` | **Lupa anatómica** a su cabeza: cerebro, lóbulos ópticos y dos glándulas naranjas marcadas que mandan ondas al cuerpo; un cangrejo llega a su boca y se tacha en rojo | 2 |
+| 39,7–43,8 | Remove them, and a mother leaves her eggs, eats again, and lives for months. | `oRemove` | Las glándulas salen de la lupa; ella suelta los huevos, recupera el color, atrapa el cangrejo y se lo come | 1977 · +5 MONTHS |
+| 43,8–46,5 | Would you give four and a half years, and your life, for your kids? | `oAsk` | Mauricio en la ventanilla de un submarino, con linterna, mirándola | ? |
+| 46,5–47,2 | — | `oLoop` | Vuelve al fotograma 0 (bucle) | 4.5 YEARS |
 
 ## Título y miniatura (borrador)
 
