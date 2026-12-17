@@ -162,9 +162,31 @@ def drone(length=4.0):
     t = T(length); x = np.sin(2 * np.pi * 46 * t) + 0.8 * np.sin(2 * np.pi * 48.5 * t) + 0.6 * norm(filt(noise(length), hi=140))
     return norm(x) * np.minimum(1, t / 0.6) * np.minimum(1, (length - t) / 0.6) * 0.55
 
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble,
+def intro(hit_at=0.26):
+    """the opening sting, on frame 0: a whoosh rushes in and slams into a deep impact (at hit_at, on the crash zoom),
+    then an eerie, clashing ring dies away. Loud and clear from the first frame, like the whoosh that opens the El Comandante shorts."""
+    L = 2.2; out = np.zeros(int(L * SR)); n = noise(hit_at + 0.02)
+    rise = np.zeros_like(n); hop = 256
+    for i in range(0, len(n), hop):
+        seg = n[i:i + hop * 2]
+        if len(seg) < 64: break
+        k = i / len(n); fc = 500 + 5500 * k ** 1.3
+        rise[i:i + len(seg)] += filt(seg, lo=fc * 0.5, hi=fc * 1.6, order=2) * np.hanning(len(seg))
+    tr = np.arange(len(rise)) / SR; rise = norm(rise) * (0.7 + 0.3 * (tr / hit_at)) * np.minimum(1, tr / 0.006) * np.minimum(1, (hit_at + 0.02 - tr) / 0.01)
+    _place(out, rise * 0.9, 0)
+    t0 = T(0.25); _place(out, np.sin(2 * np.pi * np.cumsum(45 + 50 * np.exp(-t0 / 0.03)) / SR) * env(len(t0), 0.003, 0.1) * 0.8, 0)  # a low whoomp on frame 0
+    t = T(L - hit_at); f = 38 + 90 * np.exp(-t / 0.05)
+    sub = np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * env(len(t), 0.002, 0.55)
+    crack = filt(noise(L - hit_at), lo=1200) * env(len(t), 0.0004, 0.03)
+    thump = filt(noise(L - hit_at), lo=80, hi=600) * env(len(t), 0.001, 0.09)
+    ring = sum(a * np.sin(2 * np.pi * fr * t) for fr, a in [(311.1, 1), (329.6, .9), (466.2, .5), (622.3, .25)]) * env(len(t), 0.01, 0.6) * (0.75 + 0.25 * np.sin(2 * np.pi * 6 * t))
+    _place(out, 1.0 * sub + 0.7 * crack + 0.6 * thump + 0.13 * ring, hit_at)
+    return norm(out) * 0.95
+
+SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone}
+NODUCK = {'intro'}   # sounds that must cut through the voice
 LENGTHED = {'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone'}
 
 
@@ -204,7 +226,7 @@ def main():
     voice = np.zeros(N)
     if a.voice:
         v = decode(a.voice); voice[:min(N, len(v))] = v[:N]
-    sfx = np.zeros(N)
+    sfx = np.zeros(N); free = np.zeros(N)
     cache = {}
     for e in json.load(open(a.events)):
         t, kind, gain = e[:3]; ln = e[3] if len(e) > 3 and kind in LENGTHED else None
@@ -212,10 +234,10 @@ def main():
         key = (kind, ln)
         if key not in cache: cache[key] = SFX[kind](ln) if ln else SFX[kind]()
         s = cache[key]; i = int(t * SR); j = min(N, i + len(s))
-        if i < N: sfx[i:j] += s[:j - i] * gain
+        if i < N: (free if kind in NODUCK else sfx)[i:j] += s[:j - i] * gain
     # SFX sit a little lower when someone is talking
     duck_v = np.clip(follower(voice) / 0.05, 0, 1) if a.voice else np.zeros(N)
-    clean = voice + sfx * a.sfx_vol * (1 - 0.35 * duck_v)
+    clean = voice + sfx * a.sfx_vol * (1 - 0.35 * duck_v) + free * a.sfx_vol
     write(a.out, clean * 0.9 / max(1.0, np.max(np.abs(clean))))
     if a.music:
         m = decode(a.music, a.music_start, a.total); mus = np.zeros(N); mus[:min(N, len(m))] = m[:N]

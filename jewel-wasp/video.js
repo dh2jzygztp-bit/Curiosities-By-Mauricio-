@@ -3,7 +3,8 @@
 // her baby eats it from the inside and keeps it clean; then the twist: the roaches that fight back and kick her escape 63 % of the time.
 // Illustrated-documentary style (../Mauricio-New-Plantels/ESTILO_ILUSTRADO.md): a dark forest floor backlit by a dying, blood-red dusk,
 // black silhouettes, a sickly green X-ray, a crash zoom in every window where people used to leave (4-9, 9-15, 15-22, 22-29, 29-35,
-// 35-42, 42-49). Mauricio not before 10 s. No music: only sound effects (a clump of dirt falling at 0 s, wings, stings, heartbeat,
+// 35-42, 42-49). Mauricio not before 10 s. No music: only sound effects (an opening sting on frame 0 that hits on "zombie",
+// a clump of dirt falling, wings, stings, heartbeat,
 // crunches, kicks) over a night ambience. Last frame = first frame (loop).
 // Scenes live in ../Mauricio-New-Plantels/wasp-art.js. Facts and sources: guion.md.
 VIDEO({
@@ -179,7 +180,7 @@ VIDEO({
     [49.10, 49.50, "her"]
   ],
   sfx: [
-    [0, 'night', 0.6, 49.9], [0, 'fall', 1], [0.26, 'whoosh', 0.8], [0.9, 'heart', 0.7, 2.1],
+    [0, 'night', 0.6, 49.9], [0, 'intro', 1.3], [0, 'fall', 0.6], [0.9, 'heart', 0.7, 2.1],
     [1.5, 'whoosh', 0.45], [1.9, 'creep', 0.65, 1.1], [2.3, 'whoosh', 0.8], [2.35, 'fall', 0.55],
     [3.01, 'heart', 0.85, 1.4], [3.7, 'hit', 0.55], [3.72, 'whoosh', 0.5], [4.4, 'buzz', 0.85, 0.65],
     [4.95, 'kick', 0.35], [5.68, 'sting', 1], [6.18, 'sting', 1], [6.2, 'hit', 0.45],

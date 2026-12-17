@@ -80,7 +80,8 @@ Solo números en pantalla ("3", "63%"); nada de palabras dibujadas.
 
 - **Voz:** toma B de ElevenLabs (Liam), con las pausas recortadas a partir de los huecos entre palabras y acelerada un 4 % (49,50 s). El video dura 49,90 s: los últimos 0,40 s vuelven al fotograma 0 (bucle).
 - **Sin música:** solo efectos sintetizados en `tools/mix.py`:
-  - tierra que cae al empezar (0 s), zumbido de alas, aguijonazos, latido, crujidos, sorbos, piedras, patadas, subidas de tensión;
+  - un golpe de entrada en el fotograma 0, como el whoosh de los videos de El Comandante (goldfish, caracoles): un barrido que entra fuerte y estalla en un golpe grave con eco tenebroso en "zombie" (0,26 s), por encima de la voz;
+  - tierra que cae al empezar, zumbido de alas, aguijonazos, latido, crujidos, sorbos, piedras, patadas, subidas de tensión;
   - un fondo de noche (viento y grillos lejanos) en todo el video y un zumbido grave bajo tierra.
 - **Ambiente:** suelo del bosque a contraluz de un atardecer rojo sangre, siluetas negras. El gancho arranca con el sol todavía fuerte (luz 114 en el fotograma 0, "Gancho OK") y se apaga mientras van hacia la tumba. Bajo tierra es casi negro; los rayos X son verde enfermizo.
 - **Escenas:** viven en `../Mauricio-New-Plantels/wasp-art.js`.
