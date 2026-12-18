@@ -27,6 +27,7 @@ Vistas públicas del canal el 18 dic 2026 (página de Shorts). "Se quedaron" y "
 | Pitón de Birmania | 1,1K | 61,2 % | 57 % | Animal exótico |
 | Pulpo madre (v3) | 1,0K | 68,5 % (3 h) | ~67 % | Animal exótico |
 | Avispa joya | 721 | (pedir a Studio) | (pedir a Studio) | Animal exótico |
+| Parásito rata-gato (v1, 5 h) | 537 interesadas | ~50 % (barra; falta el número) | ~69 % (0:34 de 0:50) | **Del espectador** |
 
 - Los otros 22 Shorts están entre 828 y 1.600 vistas.
 - La avispa salió con otro título (*She Walks A Roach Like A Dog Before Burying It Alive*), no con el de `jewel-wasp/upload.md`.

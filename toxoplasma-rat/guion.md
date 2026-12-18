@@ -135,6 +135,24 @@ cd Mauricio-New-Plantels && node tools/build.js ../toxoplasma-rat/video.js --mus
   - Que se reproduce "solo" en gatos sin matiz: sin aparearse, se multiplica en muchos animales.
 - **Por confirmar antes de ponerlo en la descripción:** el consejo de los CDC a las embarazadas de no cambiar el arenero si es posible.
 
+## Resultados (v1, publicado el 18 dic 2026 hacia las 12:00)
+
+Primeras ~5 horas (hasta las 17:08), 537 vistas interesadas. Miniatura del usuario: cara de gato, rata con el cerebro verde marcado con círculo y flecha rojos, "ZOMBIE RAT".
+
+| Video | Se quedaron para mirar | Duración promedio | Parte vista |
+|---|---|---|---|
+| Tortuga | 49,7 % | 0:36 de 0:51 | ~71 % |
+| Pitón (2 días) | 61,2 % | 0:30 de 0:54 | 57 % |
+| Pulpo v3 (3 h, 591 vistas) | 68,5 % | 0:32 de 0:48 | ~67 % |
+| **Rata v1 (5 h, 537 vistas)** | **~50 % (leído de la barra, falta el número exacto)** | **0:34 de 0:50** | **~69 %** |
+| Goldfish (40K, referencia) | 75,4 % | | 82 % |
+
+- La parte vista (~69 %) está entre las mejores de los últimos videos, pero todavía lejos del 80 % que necesitan los que pasan la prueba.
+- "Se quedaron para mirar" parece el punto débil: unos 18 puntos menos que el pulpo. Se decide en el primer segundo, con el fotograma 0 y "This rat". Hipótesis: el fotograma 0 es un plano general claro con la rata pequeña; el del pulpo era un primer plano. Se confirma con la curva de retención (si la caída grande está en los segundos 0–2).
+- 12 me gusta (2,2 %) y 2 veces compartido (el pulpo: 0).
+- Las vistas subieron de golpe hacia las 13:30 y se aplanaron cerca de 540: la prueba inicial. Falta ver si YouTube lo empuja en las próximas 24–48 h.
+- Pendiente: el porcentaje exacto de "se quedaron para mirar" y la curva de retención (Studio tarda hasta 2 días).
+
 ## Fuentes
 
 - Berdoy, Webster y Macdonald, "Fatal attraction…" (2000): https://pmc.ncbi.nlm.nih.gov/articles/PMC1690701

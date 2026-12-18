@@ -19,7 +19,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | `burmese-python/` | Publicado. Curva de retención analizada (61,2 % se quedaron; la gran caída es entre los segundos 4 y 9) | `guion.md`, sección "Resultados: curva de retención" |
 | `octopus-mother/` | v3 publicado ("Why this octopus eats her own arms", miniatura del usuario "HER BRAIN KILLS HER"). Métricas de las primeras 3 h anotadas | `guion.md`, sección "Resultados"; `upload.md` |
 | `jewel-wasp/` | Publicado con el título "She Walks A Roach Like A Dog Before Burying It Alive" (no el de `upload.md`). 721 vistas el 18 dic. Video de terror, sin música, solo efectos; miniatura del usuario "ZOMBIE ROACH" | `out/jewel-wasp.mp4`, `thumbnail.jpg`, `upload.md`, `guion.md` |
-| `toxoplasma-rat/` | v1 hecha (49,55 s), el primer video con las reglas de `RETENCION.md`: animación 2D limpia, cada palabra ilustrada, barra de progreso, cambio de música en el mordisco. Falta que el usuario lo revise y lo suba | `out/toxoplasma-rat_with_music.mp4`, `upload.md`, `guion.md` |
+| `toxoplasma-rat/` | v1 publicado el 18 dic ("Why this rat walks straight up to a cat", miniatura del usuario "ZOMBIE RAT"), el primero con las reglas de `RETENCION.md`. A las ~5 h: 537 vistas interesadas, 0:34 de 0:50 (~69 % visto), ~50 % se quedaron para mirar (leído de la barra) | `guion.md`, sección "Resultados"; `upload.md` |
 
 ## Reglas aprendidas (las que más pesan)
 
@@ -41,5 +41,5 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 - Cuando el usuario mande la curva de retención del pulpo: analizarla igual que la de la pitón y anotarla en `octopus-mother/guion.md`.
 - Cuando suba la avispa: pedir sus métricas (vistas, "se quedaron para mirar", curva) y compararla con la pitón y el pulpo para ver si el estilo oscuro de terror retiene mejor.
 - Pedir las métricas de la avispa en Studio (se quedaron para mirar, % medio visto, curva) y anotarlas en `jewel-wasp/guion.md` y en la tabla de `RETENCION.md`.
-- `toxoplasma-rat/`: el usuario revisa la v1. Cuando la suba, mirar en el móvil que la interfaz de YouTube no tape la barra de progreso, y a las 48 h pedir las métricas (vistas, "se quedaron para mirar", % medio visto, curva) para compararlas con la tabla de `RETENCION.md`.
+- `toxoplasma-rat/`: pedir el % exacto de "se quedaron para mirar" y, cuando Studio la tenga (hasta 2 días), la curva de retención. Mirar si la caída grande está en los segundos 0–2 (fotograma 0) o entre el 4 y el 30. Anotarlo en `guion.md` y en `RETENCION.md`.
 - `tools/mix.py` ya mezcla dos pistas de música (`--music2`, `--music2-at`, `--music-end`).
