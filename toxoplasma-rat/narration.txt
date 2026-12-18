@@ -1,5 +1,5 @@
 [surprised] This rat is walking straight toward a cat. On purpose.
-[dramatic] It's not brave. Something hiding in its brain is steering it.
+[dramatic] Something hiding in its brain is steering it. And it might be in yours too.
 [serious] A parasite. And it only wants one thing: to get inside a cat.
 [amazed] Because a cat's gut is the only place it can mate.
 [dramatic] So it switches off the rat's fear of cat smell. Some rats are even drawn to it.
@@ -9,6 +9,6 @@
 [surprised] The cat poops out millions of new ones. And they don't stay in the litter box.
 [dramatic] Rain washes them into the sea, where they've been killing California's sea otters.
 [amazed] California even passed a law to put warnings on cat litter.
-[dramatic] And the scariest part? About one in three humans carry it. Maybe you.
+[dramatic] So, is it in you? About one in three humans carry it.
 [curious] Most never feel a thing. Scientists are still finding out what it does to us.
 [curious] So if a parasite were steering you… would you even notice?
