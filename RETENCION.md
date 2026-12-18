@@ -115,7 +115,7 @@ Tres temas que cumplen las reglas de la sección 5 (el usuario elige):
 
 | Métrica | Meta | Si no llega |
 |---|---|---|
-| Se quedaron para mirar | ≥ 70 % | El gancho y el fotograma 0 |
-| % medio visto | ≥ 80 % | Las dudas abiertas y la escalada (secciones 5.3 y 5.5) |
+| Se quedaron para mirar | **≥ 80 %** (meta del usuario, 18 dic; antes 70 %) | El gancho y el fotograma 0 |
+| Duración promedio | **≥ 0:45** (meta del usuario, 18 dic): en 50 s es un 90 % visto | Las dudas abiertas, la escalada (secciones 5.3 y 5.5) y que la historia no acabe antes que el video |
 | Curva | Menos de 20 puntos perdidos entre los segundos 4 y 30 (la pitón perdió 61) | El tramo exacto donde cae |
 | Vistas | Pasar de 1,6K | Si las dos primeras métricas se cumplen y no pasa, el problema es el título o la miniatura |
