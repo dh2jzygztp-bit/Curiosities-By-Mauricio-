@@ -82,7 +82,7 @@ Vistas públicas del canal el 18 dic 2026 (página de Shorts). "Se quedaron" y "
 5. **Escalada hacia el espectador** (táctica 13): cada paso es más grande y más cercano que el anterior (rata → gato → nutrias → humanos → tú).
 6. **La música cambia en el giro** (táctica 12): ligera o misteriosa hasta el giro, oscura después, con un golpe de sonido en el cambio. Hoy `tools/mix.py` mezcla una sola pista; hay que añadirle una segunda pista que entre en un segundo dado.
 7. **Más energía en la voz** (táctica 2): como máximo 1 de cada 4 frases con [serious] o [calm].
-8. **40–45 s (130–140 palabras).** Lo que no tiene conflicto se corta (táctica 5). Con menos segundos flojos sube el % medio visto.
+8. **48–55 s (160–175 palabras), lo que pidió el usuario.** El goldfish duró 55 s y llegó a 82 % visto. Lo que no tiene conflicto se corta (táctica 5): con menos segundos flojos sube el % medio visto.
 
 ## 6. Próximo video
 

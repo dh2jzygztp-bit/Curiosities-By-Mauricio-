@@ -19,11 +19,11 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | `burmese-python/` | Publicado. Curva de retención analizada (61,2 % se quedaron; la gran caída es entre los segundos 4 y 9) | `guion.md`, sección "Resultados: curva de retención" |
 | `octopus-mother/` | v3 publicado ("Why this octopus eats her own arms", miniatura del usuario "HER BRAIN KILLS HER"). Métricas de las primeras 3 h anotadas | `guion.md`, sección "Resultados"; `upload.md` |
 | `jewel-wasp/` | Publicado con el título "She Walks A Roach Like A Dog Before Burying It Alive" (no el de `upload.md`). 721 vistas el 18 dic. Video de terror, sin música, solo efectos; miniatura del usuario "ZOMBIE ROACH" | `out/jewel-wasp.mp4`, `thumbnail.jpg`, `upload.md`, `guion.md` |
-| `toxoplasma-rat/` | Guion listo (138 palabras, ~42 s), el primero con las reglas de `RETENCION.md`. Falta que el usuario elija el tema y grabe la voz | `guion.md`, `narration.txt` |
+| `toxoplasma-rat/` | Guion listo (163 palabras, ~50 s), el primero con las reglas de `RETENCION.md`. Tema elegido por el usuario. Falta que grabe la voz | `guion.md`, `narration.txt` |
 
 ## Reglas aprendidas (las que más pesan)
 
-- **Lo más importante ahora: `RETENCION.md` (18 dic 2026).** 29 de 33 Shorts se quedan en la prueba de ~1.000 vistas; solo pasan los que se ven al 80 % o más, y todos los que pasaron tratan de algo del espectador. Ahí están las 18 tácticas del video de Learn By Leo y las 8 reglas nuevas del guion: tema del espectador, antagonista antes del segundo 10, una duda abierta siempre, no contar el final antes del último tercio, escalada hacia el espectador, cambio de música en el giro, más energía en la voz y 40–45 s.
+- **Lo más importante ahora: `RETENCION.md` (18 dic 2026).** 29 de 33 Shorts se quedan en la prueba de ~1.000 vistas; solo pasan los que se ven al 80 % o más, y todos los que pasaron tratan de algo del espectador. Ahí están las 18 tácticas del video de Learn By Leo y las 8 reglas nuevas del guion: tema del espectador, antagonista antes del segundo 10, una duda abierta siempre, no contar el final antes del último tercio, escalada hacia el espectador, cambio de música en el giro, más energía en la voz y 48–55 s.
 - Las reglas del estilo ilustrado y los datos reales del canal: `Mauricio-New-Plantels/ESTILO_ILUSTRADO.md`.
 - Las 4 reglas que salieron de la curva de la pitón (`burmese-python/guion.md`):
   1. La segunda frase sigue la imagen y la historia del gancho.
@@ -40,5 +40,5 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 - Cuando el usuario mande la curva de retención del pulpo: analizarla igual que la de la pitón y anotarla en `octopus-mother/guion.md`.
 - Cuando suba la avispa: pedir sus métricas (vistas, "se quedaron para mirar", curva) y compararla con la pitón y el pulpo para ver si el estilo oscuro de terror retiene mejor.
 - Pedir las métricas de la avispa en Studio (se quedaron para mirar, % medio visto, curva) y anotarlas en `jewel-wasp/guion.md` y en la tabla de `RETENCION.md`.
-- Siguiente video: el usuario elige entre los 3 temas de `RETENCION.md`, sección 6. El recomendado (el parásito de la rata y el gato) ya tiene guion en `toxoplasma-rat/`. Antes de producir: comprobar que hay Shorts virales del tema.
+- Siguiente video: el parásito de la rata y el gato (`toxoplasma-rat/`), elegido por el usuario el 18 dic. Cuando mande la voz: arte nuevo (`toxo-art.js`), `video.js` y render.
 - Para producirlo: añadir a `tools/mix.py` una segunda pista de música que entre en un segundo dado (regla 6 de `RETENCION.md`).
