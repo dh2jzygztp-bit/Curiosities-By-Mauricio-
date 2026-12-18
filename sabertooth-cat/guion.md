@@ -90,6 +90,25 @@ Los volúmenes son más altos que en Toxoplasma (0,2) porque `mix.py` iguala cad
 - **Título elegido:** "What if your cat had to hunt bison?" (ver `upload.md`).
 - **Miniatura:** borrador en `thumbnail_v1.png`: el gato casero con el fantasma verde del dientes de sable detrás y "×60".
 
+## Resultados (v1, publicado el 18 dic 2026 hacia las 18:30)
+
+Primeras ~3,7 horas (hasta las 22:18), 629 vistas interesadas. Miniatura del usuario, no la del borrador: el fantasma verde con colmillos, el gato naranja rugiendo, Mauricio asustado abajo a la izquierda y "60x BIGGER CAT".
+
+| Video | Se quedaron para mirar | Duración promedio | Parte vista |
+|---|---|---|---|
+| Tortuga | 49,7 % | 0:36 de 0:51 | ~71 % |
+| Pitón (2 días) | 61,2 % | 0:30 de 0:54 | 57 % |
+| Pulpo v3 (3 h, 591 vistas) | 68,5 % | 0:32 de 0:48 | ~67 % |
+| Rata v1 (5 h, 537 vistas) | ~50 % (leído de la barra) | 0:34 de 0:50 | ~69 % |
+| **Gato v1 (3,7 h, 629 vistas)** | **70,2 %** | **0:35 de 0:50** | **~70 %** |
+| Goldfish (40K, referencia) | 75,4 % | | 82 % |
+
+- **"Se quedaron para mirar" 70,2 %:** el mejor desde el goldfish. Son 20 puntos más que la rata y 2 más que el pulpo. Esto se decide en el primer segundo: el bisonte grande que cae con el sonido `drop`, "If your cat" (el tema es del espectador desde la segunda palabra) y la miniatura. Es un solo video, así que no se puede saber cuál de las tres cosas pesó más. Pero el arranque nuevo no hizo daño, y sigue siendo la regla para empezar los videos.
+- **La parte vista (~70 %) casi no cambió:** la rata tenía ~69 %. Para pasar la prueba hace falta ~80 %. Si las casillas, la balanza y el ×60 arreglaron los segundos 4–9, la gente se está yendo en otro tramo. Lo dirá la curva de retención.
+- **13 me gusta (2,1 %) y 0 veces compartido.**
+- **Vistas:** subieron de golpe hacia las 19:40 y se aplanaron cerca de 630, como las otras (la rata, cerca de 540). Es la prueba inicial. Falta ver si YouTube lo empuja en las próximas 24–48 h.
+- **Pendiente:** la curva de retención (Studio tarda hasta 2 días). Comparar el tramo de 4 a 9 s con el de la pitón, la avispa y el pulpo (pierden ~30 puntos ahí) y buscar dónde está ahora la caída más grande.
+
 ## Fuentes
 
 - Meachen-Samuels y Van Valkenburgh 2010 (PLoS ONE), húmero: https://pmc.ncbi.nlm.nih.gov/articles/PMC2896400
