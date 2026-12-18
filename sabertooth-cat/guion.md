@@ -53,6 +53,24 @@ Es un efecto nuevo del kit, **`drop`** (en `Mauricio-New-Plantels/tools/mix.py`;
 - Muestra para escucharlo: `demo_sonido_inicio.mp3`.
 - **Aprobado por el usuario (v2, 18 dic):** se usa para empezar todos los videos, con algo que cae en el fotograma 0.
 
+## Escenas y sonido (hecho en la v1)
+
+- **Escenas:** 25 planos en `Mauricio-New-Plantels/smilo-art.js` (`sFall` … `sStare`, más `sLoop` y `sThumb`), cada uno con su palabra de `words.json`. Un solo gato dibujado (`felid`) que se transforma poco a poco en *Smilodon*: en cada problema crece una parte (tamaño, brazos, colmillos, mandíbula) dentro del fantasma verde.
+- **Fotograma 0:** un bisonte cae girando en el salón encima del gato y aterriza a los 0,75 s, con polvo, una grieta y la cámara temblando. Prueba del gancho: luz 175, contraste 59, movimiento 28 (el pez dorado: 133 / 58 / 38).
+- **Segundos 4–9:** se hizo casi como el plan, con un cambio en "two hundred cats": en vez de llenar la silueta del bisonte, hay una **balanza**. El bisonte está en un platillo, y en el otro caen gatitos mientras el contador sube de 0 a 200. Luego el gato crece a saltos dentro del fantasma, con el sello "×60".
+- **Las 4 casillas** de arriba se encienden en "one / two / three / four" y se marcan ✓ al resolver cada problema. Se van en "And this isn't made up".
+- **Solo números en pantalla:** 200, ×60, 2×, 1/3, 2,000, 5.
+- **El final:** Mauricio con su gato en brazos y el fantasma detrás. El último fotograma vuelve al primero (bucle).
+- **Música:** *Run Amok* (Kevin MacLeod, CC BY 4.0) durante los cuatro problemas, hasta 33,95 s. *Five Armies* (Kevin MacLeod, CC BY 4.0) entra en "This is Smilodon" (34,22 s), más épica. Las pistas recortadas están en `music_a.mp3` y `music_b.mp3`; el crédito va en `upload.md`.
+
+Render:
+
+```bash
+cd Mauricio-New-Plantels && node tools/build.js ../sabertooth-cat/video.js --music ../sabertooth-cat/music_a.mp3 --music-vol 0.48 --music-end 33.95 --music2 ../sabertooth-cat/music_b.mp3 --music2-at 34.22 --music2-vol 0.45
+```
+
+Los volúmenes son más altos que en Toxoplasma (0,2) porque `mix.py` iguala cada pista por su pico, no por su volumen medio, y estas dos tienen picos altos. Con 0,48 y 0,45 la música queda unos 13 dB por debajo de la voz, como en Toxoplasma. Con 0,17 y 0,11 (el primer intento) casi no se oía.
+
 ## Datos verificados y matices
 
 - **Es una hipótesis, como en los ejemplos.** Tu gato no evolucionaría hasta un *Smilodon* ni es su antepasado. Son primos lejanos dentro de la familia de los félidos, y eso es lo que dice el guion ("your cat's distant cousin").
@@ -64,13 +82,13 @@ Es un efecto nuevo del kit, **`drop`** (en `Mauricio-New-Plantels/tools/mix.py`;
 - **"A third of a lion's":** McHenry y otros (PNAS, 2007): la mordida por músculos de la mandíbula era un tercio de la de un león del mismo tamaño. La presa se sujetaba primero y la mordida iba al cuello.
 - **"Fangs that long can snap":** los colmillos largos y aplanados resistían peor la flexión; esa es la razón más citada para que sujetara a la presa antes de morder.
 - **"More than two thousand of their skulls":** el Florida Museum dice que en los pozos de brea de La Brea (Los Ángeles) se han encontrado más de 2.000 cráneos. Science News habla de 166.000 huesos de unos 3.000 individuos.
-- **"At least five separate times. Even in a marsupial":** los dientes de sable evolucionaron por separado en al menos 5 linajes de mamíferos, marsupiales incluidos (*Thylacosmilus*). Lo dice Janis y otros (PeerJ, 2020); el mismo estudio cree que *Thylacosmilus* quizá no mataba con los colmillos, pero los tenía.
+- **"At least five separate times. Even in a marsupial":** los dientes de sable evolucionaron por separado en al menos 5 linajes de mamíferos, marsupiales incluidos (*Thylacosmilus*). Lo dice Janis y otros (PeerJ, 2020); el mismo estudio cree que *Thylacosmilus* quizá no mataba con los colmillos, pero los tenía. Estrictamente, *Thylacosmilus* era un esparasodonte, pariente cercano de los marsupiales actuales; se le llama "marsupial dientes de sable" de forma informal. Va explicado en la descripción.
 - **Bisontes como presa:** los isótopos de La Brea apuntan a bisontes y caballos. Otro estudio (2019) dice que también cazaba en bosques. "If your cat had to hunt bison" es la hipótesis del video, no una afirmación.
 
-## Título y miniatura (ideas, se deciden después del video)
+## Título y miniatura
 
-- **Título:** "What if your cat had to hunt bison?" o "Your cat, if dinner weighed a ton".
-- **Miniatura:** un gato casero con el fantasma verde del dientes de sable detrás, y un "?" o "×60".
+- **Título elegido:** "What if your cat had to hunt bison?" (ver `upload.md`).
+- **Miniatura:** borrador en `thumbnail_v1.png`: el gato casero con el fantasma verde del dientes de sable detrás y "×60".
 
 ## Fuentes
 

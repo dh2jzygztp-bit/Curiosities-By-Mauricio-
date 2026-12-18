@@ -20,7 +20,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | `octopus-mother/` | v3 publicado ("Why this octopus eats her own arms", miniatura del usuario "HER BRAIN KILLS HER"). Métricas de las primeras 3 h anotadas | `guion.md`, sección "Resultados"; `upload.md` |
 | `jewel-wasp/` | Publicado con el título "She Walks A Roach Like A Dog Before Burying It Alive" (no el de `upload.md`). 721 vistas el 18 dic. Video de terror, sin música, solo efectos; miniatura del usuario "ZOMBIE ROACH" | `out/jewel-wasp.mp4`, `thumbnail.jpg`, `upload.md`, `guion.md` |
 | `toxoplasma-rat/` | v1 publicado el 18 dic ("Why this rat walks straight up to a cat", miniatura del usuario "ZOMBIE RAT"), el primero con las reglas de `RETENCION.md`. A las ~5 h: 537 vistas interesadas, 0:34 de 0:50 (~69 % visto), ~50 % se quedaron para mirar (leído de la barra) | `guion.md`, sección "Resultados"; `upload.md` |
-| `sabertooth-cat/` | Guion listo (18 dic), falta la voz. "If your cat had to hunt bison, it would turn into this": formato de los ejemplos de @CapaOcultaYT (tu animal → en qué se convertiría, problema por problema) para arreglar los segundos 4–9. Empieza con el sonido nuevo `drop` (algo que cae; v2 aprobada por el usuario) | `guion.md`, `narration.txt`, `demo_sonido_inicio.mp3` |
+| `sabertooth-cat/` | v1 renderizada (18 dic), sin publicar. "What if your cat had to hunt bison?": formato de los ejemplos de @CapaOcultaYT (tu animal → en qué se convertiría, problema por problema) para arreglar los segundos 4–9. Empieza con el sonido nuevo `drop` (un bisonte cae en el salón; v2 aprobada por el usuario). Gancho: luz 175, contraste 59, movimiento 28 | `guion.md`, `upload.md`, `out/sabertooth-cat_with_music.mp4` |
 
 ## Reglas aprendidas (las que más pesan)
 
@@ -41,6 +41,6 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 
 - Cuando el usuario mande la curva de retención del pulpo: analizarla igual que la de la pitón y anotarla en `octopus-mother/guion.md`.
 - Avispa, pulpo y pitón: métricas finales y curvas anotadas el 18 dic en `RETENCION.md` (sección "Dónde se va la gente"). Los tres pierden ~30 puntos entre los segundos 4 y 9. El estilo oscuro de terror (avispa) no retuvo mejor: 55,3 % se quedaron, 56,8 % visto.
-- `sabertooth-cat/`: esperar la voz del usuario (`narration.txt`, voz de Liam) y hacer la animación. El sonido de arranque `drop` v2 (más grave y más largo) está aprobado por el usuario: se usa para empezar los videos.
+- `sabertooth-cat/`: que el usuario revise la v1 y la suba (título, descripción y comentario en `upload.md`). Después, anotar en `guion.md` cuántos se quedaron y, sobre todo, la curva entre los segundos 4 y 9: es lo que este video intenta arreglar. El sonido de arranque `drop` v2 está aprobado por el usuario: se usa para empezar los videos.
 - `toxoplasma-rat/`: pedir el % exacto de "se quedaron para mirar" y, cuando Studio la tenga (hasta 2 días), la curva de retención. Mirar si la caída grande está en los segundos 0–2 (fotograma 0) o entre el 4 y el 30. Anotarlo en `guion.md` y en `RETENCION.md`.
 - `tools/mix.py` ya mezcla dos pistas de música (`--music2`, `--music2-at`, `--music-end`).
