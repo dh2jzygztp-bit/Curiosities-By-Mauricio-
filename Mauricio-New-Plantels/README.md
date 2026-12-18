@@ -115,6 +115,12 @@ node tools/build.js ../my-new-video/video.js --music song.mp3 --music-start 30 -
 
 That also writes `my-new-video_with_music.mp4`, where the song is ducked under the voice automatically.
 
+To change the music at the twist (rule 6 of `../RETENCION.md`), add a second song and the second of the video where it comes in. The first song fades out just before that second, and the second song fades in from there. `--music-end` stops the first song earlier, to leave a hit with no music between the two:
+
+```bash
+node tools/build.js ../my-new-video/video.js --music light.mp3 --music-vol 0.2 --music2 dark.mp3 --music2-at 22.9 --music2-start 4 --music2-vol 0.22
+```
+
 ## Requirements
 
 Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short takes about 3 minutes to render on 4 cores.

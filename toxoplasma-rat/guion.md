@@ -67,6 +67,9 @@ En la pitón, la mitad de la gente se fue antes del segundo 30 (de 107 % a 46 %)
 
 ## Escenas (borrador, se ajusta a la voz grabada)
 
+**Hecho en la v1:** 28 planos en `Mauricio-New-Plantels/toxo-art.js` (escenas `tWalk` … `tAsk`, más `tLoop` y `tThumb`), cada uno con su palabra de `words.json`. Estilo limpio y plano: casa crema, rayos X azul marino, parásito verde neón. Cada palabra cambia algo en la imagen y la cámara nunca está quieta (zoom, golpe de zoom, giro, paneo). El fotograma 0 ya enseña a la rata caminando hacia el gato (táctica 1) y pasa la prueba del gancho: luz 179, contraste 53, movimiento 26. El último fotograma es el primero (bucle). La tabla de abajo es el plan original.
+
+
 | Tiempo aprox. | Escena | Zoom fuerte |
 |---|---|---|
 | 0–3,1 | La rata camina hacia el gato (fotograma 0) | A la rata en "rat"; al gato en "purpose" |
@@ -87,10 +90,20 @@ Solo números en pantalla ("1/3"); nada de palabras dibujadas.
 
 ## Música y sonido (táctica 12)
 
-- **0–22,9 s:** música ligera y sigilosa, la rata que se acerca (por ejemplo *Sneaky Snitch*, de Kevin MacLeod, en incompetech.com).
-- **22,9 s ("The cat eats the rat"):** golpe grave (`sting`), corte de la música y entra un zumbido oscuro (`drone`) hasta el final.
-- **25,4 s ("So, is it in you?"):** latido (`heart`).
-- **Pendiente en el kit:** `tools/mix.py` mezcla una sola pista. Para cambiar de música en el segundo 22,9 hay que añadirle una segunda pista que entre en un segundo dado (`--music2 song.mp3 --music2-at 22.9`).
+Hecho así en la v1 (`out/toxoplasma-rat_with_music.mp4`):
+
+- **0–22,7 s:** *Sneaky Snitch* (Kevin MacLeod, CC BY 4.0), ligera y sigilosa mientras la rata se acerca. Golpe `intro` en el fotograma 0.
+- **14,8–22,5 s:** un latido (`heart`) que se acelera desde el interruptor del miedo hasta el mordisco.
+- **22,7 s ("eats"):** la música se corta en seco con el mordisco (`crunch` + `boom`) y la pantalla se va a negro en "rat".
+- **23,5 s ("The parasite wins"):** entra *Investigations* (Kevin MacLeod, CC BY 4.0), más oscura y de misterio, hasta el final.
+- Las dos pistas recortadas están en `music_a.mp3` y `music_b.mp3`. El crédito va en la descripción (`upload.md`).
+- El kit ya mezcla dos pistas: `--music2 song.mp3 --music2-at 23.54`, con `--music-end 22.68` para dejar el mordisco sin música (ver `Mauricio-New-Plantels/README.md`).
+
+Render:
+
+```bash
+cd Mauricio-New-Plantels && node tools/build.js ../toxoplasma-rat/video.js --music ../toxoplasma-rat/music_a.mp3 --music-vol 0.2 --music-end 22.68 --music2 ../toxoplasma-rat/music_b.mp3 --music2-at 23.54 --music2-vol 0.2
+```
 
 ## Título y miniatura (ideas, se deciden después del video)
 

@@ -3,6 +3,11 @@ and (optionally) a music track ducked under the voice.
 
   python3 tools/mix.py --events out/NAME_events.json --total 44.0 --out out/NAME_mix.wav
         [--voice voice.mp3] [--music song.mp3 --music-start 12 --music-vol 0.22 --out-music out/NAME_mix_music.wav]
+        [--music2 other.mp3 --music2-at 22.9 --music2-start 0 --music2-vol 0.22] [--music-end 22.7]
+
+--music2 switches songs at a given second of the video (for the mood change at the twist):
+the first song fades out over 0.25 s just before --music2-at (or before --music-end, to leave a gap
+with no music for a hit) and the second fades in from --music2-at.
 
 Writes the clean mix (voice + SFX, for adding a song inside TikTok / Shorts / Reels) and, when
 --music is given, a second mix with the song under the voice (for previews, or songs you have
@@ -221,6 +226,8 @@ def main():
     ap.add_argument('--sfx-vol', type=float, default=0.5)
     ap.add_argument('--music'); ap.add_argument('--music-start', type=float, default=0.0)
     ap.add_argument('--music-vol', type=float, default=0.22); ap.add_argument('--out-music')
+    ap.add_argument('--music2'); ap.add_argument('--music2-at', type=float); ap.add_argument('--music2-start', type=float, default=0.0)
+    ap.add_argument('--music2-vol', type=float); ap.add_argument('--music-end', type=float)
     a = ap.parse_args()
     N = int(a.total * SR)
     voice = np.zeros(N)
@@ -241,10 +248,17 @@ def main():
     write(a.out, clean * 0.9 / max(1.0, np.max(np.abs(clean))))
     if a.music:
         m = decode(a.music, a.music_start, a.total); mus = np.zeros(N); mus[:min(N, len(m))] = m[:N]
-        mus = norm(mus) * 0.9
+        mus = norm(mus) * 0.9 * a.music_vol
+        if a.music2 and a.music2_at is not None:
+            i2 = int(a.music2_at * SR); n = np.arange(N); i1 = int((a.music_end if a.music_end is not None else a.music2_at) * SR)
+            mus *= np.clip((i1 - n) / (0.25 * SR), 0, 1)            # first song out just before the switch
+            m2 = decode(a.music2, a.music2_start, a.total - a.music2_at); s2 = np.zeros(N); L = min(N - i2, len(m2))
+            if L > 0: s2[i2:i2 + L] = norm(m2[:L]) * 0.9
+            s2 *= np.clip((n - i2) / (0.3 * SR), 0, 1) * (a.music2_vol if a.music2_vol is not None else a.music_vol)
+            mus = mus + s2
         fade = np.minimum(1, np.arange(N) / (0.4 * SR)) * np.minimum(1, (N - np.arange(N)) / (1.2 * SR))
         duck = 1 - 0.55 * np.clip(follower(voice, 0.03, 0.4) / 0.04, 0, 1) if a.voice else np.ones(N)
-        full = clean + mus * a.music_vol * fade * duck
+        full = clean + mus * fade * duck
         write(a.out_music or a.out.replace('.wav', '_music.wav'), full * 0.9 / max(1.0, np.max(np.abs(full))))
 
 

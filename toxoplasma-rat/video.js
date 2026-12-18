@@ -1,0 +1,211 @@
+// Toxoplasma short (voice: ElevenLabs take B, pauses tightened, sped up 4 %, 49.21 s; speech 0.00–49.15).
+// A parasite that makes a rat walk up to a cat, and that may be in you. Built on RETENCION.md's 9 rules: the rat is walking at the cat
+// from frame 0, the parasite (the antagonist) is named at 7.7 s, the viewer enters at 6.8 s ("in yours") and the payoff
+// ("is it in you?") lands at 25 s; a new question every 3–5 s; no spoiler of the ending before the last third.
+// Clean flat 2D look: cream home, navy X-ray, neon-green parasite. Every word has its own picture change and the camera always moves.
+// Orange-yellow progress bar along the bottom for the whole video. Last frame = first frame (loop).
+// Scenes live in ../Mauricio-New-Plantels/toxo-art.js. Facts and sources: guion.md.
+VIDEO({
+  voice:'voice.mp3', env:'voice_env.js',
+  title: "Why this rat walks straight up to a cat",
+  total: 49.55, fadeIn: false, fadeOut: false,
+  noCutSfx: true,
+  progressBar: true,
+  captionStyle: {one:true, y:1400, size:96, hot:'#FFC72C'},
+  captions: [
+    [0.00, 0.33, "This"],
+    [0.33, 0.72, "*rat*"],
+    [0.72, 0.86, "is"],
+    [0.86, 1.20, "walking"],
+    [1.20, 1.64, "straight"],
+    [1.64, 1.93, "toward"],
+    [1.93, 2.59, "a *cat*"],
+    [2.59, 2.80, "On"],
+    [2.80, 3.61, "*purpose*"],
+    [3.61, 4.03, "Something"],
+    [4.03, 4.49, "hiding"],
+    [4.49, 4.71, "in its"],
+    [4.71, 5.08, "*brain*"],
+    [5.08, 5.76, "is *steering*"],
+    [5.76, 6.16, "it"],
+    [6.16, 6.29, "And"],
+    [6.29, 6.58, "it might"],
+    [6.58, 6.73, "be"],
+    [6.73, 7.22, "in *yours*"],
+    [7.22, 7.68, "too"],
+    [7.68, 8.72, "A *parasite*"],
+    [8.72, 8.84, "And"],
+    [8.84, 9.20, "it only"],
+    [9.20, 9.50, "wants"],
+    [9.50, 9.86, "*one*"],
+    [9.86, 10.42, "thing"],
+    [10.42, 10.75, "to get"],
+    [10.75, 11.15, "*inside*"],
+    [11.15, 11.88, "a *cat*"],
+    [11.88, 12.14, "Because"],
+    [12.14, 12.59, "a cat's"],
+    [12.59, 12.97, "*gut*"],
+    [12.97, 13.11, "is"],
+    [13.11, 13.24, "the"],
+    [13.24, 13.61, "only"],
+    [13.61, 13.95, "place"],
+    [13.95, 14.17, "it can"],
+    [14.17, 14.72, "*mate*"],
+    [14.72, 14.89, "So"],
+    [14.89, 15.45, "it switches"],
+    [15.45, 15.63, "*off*"],
+    [15.63, 16.03, "the rat's"],
+    [16.03, 16.32, "*fear*"],
+    [16.32, 16.69, "of cat"],
+    [16.69, 17.18, "*smell*"],
+    [17.18, 17.49, "Some"],
+    [17.49, 17.74, "rats"],
+    [17.74, 18.04, "are even"],
+    [18.04, 18.42, "*drawn*"],
+    [18.42, 18.64, "to"],
+    [18.64, 18.94, "it"],
+    [18.94, 19.07, "And"],
+    [19.07, 19.50, "it still"],
+    [19.50, 19.86, "fears"],
+    [19.86, 20.30, "*everything*"],
+    [20.30, 20.90, "else"],
+    [20.90, 21.18, "Just"],
+    [21.18, 21.46, "not"],
+    [21.46, 22.11, "*cats*"],
+    [22.11, 22.66, "The cat"],
+    [22.66, 22.90, "*eats*"],
+    [22.90, 23.54, "the *rat*"],
+    [23.54, 23.65, "The"],
+    [23.65, 24.19, "*parasite*"],
+    [24.19, 24.89, "*wins*"],
+    [24.89, 25.40, "So"],
+    [25.40, 25.56, "is"],
+    [25.56, 25.78, "it in"],
+    [25.78, 26.24, "*you*"],
+    [26.24, 26.62, "About"],
+    [26.62, 26.74, "one"],
+    [26.74, 26.85, "in"],
+    [26.85, 27.19, "*three*"],
+    [27.19, 27.62, "humans"],
+    [27.62, 27.99, "carry"],
+    [27.99, 28.35, "it"],
+    [28.35, 29.05, "How"],
+    [29.05, 29.44, "The cat"],
+    [29.44, 29.75, "poops"],
+    [29.75, 29.88, "out"],
+    [29.88, 30.44, "*millions*"],
+    [30.44, 30.69, "of new"],
+    [30.69, 31.17, "ones"],
+    [31.17, 31.46, "And"],
+    [31.46, 31.57, "they"],
+    [31.57, 31.87, "don't"],
+    [31.87, 32.12, "stay"],
+    [32.12, 32.22, "in"],
+    [32.22, 32.51, "the *litter*"],
+    [32.51, 33.13, "box"],
+    [33.13, 33.39, "They get"],
+    [33.39, 33.59, "into"],
+    [33.59, 34.11, "*soil*"],
+    [34.11, 34.30, "and"],
+    [34.30, 34.76, "*water*"],
+    [34.76, 34.90, "and"],
+    [34.90, 35.26, "rain"],
+    [35.26, 35.62, "carries"],
+    [35.62, 35.73, "them"],
+    [35.73, 35.84, "to"],
+    [35.84, 36.39, "the *sea*"],
+    [36.39, 36.57, "where"],
+    [36.57, 36.69, "they've"],
+    [36.69, 36.82, "been"],
+    [36.82, 37.26, "*killing*"],
+    [37.26, 37.83, "California's"],
+    [37.83, 38.09, "sea"],
+    [38.09, 38.64, "*otters*"],
+    [38.64, 39.23, "California"],
+    [39.23, 39.47, "even"],
+    [39.47, 39.79, "passed"],
+    [39.79, 40.23, "a *law*"],
+    [40.23, 40.46, "to put"],
+    [40.46, 40.99, "*warnings*"],
+    [40.99, 41.10, "on"],
+    [41.10, 41.41, "cat"],
+    [41.41, 41.89, "*litter*"],
+    [41.89, 42.34, "Most"],
+    [42.34, 42.58, "*never*"],
+    [42.58, 42.82, "feel"],
+    [42.82, 43.47, "a thing"],
+    [43.47, 43.99, "Scientists"],
+    [43.99, 44.44, "are still"],
+    [44.44, 44.81, "finding"],
+    [44.81, 44.96, "out"],
+    [44.96, 45.06, "what"],
+    [45.06, 45.37, "it does"],
+    [45.37, 45.52, "to"],
+    [45.52, 45.97, "*us*"],
+    [45.97, 46.18, "So"],
+    [46.18, 46.86, "if a *parasite*"],
+    [46.86, 46.99, "were"],
+    [46.99, 47.40, "*steering*"],
+    [47.40, 48.03, "you"],
+    [48.03, 48.14, "would"],
+    [48.14, 48.26, "you"],
+    [48.26, 48.50, "even"],
+    [48.50, 49.15, "*notice*"],
+    [49.30, 49.55, "This"],
+  ],
+  sfx: [
+    [0, 'intro', 1], [0, 'creep', 0.35, 1.9], [0.33, 'hit', 0.55], [0.86, 'tick', 0.4], [1.03, 'tick', 0.35], [1.2, 'whoosh', 0.5, 0.6],
+    [1.96, 'sting', 0.9], [1.97, 'hit', 0.6], [2.59, 'whoosh', 0.35, 0.3], [2.8, 'boom', 0.55], [3.61, 'drone', 0.4, 2.6], [3.62, 'ding', 0.35],
+    [4, 'whoosh', 0.6, 0.5], [4.71, 'pop', 0.7], [4.72, 'squish', 0.45, 0.4], [5.16, 'scrape', 0.4, 0.6], [5.18, 'tick', 0.4], [5.4, 'tick', 0.35],
+    [5.76, 'whoosh', 0.35, 0.35], [6.16, 'whoosh', 0.55, 0.4], [6.62, 'tick', 0.35], [6.81, 'sting', 0.85], [6.82, 'heart', 0.8, 0.45], [7.22, 'hit', 0.4],
+    [7.62, 'whoosh', 0.7, 0.4], [7.73, 'boom', 0.6], [8.2, 'squish', 0.4, 0.4], [8.94, 'pop', 0.7], [9.5, 'ding', 0.5], [10.4, 'whoosh', 0.75, 0.8],
+    [11.18, 'squish', 0.75, 0.5], [11.2, 'hit', 0.4], [11.88, 'whoosh', 0.35, 0.3], [12.18, 'pop', 0.45], [12.59, 'whoosh', 0.45, 0.4], [13.24, 'ding', 0.45],
+    [14.17, 'pop', 0.85], [14.2, 'ding', 0.55], [14.3, 'squish', 0.4, 0.5], [14.8, 'heart', 0.55, 0.4], [14.95, 'pop', 0.6], [15.45, 'stamp', 0.7],
+    [15.46, 'tick', 0.6], [15.75, 'heart', 0.593182, 0.4], [16.4, 'whoosh', 0.3, 0.9], [16.61, 'heart', 0.632045, 0.4], [16.69, 'ding', 0.35], [17.37, 'heart', 0.667023, 0.4],
+    [17.5, 'pop', 0.3], [17.85, 'pop', 0.3], [18.07, 'heart', 0.698502, 0.4], [18.2, 'pop', 0.3], [18.55, 'pop', 0.3], [18.69, 'heart', 0.726834, 0.4],
+    [19.25, 'heart', 0.752332, 0.4], [19.3, 'whoosh', 0.6, 0.3], [19.5, 'hit', 0.7], [19.76, 'heart', 0.775281, 0.4], [19.86, 'whoosh', 0.6, 0.7], [20, 'hit', 0.6],
+    [20.21, 'heart', 0.795935, 0.4], [20.62, 'heart', 0.814523, 0.4], [20.99, 'heart', 0.831252, 0.4], [21.35, 'heart', 0.847616, 0.4], [21.46, 'tick', 0.4], [21.71, 'heart', 0.86398, 0.4],
+    [21.8, 'creep', 0.3, 0.8], [22.07, 'heart', 0.880343, 0.4], [22.19, 'sting', 0.7], [22.43, 'heart', 0.896707, 0.4], [22.6, 'whoosh', 0.8, 0.3], [22.7, 'crunch', 1],
+    [22.72, 'boom', 0.8], [22.99, 'crunch', 0.6], [23.6, 'drone', 0.4, 1.3], [24.19, 'stamp', 0.6], [24.2, 'ding', 0.6], [24.89, 'whoosh', 0.4, 0.3],
+    [25.4, 'scrape', 0.3, 0.4], [25.78, 'sting', 0.8], [25.8, 'hit', 0.5], [26.62, 'pop', 0.55], [26.74, 'pop', 0.6], [26.85, 'pop', 0.7],
+    [26.86, 'ding', 0.5], [27.62, 'heart', 0.6, 0.4], [28.35, 'whoosh', 0.35, 0.3], [29.44, 'squish', 0.7, 0.4], [29.45, 'pop', 0.5], [29.88, 'whoosh', 0.6, 0.4],
+    [29.95, 'tick', 0.3], [30.02, 'tick', 0.3], [30.09, 'tick', 0.3], [30.16, 'tick', 0.3], [30.23, 'tick', 0.3], [30.3, 'tick', 0.3],
+    [30.37, 'tick', 0.3], [30.44, 'tick', 0.3], [30.51, 'tick', 0.3], [30.58, 'tick', 0.3], [30.7, 'ding', 0.5], [31.57, 'pop', 0.4],
+    [31.87, 'whoosh', 0.4, 0.6], [32.3, 'pop', 0.3], [32.6, 'pop', 0.3], [33.59, 'squish', 0.5, 0.5], [34.3, 'squish', 0.4, 0.4], [34.9, 'rumble', 0.35, 1.5],
+    [35.3, 'whoosh', 0.5, 0.9], [35.93, 'whoosh', 0.4, 0.4], [36.82, 'fall', 0.4, 0.9], [37.26, 'pop', 0.5], [38.09, 'hit', 0.4], [38.64, 'pop', 0.4],
+    [39.7, 'whoosh', 0.5, 0.2], [39.82, 'stamp', 1], [39.84, 'boom', 0.5], [40.46, 'stamp', 0.8], [40.48, 'ding', 0.4], [42.34, 'whoosh', 0.3, 0.4],
+    [43.47, 'whoosh', 0.35, 0.3], [44.07, 'pop', 0.55], [45.4, 'whoosh', 0.35, 0.5], [46.86, 'pop', 0.6], [46.99, 'scrape', 0.35, 0.6], [48.03, 'creep', 0.4, 1],
+    [48.5, 'hit', 0.35],
+  ],
+  shots: [
+    {tpl:'still', art:'tWalk', dur:1.93, motion:'in', zoom:0, dust:false, vig:.15, noFade:true},   // 0.00
+    {tpl:'still', art:'tCat', dur:0.66, motion:'in', zoom:0, dust:false, vig:.15},   // 1.93
+    {tpl:'still', art:'tPurpose', dur:1.02, motion:'in', zoom:0, dust:false, vig:.15},   // 2.59
+    {tpl:'still', art:'tBrain', dur:2.55, motion:'in', zoom:0, dust:false, vig:.15},   // 3.61
+    {tpl:'still', art:'tYours', dur:1.52, motion:'in', zoom:0, dust:false, vig:.15},   // 6.16
+    {tpl:'still', art:'tParasite', dur:1.04, motion:'in', zoom:0, dust:false, vig:.15},   // 7.68
+    {tpl:'still', art:'tWants', dur:3.16, motion:'in', zoom:0, dust:false, vig:.15},   // 8.72
+    {tpl:'still', art:'tGut', dur:1.36, motion:'in', zoom:0, dust:false, vig:.15},   // 11.88
+    {tpl:'still', art:'tMate', dur:1.48, motion:'in', zoom:0, dust:false, vig:.15},   // 13.24
+    {tpl:'still', art:'tSwitch', dur:1.60, motion:'in', zoom:0, dust:false, vig:.15},   // 14.72
+    {tpl:'still', art:'tSmell', dur:0.86, motion:'in', zoom:0, dust:false, vig:.15},   // 16.32
+    {tpl:'still', art:'tDrawn', dur:1.76, motion:'in', zoom:0, dust:false, vig:.15},   // 17.18
+    {tpl:'still', art:'tElse', dur:1.96, motion:'in', zoom:0, dust:false, vig:.15},   // 18.94
+    {tpl:'still', art:'tNotCats', dur:1.21, motion:'in', zoom:0, dust:false, vig:.15},   // 20.90
+    {tpl:'still', art:'tEat', dur:1.43, motion:'in', zoom:0, dust:false, vig:.15},   // 22.11
+    {tpl:'still', art:'tWins', dur:1.35, motion:'in', zoom:0, dust:false, vig:.15},   // 23.54
+    {tpl:'still', art:'tYou', dur:1.35, motion:'in', zoom:0, dust:false, vig:.15, beats:[[0, 'talk', 'hold'], [0.89, 'shock', 'hold']]},   // 24.89
+    {tpl:'still', art:'tThird', dur:2.11, motion:'in', zoom:0, dust:false, vig:.15},   // 26.24
+    {tpl:'still', art:'tHow', dur:0.70, motion:'in', zoom:0, dust:false, vig:.15, beats:[[0, 'think', 'chin']]},   // 28.35
+    {tpl:'still', art:'tPoop', dur:2.12, motion:'in', zoom:0, dust:false, vig:.15},   // 29.05
+    {tpl:'still', art:'tBox', dur:1.96, motion:'in', zoom:0, dust:false, vig:.15, beats:[[0, 'talk', 'idle'], [0.40, 'shock', 'pointOut']]},   // 31.17
+    {tpl:'still', art:'tSoil', dur:3.26, motion:'in', zoom:0, dust:false, vig:.15},   // 33.13
+    {tpl:'still', art:'tOtter', dur:2.25, motion:'in', zoom:0, dust:false, vig:.15},   // 36.39
+    {tpl:'still', art:'tLaw', dur:1.59, motion:'in', zoom:0, dust:false, vig:.15},   // 38.64
+    {tpl:'still', art:'tBag', dur:1.66, motion:'in', zoom:0, dust:false, vig:.15},   // 40.23
+    {tpl:'still', art:'tFeel', dur:1.58, motion:'in', zoom:0, dust:false, vig:.15},   // 41.89
+    {tpl:'still', art:'tScience', dur:2.50, motion:'in', zoom:0, dust:false, vig:.15},   // 43.47
+    {tpl:'still', art:'tAsk', dur:3.18, motion:'in', zoom:0, dust:false, vig:.15, beats:[[0, 'talk', 'pointCam'], [1.02, 'suspicious', 'temple'], [2.06, 'nervous', 'idle']]},   // 45.97
+    {tpl:'still', art:'tLoop', dur:0.40, motion:'in', zoom:0, dust:false, vig:.15, noFade:true, loopAt:49.55},   // 49.15
+  ],
+});

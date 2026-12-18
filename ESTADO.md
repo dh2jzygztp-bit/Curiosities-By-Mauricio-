@@ -19,7 +19,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | `burmese-python/` | Publicado. Curva de retención analizada (61,2 % se quedaron; la gran caída es entre los segundos 4 y 9) | `guion.md`, sección "Resultados: curva de retención" |
 | `octopus-mother/` | v3 publicado ("Why this octopus eats her own arms", miniatura del usuario "HER BRAIN KILLS HER"). Métricas de las primeras 3 h anotadas | `guion.md`, sección "Resultados"; `upload.md` |
 | `jewel-wasp/` | Publicado con el título "She Walks A Roach Like A Dog Before Burying It Alive" (no el de `upload.md`). 721 vistas el 18 dic. Video de terror, sin música, solo efectos; miniatura del usuario "ZOMBIE ROACH" | `out/jewel-wasp.mp4`, `thumbnail.jpg`, `upload.md`, `guion.md` |
-| `toxoplasma-rat/` | Guion listo (169 palabras, ~52 s), el primero con las reglas de `RETENCION.md`. Tema elegido por el usuario. Falta que grabe la voz | `guion.md`, `narration.txt` |
+| `toxoplasma-rat/` | v1 hecha (49,55 s), el primer video con las reglas de `RETENCION.md`: animación 2D limpia, cada palabra ilustrada, barra de progreso, cambio de música en el mordisco. Falta que el usuario lo revise y lo suba | `out/toxoplasma-rat_with_music.mp4`, `upload.md`, `guion.md` |
 
 ## Reglas aprendidas (las que más pesan)
 
@@ -41,5 +41,5 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 - Cuando el usuario mande la curva de retención del pulpo: analizarla igual que la de la pitón y anotarla en `octopus-mother/guion.md`.
 - Cuando suba la avispa: pedir sus métricas (vistas, "se quedaron para mirar", curva) y compararla con la pitón y el pulpo para ver si el estilo oscuro de terror retiene mejor.
 - Pedir las métricas de la avispa en Studio (se quedaron para mirar, % medio visto, curva) y anotarlas en `jewel-wasp/guion.md` y en la tabla de `RETENCION.md`.
-- Siguiente video: el parásito de la rata y el gato (`toxoplasma-rat/`), elegido por el usuario el 18 dic. Cuando mande la voz: arte nuevo (`toxo-art.js`), `video.js` y render.
-- Para producirlo: añadir a `tools/mix.py` una segunda pista de música que entre en un segundo dado (regla 6 de `RETENCION.md`).
+- `toxoplasma-rat/`: el usuario revisa la v1. Cuando la suba, mirar en el móvil que la interfaz de YouTube no tape la barra de progreso, y a las 48 h pedir las métricas (vistas, "se quedaron para mirar", % medio visto, curva) para compararlas con la tabla de `RETENCION.md`.
+- `tools/mix.py` ya mezcla dos pistas de música (`--music2`, `--music2-at`, `--music-end`).
