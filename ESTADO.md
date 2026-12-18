@@ -24,6 +24,8 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 
 ## Reglas aprendidas (las que más pesan)
 
+- **Nuevo (18 dic 2026): `FORMATO_CAPAOCULTA.md`.** Es el formato "¿Y si tu X…?" medido en 3 Shorts de @CapaOcultaYT con 210K–669K vistas. Cambios para el próximo video: el fotograma 0 es el plano final, con rebobinado; cada arreglo crea el problema siguiente, sin casillas; cada arreglo lleva un apodo; lo real va al final, como una historia con personas; y la última frase empalma con la primera. Falta que el usuario decida la duración (ellos hacen 85–94 s).
+
 - **Lo más importante ahora: `RETENCION.md` (18 dic 2026).** 29 de 33 Shorts se quedan en la prueba de ~1.000 vistas; solo pasan los que se ven al 80 % o más, y todos los que pasaron tratan de algo del espectador. Ahí están las 18 tácticas del video de Learn By Leo y las 9 reglas nuevas del guion: tema del espectador, antagonista antes del segundo 10, una duda abierta siempre, no contar el final antes del último tercio, escalada hacia el espectador, cambio de música en el giro, más energía en la voz, 48–55 s y de todo en los primeros 30 s.
 - Las reglas del estilo ilustrado y los datos reales del canal: `Mauricio-New-Plantels/ESTILO_ILUSTRADO.md`.
 - Las 4 reglas que salieron de la curva de la pitón (`burmese-python/guion.md`):

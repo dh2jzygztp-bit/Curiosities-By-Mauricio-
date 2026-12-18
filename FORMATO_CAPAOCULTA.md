@@ -1,0 +1,89 @@
+# El formato "¿Y si tu X…?" de @CapaOcultaYT, medido en 3 de sus Shorts (18 dic 2026)
+
+El usuario grabó tres Shorts desde la pestaña Shorts del canal:
+
+- gallina → velocirraptor (210K vistas)
+- cigüeña → quetzalcoatlus (669K)
+- iguana → mosasaurio (419K)
+
+Cada grabación va desde que se toca el Short hasta que vuelve a empezar. Medí la duración, los subtítulos, los cortes de imagen y el sonido, y lo comparé con nuestro `sabertooth-cat/` (70,2 % se quedaron, 0:35 de 0:50).
+
+## 1. En 5 líneas
+
+1. **Duran 85–94 s**, casi el doble que los nuestros, y tienen entre 200K y 670K vistas.
+2. **El fotograma 0 es el final.** Se ve la forma final en su mundo: el mismo plano con el que acaba el video. A los 0,5 s hay un rebobinado (◄◄, rayas de VHS y un silbido que baja) y aparece el animal de casa en primer plano. En el segundo 3–4 ya dicen el nombre de la forma final.
+3. **"Primer problema" se dice una sola vez.** Después, cada arreglo crea el problema siguiente ("Pero…"). El espectador nunca sabe cuántos quedan.
+4. **Cada arreglo tiene un apodo** de objeto cotidiano, en mayúsculas grandes: SU TALLA XL, SUS VELAS, SU SUPERSALTO, SUS MULETAS, SU GRÚA, SUS PINZAS.
+5. **Lo real llega en el último cuarto, contado como una historia con personas** ("¿Y si te digo que…?"). Después vuelve al animal, y la última frase empalma con la primera.
+
+## 2. La estructura, segundo a segundo (cigüeña, 669K, 94 s)
+
+Sacada de los subtítulos (resumida, no es la transcripción completa).
+
+| Segundos | Qué dice | Qué se ve |
+|---|---|---|
+| 0–0,5 | — | El plano final: el quetzalcoatlus entre dinosaurios. Rayas de VHS, ◄◄ y un silbido que baja |
+| 0,5–4,5 | "Si tu cigüeña tuviera que cazar entre dinosaurios, acabaría convertida en un quetzalcoatlus" | La cigüeña grande y centrada. En "acabaría" (2,8 s) aparece el fantasma verde gigante |
+| 4,5–16 | **Primer problema:** mide 1 m y cualquier dinosaurio se la come ("como un ratón entre gatos"). Crece hasta ser alta como una jirafa: **SU TALLA XL** | Un círculo con gatos; la cigüeña crece; "1 M" |
+| 16–28 | **Pero** ahora pesa 200 kg y sus alas no la levantan ("como volar con abanicos"). Le crecen alas de 11 m, de piel sobre un dedo larguísimo: **SUS VELAS** | "+200 KG"; un círculo con una avioneta; "DEDO" |
+| 28–38 | **Pero** con alas tan largas no puede despegar corriendo. Se agacha, salta más de 2 m y aletea en el aire: **SU SUPERSALTO** | "+2 M" |
+| 38–49 | "Ya parece un quetzalcoatlus." **Pero** en el suelo esas alas no la dejan caminar ("como andar con dos paraguas abiertos"). Las dobla y camina a cuatro patas: **SUS MULETAS** | Un círculo con paraguas |
+| 50–58 | **Pero** con brazos tan largos, la comida del suelo le queda lejísimos. El cuello se le estira, largo y tieso: **SU GRÚA** | |
+| 58–67 | **Pero** sus presas son pequeñas y se esconden de los dinosaurios. El pico se le alarga como unas pinzas de cocina: **SUS PINZAS** | Un círculo con pinzas de cocina |
+| 68–87 | "¿Y si te digo que…?" En 1971, un estudiante ve un hueso saliendo de un arroyo de Texas. Su profesor: es tan largo, hueco y de pared fina que solo puede ser de un reptil volador. Lo bautizan como la serpiente emplumada de los aztecas. "No es un dinosaurio: es un primo suyo, un pterosaurio" | Personajes; fechas y lugares en amarillo ("1971 · TEXAS"); "DINOSAURIO ✗ PTEROSAURIO ✓" |
+| 87–94 | Vuelve con los dinosaurios. "Y así, arreglo a arreglo, tu cigüeña se ha convertido en un quetzalcoatlus" | Cada parte del cuerpo brilla en verde, una tras otra (un resumen). Corte al fotograma 0: el mismo plano |
+
+**La fórmula de cada problema:** "Pero [problema, en rojo]. Es como [comparación cotidiana, en un círculo]. Así que [el cuerpo cambia, con un número]. SU [APODO]." Cada tramo dura 8–12 s.
+
+## 3. Las otras dos
+
+- **Gallina → velocirraptor (210K, ~86 s).**
+  - Arreglos: SU SERRUCHO (dientes), SUS GANCHOS (garras), SU HOZ (la garra del pie). También la velocidad (un velocímetro con 40 km/h), la cola como timón y un diente que se rompe (¡CRAC!).
+  - A los ~62 s: "¿Y si te digo que esto…?". En 2015, un laboratorio de EE. UU. (Yale y Harvard) hace un embrión de gallina con hocico de dinosaurio. En 2007, un fósil con los bultitos de las plumas.
+  - A los ~80 s vuelve a la caza.
+- **Iguana → mosasaurio (419K, ~92 s).**
+  - Arreglos: SU MOTOR (la cola), SUS ANZUELOS (los dientes), SU CALEFACCIÓN (con termómetros), SU MATERNIDAD (crías vivas). También "12 M, como un autobús".
+  - A los ~60 s, la historia: una guerra hacia 1780–1794, el fósil llevado a París y botellas de vino como recompensa. En 2023, Maastricht.
+  - Al final vuelve el tiburón del principio "y sale huyendo": el enemigo pierde. Bucle a los ~92 s.
+
+## 4. Comparado con nuestro gato
+
+| | Ellos | Nuestro gato (`sabertooth-cat/`) |
+|---|---|---|
+| Duración | 85–94 s | 50 s |
+| Fotograma 0 | El plano final: la forma final en acción | El bisonte cayendo; el gato pequeño en una esquina |
+| Sonido del arranque | Silbido que baja, ~0,6 s (el del rebobinado); música desde el principio | `drop`: silbido grave y golpe, ~3 s |
+| Nombre de la forma final | Segundo 3–4 | Segundo 34 |
+| Fantasma verde | 2,5–3 s | 2,8 s |
+| Problemas | 5–6, de 8–12 s, encadenados con "Pero…" | 4, de 6–8 s, numerados en casillas |
+| ¿Se sabe cuántos quedan? | No | Sí: las 4 casillas. A los 31,8 s están todas en ✓ |
+| Cada arreglo | Apodo en mayúsculas, comparación cotidiana y un número | Un número y a veces una comparación (lápiz, león) |
+| Lo real | Una historia con personas, fecha, lugar y un conflicto, en el último cuarto (15–20 s) | Datos sueltos (Los Ángeles, la brea, 5 veces), 18 s, después de cerrar la historia |
+| Final | El enemigo vuelve y pierde; resumen de los arreglos; la última frase empalma con la primera | Mauricio con su gato en brazos |
+| Bucle | El mismo plano antes y después del corte | Salta de Mauricio al bisonte |
+| Subtítulos | 1–4 palabras arriba (a ~15 % de la altura); el problema en rojo, el arreglo en blanco | Una palabra en el tercio de abajo |
+| Saltos grandes de imagen | Cada 1,2–3,3 s | Cada 1,3 s |
+| Presentador | Ninguno | Mauricio a los 33 y 47 s |
+
+El ritmo de imagen no es el problema: el nuestro es igual de rápido o más. Lo que cambia es la historia: ellos no terminan hasta el final, y nosotros terminamos en el segundo 32.
+
+## 5. Qué temas les funcionan
+
+Vistas en su pestaña Shorts el 18 dic (los que se ven en las grabaciones):
+
+- **Arriba:** cigüeña → quetzalcoatlus 669K, iguana → mosasaurio 419K, lagartija → dragón 225K, gallina → velocirraptor 210K, anguila → Nessie 207K.
+- **Abajo:** elefante → mamut 28K, hámster → mini lobo 36K, tortuga → kappa 52K, tiburón blanco → megalodón 55K.
+
+Funciona mejor un animal pequeño y común que termina en un monstruo real que nadie espera. Cuando el final es obvio (elefante → mamut, tiburón → megalodón), el video rinde unas 10 veces menos. **Nuestro gato → dientes de sable es de los obvios.** No hace falta que estén emparentados: la cigüeña acaba en un pterosaurio. Son pocos videos, así que es una tendencia, no una regla.
+
+## 6. Qué cambiamos en el próximo video
+
+1. **Fotograma 0 = el último plano:** la forma final en acción, en su mundo. A los 0,5 s, el rebobinado (◄◄ y rayas) con el silbido del `drop`. El golpe cae cuando aparece el animal de casa en primer plano.
+2. **El nombre de la forma final va en la primera frase.** La sorpresa ya no es qué es, sino cómo se llega.
+3. **"Problem one" solo una vez.** Después, "But…": cada arreglo causa el problema siguiente. Sin casillas numeradas.
+4. **Cada arreglo sigue la fórmula:** problema (subtítulo rojo) → "It's like…" (icono cotidiano en un círculo) → "So…" (el cuerpo cambia, con un número) → apodo en mayúsculas grandes.
+5. **Lo real, en el último cuarto:** una historia con personas, fecha, lugar y un giro ("And what if I told you…?").
+6. **Final:** vuelve el enemigo del principio y pierde. "And so, fix by fix, your X turned into a Y", con cada parte brillando. Corte al fotograma 0, que es el mismo plano.
+7. **Subtítulos de 2–4 palabras arriba.** El kit ya lo hace sin `one:true` y con `y` cerca de 300; los problemas van en rojo con `*palabra*`. Falta añadir al kit un estilo grande para el apodo.
+8. **Duración de 70–90 s (5–6 problemas).** Choca con la regla de 48–55 s de `RETENCION.md`: lo decide el usuario. Para la meta de 0:45, un video de 80 s necesita un 56 % visto; uno de 50 s, un 90 %.
+9. **Tema:** un animal de casa pequeño que termina en un monstruo real que nadie espera.
