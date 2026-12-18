@@ -79,10 +79,11 @@ Vistas públicas del canal el 18 dic 2026 (página de Shorts). "Se quedaron" y "
 2. **Un antagonista con un objetivo, presentado antes del segundo 10** (táctica 4): "it only wants one thing".
 3. **Siempre hay una duda abierta.** Cada 5–8 s se responde una duda y se abre otra (tácticas 3 y 9). Se revisa en el guion: al lado de cada frase, qué duda queda abierta.
 4. **Nunca se cuenta el final antes del último tercio** (táctica 14). Prohibido: "This one didn't", "she's dead", "comes back to life" en el gancho.
-5. **Escalada hacia el espectador** (táctica 13): cada paso es más grande y más cercano que el anterior (rata → gato → nutrias → humanos → tú).
+5. **Escalada hacia el espectador** (táctica 13): cada paso es más grande y más cercano que el anterior, y el espectador entra antes del segundo 30 (rata → gato → tú; después, hasta dónde llega: el mar, las nutrias, una ley).
 6. **La música cambia en el giro** (táctica 12): ligera o misteriosa hasta el giro, oscura después, con un golpe de sonido en el cambio. Hoy `tools/mix.py` mezcla una sola pista; hay que añadirle una segunda pista que entre en un segundo dado.
 7. **Más energía en la voz** (táctica 2): como máximo 1 de cada 4 frases con [serious] o [calm].
 8. **48–55 s (160–175 palabras), lo que pidió el usuario.** El goldfish duró 55 s y llegó a 82 % visto. Lo que no tiene conflicto se corta (táctica 5): con menos segundos flojos sube el % medio visto.
+9. **Los primeros 30 s llevan de todo** (lo pidió el usuario: ahí se va la mayoría). Una duda nueva cada 3–5 s, el peligro siempre en pantalla, una barra de avance hacia el desenlace del primer acto, un latido que se acelera, al menos 3 planos entre los segundos 4 y 10, ningún silencio de más de 0,3 s, y la respuesta para el espectador antes del segundo 30. Ejemplo completo: `toxoplasma-rat/guion.md`, sección "Los primeros 30 segundos".
 
 ## 6. Próximo video
 
@@ -90,7 +91,7 @@ Tres temas que cumplen las reglas de la sección 5 (el usuario elige):
 
 | Tema | Por qué | Riesgo |
 |---|---|---|
-| **El parásito que hace que las ratas busquen al gato** (recomendado, guion listo en `toxoplasma-rat/`) | Gatos (del espectador). Antagonista con un objetivo. Horror de control mental, como el de la avispa y el pulpo, que dio el mejor "se quedaron". Promete en el segundo 4 que puede estar en el cerebro del espectador y lo cumple en el 39 ("1 de cada 3 humanos lo tiene"). | Es un tema de salud: la voz no puede asustar de más (ver los matices en el guion) |
+| **El parásito que hace que las ratas busquen al gato** (recomendado, guion listo en `toxoplasma-rat/`) | Gatos (del espectador). Antagonista con un objetivo. Horror de control mental, como el de la avispa y el pulpo, que dio el mejor "se quedaron". Promete en el segundo 4 que puede estar en el cerebro del espectador y lo cumple en el 25 ("1 de cada 3 humanos lo tiene"). | Es un tema de salud: la voz no puede asustar de más (ver los matices en el guion) |
 | **El gato del faro que acabó con una especie** (Isla Stephens, 1894) | Gatos. El antagonista es la mascota. Límite de tiempo: en un año ya no quedaba ninguno. Final para el espectador: cuántas aves matan los gatos de casa | Hay que matizar el mito de "un solo gato": fueron varios gatos asilvestrados |
 | **Los sapos de caña de Australia** (1935) | Una acción pequeña (102 sapos) con una consecuencia enorme (más de 200 millones). Los humanos contraatacan, como en el segundo acto de la pitón, que fue lo que mejor retuvo | No trata del espectador |
 

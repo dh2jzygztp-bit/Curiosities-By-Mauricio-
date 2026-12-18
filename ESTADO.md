@@ -19,11 +19,11 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | `burmese-python/` | Publicado. Curva de retención analizada (61,2 % se quedaron; la gran caída es entre los segundos 4 y 9) | `guion.md`, sección "Resultados: curva de retención" |
 | `octopus-mother/` | v3 publicado ("Why this octopus eats her own arms", miniatura del usuario "HER BRAIN KILLS HER"). Métricas de las primeras 3 h anotadas | `guion.md`, sección "Resultados"; `upload.md` |
 | `jewel-wasp/` | Publicado con el título "She Walks A Roach Like A Dog Before Burying It Alive" (no el de `upload.md`). 721 vistas el 18 dic. Video de terror, sin música, solo efectos; miniatura del usuario "ZOMBIE ROACH" | `out/jewel-wasp.mp4`, `thumbnail.jpg`, `upload.md`, `guion.md` |
-| `toxoplasma-rat/` | Guion listo (166 palabras, ~51 s), el primero con las reglas de `RETENCION.md`. Tema elegido por el usuario. Falta que grabe la voz | `guion.md`, `narration.txt` |
+| `toxoplasma-rat/` | Guion listo (169 palabras, ~52 s), el primero con las reglas de `RETENCION.md`. Tema elegido por el usuario. Falta que grabe la voz | `guion.md`, `narration.txt` |
 
 ## Reglas aprendidas (las que más pesan)
 
-- **Lo más importante ahora: `RETENCION.md` (18 dic 2026).** 29 de 33 Shorts se quedan en la prueba de ~1.000 vistas; solo pasan los que se ven al 80 % o más, y todos los que pasaron tratan de algo del espectador. Ahí están las 18 tácticas del video de Learn By Leo y las 8 reglas nuevas del guion: tema del espectador, antagonista antes del segundo 10, una duda abierta siempre, no contar el final antes del último tercio, escalada hacia el espectador, cambio de música en el giro, más energía en la voz y 48–55 s.
+- **Lo más importante ahora: `RETENCION.md` (18 dic 2026).** 29 de 33 Shorts se quedan en la prueba de ~1.000 vistas; solo pasan los que se ven al 80 % o más, y todos los que pasaron tratan de algo del espectador. Ahí están las 18 tácticas del video de Learn By Leo y las 9 reglas nuevas del guion: tema del espectador, antagonista antes del segundo 10, una duda abierta siempre, no contar el final antes del último tercio, escalada hacia el espectador, cambio de música en el giro, más energía en la voz, 48–55 s y de todo en los primeros 30 s.
 - Las reglas del estilo ilustrado y los datos reales del canal: `Mauricio-New-Plantels/ESTILO_ILUSTRADO.md`.
 - Las 4 reglas que salieron de la curva de la pitón (`burmese-python/guion.md`):
   1. La segunda frase sigue la imagen y la historia del gancho.
