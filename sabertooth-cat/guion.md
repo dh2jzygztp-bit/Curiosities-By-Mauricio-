@@ -107,6 +107,8 @@ Primeras ~3,7 horas (hasta las 22:18), 629 vistas interesadas. Miniatura del usu
 - **La parte vista (~70 %) casi no cambió:** la rata tenía ~69 %. Para pasar la prueba hace falta ~80 %. Si las casillas, la balanza y el ×60 arreglaron los segundos 4–9, la gente se está yendo en otro tramo. Lo dirá la curva de retención.
 - **13 me gusta (2,1 %) y 0 veces compartido.**
 - **Vistas:** subieron de golpe hacia las 19:40 y se aplanaron cerca de 630, como las otras (la rata, cerca de 540). A las 22:43 había 631 (solo 2 más en 25 minutos) y 70,1 % se quedaron. Es la prueba inicial. Falta ver si YouTube lo empuja en las próximas 24–48 h.
+- **Meta del usuario (18 dic): 0:45 de duración promedio.** En un video de 50 s eso es un 90 % visto. Es lo que hizo el goldfish en segundos: el 82 % de 0:55 da unos 0:45.
+- **Hipótesis de por qué se quedó en 0:35:** la historia termina en el segundo 32 y el video sigue 18 s más. La cuarta casilla se marca ✓ a los 31,8 s y en pantalla ya no queda ningún problema: las casillas le dicen al espectador que se acabó. Después vienen 18 s de datos extra (Los Ángeles, los pozos de brea, 5 veces, el marsupial), sin nada en juego. Es el 36 % del video. Si la curva cae fuerte justo después del segundo 32, se confirma.
 - **Pendiente:** la curva de retención (Studio tarda hasta 2 días). Comparar el tramo de 4 a 9 s con el de la pitón, la avispa y el pulpo (pierden ~30 puntos ahí) y buscar dónde está ahora la caída más grande.
 
 ## Fuentes
