@@ -107,6 +107,7 @@ Primeras ~3,7 horas (hasta las 22:18), 629 vistas interesadas. Miniatura del usu
 - **La parte vista (~70 %) casi no cambió:** la rata tenía ~69 %. Para pasar la prueba hace falta ~80 %. Si las casillas, la balanza y el ×60 arreglaron los segundos 4–9, la gente se está yendo en otro tramo. Lo dirá la curva de retención.
 - **13 me gusta (2,1 %) y 0 veces compartido.**
 - **Vistas:** subieron de golpe hacia las 19:40 y se aplanaron cerca de 630, como las otras (la rata, cerca de 540). A las 22:43 había 631 (solo 2 más en 25 minutos) y 70,1 % se quedaron. Es la prueba inicial. Falta ver si YouTube lo empuja en las próximas 24–48 h.
+- **Después (dato del usuario):** se quedó en ~1.000 vistas, con un 4,8 % de clics en la miniatura. Ese porcentaje solo cuenta donde se ve la miniatura (canal, búsqueda, sugeridos). En el feed de Shorts no hay miniatura, y ahí deciden "se quedaron" y la parte vista. Falta mirar en Studio qué parte de las vistas vino del feed (Fuentes de tráfico).
 - **Metas del usuario (18 dic): 0:45 de duración promedio y 80 % que se quedan para mirar.**
   - 0:45 en un video de 50 s es un 90 % visto. Es lo que hizo el goldfish en segundos: el 82 % de 0:55 da unos 0:45.
   - 80 % que se quedan es más que el goldfish (75,4 %). Esto se decide en el fotograma 0 y en la primera palabra.

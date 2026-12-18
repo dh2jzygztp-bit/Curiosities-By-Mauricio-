@@ -85,5 +85,5 @@ Funciona mejor un animal pequeño y común que termina en un monstruo real que n
 5. **Lo real, en el último cuarto:** una historia con personas, fecha, lugar y un giro ("And what if I told you…?").
 6. **Final:** vuelve el enemigo del principio y pierde. "And so, fix by fix, your X turned into a Y", con cada parte brillando. Corte al fotograma 0, que es el mismo plano.
 7. **Subtítulos de 2–4 palabras arriba.** El kit ya lo hace sin `one:true` y con `y` cerca de 300; los problemas van en rojo con `*palabra*`. Falta añadir al kit un estilo grande para el apodo.
-8. **Duración de 70–90 s (5–6 problemas).** Choca con la regla de 48–55 s de `RETENCION.md`: lo decide el usuario. Para la meta de 0:45, un video de 80 s necesita un 56 % visto; uno de 50 s, un 90 %.
+8. **Duración: unos 60 s, con 4 problemas (decisión del usuario, 18 dic).** La estructura larga no nos ha funcionado antes, y los 80–94 s solo se apoyan en un canal con mucho público. Con 60 s, la meta de 0:45 es un 75 % visto, como el goldfish (0:43 de 0:55).
 9. **Tema:** un animal de casa pequeño que termina en un monstruo real que nadie espera.
