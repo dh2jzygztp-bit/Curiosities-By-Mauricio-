@@ -45,9 +45,10 @@ Además: el fantasma del dientes de sable **no sale de pantalla** en todo el pri
 
 ## El sonido del principio
 
-Es un efecto nuevo del kit, **`drop`** (en `Mauricio-New-Plantels/tools/mix.py`; no usa grabaciones, se sintetiza). Primero suena un silbido de caída fuerte desde el fotograma 0: un tono que baja de 2.700 a 620 Hz con el aire alrededor. Luego cae algo pesado: un golpe grave saturado, un chasquido, un crujido y restos que rebotan. Suena por encima de la voz y la música, sin bajar con ellas.
+Es un efecto nuevo del kit, **`drop`** (en `Mauricio-New-Plantels/tools/mix.py`; no usa grabaciones, se sintetiza). Primero suena un silbido de caída fuerte y grave desde el fotograma 0: un tono que baja de 1.700 a 260 Hz, con el aire alrededor y un rugido grave que crece al acercarse. Luego cae algo pesado: un golpe grave saturado, un chasquido, un crujido, un segundo golpe más pequeño al asentarse, restos que rebotan y un retumbo largo. Dura unos 3 s. Suena por encima de la voz y la música, sin bajar con ellas.
+- **v2 (18 dic):** el usuario lo pidió más grave y más largo. Antes el silbido bajaba de 2.700 a 620 Hz, caía a los 0,42 s y el golpe duraba ~1,7 s.
 
-- Va en `sfx:[[0,'drop',1.0,0.42]]`: el último número es el segundo en que cae (0,42 s). El bisonte toca el suelo en ese mismo fotograma, con polvo y la cámara temblando.
+- Va en `sfx:[[0,'drop',1.0,0.75]]`: el último número es el segundo en que cae (0,75 s; si se quiere más corto, se baja ese número). El bisonte toca el suelo en ese mismo fotograma, con polvo y la cámara temblando.
 - Está ajustado para que el golpe se oiga **más fuerte que el silbido también en el altavoz del móvil**, no solo con auriculares.
 - Muestra para escucharlo: `demo_sonido_inicio.mp3`.
 - Si funciona, se usa para empezar todos los videos (con algo que cae en el fotograma 0).

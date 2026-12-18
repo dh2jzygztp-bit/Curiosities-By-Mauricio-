@@ -188,36 +188,42 @@ def intro(hit_at=0.26):
     _place(out, 1.0 * sub + 0.7 * crack + 0.6 * thump + 0.13 * ring, hit_at)
     return norm(out) * 0.95
 
-def drop(hit_at=0.42):
-    """the opener for frame 0: something heavy falls. A falling whistle (a tone diving from high to low, with the
-    rush of air around it) is loud from the very first frame, then it lands at hit_at with a heavy crash:
-    a deep saturated thud, a crack, a crunchy body, debris bouncing and a short rumble. Put it at 0 s and
-    land the falling thing on screen at hit_at (the length field of the cue)."""
-    r = np.random.default_rng(5); L = hit_at + 1.7; out = np.zeros(int(L * SR))
+def drop(hit_at=0.75):
+    """the opener for frame 0: something heavy falls. A deep falling whistle (a tone diving from 1,700 Hz down to
+    260 Hz, with the rush of air and a low roar that grows as it comes) is loud from the very first frame, then it
+    lands at hit_at with a heavy crash: a deep saturated thud, a crack, a crunchy body, a second smaller thud as it
+    settles, debris bouncing and a long low rumble. Put it at 0 s and land the falling thing on screen at hit_at
+    (the length field of the cue)."""
+    r = np.random.default_rng(5); L = hit_at + 2.6; out = np.zeros(int(L * SR))
     tw = T(hit_at); k = tw / hit_at
-    f = 2700 * (620 / 2700) ** (k ** 1.35) * (1 + 0.012 * np.sin(2 * np.pi * 7 * tw))   # the dive
+    f = 1700 * (260 / 1700) ** (k ** 1.25) * (1 + 0.015 * np.sin(2 * np.pi * 6 * tw))   # the dive
     ph = 2 * np.pi * np.cumsum(f) / SR
-    tone = np.sin(ph) + 0.22 * np.sin(2 * ph) + 0.08 * np.sin(3 * ph)
+    tone = np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)
     air = np.zeros_like(tw); n = noise(hit_at); hop = 256
     for i in range(0, len(n), hop):
         seg = n[i:i + hop * 2]
         if len(seg) < 64: break
         fc = f[min(i, len(f) - 1)]
-        air[i:i + len(seg)] += filt(seg, lo=fc * 0.55, hi=fc * 1.8, order=2) * np.hanning(len(seg))
-    swell = (0.62 + 0.38 * k ** 1.6) * np.minimum(1, tw / 0.004) * np.minimum(1, (hit_at - tw) / 0.006)
-    _place(out, (0.3 * tone + 0.24 * norm(air)) * swell, 0)
+        air[i:i + len(seg)] += filt(seg, lo=fc * 0.5, hi=fc * 1.8, order=2) * np.hanning(len(seg))
+    roar = norm(filt(noise(hit_at), lo=40, hi=220)) * k ** 2          # the weight coming down
+    swell = (0.6 + 0.4 * k ** 1.5) * np.minimum(1, tw / 0.004) * np.minimum(1, (hit_at - tw) / 0.006)
+    _place(out, (0.3 * tone + 0.22 * norm(air) + 0.3 * roar) * swell, 0)
     t = T(L - hit_at)
-    sub = np.tanh(2.6 * np.sin(2 * np.pi * np.cumsum(36 + 120 * np.exp(-t / 0.045)) / SR)) * env(len(t), 0.0015, 0.42)
-    crack = filt(noise(L - hit_at), lo=1800) * env(len(t), 0.0003, 0.03)
-    punch = np.tanh(4 * np.sin(2 * np.pi * np.cumsum(85 + 260 * np.exp(-t / 0.03)) / SR)) * env(len(t), 0.001, 0.1)  # what a phone speaker plays
-    body = norm(filt(noise(L - hit_at), lo=180, hi=4000)) * env(len(t), 0.001, 0.15)
-    rum = norm(filt(noise(L - hit_at), hi=140)) * env(len(t), 0.02, 0.55)
-    crash = norm(0.6 * sub + 0.8 * punch + 1.0 * crack + 1.6 * body + 0.25 * rum)
+    sub = np.tanh(2.8 * np.sin(2 * np.pi * np.cumsum(28 + 110 * np.exp(-t / 0.06)) / SR)) * env(len(t), 0.0015, 0.9)
+    crack = filt(noise(L - hit_at), lo=1800) * env(len(t), 0.0003, 0.035)
+    punch = np.tanh(4 * np.sin(2 * np.pi * np.cumsum(62 + 210 * np.exp(-t / 0.035)) / SR)) * env(len(t), 0.001, 0.16)  # what a phone speaker plays
+    body = norm(filt(noise(L - hit_at), lo=120, hi=3200)) * env(len(t), 0.001, 0.22)
+    rum = norm(filt(noise(L - hit_at), hi=110)) * env(len(t), 0.03, 1.2)
+    crash = norm(0.75 * sub + 0.8 * punch + 0.9 * crack + 1.5 * body + 0.4 * rum)
     _place(out, np.tanh(2.2 * crash) / np.tanh(2.2) * 1.15, hit_at)   # driven hard, so it is dense and loud
-    for _ in range(14):   # bits of debris bouncing after the crash
-        t0 = hit_at + 0.05 + r.uniform(0, 0.55) ** 1.5; d = int(0.05 * SR); tt = np.arange(d) / SR
-        g = np.sin(2 * np.pi * r.uniform(500, 1600) * tt) * env(d, 0.0004, 0.01) + 0.7 * filt(noise(0.05), lo=900, hi=5000) * env(d, 0.0003, 0.008)
-        _place(out, g * r.uniform(0.12, 0.3), t0)
+    t2 = T(0.6)                                                        # it settles: a second, smaller thud
+    settle = np.tanh(3 * np.sin(2 * np.pi * np.cumsum(50 + 120 * np.exp(-t2 / 0.03)) / SR)) * env(len(t2), 0.001, 0.12) \
+        + 0.8 * norm(filt(noise(0.6), lo=120, hi=2000)) * env(len(t2), 0.001, 0.08)
+    _place(out, settle * 0.45, hit_at + 0.32)
+    for _ in range(18):   # bits of debris bouncing after the crash
+        t0 = hit_at + 0.06 + r.uniform(0, 0.95) ** 1.5; d = int(0.05 * SR); tt = np.arange(d) / SR
+        g = np.sin(2 * np.pi * r.uniform(400, 1400) * tt) * env(d, 0.0004, 0.012) + 0.7 * filt(noise(0.05), lo=800, hi=4500) * env(d, 0.0003, 0.009)
+        _place(out, g * r.uniform(0.1, 0.28), t0)
     return norm(out) * 0.95
 
 SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
