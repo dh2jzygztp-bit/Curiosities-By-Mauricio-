@@ -106,7 +106,7 @@ Primeras ~3,7 horas (hasta las 22:18), 629 vistas interesadas. Miniatura del usu
 - **"Se quedaron para mirar" 70,2 %:** el mejor desde el goldfish. Son 20 puntos más que la rata y 2 más que el pulpo. Esto se decide en el primer segundo: el bisonte grande que cae con el sonido `drop`, "If your cat" (el tema es del espectador desde la segunda palabra) y la miniatura. Es un solo video, así que no se puede saber cuál de las tres cosas pesó más. Pero el arranque nuevo no hizo daño, y sigue siendo la regla para empezar los videos.
 - **La parte vista (~70 %) casi no cambió:** la rata tenía ~69 %. Para pasar la prueba hace falta ~80 %. Si las casillas, la balanza y el ×60 arreglaron los segundos 4–9, la gente se está yendo en otro tramo. Lo dirá la curva de retención.
 - **13 me gusta (2,1 %) y 0 veces compartido.**
-- **Vistas:** subieron de golpe hacia las 19:40 y se aplanaron cerca de 630, como las otras (la rata, cerca de 540). Es la prueba inicial. Falta ver si YouTube lo empuja en las próximas 24–48 h.
+- **Vistas:** subieron de golpe hacia las 19:40 y se aplanaron cerca de 630, como las otras (la rata, cerca de 540). A las 22:43 había 631 (solo 2 más en 25 minutos) y 70,1 % se quedaron. Es la prueba inicial. Falta ver si YouTube lo empuja en las próximas 24–48 h.
 - **Pendiente:** la curva de retención (Studio tarda hasta 2 días). Comparar el tramo de 4 a 9 s con el de la pitón, la avispa y el pulpo (pierden ~30 puntos ahí) y buscar dónde está ahora la caída más grande.
 
 ## Fuentes
