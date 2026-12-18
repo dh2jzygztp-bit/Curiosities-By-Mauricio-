@@ -188,11 +188,43 @@ def intro(hit_at=0.26):
     _place(out, 1.0 * sub + 0.7 * crack + 0.6 * thump + 0.13 * ring, hit_at)
     return norm(out) * 0.95
 
+def drop(hit_at=0.42):
+    """the opener for frame 0: something heavy falls. A falling whistle (a tone diving from high to low, with the
+    rush of air around it) is loud from the very first frame, then it lands at hit_at with a heavy crash:
+    a deep saturated thud, a crack, a crunchy body, debris bouncing and a short rumble. Put it at 0 s and
+    land the falling thing on screen at hit_at (the length field of the cue)."""
+    r = np.random.default_rng(5); L = hit_at + 1.7; out = np.zeros(int(L * SR))
+    tw = T(hit_at); k = tw / hit_at
+    f = 2700 * (620 / 2700) ** (k ** 1.35) * (1 + 0.012 * np.sin(2 * np.pi * 7 * tw))   # the dive
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) + 0.22 * np.sin(2 * ph) + 0.08 * np.sin(3 * ph)
+    air = np.zeros_like(tw); n = noise(hit_at); hop = 256
+    for i in range(0, len(n), hop):
+        seg = n[i:i + hop * 2]
+        if len(seg) < 64: break
+        fc = f[min(i, len(f) - 1)]
+        air[i:i + len(seg)] += filt(seg, lo=fc * 0.55, hi=fc * 1.8, order=2) * np.hanning(len(seg))
+    swell = (0.62 + 0.38 * k ** 1.6) * np.minimum(1, tw / 0.004) * np.minimum(1, (hit_at - tw) / 0.006)
+    _place(out, (0.3 * tone + 0.24 * norm(air)) * swell, 0)
+    t = T(L - hit_at)
+    sub = np.tanh(2.6 * np.sin(2 * np.pi * np.cumsum(36 + 120 * np.exp(-t / 0.045)) / SR)) * env(len(t), 0.0015, 0.42)
+    crack = filt(noise(L - hit_at), lo=1800) * env(len(t), 0.0003, 0.03)
+    punch = np.tanh(4 * np.sin(2 * np.pi * np.cumsum(85 + 260 * np.exp(-t / 0.03)) / SR)) * env(len(t), 0.001, 0.1)  # what a phone speaker plays
+    body = norm(filt(noise(L - hit_at), lo=180, hi=4000)) * env(len(t), 0.001, 0.15)
+    rum = norm(filt(noise(L - hit_at), hi=140)) * env(len(t), 0.02, 0.55)
+    crash = norm(0.6 * sub + 0.8 * punch + 1.0 * crack + 1.6 * body + 0.25 * rum)
+    _place(out, np.tanh(2.2 * crash) / np.tanh(2.2) * 1.15, hit_at)   # driven hard, so it is dense and loud
+    for _ in range(14):   # bits of debris bouncing after the crash
+        t0 = hit_at + 0.05 + r.uniform(0, 0.55) ** 1.5; d = int(0.05 * SR); tt = np.arange(d) / SR
+        g = np.sin(2 * np.pi * r.uniform(500, 1600) * tt) * env(d, 0.0004, 0.01) + 0.7 * filt(noise(0.05), lo=900, hi=5000) * env(d, 0.0003, 0.008)
+        _place(out, g * r.uniform(0.12, 0.3), t0)
+    return norm(out) * 0.95
+
 SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'scrape': scrape, 'kick': kick,
-       'creep': creep, 'night': night, 'drone': drone}
-NODUCK = {'intro'}   # sounds that must cut through the voice
-LENGTHED = {'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone'}
+       'creep': creep, 'night': night, 'drone': drone, 'drop': drop}
+NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
+LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone'}
 
 
 def decode(path, start=0.0, length=None):

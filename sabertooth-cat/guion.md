@@ -1,0 +1,82 @@
+# Si tu gato tuviera que cazar bisontes: guion y plan (v1)
+
+El usuario eligió este tema el 18 dic 2026, después de mandar dos Shorts de ejemplo de @CapaOcultaYT ("¿Y si tu caimán quisiera cazar dinosaurios?", 143K vistas en 6 días, y "¿Y si tu hipopótamo no saliera nunca del agua?"). Pidió dos cosas: **mejorar los segundos 4 a 9** y **empezar con un sonido fuerte de algo cayendo**, como el de esos ejemplos.
+
+## Qué tomamos de los ejemplos (el formato, no el contenido)
+
+- **Hablan del animal del espectador:** "¿Y si **tu** caimán…?". Es lo que tienen los 4 Shorts del canal que pasaron de 1.000 vistas (tu pez, tus ojos, tu tortuga).
+- **El final se promete en el segundo 1:** "acabaría convertido en…", con un fantasma verde translúcido del animal final encima del actual.
+- **En el segundo 4 ya empieza la cadena:** "Primer problema: … Así que …". Cada problema tiene un cambio del cuerpo que se ve en pantalla. El espectador sabe hacia dónde va (el fantasma) y ve cómo se acerca. Por eso no se va entre los segundos 4 y 9, que es donde nosotros perdemos ~30 puntos (`../RETENCION.md`).
+- **El sonido del principio:** un silbido que baja de agudo a grave (algo que cae) desde el primer fotograma, con la voz encima casi enseguida.
+
+## Guion para ElevenLabs
+
+Está en `narration.txt`, listo para pegar con la voz de Liam. Son **172 palabras**: al ritmo del pulpo (3,27 palabras/s) dura **~52 s**, dentro de los 48–55 s. Si la toma pasa de 55 s, se acelera con `atempo`.
+
+| Segundo aprox. | Frase | Qué se ve | Duda que queda abierta |
+|---|---|---|---|
+| 0–3,7 | If your cat had to hunt bison, it would turn into this. | Un bisonte cae del cielo junto a un gato (el golpe del sonido). En "this", el fantasma verde de un dientes de sable aparece encima del gato | ¿En qué? ¿Cómo? |
+| 3,7–9,8 | Problem one: a bison weighs as much as two hundred cats. So your cat grows up to sixty times heavier. | Ver "Los segundos 4 a 9" | ¿Basta con eso? |
+| 9,8–15,9 | Problem two: a bison fights back. So its arm bones get thicker than any cat alive, to wrestle it down. | El bisonte patea; los brazos del gato engordan; rayos X del hueso | ¿Y cómo lo mata? |
+| 15,9–25,1 | Problem three: that neck is way too thick to bite. So its fangs grow as long as a pencil, and its jaw opens nearly twice as wide as a lion's. | Cuello enorme; los colmillos crecen junto a un lápiz; la boca se abre con un arco al lado de la de un león | ¿Ya está? |
+| 25,1–34,6 | Problem four: fangs that long can snap. So its bite is weak, just a third of a lion's. It pins the bison first, then makes one precise bite to the throat. | Un colmillo se raja (¡CRAC!); medidor de mordida 1/3; lo sujeta con los brazos | ¿Existe de verdad? |
+| 34,6–44,6 | And this isn't made up. This is Smilodon, your cat's distant cousin. It hunted where Los Angeles is now, and more than two thousand of their skulls came out of its tar pits. | El fantasma se vuelve real. **Entra Mauricio** con una calavera. Mapa de Los Ángeles; pozo de brea; pila de calaveras "2.000" | ¿Solo los gatos? |
+| 44,6–49,2 | Weirder still, nature built saber teeth at least five separate times. Even in a marsupial. | 5 siluetas con dientes de sable, la última con bolsa de marsupial | Queda abierta (comentarios) |
+| 49,2–52,6 | So next time your cat stares at you like that, remember… | Un gato casero mira fijo a cámara; Mauricio lo mira de reojo | **Bucle** al fotograma 0: "If your cat had to hunt bison…" |
+
+- **El bucle:** la última frase ("remember…") termina en la primera ("If your cat had to hunt bison, it would turn into this."). El último plano vuelve a dibujar el fotograma 0, como en la rata.
+- **El nombre *Smilodon* no sale hasta el segundo 35:** antes es "this", el fantasma. Así la duda "¿en qué se convierte?" dura medio video.
+- **Mauricio no sale antes del segundo 10** (regla de la pitón): entra en el 35, en el cambio de "hipótesis" a "es real".
+- **Una sola idea por frase y un problema cada 6–9 s,** con un número que aparece en pantalla en cada uno: 200, ×60, el lápiz, 2×, 1/3, 2.000, 5.
+
+## Los segundos 4 a 9 (lo que pidió el usuario)
+
+En la avispa, la pitón y el pulpo se pierden ~30 puntos entre los segundos 4 y 9 (6 puntos por segundo, el triple que en el resto del video). Este tramo es "Problem one" entero, y en pantalla cambia algo cada segundo:
+
+| Segundo | Palabra | Qué pasa |
+|---|---|---|
+| 3,7 | "Problem one" | Arriba se ven **4 casillas vacías** (los 4 problemas) y la primera se enciende con un golpe. El espectador sabe cuánto falta y que el video avanza |
+| 4,5 | "a bison weighs" | Zoom rápido al bisonte, que bufa y escarba |
+| 5,5 | "two hundred cats" | La silueta del bisonte se llena de gatitos que aparecen a toda velocidad, con un contador de 0 a 200 y ticks que se aceleran |
+| 7,3 | "So your cat grows" | El gato crece a saltos (pop, pop, pop) dentro de su fantasma verde. La cámara se aleja para que quepa |
+| 8,8 | "sixty times heavier" | Sello "×60". El gato ya llena una parte del fantasma; la casilla 1 queda marcada ✓ |
+
+Además: el fantasma del dientes de sable **no sale de pantalla** en todo el primer minuto. Cada problema rellena una parte (cuerpo, brazos, colmillos, mandíbula), como una barra de progreso dentro del dibujo.
+
+## El sonido del principio
+
+Es un efecto nuevo del kit, **`drop`** (en `Mauricio-New-Plantels/tools/mix.py`; no usa grabaciones, se sintetiza). Primero suena un silbido de caída fuerte desde el fotograma 0: un tono que baja de 2.700 a 620 Hz con el aire alrededor. Luego cae algo pesado: un golpe grave saturado, un chasquido, un crujido y restos que rebotan. Suena por encima de la voz y la música, sin bajar con ellas.
+
+- Va en `sfx:[[0,'drop',1.0,0.42]]`: el último número es el segundo en que cae (0,42 s). El bisonte toca el suelo en ese mismo fotograma, con polvo y la cámara temblando.
+- Está ajustado para que el golpe se oiga **más fuerte que el silbido también en el altavoz del móvil**, no solo con auriculares.
+- Muestra para escucharlo: `demo_sonido_inicio.mp3`.
+- Si funciona, se usa para empezar todos los videos (con algo que cae en el fotograma 0).
+
+## Datos verificados y matices
+
+- **Es una hipótesis, como en los ejemplos.** Tu gato no evolucionaría hasta un *Smilodon* ni es su antepasado. Son primos lejanos dentro de la familia de los félidos, y eso es lo que dice el guion ("your cat's distant cousin").
+- **"200 cats":** un bisonte macho pesa ~900 kg y un gato casero ~4,5 kg.
+- **"Up to sixty times heavier":** *S. fatalis* (el de Los Ángeles) pesaba unos 160–280 kg; 280 / 4,5 ≈ 62. *S. populator* (Sudamérica) llegaba a 436 kg según Guinness, pero no lo usamos.
+- **"Arm bones thicker than any cat alive":** según Meachen-Samuels y Van Valkenburgh (2010), el húmero de *Smilodon* tiene la pared del hueso más gruesa que el de cualquier félido actual, y también que el del león americano. Lo interpretan como que sujetaba a la presa con los brazos.
+- **"Fangs as long as a pencil":** los de *S. fatalis* medían ~18 cm (7 pulgadas); un lápiz mide ~17,5–19 cm. Los 28 cm son de *S. populator* (Guinness).
+- **"Jaw opens nearly twice as wide as a lion's":** las estimaciones van de 110° a 120° (algún modelo da 90°), y la del león es 65–70°. Por eso en pantalla va "2×", no un número de grados.
+- **"A third of a lion's":** McHenry y otros (PNAS, 2007): la mordida por músculos de la mandíbula era un tercio de la de un león del mismo tamaño. La presa se sujetaba primero y la mordida iba al cuello.
+- **"Fangs that long can snap":** los colmillos largos y aplanados resistían peor la flexión; esa es la razón más citada para que sujetara a la presa antes de morder.
+- **"More than two thousand of their skulls":** el Florida Museum dice que en los pozos de brea de La Brea (Los Ángeles) se han encontrado más de 2.000 cráneos. Science News habla de 166.000 huesos de unos 3.000 individuos.
+- **"At least five separate times. Even in a marsupial":** los dientes de sable evolucionaron por separado en al menos 5 linajes de mamíferos, marsupiales incluidos (*Thylacosmilus*). Lo dice Janis y otros (PeerJ, 2020); el mismo estudio cree que *Thylacosmilus* quizá no mataba con los colmillos, pero los tenía.
+- **Bisontes como presa:** los isótopos de La Brea apuntan a bisontes y caballos. Otro estudio (2019) dice que también cazaba en bosques. "If your cat had to hunt bison" es la hipótesis del video, no una afirmación.
+
+## Título y miniatura (ideas, se deciden después del video)
+
+- **Título:** "What if your cat had to hunt bison?" o "Your cat, if dinner weighed a ton".
+- **Miniatura:** un gato casero con el fantasma verde del dientes de sable detrás, y un "?" o "×60".
+
+## Fuentes
+
+- Meachen-Samuels y Van Valkenburgh 2010 (PLoS ONE), húmero: https://pmc.ncbi.nlm.nih.gov/articles/PMC2896400
+- McHenry y otros 2007 (PNAS), mordida: https://www.nationalgeographic.com/science/article/sabre-toothed-cats-had-weak-bites
+- Florida Museum, *Smilodon fatalis* (peso, 2.000 cráneos): https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/species/smilodon-fatalis/
+- Science News, 166.000 huesos y ~3.000 individuos: https://www.sciencenews.org/article/saber-toothed-cats-smilodon?tgt=nr
+- Guinness, el dientes de sable más grande (28 cm, 436 kg): https://guinnessworldrecords.com/world-records/93329-largest-sabre-toothed-cat
+- Apertura de la mandíbula (110° según algunos autores): https://phys.org/news/2022-12-smilodon-saber-teeth.pdf
+- Janis y otros 2020 (PeerJ): al menos 5 linajes de mamíferos con dientes de sable, y el caso de *Thylacosmilus*: https://peerj.com/articles/9346
