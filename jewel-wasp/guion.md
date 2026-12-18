@@ -139,3 +139,12 @@ Solo números en pantalla ("3", "63%"); nada de palabras dibujadas.
 - La larva desinfecta a la cucaracha (Herzner et al., *PNAS*, 2013): https://epub.uni-regensburg.de/62889/
 - Resumen en Nature: https://www.nature.com/articles/nature.2013.12154
 - Ficha general: https://en.wikipedia.org/wiki/Emerald_cockroach_wasp
+
+## Resultados (Studio, 18 dic 2026)
+
+721 vistas. Se quedaron para mirar 55,3 %, duración promedio 0:28 de 0:50, 56,8 % reproducido.
+
+- Curva: ~105 % en 0:04, ~75 % en 0:09, 60 % en 0:17, 50 % en 0:22, plana (~49 %) hasta 0:33 y 46 % en 0:33.
+- La caída grande es entre los segundos 4 y 9 (−30 puntos), en "A wasp half its size stung it twice… once right in its brain": la misma fuga que la pitón y el pulpo.
+- La larva (22–33 s) se aguantó plana: el segundo acto funcionó.
+- Comparada con la pitón (62,6 %, 56,9 %) y el pulpo (71,1 %, 67,1 %), el estilo oscuro de terror no retuvo mejor. Ver `RETENCION.md`.

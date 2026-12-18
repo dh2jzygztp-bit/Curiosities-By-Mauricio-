@@ -24,14 +24,29 @@ Vistas públicas del canal el 18 dic 2026 (página de Shorts). "Se quedaron" y "
 | Tiburón de Groenlandia | 1,5K | 60,3 % | 57 % | Animal exótico |
 | Rana de bosque | 1,0K | 59,1 % | 52 % | Animal exótico |
 | Tortuga de Fernandina | 983 | 49,7 % | ~71 % | Animal exótico |
-| Pitón de Birmania | 1,1K | 61,2 % | 57 % | Animal exótico |
-| Pulpo madre (v3) | 1,0K | 68,5 % (3 h) | ~67 % | Animal exótico |
-| Avispa joya | 721 | (pedir a Studio) | (pedir a Studio) | Animal exótico |
+| Pitón de Birmania | 1,1K | 62,6 % | 56,9 % | Animal exótico |
+| Pulpo madre (v3) | 1,0K | 71,1 % | 67,1 % | Animal exótico |
+| Avispa joya | 721 | 55,3 % | 56,8 % | Animal exótico |
 | Parásito rata-gato (v1, 5 h) | 537 interesadas | ~50 % (barra; falta el número) | ~69 % (0:34 de 0:50) | **Del espectador** |
 
 - Los otros 22 Shorts están entre 828 y 1.600 vistas.
 - La avispa salió con otro título (*She Walks A Roach Like A Dog Before Burying It Alive*), no con el de `jewel-wasp/upload.md`.
 - *Ocean sizes* (101 % visto y solo 1,6K) es la única excepción a la regla del 80 %. Recibió muy pocas impresiones de miniatura (316).
+
+### Dónde se va la gente (curvas de Studio, 18 dic 2026)
+
+Porcentaje de la curva de retención en cada segundo (leído de las capturas; los Shorts empiezan por encima del 100 % por las repeticiones):
+
+| Video | 0:04 | 0:09 | 0:16–0:18 | 0:22 | 0:33–0:36 | Caída 0:04 → 0:09 |
+|---|---|---|---|---|---|---|
+| Avispa | 105 % | ~75 % | 60 % | 50 % | 46 % | **−30 puntos** |
+| Pitón | 104 % | 74 % | 60 % | ~52 % | 43 % | **−30 puntos** |
+| Pulpo v3 | 106 % | 79 % | 72 % | 62 % | 57 % | **−27 puntos** |
+
+- **Los tres pierden casi un tercio de la gente entre los segundos 4 y 9**, justo cuando acaba la primera frase. Es la fuga más grande de los tres videos: unos 6 puntos por segundo, el triple que en el resto.
+- Del segundo 9 en adelante el pulpo cae la mitad de rápido que los otros (unos 1,1 puntos por segundo hasta el 16, frente a 1,7–1,8). Por eso es el que más se ve.
+- La avispa se aguanta plana entre los segundos 22 y 33 (~49 %): el segundo acto (la larva) funcionó; lo que la hundió fue el 4–22.
+- **Qué mirar en la rata cuando salga su curva:** cuánto cae entre 0:04 y 0:09. Ahí están "it might be in yours too" (6,8 s) y el parásito (7,7 s), puestos justo para tapar esta fuga. Si pierde menos de ~20 puntos ahí, el guion nuevo funciona en ese tramo.
 
 ## 3. Lo que hicimos últimamente
 

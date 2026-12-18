@@ -39,7 +39,6 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 ## Pendiente
 
 - Cuando el usuario mande la curva de retención del pulpo: analizarla igual que la de la pitón y anotarla en `octopus-mother/guion.md`.
-- Cuando suba la avispa: pedir sus métricas (vistas, "se quedaron para mirar", curva) y compararla con la pitón y el pulpo para ver si el estilo oscuro de terror retiene mejor.
-- Pedir las métricas de la avispa en Studio (se quedaron para mirar, % medio visto, curva) y anotarlas en `jewel-wasp/guion.md` y en la tabla de `RETENCION.md`.
+- Avispa, pulpo y pitón: métricas finales y curvas anotadas el 18 dic en `RETENCION.md` (sección "Dónde se va la gente"). Los tres pierden ~30 puntos entre los segundos 4 y 9. El estilo oscuro de terror (avispa) no retuvo mejor: 55,3 % se quedaron, 56,8 % visto.
 - `toxoplasma-rat/`: pedir el % exacto de "se quedaron para mirar" y, cuando Studio la tenga (hasta 2 días), la curva de retención. Mirar si la caída grande está en los segundos 0–2 (fotograma 0) o entre el 4 y el 30. Anotarlo en `guion.md` y en `RETENCION.md`.
 - `tools/mix.py` ya mezcla dos pistas de música (`--music2`, `--music2-at`, `--music-end`).
