@@ -1,0 +1,104 @@
+# Por qué los Shorts se quedan en ~1.000 vistas, y qué cambiamos (18 dic 2026)
+
+Evaluación de los últimos videos con los datos del canal, más las 18 tácticas del video *Every viral RETENTION TACTIC explained (with examples)* (Learn By Leo, 18 min, ooWMvH3341k). Transcripción sacada con vidIQ (5 créditos).
+
+## 1. En 5 líneas
+
+1. **Todos los Shorts reciben la misma prueba de ~1.000 vistas.** De 33 Shorts, 29 están entre 720 y 1.600 vistas. Solo 4 la pasaron: goldfish (40K), ojos azules (8,1K), memoria del goldfish (3,6K) y tortugas de orejas rojas (2K).
+2. **Los que la pasan se ven casi enteros:** 80 % o más de "porcentaje medio visto". Los últimos 7 videos se quedan entre 32 % y 71 %.
+3. **Los últimos 7 mejoraron el gancho, pero no lo del medio.** "Se quedaron para mirar" subió de 47 % (perezoso) a 68,5 % (pulpo). La gente sigue yéndose entre los segundos 4 y 30.
+4. **Los últimos 7 se alejaron de lo que funcionó:** son animales exóticos contados como documental. Los 4 que pasaron la prueba tratan de algo del espectador: su pez, sus ojos, su tortuga.
+5. **Lo que cambiamos:** un tema que toque al espectador, y una historia con enemigo, misterio y una escalada que termina en él. Son las tácticas 3, 4, 9, 10, 13 y 14 del video. El próximo guion ya las aplica: `toxoplasma-rat/`.
+
+## 2. Los datos
+
+Vistas públicas del canal el 18 dic 2026 (página de Shorts). "Se quedaron" y "% visto" vienen de YouTube Studio (ver `Mauricio-New-Plantels/ESTILO_ILUSTRADO.md` y `octopus-mother/guion.md`).
+
+| Video | Vistas | Se quedaron para mirar | % medio visto | Tema |
+|---|---|---|---|---|
+| Goldfish (*Why Do Goldfish Get HUGE in Lakes?*) | **40K** | 75,4 % | 82 % | Tu pez |
+| Ojos azules | **8,1K** | | 82,6 % | Tus ojos |
+| Memoria del goldfish | **3,6K** | | 75,9 % | Tu pez |
+| Tortugas de orejas rojas | **2,0K** | | | Tu tortuga |
+| Perezoso | 1,0K | 47,3 % | 32 % | Animal exótico |
+| Tiburón de Groenlandia | 1,5K | 60,3 % | 57 % | Animal exótico |
+| Rana de bosque | 1,0K | 59,1 % | 52 % | Animal exótico |
+| Tortuga de Fernandina | 983 | 49,7 % | ~71 % | Animal exótico |
+| Pitón de Birmania | 1,1K | 61,2 % | 57 % | Animal exótico |
+| Pulpo madre (v3) | 1,0K | 68,5 % (3 h) | ~67 % | Animal exótico |
+| Avispa joya | 721 | (pedir a Studio) | (pedir a Studio) | Animal exótico |
+
+- Los otros 22 Shorts están entre 828 y 1.600 vistas.
+- La avispa salió con otro título (*She Walks A Roach Like A Dog Before Burying It Alive*), no con el de `jewel-wasp/upload.md`.
+- *Ocean sizes* (101 % visto y solo 1,6K) es la única excepción a la regla del 80 %. Recibió muy pocas impresiones de miniatura (316).
+
+## 3. Lo que hicimos últimamente
+
+### Lo que mejoró
+
+- **El gancho.** Primera frase con la imagen más fuerte, fotograma 0 luminoso y con movimiento, golpe de sonido. Los primeros 4 s aguantan en todos: 107–122 %. Es la táctica 1 del video, y ya la cumplimos.
+- **"Se quedaron para mirar"**: 47 → 60 → 61 → 68,5 %. El pulpo fue el mejor desde el goldfish.
+- **El segundo acto.** En la pitón, la parte de los humanos contra las pitones perdió solo 0,45 puntos por segundo, como el goldfish.
+
+### Lo que no funcionó
+
+1. **El tema.** `formula-goldfish.md` (rama `claude/funny-heisenberg-xvc99w`) ya lo decía: lo que separa 8K–40K de 1K es que el tema trate del espectador. El colibrí copió la forma del goldfish con un tema lejano y se quedó en 1,2K. Los últimos 7 son todos animales que el espectador nunca va a ver.
+2. **Contamos datos, no una historia.** Cada frase cierra su propia duda. Entre la pregunta del principio y la final casi no hay nada abierto, y nada amenaza a nadie que nos importe. Por eso la gente se va poco a poco entre los segundos 10 y 30 (pitón: 1,6 puntos por segundo).
+3. **Contamos el final antes de tiempo.** Así se pierde la táctica 14 (que el espectador tema lo que puede salir mal):
+   - Rana: "…and comes back to life" ya está en el gancho.
+   - Pulpo: "by the time her babies hatch, she's dead" en el segundo ~9.
+   - Avispa: "This one didn't" en el segundo 17: ya sabemos que esa cucaracha no se salva.
+4. **Ningún video baja al espectador.** La pregunta final ("Would you…?") llega cuando ya se fueron. En el goldfish, el problema es del espectador desde el segundo 0: su pez.
+
+## 4. Las 18 tácticas del video, aplicadas a nuestros Shorts
+
+| # | Táctica | Ejemplo del video | Cómo estamos | ¿Aplica? |
+|---|---|---|---|---|
+| 1 | Lo más extraordinario va al principio: una prueba, no una promesa | Intro de MrBeast | ✅ Lo hacemos (primera frase y fotograma 0) | Seguir igual |
+| 2 | Entusiasmo contagioso | Vsauce, "pickle Pepsi" | ⚠️ 25–44 % de las frases llevan [serious] o [calm]. El goldfish usó [mischievous], [excited] y [playful] | Sí: menos [serious] |
+| 3 | Que nunca sienta que ya sabe bastante: dato → pregunta → dato | Vsauce | ❌ 1 o 2 dudas en todo el video | **Sí** |
+| 4 | Un antagonista: amenaza constante de fracaso | Dream, Minecraft Manhunt | ⚠️ La avispa lo tenía; el resto no | **Sí** |
+| 5 | Lo que no tiene conflicto pasa rápido | Mark Rober, montaje de 20 s | ⚠️ La anatomía de la pitón (10–22 s) fue lo más flojo | Sí (ya es la regla 3) |
+| 6 | Empezar con la pregunta que todos tienen | Marques Brownlee y el Vision Pro | ❌ Nadie se preguntaba por una tortuga de Fernandina | **Sí: el tema** |
+| 7 | Un problema común antes de la lección | Johnny Harris | — Poco útil en curiosidades | No |
+| 8 | Un límite de tiempo | MrBeast, 5 minutos | — Solo si la historia lo tiene | Cuando haya |
+| 9 | Un misterio que se presenta, no se enseña y vuelve después | Ryan Trahan, la sala misteriosa; Mark Rober, la cubeta de sangre | ⚠️ El pulpo y la avispa lo intentaron, pero lo cerraron pronto | **Sí** |
+| 10 | Lo que está en juego | MrBeast, el padre del concursante | ❌ No hay nada en juego para el espectador | **Sí** |
+| 11 | Si decae, un reto nuevo | Ryan Trahan, la fiesta en el crucero | ✅ El segundo acto del goldfish y de la pitón | Seguir igual |
+| 12 | La música y el sonido siguen el cambio de emoción | Dream, Vsauce cambian de pista | ❌ Una sola pista, o ninguna (avispa) | Sí |
+| 13 | Algo que esperar, con un avance claro hacia ello | Ryan Trahan, del cuarto más barato al mejor; top 10 | ⚠️ *Ocean sizes* (cuenta atrás) llegó al 101 %; los demás son listas de datos | **Sí: escalada** |
+| 14 | Decir qué puede salir mal | MrBeast, "si fueras tú, no ganarías nada" | ❌ Contamos el final antes de tiempo | **Sí** |
+| 15 | Que siempre esté claro qué pasa | Ryan Trahan, la voz en off | ⚠️ La pitón cambió de tema dos veces en 3 s (−7,5 puntos por segundo) | Sí (ya es la regla 1) |
+| 16 | Competencia | MrBeast, Joshua Weissman | — Solo si la historia lo tiene | Cuando haya |
+| 17 | Lo contraintuitivo | Vsauce y el viento | ✅ Todos nuestros ganchos | Seguir igual |
+| 18 | Un resumen con lo mejor de una historia larga | WWE, I Did a Thing | ✅ Un Short ya es eso | Seguir igual |
+
+## 5. Reglas nuevas para el guion (se suman a las de `ESTADO.md`)
+
+1. **El tema toca al espectador:** su mascota, su casa, su cuerpo, su comida (tácticas 6 y 10). Si el animal es exótico, el video tiene que llegar al espectador antes del final ("Maybe you").
+2. **Un antagonista con un objetivo, presentado antes del segundo 10** (táctica 4): "it only wants one thing".
+3. **Siempre hay una duda abierta.** Cada 5–8 s se responde una duda y se abre otra (tácticas 3 y 9). Se revisa en el guion: al lado de cada frase, qué duda queda abierta.
+4. **Nunca se cuenta el final antes del último tercio** (táctica 14). Prohibido: "This one didn't", "she's dead", "comes back to life" en el gancho.
+5. **Escalada hacia el espectador** (táctica 13): cada paso es más grande y más cercano que el anterior (rata → gato → nutrias → humanos → tú).
+6. **La música cambia en el giro** (táctica 12): ligera o misteriosa hasta el giro, oscura después, con un golpe de sonido en el cambio. Hoy `tools/mix.py` mezcla una sola pista; hay que añadirle una segunda pista que entre en un segundo dado.
+7. **Más energía en la voz** (táctica 2): como máximo 1 de cada 4 frases con [serious] o [calm].
+8. **40–45 s (130–140 palabras).** Lo que no tiene conflicto se corta (táctica 5). Con menos segundos flojos sube el % medio visto.
+
+## 6. Próximo video
+
+Tres temas que cumplen las reglas de la sección 5 (el usuario elige):
+
+| Tema | Por qué | Riesgo |
+|---|---|---|
+| **El parásito que hace que las ratas busquen al gato** (recomendado, guion listo en `toxoplasma-rat/`) | Gatos (del espectador). Antagonista con un objetivo. Horror de control mental, como el de la avispa y el pulpo, que dio el mejor "se quedaron". Escala hasta "1 de cada 3 humanos lo tiene. Quizá tú." | Es un tema de salud: la voz no puede asustar de más (ver los matices en el guion) |
+| **El gato del faro que acabó con una especie** (Isla Stephens, 1894) | Gatos. El antagonista es la mascota. Límite de tiempo: en un año ya no quedaba ninguno. Final para el espectador: cuántas aves matan los gatos de casa | Hay que matizar el mito de "un solo gato": fueron varios gatos asilvestrados |
+| **Los sapos de caña de Australia** (1935) | Una acción pequeña (102 sapos) con una consecuencia enorme (más de 200 millones). Los humanos contraatacan, como en el segundo acto de la pitón, que fue lo que mejor retuvo | No trata del espectador |
+
+## 7. Cómo medimos (en cada video, a las 48 h)
+
+| Métrica | Meta | Si no llega |
+|---|---|---|
+| Se quedaron para mirar | ≥ 70 % | El gancho y el fotograma 0 |
+| % medio visto | ≥ 80 % | Las dudas abiertas y la escalada (secciones 5.3 y 5.5) |
+| Curva | Menos de 20 puntos perdidos entre los segundos 4 y 30 (la pitón perdió 61) | El tramo exacto donde cae |
+| Vistas | Pasar de 1,6K | Si las dos primeras métricas se cumplen y no pasa, el problema es el título o la miniatura |
