@@ -32,6 +32,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
   4. Lo que más retiene va al principio.
 - Zoom fuerte en cada tramo donde la gente se va: 4–9, 9–15, 15–22, 22–29, 29–35, 35–42, 42–49 s.
 - El último fotograma igual al primero (bucle).
+- Barra de progreso naranja y amarilla abajo en todo el video, para que se vea cuánto falta (idea del usuario, 18 dic 2026): `progressBar:true` en el `video.js`.
 - Fotograma 0 con luz ≥ 110, contraste ≥ 50 y ya en movimiento (`tools/hook.js`).
 - Golpe de sonido en el fotograma 0, como el whoosh de los videos de El Comandante. En `tools/mix.py` existe el sonido `intro` (no se tapa con la voz); para videos de terror hay además fall, buzz, sting, heart, crunch, squish, scrape, kick, creep, night y drone (ver `Mauricio-New-Plantels/README.md`).
 

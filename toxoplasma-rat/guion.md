@@ -57,7 +57,7 @@ En la pitón, la mitad de la gente se fue antes del segundo 30 (de 107 % a 46 %)
 | 1 | **El espectador entra en el segundo 4** ("And it might be in yours too") y la respuesta llega en el 25 ("So, is it in you?") | Voz | 1, 9, 10 |
 | 2 | **Una duda nueva cada 3–5 s** (columna "Duda que queda abierta" del guion) | Voz | 3 |
 | 3 | **El peligro nunca sale de pantalla.** Cada plano que explica (rayos X, parásito, intestino) dura 3 s como máximo y vuelve a la rata, cada vez más cerca del gato | Montaje | 14, 15 |
-| 4 | **Una barra de avance arriba:** el ícono de la rata se acerca al del gato en cada plano del primer acto y se cierra en "The cat eats the rat" (sin números: no es un dato) | Imagen | 13 |
+| 4 | **Una barra de progreso abajo en todo el video** (idea del usuario): delgada, naranja y amarilla, se llena a la par del video para que se vea cuánto falta. Es `progressBar:true` en el `video.js`. La rata que se acerca al gato ya se ve en la propia imagen, así que no lleva una segunda barra | Imagen | 13 |
 | 5 | **Un latido que se acelera** a medida que la rata se acerca, y que se corta de golpe cuando el gato salta | Sonido | 12, 14 |
 | 6 | **Golpe de sonido en el fotograma 0** (`intro`) y música sigilosa que se corta en el segundo 22,9 | Sonido | 12 |
 | 7 | **Al menos 3 planos entre los segundos 4 y 10,** cada uno con un zoom fuerte en su palabra clave ("steering", "yours", "parasite") | Montaje | Reglas de `ESTADO.md` |

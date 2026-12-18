@@ -112,8 +112,21 @@ function renderAt(t){
   vignette(ctx, .35); grain(ctx, t, .045);
   if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
+  if (CFG.progressBar) progressBar(ctx, t, CFG.progressBar === true ? {} : CFG.progressBar);
   const f = Math.max(CFG.fadeIn === false ? 0 : 1 - prog(t, 0, .25), CFG.fadeOut === false ? 0 : prog(t, TOTAL - .35, TOTAL));
   if (f > 0){ ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
+}
+
+// thin orange-to-yellow bar along the bottom that fills up with the video, so viewers see how much is left.
+// Video option: progressBar:true, or {y, h, margin, from, to} (y = the bar's centre; default 28 px above the bottom edge).
+function progressBar(c, t, o){
+  const h = o.h ?? 12, y = o.y ?? H - 28 - h/2, m = o.margin ?? 40, w = W - 2*m, k = clamp(t/TOTAL, 0, 1), fw = Math.max(h, w*k);
+  c.save();
+  c.fillStyle = 'rgba(0,0,0,.38)'; c.beginPath(); c.roundRect(m, y - h/2, w, h, h/2); c.fill();
+  const g = c.createLinearGradient(m, 0, m + fw, 0); g.addColorStop(0, o.from || '#FF6A00'); g.addColorStop(1, o.to || '#FFD23A');
+  c.shadowColor = 'rgba(255,140,20,.85)'; c.shadowBlur = 12;
+  c.fillStyle = g; c.beginPath(); c.roundRect(m, y - h/2, fw, h, h/2); c.fill();
+  c.restore();
 }
 
 // sound-effect cue list for tools/mix.py

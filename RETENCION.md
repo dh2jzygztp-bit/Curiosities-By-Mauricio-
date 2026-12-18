@@ -83,7 +83,7 @@ Vistas públicas del canal el 18 dic 2026 (página de Shorts). "Se quedaron" y "
 6. **La música cambia en el giro** (táctica 12): ligera o misteriosa hasta el giro, oscura después, con un golpe de sonido en el cambio. Hoy `tools/mix.py` mezcla una sola pista; hay que añadirle una segunda pista que entre en un segundo dado.
 7. **Más energía en la voz** (táctica 2): como máximo 1 de cada 4 frases con [serious] o [calm].
 8. **48–55 s (160–175 palabras), lo que pidió el usuario.** El goldfish duró 55 s y llegó a 82 % visto. Lo que no tiene conflicto se corta (táctica 5): con menos segundos flojos sube el % medio visto.
-9. **Los primeros 30 s llevan de todo** (lo pidió el usuario: ahí se va la mayoría). Una duda nueva cada 3–5 s, el peligro siempre en pantalla, una barra de avance hacia el desenlace del primer acto, un latido que se acelera, al menos 3 planos entre los segundos 4 y 10, ningún silencio de más de 0,3 s, y la respuesta para el espectador antes del segundo 30. Ejemplo completo: `toxoplasma-rat/guion.md`, sección "Los primeros 30 segundos".
+9. **Los primeros 30 s llevan de todo** (lo pidió el usuario: ahí se va la mayoría). Una duda nueva cada 3–5 s, el peligro siempre en pantalla, una barra de progreso naranja y amarilla abajo en todo el video (`progressBar:true`), un latido que se acelera, al menos 3 planos entre los segundos 4 y 10, ningún silencio de más de 0,3 s, y la respuesta para el espectador antes del segundo 30. Ejemplo completo: `toxoplasma-rat/guion.md`, sección "Los primeros 30 segundos".
 
 ## 6. Próximo video
 
