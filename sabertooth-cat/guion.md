@@ -51,7 +51,7 @@ Es un efecto nuevo del kit, **`drop`** (en `Mauricio-New-Plantels/tools/mix.py`;
 - Va en `sfx:[[0,'drop',1.0,0.75]]`: el último número es el segundo en que cae (0,75 s; si se quiere más corto, se baja ese número). El bisonte toca el suelo en ese mismo fotograma, con polvo y la cámara temblando.
 - Está ajustado para que el golpe se oiga **más fuerte que el silbido también en el altavoz del móvil**, no solo con auriculares.
 - Muestra para escucharlo: `demo_sonido_inicio.mp3`.
-- Si funciona, se usa para empezar todos los videos (con algo que cae en el fotograma 0).
+- **Aprobado por el usuario (v2, 18 dic):** se usa para empezar todos los videos, con algo que cae en el fotograma 0.
 
 ## Datos verificados y matices
 
