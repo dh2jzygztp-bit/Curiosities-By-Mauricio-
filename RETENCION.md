@@ -90,7 +90,7 @@ Tres temas que cumplen las reglas de la sección 5 (el usuario elige):
 
 | Tema | Por qué | Riesgo |
 |---|---|---|
-| **El parásito que hace que las ratas busquen al gato** (recomendado, guion listo en `toxoplasma-rat/`) | Gatos (del espectador). Antagonista con un objetivo. Horror de control mental, como el de la avispa y el pulpo, que dio el mejor "se quedaron". Escala hasta "1 de cada 3 humanos lo tiene. Quizá tú." | Es un tema de salud: la voz no puede asustar de más (ver los matices en el guion) |
+| **El parásito que hace que las ratas busquen al gato** (recomendado, guion listo en `toxoplasma-rat/`) | Gatos (del espectador). Antagonista con un objetivo. Horror de control mental, como el de la avispa y el pulpo, que dio el mejor "se quedaron". Promete en el segundo 4 que puede estar en el cerebro del espectador y lo cumple en el 39 ("1 de cada 3 humanos lo tiene"). | Es un tema de salud: la voz no puede asustar de más (ver los matices en el guion) |
 | **El gato del faro que acabó con una especie** (Isla Stephens, 1894) | Gatos. El antagonista es la mascota. Límite de tiempo: en un año ya no quedaba ninguno. Final para el espectador: cuántas aves matan los gatos de casa | Hay que matizar el mito de "un solo gato": fueron varios gatos asilvestrados |
 | **Los sapos de caña de Australia** (1935) | Una acción pequeña (102 sapos) con una consecuencia enorme (más de 200 millones). Los humanos contraatacan, como en el segundo acto de la pitón, que fue lo que mejor retuvo | No trata del espectador |
 

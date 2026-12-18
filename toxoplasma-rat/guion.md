@@ -4,7 +4,7 @@ Primer guion con las reglas nuevas de `../RETENCION.md` (18 dic 2026): las táct
 
 ## Por qué este tema
 
-- **Toca al espectador:** los gatos están en millones de casas, y el final baja a él: "About one in three humans carry it. Maybe you." Es lo que tienen los 4 Shorts que pasaron de 1.000 vistas (goldfish, ojos azules, memoria del goldfish y tortugas).
+- **Toca al espectador:** los gatos están en millones de casas, y el final baja a él: "And it might be in yours too" (segundo 4) y "So, is it in you? About one in three humans carry it." (segundo 39) Es lo que tienen los 4 Shorts que pasaron de 1.000 vistas (goldfish, ojos azules, memoria del goldfish y tortugas).
 - **Tiene un antagonista con un objetivo** (táctica 4): el parásito "only wants one thing: to get inside a cat".
 - **Horror de control mental,** como la avispa (la cucaracha zombi) y el pulpo (el interruptor en su cabeza). El pulpo dio el mejor "se quedaron para mirar" desde el goldfish (68,5 %).
 - **Escalada hacia el espectador** (táctica 13): rata → gato → nutrias marinas → humanos → tú. Cada paso es más grande y más cercano.
@@ -12,32 +12,34 @@ Primer guion con las reglas nuevas de `../RETENCION.md` (18 dic 2026): las táct
 
 ## Guion para ElevenLabs
 
-Está en `narration.txt`, listo para pegar con la voz de Liam. Son **163 palabras**: al ritmo del pulpo (3,27 palabras/s) dura **~50 s**, dentro de los 48–55 s que pidió el usuario (el goldfish duró 55 s con 82 % visto). Después de grabar se mide la toma: si pasa de 55 s, se acelera con `atempo`.
+Está en `narration.txt`, listo para pegar con la voz de Liam. Son **166 palabras**: al ritmo del pulpo (3,27 palabras/s) dura **~51 s**, dentro de los 48–55 s que pidió el usuario (el goldfish duró 55 s con 82 % visto). Después de grabar se mide la toma: si pasa de 55 s, se acelera con `atempo`.
 
 Solo 2 de las 14 frases llevan [serious] (táctica 2: más energía). El gancho va [surprised], no susurrado (lo que se aprendió con la avispa).
 
+**El espectador entra en el segundo 4** ("And it might be in yours too") y la duda se cierra en el 39 ("So, is it in you?"). Es la táctica 1 (lo más extraordinario primero: para el espectador, que el parásito pueda estar en su cerebro) con la 9 (un misterio que se presenta y vuelve después). Así el video trata del espectador desde el principio, como el goldfish y los ojos azules, en vez de llegar a él en el segundo 38.
+
 | Segundo aprox. | Frase | Duda que queda abierta | Táctica |
 |---|---|---|---|
-| 0–3,1 | This rat is walking straight toward a cat. On purpose. | ¿Por qué lo hace? | 1 (lo más extraordinario primero), 17 (contraintuitivo) |
-| 3,1–6,4 | It's not brave. Something hiding in its brain is steering it. | ¿Qué hay en su cerebro? | 9 (misterio). Sigue con la misma imagen (regla 1 de la pitón) |
-| 6,4–10,4 | A parasite. And it only wants one thing: to get inside a cat. | ¿Por qué un gato? | 4 (antagonista con objetivo) |
-| 10,4–13,8 | Because a cat's gut is the only place it can mate. | ¿Cómo lo consigue? | 3 (dato → duda → dato) |
-| 13,8–19,0 | So it switches off the rat's fear of cat smell. Some rats are even drawn to it. | ¿La rata se salva? | 14 (lo que puede salir mal) |
-| 19,0–21,7 | And it still fears everything else. Just not cats. | ¿La rata se salva? | 17 (contraintuitivo) |
-| 21,7–24,2 | The cat eats the rat. The parasite wins. | ¿Se acaba aquí? | Fin del primer acto. **Cambia la música** (táctica 12) |
-| 24,2–25,7 | But it doesn't stop there. | ¿Qué más hace? | 11 (reto nuevo) |
-| 25,7–30,6 | The cat poops out millions of new ones. And they don't stay in the litter box. | ¿Adónde van? | 13 (escalada) |
-| 30,6–34,6 | Rain washes them into the sea, where they've been killing California's sea otters. | ¿Hasta dónde llega? | 13 (escalada) |
-| 34,6–37,9 | California even passed a law to put warnings on cat litter. | ¿Tan grave es? | 13 (los humanos reaccionan, como el segundo acto de la pitón) |
-| 37,9–41,9 | And the scariest part? About one in three humans carry it. Maybe you. | ¿Qué me hace a mí? | 10 (lo que está en juego: el espectador) |
-| 41,9–46,5 | Most never feel a thing. Scientists are still finding out what it does to us. | Queda abierta (para los comentarios) | 3, 9 |
-| 46,5–49,8 | So if a parasite were steering you… would you even notice? | Pregunta final; bucle al fotograma 0 | Bucle |
+| 0–3,1 | This rat is walking straight toward a cat. On purpose. | ¿Por qué lo hace? | 1 (lo extraordinario primero), 17 (contraintuitivo) |
+| 3,1–7,6 | Something hiding in its brain is steering it. And it might be in yours too. | ¿Qué es? ¿Lo tengo yo? (se cierra en el 39) | 1, 9 (misterio), 10 (lo que está en juego). Sigue con la misma imagen (regla 1 de la pitón) |
+| 7,6–11,6 | A parasite. And it only wants one thing: to get inside a cat. | ¿Por qué un gato? | 4 (antagonista con objetivo) |
+| 11,6–15,0 | Because a cat's gut is the only place it can mate. | ¿Cómo lo consigue? | 3 (dato → duda → dato) |
+| 15,0–20,2 | So it switches off the rat's fear of cat smell. Some rats are even drawn to it. | ¿La rata se salva? | 14 (lo que puede salir mal) |
+| 20,2–22,9 | And it still fears everything else. Just not cats. | ¿La rata se salva? | 17 (contraintuitivo) |
+| 22,9–25,4 | The cat eats the rat. The parasite wins. | ¿Se acaba aquí? | Fin del primer acto. **Cambia la música** (táctica 12) |
+| 25,4–26,9 | But it doesn't stop there. | ¿Qué más hace? | 11 (reto nuevo) |
+| 26,9–31,8 | The cat poops out millions of new ones. And they don't stay in the litter box. | ¿Adónde van? | 13 (escalada) |
+| 31,8–35,8 | Rain washes them into the sea, where they've been killing California's sea otters. | ¿Hasta dónde llega? | 13 (escalada) |
+| 35,8–39,1 | California even passed a law to put warnings on cat litter. | ¿Tan grave es? | 13 (los humanos reaccionan, como el segundo acto de la pitón) |
+| 39,1–42,8 | So, is it in you? About one in three humans carry it. | Se cierra la duda del segundo 4 | 9 (el misterio vuelve), 10 |
+| 42,8–47,4 | Most never feel a thing. Scientists are still finding out what it does to us. | Queda abierta (para los comentarios) | 3, 9 |
+| 47,4–50,8 | So if a parasite were steering you… would you even notice? | Pregunta final; bucle al fotograma 0 | Bucle |
 
 Comprobaciones de las reglas de `RETENCION.md`:
-- El final no se cuenta antes de tiempo: la rata no muere hasta el segundo 22, y lo del espectador llega en el 38.
-- El antagonista aparece en el segundo 6.
+- El final no se cuenta antes de tiempo: la rata no muere hasta el segundo 23, y la respuesta para el espectador llega en el 39.
+- El antagonista aparece en el segundo 8.
 - No hay ninguna frase de "qué es y dónde vive". El nombre *Toxoplasma* no sale en la voz: va en la descripción.
-- Mauricio no sale antes del segundo 10: aparece en el 26, limpiando el arenero de su gato.
+- Mauricio no sale antes del segundo 10: aparece en el 27, limpiando el arenero de su gato.
 
 ## Los primeros 4 segundos
 
@@ -52,28 +54,28 @@ Comprobaciones de las reglas de `RETENCION.md`:
 | Tiempo aprox. | Escena | Zoom fuerte |
 |---|---|---|
 | 0–3,1 | La rata camina hacia el gato (fotograma 0) | A la rata en "rat"; al gato en "purpose" |
-| 3,1–6,4 | Rayos X: algo verde brilla dentro del cerebro de la rata | Al brillo en "steering" |
-| 6,4–10,4 | El parásito de cerca: una media luna verde que se mueve entre neuronas; detrás, la silueta del gato | Al parásito en "parasite" |
-| 10,4–13,8 | Dentro del intestino del gato: los parásitos se juntan y salen huevos | En "mate" |
-| 13,8–19,0 | Rayos X: la zona del miedo de la rata se apaga (rojo → gris); la rata huele orina de gato y se acerca contenta | En "switches off" y en "drawn" |
-| 19,0–21,7 | La rata se asusta con una sombra, un ruido o un búho, pero sigue tranquila hacia el gato | En "Just not cats" |
-| 21,7–24,2 | Sombra del gato que salta; corte a negro con un golpe | En "wins" |
-| 24,2–25,7 | El gato se lame satisfecho; brillo verde en su barriga | En "stop" |
-| 25,7–30,6 | Mauricio limpia el arenero de su gato; zoom al arenero: millones de puntitos verdes; luego un gato callejero en un jardín | Al arenero en "millions" |
-| 30,6–34,6 | La lluvia arrastra los puntitos por una calle, un río y el mar; una nutria marina flota con un erizo en el pecho y los puntitos la rodean | A la nutria en "otters" |
-| 34,6–37,9 | Una bolsa de arena para gatos con un sello de advertencia que cae encima | En "law" |
-| 37,9–41,9 | "1/3" grande; filas de siluetas humanas, una de cada tres brilla verde; la última es Mauricio | Al número en "one in three"; a Mauricio en "Maybe you" |
-| 41,9–46,5 | Rayos X de una cabeza humana: puntitos verdes quietos; un signo de interrogación | En "still" |
-| 46,5–49,8 | Mauricio pregunta mirando a cámara; vuelta al fotograma 0 (bucle) | — |
+| 3,1–7,6 | Rayos X: algo verde brilla dentro del cerebro de la rata; en "yours", el mismo brillo verde en la silueta de una cabeza humana | Al brillo en "steering"; a la cabeza en "yours" |
+| 7,6–11,6 | El parásito de cerca: una media luna verde que se mueve entre neuronas; detrás, la silueta del gato | Al parásito en "parasite" |
+| 11,6–15,0 | Dentro del intestino del gato: los parásitos se juntan y salen huevos | En "mate" |
+| 15,0–20,2 | Rayos X: la zona del miedo de la rata se apaga (rojo → gris); la rata huele orina de gato y se acerca contenta | En "switches off" y en "drawn" |
+| 20,2–22,9 | La rata se asusta con una sombra, un ruido o un búho, pero sigue tranquila hacia el gato | En "Just not cats" |
+| 22,9–25,4 | Sombra del gato que salta; corte a negro con un golpe | En "wins" |
+| 25,4–26,9 | El gato se lame satisfecho; brillo verde en su barriga | En "stop" |
+| 26,9–31,8 | Mauricio limpia el arenero de su gato; zoom al arenero: millones de puntitos verdes; luego un gato callejero en un jardín | Al arenero en "millions" |
+| 31,8–35,8 | La lluvia arrastra los puntitos por una calle, un río y el mar; una nutria marina flota con un erizo en el pecho y los puntitos la rodean | A la nutria en "otters" |
+| 35,8–39,1 | Una bolsa de arena para gatos con un sello de advertencia que cae encima | En "law" |
+| 39,1–42,8 | "1/3" grande; filas de siluetas humanas, una de cada tres brilla verde; la última es Mauricio | A la cabeza humana en "is it in you"; al número en "one in three" |
+| 42,8–47,4 | Rayos X de una cabeza humana: puntitos verdes quietos; un signo de interrogación | En "still" |
+| 47,4–50,8 | Mauricio pregunta mirando a cámara; vuelta al fotograma 0 (bucle) | — |
 
 Solo números en pantalla ("1/3"); nada de palabras dibujadas.
 
 ## Música y sonido (táctica 12)
 
-- **0–21,7 s:** música ligera y sigilosa, la rata que se acerca (por ejemplo *Sneaky Snitch*, de Kevin MacLeod, en incompetech.com).
-- **21,7 s ("The cat eats the rat"):** golpe grave (`sting`), corte de la música y entra un zumbido oscuro (`drone`) hasta el final.
-- **41 s ("Maybe you"):** latido (`heart`).
-- **Pendiente en el kit:** `tools/mix.py` mezcla una sola pista. Para cambiar de música en el segundo 21,7 hay que añadirle una segunda pista que entre en un segundo dado (`--music2 song.mp3 --music2-at 18.7`).
+- **0–22,9 s:** música ligera y sigilosa, la rata que se acerca (por ejemplo *Sneaky Snitch*, de Kevin MacLeod, en incompetech.com).
+- **22,9 s ("The cat eats the rat"):** golpe grave (`sting`), corte de la música y entra un zumbido oscuro (`drone`) hasta el final.
+- **39,1 s ("So, is it in you?"):** latido (`heart`).
+- **Pendiente en el kit:** `tools/mix.py` mezcla una sola pista. Para cambiar de música en el segundo 22,9 hay que añadirle una segunda pista que entre en un segundo dado (`--music2 song.mp3 --music2-at 22.9`).
 
 ## Título y miniatura (ideas, se deciden después del video)
 
@@ -85,6 +87,7 @@ Solo números en pantalla ("1/3"); nada de palabras dibujadas.
 
 - **"Something in its brain is steering it" y "it switches off the rat's fear of cat smell. Some rats are even drawn to it":** Berdoy, Webster y Macdonald, "Fatal attraction in rats infected with *Toxoplasma gondii*" (*Proceedings of the Royal Society B*, 2000). Las ratas sanas evitan el olor de gato; las infectadas dejan de evitarlo y algunas hasta se acercan. El cambio es muy específico: siguen teniendo miedo de los espacios abiertos. En 2011 se vio que el olor de gato activa en ellas zonas del cerebro relacionadas con la atracción sexual.
 - **"And it still fears everything else. Just not cats":** el cambio es muy específico. Las ratas infectadas siguen teniendo miedo de los espacios abiertos, y las revisiones dicen que no cambian el olfato, el aprendizaje, el miedo condicionado, el rango social ni el éxito al aparearse. "Everything else" simplifica eso.
+- **"And it might be in yours too":** es una posibilidad real para cualquier espectador: se estima que al menos un tercio de la humanidad lo tiene, y en las personas también forma quistes en el cerebro y los músculos. "Might" es exacto, no un matiz de más.
 - **"Something hiding in its brain":** el parásito forma quistes en el cerebro de los roedores; los estudios citan el de 2000 como prueba de que entra en el cerebro.
 - **"California even passed a law to put warnings on cat litter":** es la ley AB 2485 (ver abajo). Es exacto: la ley obliga a poner un aviso.
 - **"On purpose" y "it only wants one thing":** es una dramatización. Que el parásito "manipule" a la rata para llegar al gato es la hipótesis más aceptada, no un hecho demostrado. Los experimentos usaron olor (orina) de gato en corrales, no gatos vivos.
