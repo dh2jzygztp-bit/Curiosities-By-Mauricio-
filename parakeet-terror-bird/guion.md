@@ -105,3 +105,12 @@ cd Mauricio-New-Plantels && node tools/build.js ../parakeet-terror-bird/video.js
 ```
 
 - **Pendiente de medir:** la duración (67 s, más de los 56 s pedidos) puede bajar la retención. Si la curva cae antes de la parte real, la próxima vez recortar un problema o pedir a Liam un ritmo más rápido.
+
+## Versión 2D (v2, 19 dic)
+
+El usuario vio la v1 en 3D y dijo que "se ve horrible", que "no se entendía nada" y que "los otros animales no se entienden"; lo que sí le gustó fue el estilo del video del dientes de sable. La v2 rehace todas las tomas en 2D con la misma voz, el mismo texto y los mismos tiempos.
+
+- **Dibujos:** `Mauricio-New-Plantels/terror2d-art.js`. El ave se dibuja de perfil con medidas que pasan del periquito (P0) al ave del terror (P1); cada medida depende de un arreglo (tamaño, alas, patas, cabeza, cráneo, patada) y cada parte cambia de color en su apodo. También tiene el caballo (Hippidion), el roedor, la mano, la roca, la silueta de persona y la pampa con los Andes.
+- **Escenas:** `Mauricio-New-Plantels/terror2d-scenes.js` (`t2Open` … `t2End`), con la misma línea de tiempo de la transformación que la v1. El dientes de sable es `SMILOART.felid`.
+- **Gancho:** solo el periquito cayendo del cielo entre nubes (cámara cerca, el periquito nítido), aterriza a los 0,95 s y en "terror bird" el ave del terror ya formada cae a su lado y lo mira. `hook.js`: luz 123, contraste 51, movimiento 34.
+- **`gen.js --v2`** escribe `video_v2.js` con los mismos subtítulos y sonidos (sin la toma `tbTurn`, que ahora está dentro de `t2Open`).

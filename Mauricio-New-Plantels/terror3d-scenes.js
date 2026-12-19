@@ -439,4 +439,5 @@ S.tbEnd = (c, t) => { const t0 = A('andso'), tot = A('total'), tH = tot - .8;
 };
 S.tbThumb = (c, t) => hero(c, 0, 1.2);
 window.TBS = {stateAt, hero};
+window.TB3UI = {iconPlane, iconLion, iconGlass, iconBox, americas, rex, diver, pow, pbar, cracks, dust, bang, iconHand};
 })();

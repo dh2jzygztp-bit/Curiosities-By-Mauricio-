@@ -3,7 +3,8 @@
 // The scenes are in Mauricio-New-Plantels/terror3d-scenes.js (models: terror3d-art.js); they read the word times from window.TBT.
 // The script, facts and sources: guion.md.
 const fs = require('fs'), path = require('path');
-const wfile = process.argv[2] || path.join(__dirname, 'words.json'), outfile = process.argv[3] || path.join(__dirname, 'video.js');
+const V2 = process.argv.includes('--v2'), argv = process.argv.filter(x => x !== '--v2');   // --v2: the 2D version (terror2d-scenes.js), written to video_v2.js
+const wfile = argv[2] || path.join(__dirname, 'words.json'), outfile = argv[3] || path.join(__dirname, V2 ? 'video_v2.js' : 'video.js');
 const words = JSON.parse(fs.readFileSync(wfile, 'utf8'));
 const norm = w => w.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9']/g, '');
 
@@ -33,7 +34,8 @@ const TOTAL = +(a.bird9_e + 1.0).toFixed(2);
 const shots = [['tbOpen', 0], ['tbTurn', a.turn], ['tbP1', a.p1], ['tbGrow', a.so1], ['tbGrowL', a.lab1], ['tbFly', a.but1], ['tbPlane', a.its0],
   ['tbLegs', a.so2], ['tbStilts', a.lab2], ['tbSeeds', a.but2], ['tbLion', a.its3], ['tbHead', a.so3], ['tbHook', a.lab3], ['tbSixty', a.you4],
   ['tbCrack', a.but3], ['tbGlass', a.its5], ['tbSkull', a.so4], ['tbHatchet', a.lab4], ['tbFight', a.but4], ['tbBox', a.its6],
-  ['tbKick', a.so5], ['tbBreaker', a.lab5], ['tbReal', a.what], ['tbBack', a.now], ['tbEnd', a.andso]];
+  ['tbKick', a.so5], ['tbBreaker', a.lab5], ['tbReal', a.what], ['tbBack', a.now], ['tbEnd', a.andso]]
+  .filter(([n]) => !(V2 && n === 'tbTurn')).map(([n, t]) => [V2 ? n.replace(/^tb/, 't2') : n, t]);
 
 // ---------------------------------------------------------------- captions: 2–4 words, problem words in red, each nickname big after "This is its"
 const ORANGE = '#FF9A2E';
