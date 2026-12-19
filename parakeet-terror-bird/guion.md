@@ -17,7 +17,7 @@ Es el formato de `FORMATO_CAPAOCULTA.md` (secciones 7 y 8), con lo aprendido en 
 
 ## Guion para ElevenLabs (voz Liam)
 
-`narration.txt`: 244 palabras, unos 68–72 s después de editar. Es más largo que el pez dorado (61 s) porque tiene 5 problemas.
+`narration.txt`: 210 palabras, unos 55–58 s después de editar. El usuario pidió (19 dic) que fuera más rápido y durara menos. Se quitaron palabras y comas, que en ElevenLabs hacen pausas, y se dejaron los cinco problemas, las pausas antes de cada apodo y el 60 %.
 
 | # | Problema (subtítulo rojo) | "It's like…" | El cambio (la parte en naranja) | Número | Apodo |
 |---|---|---|---|---|---|
