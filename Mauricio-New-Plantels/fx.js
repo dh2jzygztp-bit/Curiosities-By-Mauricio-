@@ -291,7 +291,14 @@ function tokenize(str){ return str.split(/\s+/).filter(Boolean).map(w => { const
 function buildCaptions(list){
   // list: [[start, end, "text"], ...] → chunks with per-word times
   const out = [];
-  for (const [s, e, line] of list){
+  for (const item of list){
+    // {w:[[start, end, 'word'], ...], big:true, color}: one chunk with exact word times (from words.json); big = a nickname shown whole, large
+    if (!Array.isArray(item)){
+      const words = item.w.map(([s, e, d]) => ({...tokenize(d)[0], s, e}));
+      if (words.length) out.push({words, s:words[0].s, e:words[words.length - 1].e, big:!!item.big, color:item.color});
+      continue;
+    }
+    const [s, e, line] = item;
     const toks = tokenize(line); const tot = toks.reduce((a, b) => a + b.wl + 2, 0); let acc = s;
     toks.forEach(k => { k.s = acc; acc += (e - s)*(k.wl + 2)/tot; k.e = acc; });
     let cur = []; const flush = () => { if (cur.length){ out.push({words:cur, s:cur[0].s, e:cur[cur.length - 1].e}); cur = []; } };
@@ -304,6 +311,12 @@ function buildCaptions(list){
 function drawCaptions(c, t, chunks, o = {}){
   const ch = chunks.find(k => t >= k.s - .02 && t < k.vis); if (!ch) return;
   const size = o.size || 76, y0 = o.y || 1230, maxW = o.maxW || 900;
+  if (ch.big){ // a nickname ("ITS HELMET"): the whole chunk at once, large, with an overshoot pop and a little tilt
+    const k = pop(t, ch.s - .03, .22), word = ch.words.map(w => w.d).join(' ').toUpperCase(), sz = fitSize(c, word, o.bigSize || size*1.7, W - 190, FONT, 900);
+    c.save(); c.font = `900 ${sz}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineJoin = 'round';
+    c.translate(W/2, o.bigY || y0 + sz*.15); c.rotate(-.035*(1 - k) - .012); c.scale(lerp(.35, 1, k), lerp(.35, 1, k));
+    c.lineWidth = sz*.2; c.strokeStyle = '#000'; c.strokeText(word, 0, 0); c.fillStyle = ch.color || o.bigColor || '#FFFFFF'; c.fillText(word, 0, 0); c.restore(); return;
+  }
   if (o.one){ // one word at a time, centred, soft shadow (documentary style); hot words use o.hot
     const ws = ch.words; let cur = null; for (let i = 0; i < ws.length; i++) if (t >= ws[i].s - .03) cur = ws[i];
     if (!cur) return; const k = pop(t, cur.s - .03, .12), word = cur.d.toUpperCase(), sz = size*(o.oneScale || 1);
@@ -332,7 +345,29 @@ function drawCaptions(c, t, chunks, o = {}){
   c.restore();
 }
 
-window.FX = {W, H, TAU, OL, FONT, FONT_T, clamp, lerp, prog, ease, easeOut, easeIn, easeBack, elastic, pop, rng, kick, shakeXY, beatAt,
+// VHS rewind over whatever is already drawn (the frame-0 device of the "what if your X" format: the video opens on its last shot
+// and rewinds to the start). k: 0..1 strength. Tears the frame into sliding bands, adds tracking lines, a light wash and a ◄◄ sign.
+function vhsRewind(c, t, k = 1, o = {}){
+  if (k <= 0) return;
+  const cv = c.canvas, sx = cv.width/W, sy = cv.height/H, r = rng(Math.floor(t*30) + 7);
+  c.save(); c.setTransform(sx, 0, 0, sy, 0, 0);
+  for (let i = 0; i < 9; i++){ // sliding bands (copies of the canvas onto itself)
+    const y = r()*H, h = 30 + r()*150, dx = (r() - .5)*90*k;
+    c.drawImage(cv, 0, y*sy, cv.width, h*sy, dx, y, W, h);
+  }
+  c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 5; i++){ const y = (r()*H + t*2600) % H; c.fillStyle = `rgba(255,255,255,${(.08 + r()*.16)*k})`; c.fillRect(0, y, W, 3 + r()*9); }
+  c.globalCompositeOperation = 'source-over';
+  c.fillStyle = `rgba(255,255,255,${.1*k})`; c.fillRect(0, 0, W, H);
+  for (let y = 0; y < H; y += 6){ c.fillStyle = `rgba(0,0,0,${.07*k})`; c.fillRect(0, y, W, 2); }
+  // the ◄◄ sign, top left, under the captions
+  const x0 = o.x ?? 70, y0 = o.y ?? 430, sz = o.size ?? 46;
+  c.globalAlpha = Math.min(1, k*1.4); c.fillStyle = o.color || '#C6FF3A'; c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = 5; c.lineJoin = 'round';
+  for (let j = 0; j < 2; j++){ const x = x0 + j*sz*.85; c.beginPath(); c.moveTo(x + sz, y0 - sz*.55); c.lineTo(x, y0); c.lineTo(x + sz, y0 + sz*.55); c.closePath(); c.stroke(); c.fill(); }
+  c.restore();
+}
+
+window.FX = {W, H, TAU, OL, FONT, FONT_T, vhsRewind, clamp, lerp, prog, ease, easeOut, easeIn, easeBack, elastic, pop, rng, kick, shakeXY, beatAt,
   rr, glow, text, fitSize, BG, bg, IMG, speedLines, burst, menacing, stamp, banner, bigWord, card, arrow, sparkles, vignette, halftoneFrame, grain, icon,
   buildCaptions, drawCaptions};
 })();

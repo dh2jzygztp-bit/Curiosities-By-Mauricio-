@@ -62,6 +62,27 @@ Si Liam pronuncia mal "Dunkleosteus" (se dice *dunk-ul-OSS-tee-us*), escríbelo 
   - Sin casillas numeradas.
 - **Sonido:** `drop` en el fotograma 0, música desde el principio y un cambio de música en "What if I told you this was real?" (táctica 12).
 
+## Escenas y sonido (hecho en la v1, 19 dic)
+
+- **Voz:** la de Liam que mandó el usuario, con las pausas recortadas, 0,15 s de silencio después de "goldfish" para el chapuzón y un 3 % más rápida: 59,9 s. Los tiempos de cada palabra están en `words.json`.
+- **Escenas:** 15 escenas en `Mauricio-New-Plantels/dunk-art.js` (`sOpen` … `sRecap`), más `sLoop` y `sThumb`. En `video.js` se reparten en 30 planos. Un solo mar devónico y **un solo pez** (`fish`) que se transforma de verdad: en cada problema cambia una parte del mismo dibujo (largo, placas del casco, boca, cuchillas), siempre grande y en el centro.
+- **Fotograma 0:** el último plano (el Dunkleosteus con la boca abierta y el tiburón asustado que se va) con el rebobinado VHS (`FX.vhsRewind`). A los 0,5 s el pez dorado cae al agua y el golpe del `drop` suena en el chapuzón (0,95 s). Prueba del gancho: luz 137, contraste 52, movimiento 66 (el gato: 175 / 59 / 28).
+- **El fantasma verde** aparece en "turn into" (~2,8 s) detrás del pez y no sale de la pantalla hasta que el pez lo llena.
+- **Comparaciones en círculo:** flotador de piscina, caballero con armadura que corre, lata y labios. Rayos X de la boca: sin dientes, con los de la garganta marcados.
+- **Números en pantalla:** 10 CM, 2 M, ×40, 4 M, 5 CM, 1/50 S, 1965, 22.
+- **Subtítulos:** 2–4 palabras arriba, con las palabras del problema en rojo. Los apodos (ITS GROWTH SPURT, ITS HELMET, ITS VACUUM, ITS SCISSORS) salen grandes en amarillo, y "Dunkleosteus" en verde las dos veces.
+- **Parte real:** fósil en la roca, la obra de la I-71 en Cleveland con excavadora, apisonadora y el chico de 22 años que corre con los huesos.
+- **Final:** el tiburón del principio muerde el casco, rebota y huye. Los cuatro arreglos brillan uno tras otro, el pez vuelve a ser dorado un instante y se transforma de golpe. El último fotograma es el plano del fotograma 0 (bucle).
+- **Sin Mauricio:** a propósito. El formato de `FORMATO_CAPAOCULTA.md` es un solo mundo con un solo personaje, y la regla 2 (`ESTADO.md`) dice que Mauricio no sale antes del segundo 10.
+- **Música:** *Volatile Reaction* (Kevin MacLeod, CC BY 4.0) durante los cuatro problemas, hasta 43,6 s. *Heroic Age* (Kevin MacLeod, CC BY 4.0) entra en "What if I told you this was real?" (43,75 s). Las pistas recortadas están en `music_a.mp3` y `music_b.mp3`; el crédito va en `upload.md`.
+- **Nivel de la música:** *Volatile Reaction* sube unos 5 dB desde el segundo 28, así que `music_a.mp3` está igualada (el volumen baja poco a poco ahí). Con 0,34 y 0,36 la música queda unos 12–15 dB por debajo de la voz, como en el gato.
+
+Render:
+
+```bash
+cd Mauricio-New-Plantels && node tools/build.js ../goldfish-dunkleosteus/video.js --music ../goldfish-dunkleosteus/music_a.mp3 --music-vol 0.34 --music-end 43.6 --music2 ../goldfish-dunkleosteus/music_b.mp3 --music2-at 43.75 --music2-vol 0.36
+```
+
 ## Datos verificados y matices
 
 - **Es un "¿y si…?".** El pez dorado no desciende del Dunkleosteus ni es pariente cercano. El Dunkleosteus era un placodermo, un grupo de peces acorazados que se extinguió hace unos 359 millones de años. Va en la descripción.
@@ -89,7 +110,12 @@ Si Liam pronuncia mal "Dunkleosteus" (se dice *dunk-ul-OSS-tee-us*), escríbelo 
   - La historia de 1867: Jay Terrell, dueño de un hotel, encontró los primeros fósiles en los acantilados del lago Erie, y casi todos se quemaron en un incendio en 1873. Es buena, pero no cabe en 60 s; puede ir en la descripción.
   - El nombre: viene de David Dunkle, conservador del museo de Cleveland (1956), y "terrelli", de Jay Terrell.
 
-## Título y miniatura (ideas, se deciden después del video)
+## Título y miniatura
+
+- **Elegidos para la v1:** el título "What if your goldfish had to survive in a prehistoric sea?" y el borrador `thumbnail_v1.png` (ver `upload.md`).
+
+Ideas de antes del video:
+
 
 - **Título:** "What if your goldfish lived 360 million years ago?" o "Your goldfish, if it had to survive a prehistoric sea".
 - **Miniatura:** el pez dorado delante del fantasma verde del Dunkleosteus con la boca abierta, y "NO TEETH" o "×40".

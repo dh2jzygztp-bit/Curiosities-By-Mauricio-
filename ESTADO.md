@@ -1,4 +1,4 @@
-# Estado del canal y próximos pasos (actualizado 18 dic 2026)
+# Estado del canal y próximos pasos (actualizado 19 dic 2026)
 
 Nota para retomar en una sesión nueva: qué se hizo, dónde está, qué se aprendió y qué falta.
 Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8wkqp`), que se puso al día con `claude/charming-ptolemy-lnpxa0` el 17 dic 2026.
@@ -20,7 +20,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | `octopus-mother/` | v3 publicado ("Why this octopus eats her own arms", miniatura del usuario "HER BRAIN KILLS HER"). Métricas de las primeras 3 h anotadas | `guion.md`, sección "Resultados"; `upload.md` |
 | `jewel-wasp/` | Publicado con el título "She Walks A Roach Like A Dog Before Burying It Alive" (no el de `upload.md`). 721 vistas el 18 dic. Video de terror, sin música, solo efectos; miniatura del usuario "ZOMBIE ROACH" | `out/jewel-wasp.mp4`, `thumbnail.jpg`, `upload.md`, `guion.md` |
 | `toxoplasma-rat/` | v1 publicado el 18 dic ("Why this rat walks straight up to a cat", miniatura del usuario "ZOMBIE RAT"), el primero con las reglas de `RETENCION.md`. A las ~5 h: 537 vistas interesadas, 0:34 de 0:50 (~69 % visto), ~50 % se quedaron para mirar (leído de la barra) | `guion.md`, sección "Resultados"; `upload.md` |
-| `goldfish-dunkleosteus/` | Guion listo (18 dic), falta la voz. "If your goldfish had to survive in a prehistoric sea, it would turn into Dunkleosteus": el primero con el formato de `FORMATO_CAPAOCULTA.md`, en ~60 s con 4 problemas encadenados | `guion.md`, `narration.txt` |
+| `goldfish-dunkleosteus/` | v1 terminado el 19 dic, listo para subir. "What if your goldfish had to survive in a prehistoric sea?": el primero con el formato de `FORMATO_CAPAOCULTA.md`, en 59,9 s con 4 problemas encadenados y sus apodos. Un solo mar y un solo pez que se transforma, grande y en el centro. Fotograma 0: el plano final rebobinado (VHS) y el `drop` en el chapuzón. Gancho: luz 137, contraste 52, movimiento 66. Sin Mauricio, a propósito | `upload.md`, `guion.md` (sección "Escenas y sonido"), `out/goldfish-dunkleosteus_with_music.mp4` |
 | `sabertooth-cat/` | v1 publicado el 18 dic hacia las 18:30 (miniatura del usuario "60x BIGGER CAT"). A las ~3,7 h: 629 vistas interesadas, **70,2 % se quedaron para mirar** (el mejor desde el goldfish), 0:35 de 0:50 (~70 % visto). "What if your cat had to hunt bison?": formato de los ejemplos de @CapaOcultaYT (tu animal → en qué se convertiría, problema por problema) para arreglar los segundos 4–9. Empieza con el sonido nuevo `drop` (un bisonte cae en el salón; v2 aprobada por el usuario). Gancho: luz 175, contraste 59, movimiento 28 | `guion.md`, sección "Resultados"; `upload.md` |
 
 ## Reglas aprendidas (las que más pesan)
@@ -42,7 +42,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 
 ## Pendiente
 
-- `goldfish-dunkleosteus/`: esperar la voz del usuario (`narration.txt`, voz de Liam) y hacer la animación con el formato de `FORMATO_CAPAOCULTA.md`. Antes, añadir al kit el estilo grande para los apodos y el efecto de rebobinado del fotograma 0.
+- `goldfish-dunkleosteus/`: cuando el usuario lo suba, anotar las métricas (vistas, duración promedio, % que se quedaron) en `guion.md` y compararlas con el gato. Metas: 0:45 de duración promedio y 80 % que se quedan. Cuando Studio tenga la curva, mirar si la gente aguanta hasta la parte real (43,75 s) y si se va en la excavación.
 - Cuando el usuario mande la curva de retención del pulpo: analizarla igual que la de la pitón y anotarla en `octopus-mother/guion.md`.
 - Avispa, pulpo y pitón: métricas finales y curvas anotadas el 18 dic en `RETENCION.md` (sección "Dónde se va la gente"). Los tres pierden ~30 puntos entre los segundos 4 y 9. El estilo oscuro de terror (avispa) no retuvo mejor: 55,3 % se quedaron, 56,8 % visto.
 - `sabertooth-cat/`: cuando Studio la tenga (hasta 2 días), pedir la curva de retención y mirar el tramo de 4 a 9 s, que es lo que este video intenta arreglar. La parte vista (~70 %) no mejoró respecto a la rata: buscar dónde está ahora la caída más grande. Hipótesis: la historia acaba en el segundo 32 (las 4 casillas en ✓) y el video sigue 18 s más; si la curva cae justo ahí, se confirma. Metas del usuario (18 dic): 0:45 de duración promedio y 80 % que se quedan para mirar (ver `RETENCION.md`, sección 7). El sonido de arranque `drop` v2 está aprobado por el usuario y se usa para empezar los videos. Con este arranque, 70,2 % se quedaron.
