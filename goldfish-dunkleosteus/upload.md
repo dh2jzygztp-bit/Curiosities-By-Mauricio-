@@ -1,6 +1,8 @@
-# Pez dorado → Dunkleosteus (v1): datos para subir
+# Pez dorado → Dunkleosteus (v2): datos para subir
 
-Video para subir: `out/goldfish-dunkleosteus_with_music.mp4` (59,9 s). Lleva voz, efectos y dos canciones:
+Video para subir: `out/goldfish-dunkleosteus_with_music.mp4` (59,9 s), la **v2**: rehecha en 3D con el estilo de @CapaOcultaYT (modelos con sombreado de dibujo, cámaras de cine, Dunkleosteus oscuro y amenazante, subtítulos en minúsculas con letra redondeada). Qué cambió y por qué: `guion.md`, sección "v2".
+
+Lleva voz, efectos y dos canciones, ahora unos 6 dB por debajo de la voz (como en los Shorts de referencia), así que se oyen de verdad:
 
 - *Volatile Reaction* durante los cuatro problemas, hasta "Its scissors" (43,6 s).
 - *Heroic Age* desde "What if I told you this was real?" (43,75 s).
@@ -13,10 +15,10 @@ Empieza con el plano final rebobinado (◄◄ y rayas de VHS) y el sonido `drop`
 
 Barra de progreso naranja y amarilla abajo durante todo el video. Después de subirlo, mira en el móvil que la interfaz de YouTube no la tape.
 
-Miniatura: `thumbnail_v1.png` es un borrador con el arte del video: arriba el pez dorado, abajo el Dunkleosteus con la boca abierta, y "×40" encima. Se genera así:
+Miniatura: `thumbnail_v2.png` es un borrador con el arte 3D del video: el Dunkleosteus con la boca abierta, el pez dorado delante y "×40" encima (`thumbnail_v1.png` es la de la v1). Se genera así:
 
 ```bash
-cd Mauricio-New-Plantels && node tools/thumb.js ../goldfish-dunkleosteus/video.js ../goldfish-dunkleosteus/thumbnail_v1.png sThumb
+cd Mauricio-New-Plantels && node tools/thumb.js ../goldfish-dunkleosteus/video.js ../goldfish-dunkleosteus/thumbnail_v2.png d3Thumb
 ```
 
 ## Título (58 caracteres)

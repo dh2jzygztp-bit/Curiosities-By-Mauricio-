@@ -312,10 +312,11 @@ function drawCaptions(c, t, chunks, o = {}){
   const ch = chunks.find(k => t >= k.s - .02 && t < k.vis); if (!ch) return;
   const size = o.size || 76, y0 = o.y || 1230, maxW = o.maxW || 900;
   if (ch.big){ // a nickname ("ITS HELMET"): the whole chunk at once, large, with an overshoot pop and a little tilt
-    const k = pop(t, ch.s - .03, .22), word = ch.words.map(w => w.d).join(' ').toUpperCase(), sz = fitSize(c, word, o.bigSize || size*1.7, W - 190, FONT, 900);
-    c.save(); c.font = `900 ${sz}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineJoin = 'round';
+    const BF = o.capa && o.font ? o.font : FONT, bw = o.capa ? (o.weight || 800) : 900;
+    const k = pop(t, ch.s - .03, .22), word = ch.words.map(w => w.d).join(' ').toUpperCase(), sz = fitSize(c, word, o.bigSize || size*1.7, W - 190, BF, bw);
+    c.save(); c.font = `${bw} ${sz}px ${BF}`; if (o.capa){ c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = sz*.12; c.shadowOffsetY = sz*.06; } c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineJoin = 'round';
     c.translate(W/2, o.bigY || y0 + sz*.15); c.rotate(-.035*(1 - k) - .012); c.scale(lerp(.35, 1, k), lerp(.35, 1, k));
-    c.lineWidth = sz*.2; c.strokeStyle = '#000'; c.strokeText(word, 0, 0); c.fillStyle = ch.color || o.bigColor || '#FFFFFF'; c.fillText(word, 0, 0); c.restore(); return;
+    c.lineWidth = sz*.2; c.strokeStyle = o.capa ? (o.ink || '#14202B') : '#000'; c.strokeText(word, 0, 0); c.shadowColor = 'rgba(0,0,0,0)'; c.fillStyle = ch.color || o.bigColor || '#FFFFFF'; c.fillText(word, 0, 0); c.restore(); return;
   }
   if (o.one){ // one word at a time, centred, soft shadow (documentary style); hot words use o.hot
     const ws = ch.words; let cur = null; for (let i = 0; i < ws.length; i++) if (t >= ws[i].s - .03) cur = ws[i];
@@ -323,6 +324,27 @@ function drawCaptions(c, t, chunks, o = {}){
     c.save(); c.font = `900 ${sz}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineJoin = 'round'; c.translate(W/2, y0); c.scale(lerp(.85, 1, k), lerp(.85, 1, k));
     c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 18; c.shadowOffsetY = 4; c.lineWidth = sz*.1; c.strokeStyle = 'rgba(0,0,0,.55)'; c.strokeText(word, 0, 0);
     c.fillStyle = cur.hot ? (o.hot || '#F5C542') : '#FFFFFF'; c.fillText(word, 0, 0); c.restore(); return;
+  }
+  if (o.capa){ // the @CapaOcultaYT look: words as said (lower case with o.lower), a round heavy font, white with a dark outline and a soft
+    // shadow; each word pops up as it is said, and at the end of the chunk the words fade out one by one
+    const F = o.font || FONT, wt = o.weight || 800, sz = size, lab = w => o.lower ? w.d.toLowerCase() : w.d;
+    c.save(); c.font = `${wt} ${sz}px ${F}`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
+    const sp = c.measureText(' ').width*1.1, lines = [[]]; let lw = 0;
+    for (const w of ch.words){ const ww = c.measureText(lab(w)).width; if (lines[lines.length - 1].length && lw + sp + ww > maxW){ lines.push([]); lw = 0; } const L = lines[lines.length - 1]; L.push({w, ww}); lw += (L.length > 1 ? sp : 0) + ww; }
+    let idx = 0; const n = ch.words.length;
+    lines.forEach((L, li) => {
+      const total = L.reduce((a, b) => a + b.ww, 0) + sp*(L.length - 1); let x = W/2 - total/2; const y = y0 + (li - (lines.length - 1)/2)*sz*1.06;
+      for (const {w, ww} of L){ const i = idx++;
+        if (t >= w.s - .03){
+          const k = pop(t, w.s - .03, .14), f0 = ch.vis - .17 + .08*i/Math.max(1, n), out = clamp((t - f0)/.09), a = 1 - out;
+          if (a > 0){ c.save(); c.globalAlpha *= a; c.translate(x + ww/2, y + (1 - clamp(k))*16 - out*12); c.scale(lerp(.7, 1, k), lerp(.7, 1, k)); c.translate(-ww/2, 0);
+            c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = sz*.14; c.shadowOffsetY = sz*.07; c.lineWidth = sz*.2; c.strokeStyle = o.ink || '#14202B'; c.strokeText(lab(w), 0, 0);
+            c.shadowColor = 'rgba(0,0,0,0)'; c.fillStyle = w.hot ? (o.hot || '#FF4A3D') : '#FFFFFF'; c.fillText(lab(w), 0, 0); c.restore(); }
+        }
+        x += ww + sp;
+      }
+    });
+    c.restore(); return;
   }
   c.save(); c.font = `900 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
   const sp = c.measureText(' ').width*1.05;

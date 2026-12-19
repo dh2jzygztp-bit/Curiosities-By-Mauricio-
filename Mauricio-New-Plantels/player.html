@@ -7,6 +7,7 @@
 @font-face{font-family:'Inter Display';src:url(fonts/InterDisplay-Black.otf);font-weight:900}
 @font-face{font-family:'Inter Display';src:url(fonts/InterDisplay-ExtraBold.otf);font-weight:800}
 @font-face{font-family:'Anton';src:url(fonts/Anton.ttf)}
+@font-face{font-family:'Baloo 2';src:url(fonts/Baloo2-ExtraBold.ttf);font-weight:800}
 html,body{margin:0;padding:0;background:#111;overflow:hidden;font-family:system-ui,sans-serif}
 canvas{display:block;width:1080px;height:1920px}
 body.preview canvas{width:auto;height:100vh;margin:0 auto}
@@ -32,6 +33,9 @@ body.preview #hud{display:block}
 <script src="toxo-art.js"></script>
 <script src="smilo-art.js"></script>
 <script src="dunk-art.js"></script>
+<script src="low3d.js"></script>
+<script src="dunk3d-art.js"></script>
+<script src="dunk3d-scenes.js"></script>
 <script src="templates.js"></script>
 <script>
 'use strict';
@@ -182,7 +186,7 @@ sc.onload = () => {
   CFG.shots.forEach(s => { s.tpl_name = s.tpl; });
   const imgs = []; CFG.shots.forEach(s => { for (const k of ['img']) if (s[k]) imgs.push(s[k]); if (s.a?.img) imgs.push(s.a.img); if (s.b?.img) imgs.push(s.b.img); if (s.bg?.src) imgs.push(s.bg.src); });
   const imgP = imgs.map(src => new Promise(r => { const im = FX.IMG(src); if (im.complete) r(); else { im.addEventListener('load', r); im.addEventListener('error', r); } }));
-  Promise.all([loadEnv, ...imgP, document.fonts.load('900 40px "Inter Display"'), document.fonts.load('40px Anton')]).then(() => {
+  Promise.all([loadEnv, ...imgP, document.fonts.load('900 40px "Inter Display"'), document.fonts.load('40px Anton'), document.fonts.load('800 40px "Baloo 2"')]).then(() => {
     layout();
     window.renderAt = renderAt; window.TOTAL = TOTAL; window.FPS = FPS; window.SFX_EVENTS = sfxEvents(); window.CFG = CFG;
     window.ready = true;

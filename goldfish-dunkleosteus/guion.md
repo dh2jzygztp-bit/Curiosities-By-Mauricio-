@@ -83,6 +83,27 @@ Render:
 cd Mauricio-New-Plantels && node tools/build.js ../goldfish-dunkleosteus/video.js --music ../goldfish-dunkleosteus/music_a.mp3 --music-vol 0.34 --music-end 43.6 --music2 ../goldfish-dunkleosteus/music_b.mp3 --music2-at 43.75 --music2-vol 0.36
 ```
 
+## v2 (19 dic): rehecho en 3D con el estilo de CapaOculta
+
+El usuario vio la v1 y pidió: el Dunkleosteus no da miedo ni intriga, el medio (25–49 s) se siente lento y vacío, el estilo no se parece al de @CapaOcultaYT y falta música que se oiga. Se mantiene la misma voz (`voice.mp3`), los mismos tiempos de palabra y la misma estructura.
+
+- **Estilo:** sus Shorts no son dibujos planos, son modelos 3D con sombreado de dibujo: dos tonos planos, contorno oscuro fino, puntos de trama en las sombras, niebla azul con la distancia, rocas y esponjas de colores pastel y líneas de luz en el fondo. Para eso se hizo `Mauricio-New-Plantels/low3d.js` (un motor 3D pequeño sobre el canvas) y los peces en 3D de `dunk3d-art.js`. Las escenas están en `dunk3d-scenes.js` (`d3Open` … `d3Loop`, `d3Thumb`).
+- **Cámaras de cine:** primeros planos de la mandíbula, ángulos bajos, acercamientos, la boca que viene hacia la cámara, cortes secos en los golpes de la voz, sacudidas y zooms de golpe en cada mordisco, placa o chasquido.
+- **Dunkleosteus amenazante:** casco casi negro con placas y juntas marcadas, ojo amarillo pequeño bajo una ceja ósea que baja hacia delante (cara de enfado), boca roja oscura que se abre de golpe y cuchillas de hueso. Siempre visto de tres cuartos o desde abajo, más grande que todo lo demás.
+- **El medio, con más acción:** se hunde y golpea el fondo con una nube de arena (24,5 s); un banco de peces pasa rápido delante (24,8 s); chasquido de la boca con destello y cronómetro "1/50 S"; vista lateral con las presas absorbidas y líneas de corriente; peces acorazados que brillan y un CLANK; primer plano de las cuchillas que brillan en verde, cuatro mordiscos con chispas y un pez acorazado cortado en dos (42,9 s); el Dunkleosteus sale de la oscuridad con "? ?" y se vuelve fósil en "real".
+- **Parte real en 3D:** 1965, la zanja en el suelo con las capas de roca, la excavadora amarilla, Cleveland al fondo, el fósil que asoma en la pared, el chico de 22 años que corre con una placa, y el asfalto con la apisonadora que tapa la zanja.
+- **Subtítulos como los suyos:** en minúsculas tal como se dicen, con la letra redondeada Baloo 2 (`fonts/Baloo2-ExtraBold.ttf`), blancos con borde oscuro y sombra, arriba; cada palabra salta cuando se dice y al final se van una a una. Palabras del problema en rojo; apodos grandes en mayúsculas blancas; "Dunkleosteus" en verde. Es `captionStyle:{capa:true, lower:true, …}` en el kit.
+- **Fotograma 0:** el plano final (Dunkleosteus de tres cuartos con la boca abierta y el tiburón que huye arriba) rebobinándose. Gancho: luz 125, contraste 51, movimiento 34.
+- **Música que se oye:** medido en sus tres Shorts, su música va unos 5–6 dB por debajo de la voz (la nuestra iba 10–15 dB por debajo). Ahora va unos 6 dB por debajo en todo el video. `music_a.mp3` es *Volatile Reaction* entera con el volumen igualado (+5 dB al principio, −3,5 dB al final, porque la canción crece); *Heroic Age* desde 43,75 s.
+
+Render:
+
+```bash
+cd Mauricio-New-Plantels && node tools/build.js ../goldfish-dunkleosteus/video.js --music ../goldfish-dunkleosteus/music_a.mp3 --music-vol 0.75 --music-end 43.6 --music2 ../goldfish-dunkleosteus/music_b.mp3 --music2-at 43.75 --music2-vol 0.9
+```
+
+La v1 (dibujos 2D de `dunk-art.js`) está en el historial de git (commit 295b91e).
+
 ## Datos verificados y matices
 
 - **Es un "¿y si…?".** El pez dorado no desciende del Dunkleosteus ni es pariente cercano. El Dunkleosteus era un placodermo, un grupo de peces acorazados que se extinguió hace unos 359 millones de años. Va en la descripción.

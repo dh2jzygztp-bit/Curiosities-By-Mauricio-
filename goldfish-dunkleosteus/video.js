@@ -1,16 +1,17 @@
-// Goldfish → Dunkleosteus short (voice: ElevenLabs Liam, pauses tightened, a 0.15 s gap after "goldfish" for the splash, sped up 3 %, 59.9 s).
-// The @CapaOcultaYT structure (FORMATO_CAPAOCULTA.md), about 60 s with 4 problems (the user's call): frame 0 is the last shot rewinding
-// (VHS), the goldfish falls into a Devonian sea (the 'drop' crash at 0.95 s), the green ghost of the final form on "Dunkleosteus" (3.8 s);
-// a chain of "But…" problems, each with an everyday comparison in a circle and a fix with a nickname (big caption); the real story in the
-// last quarter (Cleveland, 1965, the I-71 dig); the shark comes back and gives up; the last shot is frame 0 (loop).
-// One world, one fish that keeps changing (dunk-art.js). Captions 2–4 words at the top; problem words in red. Facts and sources: guion.md.
+// Goldfish → Dunkleosteus short, v2 (same voice as v1: ElevenLabs Liam, 59.9 s). Remade in the toon-3D look of @CapaOcultaYT:
+// 3D models with two flat tones, outlines, halftone shadows and blue depth fog (low3d.js), real cameras (close-ups, low angles,
+// push-ins, hard cuts on the beats), a menacing Dunkleosteus (dark helmet, small yellow eye under a bony brow, bone blades).
+// The structure is v1's (FORMATO_CAPAOCULTA.md): frame 0 is the last shot rewinding (VHS), the goldfish falls into a Devonian sea
+// (the 'drop' crash at 0.95 s), the green ghost of the final form on "Dunkleosteus" (3.8 s), four problems and their nicknames,
+// the real story (Cleveland, 1965), the shark gives up, the last shot is frame 0 (loop). Scenes: dunk3d-scenes.js. Captions: lower case
+// in Baloo 2 at the top, word by word, as in the references. Facts and sources: guion.md.
 VIDEO({
   voice:'voice.mp3', env:'voice_env.js',
   title: "What if your goldfish had to survive in a prehistoric sea?",
   total: 59.9, fadeIn: false, fadeOut: false,
   noCutSfx: true,
   progressBar: true,
-  captionStyle: {y:330, size:84, maxW:940, bigY:340, bigSize:132, bigColor:'#FFD23F'},
+  captionStyle: {capa:true, lower:true, font:'"Baloo 2"', weight:800, y:300, size:88, maxW:900, bigY:320, bigSize:150, bigColor:'#FFFFFF', hot:'#FF4A3D'},
   captions: [
     {w:[[0,0.146,"If"],[0.155,0.379,"your"],[0.388,0.913,"goldfish"]]},
     {w:[[1.068,1.214,"had"],[1.223,1.282,"to"],[1.291,1.748,"survive"]]},
@@ -89,62 +90,50 @@ VIDEO({
     [3.8, 'sting', 1], [3.81, 'boom', 0.7], [5.04, 'whoosh', 0.3, 0.3], [5.35, 'whoosh', 0.7, 0.6], [5.4, 'rumble', 0.4, 0.8], [5.9, 'pop', 0.3],
     [6.64, 'pop', 0.6], [6.65, 'stamp', 0.4], [6.97, 'tick', 0.3], [7.05, 'tick', 0.3], [7.13, 'tick', 0.3], [7.21, 'tick', 0.3],
     [7.29, 'tick', 0.3], [7.85, 'whoosh', 0.55, 0.4], [8, 'rumble', 0.5, 0.7], [8.48, 'scrape', 0.3, 0.4], [8.77, 'stamp', 0.65], [9.8, 'creep', 0.3, 0.5],
-    [9.97, 'pop', 0.6], [9.98, 'ding', 0.5], [10.95, 'squish', 0.4, 0.3], [11.25, 'pop', 0.7], [11.26, 'boom', 0.5], [11.68, 'pop', 0.7],
-    [11.69, 'boom', 0.6], [12.03, 'boom', 0.9], [12.04, 'whoosh', 0.5, 0.4], [12.48, 'scrape', 0.35, 0.4], [12.73, 'stamp', 0.6], [13.81, 'whoosh', 0.4, 0.3],
-    [13.98, 'ding', 0.6], [14.88, 'whoosh', 0.3, 0.3], [15.39, 'creep', 0.3, 0.6], [15.95, 'whoosh', 0.5, 0.3], [16.3, 'crunch', 0.8], [16.31, 'hit', 0.5],
-    [16.6, 'crunch', 1], [16.61, 'hit', 0.7], [17.16, 'pop', 0.6], [17.17, 'whoosh', 0.35, 0.3], [17.33, 'squish', 0.3, 0.3], [18.05, 'creep', 0.4, 0.6],
-    [18.98, 'whoosh', 0.4, 0.35], [19.51, 'stamp', 0.6], [19.52, 'hit', 0.35], [19.79, 'stamp', 0.6], [19.8, 'hit', 0.35], [20.18, 'stamp', 0.6],
-    [20.19, 'hit', 0.35], [20.27, 'stamp', 0.6], [20.28, 'hit', 0.35], [20.55, 'stamp', 0.6], [20.56, 'hit', 0.35], [20.82, 'pop', 0.6],
-    [21.01, 'stamp', 0.6], [21.02, 'tick', 0.4], [22.35, 'whoosh', 0.5, 0.3], [22.66, 'hit', 1], [22.67, 'ding', 0.55], [22.68, 'crunch', 0.25],
-    [23.27, 'whoosh', 0.3, 0.3], [23.75, 'ding', 0.4], [24.09, 'fall', 0.5, 0.45], [24.5, 'boom', 1], [24.51, 'kick', 0.7], [24.79, 'whoosh', 0.6, 0.3],
-    [25, 'whoosh', 0.4, 0.3], [25.45, 'creep', 0.25, 0.4], [26.01, 'pop', 0.6], [26.4, 'hit', 0.3], [26.85, 'hit', 0.3], [27.31, 'stamp', 0.5],
-    [27.32, 'hit', 0.3], [27.87, 'whoosh', 0.35, 0.3], [28.13, 'squish', 0.35, 0.3], [28.5, 'whoosh', 0.6, 0.2], [28.82, 'hit', 0.55], [28.83, 'crunch', 0.3],
-    [29.04, 'pop', 0.6], [29.1, 'tick', 0.28], [29.19, 'hit', 0.4], [29.22, 'tick', 0.28], [29.34, 'tick', 0.28], [29.46, 'tick', 0.28],
-    [29.58, 'tick', 0.28], [29.7, 'tick', 0.28], [29.82, 'tick', 0.28], [29.9, 'hit', 0.4], [29.94, 'tick', 0.28], [30.06, 'tick', 0.28],
+    [9.97, 'pop', 0.6], [9.98, 'ding', 0.5], [10.95, 'squish', 0.4, 0.3], [11.25, 'pop', 0.7], [11.26, 'boom', 0.5], [11.45, 'whoosh', 0.3, 0.25],
+    [11.68, 'pop', 0.7], [11.69, 'boom', 0.6], [11.88, 'whoosh', 0.35, 0.25], [12.03, 'boom', 0.9], [12.04, 'whoosh', 0.5, 0.4], [12.3, 'whoosh', 0.4, 0.25],
+    [12.48, 'scrape', 0.35, 0.4], [12.73, 'stamp', 0.6], [13.81, 'whoosh', 0.4, 0.3], [13.98, 'ding', 0.6], [14.88, 'whoosh', 0.3, 0.3], [15.39, 'creep', 0.3, 0.6],
+    [15.95, 'whoosh', 0.5, 0.3], [16, 'whoosh', 0.3, 0.25], [16.3, 'crunch', 0.8], [16.31, 'hit', 0.5], [16.6, 'crunch', 1], [16.61, 'hit', 0.7],
+    [17.16, 'pop', 0.6], [17.17, 'whoosh', 0.35, 0.3], [17.33, 'squish', 0.3, 0.3], [18.05, 'creep', 0.4, 0.6], [18.98, 'whoosh', 0.4, 0.35], [19.51, 'stamp', 0.6],
+    [19.52, 'hit', 0.35], [19.79, 'stamp', 0.6], [19.8, 'hit', 0.35], [20.18, 'stamp', 0.6], [20.19, 'hit', 0.35], [20.27, 'stamp', 0.6],
+    [20.28, 'hit', 0.35], [20.55, 'stamp', 0.6], [20.56, 'hit', 0.35], [20.82, 'pop', 0.6], [21.01, 'stamp', 0.6], [21.02, 'tick', 0.4],
+    [22.35, 'whoosh', 0.5, 0.3], [22.66, 'hit', 1], [22.67, 'ding', 0.55], [22.68, 'crunch', 0.25], [23.27, 'whoosh', 0.3, 0.3], [23.75, 'ding', 0.4],
+    [24.09, 'fall', 0.5, 0.45], [24.5, 'boom', 1], [24.51, 'kick', 0.7], [24.79, 'whoosh', 0.6, 0.3], [25, 'whoosh', 0.4, 0.3], [25.45, 'creep', 0.25, 0.4],
+    [25.46, 'whoosh', 0.3, 0.25], [26.01, 'pop', 0.6], [26.4, 'hit', 0.3], [26.85, 'hit', 0.3], [27.31, 'stamp', 0.5], [27.32, 'hit', 0.3],
+    [27.87, 'whoosh', 0.35, 0.3], [28.13, 'squish', 0.35, 0.3], [28.5, 'whoosh', 0.6, 0.2], [28.82, 'hit', 0.55], [28.83, 'crunch', 0.3], [29.04, 'pop', 0.6],
+    [29.1, 'tick', 0.28], [29.19, 'hit', 0.4], [29.22, 'tick', 0.28], [29.34, 'tick', 0.28], [29.46, 'tick', 0.28], [29.58, 'tick', 0.28],
+    [29.7, 'tick', 0.28], [29.75, 'whoosh', 0.3, 0.25], [29.82, 'tick', 0.28], [29.9, 'hit', 0.4], [29.94, 'tick', 0.28], [30.06, 'tick', 0.28],
     [30.18, 'tick', 0.28], [30.35, 'whoosh', 0.8, 0.9], [30.36, 'drone', 0.3, 1], [31.4, 'crunch', 0.7], [31.41, 'squish', 0.5, 0.3], [31.82, 'ding', 0.6],
     [32.05, 'pop', 0.4], [32.83, 'whoosh', 0.3, 0.3], [33.03, 'whoosh', 0.4, 0.4], [33.78, 'ding', 0.4], [33.86, 'ding', 0.4], [33.94, 'ding', 0.4],
     [34.79, 'whoosh', 0.5, 0.3], [35.38, 'hit', 1], [35.39, 'ding', 0.6], [35.56, 'pop', 0.6], [35.88, 'stamp', 0.8], [35.89, 'buzz', 0.4, 0.4],
     [36.95, 'pop', 0.6], [37.57, 'tick', 0.4], [38.21, 'squish', 0.45, 0.4], [38.87, 'whoosh', 0.35, 0.3], [39.15, 'ding', 0.4], [39.44, 'ding', 0.45],
-    [40.13, 'sting', 0.8], [40.14, 'scrape', 0.5, 0.5], [40.87, 'hit', 0.5], [40.88, 'scrape', 0.3, 0.2], [41.31, 'hit', 0.5], [41.32, 'scrape', 0.3, 0.2],
-    [41.98, 'hit', 0.5], [41.99, 'scrape', 0.3, 0.2], [42.26, 'hit', 0.5], [42.27, 'scrape', 0.3, 0.2], [42.55, 'whoosh', 0.4, 0.3], [42.89, 'crunch', 1],
-    [42.9, 'hit', 0.6], [43.75, 'whoosh', 0.6, 0.4], [43.76, 'boom', 0.5], [44.62, 'rumble', 0.6, 0.8], [44.63, 'stamp', 0.5], [45.22, 'whoosh', 0.4, 0.4],
-    [45.32, 'stamp', 0.7], [46.67, 'rumble', 0.45, 1], [47.44, 'pop', 0.6], [47.91, 'crunch', 0.9], [47.92, 'rumble', 0.6, 0.6], [48.6, 'crunch', 0.4],
-    [49.05, 'ding', 0.6], [49.67, 'pop', 0.6], [49.85, 'stamp', 0.6], [50.81, 'whoosh', 0.4, 0.3], [51.01, 'hit', 0.4], [51.99, 'rumble', 0.7, 1.2],
-    [52.6, 'stamp', 0.4], [53.27, 'whoosh', 0.4, 0.3], [53.55, 'creep', 0.3, 0.5], [53.93, 'whoosh', 0.5, 0.25], [54.22, 'hit', 1], [54.23, 'ding', 0.6],
-    [54.24, 'crunch', 0.3], [54.88, 'whoosh', 0.6, 0.5], [55.65, 'whoosh', 0.3, 0.3], [56.26, 'pop', 0.6], [56.67, 'pop', 0.6], [56.84, 'pop', 0.6],
-    [56.85, 'whoosh', 0.3, 0.3], [57.05, 'ding', 0.5], [57.47, 'whoosh', 0.5, 0.3], [57.48, 'pop', 0.5], [57.9, 'pop', 0.45], [58.02, 'pop', 0.45],
-    [58.2, 'pop', 0.45], [58.3, 'pop', 0.45], [58.59, 'sting', 0.9], [58.6, 'boom', 0.8], [59.6, 'whoosh', 0.3, 0.25],
+    [39.79, 'whoosh', 0.35, 0.25], [40.13, 'sting', 0.8], [40.14, 'scrape', 0.5, 0.5], [40.75, 'whoosh', 0.3, 0.25], [40.87, 'hit', 0.5], [40.88, 'scrape', 0.3, 0.2],
+    [41.31, 'hit', 0.5], [41.32, 'scrape', 0.3, 0.2], [41.98, 'hit', 0.5], [41.99, 'scrape', 0.3, 0.2], [42.26, 'hit', 0.5], [42.27, 'scrape', 0.3, 0.2],
+    [42.55, 'whoosh', 0.4, 0.3], [42.89, 'crunch', 1], [42.9, 'hit', 0.6], [43.75, 'whoosh', 0.6, 0.4], [43.76, 'boom', 0.5], [44.62, 'rumble', 0.6, 0.8],
+    [44.63, 'stamp', 0.5], [45.22, 'whoosh', 0.4, 0.4], [45.32, 'stamp', 0.7], [46.61, 'whoosh', 0.3, 0.25], [46.67, 'rumble', 0.45, 1], [47.44, 'pop', 0.6],
+    [47.91, 'crunch', 0.9], [47.92, 'rumble', 0.6, 0.6], [48.6, 'crunch', 0.4], [49.05, 'ding', 0.6], [49.67, 'pop', 0.6], [49.85, 'stamp', 0.6],
+    [50.81, 'whoosh', 0.4, 0.3], [51.01, 'hit', 0.4], [51.99, 'rumble', 0.7, 1.2], [52.6, 'stamp', 0.4], [53.27, 'whoosh', 0.4, 0.3], [53.55, 'creep', 0.3, 0.5],
+    [53.93, 'whoosh', 0.5, 0.25], [54.22, 'hit', 1], [54.23, 'ding', 0.6], [54.24, 'crunch', 0.3], [54.88, 'whoosh', 0.6, 0.5], [55.65, 'whoosh', 0.3, 0.3],
+    [56.26, 'pop', 0.6], [56.67, 'pop', 0.6], [56.84, 'pop', 0.6], [56.85, 'whoosh', 0.3, 0.3], [57.05, 'ding', 0.5], [57.47, 'whoosh', 0.5, 0.3],
+    [57.48, 'pop', 0.5], [57.9, 'pop', 0.45], [58.02, 'pop', 0.45], [58.2, 'pop', 0.45], [58.3, 'pop', 0.45], [58.59, 'sting', 0.9],
+    [58.6, 'boom', 0.8], [59.6, 'whoosh', 0.3, 0.25],
   ],
   shots: [
-    {tpl:'still', art:'sOpen', dur:2.64, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 0.00
-    {tpl:'still', art:'sTurn', dur:2.40, motion:'in', zoom:0, dust:false, vig:0},   // 2.64
-    {tpl:'still', art:'sP1', dur:1.42, motion:'in', zoom:0, dust:false, vig:0},   // 5.04
-    {tpl:'still', art:'sSize', dur:1.39, motion:'in', zoom:0, dust:false, vig:0},   // 6.46
-    {tpl:'still', art:'sSize', dur:2.88, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 7.85
-    {tpl:'still', art:'sGrow', dur:1.30, motion:'in', zoom:0, dust:false, vig:0},   // 10.73
-    {tpl:'still', art:'sGrow', dur:2.85, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 12.03
-    {tpl:'still', art:'sBite', dur:2.28, motion:'in', zoom:0, dust:false, vig:0},   // 14.88
-    {tpl:'still', art:'sBite', dur:1.82, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 17.16
-    {tpl:'still', art:'sHelmet', dur:1.84, motion:'in', zoom:0, dust:false, vig:0},   // 18.98
-    {tpl:'still', art:'sHelmet', dur:1.53, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 20.82
-    {tpl:'still', art:'sHelmet', dur:0.92, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 22.35
-    {tpl:'still', art:'sHeavy', dur:2.74, motion:'in', zoom:0, dust:false, vig:0},   // 23.27
-    {tpl:'still', art:'sHeavy', dur:1.86, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 26.01
-    {tpl:'still', art:'sVacuum', dur:2.48, motion:'in', zoom:0, dust:false, vig:0},   // 27.87
-    {tpl:'still', art:'sVacuum', dur:2.48, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 30.35
-    {tpl:'still', art:'sTeeth', dur:1.83, motion:'in', zoom:0, dust:false, vig:0},   // 32.83
-    {tpl:'still', art:'sTeeth', dur:2.29, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 34.66
-    {tpl:'still', art:'sTeeth', dur:1.92, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 36.95
-    {tpl:'still', art:'sBlades', dur:1.88, motion:'in', zoom:0, dust:false, vig:0},   // 38.87
-    {tpl:'still', art:'sBlades', dur:1.80, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 40.75
-    {tpl:'still', art:'sBlades', dur:1.20, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 42.55
-    {tpl:'still', art:'sReal', dur:1.47, motion:'in', zoom:0, dust:false, vig:0},   // 43.75
-    {tpl:'still', art:'sDig', dur:2.69, motion:'in', zoom:0, dust:false, vig:0},   // 45.22
-    {tpl:'still', art:'sDig', dur:1.76, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 47.91
-    {tpl:'still', art:'sDig', dur:2.32, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 49.67
-    {tpl:'still', art:'sDig', dur:1.28, motion:'in', zoom:0, dust:false, vig:0, noFade:true},   // 51.99
-    {tpl:'still', art:'sShark', dur:2.38, motion:'in', zoom:0, dust:false, vig:0},   // 53.27
-    {tpl:'still', art:'sRecap', dur:2.94, motion:'in', zoom:0, dust:false, vig:0},   // 55.65
-    {tpl:'still', art:'sLoop', dur:1.31, motion:'in', zoom:0, dust:false, vig:0},   // 58.59
+    {tpl:'still', art:'d3Open', dur:2.64, zoom:0, dust:false, vig:0, noFade:true},   // 0.00
+    {tpl:'still', art:'d3Turn', dur:2.40, zoom:0, dust:false, vig:0, noFade:true},   // 2.64
+    {tpl:'still', art:'d3P1', dur:1.42, zoom:0, dust:false, vig:0, noFade:true},   // 5.04
+    {tpl:'still', art:'d3Size', dur:4.27, zoom:0, dust:false, vig:0, noFade:true},   // 6.46
+    {tpl:'still', art:'d3Grow', dur:4.15, zoom:0, dust:false, vig:0, noFade:true},   // 10.73
+    {tpl:'still', art:'d3Bite', dur:4.10, zoom:0, dust:false, vig:0, noFade:true},   // 14.88
+    {tpl:'still', art:'d3Helmet', dur:4.29, zoom:0, dust:false, vig:0, noFade:true},   // 18.98
+    {tpl:'still', art:'d3Heavy', dur:4.60, zoom:0, dust:false, vig:0, noFade:true},   // 23.27
+    {tpl:'still', art:'d3Vacuum', dur:4.96, zoom:0, dust:false, vig:0, noFade:true},   // 27.87
+    {tpl:'still', art:'d3Teeth', dur:6.04, zoom:0, dust:false, vig:0, noFade:true},   // 32.83
+    {tpl:'still', art:'d3Blades', dur:4.88, zoom:0, dust:false, vig:0, noFade:true},   // 38.87
+    {tpl:'still', art:'d3Real', dur:1.47, zoom:0, dust:false, vig:0, noFade:true},   // 43.75
+    {tpl:'still', art:'d3Dig', dur:8.05, zoom:0, dust:false, vig:0, noFade:true},   // 45.22
+    {tpl:'still', art:'d3Shark', dur:2.38, zoom:0, dust:false, vig:0, noFade:true},   // 53.27
+    {tpl:'still', art:'d3Recap', dur:2.94, zoom:0, dust:false, vig:0, noFade:true},   // 55.65
+    {tpl:'still', art:'d3Loop', dur:1.31, zoom:0, dust:false, vig:0, noFade:true},   // 58.59
   ],
 });

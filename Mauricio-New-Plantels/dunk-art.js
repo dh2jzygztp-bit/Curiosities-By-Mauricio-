@@ -867,4 +867,5 @@ S.sThumb = (c) => {
 
 Object.assign(ANI.scenes, S);
 window.DUNKART = {fish, ghost, shark, minnow, armorFish, F0, F1, fmix};
+window.DUNK2D = {inset, poolFloat, knight, canLips, stopwatch, xrayJaw, flowLines, sparks, clank, flash, ring, F0};   // reused by dunk3d-art.js (v2)
 })();
