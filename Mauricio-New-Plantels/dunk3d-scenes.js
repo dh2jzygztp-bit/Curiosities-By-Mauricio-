@@ -517,6 +517,9 @@ S.d3Recap = (c, t) => {
   flash(c, t, 57.47, .5, .15);
 };
 S.d3Loop = (c, t) => { hero(c, Math.min(0, t - TOTAL), t); };
+// shared with dunk3d-v3.js (v3 replays some of these scenes on a new voice, and reuses the helpers)
+window.D3S = {stage, camAt, ok, scr, label, mline, qmarks, burst, sandCloud, splash, shade, vig, flash, sparks, inset, mouthW, world, school, slab, fossil,
+  yawTo, dec, opn, ENV_WIDE, ENV_DARK, ENV_TOP, ENV_HERO, ENV_AIR, hero, heroCam, heroObjs, HP, GP, GH, PLATE_T, FNT};
 
 // the thumbnail: the goldfish in front of the predator's open jaws, "×40"
 S.d3Thumb = (c, t) => {

@@ -106,6 +106,7 @@ const ARMOR = {
 // =====================================================================================================
 //  THE FISH BUILDER. sp: species (or a mix), o: {gape 0..1, armor [5 plate pops 0..1], blades 0..1, ph (swim phase),
 //  swim amplitude, bend (turn), ghost, fossil, glow:{part:k}, look}. Returns parts in the fish's local frame (length 1).
+//  v3 extras: hl = lime highlight {body, head, plates:[5], neck, jaw, blades} 0..1 each; lift 0..1 = the skull tips up on the neck joint.
 // =====================================================================================================
 const NU_B = 28, NU_H = 14, NV = 28;
 function bodyAt(sp, u, a, ex){ // point on the body surface (before swim bending)
@@ -128,6 +129,8 @@ function plateZone(u, a){ // which armour plate (0..4) covers this point, or -1
   return -1;
 }
 const SEAMS = [.62, .8, .94];
+// v3: the lime highlight of the part that is changing (as in the @CapaOcultaYT shorts) and the neck joint the skull lifts on
+const LIME = rgb('#C9F160'), NECK_U = .8;
 function uList(a, b, n){ const L = []; for (let i = 0; i <= n; i++) L.push(lerp(a, b, i/n));
   for (const q of SEAMS) if (q > a + .01 && q < b - .01) L.push(q - .004, q + .004);
   return L.sort((x, y) => x - y); }
@@ -140,9 +143,12 @@ function buildFish(sp, o = {}){
     return [hinge[0] + dx*c - dy*s, hinge[1] + dx*s + dy*c, p[2]]; };
   const isLow = a => { const s = Math.sin(a); return s < Math.sin(aL) - 1e-9; };
   const bulge = (u, a) => { const z = plateZone(u, a); return z < 0 ? 0 : backOut(clamp(arm[z]))*.06*(sp.plateBulge ?? 1); };
+  const liftA = Math.max(clamp(o.lift || 0), (o.liftGape || 0)*gape)*.34, pv = [NECK_U - .5, curve(sp.yc, NECK_U) + curve(sp.h, NECK_U)];   // the skull pivots on the top of the neck
+  const rotL = (p, k) => { const ang = liftA*k, c = Math.cos(ang), s = Math.sin(ang), dx = p[0] - pv[0], dy = p[1] - pv[1]; return [pv[0] + dx*c - dy*s, pv[1] + dx*s + dy*c, p[2]]; };
   const P = (u, a, jawK) => { let p = bodyAt(sp, u, a);
     const b = bulge(u, a); if (b){ const s = Math.sin(a), c = Math.cos(a); p = [p[0], p[1] + s*b*curve(sp.h, u), p[2] + c*b*curve(sp.w, u)]; }
-    if (jawK) p = rotJ(p, jawK); p[2] += swimOff(u, o); return p; };
+    if (jawK) p = rotJ(p, jawK); else if (liftA && !isLow(a)) p = rotL(p, clamp((u - (NECK_U - .025))/.05));
+    p[2] += swimOff(u, o); return p; };
   const colAt = (u, a, i, j) => {
     const s = Math.sin(a); let c = s > .5 ? sp.back : s > -.25 ? sp.side : sp.belly2;
     if (o.fossil){ const z = plateZone(u, a); let fc = z < 0 ? rgb('#8F8373') : rgb([1, 1.06, .96, 1.03, .98][z] > 1 ? '#CFC4A8' : '#BFB498'); if (SEAMS.some(q => Math.abs(u - q) < .004) && z >= 0) fc = rgb('#4A4238'); return fc; }
@@ -156,6 +162,12 @@ function buildFish(sp, o = {}){
       c = vmix(c, pc, ak); }
     if (o.glow){ for (const g in o.glow){ const k = o.glow[g]; if (!k) continue;
       const hit = g === 'size' ? true : g === 'helmet' ? z >= 0 : g === 'mouth' ? (u > uM - .04 && s < .2) : false; if (hit) c = vmix(c, rgb('#9BFF5A'), .75*k); } }
+    if (o.hl){ const h = o.hl; let k = h.body || 0;
+      if (h.head && u > Math.min(uM - .02, NECK_U - .01) && (s > -.35 || u > uM - .02)) k = Math.max(k, h.head);
+      if (h.plates && z >= 0) k = Math.max(k, h.plates[z] || 0);
+      if (h.neck && Math.abs(u - NECK_U) < .028 && s > -.35) k = Math.max(k, h.neck);
+      if (h.jaw && u > uM - .12 && s < Math.sin(sp.lip) + .02) k = Math.max(k, h.jaw);
+      if (k > 0){ const sm = SEAMS.some(q => Math.abs(u - q) < .004) && z >= 0; c = vmix(c, sm ? L3.scl(LIME, .55) : LIME, clamp(k)); } }
     return c; };
   // rear body: tail base to the hinge; its lower half follows the jaw near the hinge (the throat stretches)
   { const UL = uList(o.u0 || 0, uM, NU_B), n = UL.length - 1, v = [], f = [], cl = [];
@@ -174,7 +186,7 @@ function buildFish(sp, o = {}){
     parts.push({mesh: {v, f, c: cl}, part: name}); return rings; };
   const upR = mkShell(aL, aR, 18, 0, 'head');
   const loR = mkShell(aR, TAU + aL, 12, 1, 'jaw');
-  if (gape > .02){
+  if (gape > .02 || liftA > .01){
     const mouthIn = rgb('#2E0A10'), tongue = rgb('#6B2333');
     const pal = [], flo = [];
     for (let i = 0; i <= NH; i++){ pal.push([upR[i][0], upR[i][upR[i].length - 1]]); flo.push([loR[i][loR[i].length - 1], loR[i][0]]); }
@@ -195,7 +207,8 @@ function buildFish(sp, o = {}){
   // Dunkleosteus' bony blades: a fang that hangs from the snout, a fang that rises from the chin, and serrated edges between
   const bl = clamp(o.blades ?? 0);
   if (bl > .01){
-    const bone = o.glow && o.glow.blades ? vmix(rgb('#E9E2C6'), rgb('#9BFF5A'), .8*o.glow.blades) : o.fossil ? rgb('#D8CFB6') : rgb('#D6CCAE');
+    let bone = o.glow && o.glow.blades ? vmix(rgb('#E9E2C6'), rgb('#9BFF5A'), .8*o.glow.blades) : o.fossil ? rgb('#D8CFB6') : rgb('#D6CCAE');
+    if (o.hl && o.hl.blades) bone = vmix(bone, LIME, clamp(o.hl.blades));
     for (const side of [0, 1]){
       const up = i => upR[i][side === 0 ? 0 : upR[i].length - 1], lo = i => loR[i][side === 0 ? loR[i].length - 1 : 0];
       const zs = side === 0 ? 1 : -1, out = p => [p[0], p[1], p[2] + zs*.004];
@@ -213,7 +226,7 @@ function buildFish(sp, o = {}){
   }
   if (o.headOnly) return parts.filter(p => !p.eyeX);
   // fins
-  const finC = vmix(sp.fin, sp.side, .15);
+  const finC = o.hl && o.hl.body ? vmix(vmix(sp.fin, sp.side, .15), L3.scl(LIME, .92), clamp(o.hl.body)) : vmix(sp.fin, sp.side, .15);
   const backY = u => curve(sp.yc, u) + curve(sp.h, u), bellyY = u => curve(sp.yc, u) - curve(sp.h, u)*sp.belly;
   const median = (pts, top) => pts.map(([u, dy]) => [u - .5, (top ? backY(u) + dy : bellyY(u) - dy), swimOff(u, o)]);
   parts.push({mesh: L3.poly(median(sp.dorsal, true)), col: finC, part: 'fin'});
@@ -270,6 +283,7 @@ function morphSp(m){
 const F0 = {len: 0, armor: [0, 0, 0, 0, 0], mouth: 0, blades: 0, dark: 0};
 const F1 = {len: 1, armor: [1, 1, 1, 1, 1], mouth: 1, blades: 1, dark: 1};
 function morphObj(m, pos, yaw, o = {}){
+  if (window.D3 && D3.OVR) o = {...o, ...D3.OVR};   // v3 sets extra options (lime highlight, skull lift) while it replays a v2 scene
   const sp = morphSp({...m, armorAll: m.armor.reduce((a, b) => a + b, 0)/5});
   const size = o.size ?? lerp(.1, 4, m.lenM ?? m.len);    // 10 cm goldfish → 4 m
   return fishObj(sp, pos, yaw, size, {...o, armor: m.armor, blades: m.blades});
@@ -390,6 +404,6 @@ function ghost(c, C, objFn, a){ if (a <= 0) return; const L = ghostLayer(c), g =
 
 // expose the builders for scenes and tests
 window.D3 = {GOLD, DUNK, SHARK, MINNOW, ARMOR, F0, F1, buildFish, fishObj, morphSp, morphObj, mixSp, rock, sponge, reef, reefObjs, grassSprite, crinoidSprite, ammoSprite,
-  snow, bubbles, rays, seaFrame, ghost, ease, easeOut, easeIn, backOut, tin, popIn, bump, curve};
+  snow, bubbles, rays, seaFrame, ghost, ease, easeOut, easeIn, backOut, tin, popIn, bump, curve, LIME, NECK_U, OVR: null};
 
 })();

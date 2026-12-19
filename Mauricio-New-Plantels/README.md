@@ -137,4 +137,15 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
 - `low3d.js`: a small 3D renderer on the 2D canvas in the "toon 3D" look of @CapaOcultaYT: meshes with two flat tones, a dark outline, halftone dots in the shadows and blue depth fog, a sea drawn row by row (water, sea floor, far ridges, optional surface), caustic lines, camera keys with cuts (`L3.cam`, `L3.keys`, `L3.render`, `L3.sea`). Use it for a video with real cameras (close-ups, low angles, push-ins) instead of flat 2D drawings.
 - `dunk3d-art.js`: 3D fish built with `low3d.js` (goldfish, Dunkleosteus, shark, minnow, armoured fish; one builder with an opening jaw, armour plates, blades, eyes and fins, and a goldfish → Dunkleosteus morph), a Devonian reef, bubbles, light rays and the green "ghost" of the final form. `dunk3d-scenes.js`: the scenes of `../goldfish-dunkleosteus/` v2 (`d3Open` … `d3Loop`, `d3Thumb`), with punch zooms, shakes, measuring lines and number labels in Baloo 2.
+- **Showing the part that changes (v3).** As in the @CapaOcultaYT shorts, the part changes while the voice says it, painted lime.
+  - `buildFish` / `fishObj` / `morphObj` take `hl: {body, head, plates:[5], neck, jaw, blades}`, each 0..1. This paints that part lime.
+  - They also take `lift` (0..1): the skull tips up on a neck joint. With `liftGape`, it lifts as the mouth opens.
+- **`dunk3d-v3.js`:** the scenes of v3.
+  - New scenes for the four fixes: `v3Grow`, `v3GrowL`, `v3Plates`, `v3Shield`, `v3Hinge`, `v3VacL`, `v3Blades`, `v3Scis`.
+    - A live length counter on a ruler.
+    - The plates pop one by one.
+    - The neck hinge.
+    - A "half" progress bar with the ghost of the final form.
+  - `v3Old` replays the v2 scenes on a new voice through a time warp.
+  - Times come from `window.DV3T`, which `../goldfish-dunkleosteus/gen_v3.js` writes from `words.json`.
 - `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets. `tools/hook.js`: checks the first second (frame 0 bright, with contrast, already moving) in a few seconds; run it before `build.js`.

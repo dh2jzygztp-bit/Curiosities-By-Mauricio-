@@ -87,3 +87,53 @@ Funciona mejor un animal pequeño y común que termina en un monstruo real que n
 7. **Subtítulos de 2–4 palabras arriba.** El kit ya lo hace sin `one:true` y con `y` cerca de 300; los problemas van en rojo con `*palabra*`. Falta añadir al kit un estilo grande para el apodo.
 8. **Duración: unos 60 s, con 4 problemas (decisión del usuario, 18 dic).** La estructura larga no nos ha funcionado antes, y los 80–94 s solo se apoyan en un canal con mucho público. Con 60 s, la meta de 0:45 es un 75 % visto, como el goldfish (0:43 de 0:55).
 9. **Tema:** un animal de casa pequeño que termina en un monstruo real que nadie espera.
+
+## 7. La pausa y el "ese es su ___" (medido con tiempos de palabra, 19 dic)
+
+El usuario se fijó en que el narrador hace una pausa y luego dice "ese es su ___": resuelve una duda y al instante abre otra. Lo medí en los tres Shorts: los transcribí con faster-whisper (tiempo de cada palabra) y busqué las 18 frases de apodo.
+
+**Así suena, en sus tres videos:**
+
+1. **La frase del arreglo acaba en punto, con la voz bajando.** "…con casi 60 dientes de sierra."
+2. **Pausa corta: 0,14–0,26 s** (media 0,15). No es un silencio largo; se nota porque la voz baja antes y la música sigue.
+3. **"Ese es su serrucho", más lento:** 4,2–6,5 sílabas por segundo, cuando el resto del video va a ~7. Es un 20–40 % más lento. "Ese" dura 0,3–0,4 s, casi el doble que una palabra normal.
+4. **"…pero" sin respirar:** el problema siguiente empieza 0–0,18 s después, en la misma frase y tras una coma: "Ese es su serrucho, pero la presa corre más que ella." La duda nueva se abre antes de que se acabe el gusto de la resuelta.
+
+**Los 18 apodos siguen la misma forma:** "Ese/Esa/Esos/Esas + es/son + su/sus + una palabra". Siempre es la parte del cuerpo que se acaba de ver cambiar, con nombre de objeto: serrucho, turbo, timón, ganchos, repuestos, hoz, talla XL, velas, super salto, muletas, grúa, pinzas, motor, timones, anzuelos, calefacción, tamaño, maternidad.
+
+**A mitad del video, tras el tercer arreglo de seis, dicen "ya parece medio ___".** Por ejemplo: "Ese es su timón, ya parece medio velociraptor, pero…". En pantalla sale una barra de progreso al 50 %. Así, quien va por la mitad sabe que falta otro tanto.
+
+**En inglés:** "…up to four meters… This is its GROWTH SPURT, but big and slow is easy to bite."
+
+- **Pausa:** los puntos suspensivos y la palabra en mayúsculas le dicen a ElevenLabs dónde parar y qué remarcar.
+- **En la edición:** la pausa se ajusta a ~0,2 s y, si hace falta, el apodo se alarga un poco (un 10–15 %).
+
+## 8. Cómo cambia el animal en cada arreglo (fotogramas de los 18 arreglos)
+
+Lo mismo en los tres videos, en este orden:
+
+1. **"Así que…" → corte a la parte que va a cambiar.**
+   - **Primer plano:** la cabeza para el pico, las patas para las patas, la cola para la cola.
+   - **Solo esa parte se pinta de verde lima claro, plano;** el resto del cuerpo sigue con sus colores.
+2. **La parte cambia mientras la voz lo dice, con el verbo de la frase.**
+   - **"se le estira"** → el pico se estira en hocico;
+   - **"se alargan… y se unen"** → los dedos se alargan y luego se juntan en aletas;
+   - **"se dobla hacia abajo"** → la cola se dobla y le sale la aleta.
+   - **El cambio va por pasos:** cada pocas palabras hay otro cambio.
+3. **Un número sale pegado a la parte.**
+   - **"60"** junto a los dientes;
+   - **"7 CM"** junto a la garra;
+   - **un contador que sube mientras crece:** 2,7 M → 4,3 M → 7,9 M → 11,4 M → 12 M, con una regla a lo largo del cuerpo.
+4. **El objeto de la comparación,** en un círculo o como fantasma transparente (el autobús de 12 m en azul cian).
+5. **"Ese es su ___" → plano más abierto con la acción que ahora sí funciona,** con la parte todavía en lima.
+   - **Ejemplos:** corre a 40 km/h con el velocímetro; muerde con un "¡ÑAC!"; el tiburón no la alcanza.
+   - **El apodo sale arriba, grande, blanco y en mayúsculas.**
+6. **El verde se va y "pero" corta al problema siguiente,** con las palabras del problema en rojo.
+
+También cambian la postura, no solo la forma:
+
+- la gallina se tumba en horizontal;
+- la cigüeña se agacha y salta;
+- la cigüeña camina a cuatro patas.
+
+El verde lima es lo que deja ver qué ha cambiado.

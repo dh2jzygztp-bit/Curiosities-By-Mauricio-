@@ -104,6 +104,33 @@ cd Mauricio-New-Plantels && node tools/build.js ../goldfish-dunkleosteus/video.j
 
 La v1 (dibujos 2D de `dunk-art.js`) está en el historial de git (commit 295b91e).
 
+## v3 (19 dic): pausa + "This is its ___" y cambios parte por parte
+
+El usuario pidió dos cosas:
+
+1. **Que el guion use las pausas con énfasis de @CapaOcultaYT.** Resuelven una duda y al instante abren otra.
+2. **Que en el 3D se vea cambiar cada parte del cuerpo,** como en la v1 en 2D.
+
+Medido en sus tres Shorts: `FORMATO_CAPAOCULTA.md`, secciones 7 y 8.
+
+**Guion para ElevenLabs (voz Liam):** `narration_v3.txt`, 210 palabras, unos 61–63 s.
+
+- **Cada arreglo acaba en puntos suspensivos y luego el apodo en mayúsculas:** "…This is its SHIELD." Los puntos suspensivos hacen la pausa y las mayúsculas, el énfasis.
+- **El problema siguiente empieza con "but" en la misma frase:** "This is its VACUUM, but its prey wears armor too…"
+- **Nuevo, a mitad del video:** "It already looks half Dunkleosteus", con una barra de progreso al 50 %, como en los suyos.
+- **El tercer arreglo es nuevo y es un cambio que se ve:** "its neck grows a hinge: the head lifts, the jaw drops". El Dunkleosteus levantaba el cráneo sobre una articulación del cuello mientras bajaba la mandíbula (Anderson y Westneat 2009). "Arthrodira", su grupo, quiere decir "cuello articulado".
+- **Apodos:** GROWTH SPURT, SHIELD (antes "helmet"), VACUUM, SCISSORS.
+- **En la edición:** cada pausa antes de "This is its…" queda en ~0,2 s, y el apodo se alarga un 10–15 % si Liam lo dice rápido.
+
+| Arreglo | La voz dice el cambio | La parte que cambia en 3D (en verde lima mientras cambia) | Número | Después del apodo |
+|---|---|---|---|---|
+| 1 | "So it stretches, forty times longer, up to four meters" | Todo el cuerpo: se alarga a saltos y pasa de redondo a torpedo | Contador 10 CM → 4 M con una regla a lo largo | Pasa por encima de los tiburones |
+| 2 | "So bone plates cover its head, five centimeters thick" | Primer plano de la cabeza: las placas salen una a una | 5 CM | Barra "half" al 50 %; el tiburón muerde y rebota |
+| 3 | "its neck grows a hinge: the head lifts, the jaw drops" | La junta del cuello; la cabeza sube y la mandíbula baja | 1/50 S | Las presas entran en la boca |
+| 4 | "its jaw bones become blades that sharpen with every bite" | Los bordes de la boca: salen las cuchillas | — | Corta en dos un pez acorazado |
+
+**Datos nuevos:** la bisagra del cuello (articulación cráneo-torácica) está en Anderson y Westneat 2009, el mismo artículo de los 20 ms. "Its prey wears armor too": en el Devónico muchos peces eran acorazados (placodermos). "Raced to save the fossils before the road buried them": el museo de Cleveland sacó los fósiles de la roca de la obra antes de que la taparan.
+
 ## Datos verificados y matices
 
 - **Es un "¿y si…?".** El pez dorado no desciende del Dunkleosteus ni es pariente cercano. El Dunkleosteus era un placodermo, un grupo de peces acorazados que se extinguió hace unos 359 millones de años. Va en la descripción.
