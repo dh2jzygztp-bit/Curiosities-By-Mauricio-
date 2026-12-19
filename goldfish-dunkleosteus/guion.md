@@ -120,7 +120,7 @@ Medido en sus tres Shorts: `FORMATO_CAPAOCULTA.md`, secciones 7 y 8.
 - **Nuevo, a mitad del video:** "It already looks half Dunkleosteus", con una barra de progreso al 50 %, como en los suyos.
 - **El tercer arreglo es nuevo y es un cambio que se ve:** "its neck grows a hinge: the head lifts, the jaw drops". El Dunkleosteus levantaba el cráneo sobre una articulación del cuello mientras bajaba la mandíbula (Anderson y Westneat 2009). "Arthrodira", su grupo, quiere decir "cuello articulado".
 - **Apodos:** GROWTH SPURT, SHIELD (antes "helmet"), VACUUM, SCISSORS.
-- **En la edición:** cada pausa antes de "This is its…" queda en ~0,2 s, y el apodo se alarga un 10–15 % si Liam lo dice rápido.
+- **En la edición:** cada pausa antes de "This is its…" queda en ~0,2 s. El plan era alargar el apodo un 10–15 % si Liam lo decía rápido, pero no hizo falta (ver "Voz y render de la v3").
 
 | Arreglo | La voz dice el cambio | La parte que cambia en 3D (en verde lima mientras cambia) | Número | Después del apodo |
 |---|---|---|---|---|
@@ -130,6 +130,32 @@ Medido en sus tres Shorts: `FORMATO_CAPAOCULTA.md`, secciones 7 y 8.
 | 4 | "its jaw bones become blades that sharpen with every bite" | Los bordes de la boca: salen las cuchillas | — | Corta en dos un pez acorazado |
 
 **Datos nuevos:** la bisagra del cuello (articulación cráneo-torácica) está en Anderson y Westneat 2009, el mismo artículo de los 20 ms. "Its prey wears armor too": en el Devónico muchos peces eran acorazados (placodermos). "Raced to save the fossils before the road buried them": el museo de Cleveland sacó los fósiles de la roca de la obra antes de que la taparan.
+
+### Voz y render de la v3
+
+- **La toma de Liam** (`voice_v3_raw.mp3`) dura 68,4 s y dice el guion palabra por palabra (comprobado con Whisper). Los tiempos de cada palabra están en `words_v3.json`; se sacaron con alineación forzada.
+- **Liam ya dice los apodos despacio:** de 3,2 a 5,3 sílabas por segundo, contra 5,3 de media. Por eso no se alargó ninguno.
+- **`voice_v3.mp3` es la toma editada**, de 61,4 s. Se le recortaron las pausas largas, y luego todo se aceleró a 1,05× sin cambiar el tono:
+  - 0,21 s de pausa antes de cada "This is its…", como en las referencias.
+  - Después del apodo, el "but" llega casi pegado (0,01–0,06 s).
+  - Hay 0,25 s antes de "What if I told you…".
+  - Las demás pausas quedan en 0,16 s como máximo.
+- **`gen_v3.js` monta `video_v3.js` a partir de las palabras:** `node gen_v3.js words_v3.json video_v3.js`.
+  - Las escenas nuevas de los arreglos están en `Mauricio-New-Plantels/dunk3d-v3.js`.
+  - Los tramos que no cambian reutilizan las escenas de la v2: un "time warp" las estira para que caigan en las palabras nuevas.
+- **Video:** 62,3 s, 13 planos, 74 subtítulos y 203 efectos de sonido.
+- **Gancho:** luz 125, contraste 51, movimiento 34: "Gancho OK". `hook_v3.png` es el fotograma 0.
+- **Música:**
+  - *Volatile Reaction* suena hasta "These are its scissors" (46,8 s), y *Heroic Age* entra en "What if I told you" (46,95 s).
+  - `music_a_v3.mp3` es como `music_a.mp3`, con la misma curva de volumen, pero dura 50 s en vez de 45, porque la v3 es más larga.
+  - Medido por tramos, la música queda entre 5,7 y 7,3 dB por debajo de la voz.
+  - El audio final mide −15 LUFS, con picos de −2 dBTP.
+
+```bash
+cd Mauricio-New-Plantels && node tools/build.js ../goldfish-dunkleosteus/video_v3.js --name goldfish-dunkleosteus_v3 --workers 4 --music ../goldfish-dunkleosteus/music_a_v3.mp3 --music-vol 0.82 --music-end 46.8 --music2 ../goldfish-dunkleosteus/music_b.mp3 --music2-at 46.95 --music2-vol 0.84
+```
+
+El render tarda unos 6,5 min y deja `out/goldfish-dunkleosteus_v3_with_music.mp4`. La v2 sigue en `out/goldfish-dunkleosteus_with_music.mp4`.
 
 ## Datos verificados y matices
 
