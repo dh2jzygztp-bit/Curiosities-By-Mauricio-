@@ -88,3 +88,20 @@ Es el formato de `FORMATO_CAPAOCULTA.md` (secciones 7 y 8), con lo aprendido en 
 - Degrange y otros 2010, PLoS ONE: https://pmc.ncbi.nlm.nih.gov/articles/PMC2923598
 - Florida Museum, Titanis walleri: https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/species/titanis-walleri/
 - Kelenken: https://en.wikipedia.org/wiki/Kelenken
+
+## Voz, animación y render (19 dic)
+
+- **Voz:** Liam (ElevenLabs v4) leyó el guion tal cual (comprobado con Whisper). La toma dura 75,5 s; se recortaron pausas y se aceleró a 1,10× → `voice.mp3`, 66,2 s. Se añadió una pausa de 0,2 s antes de "This is its MEAT HOOK", porque Liam no paró ahí. Tiempos de cada palabra: `words.json` (alineación forzada).
+- **`gen.js`** genera `video.js` desde `words.json`: los tiempos con nombre (`window.TBT`), 82 subtítulos (problemas en rojo; apodos grandes en blanco; "terror bird" grande en naranja), unos 200 efectos y 25 planos.
+- **3D:** `Mauricio-New-Plantels/terror3d-art.js` (periquito frentinaranja → ave del terror, dientes de sable *Thylacosmilus*, gliptodonte, *Macrauchenia*, roedor, la pampa) y `terror3d-scenes.js` (las escenas).
+  - La transformación se calcula según el tiempo (`stateAt`): el cuerpo crece a saltos en "grows / past / two / meters"; alas y patas en "wings / legs"; la cabeza a saltos en "head / grows / seventy / centimeters"; el cráneo se suelda en "fuses solid"; las patas engordan en "become weapons".
+  - La parte que cambia brilla naranja desde el "So…" hasta el apodo; con el apodo toma el color del ave del terror y se queda así.
+  - Las cámaras encuadran según el tamaño real del ave (`fitK`, `fullK`, `headK`): el ave final mide ~2,4 m.
+  - Fotograma 0 = plano final (el ave grita, el dientes de sable huye), rebobinado; con más contraste para pasar `tools/hook.js` (luz 155, contraste 57, movimiento 49).
+- **Render:**
+
+```bash
+cd Mauricio-New-Plantels && node tools/build.js ../parakeet-terror-bird/video.js --name parakeet-terror-bird --workers 4 --music ../parakeet-terror-bird/music_a.mp3 --music-vol 0.82 --music-end 50.7 --music2 ../parakeet-terror-bird/music_b.mp3 --music2-at 50.85 --music2-vol 0.84
+```
+
+- **Pendiente de medir:** la duración (67 s, más de los 56 s pedidos) puede bajar la retención. Si la curva cae antes de la parte real, la próxima vez recortar un problema o pedir a Liam un ritmo más rápido.
