@@ -137,3 +137,53 @@ También cambian la postura, no solo la forma:
 - la cigüeña camina a cuatro patas.
 
 El verde lima es lo que deja ver qué ha cambiado.
+
+## 9. Tres Shorts más, revisados fotograma a fotograma (19 dic)
+
+Son lagartija → dragón de Komodo (86 s), cerdo → cerdo del infierno (90 s) y cachalote → leviatán (94 s). Cada uno tiene unas 320–330 palabras y 5 o 6 arreglos. Los transcribí con faster-whisper y los revisé con hojas de un fotograma por segundo.
+
+**Guion: lo que se repite en los tres**
+
+- **Primera frase:** "Si tu X tuviera que… [pausa de 0,22–0,28 s] acabaría convertido en Z".
+- **El problema llega con una comparación de casa:**
+  - "un búfalo es como un coche con cuernos";
+  - "como abrir una nuez con los dedos";
+  - "como cortar un filete con media tijera".
+- **El arreglo da un número y un detalle concreto:**
+  - "unos 60 dientes curvos con sierra… con el filo forrado de hierro";
+  - "36 centímetros, los dientes de morder más grandes que se conocen".
+  
+  Un superlativo así ("el más grande que se conoce") da credibilidad.
+- **Después del apodo, a veces va una frase de resultado** antes del "Pero":
+  - "Ya puede con su cabeza";
+  - "Ya parece medio monstruo".
+  
+  También meten algún comentario gracioso: "Eso sí, con tanto hueso le quedó un cerebro pequeñito".
+- **Dudan donde hay que dudar:** "quizá para las peleas", "según los científicos", "quizá uno de los mordiscos más fuertes de la historia".
+- **"Ya parece medio X"** llega después del 3.º arreglo en la lagartija y en el cerdo, y después del 2.º en el cachalote.
+- **Lo real:**
+  - Empieza con "¿Y si te digo que…?" seguido de una afirmación que sorprende ("puede tener hijos sin padre").
+  - Después viene la historia: lugar, fecha o persona ("el último día de una expedición en el desierto de Perú").
+  - Siempre lleva un giro final: "todas machos", "ni siquiera era un cerdo", "ese nombre ya lo tenía un mastodonte".
+- **Final:**
+  - "Ahora [el enemigo del principio] … y el que da un paso atrás es el búfalo" o "ahora son las ballenas las que huyen de él".
+  - Luego, "Y así, [pausa] arreglo a arreglo, tu X se ha convertido en Z".
+
+**Imagen: lo que hacen y nosotros aún no**
+
+1. **La parte transformada se queda con el color del animal final.**
+   - En el cerdo, primero se vuelve marrón la cabeza, luego la joroba y luego las patas. Mientras tanto, lo que aún no ha cambiado sigue rosa.
+   - El color lima solo dura mientras la parte cambia.
+   - Así se ve cuánto falta, y "ya parece medio monstruo" es literal: medio cuerpo ya tiene el color nuevo.
+2. **Rayos X para lo que cambia por dentro.** El cuerpo se vuelve azul transparente y se ven los huesos y los músculos que crecen, en rojo y blanco. Lo usan para las vértebras, los músculos del cuello y los huesos de las mejillas.
+3. **El fantasma de la forma final** (translúcido, del color de resalte) aparece sobre la mascota en "acabaría convertido en…". También aparece sobre los fósiles en la parte real.
+4. **Para la altura, ponen una silueta de persona con la medida** ("1,8 m"). Para el tamaño de una parte, una regla pegada a esa parte ("90 cm", "36 cm").
+5. **Un icono en un círculo en cada "es como…",** y el icono se mueve: el cuchillo de untar no corta el jamón, el indicador de tensión baja.
+6. **Golpes en cómic** ("¡ÑAC!", "¡CLONC!") cuando muerde o cuando un mordisco choca contra la armadura.
+7. **Contadores en la parte real** ("2 → 5 → 7 camellos"), un cartel con lugar y fecha ("PERÚ · 2008") y ◄◄ o ►► en los saltos de tiempo.
+8. **Al final, la mascota junto al animal final**, para comparar el tamaño, y luego el enemigo que retrocede con un "!".
+9. **Cámara:**
+   - casi siempre es un 3/4 desde arriba o de perfil, a media distancia, con el animal entero;
+   - corta a primer plano solo en la parte que cambia;
+   - el plano dura 1–3 s.
+10. **Sus modelos no son realistas:** son 3D muy simple, con pocos polígonos y colores lisos. Lo que los hace funcionar es que se entienden enseguida: un solo modelo, la parte que cambia de color, la medida y el icono.

@@ -15,31 +15,53 @@ Es el formato de `FORMATO_CAPAOCULTA.md` (secciones 7 y 8), con lo aprendido en 
 - **Barra de progreso de abajo un poco más ancha y un poco más arriba.** Hay que hacerlo con una opción nueva del kit, para no cambiar los videos viejos.
 - **Cada plano tiene que tener sentido y abrir una duda interesante.**
 
-## Guion para ElevenLabs (voz Liam)
+## Guion para ElevenLabs (voz Liam), v3 del guion (19 dic)
 
-`narration.txt`: 210 palabras, unos 55–58 s después de editar. El usuario pidió (19 dic) que fuera más rápido y durara menos. Se quitaron palabras y comas, que en ElevenLabs hacen pausas, y se dejaron los cinco problemas, las pausas antes de cada apodo y el 60 %.
+**`narration.txt`:** 230 palabras, unos 60–63 s después de editar. Se ajustó con tres Shorts más de CapaOculta (`FORMATO_CAPAOCULTA.md`, sección 9).
 
-| # | Problema (subtítulo rojo) | "It's like…" | El cambio (la parte en naranja) | Número | Apodo |
+- **Pausa antes de "it would turn into"** (los puntos suspensivos), como en sus tres primeras frases.
+- **El problema 1 dice "fits in your hand"** (ellos: "cabe en la mano"). El número exacto va en pantalla: 18 CM.
+- **Un superlativo, como su "los dientes de morder más grandes que se conocen":** "the biggest bird skull ever".
+- **Dudan donde hay que dudar:** "kicks that could break bones".
+- **Lo real empieza con "What if I told you…" y una afirmación que sorprende:** que estas aves cazaban en Florida. Termina con un giro: el ave se llama como uno de los buzos (*Titanis walleri*, por Ben Waller).
+- **Final:** "Now that saber-tooth comes back… and it's the one that runs." Es como su "el que da un paso atrás es el búfalo".
+
+| # | Problema (subtítulo rojo) | Icono en un círculo ("It's like…") | El cambio | Número | Apodo |
 |---|---|---|---|---|---|
-| 1 | Mide 18 cm y aquí cazan dientes de sable | — ("It's a snack") | Todo el cuerpo crece | 18 CM → 2 M, más alto que tú | GROWTH SPURT |
-| 2 | Pesa demasiado para volar | Un avión que no despega | Las alas se encogen y las patas se alargan | 50 KM/H | STILTS |
-| 3 | El pico es para semillas | Un león comiendo alpiste | La cabeza crece con un gancho en la punta | 70 CM | MEAT HOOK (+ barra al 60 %) |
-| 4 | Si mueve la cabeza de lado, se rompe | Martillar con cristal | Las uniones del cráneo se sueldan; golpea de arriba abajo una y otra vez | — | HATCHET |
-| 5 | Las presas grandes se defienden | Boxear con un caballo | Las patas se vuelven armas | Patada que rompe huesos | BONE BREAKER |
+| 1 | Cabe en la mano; aquí cazan dientes de sable | — ("It's a snack") | Todo el cuerpo crece | 18 CM → 2 M y una silueta de persona de 1,8 m | GROWTH SPURT |
+| 2 | Ya no puede volar | Un avión con las ruedas atascadas | Las alas se encogen y las patas se alargan | 50 KM/H con un velocímetro | STILTS |
+| 3 | El pico es para semillas | Un león delante de un plato de alpiste | La cabeza crece con un gancho | Regla de 70 CM pegada a la cabeza | MEAT HOOK (+ barra al 60 %) |
+| 4 | Si mueve la cabeza de lado, se rompe | Un martillo de cristal que se agrieta | Rayos X del cráneo: las uniones se sueldan; golpea de arriba abajo con "¡TOC!" | — | HATCHET |
+| 5 | Las presas grandes se defienden | Un guante de boxeo contra un caballo | Rayos X de la pata: hueso y músculo crecen; patada con "¡CRAC!" | — | BONE BREAKER |
 
-**Lo real:**
-- Cuando se extinguieron los dinosaurios, aves como esta fueron de los grandes cazadores de Sudamérica.
-- En 1961, dos jóvenes buceando en un río de Florida sacaron del barro un hueso de ave gigante: las aves del terror habían llegado a Norteamérica.
+## Plan de animación (lo que pidió el usuario + lo visto en las referencias)
 
-**Final:** vuelve el dientes de sable y huye.
+1. **Resalte naranja, no lima.**
+   - La parte que cambia se pone naranja mientras cambia (el periquito de las fotos del usuario ya tiene la frente naranja).
+   - Cuando termina, **se queda con el color final del ave del terror**: gris y marrón con el cuello claro, como en las reconstrucciones que mandó el usuario.
+   - Así el periquito verde se va volviendo ave del terror por partes. En "sixty percent", 3 de las 5 partes ya tienen el color final.
+2. **El periquito es el perico frentinaranja** (*Eupsittula canicularis*) de las fotos del usuario:
+   - verde con el pecho amarillento y la frente naranja;
+   - corona azul y anillo amarillo alrededor del ojo;
+   - pico claro y plumas de vuelo azules.
+3. **Ave del terror según las reconstrucciones del usuario:**
+   - pico enorme y ganchudo, gris oscuro;
+   - cuello largo y claro, cuerpo marrón y gris con plumas;
+   - alas pequeñas y patas largas con garras.
 
-**Animales del ambiente:** para que haya variedad, sin mezclar épocas a lo loco.
-- **Dientes de sable:** *Thylacosmilus*, un pariente de los marsupiales.
-- **Gliptodonte:** como un armadillo gigante.
-- **Perezoso gigante:** *Megatherium*.
-- **Presas:** *Macrauchenia* y toxodontes.
-
-Los dinosaurios (T. rex y otros) solo salen en "When the dinosaurs died out". Las aves del terror vivieron después de ellos. Las aves son dinosaurios vivos, así que el periquito también lo es.
+   Modelo con más detalle que el Dunkleosteus: plumas en capas, sombras suaves y ojo con brillo.
+4. **Ambiente:** pradera sudamericana con hierba alta que se mueve, árboles sueltos y montañas con niebla.
+   - Animales de su época: *Thylacosmilus* (dientes de sable), gliptodonte, perezoso gigante y *Macrauchenia*.
+   - Los dinosaurios (huesos y siluetas) solo salen en "after the dinosaurs".
+5. **Fantasma naranja del ave del terror sobre el periquito** en "it would turn into a terror bird", como hacen ellos.
+6. **Rayos X** (azul transparente con hueso blanco) para el cráneo (arreglo 4) y la pata (arreglo 5).
+7. **Cámara:**
+   - 3/4 desde arriba o de perfil con el animal entero;
+   - corte a primer plano solo de la parte que cambia;
+   - un plano bajo para el ave final;
+   - planos de 1–3 s.
+8. **Barra de progreso de abajo más gruesa y un poco más arriba.** Será una opción nueva del kit (`progressBar:{h, y}`), para no cambiar los videos viejos.
+9. **Final:** el periquito junto al ave del terror, para comparar el tamaño. Luego el dientes de sable vuelve, ve al ave, sale un "!" y huye.
 
 ## Datos verificados y matices (para la descripción)
 
@@ -58,6 +80,7 @@ Los dinosaurios (T. rex y otros) solo salen en "When the dinosaurs died out". La
   - Los más cercanos son las chuñas (seriemas).
   - Los loros están en la misma rama grande de aves (Australaves), así que el periquito es un primo lejano. No va en la voz; puede ir en la descripción.
 - **El final con el dientes de sable es dramatizado.**
+- **Titanis walleri** se llama así por Ben Waller, uno de los dos buzos (Brodkorb, 1963). Vivió en Florida y Texas.
 
 ## Fuentes
 
