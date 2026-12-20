@@ -13,12 +13,7 @@ La versión 3D (`out/parakeet-terror-bird_with_music.mp4`) se descartó porque n
 - Animales reconocibles: el dientes de sable es el mismo dibujo del video anterior; también salen un caballo sudamericano (Hippidion), un roedor y una silueta de T. rex.
 - La barra de progreso de abajo es más ancha (22 px) y está más arriba. Después de subirlo, mira en el móvil que la interfaz de YouTube no la tape.
 
-Música, unos 6 dB por debajo de la voz:
-
-- *Volatile Reaction* durante los cinco problemas, hasta "This is its BONE BREAKER" (50,7 s).
-- *Heroic Age* desde "What if I told you…" (50,85 s).
-
-Las dos son de Kevin MacLeod con licencia CC BY 4.0: **hay que poner el crédito en la descripción** (ya está abajo).
+Música: la canción que mandó el usuario (`music_user.mp3`, "curiosidad_completa") durante todo el video, desde su segundo 0. Queda unos 6 dB por debajo de la voz y baja un poco más mientras se habla. Mezcla final: −14,2 LUFS, pico −1,6 dBFS. La v2 ya no usa las canciones de Kevin MacLeod, así que su crédito se quitó de la descripción. Si esta canción pide crédito o licencia, añádelo.
 
 `out/parakeet-terror-bird_v2.mp4` es la misma versión sin música, por si prefieres poner una canción dentro de la app de YouTube.
 
@@ -40,8 +35,6 @@ What if your parakeet had to survive in prehistoric South America?
 This is a "what if": your parakeet would not evolve into a terror bird, and it isn't its descendant. Terror birds (phorusrhacids) were flightless predators that lived in South America from about 60 million years ago, after the non-avian dinosaurs died out. Their closest living relatives are the seriemas; parrots sit in the same big branch of birds (Australaves), so your parakeet is a distant cousin. Pet parakeets are about 18–24 cm long. The saber-tooth in the video is drawn as a generic saber-toothed cat; the saber-toothed hunter that shared South America with terror birds for most of their history was Thylacosmilus, a relative of marsupials, not a true cat. Kelenken stood about 2 m tall and had the largest skull of any known bird, 71.6 cm long. The 50 km/h top speed comes from a model of Patagornis leg bones (Blanco & Jones, 2005), and the same study estimates that Mesembriornis could kick hard enough to break bones: both are estimates. CT scans of Andalgalornis (Degrange et al., 2010) show a rigid skull, strong up and down but weak sideways, which fits repeated hatchet-like strikes straight down. Titanis walleri was found by Ben Waller and Robert Allen while scuba diving in the Santa Fe River, Florida, in the early 1960s, and was named in 1963 by Pierce Brodkorb after Waller; it lived in Florida and Texas. The saber-tooth running away at the end is dramatized. Look at your parakeet again.
 
 Sources: Blanco & Jones, Proc. R. Soc. B (2005); Degrange et al., PLoS ONE (2010); Florida Museum of Natural History, Titanis walleri; Brodkorb (1963)
-
-Music: "Volatile Reaction" and "Heroic Age" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0/)
 
 ## Comentario fijado
 
