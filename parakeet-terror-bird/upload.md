@@ -18,7 +18,7 @@ Música: la canción que mandó el usuario (`music_user.mp3`, "curiosidad_comple
 
 `out/parakeet-terror-bird_v2.mp4` es la misma versión sin música, por si prefieres poner una canción dentro de la app de YouTube.
 
-Miniatura: `thumbnail_v2.png`, con "×12" grande arriba (18 cm → 2,3 m), como el ×60 del dientes de sable y el ×40 del pez dorado. El ave del terror baja el pico abierto hacia el periquito, diminuto en su roca, que va marcado con un círculo y una flecha rojos. Se genera así:
+**Miniatura para subir: `thumbnail.jpg`.** Es el diseño del usuario (`thumbnail_es.jpg`, en español) con el texto pasado a inglés: "TERROR BIRD" en amarillo y "YOUR PARAKEET" en blanco, en la fuente Luckiest Guy con contorno oscuro. Se borró el texto original y se rellenó con el cielo de alrededor. El borrador anterior (×12) es `thumbnail_v2.png`.
 
 ```bash
 cd Mauricio-New-Plantels && node tools/thumb.js ../parakeet-terror-bird/video_v2.js ../parakeet-terror-bird/thumbnail_v2.png t2Thumb
