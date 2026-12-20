@@ -6,6 +6,7 @@ La versión 3D (`out/parakeet-terror-bird_with_music.mp4`) se descartó porque n
 
 - Gancho simple: el periquito cae del cielo entre nubes, aterriza en su roca a los 0,95 s y, en "terror bird", el ave del terror ya formada cae a su lado y lo mira desde arriba. Comprobación: luz 123, contraste 51, movimiento 34 ("Gancho OK"). La tira está en `hook_v2.png`.
 - Un solo protagonista por toma. El ave siempre se ve de perfil y entera, o la cámara se acerca a la parte que cambia (cabeza, patas, pie).
+- **Las 5 casillas de problemas** arriba, como en el video del dientes de sable. Salen en "Problem one" con los números del 1 al 5 y se van encendiendo en naranja cuando llega cada problema ("Problem one" y luego cada "but"). Reciben un check verde en el apodo de su arreglo (GROWTH SPURT, STILTS, MEAT HOOK, HATCHET, BONE BREAKER), se van en "What if I told you" y vuelven, todas con check, en "fix by fix".
 - Cinco problemas y cinco arreglos. Cada arreglo termina con una pausa y el apodo ("…This is its MEAT HOOK"), y el problema siguiente llega enseguida con "but".
 - La parte que cambia brilla **naranja** mientras cambia y luego toma el color del ave del terror (marrón, cuello claro, pico gris oscuro). Durante un rato el ave es mitad periquito, mitad ave del terror.
 - Contadores: 18 CM en la mano, 2,1 M al crecer, 0 → 50 KM/H corriendo, 70 CM de cabeza, barra al 60 %.

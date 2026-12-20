@@ -70,7 +70,10 @@ const ticks = (t0, t1, n, g = .26) => { for (let i = 0; i < n; i++) add(t0 + i*(
 add(0, 'drop', 1.0, .95); add(.5, 'whoosh', .4, .3); add(.95, 'pop', .5); add(.96, 'hit', .3); add(1.6, 'whoosh', .35, .5); add(a.prehistoric, 'rumble', .35, .9);
 add(a.turn, 'creep', .3, .5); add(a.terror0, 'sting', 1.0); add(a.terror0 + .01, 'boom', .7);
 // problem one
-add(a.p1, 'whoosh', .3, .3); add(a.p1 + .02, 'stamp', .5); add(a.fits, 'pop', .5); add(a.hand, 'ding', .45);
+add(a.p1, 'whoosh', .3, .3); add(a.p1 + .02, 'stamp', .5);
+// the 5 problem slots: each lights up with a pop on its problem, and gets a check (ding) on its fix's nickname
+add(a.p1 + .3, 'pop', .4); ['but1', 'but2', 'but3', 'but4'].forEach(k => add(a[k] + .02, 'pop', .42)); add(a.meat + .1, 'ding', .45); add(a.hatchet + .1, 'ding', .45);
+ add(a.fits, 'pop', .5); add(a.hand, 'ding', .45);
 add(a.hunters - .25, 'whoosh', .5, .4); add(a.hunters, 'creep', .35, .6); add(a.saber, 'scrape', .45, .4); add(a.saber + .1, 'sting', .5);
 add(a.snack0 - .1, 'whoosh', .4, .3); add(a.snack, 'stamp', .6); add(a.snack + .01, 'hit', .4);
 // fix 1: growth in pops, a person for scale

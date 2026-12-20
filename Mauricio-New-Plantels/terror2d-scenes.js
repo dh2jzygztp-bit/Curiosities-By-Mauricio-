@@ -303,6 +303,38 @@ S.t2End = (c, t) => { const st = stateAt(t), h = hOf(FIN()), tp = A('parakeet9')
   frame(c, t, C, z => { T.bird2d(c, 0, 0, st, {t, z, ...pose}); if (t > tp){ T.rock(c, px, 0, ROCK, z); T.bird2d(c, px, rockTop, {...T.STATE(0), hl: {}}, {t, z, dir: -1, look: [.5, -.9], gape: .15}); } });
   if (t > tp){ const q = P2(C, [px, rockTop - 70]); lab(c, '18 CM', q[0], q[1] - 70, 70, tin(t, tp, tp + .25)); }
 };
+
+// =====================================================================================================
+//  The 5 problems along the top (screen space, between the phone's top icons and the captions): they pop in on
+//  "Problem one", each lights up orange when its problem starts ("Problem one", then each "but") and gets a green
+//  check on its fix's nickname. They leave on "What if I told you" and come back, all ticked, on "fix by fix".
+// =====================================================================================================
+function slotTimes(){ return {inT: A('p1'), on: [A('p1') + .3, A('but1'), A('but2'), A('but3'), A('but4')],
+  done: [A('growth'), A('stilts'), A('meat'), A('hatchet'), A('bone6')].map(v => v + .08), out: A('what'), back: A('andso'), f0: A('fix9'), f1: A('turned9')}; }
+function slots(c, t){ const S5 = slotTimes(); let vis, out = 0, backK = 0;
+  if (t >= S5.inT && t < S5.out + .5){ vis = 'main'; out = easeIn(tin(t, S5.out, S5.out + .45)); }
+  else if (t >= S5.back){ vis = 'end'; backK = 1; } else return;
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+  const step = (S5.f1 - S5.f0)/5;
+  for (let i = 0; i < 5; i++){
+    const inU = vis === 'main' ? popIn(t, S5.inT + i*.07, .3) : popIn(t, S5.back + i*.05, .3); if (inU <= 0) continue;
+    const x = 540 + (i - 2)*136, y = 168 - out*330 + Math.sin(t*2.2 + i)*3;
+    const on = vis === 'end' || t >= S5.on[i], done = vis === 'end' || t >= S5.done[i], cur = on && !done;
+    const ping = vis === 'end' ? .3*bump(t, S5.f0 + i*step*.9, .35) : .18*bump(t, S5.on[i], .3) + .25*bump(t, S5.done[i], .3);
+    const sc = inU*(1 + ping + (cur ? .05*Math.sin(t*9) : 0));
+    c.save(); c.translate(x, y); c.scale(sc, sc);
+    c.shadowColor = cur ? 'rgba(255,150,30,.95)' : 'rgba(0,0,0,.35)'; c.shadowBlur = cur ? 34 : 12; c.shadowOffsetY = cur ? 0 : 5;
+    const g = c.createLinearGradient(0, -56, 0, 56);
+    if (done){ g.addColorStop(0, '#8CFF96'); g.addColorStop(1, '#2FB84A'); } else if (cur){ g.addColorStop(0, '#FFD460'); g.addColorStop(1, '#FF8A1E'); } else { g.addColorStop(0, 'rgba(255,255,255,.92)'); g.addColorStop(1, 'rgba(226,232,238,.92)'); }
+    c.fillStyle = g; c.beginPath(); c.roundRect(-54, -54, 108, 108, 24); c.fill(); c.shadowColor = 'rgba(0,0,0,0)';
+    c.lineWidth = 7; c.strokeStyle = '#2B2230'; c.stroke();
+    if (done){ const k = vis === 'end' ? 1 : tin(t, S5.done[i], S5.done[i] + .22); c.strokeStyle = '#FFFFFF'; c.lineWidth = 15; c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath(); c.moveTo(-27, 2); c.lineTo(lerp(-27, -8, clamp(k*2)), lerp(2, 22, clamp(k*2))); if (k > .5) c.lineTo(lerp(-8, 28, (k - .5)*2), lerp(22, -24, (k - .5)*2)); c.stroke(); }
+    else { c.font = '800 68px "Baloo 2", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = cur ? '#FFFFFF' : 'rgba(43,34,48,.6)';
+      if (cur){ c.lineWidth = 8; c.strokeStyle = '#B4520E'; c.lineJoin = 'round'; c.strokeText(String(i + 1), 0, 6); } c.fillText(String(i + 1), 0, 6); }
+    c.restore(); }
+  c.restore(); }
+for (const k of Object.keys(S)) if (/^t2(?!Thumb|Test)/.test(k)){ const f = S[k]; S[k] = (c, t, ...r) => { f(c, t, ...r); slots(c, t); }; }
 S.t2Thumb = (c, t) => S.t2Open(c, A('bird0') + .25);
 window.T2S.stateAt = stateAt;
 
