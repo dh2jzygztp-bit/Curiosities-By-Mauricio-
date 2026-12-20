@@ -88,7 +88,7 @@ S.t2P1 = (c, t) => {
   if (t < tH){ const HY = -420, top = HY - 18;   // the hand, in the air; the parakeet stands on the palm
     const C = camAt(t, [[A('p1'), 0, top - 40 - 120/5.2, 5.2], [tH, 0, top - 38 - 120/5.8, 5.8]], {p: [[A('p1'), .06], [A('fits'), .05]]});
     frame(c, t, C, z => { T.hand(c, 0, HY + 4, .55, z); T.bird2d(c, -4, top, st0, {t, z, look: [.3, .2], noShadow: true}); });
-    const a = P2(C, [-48, top]), b = P2(C, [-48, top - 62]); U().mline(c, a, b, tin(t, A('hand'), A('hand') + .3), {w: 9, tick: 24}); lab(c, '18 CM', a[0] - 170, (a[1] + b[1])/2, 96, tin(t, A('hand'), A('hand') + .3));
+    const a = P2(C, [-48, top]), b = P2(C, [-48, top - 62]); U().mline(c, a, b, tin(t, A('hand'), A('hand') + .3), {w: 9, tick: 24}); lab(c, '18 CM', a[0] + 10, b[1] - 85, 96, tin(t, A('hand'), A('hand') + .3));
     return; }
   if (t < tS){ // the saber-tooth, close on its head: it growls and the sabers glint
     const C = camAt(t, [[tH, -170, -330, 2.0], [tS, -190, -340, 2.5]], {p: [[A('saber'), .08]], sh: [[A('saber'), 12]]});
