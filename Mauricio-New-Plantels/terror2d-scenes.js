@@ -335,7 +335,17 @@ function slots(c, t){ const S5 = slotTimes(); let vis, out = 0, backK = 0;
     c.restore(); }
   c.restore(); }
 for (const k of Object.keys(S)) if (/^t2(?!Thumb|Test)/.test(k)){ const f = S[k]; S[k] = (c, t, ...r) => { f(c, t, ...r); slots(c, t); }; }
-S.t2Thumb = (c, t) => S.t2Open(c, A('bird0') + .25);
+// the thumbnail: the terror bird lowers its open beak over the tiny parakeet on its rock; "×12" (18 cm → 2.3 m)
+S.t2Thumb = (c) => { const t = 1.2, cm = {x: 30, y: -500, z: 1.38, sx: 0, sy: 0}, px = -240;
+  c.save(); c.filter = 'contrast(1.18) saturate(1.2)';
+  frame(c, t, cm, z => { T.rock(c, px, 0, ROCK, z); T.bird2d(c, px, rockTop, {...T.STATE(0), hl: {}}, {t, z, look: [.7, -.9], gape: .35});
+    T.bird2d(c, 400, 0, FIN(), {t, z, dir: -1, ...strikePose(.5), gape: .95, look: [.6, .9]}); }, {dusk: .2});
+  c.restore(); U().vig(c, .55);
+  const q = P2(cm, [px, -80]); c.save(); c.strokeStyle = '#FF2A1A'; c.lineWidth = 14; c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 10;
+  c.beginPath(); c.ellipse(q[0], q[1], 105, 95, 0, 0, TAU); c.stroke();
+  c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(q[0] - 30, q[1] - 290); c.lineTo(q[0] - 8, q[1] - 125); c.moveTo(q[0] - 52, q[1] - 170); c.lineTo(q[0] - 8, q[1] - 125); c.lineTo(q[0] + 30, q[1] - 178); c.stroke(); c.restore();
+  lab(c, '×12', 540, 360, 330, 1, {rot: -.04});
+};
 window.T2S.stateAt = stateAt;
 
 S.t2Test = (c, t) => {

@@ -18,7 +18,7 @@ Música: la canción que mandó el usuario (`music_user.mp3`, "curiosidad_comple
 
 `out/parakeet-terror-bird_v2.mp4` es la misma versión sin música, por si prefieres poner una canción dentro de la app de YouTube.
 
-Miniatura: `thumbnail_v2.png` (el ave del terror gritando junto al periquito). Se genera así:
+Miniatura: `thumbnail_v2.png`, con "×12" grande arriba (18 cm → 2,3 m), como el ×60 del dientes de sable y el ×40 del pez dorado. El ave del terror baja el pico abierto hacia el periquito, diminuto en su roca, que va marcado con un círculo y una flecha rojos. Se genera así:
 
 ```bash
 cd Mauricio-New-Plantels && node tools/thumb.js ../parakeet-terror-bird/video_v2.js ../parakeet-terror-bird/thumbnail_v2.png t2Thumb
