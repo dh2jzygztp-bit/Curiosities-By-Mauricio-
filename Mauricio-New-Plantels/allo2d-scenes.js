@@ -39,34 +39,49 @@ const run = (c, t, a) => { if (a <= 0) return; c.save(); c.setTransform(1, 0, 0,
 const floorCracks = (c, x, y, s, a) => { if (a <= 0) return; c.save(); c.translate(x, y); c.scale(s, s*.36); c.globalAlpha = clamp(a); c.strokeStyle = 'rgba(70,30,16,.8)'; c.lineWidth = 10; c.lineCap = c.lineJoin = 'round'; for (const p of [[[0, 0], [-90, -30], [-170, 30], [-300, 0]], [[0, 0], [90, 50], [190, 10], [310, 60]], [[0, 0], [-40, 100], [-130, 150]], [[0, 0], [40, -90], [140, -130]], [[0, 0], [60, 130], [30, 220]], [[0, 0], [-70, -110], [-180, -140]]]){ c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); } c.restore(); };
 
 // =====================================================================================================
-//  0 – Problem: the gecko on the rug at home; a Stegosaurus falls into the living room. On "this" the Allosaurus, fully formed, slams down beside it
+//  0 – Problem: the gecko on the rug at home; a Stegosaurus falls into the living room. The gecko bites its leg: nothing. The Allosaurus, fully
+//  formed, rams it out of the room; on "this" a mad zoom into its mouth and a VHS rewind back to the small gecko
 // =====================================================================================================
-const LAND = .75, SY = 1330, GX = 560, GYY = 1650;
-function home(c, t, camz){ // the room, the falling Stegosaurus and the gecko, in screen px
-  const tL = A('this0') - .03, tGo = A('it0') - .05;
-  const T0 = .32, by = t >= LAND ? SY : 640 + (SY - 640)*((t + T0)**2 - T0**2)/((LAND + T0)**2 - T0**2);
-  T.room(c, t);
-  if (t < tL + .02){ const go = easeIn(tin(t, tGo, tL))*1500, sh = clamp((by - 640)/690);
-    c.fillStyle = `rgba(60,24,10,${lerp(.1, .3, sh)})`; c.beginPath(); c.ellipse(540 - go, SY + 4, lerp(180, 430, sh), lerp(18, 40, sh), 0, 0, TAU); c.fill();
-    floorCracks(c, 540, SY + 14, 1.35, tin(t, LAND, LAND + .06));
-    const tilt = t < LAND ? -.3*(1 - sh)**1.2 : 0; c.save(); c.translate(540, by - 250); c.rotate(tilt); c.translate(-540, -(by - 250));
-    bigStego(c, 540 - go, by, 960, {t, dir: t < tGo - .1 ? 1 : -1, wide: t < 1.05 || t > tGo - .2, angry: t > 1.05 && t < tGo - .2, noShadow: true, sq: bump(t, LAND, .2), tail: t < LAND ? .35 : .2*Math.sin(t*7)*tin(t, 1.2, 1.4), neck: t < LAND ? .8 : lerp(.8, .1, tin(t, 1.0, 1.3)), ph: t*17, walk: tin(t, tGo, tGo + .1), look: [.3, .5]}, camz); c.restore(); }
-  else { const k = tin(t, tL, tL + .001); floorCracks(c, 560, SY + 14, 1.7, k); 
-    big(c, 440, SY + 10, 960, FIN(), {t, gape: .15 + .75*opn(t, tL + .06, .14, A('p1') - .12, .2), pitch: -8*tin(t, tL, tL + .15), look: [.3, .7], arm: .8, noShadow: false}, camz); }
-  // the gecko in front: it looks up, jumps at the crash, crouches to hunt on "hunt", and freezes under the Allosaurus
-  const jy = (t > LAND && t < LAND + .34 ? Math.sin((t - LAND)/.34*Math.PI)*170 : 0) + (t > tL && t < tL + .34 ? Math.sin((t - tL)/.34*Math.PI)*120 : 0), hunt = ease(tin(t, .95, 1.2))*(1 - tin(t, tGo, tGo + .2));
-  big(c, GX, GYY - jy, 640, GK(), {t, dir: t > tGo && t < tL ? -1 : 1, pitch: -20*(1 - hunt)*(t < tGo ? 1 : .8), look: [.35, -.75*(1 - hunt)], angry: hunt, sag: .7*hunt, tail: .35*Math.sin(t*16)*hunt, pupil: t < LAND || t > tL ? .62 : .42, noShadow: jy > 4}, camz);
-  if (jy > 4){ c.fillStyle = 'rgba(60,24,10,.25)'; c.beginPath(); c.ellipse(GX, GYY + 6, 210, 18, 0, 0, TAU); c.fill(); }
-  return {by, tL}; }
-S.a2Open = (c, t) => { const tL = A('this0') - .03, tGo = A('it0') - .05;
-  const C = camAt(t, [[0, 540, 1010, 1.03], [LAND, 540, 1060, 1.12, 'i'], [.95, 540, 1090, 1.16, 'o'], [1.22, GX + 110, 1470, 1.75, 'o'], [A('stego0') - .02, GX + 120, 1460, 1.8], [A('stego0') + .22, 690, 1240, 1.36, 'o'], [tGo, 680, 1230, 1.44], [tL - .08, GX + 60, 1330, 1.35], [tL + .1, 540, 1080, 1.05, 'o'], [A('p1'), 560, 1050, 1.14]],
-    {p: [[LAND, .12], [tL, .1]], sh: [[LAND, 38], [tL, 46]]});
-  c.save(); apply(c, C); const h = home(c, t, C.z); if (t < LAND) { c.save(); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineCap = 'round'; for (let i = 0; i < 12; i++){ c.lineWidth = 6 + (i % 3)*4; const x = 130 + i*76, y = h.by - 470 - ((i*97) % 210); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 190); c.stroke(); } c.restore(); } c.restore();
-  { const q = P2(C, [540, SY]); I().dust(c, q[0], q[1], t, LAND, 640*C.z, 5); const q2 = P2(C, [560, SY]); I().dust(c, q2[0], q2[1], t, tL, 760*C.z, 8); }
-  if (t > .6 && t < tL) { const e = P2(C, [GX + 210, GYY - 130]); if (t < LAND + .5 && t > LAND) lab(c, '!', e[0] + 60, e[1] - 120, 170, tin(t, LAND, LAND + .12)*(1 - tin(t, LAND + .4, LAND + .5)), WHITE); }
-  if (t > tGo + .1 && t < tL) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(20,14,50,${.42*tin(t, tGo + .1, tL)})`; c.fillRect(0, 0, W, H); c.restore(); }   // a shadow falls over the room
-  U().vig(c, .4); U().flash(c, t, LAND, .35, .18); U().flash(c, t, tL, .45, .2);
+const LAND = .75, SY = 1330, GX = 560, GYY = 1650, GL = 740;
+const RAM = () => A('it0') - .03, RW = () => A('this0') + .36;   // the Allosaurus rams the Stegosaurus out of the room; the picture rewinds
+const BITE = [585, 1262];                                       // where the gecko hangs from the Stegosaurus' front leg
+function home(c, t, camz, o = {}){ // the room, the falling Stegosaurus, the gecko and the Allosaurus, in screen px
+  const tR = RAM(), tI = tR + .07, tJ = A('stego0'), tB = tJ + .2, tF = tR - .3, T0 = .32, by = (t >= LAND ? SY : 640 + (SY - 640)*((t + T0)**2 - T0**2)/((LAND + T0)**2 - T0**2)) - (o.lift || 0);
+  T.room(c, t); const sh = clamp((by - 640)/690), dI = Math.max(0, t - tI);
+  if (t >= LAND) floorCracks(c, 540, SY + 14, 1.35, tin(t, LAND, LAND + .06));
+  if (dI < .5 && by > -300){ const x = 540 + dI*3300, y = by - 1500*dI + 2200*dI*dI, kick = bump(t, tF - .06, .3);
+    if (!dI){ c.fillStyle = `rgba(60,24,10,${lerp(.1, .3, sh)})`; c.beginPath(); c.ellipse(540, SY + 4, lerp(180, 430, sh), lerp(18, 40, sh), 0, 0, TAU); c.fill(); }
+    c.save(); c.translate(x, y - 250); c.rotate(t < LAND ? -.3*(1 - sh)**1.2 : dI*3.4); c.translate(-x, -(y - 250));
+    bigStego(c, x, y, 960, {t, dir: 1, wide: t < 1.05 || dI > 0, noShadow: true, sq: bump(t, LAND, .2) + .5*bump(t, tI - .02, .15), tail: t < LAND ? .35 : .16*Math.sin(t*6)*tin(t, 1.2, 1.4), neck: t < LAND ? .8 : lerp(.8, .1, tin(t, 1.0, 1.3)), ph: 1.2 + 1.6*kick, walk: .8*kick, look: t > tB && !dI ? [-.7, .75] : [.3, .5]}, camz); c.restore(); }
+  // the Allosaurus, already formed, charges in from the left
+  if (t > tR - .1){ const u = easeOut(tin(t, tR - .1, tR + .2)), ax = lerp(-1050, 440, u); if (t > tI) floorCracks(c, 560, SY + 14, 1.7, 1);
+    big(c, ax, SY + 10, 960, FIN(), {t, gape: o.gape ?? (.15 + .8*(1 - ease(tin(t, tR + .25, tR + .5))) + .3*Math.sin(t*3)*tin(t, tR + .5, tR + .6)), pitch: lerp(6, -4, tin(t, tI, tI + .25)), dip: .16*(1 - tin(t, tI, tI + .3)), look: [.3, .7], arm: .8, ph: t*20, walk: 1 - tin(t, tR + .08, tR + .2)}, camz); }
+  // the gecko: looks up, jumps at the crash, crouches ("hunt"), leaps at the Stegosaurus' leg and bites; it doesn't even notice, and kicks it away
+  const hunt = ease(tin(t, .95, 1.2))*(1 - tin(t, tF, tF + .1)), lp = ease(tin(t, tJ - .04, tB)), bk = tin(t, tF, tR + .04), on = t < tF ? lp : 1 - bk, arc = bump(t, tJ - .04, .24)*150 + Math.sin(bk*Math.PI)*330*(t >= tF ? 1 : 0);
+  const jy = (t > LAND && t < LAND + .3 ? Math.sin((t - LAND)/.3*Math.PI)*170 : 0) + (t > tI && t < tI + .36 ? Math.sin((t - tI)/.36*Math.PI)*130 : 0), hang = on > .98 ? 1 : 0;
+  const len = lerp(GL, 330, on), x = lerp(GX, BITE[0], on), y = lerp(GYY, BITE[1], on) - arc - jy, rot = -.34*on + (t >= tF ? -bk*TAU*1 : 0) + hang*.09*Math.sin(t*26);
+  if (on < .02){ c.fillStyle = 'rgba(60,24,10,.25)'; c.beginPath(); c.ellipse(GX, GYY + 6, jy > 4 ? 230 : 290, 20, 0, 0, TAU); c.fill(); }
+  c.save(); c.translate(x, y - len*.08); c.rotate(rot); big(c, 0, len*.08, len, GK(), {t, pitch: -20*(1 - hunt)*(1 - on), look: hang ? [.4, .1] : [.35, -.75*(1 - hunt)], angry: Math.max(hunt, on), gape: .55*bump(t, tJ - .04, .26) + .12*hang, sag: .7*hunt*(1 - on), tail: .35*Math.sin(t*16)*hunt, pupil: t < LAND || t > tF ? .62 : .42, noShadow: true}, camz); c.restore();
+  return {by}; }
+const streaks = (c, y0) => { c.save(); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineCap = 'round'; for (let i = 0; i < 12; i++){ c.lineWidth = 6 + (i % 3)*4; const x = 130 + i*76, y = y0 - 470 - ((i*97) % 210); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 190); c.stroke(); } c.restore(); };
+S.a2Open = (c, t) => { const tR = RAM(), tI = tR + .07, tC = A('this0'), tW = RW(), tE = A('p1'), tJ = A('stego0');
+  if (t >= tW){ // VHS rewind: everything undoes itself until the gecko is alone and small again
+    const u = tin(t, tW, tE - .02), b = lerp(tC, 0, ease(u*1.12)), lift = 1500*tin(u, .72, .95); const C = {x: 540, y: lerp(1080, 1020, u), z: 1.02, sx: 0, sy: 0}; c.save(); apply(c, C); home(c, b, C.z, {lift}); c.restore(); FX.vhsRewind(c, t, 1 - .5*tin(u, .85, 1), {y: 560, size: 66}); U().vig(c, .22); return; }
+  if (t >= tC){ // "THIS": the camera goes mad, jolt by jolt, and ends inside its mouth
+    const g = lerp(.5, 1.25, ease(tin(t, tC, tC + .16))), k = 960/SZ(FIN()), P = T.pts(FIN(), 0, 0, {t, gape: g, pitch: -4}), at = p => [440 + p[0]*k, SY + 10 + p[1]*k], E = at(P.eye), N = at(P.snout), J = at(P.joint), Q = at(P.chin), D = [lerp(J[0], (N[0] + Q[0])/2, .5), lerp(J[1], (N[1] + Q[1])/2, .5)];
+    const K = [[0, 540, 1090, 1.1, 0], [.05, E[0] - 30, E[1] + 60, 2.0, -.17], [.11, N[0] - 60, N[1] + 40, 1.55, .15], [.17, E[0], E[1], 4.2, -.1], [.23, N[0] - 90, N[1] + 110, 2.3, .2], [.28, D[0] + 20, D[1], 3.4, -.14], [.36, D[0], D[1], 10, .05]], d = t - tC; let i = 1; while (i < K.length - 1 && d > K[i][0]) i++;
+    const a = K[i - 1], b = K[i], u = easeOut(tin(d, a[0], b[0])), C = {x: lerp(a[1], b[1], u), y: lerp(a[2], b[2], u), z: Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u)), sx: Math.sin(d*131)*26, sy: Math.cos(d*113)*26}, rot = lerp(a[4], b[4], u);
+    c.save(); c.translate(W/2, H/2); c.rotate(rot); c.translate(-W/2, -H/2); apply(c, C); home(c, t, C.z, {gape: g}); c.restore(); radial(c, t, .6); U().vig(c, .3); return; }
+  const C = camAt(t, [[0, 540, 1010, 1.03], [LAND, 540, 1060, 1.12, 'i'], [.95, 540, 1110, 1.16, 'o'], [1.2, GX + 90, 1480, 1.5, 'o'], [tJ - .04, GX + 90, 1475, 1.54], [tJ + .2, 740, 1160, 1.42, 'o'], [tR - .3, 735, 1165, 1.56], [tR - .02, 560, 1120, 1.1], [tC, 540, 1090, 1.1]],
+    {p: [[LAND, .12], [tJ + .2, .05], [tI, .1]], sh: [[LAND, 38], [tI, 52]]});
+  c.save(); apply(c, C); const h = home(c, t, C.z); if (t < LAND) streaks(c, h.by); c.restore();
+  { const q = P2(C, [540, SY]); I().dust(c, q[0], q[1], t, LAND, 640*C.z, 5); const q2 = P2(C, [500, SY]); I().dust(c, q2[0], q2[1], t, tI, 700*C.z, 8); U().burst(c, q2[0] + 120, q2[1] - 330, t, tI, 330, '255,250,220', 16); }
+  if (t > LAND && t < LAND + .5){ const e = P2(C, [GX + 240, GYY - 150]); lab(c, '!', e[0] + 60, e[1] - 120, 170, tin(t, LAND, LAND + .12)*(1 - tin(t, LAND + .4, LAND + .5)), WHITE); }
+  if (t > tJ + .3 && t < tR - .32){ const e = P2(C, [1010, 960]); lab(c, '?', e[0], e[1], 170, tin(t, tJ + .32, tJ + .46), WHITE); }
+  U().vig(c, .22); U().flash(c, t, LAND, .35, .18); U().flash(c, t, tI, .5, .16);
 };
+// white lines rushing in from the edges
+function radial(c, t, a){ c.save(); c.strokeStyle = `rgba(255,255,255,${a})`; c.lineCap = 'round'; for (let i = 0; i < 18; i++){ const g = i/18*TAU + Math.floor(t*30)*.7, r0 = 700 + ((i*173) % 260); c.lineWidth = 6 + (i % 3)*5; c.beginPath(); c.moveTo(W/2 + Math.cos(g)*r0, H/2 + Math.sin(g)*r0*1.25); c.lineTo(W/2 + Math.cos(g)*1300, H/2 + Math.sin(g)*1300*1.25); c.stroke(); } c.restore(); }
 
 // =====================================================================================================
 //  PROBLEM 1  "a stegosaurus weighs as much as a rhino. So your gecko grows thirty thousand times heavier… GIANT MODE"
@@ -219,7 +234,7 @@ S.a2Heal = (c, t) => { const tA = A('it8') - .06;
 S.a2Stare = (c, t) => { const tR = A('remember') - .1, tS = A('stares') - .12, dk = ease(tin(t, A('like') - .15, A('like') + .15))*(1 - tin(t, tR, tR + .15));
   if (t >= tR){ // back at home, the gecko looks up: the same picture as frame 0
     const e = window.ALT.total, k = tin(t, e - .12, e); const C = camAt(t, [[tR, GX + 60, 1420, 1.5], [e - .02, 540, 1010, 1.03, 'io']]); c.save(); apply(c, C); T.room(c, t); const by = 640 - 900*(1 - k); if (k > 0){ c.fillStyle = `rgba(60,24,10,${.1*k})`; c.beginPath(); c.ellipse(540, SY + 4, 180, 18, 0, 0, TAU); c.fill(); c.save(); c.translate(540, by - 250); c.rotate(-.3); c.translate(-540, -(by - 250)); bigStego(c, 540, by, 960, {t: 0, wide: true, noShadow: true, tail: .35, neck: .8, look: [.3, .5]}, C.z); c.restore(); }
-    big(c, GX, GYY, 640, GK(), {t, pitch: -20*tin(t, tR, tR + .4), look: [.35, -.75*tin(t, tR, tR + .4)], pupil: .55, blink: bump(t, tR + .05, .2)}, C.z); c.restore(); U().vig(c, .4); return; }
+    c.fillStyle = 'rgba(60,24,10,.25)'; c.beginPath(); c.ellipse(GX, GYY + 6, 290, 20, 0, 0, TAU); c.fill(); big(c, GX, GYY, GL, GK(), {t, noShadow: true, pitch: -20*tin(t, tR, tR + .4), look: [.35, -.75*tin(t, tR, tR + .4)], pupil: .55, blink: bump(t, tR + .05, .2)}, C.z); c.restore(); U().vig(c, .22); return; }
   const C = camAt(t, [[A('so9'), 540, 1000, 1.0], [tS, 540, 1060, 1.1], [tS + .18, 540, 1190, 1.55, 'o'], [A('like') - .12, 540, 1180, 1.65], [A('like') + .2, 540, 1000, 1.0, 'o'], [tR, 540, 990, 1.05]], {p: [[A('stares'), .09], [A('that9'), .06]], sh: [[A('that9'), 10]]});
   c.save(); apply(c, C); T.room(c, t, {dark: dk*.9, noRug: true, noSofa: true, gy: 1470, wx: 1010});
   // the shadow it throws on the wall

@@ -139,6 +139,12 @@ def kick():
     t = T(0.5); body = np.sin(2 * np.pi * np.cumsum(70 + 160 * np.exp(-t / 0.025)) / SR) * env(len(t), 0.001, 0.12)
     snap = filt(noise(0.5), lo=900, hi=6000) * env(len(t), 0.0003, 0.025)
     return norm(body + 0.9 * snap) * 0.95
+def rewind(length=0.35):
+    """a tape running backwards: chattering squeals over hiss, cut dead at the end"""
+    t = T(length); u = t / length; f = 900 + 1500 * u + 420 * np.sin(2 * np.pi * 19 * t)
+    sq = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.6 + 0.4 * np.sin(2 * np.pi * 34 * t))
+    x = filt(sq, lo=600, hi=3800, order=2) + 0.5 * filt(noise(length), lo=1500, hi=7000)
+    return norm(x) * np.minimum(1, t / 0.01) * np.minimum(1, (length - t) / 0.008) * 0.4
 def creep(length=1.5):
     """a rising dread: noise and two clashing tones climbing to a cut"""
     t = T(length); u = t / length
@@ -226,7 +232,7 @@ def drop(hit_at=0.75):
         _place(out, g * r.uniform(0.1, 0.28), t0)
     return norm(out) * 0.95
 
-SFX = {'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
+SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone, 'drop': drop}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
