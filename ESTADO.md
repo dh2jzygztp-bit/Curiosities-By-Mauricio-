@@ -38,7 +38,10 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 - El gato (2D, "What if your…" en el título) es el único que pasó claramente la barrera de ~1.000.
 - El pez dorado en 3D se quedó muy por debajo.
 - El periquito y el pez dorado se subieron con títulos "From X to Y" en lugar del "What if your…" de `upload.md`.
-- Faltan los datos de Studio (duración media, % que se quedaron); cuestan créditos de vidIQ (5 por consulta).
+- Datos de Studio vía vidIQ (22 dic, 10 créditos; quedan 14). La API de YouTube va 2–3 días atrasada: del periquito todavía no hay nada (la curva de retención salió vacía) y del pez dorado solo cuenta 49 vistas.
+  - Gato: 2.453 vistas contadas, 1.399 vistas interesadas (57 %), 0:38 de media (74,8 % visto), 4 suscriptores.
+  - Pez dorado (muestra pequeña): 49 vistas, 28 interesadas (57 %), 0:47 de media (74,9 % visto).
+  - Para el periquito, mejor pedir capturas de Studio al usuario: son gratis y están al día.
 
 ## Reglas aprendidas (las que más pesan)
 
