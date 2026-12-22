@@ -43,10 +43,10 @@ const floorCracks = (c, x, y, s, a) => { if (a <= 0) return; c.save(); c.transla
 //  formed, rams it out of the room; on "this" a mad zoom into its mouth and a VHS rewind back to the small gecko
 // =====================================================================================================
 const LAND = .75, SY = 1330, GX = 560, GYY = 1650, GL = 740;
-const RAM = () => A('it0') - .03, RW = () => A('this0') + .36;   // the Allosaurus rams the Stegosaurus out of the room; the picture rewinds
+const RAM = () => A('it0') - .03, RW = () => A('this0') + CH, CH = .56;   // the Allosaurus rams the Stegosaurus out of the room; the picture rewinds
 const BITE = [585, 1262];                                       // where the gecko hangs from the Stegosaurus' front leg
 function home(c, t, camz, o = {}){ // the room, the falling Stegosaurus, the gecko and the Allosaurus, in screen px
-  const tR = RAM(), tI = tR + .07, tJ = A('stego0'), tB = tJ + .2, tF = tR - .3, T0 = .32, by = (t >= LAND ? SY : 640 + (SY - 640)*((t + T0)**2 - T0**2)/((LAND + T0)**2 - T0**2)) - (o.lift || 0);
+  const tR = RAM(), tI = tR + .07, tJ = A('stego0'), tB = tJ + .2, tF = tR - .36, T0 = .32, by = (t >= LAND ? SY : 640 + (SY - 640)*((t + T0)**2 - T0**2)/((LAND + T0)**2 - T0**2)) - (o.lift || 0);
   T.room(c, t); const sh = clamp((by - 640)/690), dI = Math.max(0, t - tI);
   if (t >= LAND) floorCracks(c, 540, SY + 14, 1.35, tin(t, LAND, LAND + .06));
   if (dI < .5 && by > -300){ const x = 540 + dI*3300, y = by - 1500*dI + 2200*dI*dI, kick = bump(t, tF - .06, .3);
@@ -68,16 +68,16 @@ S.a2Open = (c, t) => { const tR = RAM(), tI = tR + .07, tC = A('this0'), tW = RW
   if (t >= tW){ // VHS rewind: everything undoes itself until the gecko is alone and small again
     const u = tin(t, tW, tE - .02), b = lerp(tC, 0, ease(u*1.12)), lift = 1500*tin(u, .72, .95); const C = {x: 540, y: lerp(1080, 1020, u), z: 1.02, sx: 0, sy: 0}; c.save(); apply(c, C); home(c, b, C.z, {lift}); c.restore(); FX.vhsRewind(c, t, 1 - .5*tin(u, .85, 1), {y: 560, size: 66}); U().vig(c, .22); return; }
   if (t >= tC){ // "THIS": the camera goes mad, jolt by jolt, and ends inside its mouth
-    const g = lerp(.5, 1.25, ease(tin(t, tC, tC + .16))), k = 960/SZ(FIN()), P = T.pts(FIN(), 0, 0, {t, gape: g, pitch: -4}), at = p => [440 + p[0]*k, SY + 10 + p[1]*k], E = at(P.eye), N = at(P.snout), J = at(P.joint), Q = at(P.chin), D = [lerp(J[0], (N[0] + Q[0])/2, .5), lerp(J[1], (N[1] + Q[1])/2, .5)];
-    const K = [[0, 540, 1090, 1.1, 0], [.05, E[0] - 30, E[1] + 60, 2.0, -.17], [.11, N[0] - 60, N[1] + 40, 1.55, .15], [.17, E[0], E[1], 4.2, -.1], [.23, N[0] - 90, N[1] + 110, 2.3, .2], [.28, D[0] + 20, D[1], 3.4, -.14], [.36, D[0], D[1], 10, .05]], d = t - tC; let i = 1; while (i < K.length - 1 && d > K[i][0]) i++;
-    const a = K[i - 1], b = K[i], u = easeOut(tin(d, a[0], b[0])), C = {x: lerp(a[1], b[1], u), y: lerp(a[2], b[2], u), z: Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u)), sx: Math.sin(d*131)*26, sy: Math.cos(d*113)*26}, rot = lerp(a[4], b[4], u);
+    const g = lerp(.5, 1.25, ease(tin(t, tC, tC + .26))), k = 960/SZ(FIN()), P = T.pts(FIN(), 0, 0, {t, gape: g, pitch: -4}), at = p => [440 + p[0]*k, SY + 10 + p[1]*k], E = at(P.eye), N = at(P.snout), J = at(P.joint), Q = at(P.chin), D = [lerp(J[0], (N[0] + Q[0])/2, .5), lerp(J[1], (N[1] + Q[1])/2, .5)];
+    const K = [[0, 540, 1075, 1.17, 0], [.05, E[0] - 30, E[1] + 60, 2.0, -.17], [.11, N[0] - 60, N[1] + 40, 1.55, .15], [.17, E[0], E[1], 4.2, -.1], [.23, N[0] - 90, N[1] + 110, 2.3, .2], [.28, D[0] + 20, D[1], 3.4, -.14], [.36, D[0], D[1], 10, .05]], d = (t - tC)*.36/CH; let i = 1; while (i < K.length - 1 && d > K[i][0]) i++;
+    const a = K[i - 1], b = K[i], u = easeOut(tin(d, a[0], b[0])), C = {x: lerp(a[1], b[1], u), y: lerp(a[2], b[2], u), z: Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u)), sx: Math.sin(d*131)*20, sy: Math.cos(d*113)*20}, rot = lerp(a[4], b[4], u);
     c.save(); c.translate(W/2, H/2); c.rotate(rot); c.translate(-W/2, -H/2); apply(c, C); home(c, t, C.z, {gape: g}); c.restore(); radial(c, t, .6); U().vig(c, .3); return; }
-  const C = camAt(t, [[0, 540, 1010, 1.03], [LAND, 540, 1060, 1.12, 'i'], [.95, 540, 1110, 1.16, 'o'], [1.2, GX + 90, 1480, 1.5, 'o'], [tJ - .04, GX + 90, 1475, 1.54], [tJ + .2, 740, 1160, 1.42, 'o'], [tR - .3, 735, 1165, 1.56], [tR - .02, 560, 1120, 1.1], [tC, 540, 1090, 1.1]],
+  const C = camAt(t, [[0, 540, 1010, 1.03], [LAND, 540, 1060, 1.12, 'i'], [.95, 540, 1110, 1.16, 'o'], [1.2, GX + 90, 1480, 1.5, 'o'], [tJ - .04, GX + 90, 1475, 1.54], [tJ + .2, 740, 1160, 1.42, 'o'], [tR - .36, 735, 1165, 1.56], [tR - .02, 560, 1120, 1.1], [tR + .3, 540, 1090, 1.1], [tC, 540, 1075, 1.17]],
     {p: [[LAND, .12], [tJ + .2, .05], [tI, .1]], sh: [[LAND, 38], [tI, 52]]});
   c.save(); apply(c, C); const h = home(c, t, C.z); if (t < LAND) streaks(c, h.by); c.restore();
   { const q = P2(C, [540, SY]); I().dust(c, q[0], q[1], t, LAND, 640*C.z, 5); const q2 = P2(C, [500, SY]); I().dust(c, q2[0], q2[1], t, tI, 700*C.z, 8); U().burst(c, q2[0] + 120, q2[1] - 330, t, tI, 330, '255,250,220', 16); }
   if (t > LAND && t < LAND + .5){ const e = P2(C, [GX + 240, GYY - 150]); lab(c, '!', e[0] + 60, e[1] - 120, 170, tin(t, LAND, LAND + .12)*(1 - tin(t, LAND + .4, LAND + .5)), WHITE); }
-  if (t > tJ + .3 && t < tR - .32){ const e = P2(C, [1010, 960]); lab(c, '?', e[0], e[1], 170, tin(t, tJ + .32, tJ + .46), WHITE); }
+  if (t > tJ + .3 && t < tR - .38){ const e = P2(C, [1010, 960]); lab(c, '?', e[0], e[1], 170, tin(t, tJ + .32, tJ + .46), WHITE); }
   U().vig(c, .22); U().flash(c, t, LAND, .35, .18); U().flash(c, t, tI, .5, .16);
 };
 // white lines rushing in from the edges
