@@ -1,4 +1,4 @@
-# Estado del canal y próximos pasos (actualizado 19 dic 2026)
+# Estado del canal y próximos pasos (actualizado 22 dic 2026)
 
 Nota para retomar en una sesión nueva: qué se hizo, dónde está, qué se aprendió y qué falta.
 Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8wkqp`), que se puso al día con `claude/charming-ptolemy-lnpxa0` el 17 dic 2026.
@@ -23,6 +23,22 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | `goldfish-dunkleosteus/` | **v3 terminado el 19 dic, listo para subir** (`out/goldfish-dunkleosteus_v3_with_music.mp4`, 62,3 s). En la v3, cada arreglo acaba con una pausa de ~0,2 s y el apodo ("…This is its SHIELD"), y el problema siguiente llega enseguida con "but". A mitad del video sale "It already looks half Dunkleosteus" con una barra al 50 %. En 3D, cada parte se pone verde lima mientras cambia (`dunk3d-v3.js`). El tercer arreglo es nuevo: la bisagra del cuello. Lo medido en las referencias está en `FORMATO_CAPAOCULTA.md`, secciones 7–8. Gancho: luz 125, contraste 51, movimiento 34. La v2, de 59,9 s, también está lista: "What if your goldfish had to survive in a prehistoric sea?", formato de `FORMATO_CAPAOCULTA.md`, 4 problemas. La v2 está rehecha en 3D con sombreado de dibujo (`low3d.js`, `dunk3d-art.js`, `dunk3d-scenes.js`) porque el usuario dijo que la v1 no se parecía al estilo de CapaOculta, que el Dunkleosteus no daba miedo y que 25–49 s se sentía vacío. Subtítulos en minúsculas con Baloo 2 (`captionStyle.capa`). Música unos 6 dB bajo la voz, como en las referencias. Gancho: luz 125, contraste 51, movimiento 34 | `upload.md`, `guion.md` (secciones "v2" y "v3"), `out/goldfish-dunkleosteus_v3_with_music.mp4` (v3), `out/goldfish-dunkleosteus_with_music.mp4` (v2) |
 | `parakeet-terror-bird/` | **v2 (2D) aprobado por el usuario el 20 dic ("Subirlo así")** (`out/parakeet-terror-bird_v2_with_music.mp4`, 67,2 s). Lleva las 5 casillas de problemas arriba (se encienden en cada problema y se marcan con check en cada apodo) y la canción del propio usuario (`music_user.mp3`) unos 6 dB por debajo de la voz. La v1 en 3D se descartó: el usuario dijo que "no se entendía nada" (gancho confuso en los primeros 6 s, animales irreconocibles). La v2 usa la misma voz y los mismos tiempos, dibujada en 2D plano como el dientes de sable (`terror2d-art.js`, `terror2d-scenes.js`, `gen.js --v2`): gancho simple (el periquito cae y aterriza; el ave del terror ya formada cae a su lado), un protagonista por toma. **v1 terminado el 19 dic, listo para subir** (`out/parakeet-terror-bird_with_music.mp4`, 67,2 s). "What if your parakeet had to survive in prehistoric South America?": 5 problemas y 5 apodos (GROWTH SPURT, STILTS, MEAT HOOK, HATCHET, BONE BREAKER), "You already have sixty percent of your terror bird" con barra al 60 %. Pedidos del usuario: la transformación en naranja (no verde), modelos y ambiente más realistas (periquito frentinaranja de sus fotos; ave del terror marrón con cuello claro y pico gris), barra de progreso más ancha y más arriba (`progressBar: {h: 22, y: 1822}`). En 3D: `terror3d-art.js` (modelos) y `terror3d-scenes.js` (escenas, encuadre automático según el tamaño del ave). Dura 67 s y no 56 s porque Liam lee más despacio (la voz ya va a 1,10×). Gancho: luz 155, contraste 57, movimiento 49 | `upload.md`, `guion.md`, `gen.js` (genera `video.js` desde `words.json`) |
 | `sabertooth-cat/` | v1 publicado el 18 dic hacia las 18:30 (miniatura del usuario "60x BIGGER CAT"). A las ~3,7 h: 629 vistas interesadas, **70,2 % se quedaron para mirar** (el mejor desde el goldfish), 0:35 de 0:50 (~70 % visto). "What if your cat had to hunt bison?": formato de los ejemplos de @CapaOcultaYT (tu animal → en qué se convertiría, problema por problema) para arreglar los segundos 4–9. Empieza con el sonido nuevo `drop` (un bisonte cae en el salón; v2 aprobada por el usuario). Gancho: luz 175, contraste 59, movimiento 28 | `guion.md`, sección "Resultados"; `upload.md` |
+
+## Vistas públicas el 22 dic 2026 (leídas de la página del canal, sin gastar créditos)
+
+| Short | Publicado | Vistas | Me gusta |
+|---|---|---|---|
+| "What if your cat had to hunt bison?" (`sabertooth-cat/`) | 18 dic | **3.715** | ~69 |
+| "Why this octopus eats her own arms" (`octopus-mother/`) | 17 dic | 1.465 | ~18 |
+| "Why this rat walks straight up to a cat" (`toxoplasma-rat/`) | 18 dic | 1.208 | ~13 |
+| "From Parakeet to TERROR BIRD" (`parakeet-terror-bird/` v2) | 20 dic | 1.111 | ~15 |
+| "She Walks A Roach Like A Dog Before Burying It Alive" (`jewel-wasp/`) | 17 dic | 1.054 | ~17 |
+| "From GOLDFISH to Dunkleosteus" (`goldfish-dunkleosteus/` v3, 3D) | 19 dic | **364** | ~10 |
+
+- El gato (2D, "What if your…" en el título) es el único que pasó claramente la barrera de ~1.000.
+- El pez dorado en 3D se quedó muy por debajo.
+- El periquito y el pez dorado se subieron con títulos "From X to Y" en lugar del "What if your…" de `upload.md`.
+- Faltan los datos de Studio (duración media, % que se quedaron); cuestan créditos de vidIQ (5 por consulta).
 
 ## Reglas aprendidas (las que más pesan)
 
