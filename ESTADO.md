@@ -10,6 +10,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 - No usar herramientas de vidIQ que cuesten créditos sin preguntar (quedan pocos).
 - Cada video: carpeta propia con `video.js`, hecho con `Mauricio-New-Plantels/` (ver `CLAUDE.md`). Las miniaturas se hacen con el arte del propio video (`tools/thumb.js`).
 - Antes de renderizar: `node tools/hook.js ../VIDEO/video.js` tiene que decir "Gancho OK".
+- **Duración: entre 46 y 51 segundos** (decisión del usuario, 22 dic 2026), como el gato, que es el que mejor funcionó: 81,3 % se quedaron y 80,2 % reproducido. Caben unos 4 problemas con sus arreglos, así que el guion para ElevenLabs tiene que ser más corto que el del periquito (68 s).
 
 ## Videos
 
@@ -50,7 +51,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 
 ## Reglas aprendidas (las que más pesan)
 
-- **Nuevo (18 dic 2026): `FORMATO_CAPAOCULTA.md`.** Es el formato "¿Y si tu X…?" medido en 3 Shorts de @CapaOcultaYT con 210K–669K vistas. Cambios para el próximo video: el fotograma 0 es el plano final, con rebobinado; cada arreglo crea el problema siguiente, sin casillas; cada arreglo lleva un apodo; lo real va al final, como una historia con personas; y la última frase empalma con la primera. Duración decidida por el usuario: unos 60 s (ellos hacen 85–94 s, pero la estructura larga no nos ha funcionado).
+- **Nuevo (18 dic 2026): `FORMATO_CAPAOCULTA.md`.** Es el formato "¿Y si tu X…?" medido en 3 Shorts de @CapaOcultaYT con 210K–669K vistas. Cambios para el próximo video: el fotograma 0 es el plano final, con rebobinado; cada arreglo crea el problema siguiente, sin casillas; cada arreglo lleva un apodo; lo real va al final, como una historia con personas; y la última frase empalma con la primera. Duración: ahora de 46 a 51 s (ver "Cómo trabajamos"; antes eran unos 60 s). Ellos hacen 85–94 s, pero la estructura larga no nos ha funcionado.
 
 - **Lo más importante ahora: `RETENCION.md` (18 dic 2026).** 29 de 33 Shorts se quedan en la prueba de ~1.000 vistas; solo pasan los que se ven al 80 % o más, y todos los que pasaron tratan de algo del espectador. Ahí están las 18 tácticas del video de Learn By Leo y las 9 reglas nuevas del guion: tema del espectador, antagonista antes del segundo 10, una duda abierta siempre, no contar el final antes del último tercio, escalada hacia el espectador, cambio de música en el giro, más energía en la voz, 48–55 s y de todo en los primeros 30 s.
 - **Nuevo (19 dic 2026): el estilo de CapaOculta es 3D con sombreado de dibujo, no 2D plano.** Modelos con dos tonos, contorno, trama en las sombras y niebla azul; cámaras de cine (primeros planos, ángulos bajos, cortes en los golpes). En el kit: `low3d.js` y, como ejemplo completo, `dunk3d-scenes.js`. Su música va unos 5–6 dB por debajo de la voz (medido en sus 3 Shorts); la nuestra iba 10–15 dB por debajo y no se oía.
