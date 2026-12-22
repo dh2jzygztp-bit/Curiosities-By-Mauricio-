@@ -255,7 +255,17 @@ function slots(c, t){ const on = [A('p1') + .3, A('but1'), A('but2'), A('but3')]
     else { c.font = '800 72px "Baloo 2", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = cur ? '#FFFFFF' : 'rgba(43,34,48,.6)'; if (cur){ c.lineWidth = 8; c.strokeStyle = '#B4520E'; c.lineJoin = 'round'; c.strokeText(String(i + 1), 0, 6); } c.fillText(String(i + 1), 0, 6); }
     c.restore(); } c.restore(); }
 for (const k of Object.keys(S)) if (/^a2(?!Thumb|Open|Bone|Stare)/.test(k)){ const f = S[k]; S[k] = (c, t, ...r) => { f(c, t, ...r); slots(c, t); }; }
-// the thumbnail: the gecko in front, the Allosaurus roaring over it
-S.a2Thumb = c => { const t = 1.2; c.save(); c.filter = 'contrast(1.12) saturate(1.2)'; bg(c, t, {x: 0, y: -600, z: 1, sx: 0, sy: 0}, {dusk: .35}); big(c, 380, 1560, 1650, FIN(), {t, gape: 1.05, pitch: 6, look: [.4, .8], arm: .8}); big(c, 560, 1830, 620, GK(), {t, look: [.4, -.8], pitch: -16, pupil: .6}); c.restore(); U().vig(c, .5); lab(c, '×30,000', 540, 260, 240, 1, {rot: -.04}); };
+// the thumbnail: the Allosaurus' huge head leans in from the right over the tiny gecko (red circle + arrow, like the user's own ones)
+S.a2Thumb = c => { const t = 1.2, gy = 1500; c.fillStyle = T.lgv(c, 0, gy, '#FF8A2A', '#FFE9A0'); c.fillRect(0, 0, W, H);
+  c.save(); c.translate(300, 1330); for (let i = 0; i < 16; i++){ c.rotate(TAU/16); c.fillStyle = 'rgba(255,255,255,.17)'; c.beginPath(); c.moveTo(0, 0); c.lineTo(2400, -190); c.lineTo(2400, 190); c.closePath(); c.fill(); } c.restore();
+  c.fillStyle = '#E07A35'; c.beginPath(); c.moveTo(-20, gy); c.lineTo(-20, 1330); c.lineTo(120, 1290); c.lineTo(300, 1390); c.lineTo(470, 1310); c.lineTo(700, 1400); c.lineTo(1100, 1330); c.lineTo(1100, gy); c.closePath(); c.fill();
+  c.fillStyle = T.lgv(c, gy, H, '#7FBF4A', '#3E7A2E'); c.fillRect(0, gy - 30, W, H); c.fillStyle = 'rgba(20,50,20,.35)'; c.beginPath(); c.ellipse(820, 1640, 640, 100, 0, 0, TAU); c.fill();
+  const o = {t, dir: -1, gape: .7, pitch: 17, neck: 6, look: [.55, .8], arm: .2, noShadow: true}, F = FIN(), len = 2560, k = len/SZ(F), P = T.pts(F, 0, 0, o), x = 868 - P.joint[0]*k, y = 945 - P.joint[1]*k;
+  c.save(); c.shadowColor = 'rgba(60,10,40,.45)'; c.shadowBlur = 0; big(c, x, y, len, F, {...o, lw: 11}); c.restore();
+  c.fillStyle = 'rgba(20,50,20,.35)'; c.beginPath(); c.ellipse(282, 1694, 200, 18, 0, 0, TAU); c.fill(); big(c, 290, 1690, 362, GK(), {t, look: [.3, -.8], pitch: -16, pupil: .62, noShadow: true, lw: 7});
+  c.lineCap = c.lineJoin = 'round'; for (const [w, col] of [[34, '#FFFFFF'], [21, '#F01818']]){ c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.ellipse(286, 1650, 244, 140, -.03, 0, TAU); c.stroke(); }
+  for (const [w, col] of [[44, '#FFFFFF'], [28, '#F01818']]){ c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(150, 1230); c.quadraticCurveTo(128, 1350, 190, 1472); c.moveTo(94, 1408); c.lineTo(194, 1480); c.lineTo(238, 1366); c.stroke(); }
+  const txt = (s, y, sz, a, b, mw) => { c.save(); c.font = `${sz}px "Luckiest Guy", "Baloo 2"`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const m = c.measureText(s).width; c.translate(W/2, y); if (m > mw) c.scale(mw/m, mw/m); c.lineJoin = 'round'; c.strokeStyle = '#1A1230'; c.lineWidth = sz*.21; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 14; c.shadowOffsetY = 12; c.strokeText(s, 0, 0); c.shadowColor = 'rgba(0,0,0,0)'; c.fillStyle = T.lgv(c, -sz*.72, 0, a, b); c.fillText(s, 0, 0); c.restore(); };
+  txt('30,000x', 292, 270, '#FFF38A', '#FFC21E', 960); txt('BIGGER GECKO', 452, 150, '#FFFFFF', '#E9EEF8', 900); };
 window.A2S = {stateAt};
 })();

@@ -15,6 +15,14 @@ This is a "what if": your gecko would not evolve into an Allosaurus, and geckos 
 
 Sources: Carpenter et al., The Carnivorous Dinosaurs (2005); Lautenschlager, Royal Society Open Science (2015); Rayfield et al., Nature (2001); D'Emic et al., PLoS ONE (2019); Brassey et al., Biology Letters (2015)
 
+## Miniatura
+
+`thumbnail.jpg` (1080×1920). Mismo estilo que la del periquito: letra Luckiest Guy, cabeza enorme, gecko pequeño en círculo rojo con flecha. Dice "30,000x BIGGER GECKO", como la del gato ("60x BIGGER CAT"), y no nombra al Allosaurus. El 30,000 es de peso, no de largo.
+
+```bash
+cd Mauricio-New-Plantels && node tools/thumb.js ../gecko-allosaurus/video.js ../gecko-allosaurus/thumbnail.png a2Thumb
+```
+
 ## Comentario fijado
 
 Which fix would you give your pet: giant mode, the seesaw, the steak knives or the guillotine? 👇
