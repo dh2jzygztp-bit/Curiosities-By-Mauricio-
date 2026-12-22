@@ -42,6 +42,11 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
   - Gato: 2.453 vistas contadas, 1.399 vistas interesadas (57 %), 0:38 de media (74,8 % visto), 4 suscriptores.
   - Pez dorado (muestra pequeña): 49 vistas, 28 interesadas (57 %), 0:47 de media (74,9 % visto).
   - Para el periquito, mejor pedir capturas de Studio al usuario: son gratis y están al día.
+- **Capturas de Studio del usuario (22 dic):**
+  - Gato (0:51): **81,3 % se quedaron para mirar**, 0:40 de media, **80,2 % reproducido**. Cumple la meta del 80 %. La curva empieza en ~145 % (repeticiones), baja a ~95 % hacia los 7 s, se mantiene en ~75 % hasta los 34 s y cae al final.
+  - Periquito (1:08): **66,4 % se quedaron para mirar**, 0:48 de media (pasa la meta de 0:45), 70,6 % reproducido. La curva todavía no se dibuja (pocos datos a los 2 días).
+  - Diferencia clave: con el periquito, un 15 % más de gente desliza al principio. Su fotograma 0 es solo un pájaro cayendo en el cielo: no hay casa ni mascota ni sorpresa hasta que llega el ave del terror a los 4,2 s. En el gato, el gato está en casa y el bisonte cae al salón a los 0,75 s. Además el periquito dura 17 s más.
+  - Para el próximo: la mascota en casa y la sorpresa en el primer segundo; unos 50 s con 4 problemas; 2D plano con casillas; título "What if your…".
 
 ## Reglas aprendidas (las que más pesan)
 

@@ -116,3 +116,9 @@ El usuario vio la v1 en 3D y dijo que "se ve horrible", que "no se entendía nad
 - **`gen.js --v2`** escribe `video_v2.js` con los mismos subtítulos y sonidos (sin la toma `tbTurn`, que ahora está dentro de `t2Open`).
 - **Música:** al usuario no le convenció la de la v1 (*Volatile Reaction* → *Heroic Age*) y mandó la suya (`music_user.mp3`). Va de fondo todo el video a `--music-vol 0.68`: unos 6 dB por debajo de la voz (la canción está muy comprimida, así que a 1,0 quedaba solo 2,7 dB por debajo). Se mezcló sobre el video ya renderizado (`tools/mix.py` + ffmpeg, video copiado sin recodificar) y se llevó a −14 LUFS con limitador.
 - **Casillas de problemas** (pedido del usuario): `slots()` en `terror2d-scenes.js`, en pantalla entre los iconos del móvil y los subtítulos (y = 168). Problema 1 en "Problem one" y del 2 al 5 en cada "but". El check llega en el apodo. En `gen.js` hay un `pop` al encenderse cada casilla y un `ding` en los checks que no tenían uno (MEAT HOOK, HATCHET).
+
+## Resultados (capturas de Studio, 22 dic, 2 días después de publicar)
+
+- Publicado el 20 dic como "From Parakeet to TERROR BIRD" (no con el título de `upload.md`), con la miniatura del usuario en inglés.
+- 1.111 vistas públicas. **66,4 % se quedaron para mirar**, 0:48 de duración media, 70,6 % reproducido. La curva aún no se dibuja.
+- Comparado con el gato (81,3 % / 0:40 / 80,2 %): el periquito retiene más tiempo, pero pierde más gente en el arranque. El fotograma 0 no tiene sorpresa (el ave del terror llega a los 4,2 s) y el video es 17 s más largo.
