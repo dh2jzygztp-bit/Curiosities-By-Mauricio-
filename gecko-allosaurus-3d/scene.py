@@ -164,9 +164,9 @@ def shot(t):
     if n == 'Scale':
         a, b = A('stego1')+.12, A('rhino')+.1; tl = 11*back((t-a)/.45)*(t > a)-11*(min(1.12, back((t-b)/.5)) if t > b else 0)+(1.4*math.sin(t*3) if t > a else 0); show({'cam', 'scale', 'stego'}); BEAM.rotation_euler = (0, rad(-tl), 0); P = []
         for E, sg in zip(PANS, (-1, 1)): p = V((sg*2.95*math.cos(rad(tl)), 0, 6.4+sg*2.95*math.sin(rad(tl)))); E.location = p; P.append(p+V((0, 0, -3.58)))
-        fs = 9*(1-inn(tin(t, a-.34, a))); fr = 11*(1-inn(tin(t, b-.3, b))); ST.pose(t, place(P[0]+V((.1, 0, fs)), .38, 0)); RH.matrix_world = place(P[1]+V((-.1, 0, fr)), .5, 180); PUFF.set(t, [(a, P[0], 1.7, .28), (b, P[1], 1.7, .28)], 12); ANCH['mid'] = V((0, 0, 7.9)); ANCH['pan2'] = P[1]+V((0, 0, 1.6)); view((0, 0, 4.2), 23-1.7*ez((t-A('a1'))/2.2), -10+16*ez((t-A('a1'))/2.2), 5, 40, .02, 0, .14*kick(t, (a, .6), (b, .9)), t); return
+        fs = 14*(1-inn(tin(t, a-.34, a))); fr = 24*(1-inn(tin(t, b-.3, b))); ST.pose(t, place(P[0]+V((.1, 0, fs)), .38, 0)); RH.matrix_world = place(P[1]+V((-.1, 0, fr)), .5, 180); PUFF.set(t, [(a, P[0], 1.7, .28), (b, P[1], 1.7, .28)], 12); ANCH['mid'] = V((0, 0, 7.9)); ANCH['pan2'] = P[1]+V((0, 0, 1.6)); view((0, 0, 4.2), 23-1.7*ez((t-A('a1'))/2.2), -10+16*ez((t-A('a1'))/2.2), 5, 40, .02, 0, .14*kick(t, (a, .6), (b, .9)), t); return
     if n == 'Grow':   # among the trees, next to a Stegosaurus; the camera has to back off
-        g = grown(t); sc = .13*(1/.13)**g; gsk.glow(.75*pulse(t, A('so1')+.2, A('lab1')+.3)*(g > 0)); show(JU | {'gecko', 'stego'}); giant(t, -.6*g, 0, sc, jaw=3+16*abs(math.sin(g*9))*(g < 1), bp={7: -6*g}, look=(.2, .2)); ST.pose(t, place((3.2, 6.5, 0), 1.0, 180), {8: 6}); gg = ez(tin(t, A('grows'), A('heavier')+.2)); d = 1.9*(21.0/1.9)**max(g, 0) if g < 1 else 21; view((.3*(1-g)-.5*g, 0, .13+2.3*g), max(1.9, d), 30-8*g, 5, 40, .0, 0, .03*d*kick(t, *[(A(w), .25) for w in ('thirty', 'thousand', 'times', 'heavier')]), t); PUFF.set(t, [(A(w), (0, -.4, 0), 2.2*k, .35*k) for w, k in (('thousand', .5), ('times', .8), ('heavier', 1.3))], 12); ANCH['g'] = V((0, 0, 3*sc)); return
+        g = grown(t); sc = .13*(1/.13)**g; gsk.glow(.75*pulse(t, A('so1')+.2, A('lab1')+.3)*(g > 0)); show(JU | {'gecko', 'stego'}); giant(t, -.6*g, 0, sc, jaw=3+16*abs(math.sin(g*9))*(g < 1), bp={7: -6*g}, look=(.2, .2)); ST.pose(t, place((3.2, 6.5, 0), 1.0, 180), {8: 6}); c_ = ez(grown(t-.2)) if t-.2 < A('grows') else grown(t-.2); d = max(1.9, 1.9*(21.0/1.9)**min(1, max(c_, 0))); view((.3*(1-c_)-.5*c_, 0, .13+2.3*c_+.6*(g-c_)), d, 30-8*c_, 5, 40, .0, 0, .03*d*kick(t, *[(A(w), .25) for w in ('thirty', 'thousand', 'times', 'heavier')]), t); PUFF.set(t, [(A(w), (0, -.4, 0), 2.2*k, .35*k) for w, k in (('thousand', .5), ('times', .8), ('heavier', 1.3))], 12); ANCH['g'] = V((0, 0, 3*sc)); return
     if n == 'Giant':
         g, w, j = roar(t, A('giant'), A('mode')+.2, 4, 40); m = ez(tin(t, A('lab1'), A('lab1')+.5)); gsk.mix(m); gsk.glow(.7*(1-tin(t, A('lab1')+.25, A('lab1')+.6))); show(JU | {'gecko'}); giant(t, 0, 0, 1, jaw=j, bp={7: 6*w-10*g, 6: 4*w-10*g, 5: -5*g}, by={7: -10, 6: -6}, look=(-.2, 0)); view((1.2, 0, 1.55), 11.5-1.6*ez((t-A('lab1'))/1.3), 46+8*ez((t-A('lab1'))/1.4), 3, 40, .02, 0, .1*kick(t, (A('giant'), .9)), t); PUFF.set(t, [(A('giant'), (0, 0, 0), 4, .5)], 12); return
     if n == 'Belly':   # drags itself along: the belly leaves a red, glowing groove
@@ -229,6 +229,7 @@ def shot(t):
 def paint_shadow(on):   # in the "like that" shot the Allosaurus is only a silhouette
     for o in COLS['allo'].objects:
         if o.type != 'MESH': continue
+        o.visible_shadow = not on
         if 'mats' not in o: o['mats'] = [m.name for m in o.data.materials]
         for i, m in enumerate(o['mats']): o.material_slots[i].material = SHM if on else bpy.data.materials[m]
 last = False
