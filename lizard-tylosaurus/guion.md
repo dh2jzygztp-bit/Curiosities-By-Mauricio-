@@ -1,14 +1,24 @@
 # Lagartija → Tylosaurus, el otro "T. rex" (guion escrito el 27 dic 2026)
 
-**Estado:** guion listo, a la espera de la voz (ElevenLabs, Liam). Va después de `../trex-cat/`: el usuario no quiere dos gatos seguidos, y los mamuts (`../homotherium-cat/`) quedan para otro día.
+**Estado:** video terminado el 27 dic (`out/`, título y descripción en `upload.md`). Va después de `../trex-cat/`: el usuario no quiere dos gatos seguidos, y los mamuts (`../homotherium-cat/`) quedan para otro día.
 
-**Título:** `What if your lizard had to hunt a sea monster?` (45 caracteres)
+**Título:** `What if your lizard had to hunt a sea monster?` (46 caracteres)
 
 **Por qué este tema:** el gecko, también una lagartija, es nuestro segundo mejor video de esta fórmula (3.387 vistas, 80,3 % se quedaron). El Tylosaurus es un mosasaurio, como el monstruo marino de Jurassic World, y de verdad era un lagarto. El remate empalma con el video del gato: en mayo de 2026 nombraron *Tylosaurus rex* a los más grandes, así que ahora hay dos "T. rex". No es gato, serpiente ni tortuga.
 
 **Receta fija:** la de `../homotherium-cat/guion.md`. Plesiosaurio cayendo del techo desde el fotograma 0 (con una ola que inunda el salón), "this" con el fantasma verde, 4 casillas, historia real, bucle. En los segundos 4 a 7, donde se va la gente, no dejar el dato quieto: el plesiosaurio le tira mordiscos a la lagartija por el salón inundado mientras corre el contador. En "two T-Rexes", el T. rex rojo de `trex2d-art.js` y el Tylosaurus se miran mal. Al final, la lagartija en la bañera con un patito y el fantasma detrás. La mascota: un dragón barbudo, el lagarto más común en las casas.
 
-El texto para ElevenLabs está en `narration.txt` (170 palabras sin contar las etiquetas). En la toma, fijarse en que pronuncie bien "plesiosaur" (PLÍ-sio-sor) y "Tylosaurus" (TÁI-lo-SO-rus).
+El texto para ElevenLabs está en `narration.txt` (170 palabras sin contar las etiquetas).
+
+## Voz
+
+El usuario grabó dos tomas (ElevenLabs, Liam). Las dos dicen el guion completo y pronuncian bien "plesiosaur" y "Tylosaurus" (TÁI-lo-SO-rus). Se usó la primera (`voice_raw.mp3`, 58,0 s), que suena más fuerte y se entiende mejor. En `voice.mp3` solo se acortaron las pausas y se aceleró un 6 %, sin quitar palabras: 49,0 s. Hay un hueco de 0,17 s después de "lizard" para que se oiga la caída del monstruo.
+
+## Cómo se hizo el video
+
+- `gen.js` lee `words.json` (la hora de cada palabra) y escribe `video.js`. Las escenas (`ly…`) están en `../Mauricio-New-Plantels/tylo2d-scenes.js` y los dibujos en `tylo2d-art.js` y `tylo2d-sets.js`.
+- La lagartija va siempre naranja hasta la revelación ("This is Tylosaurus"), donde toma los colores finales: lomo negro, barriga crema y manchas naranjas.
+- Chistes visuales: el patito de goma, el balancín con lluvia de lagartijas, el pato que la adelanta, "luz roja, luz verde" con el plesiosaurio, el babero, el portero T. rex del Dino Club y los dos carteles de "MY NAME IS T. REX".
 
 ## Datos
 
