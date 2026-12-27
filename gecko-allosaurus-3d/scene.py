@@ -137,10 +137,8 @@ def open_(t, base=False):   # the living room: also the last frames of the video
         i = 1
         while i < len(K)-1 and t > K[i][0]: i += 1
         a, b = K[i-1], K[i]; u = ez(tin(t, a[0], b[0])) if a[0] > -5 else 0 if t < 0 else ez(t/LAND); view(L3(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3], b[3], u), lerp(a[4], b[4], u), 40, 0, 0, sh, t)
-    else:   # "THIS": the camera goes mad, jolt by jolt, and ends inside its mouth
-        d = (t-tC)*.36/CH; H = AL.head.H; bpy.context.view_layer.update(); W = AL.rig.M @ H.matrix_local; J = W @ V((.2, 0, -.12)); N = W @ V((2.0, 0, .1)); E = W @ V((.45, -.4, .42)); F = (W.to_3x3() @ V((1, 0, 0))).normalized(); az = math.degrees(math.atan2(F.x, -F.y)); Q = [(0, (.4, 0, 3.0), 16, 14, 6, 0), (.05, E, 6.2, az-38, 10, -12), (.11, N, 9, az+26, -6, 14), (.17, E, 2.7, az-30, 4, -9), (.23, N, 6.6, az+14, 2, 16), (.28, L3(N, J, .3), 4.2, az-8, -4, -12), (.36, J, .5, az, -14, 4)]; i = 1
-        while i < len(Q)-1 and d > Q[i][0]: i += 1
-        a, b = Q[i-1], Q[i]; u = out(tin(d, a[0], b[0])); view(L3(a[1], b[1], u), math.exp(lerp(math.log(a[2]), math.log(b[2]), u)), lerp(a[3], b[3], u), lerp(a[4], b[4], u), 40, 0, lerp(a[5], b[5], u), .06*(1-u), d)
+    else:   # "THIS": one single move, from the whole room straight into its mouth (the user's request)
+        x = (t-tC)/CH; u = .35*x*x+.65*x**3*(4-3*x) if x < 1 else 1; H = AL.head.H; bpy.context.view_layer.update(); W = AL.rig.M @ H.matrix_local; J = W @ V((.35, 0, -.16)); F = (W.to_3x3() @ V((1, 0, 0))).normalized(); az = math.degrees(math.atan2(F.x, -F.y)); d0, d1 = 16, .55; d = math.exp(lerp(math.log(d0), math.log(d1), u)); k = (d-d1)/(d0-d1); w = ez(min(1, u*1.25)); view(J+(V((.4, 0, 3.0))-J)*k, d, lerp(14, az, w), lerp(6, -12, w), 40)
 
 def grown(t):   # 0 → 1 in five jumps
     v = 0; ks = [0, .3, .52, .7, .86, 1]

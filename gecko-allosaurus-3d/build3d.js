@@ -1,7 +1,8 @@
 // Joins the Blender pictures (frames/) with the kit's captions, labels and progress bar.
 //   node build3d.js stills t1,t2,… OUT.jpg       a contact sheet to check
+//   node build3d.js audio                       out/a.m4a (voice + sounds) and out/am.m4a (with music)
 //   node build3d.js video a b OUT.mp4            seconds a to b, no sound (30 fps)
-const { chromium } = require('playwright'), { spawn } = require('child_process'), path = require('path'), fs = require('fs');
+const { chromium } = require('playwright'), { spawn, spawnSync } = require('child_process'), path = require('path'), fs = require('fs');
 const HERE = __dirname, KIT = path.join(HERE, '..', 'Mauricio-New-Plantels'), FR = process.env.FRAMES || path.join(HERE, 'frames');
 const ALT = JSON.parse(fs.readFileSync(path.join(HERE, 'alt.json'))), CUTS = JSON.parse(fs.readFileSync(path.join(HERE, 'cuts.json'))), RW = ALT.this0 + .56, clamp = v => Math.max(0, Math.min(1, v));
 const HAVE = fs.readdirSync(FR).filter(f => /^f_\d+\.jpg$/.test(f)).map(f => +f.slice(2, 8)/1000 - 1).sort((a, b) => a - b), cutOf = t => CUTS.filter(c => t >= c[1]).length;
@@ -13,6 +14,12 @@ async function open(b){ const p = await b.newPage({ viewport: { width: 1080, hei
 async function draw(p, t){ const f = src(t), j = path.join(FR, file(f).replace('f_', 'a_').replace('.jpg', '.json')), an = fs.existsSync(j) ? JSON.parse(fs.readFileSync(j)) : {};
   await p.evaluate(async ([u, an, src, t]) => { const F = window.F3; if (F.u !== u){ const i = new Image(); i.src = u; await i.decode(); F.img = i; F.u = u; } F.an = an; F.src = src; const c = document.getElementById('c').getContext('2d'); c.imageSmoothingQuality = 'high'; window.renderAt(t); }, ['file://' + path.join(FR, file(f)), an, f, t]); }
 (async () => { const [mode, x, y, z] = process.argv.slice(2), b = await chromium.launch(), p = await open(b);
+  if (mode === 'audio'){ // voice + sounds, and the same with the user's music, both at -14 LUFS
+    const { execFileSync } = require('child_process'), O = path.join(HERE, 'out'), i = await p.evaluate(() => ({ total: window.TOTAL, events: window.SFX_EVENTS })), w = n => path.join(O, n); fs.mkdirSync(O, { recursive: true }); fs.writeFileSync(w('events.json'), JSON.stringify(i.events)); await b.close();
+    execFileSync('python3', ['tools/mix.py', '--events', w('events.json'), '--total', String(i.total), '--out', w('a.wav'), '--voice', path.join(HERE, '..', 'gecko-allosaurus', 'voice.mp3'), '--music', path.join(HERE, '..', 'parakeet-terror-bird', 'music_user.mp3'), '--music-start', '0', '--music-vol', '0.68', '--out-music', w('am.wav')], { cwd: KIT, stdio: 'inherit' });
+    for (const n of ['a', 'am']){ const e = spawnSync('ffmpeg', ['-i', w(n + '.wav'), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' }).stderr, m = JSON.parse(e.slice(e.lastIndexOf('{'), e.lastIndexOf('}') + 1));
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', w(n + '.wav'), '-af', `loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}`, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', w(n + '.m4a')]); fs.unlinkSync(w(n + '.wav')); }
+    fs.unlinkSync(w('events.json')); console.log('audio ok'); return; }
   if (mode === 'stills'){ const T = x.split(',').map(Number), cols = Math.min(6, T.length), pics = []; for (const t of T){ await draw(p, t); pics.push((await p.screenshot({ type: 'jpeg', quality: 90 })).toString('base64')); }
     const q = await b.newPage({ viewport: { width: cols*320, height: Math.ceil(T.length/cols)*569 } }); await q.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(${cols},320px)">` + pics.map((s, i) => `<div style="position:relative;height:569px"><img style="width:320px" src="data:image/jpeg;base64,${s}"><b style="position:absolute;left:4px;bottom:4px;background:#fff">${T[i]}</b></div>`).join('')); await q.waitForTimeout(200); await q.screenshot({ path: y, type: 'jpeg', quality: 88 }); }
   else { const a = Math.round(x*30), e = Math.round(y*30), ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30', z], { stdio: ['pipe', 'inherit', 'inherit'] });
