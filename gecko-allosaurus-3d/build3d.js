@@ -8,6 +8,7 @@ const ALT = JSON.parse(fs.readFileSync(path.join(HERE, 'alt.json'))), CUTS = JSO
 const HAVE = fs.readdirSync(FR).filter(f => /^f_\d+\.jpg$/.test(f)).map(f => +f.slice(2, 8)/1000 - 1).sort((a, b) => a - b), cutOf = t => CUTS.filter(c => t >= c[1]).length;
 // which picture goes at second t: the last one at or before t of the same shot; the rewind plays the opening backwards
 function src(t){ if (t >= RW && t < ALT.p1){ const u = clamp((t - RW)/(ALT.p1 - .02 - RW)), q = clamp(u*1.12); t = RW + (-.33 - RW)*q*q*(3 - 2*q); return HAVE.reduce((b, f) => Math.abs(f - t) < Math.abs(b - t) ? f : b); }
+  if (t >= ALT.total - .14) return HAVE.reduce((b, f) => Math.abs(f - t + ALT.total) < Math.abs(b - t + ALT.total) ? f : b);   // the last 4 pictures are the ones just before 0:00, so the loop joins
   const n = cutOf(t), S = HAVE.filter(f => cutOf(f) === n); if (!S.length) throw new Error('no picture for ' + t); let b = S[0]; for (const f of S) if (f <= t + .002) b = f; return b; }
 const file = f => 'f_' + String(Math.round(f*1000) + 1000).padStart(6, '0') + '.jpg';
 async function open(b){ const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.log('PAGEERROR', e.message)); await p.goto('file://' + path.join(KIT, 'player.html') + '?render=1&v=' + encodeURIComponent('../' + path.basename(HERE) + '/video.js')); await p.waitForFunction(() => window.ready === true); return p; }

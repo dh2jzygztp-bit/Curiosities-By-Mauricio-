@@ -1,3 +1,4 @@
 frames/
-preview*
+out/preview*
+out/*.m4a
 __pycache__/
