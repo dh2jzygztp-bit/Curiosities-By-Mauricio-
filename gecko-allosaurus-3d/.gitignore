@@ -3,3 +3,5 @@ out/preview*
 out/*.m4a
 __pycache__/
 frames60/
+!out/voz_y_efectos.m4a
+out/gecko-allosaurus-3d_60fps.mp4

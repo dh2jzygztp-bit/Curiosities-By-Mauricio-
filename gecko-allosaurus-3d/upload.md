@@ -1,6 +1,10 @@
 # Versión 3D para TikTok
 
-Video: `out/gecko-allosaurus-3d_with_music.mp4` (misma voz, música, sonidos y duración que el de YouTube; imagen hecha entera en 3D con Blender).
+Video: `out/gecko-allosaurus-3d_60fps_with_music.mp4`, 1080×1920 a 60 fps (misma voz, música, sonidos y duración que el de YouTube; imagen hecha entera en 3D con Blender).
+
+**Al subirlo:** en la pantalla de publicar, abrir "Más opciones" y activar "Subir en HD"; si no, TikTok lo comprime más.
+
+**Versión sin música** (para poner un sonido de TikTok): `ffmpeg -i out/gecko-allosaurus-3d_60fps_with_music.mp4 -i out/voz_y_efectos.m4a -map 0:v -map 1:a -c copy sin_musica.mp4`
 
 **Descripción para TikTok:**
 
