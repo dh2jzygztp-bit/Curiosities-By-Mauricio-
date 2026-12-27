@@ -1,6 +1,8 @@
-# Gallina → Quetzalcoatlus (propuesta, 27 dic 2026)
+# Gallina → Quetzalcoatlus (27 dic 2026)
 
-**Estado: propuesta de Claude, a la espera de que el usuario elija el tema y grabe la voz.** El guion está en `narration.txt`: 180 palabras. Al ritmo del perro (179 palabras en 48,3 s) son ~49 s.
+**Estado: tema aprobado por el usuario el 27 dic ("Hacer la gallina"). Escenas hechas en 3D; falta la voz.** El guion está en `narration.txt`: 180 palabras, ~49 s al ritmo del perro (179 palabras en 48,3 s).
+
+**Cuando llegue la voz:** guardarla como `voice_raw.mp3` y `voice.mp3`; `python3 tools/voice.py ../chicken-quetzalcoatlus/voice.mp3 ../chicken-quetzalcoatlus/voice_env.js`; cambiar `words.json` por los tiempos reales (los de ahora son inventados, calculados con el guion); `node ../chicken-quetzalcoatlus/gen.js`; `node tools/hook.js`; mirar una hoja de fotogramas y hacer el render con la música del usuario, como en el perro (`--music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.68`). El render tarda ~8 min. `gen.js` espera "T." y "rex" como dos palabras.
 
 **Título:** `What if your chicken had to hunt dinosaurs?` La misma fórmula que el gato y el gecko, los dos con más vistas de los últimos.
 
@@ -23,20 +25,21 @@
 | Rinoceronte → triceratops (99K) | Una historia real con una confusión | El hueso de 1971 y "no era un dinosaurio" |
 | Cerdo → cerdo del infierno | La parte cambiada se queda con el color del animal final | A mitad del video, media gallina ya es Quetzalcoatlus |
 
-## Plano a plano
+## Plano a plano (como está hecho)
 
-| Segundo aprox. | Qué se ve |
-|---|---|
-| 0–3,5 | Fotograma 0: el Quetzalcoatlus de pie en el claro, mirando a cámara (igual que el último plano). ◄◄, y a los ~0,6 s la gallina grande y centrada. En "Quetzalcoatlus", el fantasma lima gigante detrás |
-| 3,5–11 | El T. rex se agacha y la olisquea; círculo con un nugget. Crece por pasos, con una jirafa fantasma al lado |
-| 11–20 | Corre, aletea y cae. Círculo: dos servilletas. Las plumas se vuelven piel y las alas se estiran; avioneta fantasma. Vuela. Barra del 50 % |
-| 20–27 | Aterriza y tropieza con sus alas. Círculo: corriendo con vestido de novia. Las dobla y anda a cuatro patas |
-| 27–33 | Una cría de dinosaurio se esconde en los helechos. Círculo: la mano en la lata de patatas. El pico se alarga y la saca, sin sangre |
-| 33–41 | Texas, 1971: el estudiante y el hueso hueco, con el fantasma lima encima |
-| 41–45 | Mismo claro: vuelve el T. rex, un salto y muerde el aire |
-| 45–49 | El Quetzalcoatlus aterriza en el plano del fotograma 0. "DINOSAUR ✗". En "your chicken is", la gallina en su sitio: "DINOSAUR ✓". Bucle |
+| Segundo aprox. | Escena | Qué se ve |
+|---|---|---|
+| 0–3,9 | `q3Open` | Fotograma 0: el Quetzalcoatlus con una **cría de dinosaurio colgando del pico**. ◄◄ y la gallina, grande. En "dinosaurs", el T. rex asoma detrás. En su nombre, el Quetzalcoatlus vuela por encima y el T. rex se asusta |
+| 3,9–6,6 | `q3Nugget` | **Persecución:** la gallina corre y el T. rex le tira tres mordiscos ("one", "rex", "chicken"). Círculo: un nugget con cresta. Es el hueco donde el gecko perdió 28 puntos |
+| 6,6–11,3 | `q3Grow`, `q3Spurt`, `q3Heavy` | Crece en tres saltos junto a una jirafa, mira al T. rex a los ojos y este recula; corre, aletea y se cae |
+| 11,3–18,2 | `q3Napkin`, `q3Wings`, `q3Glider`, `q3Half` | Círculo: dos servilletas. Las alas se estiran junto a una avioneta. Vuela. Barra del 50 % |
+| 18,2–25,6 | `q3Drag`, `q3Dress`, `q3Fold`, `q3Drive` | Arrastra las alas y tropieza. Círculo: corriendo con vestido de novia. Las dobla, anda a cuatro patas y galopa hacia la cámara |
+| 25,6–33,2 | `q3Hide`, `q3Can`, `q3Beak`, `q3Chop` | La cría se esconde. Círculo: la mano en la lata. El pico crece y la saca por la cola, sin sangre |
+| 33,2–40,9 | `q3Real`, `q3Texas`, `q3Bone`, `q3Flew` | Primer plano del pico. Texas, "1971", el hueso y su agujero; el fantasma lima gigante sobre el estudiante |
+| 40,9–44,2 | `q3Back`, `q3Jump` | Vuelve el T. rex. Un salto, "SNAP!" al aire y "?" |
+| 44,2–48,6 | `q3Land`, `q3Hen` | Aterriza en el plano del fotograma 0 y dice que no con la cabeza: "DINOSAUR ✗". Se convierte en la gallina: "DINOSAUR ✓". Misma cámara que el fotograma 0: bucle |
 
-**Ajustes:** 3D simple, `progressBar: true` (barra naranja, pedido del usuario; sin `progressCircle`), un salto de imagen cada ~1,5–2 s (el perro: 0,8), arranque sin zoom violento. La gallina lleva un pañuelo azul y conserva la cresta roja en todas las formas, también de Quetzalcoatlus: se ve siempre que es "tu gallina". Círculos con `bubble()`.
+**Ajustes:** 3D simple; `progressBar: {h: 22, y: 1822}` (la barra naranja del gecko, pedido del usuario; sin `progressCircle`). La gallina lleva un pañuelo azul y conserva la cresta roja en todas las formas: se ve siempre que es "tu gallina". La parte que cambia se pone lima y se queda con el color del Quetzalcoatlus. Bruma en el bosque para que los personajes resalten.
 
 ## Datos
 

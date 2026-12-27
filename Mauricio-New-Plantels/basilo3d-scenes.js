@@ -152,4 +152,6 @@ S.b3Thumb = c => { const t = 1.2, P0 = () => { const E = N3.sea(), P = pup(E.S, 
 const biteThumb = (c, box) => { const S0 = N3.room().S; bitePose(0); const f = fit([...PUP.hull('all'), ...SHK.hull()], .92, .155, 42, box); draw(c, S0, f, {...ROOMO, t: 0, ink: 6}); };
 S.b3ThumbBite = c => biteThumb(c, [-20, 470, 1090, 1480]);
 S.b3ThumbBiteTxt = c => { biteThumb(c, [-20, 640, 1090, 1560]); const g = c.createLinearGradient(0, 0, 0, 700); g.addColorStop(0, 'rgba(60,20,0,.45)'); g.addColorStop(1, 'rgba(60,20,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 700); txt(c, 'WRONG DOG', 400, 300, '#FFF38A', '#FFC21E', 1000); };
+// shared with later 3D videos (quetz3d-scenes.js)
+window.B3S = {fit, K, cam, bubble, stepper, opn, tin, ease, easeOut, easeIn, backOut, popIn, bump, ring, speed, WHITE, RED, GREEN};
 })();

@@ -36,3 +36,17 @@ Está en `narration.txt`: 174 palabras. Al ritmo del gato (3,44 palabras/s) son 
 
 - "×30,000" sale de un Allosaurus de ~1,7 t y un gecko leopardo de ~60 g. El peso del gecko es de memoria.
 - Un gecko no es antepasado ni pariente cercano del Allosaurus. Decirlo en la descripción ("this is a what if"), como en el periquito.
+
+## Resultados (captura de Studio del 27 dic, 5 días después de publicarlo)
+
+80,3 % se quedaron · 0:33 de media · 66,6 % visto (de 0:50). Página pública, el mismo día: 3.386 vistas.
+
+Curva, leída de la gráfica (±1 punto; empieza por encima de 100 % por los que lo ven otra vez):
+
+| s 0 | 1 | 2 | 4 | 7 | 8 | 10 | 17 | 33 | 48 | 49 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 140 | 126 | 118 | 112 | 84 | 80 | 75 | 67 | 57 | 48 | 39 |
+
+- **La caída grande va del segundo 4 al 7 (−28 puntos).** Es justo el plano `a2P1` (4,29–7,19): "Problem one: a stegosaurus weighs as much as a rhino". Un dato quieto detrás de la apertura.
+- La avispa, el pulpo y la pitón pierden ~30 puntos entre los segundos 4 y 9 (`RETENCION.md`): es el mismo sitio en todos.
+- Del 10 al 48 solo pierde 27 puntos en 38 s: los cambios, las comparaciones y la historia real aguantan.
