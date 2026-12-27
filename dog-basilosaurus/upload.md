@@ -31,6 +31,8 @@ Sources: Snively, Fahlke & Welsh, PLoS ONE (2015); Voss et al., PLoS ONE (2019);
 
 `thumbnail.jpg` (1080×1920): "60-FOOT DOG / EATS SHARKS", con la cabeza del Basilosaurus, el tiburón huyendo y el perro normal en el círculo rojo con flecha. 60 pies = 18,3 m, lo que mide la pista de bolos del video.
 
+Al usuario le gustó el primer fotograma del video como miniatura (27 dic). Dos versiones, sin el circulito: `thumbnail_wrong_dog.jpg` (con "WRONG DOG", la recomendada) y `thumbnail_primer_frame.jpg` (sin texto). Escenas `b3ThumbBiteTxt` y `b3ThumbBite`.
+
 ```bash
 cd Mauricio-New-Plantels && node tools/thumb.js ../dog-basilosaurus/video.js ../dog-basilosaurus/thumbnail.png b3Thumb
 ```
