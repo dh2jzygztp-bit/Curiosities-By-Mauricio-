@@ -1,6 +1,7 @@
 # "Gecko → Allosaurus" in 3D (Blender). Same voice, words and times as gecko-allosaurus/ (2D).
 #   python scene.py OUTDIR WxH samples t1,t2,…      one JPG per time: f_<ms>.jpg, plus a_<ms>.json with screen points for the kit's labels
 #   python scene.py OUTDIR WxH samples plan:k/n     every frame of the video (30 per second in the opening, 15 in the rest), share k of n (open: only the opening, rest: only the rest, back: the rest from the end); skips the ones already done
+#   python scene.py OUTDIR WxH samples hd:a:b       60 pictures per second at full quality: frames a to b-1 of the video (0 = second 0, -22 = the first of the loop); saved at 1080x1920
 import sys, os, json, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'Mauricio-New-Plantels', 'blender3d'))
 from lib3d import *
@@ -10,9 +11,11 @@ OUT, SIZE, SPP, WHAT = sys.argv[1], [int(v) for v in sys.argv[2].split('x')], in
 CH = .56; tC = A('this0'); LAND = .75; tR = A('it0')-.03; TOTAL = ALT['total']
 FAST = [round(i/30, 4) for i in range(-11, int((tC+CH)*30)+1)]; SLOW = [round(i/15, 4) for i in range(math.ceil(A('p1')*15-.5), int(TOTAL*15)+1)]
 if WHAT[:5] in ('plan:', 'open:', 'rest:', 'back:'): k, n = [int(v) for v in WHAT[5:].split('/')]; TS_ = [t for t in {'p': FAST+SLOW, 'o': FAST, 'r': SLOW, 'b': SLOW[::-1]}[WHAT[0]][k::n] if not os.path.exists('%s/f_%06d.jpg' % (OUT, round(t*1000)+1000))]
+elif WHAT[:3] == 'hd:': a, b = [int(v) for v in WHAT[3:].split(':')]; TS_ = [t for t in (round(i/60, 4) for i in range(a, b)) if (t <= tC+CH+.04 or t >= A('p1')-.02) and not os.path.exists('%s/f_%06d.jpg' % (OUT, round(t*1000)+1000))]
 else: TS_ = [float(v) for v in WHAT.split(',')]
 if not TS_: print('nothing to do'); sys.exit()
-os.makedirs(OUT, exist_ok=True); T0 = time.time(); S = init(*SIZE, SPP)
+os.makedirs(OUT, exist_ok=True); T0 = time.time(); S = init(*SIZE, SPP); HD = WHAT[:3] == 'hd:'
+if HD: from PIL import Image; S.render.image_settings.quality = 98
 
 # ---------------------------------------------------------------- animals
 YEL = ('#FBF0D8', '#F9D98A', '#F6B93B', '#F0A62A', '#6B3B1A'); GRN = ('#E8F5DC', '#8FDDB4', '#3FBF8C', '#2FA97A', '#15694F'); BLU = ('#E4E2F0', '#6C86D6', '#2F62E0', '#1F4CCB', '#15307F'); BRN = ('#EAD9BE', '#B98A58', '#8F5B34', '#7A4A28', '#4A2A16')
@@ -232,13 +235,16 @@ def paint_shadow(on):   # in the "like that" shot the Allosaurus is only a silho
         o.visible_shadow = not on
         if 'mats' not in o: o['mats'] = [m.name for m in o.data.materials]
         for i, m in enumerate(o['mats']): o.material_slots[i].material = SHM if on else bpy.data.materials[m]
+for o in bpy.data.objects:   # painted lines: a hair above the surface, they must not draw a dotted shadow around themselves
+    if o.name.split('.')[0] in ('stripe', 'board', 'joint', 'dash', 'cracks'): o.visible_shadow = False
 last = False
 for t in TS_:
     k = round(t*1000)+1000
     if WHAT[4:5] == ':' and os.path.exists('%s/f_%06d.jpg' % (OUT, k)): continue   # another process made it
     sil = name_at(t) == 'Stare' and A('like')-.12 < t < A('remember')-.1
     if sil != last: paint_shadow(sil); last = sil
-    shot(t); S.render.filepath = '%s/f_%06d.jpg' % (OUT, k); t1 = time.time(); bpy.ops.render.render(write_still=True); P = {}
+    shot(t); FN = '%s/f_%06d.jpg' % (OUT, k); TMP = '%s/tmp_%d.jpg' % (OUT, os.getpid()); S.render.filepath = TMP if HD else FN; t1 = time.time(); bpy.ops.render.render(write_still=True); P = {}
     for n, p in ANCH.items(): q = world_to_camera_view(S, CO, V(p)); P[n] = [round(q.x*1080), round((1-q.y)*1920)]
     if P: json.dump(P, open('%s/a_%06d.json' % (OUT, k), 'w'))
+    if HD: Image.open(TMP).resize((1080, 1920), Image.LANCZOS).save(TMP+'.s', 'JPEG', quality=96, subsampling=0); os.replace(TMP+'.s', FN); os.remove(TMP)   # one sharp sample at 1.5x, reduced: cleaner edges than several soft ones, and the shadows are drawn once
     print('t %.3f %s %.1fs' % (t, name_at(t), time.time()-t1), flush=True)

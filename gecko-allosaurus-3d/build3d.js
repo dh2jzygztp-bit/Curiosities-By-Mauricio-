@@ -1,11 +1,11 @@
 // Joins the Blender pictures (frames/) with the kit's captions, labels and progress bar.
 //   node build3d.js stills t1,t2,… OUT.jpg       a contact sheet to check
 //   node build3d.js audio                       out/a.m4a (voice + sounds) and out/am.m4a (with music)
-//   node build3d.js video a b OUT.mp4            seconds a to b, no sound (30 fps)
+//   node build3d.js video a b OUT.mp4            seconds a to b, no sound (30 fps; FPS=60 FRAMES=frames60 for 60 fps)
 const { chromium } = require('playwright'), { spawn, spawnSync } = require('child_process'), path = require('path'), fs = require('fs');
-const HERE = __dirname, KIT = path.join(HERE, '..', 'Mauricio-New-Plantels'), FR = process.env.FRAMES || path.join(HERE, 'frames');
+const HERE = __dirname, KIT = path.join(HERE, '..', 'Mauricio-New-Plantels'), FR = path.resolve(HERE, process.env.FRAMES || 'frames'), FPS = +(process.env.FPS || 30), CRF = process.env.CRF || '17';
 const ALT = JSON.parse(fs.readFileSync(path.join(HERE, 'alt.json'))), CUTS = JSON.parse(fs.readFileSync(path.join(HERE, 'cuts.json'))), RW = ALT.this0 + .56, clamp = v => Math.max(0, Math.min(1, v));
-const HAVE = fs.readdirSync(FR).filter(f => /^f_\d+\.jpg$/.test(f)).map(f => +f.slice(2, 8)/1000 - 1).sort((a, b) => a - b), cutOf = t => CUTS.filter(c => t >= c[1]).length;
+const HAVE = fs.readdirSync(FR).filter(f => /^f_\d+\.jpg$/.test(f))/* the exact time; the file name has it in whole ms */.map(f => { const v = +f.slice(2, 8)/1000 - 1, n = Math.round(v*60)/60; return Math.abs(v - n) < .0011 ? Math.round(n*1e4)/1e4 : v; }).sort((a, b) => a - b), cutOf = t => CUTS.filter(c => t >= c[1]).length;
 // which picture goes at second t: the last one at or before t of the same shot; the rewind plays the opening backwards
 function src(t){ if (t >= RW && t < ALT.p1){ const u = clamp((t - RW)/(ALT.p1 - .02 - RW)), q = clamp(u*1.12); t = RW + (-.33 - RW)*q*q*(3 - 2*q); return HAVE.reduce((b, f) => Math.abs(f - t) < Math.abs(b - t) ? f : b); }
   if (t >= ALT.total - .14) return HAVE.reduce((b, f) => Math.abs(f - t + ALT.total) < Math.abs(b - t + ALT.total) ? f : b);   // the last 4 pictures are the ones just before 0:00, so the loop joins
@@ -23,6 +23,6 @@ async function draw(p, t){ const f = src(t), j = path.join(FR, file(f).replace('
     fs.unlinkSync(w('events.json')); console.log('audio ok'); return; }
   if (mode === 'stills'){ const T = x.split(',').map(Number), cols = Math.min(6, T.length), pics = []; for (const t of T){ await draw(p, t); pics.push((await p.screenshot({ type: 'jpeg', quality: 90 })).toString('base64')); }
     const q = await b.newPage({ viewport: { width: cols*320, height: Math.ceil(T.length/cols)*569 } }); await q.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(${cols},320px)">` + pics.map((s, i) => `<div style="position:relative;height:569px"><img style="width:320px" src="data:image/jpeg;base64,${s}"><b style="position:absolute;left:4px;bottom:4px;background:#fff">${T[i]}</b></div>`).join('')); await q.waitForTimeout(200); await q.screenshot({ path: y, type: 'jpeg', quality: 88 }); }
-  else { const a = Math.round(x*30), e = Math.round(y*30), ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30', z], { stdio: ['pipe', 'inherit', 'inherit'] });
-    for (let f = a; f < e; f++){ await draw(p, f/30); const s = await p.screenshot({ type: 'jpeg', quality: 94 }); if (!ff.stdin.write(s)) await new Promise(r => ff.stdin.once('drain', r)); } ff.stdin.end(); await new Promise(r => ff.on('close', r)); console.log('done', z, e - a, 'frames'); }
+  else { const a = Math.round(x*FPS), e = Math.round(y*FPS), ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=pc:out_range=tv:flags=accurate_rnd+full_chroma_int', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', CRF, '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', String(FPS), z], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let f = a; f < e; f++){ await draw(p, f/FPS); const s = await p.screenshot({ type: 'jpeg', quality: 98 }); if (!ff.stdin.write(s)) await new Promise(r => ff.stdin.once('drain', r)); } ff.stdin.end(); await new Promise(r => ff.on('close', r)); console.log('done', z, e - a, 'frames'); }
   await b.close(); })();

@@ -5,6 +5,7 @@ VIDEO({
   title: "What if your gecko had to hunt a stegosaurus?",
   total: 49.23, fadeIn: false, fadeOut: false,
   noCutSfx: true,
+  grain: false,
   progressBar: {h: 22, y: 1822},
   captionStyle: {capa:true, lower:true, font:'"Baloo 2"', weight:800, y:300, size:88, maxW:900, bigY:320, bigSize:150, bigColor:'#FFFFFF', hot:'#FF4A3D'},
   captions: [

@@ -41,7 +41,7 @@ def emis(h):   # one colour, or a vertical gradient (h = [(z, colour), …])
     for z, c in h[1:-1]: E.new((z-z0)/(z1-z0)).color = rgb(c)
     n.links.new(g.outputs['Position'], sx.inputs[0]); n.links.new(sx.outputs['Z'], mr.inputs[0]); n.links.new(mr.outputs[0], r.inputs[0]); output(n, r.outputs[0]); return m
 def picture(path):   # an image with transparency, unlit
-    m, n = mat('pic'); t = n.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path); t.extension = 'CLIP'; e = n.nodes.new('ShaderNodeEmission'); tr = n.nodes.new('ShaderNodeBsdfTransparent'); x = n.nodes.new('ShaderNodeMixShader'); o = n.nodes.new('ShaderNodeOutputMaterial')
+    m, n = mat('pic'); m.surface_render_method = 'BLENDED'; t = n.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path); t.extension = 'CLIP'; e = n.nodes.new('ShaderNodeEmission'); tr = n.nodes.new('ShaderNodeBsdfTransparent'); x = n.nodes.new('ShaderNodeMixShader'); o = n.nodes.new('ShaderNodeOutputMaterial')
     n.links.new(t.outputs[0], e.inputs[0]); n.links.new(t.outputs[1], x.inputs[0]); n.links.new(tr.outputs[0], x.inputs[1]); n.links.new(e.outputs[0], x.inputs[2]); n.links.new(x.outputs[0], o.inputs[0]); return m
 _ink = [None]
 def ink():
