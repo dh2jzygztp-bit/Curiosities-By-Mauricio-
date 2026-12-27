@@ -27,6 +27,7 @@
 
 ## Los siguientes con la misma receta (datos sin comprobar todavía)
 
+0. `What if your cat had to hunt a triceratops?` (`../trex-cat/`, va primero)
 1. `What if your goldfish had to hunt sharks?` (el pez dorado es el animal que mejor va en el canal)
 2. `What if your dog had to hunt bears?`
 3. `What if your pig had to hunt rhinos?`
