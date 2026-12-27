@@ -55,6 +55,18 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
   - Diferencia clave: con el periquito, un 15 % más de gente desliza al principio. Su fotograma 0 es solo un pájaro cayendo en el cielo: no hay casa ni mascota ni sorpresa hasta que llega el ave del terror a los 4,2 s. En el gato, el gato está en casa y el bisonte cae al salón a los 0,75 s. Además el periquito dura 17 s más.
   - Para el próximo: la mascota en casa y la sorpresa en el primer segundo; unos 50 s con 4 problemas; 2D plano con casillas; título "What if your…".
 
+## Diagnóstico del canal (27 dic, 40 videos; el usuario pidió "la cruda verdad")
+
+1. **Un solo hit:** *Why Do Goldfish Get HUGE in Lakes?* (43K). En su primera semana dio 112 suscriptores (Studio, 1–7 dic); el canal tiene 110. Los demás casi no han traído.
+2. **Mediana ~1.300 vistas.** Lo único que se ha repetido por encima es la fórmula del gato: gato 3,7K (81,3 % se quedaron) y gecko 3,3K (80,3 %). Los dos en 2D, en el salón, con un gigante que cae del techo.
+3. **Cada vez que se cambia esa fórmula, baja:** pez en 3D (379 vistas), periquito sin casa (66,4 %), perro en 3D con otro arranque (65 %, primeras horas), gallina en un bosque (35 % a los 32 min). Ojo: son pocos videos y se cambiaron varias cosas a la vez, así que no se sabe cuál pesa más.
+4. **El 3D no ha ganado nunca al 2D en este canal.** Tampoco está probado que sea la causa.
+5. **La fórmula del gato parece tener techo:** retuvo como el pez dorado (81,3/80,2 % contra 75,4/82 %) y se paró en 3,7K. El pez dorado es verdad, le puede pasar al espectador y tiene una acción pequeña con una consecuencia enorme; la miniatura tuvo 6 % de clics (los demás, ~1 %). Los otros temas de invasión (conejos, caracol, cobras, tortugas) se quedaron en 1,3–2K, así que el tema solo tampoco basta.
+6. **Se suben videos el mismo día:** perro y gallina el 27 dic. Máximo 1 al día.
+7. **No juzgar en la primera hora:** el gato se quedó parado en 631 vistas la primera noche y 4 días después tenía 3.700.
+
+**Prueba propuesta (sin aprobar todavía):** 6 videos, 1 al día, todo fijo (2D, salón, gigante o cambio desde el fotograma 0, ~49 s, barra naranja, la música de siempre). 3 con la fórmula exacta del gato y 3 con una transformación **real** de una mascota. Primer tema real: el cerdo que se escapa (le crecen los colmillos, que en granja se cortan, y el pelo se ve más áspero; no hay fuente para "en X meses"). Con los 6 se decide: el grupo que pase de 10K, o el que tenga mejor mediana, es el camino.
+
 ## Reglas aprendidas (las que más pesan)
 
 - **Nuevo (18 dic 2026): `FORMATO_CAPAOCULTA.md`.** Es el formato "¿Y si tu X…?" medido en 3 Shorts de @CapaOcultaYT con 210K–669K vistas. Cambios para el próximo video: el fotograma 0 es el plano final, con rebobinado; cada arreglo crea el problema siguiente, sin casillas; cada arreglo lleva un apodo; lo real va al final, como una historia con personas; y la última frase empalma con la primera. Duración: ahora de 46 a 51 s (ver "Cómo trabajamos"; antes eran unos 60 s). Ellos hacen 85–94 s, pero la estructura larga no nos ha funcionado.
