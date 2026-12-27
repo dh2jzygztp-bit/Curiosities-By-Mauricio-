@@ -4,7 +4,7 @@
 'use strict';
 if (!window.T3) return;
 const {T, V, toon, mesh, inst, setI, group, Tube, Blob, ballG, cone, clamp, lerp, rgb, hex, cr} = T3;
-const C = {side: '#F2A93B', back: '#D9822A', belly: '#FFF1D6', patch: '#A9551F', ear: '#8A4720', earD: '#6B3315', paw: '#FFF8EA', mouth: '#7A1632', tongue: '#FF7A92', tooth: '#FFFDF0', red: '#E8303E', nose: '#241A2A'};
+const C = {side: '#F2A93B', back: '#D9822A', belly: '#FFF1D6', patch: '#A9551F', ear: '#8A4720', earD: '#6B3315', paw: '#FFF8EA', mouth: '#7A1632', tongue: '#FF7A92', tooth: '#FFFDF0', red: '#E8303E', band: '#2347D9', bandDot: '#FFFFFF', nose: '#241A2A'};
 const F = {side: '#E07C24', back: '#7E3418', belly: '#FFE9C8', patch: '#5E2412', paw: '#7E3418'};
 const mixr = (a, b, u) => a.map((v, i) => lerp(v, b[i], u)), ease = u => { u = clamp(u); return u*u*(3 - 2*u); };
 const U = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, {value: v}]));
@@ -29,7 +29,7 @@ class Pup {
     this.tg = new Tube(4, 12, 5); this.tgm = mesh(this.tg.geo, toon(C.tongue, {spec: .4}), {parent: this.jaw, ink: .6});
     // bandana: a ring with a cloth triangle under it
     const N = 40, M = 14, g = this.bg = new T.BufferGeometry(); this.bN = N; this.bM = M; const n = (N + 1)*4 + (M + 1)*(M + 1); this.bp = new Float32Array(n*3); const uv = new Float32Array(n*2), ix = []; for (let i = 0; i < N; i++) for (let j = 0; j < 3; j++){ const a = i*4 + j, b = a + 4; ix.push(a, a + 1, b, b, a + 1, b + 1); } const o0 = (N + 1)*4; for (let i = 0; i < M; i++) for (let j = 0; j < M; j++){ const a = o0 + i*(M + 1) + j, b = a + M + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); } for (let i = 0; i <= N; i++) for (let j = 0; j < 4; j++){ uv[(i*4 + j)*2] = i/N*9; uv[(i*4 + j)*2 + 1] = j/3*1.1; } for (let i = 0; i <= M; i++) for (let j = 0; j <= M; j++){ const k = o0 + i*(M + 1) + j; uv[k*2] = (j/M - .5)*4.6*(1 - i/M*.92) + 10; uv[k*2 + 1] = i/M*3.2 + 1.2; } g.setAttribute('position', new T.BufferAttribute(this.bp, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(ix);
-    this.band = mesh(g, toon(`vec2 q = vU*1.35; q.x += .5*floor(mod(q.y, 2.)); vec2 f = fract(q) - .5; col = mix(${rgb(C.red)}, vec3(1.), 1. - edge(.23, length(f))); glow = 0.;`, {side: T.DoubleSide}), {parent: this.root, ink: 0}); this.o = o; }
+    this.band = mesh(g, toon(`vec2 q = vU*1.35; q.x += .5*floor(mod(q.y, 2.)); vec2 f = fract(q) - .5; col = mix(${rgb(C.band)}, ${rgb(C.bandDot)}, 1. - edge(.23, length(f))); glow = 0.;`, {side: T.DoubleSide}), {parent: this.root, ink: 0}); this.o = o; }
   // where the spine is: rows [x, y, z, h, w, s]
   spine(st, p){ const L = 6*(st.len || 0), f = st.fin || 0, str = p.str || 0, fat = clamp(.30*(st.len || 0) + .70*f), k = [1, 1, 1, 1, .78, .5, .22, 0, 0, 0, 0];
     const A = [[-3.45, 1.40], [-3.28, .95], [-2.86, .50], [-2.34, .22], [-1.85, .08], [-1.2, .02], [-.6, -.02], [0, 0], [.42, .36], [.66, .78], [.80, 1.12]], Bb = [[-3.95, 0], [-3.45, 0], [-2.95, 0], [-2.4, 0], [-1.85, 0], [-1.2, 0], [-.6, 0], [0, 0], [.55, .09], [1.02, .19], [1.38, .24]], ra = [[.06, .06], [.09, .09], [.11, .11], [.17, .16], [.46, .43], [.44, .41], [.48, .45], [.57, .51], [.46, .42], [.38, .38], [.40, .40]], rb = [[.09, .07], [.15, .12], [.26, .21], [.44, .37], [.66, .58], [.80, .71], [.86, .77], [.84, .77], [.74, .70], [.62, .62], [.56, .58]];

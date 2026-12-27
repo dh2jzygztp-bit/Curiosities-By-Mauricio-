@@ -28,9 +28,9 @@ Está en `narration.txt`: 179 palabras. Al ritmo del gecko (174 palabras en 49 s
 |---|---|---|---|
 | 0–3,7 | If your dog had to hunt sharks… it would turn into a Basilosaurus. | El perro en el salón. A los 0,75 s cae un tiburón (sonido `drop`). El perro le muerde la cola y no pasa nada. En "Basilosaurus", la forma final entera y el nombre en grande | ¿Cómo llega un perro a eso? |
 | 3,7–12,1 | Problem one … LIMO MODE | Se encienden las 4 casillas. Balanza: tiburón contra 30 perros. El perro se alarga a saltos junto a una pista de bolos, "18 M". Check. Chapotea sin avanzar | ¿Cómo nada con ese cuerpo? |
-| 12,1–21,4 | cruise ship with spoons … PROPELLER | Un crucero remado con cucharas. Las patas se vuelven aletas; la cola saca la suya. Barra al 50 % | ¿Cómo respira? |
-| 21,4–27,6 | soup nose first … SNORKEL | El perro con la nariz en un plato de sopa. Primer plano del hocico: la nariz sube | ¿Y si el tiburón muerde? |
-| 27,6–35,2 | boxing a chainsaw … BEAR TRAP | Guantes contra una motosierra. Los dientes crecen y la boca se cierra de golpe. El tiburón huye con un "!" | ¿Existió de verdad? |
+| 12,1–21,4 | cruise ship with spoons … PROPELLER | El perro nada y, en un círculo arriba, un crucero remado con cucharas. Las patas se vuelven aletas; la cola saca la suya. Barra al 50 % | ¿Cómo respira? |
+| 21,4–27,6 | soup nose first … SNORKEL | El perro con la nariz bajo el agua y, en el círculo, él mismo con la nariz en la sopa. Primer plano del hocico: la nariz sube | ¿Y si el tiburón muerde? |
+| 27,6–35,2 | boxing a chainsaw … BEAR TRAP | El tiburón le muerde la cola y, en el círculo, un guante contra una motosierra. Los dientes crecen y la boca se cierra de golpe. El tiburón huye con un "!" | ¿Existió de verdad? |
 | 35,2–47,3 | What if I told you it was real? … the size of a dog | "KING LIZARD" en un cartel y sello en "whale". Mauricio en la excavación con el esqueleto; los tiburones en la barriga; las patitas de atrás; el animal de cuatro patas a la orilla | |
 | 47,3–50,4 | So next time your dog… remember. | El perro mira fijo a cámara. **Bucle** con la primera frase | |
 
@@ -40,7 +40,7 @@ Está en `narration.txt`: 179 palabras. Al ritmo del gecko (174 palabras en 49 s
 - **Mauricio no sale antes del segundo 10:** entra en la parte real.
 - **3D, animal entero y centrado,** con casillas, la parte que cambia en verde lima y la música del usuario.
 - **Circulito en vez de la barra de abajo** (pedido y aprobado por el usuario, 27 dic): `progressCircle: true` del kit. Un solo sitio, abajo a la derecha (centro x 705, y 1486, radio 125), y una sola secuencia del primer fotograma al último: una bolita, dos agujas que giran, cada vez que se juntan las bolitas se multiplican, al final se pone rojo y explota en "remember". No taparlo: los botones de YouTube empiezan en x ≈ 880 y el nombre del canal en y ≈ 1645 (medido en su grabación). **Dejar libre esa zona al componer:** animal y rótulos por encima de y ≈ 1320, o a la izquierda de x ≈ 540.
-- **Pañuelo rojo en el perro, y no se lo quita nunca:** sigue puesto en el Basilosaurus. Es lo que hace el chupacabras de CapaOculta para que se vea que sigue siendo *tu* perro.
+- **Pañuelo azul con lunares en el perro (era rojo hasta el 27 dic), y no se lo quita nunca:** sigue puesto en el Basilosaurus. Es lo que hace el chupacabras de CapaOculta para que se vea que sigue siendo *tu* perro.
 - **Zoom caótico y rebobinado:** se decide cuando el usuario mande la curva del gecko. Si la curva cae ahí, se quita.
 
 ## Lo aprendido de los ejemplos (27 dic 2026)
@@ -101,3 +101,9 @@ Misma medición en todos (zona central, 10 fotogramas/s). "Saltos" = cortes o go
 - **Es el video más cargado de los siete:** ~11 lugares distintos en 48,6 s, contra 2 en cada uno de Capa Oculta. Ellos meten las comparaciones en un círculo pequeño y el animal nunca sale de la pantalla; aquí el barco, la sopa y la motosierra ocupan toda la pantalla.
 - **La historia acaba en el 34,8** (el tiburón huye) y quedan 13,5 s. En el gato la curva cae a partir de los 34 s. Capa Oculta hace volver al enemigo en los últimos 4 s.
 - **Parecido:** perro color caramelo con pañuelo rojo, igual que el suyo.
+
+### Los dos arreglos (27 dic, aprobados por el usuario: "Hacer los dos arreglos")
+
+1. **Las comparaciones van en un círculo** (`bubble()` en `basilo3d-scenes.js`): el barco, la sopa y la motosierra ya no tapan la pantalla; el perro sigue en su escena, más abajo, y mira hacia el círculo. La pista de bolos se queda entera porque el perro está encima y se mide con ella.
+2. **Pañuelo azul** (`C.band` en `basilo3d-art.js`; se probaron amarillo, azul, morado y verde). El azul es el que más resalta contra el naranja. Miniatura rehecha.
+- **Fallo corregido:** en la versión con el arranque nuevo faltaban los sonidos de la aparición del Basilosaurus (2,3–3,5 s); un comentario en `gen.js` los había dejado fuera.
