@@ -1,8 +1,13 @@
 # Lagartija → Tylosaurus: datos para subir
 
-Video para subir: `out/lizard-tylosaurus_with_music.mp4` (49,1 s, 2D). Lleva la voz, los efectos y la canción de siempre (`music_user.mp3`, al mismo volumen que en el gecko y el triceratops).
+Hay dos versiones. Se sube **una sola**:
 
-`out/lizard-tylosaurus.mp4` es la misma versión sin música, por si prefieres poner una canción dentro de YouTube.
+| Versión | Archivo | Dura | Qué cambia |
+|---|---|---|---|
+| **2 (recomendada)** | `out/lizard-tylosaurus_v2_with_music.mp4` | 41,6 s | Sin las dos frases del *Tylosaurus rex*, que solo explicaban. Lo que queda después de la historia baja del 39 % al 28 % (`../RETENCION.md`, sección 8) |
+| 1 | `out/lizard-tylosaurus_with_music.mp4` | 49,1 s | El guion entero, dentro de los 46–51 s de siempre |
+
+Las dos llevan la voz, los efectos y la canción de siempre (`music_user.mp3`, al mismo volumen que en el gecko y el triceratops). Los mismos nombres sin `_with_music` son sin música, por si prefieres poner una canción dentro de YouTube.
 
 Miniatura: `thumbnail.jpg`, con la fórmula de la del gecko (monstruo gigante, tu mascota en el círculo rojo, "BUS-SIZED LIZARD"). Se genera así:
 
@@ -28,6 +33,12 @@ The fossil with a young plesiosaur inside was found in Logan County, Kansas, in 
 Sources: American Museum of Natural History; Oceans of Kansas; Smithsonian Magazine; SMU; University of Southampton / Nature (2014); National Geographic (2026)
 
 ## Comentario fijado
+
+**Con la versión 2** (el dato del T. rex ya no sale en el video, así que lo cuenta el comentario):
+
+This didn't fit in the video: the biggest ones got their own name this year... Tylosaurus rex. So yeah, there are two T. rexes now 😅 Who wins, the one on land or the one in the sea?
+
+**Con la versión 1:**
 
 I can't believe there's a second T. rex now 😅 So who wins: the one on land or the one in the sea?
 

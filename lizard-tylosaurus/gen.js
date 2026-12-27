@@ -1,7 +1,9 @@
 // gen.js: builds video.js for "lizard → Tylosaurus" from words.json (the times of each spoken word).   node gen.js
+//   node gen.js --v2: the shorter cut (words_v2.json, voice_v2.mp3 → video_v2.js): without the two sentences that only explain (the 2026 name, the two T. rexes)
 // Scenes: Mauricio-New-Plantels/tylo2d-scenes.js (drawings: tylo2d-art.js, tylo2d-sets.js, cathunt-art.js); they read the word times from window.TYX. Script, facts and sources: guion.md.
 const fs = require('fs'), path = require('path');
-const words = JSON.parse(fs.readFileSync(path.join(__dirname, 'words.json'), 'utf8')), norm = w => w.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9']/g, '');
+const V2 = process.argv.includes('--v2'), v = V2 ? '_v2' : '';
+const words = JSON.parse(fs.readFileSync(path.join(__dirname, `words${v}.json`), 'utf8')), norm = w => w.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9']/g, '');
 const LIST = `lizard0:lizard had0:had hunt0:hunt sea0:sea monster0:monster it0:it turn:turn into:into this0:this
 p1:problem one:one this1:this ples1:plesiosaur weighs:weighs much:much five:five thousand:thousand lizards1:lizards
 so1:so grows1:grows and1:and grows2:grows until1:until long:long school:school bus:bus
@@ -11,12 +13,13 @@ p4:problem four:four dinner:dinner slippery:slippery and4:and paddles4:paddles c
 and5:and isnt:isn't made:made this5:this tylo:tylosaurus it6:it wasnt:wasn't dino6:dinosaur it7:it giant7:giant lizard7:lizard
 in8:in middle:middle kansas:kansas fossil:fossil hunter8:hunter found8:found ples8:plesiosaur still8:still belly8:belly
 weird:weirder still9:still in9:in twenty:twenty twentysix:twenty-six sci:scientists gave:gave biggest:biggest own:own name9:name tylo9:tylosaurus rex9:rex
-so10:so now10:now there10:there two10:two trexes:t-rexes so11:so next:next lizard11:lizard takes:takes bath:bath remember:remember`.split(/\s+/).map(x => x.split(':'));
+so10:so now10:now there10:there two10:two trexes:t-rexes so11:so next:next lizard11:lizard takes:takes bath:bath remember:remember`.split(/\s+/).map(x => x.split(':')).filter(([n]) => !V2 || !'weird still9 in9 twenty twentysix sci gave biggest own name9 tylo9 rex9 so10 now10 there10 two10 trexes'.split(' ').includes(n));
 const a = {}; { let i = 0; for (const [n, w] of LIST){ while (i < words.length && norm(words[i][2]) !== norm(w)) i++; if (i >= words.length) throw new Error('anchor ' + n); a[n] = words[i][0]; a[n + '_e'] = words[i][1]; i++; } }
-const TOTAL = 49.07, LOOP = +(a.remember_e + .04).toFixed(2), land1 = a.ples1 + .16, lev1 = a.lizards1 + .06;
+if (V2) a.weird = a.so11;   // the Kansas scene ends where the bath begins
+const TOTAL = V2 ? +(a.remember_e + .357).toFixed(2) : 49.07, LOOP = +(a.remember_e + .04).toFixed(2), land1 = a.ples1 + .16, lev1 = a.lizards1 + .06;
 // [scene, start, Mauricio's beats]
 const shots = [['lyOpen', 0], ['lyTurn', a.it0], ['lyScale', a.p1], ['lyGrow', a.so1], ['lyLegs', a.p2], ['lyPaddles', a.so2], ['lySeen', a.p3], ['lyBlack', a.so3], ['lySlip', a.p4], ['lyTeeth', a.so4],
-  ['lyReal', a.and5, "beats:[[0,'talk','hold'],[0.58,'smug','hold']], "], ['lyName', a.this5], ['lyClub', a.it6], ['lyKansas', a.in8], ['lyNamed', a.weird], ['lyTwo', a.so10], ['lyBath', a.so11, `beats:[[0,'talk','hold'],[${(a.takes - a.so11).toFixed(2)},'suspicious','hold'],[${(a.bath - a.so11 + .05).toFixed(2)},'shock','hold']], `], ['lyLoop', LOOP]].map(([n, t, b]) => [n, t - (t ? .02 : 0), b]);
+  ['lyReal', a.and5, "beats:[[0,'talk','hold'],[0.58,'smug','hold']], "], ['lyName', a.this5], ['lyClub', a.it6], ['lyKansas', a.in8], ...(V2 ? [] : [['lyNamed', a.weird], ['lyTwo', a.so10]]), ['lyBath', a.so11, `beats:[[0,'talk','hold'],[${(a.takes - a.so11).toFixed(2)},'suspicious','hold'],[${(a.bath - a.so11 + .05).toFixed(2)},'shock','hold']], `], ['lyLoop', LOOP]].map(([n, t, b]) => [n, t - (t ? .02 : 0), b]);
 // captions: one word at a time; short words join the next one; * = yellow
 const HOT = new Set('lizard hunt sea monster this one two three four plesiosaur five thousand lizards grows school bus legs useless ocean flatten paddles giant fin prey seeing black disappears deep dinner slippery hold second teeth roof mouth made tylosaurus wasnt dinosaur kansas found belly weirder twenty twentysix scientists biggest name rex trexes bath remember'.split(' ')), JOIN = new Set(['a', 'to', 'the', 'its', 'as', 'of', 'on']);
 const caps = []; for (let i = 0; i < words.length; i++){ let [s, e, w] = words[i], txt = w; const key = norm(w).replace(/'/g, ''); const mk = q => HOT.has(norm(q).replace(/'/g, '')) ? `*${q}*` : q; if (JOIN.has(key) && words[i + 1] && !JOIN.has(norm(words[i + 1][2]))){ const n = words[i + 1]; txt = w + ' ' + mk(n[2]); e = n[1]; i++; } else txt = mk(w); caps.push([s, e, txt]); }
@@ -36,15 +39,16 @@ add(a.so4, 'whoosh', .5, .3); add(a.grows4 - .1, 'creep', .4, .4); [a.second, a.
 add(a.and5, 'whoosh', .4, .3); add(a.made, 'stamp', .7); add(a.this5, 'whoosh', .35, .3); add(a.tylo - .28, 'creep', .4, .28); add(a.tylo, 'sting', 1.0); add(a.tylo + .01, 'boom', 1.0); add(a.tylo + .02, 'rumble', 1.0, .75); add(a.tylo + .03, 'buzz', .8, .5); add(a.tylo + .06, 'splash', .5);
 add(a.it6, 'whoosh', .35, .3); add(a.it6 + .06, 'scrape', .3, .3); add(a.dino6, 'stamp', 1.0); add(a.dino6 + .01, 'buzz', .8, .4); add(a.it7 - .06, 'pop', .6); add(a.it7 - .04, 'whoosh', .4, .3); add(a.giant7 - .02, 'pop', .6); add(a.giant7, 'squish', .35, .2); add(a.lizard7 - .02, 'pop', .7); add(a.lizard7, 'ding', .7);
 add(a.in8, 'whoosh', .4, .3); add(a.kansas - .04, 'pop', .6); add(a.kansas - .03, 'stamp', .4); for (let t = a.hunter8 - .25; t < a.found8; t += .13) add(t, 'scrape', .22, .1); add(a.found8 - .1, 'whoosh', .6, .35); add(a.ples8 - .04, 'whoosh', .4, .2); add(a.ples8 + .1, 'sting', .7); add(a.ples8 + .11, 'boom', .6); add(a.belly8 - .04, 'pop', .7); add(a.belly8, 'ding', .7);
-add(a.weird, 'whoosh', .3, .3); add(a.weird + .02, 'creep', .4, .7); add(a.still9, 'pop', .6); add(a.still9 + .14, 'pop', .5); add(a.twenty - .04, 'stamp', 1.0); add(a.twenty - .03, 'boom', .8); add(a.twentysix, 'tick', .6); add(a.sci - .02, 'whoosh', .4, .3); add(a.gave, 'pop', .5); add(a.biggest, 'boom', .8); add(a.biggest + .02, 'ding', .6); add(a.name9, 'whoosh', .5, .22); add(a.tylo9 - .02, 'stamp', .7); add(a.rex9 - .26, 'fall', .5, .28); add(a.rex9 + .04, 'boom', 1.0); add(a.rex9 + .04, 'sting', .9); add(a.rex9 + .06, 'ding', .8);
-add(a.so10, 'whoosh', .35, .3); add(a.now10, 'creep', .4, .6); add(a.now10 + .1, 'squish', .4, .5); add(a.two10 - .08, 'splash', 1.0); add(a.two10, 'boom', 1.0); add(a.two10 + .02, 'rumble', .8, .6); add(a.two10 + .04, 'buzz', .6, .4); add(a.trexes + .02, 'sting', .7); add(a.trexes + .04, 'pop', .6);
+if (!V2){ add(a.weird, 'whoosh', .3, .3); add(a.weird + .02, 'creep', .4, .7); add(a.still9, 'pop', .6); add(a.still9 + .14, 'pop', .5); add(a.twenty - .04, 'stamp', 1.0); add(a.twenty - .03, 'boom', .8); add(a.twentysix, 'tick', .6); add(a.sci - .02, 'whoosh', .4, .3); add(a.gave, 'pop', .5); add(a.biggest, 'boom', .8); add(a.biggest + .02, 'ding', .6); add(a.name9, 'whoosh', .5, .22); add(a.tylo9 - .02, 'stamp', .7); add(a.rex9 - .26, 'fall', .5, .28); add(a.rex9 + .04, 'boom', 1.0); add(a.rex9 + .04, 'sting', .9); add(a.rex9 + .06, 'ding', .8);
+add(a.so10, 'whoosh', .35, .3); add(a.now10, 'creep', .4, .6); add(a.now10 + .1, 'squish', .4, .5); add(a.two10 - .08, 'splash', 1.0); add(a.two10, 'boom', 1.0); add(a.two10 + .02, 'rumble', .8, .6); add(a.two10 + .04, 'buzz', .6, .4); add(a.trexes + .02, 'sting', .7); add(a.trexes + .04, 'pop', .6); }
+if (V2){ add(a.still8 - .02, 'pop', .7); add(a.still8 + .02, 'ding', .4); add(a.still8 + .3, 'squish', .4, .2); }
 add(a.so11, 'whoosh', .35, .3); add(a.lizard11, 'pop', .35); add(a.takes, 'creep', .5, .8); add(a.bath, 'sting', .8); add(a.bath + .02, 'rumble', .5, .7); add(a.remember - .06, 'whoosh', .4, .3); F.sort((x, y) => x[0] - y[0]);
 // ---------------------------------------------------------------- write
 const TYX = {...Object.fromEntries(Object.entries(a).filter(([k]) => !k.endsWith('_e')).map(([k, v]) => [k, +v.toFixed(3)])), total: TOTAL}, out = [];
 out.push(`// Lizard → Tylosaurus Short (2D, the recipe of ../sabertooth-cat/; see guion.md). Scenes: Mauricio-New-Plantels/tylo2d-scenes.js. Generated by gen.js from words.json.
 window.TYX = ${JSON.stringify(TYX)};
 VIDEO({
-  voice:'voice.mp3', env:'voice_env.js',
+  voice:'voice${v}.mp3', env:'voice${v}_env.js',
   title: "What if your lizard had to hunt a sea monster?",
   total: ${TOTAL}, fadeIn: false, fadeOut: false,
   noCutSfx: true,
@@ -54,4 +58,4 @@ VIDEO({
 for (let i = 0; i < caps.length; i += 6) out.push('    ' + caps.slice(i, i + 6).map(([s, e, w]) => `[${s.toFixed(2)}, ${e.toFixed(2)}, ${JSON.stringify(w)}]`).join(', ') + ',');
 out.push('  ],\n  sfx: ['); for (let i = 0; i < F.length; i += 6) out.push('    ' + F.slice(i, i + 6).map(e => JSON.stringify(e).replace(/"/g, "'").replace(/,/g, ', ')).join(', ') + ',');
 out.push('  ],\n  shots: ['); shots.forEach(([n, s, b], i) => { const e = i < shots.length - 1 ? shots[i + 1][1] : TOTAL; out.push(`    {tpl:'still', art:'${n}', dur:${(e - s).toFixed(3)}, ${b || ''}zoom:0, dust:false, vig:0, noFade:true},   // ${s.toFixed(2)}`); }); out.push('  ],\n});\n');
-fs.writeFileSync(path.join(__dirname, 'video.js'), out.join('\n')); console.log('ok', caps.length, 'captions', F.length, 'sfx', shots.length, 'shots, total', TOTAL);
+fs.writeFileSync(path.join(__dirname, `video${v}.js`), out.join('\n')); console.log('ok', caps.length, 'captions', F.length, 'sfx', shots.length, 'shots, total', TOTAL);

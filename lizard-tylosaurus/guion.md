@@ -14,6 +14,13 @@ El texto para ElevenLabs está en `narration.txt` (170 palabras sin contar las e
 
 El usuario grabó dos tomas (ElevenLabs, Liam). Las dos dicen el guion completo y pronuncian bien "plesiosaur" y "Tylosaurus" (TÁI-lo-SO-rus). Se usó la primera (`voice_raw.mp3`, 58,0 s), que suena más fuerte y se entiende mejor. En `voice.mp3` solo se acortaron las pausas y se aceleró un 6 %, sin quitar palabras: 49,0 s. Hay un hueco de 0,17 s después de "lizard" para que se oiga la caída del monstruo.
 
+## Versión 2 (27 dic): sin lo que solo explica
+
+El video de referencia del usuario dice que se borren las frases que solo explican (`../RETENCION.md`, sección 8). En la versión 1, la historia acaba en el segundo 30 y quedan 19 s de explicación (39 %). La versión 2 quita "Weirder still, in twenty twenty-six, scientists gave the biggest ones their own name: Tylosaurus rex. So now... there are two T-Rexes." (7,5 s): dura 41,6 s y quedan 11,6 s (28 %). El dato pasa al comentario fijado. El resto de la voz es la misma toma, sin tocar.
+
+- `node gen.js --v2` lee `words_v2.json` y escribe `video_v2.js`. Sin `--v2`, sale el `video.js` de siempre.
+- El plesiosaurio de la barriga abre un ojo en "still": antes esa parte era un dibujo quieto.
+
 ## Cómo se hizo el video
 
 - `gen.js` lee `words.json` (la hora de cada palabra) y escribe `video.js`. Las escenas (`ly…`) están en `../Mauricio-New-Plantels/tylo2d-scenes.js` y los dibujos en `tylo2d-art.js` y `tylo2d-sets.js`.
