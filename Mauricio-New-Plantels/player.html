@@ -128,6 +128,7 @@ function renderAt(t){
   if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
   if (CFG.progressBar) progressBar(ctx, t, CFG.progressBar === true ? {} : CFG.progressBar);
+  if (CFG.progressCircle) progressCircle(ctx, t, CFG.progressCircle === true ? {} : CFG.progressCircle);
   const f = Math.max(CFG.fadeIn === false ? 0 : 1 - prog(t, 0, .25), CFG.fadeOut === false ? 0 : prog(t, TOTAL - .35, TOTAL));
   if (f > 0){ ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, W, H); }
 }
@@ -141,6 +142,66 @@ function progressBar(c, t, o){
   const g = c.createLinearGradient(m, 0, m + fw, 0); g.addColorStop(0, o.from || '#FF6A00'); g.addColorStop(1, o.to || '#FFD23A');
   c.shadowColor = 'rgba(255,140,20,.85)'; c.shadowBlur = 12;
   c.fillStyle = g; c.beginPath(); c.roundRect(m, y - h/2, fw, h, h/2); c.fill();
+  c.restore();
+}
+
+// Small circle that replaces the bar: ONE sequence from the first frame to the last. One ball bounces inside, two hands turn like a clock, and
+// every time the hands meet the balls multiply. Near the end it goes red and wobbles, then it bursts (and the video loops back to one ball).
+// Video option: progressCircle:true, or {x, y, r, pinches:[seconds the hands meet], max:balls at the end, burst:seconds (0 = none)}.
+// Default place: bottom right, clear of the Shorts buttons (x > 880) and the channel name (y > 1645).
+// The motion is worked out once for every frame, so any frame can be drawn on its own (parallel render workers).
+let PC = null;
+const PC_COLS = ['#FF3FB4', '#B6FF3C', '#FFC02E'];   // pink, lime, amber: each meeting of the hands gives the next colour
+function pinchTimes(o){ const end = TOTAL - (o.burst ?? .7); return o.pinches || Array.from({length:Math.max(4, Math.round(end/3.6))}, (_, i, n = Math.max(4, Math.round(end/3.6))) => 1.6 + i*(end - 2.4)/(n - 1)); }
+function circleSim(o){
+  const F = 30, n = Math.ceil(TOTAL*F) + 1, br = .066, max = o.max ?? 110, end = TOTAL - (o.burst ?? .7), P = pinchTimes(o), HW = .075, out = [];
+  let sd = 7; const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647;
+  const want = P.map((_, i) => Math.max(i + 2, Math.round(Math.pow(max, (i + 1)/P.length))));
+  // hand A turns at a steady speed; hand B gains exactly one lap on it between one meeting and the next
+  const gap = t => { let i = 0; while (i < P.length && t >= P[i]) i++; const a = i ? P[i - 1] : P[0] - (P[1] - P[0]), b = i < P.length ? P[i] : a + (P[1] - P[0]); return (t - a)/(b - a)*Math.PI*2; };
+  const hands = t => { const a = -2.2 + t*.95; return [a, a + gap(t)]; };
+  const B = [{x:-.35, y:.1, vx:.95, vy:-.6, b:-9, c:0}];
+  let k = 0;
+  for (let f = 0; f < n; f++){
+    const t = f/F, h = hands(t), h0 = hands(Math.max(0, t - 1/F)), near = Math.abs(((h[1] - h[0] + Math.PI*3) % (Math.PI*2)) - Math.PI) < .32;
+    if (k < P.length && t >= P[k]){   // the hands meet: the balls closest to them split
+      const a = h[0], add = want[k] - B.length, src = B.slice().sort((p, q) => Math.hypot(p.x - Math.cos(a)*.7, p.y - Math.sin(a)*.7) - Math.hypot(q.x - Math.cos(a)*.7, q.y - Math.sin(a)*.7)).slice(0, Math.max(1, Math.ceil(B.length*.6)));
+      for (let m = 0; m < add; m++){ const p = src[m % src.length], w = rnd()*6.283, v = .9 + rnd()*.7; B.push({x:p.x + Math.cos(w)*br, y:p.y + Math.sin(w)*br, vx:Math.cos(w)*v, vy:Math.sin(w)*v, b:t, c:(k + 1) % 3}); }
+      src.forEach(p => { p.b = t; }); k++;
+    }
+    for (let s = 0; s < 3; s++){
+      for (const p of B){ p.x += p.vx/F/3; p.y += p.vy/F/3; const v = Math.hypot(p.vx, p.vy) || .01, want = B.length > 60 ? .7 : 1.05, g = 1 + (want/v - 1)*.02; p.vx *= g; p.vy *= g; }
+      if (!near) h.forEach((a, i) => { const ux = Math.cos(a), uy = Math.sin(a), w = (a - h0[i])*F;
+        for (const p of B){ const l = p.x*ux + p.y*uy, d = -p.x*uy + p.y*ux, lim = br + HW*clamp((l - .4)/.6); if (l < .4 || Math.abs(d) > lim) continue; const sg = d >= 0 ? 1 : -1, e = sg*lim - d; p.x -= uy*e; p.y += ux*e; const vn = -p.vx*uy + p.vy*ux, hv = w*l; if ((vn - hv)*sg < 0){ const dv = 2*hv - vn - vn; p.vx -= uy*dv; p.vy += ux*dv; } } });
+      for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++){ const p = B[i], q = B[j], dx = q.x - p.x, dy = q.y - p.y, d2 = dx*dx + dy*dy; if (d2 >= 4*br*br || d2 < 1e-9) continue; const d = Math.sqrt(d2), nx = dx/d, ny = dy/d, m = (2*br - d)/2; p.x -= nx*m; p.y -= ny*m; q.x += nx*m; q.y += ny*m; const v = (p.vx - q.vx)*nx + (p.vy - q.vy)*ny; if (v > 0){ p.vx -= v*nx; p.vy -= v*ny; q.vx += v*nx; q.vy += v*ny; } }
+      for (const p of B){ const d = Math.hypot(p.x, p.y), lim = 1 - br; if (d > lim){ const nx = p.x/d, ny = p.y/d, v = p.vx*nx + p.vy*ny; p.x = nx*lim; p.y = ny*lim; if (v > 0){ p.vx -= 2*v*nx; p.vy -= 2*v*ny; } } }
+    }
+    out.push(B.map(p => [p.x, p.y, p.b, p.c]));
+  }
+  return {out, F, br, end, P, hands};
+}
+function progressCircle(c, t, o){
+  PC = PC || circleSim(o);
+  const R = o.r ?? 125, hot = clamp((t/PC.end - .8)/.2), bu = t > PC.end ? clamp((t - PC.end)/(TOTAL - PC.end)) : 0, tt = Math.min(t, PC.end);
+  const hit = Math.max(0, ...PC.P.map(s => t >= s ? 1 - (t - s)/.35 : 0)), sc = 1 + .07*hit + .12*hot + hot*.03*Math.sin(t*22);
+  const edge = a => R*(1 + hot*(.045*Math.sin(a*3 + t*9) + .04*Math.sin(a*2 - t*7)));   // the circle bulges, as if it could not hold them
+  const path = r => { c.beginPath(); for (let i = 0; i <= 72; i++){ const a = i/72*Math.PI*2, e = edge(a) + r; c.lineTo(Math.cos(a)*e, Math.sin(a)*e); } c.closePath(); };
+  c.save(); c.translate(o.x ?? 705, o.y ?? 1486); c.scale(sc, sc);
+  if (!bu){
+    c.shadowColor = hot ? `rgba(255,50,40,${.45 + .5*hot})` : 'rgba(0,0,0,.55)'; c.shadowBlur = 20 + 24*hot; c.fillStyle = '#0B0710'; path(6); c.fill(); c.shadowBlur = 0;
+  } else {
+    c.globalAlpha = 1 - bu; c.lineWidth = 18*(1 - bu) + 1; c.strokeStyle = '#FFFFFF'; c.beginPath(); c.arc(0, 0, R*(1 + 1.5*easeOut(bu)), 0, 7); c.stroke();
+    if (bu < .35){ c.globalAlpha = 1 - bu/.35; c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(0, 0, R*(1.05 + bu), 0, 7); c.fill(); }
+    c.globalAlpha = 1 - Math.pow(bu, 3);
+  }
+  const P = PC.out[Math.min(PC.out.length - 1, Math.round(tt*PC.F))];
+  P.forEach(([x, y, b, k], i) => { const age = t - b, d = Math.hypot(x, y) || .01, fly = bu ? easeOut(bu)*(1.8 + (i*37 % 23)/11) : 0, bx = (x + x/d*fly)*R, by = (y + y/d*fly + bu*bu*2)*R, r = PC.br*R*(P.length < 6 ? 1.35 : 1.05);
+    c.fillStyle = PC_COLS[k]; if (P.length < 40){ c.save(); c.globalAlpha *= .3; c.beginPath(); c.arc(bx, by, r*2, 0, 7); c.fill(); c.restore(); }
+    if (b >= 0 && age < .16) c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(bx, by, r, 0, 7); c.fill(); });
+  if (!bu){
+    PC.hands(tt).forEach(a => { c.save(); c.rotate(a); const g = c.createLinearGradient(0, -10, 0, 10); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#8D8D9C'); c.fillStyle = g; c.beginPath(); c.moveTo(R*.4, 0); c.lineTo(R*.985, -R*.075); c.lineTo(R*.985, R*.075); c.closePath(); c.fill(); c.restore(); });
+    c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = `rgb(255,${Math.round(255 - 200*hot)},${Math.round(255 - 205*hot)})`; path(2); c.stroke();
+  }
   c.restore();
 }
 

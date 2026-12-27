@@ -2,7 +2,7 @@
 
 "If your dog had to hunt sharks… it would turn into a Basilosaurus."
 
-Tema elegido por el usuario el 27 dic 2026 entre tres opciones (las otras: gallina → T. rex y rana → Beelzebufo). **Estado: guion escrito, a la espera de dos ejemplos que va a mandar el usuario y de la voz.**
+Tema elegido por el usuario el 27 dic 2026 entre tres opciones (las otras: gallina → T. rex y rana → Beelzebufo). **Estado: guion escrito, con lo aprendido de los ejemplos del 27 dic. A la espera de la voz.**
 
 ## Por qué este tema
 
@@ -12,24 +12,44 @@ Tema elegido por el usuario el 27 dic 2026 entre tres opciones (las otras: galli
 
 ## Guion para ElevenLabs (Liam, v4)
 
-Está en `narration.txt`: 177 palabras. Al ritmo del gecko (174 palabras en 49 s) son ~49,8 s, dentro de los 46–51 s. Si la toma pasa de 51 s, se acelera con `atempo`.
+Está en `narration.txt`: 179 palabras. Al ritmo del gecko (174 palabras en 49 s) son ~50,4 s, dentro de los 46–51 s. Si la toma pasa de 51 s, se acelera con `atempo`.
 
 | Segundo aprox. | Frase | Qué se ve | Duda que queda abierta |
 |---|---|---|---|
 | 0–3,7 | If your dog had to hunt sharks… it would turn into a Basilosaurus. | El perro en el salón. A los 0,75 s cae un tiburón (sonido `drop`). El perro le muerde la cola y no pasa nada. En "Basilosaurus", la forma final entera y el nombre en grande | ¿Cómo llega un perro a eso? |
-| 3,7–12,4 | Problem one … LIMO MODE | Se encienden las 4 casillas. Balanza: tiburón contra 30 perros. El perro se alarga a saltos junto a una pista de bolos, "18 M". Check. Chapotea sin avanzar | ¿Cómo nada con ese cuerpo? |
-| 12,4–21,7 | cruise ship with spoons … PROPELLER | Un crucero remado con cucharas. Las patas se vuelven aletas; la cola saca la suya. Barra al 50 % | ¿Cómo respira? |
-| 21,7–27,9 | soup nose first … SNORKEL | El perro con la nariz en un plato de sopa. Primer plano del hocico: la nariz sube | ¿Y si el tiburón muerde? |
-| 27,9–35,5 | boxing a chainsaw … BEAR TRAP | Guantes contra una motosierra. Los dientes crecen y la boca se cierra de golpe. El tiburón huye con un "!" | ¿Existió? |
-| 35,5–46,7 | And it was real … the size of a dog | "KING LIZARD" en un cartel y sello en "whale". Mauricio en la excavación con el esqueleto; los tiburones en la barriga; las patitas de atrás; el animal de cuatro patas a la orilla | |
-| 46,7–49,8 | So next time your dog… remember. | El perro mira fijo a cámara. **Bucle** con la primera frase | |
+| 3,7–12,1 | Problem one … LIMO MODE | Se encienden las 4 casillas. Balanza: tiburón contra 30 perros. El perro se alarga a saltos junto a una pista de bolos, "18 M". Check. Chapotea sin avanzar | ¿Cómo nada con ese cuerpo? |
+| 12,1–21,4 | cruise ship with spoons … PROPELLER | Un crucero remado con cucharas. Las patas se vuelven aletas; la cola saca la suya. Barra al 50 % | ¿Cómo respira? |
+| 21,4–27,6 | soup nose first … SNORKEL | El perro con la nariz en un plato de sopa. Primer plano del hocico: la nariz sube | ¿Y si el tiburón muerde? |
+| 27,6–35,2 | boxing a chainsaw … BEAR TRAP | Guantes contra una motosierra. Los dientes crecen y la boca se cierra de golpe. El tiburón huye con un "!" | ¿Existió de verdad? |
+| 35,2–47,3 | What if I told you it was real? … the size of a dog | "KING LIZARD" en un cartel y sello en "whale". Mauricio en la excavación con el esqueleto; los tiburones en la barriga; las patitas de atrás; el animal de cuatro patas a la orilla | |
+| 47,3–50,4 | So next time your dog… remember. | El perro mira fijo a cámara. **Bucle** con la primera frase | |
 
 - **El nombre va en la primera frase (lo pidió el usuario el 27 dic),** como en las referencias de `FORMATO_CAPAOCULTA.md`. El gato y el gecko no lo decían hasta el segundo ~35–39: comparar "se quedaron para mirar" con ellos.
 - **La sorpresa que queda guardada es que era una ballena** (segundo ~39): el nombre suena a reptil y significa "rey lagarto". No decir "whale" antes, ni en el título ni en la miniatura.
 - **El tiburón del principio vuelve y pierde** ("Now the shark runs"), como en las referencias (`FORMATO_CAPAOCULTA.md`).
 - **Mauricio no sale antes del segundo 10:** entra en la parte real.
 - **2D plano, animal de perfil y entero,** con casillas, brillo naranja y la música del usuario, como el gecko.
+- **Circulito en vez de la barra de abajo** (pedido del usuario, 27 dic): `progressCircle: true` del kit. Un solo sitio, abajo a la derecha (centro x 705, y 1486, radio 125), y una sola secuencia del primer fotograma al último: una bolita, dos agujas que giran, cada vez que se juntan las bolitas se multiplican, al final se pone rojo y explota en "remember". No taparlo: los botones de YouTube empiezan en x ≈ 880 y el nombre del canal en y ≈ 1645 (medido en su grabación). **Dejar libre esa zona al componer:** animal y rótulos por encima de y ≈ 1320, o a la izquierda de x ≈ 540.
+- **Pañuelo rojo en el perro, y no se lo quita nunca:** sigue puesto en el Basilosaurus. Es lo que hace el chupacabras de CapaOculta para que se vea que sigue siendo *tu* perro.
 - **Zoom caótico y rebobinado:** se decide cuando el usuario mande la curva del gecko. Si la curva cae ahí, se quita.
+
+## Lo aprendido de los ejemplos (27 dic 2026)
+
+El usuario mandó tres grabaciones: el circulito de bolitas de @twistcubed (Reel, 322 mil me gusta) y dos Shorts de @CapaOcultaYT.
+
+| | Perro → chupacabras (~1 millón) | Rinoceronte → triceratops (96K) |
+|---|---|---|
+| Nombre de la forma final | Dicho a los 4,2 s | Dicho a los 4,3 s |
+| "Primer problema" | 4,4 s | 4,5 s |
+| "Ya parece medio…" | ~34–36 s, "50 %" | ~38 s, barra al 50 % |
+| "¿Y si te digo que…?" | 67 s: 1995, Puerto Rico; en Texas eran coyotes con sarna | 60 s: 1887, Denver; lo confundieron con un bisonte |
+| Duración | ~92 s | ~87 s |
+
+- **Los dos repiten la fórmula** de `FORMATO_CAPAOCULTA.md` (fotograma final con ◄◄, fantasma verde lima, apodos).
+- **Pañuelo rojo del perro:** se queda en toda la transformación. El rinoceronte no lleva nada parecido.
+- **La parte real cuenta una confusión** (coyotes tomados por monstruos, un triceratops tomado por bisonte). La nuestra también: una ballena tomada por reptil.
+- **Los iconos en círculo llevan un borde que se va llenando** como un reloj mientras están en pantalla.
+- **El circulito de @twistcubed** empieza con una bolita, se multiplica, a partir del segundo ~23 el círculo se deforma y a los ~41 s explota. Engancha porque se ve que no va a aguantar.
 
 ## Datos comprobados (27 dic 2026)
 
