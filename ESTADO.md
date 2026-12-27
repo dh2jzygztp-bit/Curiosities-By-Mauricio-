@@ -40,6 +40,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | "From GOLDFISH to Dunkleosteus" (`goldfish-dunkleosteus/` v3, 3D) | 19 dic | **364** | ~10 |
 
 - **Actualización del 27 dic (página pública):** gato 3.766, **gecko 3.386** (publicado el 22 dic), periquito 1.140, pez dorado 378. Los dos "What if your ___ had to hunt ___?" son los que más suben. Faltan las capturas de Studio del gecko.
+- **Estudio completo (27 dic, `FORMATO_CAPAOCULTA.md`, sección 11):** de nuestros 39 Shorts, los 6 que llegan a 2.000 vistas tratan de la mascota o el cuerpo del espectador. CapaOculta tiene 16.300 suscriptores: pasó de ~5K a ~200K por video al empezar con este formato el 7 de diciembre.
 - **Barra de progreso (27 dic, usuario):** la naranja (`progressBar: true`), no la bolita (`progressCircle`).
 - El gato (2D, "What if your…" en el título) es el único que pasó claramente la barrera de ~1.000.
 - El pez dorado en 3D se quedó muy por debajo.

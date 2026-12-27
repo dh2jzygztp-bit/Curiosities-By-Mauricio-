@@ -85,7 +85,7 @@ Funciona mejor un animal pequeño y común que termina en un monstruo real que n
 5. **Lo real, en el último cuarto:** una historia con personas, fecha, lugar y un giro ("And what if I told you…?").
 6. **Final:** vuelve el enemigo del principio y pierde. "And so, fix by fix, your X turned into a Y", con cada parte brillando. Corte al fotograma 0, que es el mismo plano.
 7. **Subtítulos de 2–4 palabras arriba.** El kit ya lo hace sin `one:true` y con `y` cerca de 300; los problemas van en rojo con `*palabra*`. Falta añadir al kit un estilo grande para el apodo.
-8. **Duración: unos 60 s, con 4 problemas (decisión del usuario, 18 dic).** La estructura larga no nos ha funcionado antes, y los 80–94 s solo se apoyan en un canal con mucho público. Con 60 s, la meta de 0:45 es un 75 % visto, como el goldfish (0:43 de 0:55).
+8. **Duración: unos 60 s, con 4 problemas (decisión del usuario, 18 dic).** La estructura larga no nos ha funcionado antes, y los 80–94 s solo se apoyan en un canal con mucho público (**falso, ver la sección 11**). Con 60 s, la meta de 0:45 es un 75 % visto, como el goldfish (0:43 de 0:55).
 9. **Tema:** un animal de casa pequeño que termina en un monstruo real que nadie espera.
 
 ## 7. La pausa y el "ese es su ___" (medido con tiempos de palabra, 19 dic)
@@ -202,7 +202,7 @@ Son lagartija → dragón de Komodo (86 s), cerdo → cerdo del infierno (90 s) 
 - Mediana de los 48: ~66K. La mitad vieja va por 108K y la nueva por 45K: parte de la diferencia es solo tiempo publicado, y 10 de los 13 de abajo son de la mitad nueva.
 - El perro no basta: el chupacabras tiene 1M y el de los pingüinos, 29K.
 - Desde el 18 dic el orden casi no ha cambiado: cigüeña 669 → 786K, iguana 419 → 468K, gallina 210 → 237K, elefante 28 → 38K.
-- Son vistas de un canal con mucho público. Sirven para comparar sus temas entre sí, no para predecir las nuestras.
+- **Corregido:** aquí decía que son vistas de "un canal con mucho público". No es así: tiene 16.300 suscriptores. Ver la sección 11.
 
 **Lo mejor de cada uno:** tabla en `chicken-quetzalcoatlus/guion.md`.
 
@@ -215,3 +215,33 @@ Son lagartija → dragón de Komodo (86 s), cerdo → cerdo del infierno (90 s) 
 5. Comparaciones en un círculo; el animal no sale de la pantalla.
 6. La historia sigue abierta hasta el final: vuelve el enemigo y el giro va en la última frase.
 7. Barra naranja (`progressBar: true`), sin la bolita.
+
+## 11. El canal entero: 78 videos (27 dic)
+
+Lista pública completa, 11 tiras de imágenes y 31 descripciones. YouTube pide iniciar sesión para ver los demás videos y no se ha saltado: de los otros solo hay título y vistas (y a veces la descripción). Su retención no es pública.
+
+**1. El formato hizo el canal, no al revés.**
+
+- Tiene 16.300 suscriptores.
+- Antes: 22 Shorts de datos curiosos ("¿Por qué las orcas…?"), con una mediana de **4.750 vistas**. Era un canal parecido al nuestro.
+- El primer "¿Y si tu…?" (calamar al fondo del mar) salió el 7 de diciembre: **266K**. Los 8 primeros: mediana 210K.
+- En 20 días: 56 videos con el formato (casi 3 al día) y 9,5 millones de vistas.
+
+**2. Se está gastando.** Mediana por tandas de 8, de la más vieja a la más nueva: 210K, 124K, 169K, 105K, 48K, 40K, 43K. El tiempo publicado no lo explica todo: la cigüeña solo ha subido un 17 % entre el 18 y el 27 de diciembre. Un tema fuerte todavía rompe: el chupacabras hizo 1M en la última tanda. El 26 de diciembre estrenaron dibujo más caricaturesco y accesorios graciosos (gallo con corona, cerdo con sombrero): 33K y 79K en su primer día.
+
+**3. Por animal (mediana).** Aves 173K (9 videos), gatos 144K (4), reptiles 114K (6), peces 58K (6), roedores 39K (3), perros y lobos 29K (3, con el chupacabras a 1M). Con "cazar", "pescar", "comer" o "pelear" en el título, 132K (25); el resto, 58K (31).
+
+**4. Lo que NO separa los buenos de los flojos:** movimiento, luz, color, contraste del primer fotograma y número de lugares. En las 11 tiras no hay relación clara con las vistas (la cigüeña mueve 18,8 y el gallo 30,1).
+
+**5. La historia real de los grandes trata de una confusión:** el "gigante" que no era un dinosaurio, el cráneo con un nombre que ya tenía un mastodonte, el chupacabras que era un coyote con sarna, las ballenas primas del hipopótamo.
+
+### Nuestro canal entero: 39 videos
+
+- Mediana 1.300. Solo 6 llegan a 2.000: pez en lagos 43K, ojos azules 8,2K, gato 3,7K, memoria del pez 3,6K, gecko 3,3K, tortugas 2,0K. **Los 6 tratan de la mascota o el cuerpo del espectador.**
+- De los otros 26, los que no tratan de algo del espectador, ninguno pasa de 1.600.
+- No basta con eso: el periquito (1,1K) y el pez en 3D (379) también son mascotas. Los dos duran más de 60 s y se titulan "From X to Y".
+- Con "What if your ___ had to hunt ___?" y ~49 s: 3,7K, 3,3K y el perro (sus primeras horas).
+
+### Lo que ellos tienen y nosotros no, sin poder decir cuál pesa más
+
+Idioma español, 85–95 s, 3D siempre igual y casi 3 videos al día. En inglés ya hay quien hace algo parecido con gallinas: de 400 a 73.000 vistas.

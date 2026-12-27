@@ -6,6 +6,8 @@
 
 **Por qué este tema:** el espectador espera un T. rex, sale otro monstruo y la última frase lo remata: el Quetzalcoatlus no era un dinosaurio, pero la gallina sí. "Gallina → T. rex" está muy repetido en inglés; en las dos búsquedas del 27 dic (25 resultados cada una) ningún título lleva una gallina a un Quetzalcoatlus.
 
+**Lo que dice el estudio completo** (`FORMATO_CAPAOCULTA.md`, sección 11): las aves son su mejor grupo con varios videos (mediana 173K), "cazar" rinde el doble que el resto y las historias reales de los grandes tratan de una confusión. En contra: gallo → ave del terror solo tiene 33K (un día) y nuestro periquito → ave del terror, 1,1K. El ave sola no basta; lo fuerte aquí es el monstruo y el giro.
+
 **Ojo:** el monstruo y el orden de los cambios (crecer, alas, cuatro patas, pico) son los de su cigüeña (786K). Lo nuestro es la mascota, las comparaciones, los apodos, el giro final, los dibujos y el idioma.
 
 ## Lo mejor de cada uno, y dónde va
@@ -34,7 +36,7 @@
 | 41–45 | Mismo claro: vuelve el T. rex, un salto y muerde el aire |
 | 45–49 | El Quetzalcoatlus aterriza en el plano del fotograma 0. "DINOSAUR ✗". En "your chicken is", la gallina en su sitio: "DINOSAUR ✓". Bucle |
 
-**Ajustes:** 3D simple, `progressBar: true` (barra naranja, pedido del usuario; sin `progressCircle`), un salto de imagen cada ~1,5–2 s (el perro: 0,8), arranque sin zoom violento, círculos con `bubble()`.
+**Ajustes:** 3D simple, `progressBar: true` (barra naranja, pedido del usuario; sin `progressCircle`), un salto de imagen cada ~1,5–2 s (el perro: 0,8), arranque sin zoom violento. La gallina lleva un pañuelo azul y conserva la cresta roja en todas las formas, también de Quetzalcoatlus: se ve siempre que es "tu gallina". Círculos con `bubble()`.
 
 ## Datos
 
