@@ -119,3 +119,39 @@ Tres temas que cumplen las reglas de la sección 5 (el usuario elige):
 | Duración promedio | **≥ 0:45** (meta del usuario, 18 dic): en 50 s es un 90 % visto | Las dudas abiertas, la escalada (secciones 5.3 y 5.5) y que la historia no acabe antes que el video |
 | Curva | Menos de 20 puntos perdidos entre los segundos 4 y 30 (la pitón perdió 61) | El tramo exacto donde cae |
 | Vistas | Pasar de 1,6K | Si las dos primeras métricas se cumplen y no pasa, el problema es el título o la miniatura |
+
+## 8. Los 4 cambios del video "1,200 → 261,000" (27 dic 2026, pedido del usuario: "apliques todo")
+
+Video: [My Shorts Were Stuck at 1,200 Views. Then One Hit 261,000 in 22 Hours](https://www.youtube.com/watch?v=twPFzwcJNhY), canal unswipeable. Leído entero (transcripción de vidIQ, 5 créditos). Todo son datos que cuenta él mismo de un solo canal: buenas pistas, no leyes.
+
+**Su caso:** un Short se quedó en 1.192 vistas; seis días después, otro del mismo canal y estilo hizo 261.000 en 22 horas. De sus 15 anteriores, 9 no pasaron de 3.000. YouTube enseña cada Short a un grupo pequeño de desconocidos; si deslizan, deja de enseñarlo. No es la hora, ni los suscriptores, ni el talento.
+
+### Lo que cambió, y cómo estamos nosotros
+
+| Lo que dice | Su prueba | Nosotros |
+|---|---|---|
+| **1. El primer fotograma es el desastre**, no el momento de antes | El que murió perdió 30 puntos en 2 s: era una caída de un avión y empezaba con dos tipos sonriendo en la puerta | ✅ En el gato y el gecko, un gigante cae en el salón en el primer segundo (81,3 % y 80,3 % se quedaron; el suyo, 79 %). ❌ El periquito (66,4 %) y la gallina (35 % a los 32 min) empezaban sin eso |
+| **2. La primera frase habla del espectador** y lo mete en la escena | "You just woke up in a coffin" (2,3 millones). Él abría con el nombre de su personaje | ⚠️ "If your cat had to…" habla de su mascota, pero no le pasa nada a él |
+| **3. Nada quieto:** cada frase, su plano; se actúa, no se ilustra; fuera las frases que solo explican | Su curva caía cada vez que se paraba a explicar | ⚠️ Hay movimiento, pero **la historia acaba y seguimos explicando**: 17 s en el gato (34 %), 13,6 s en el gecko, 19 s en la lagartija v1 (39 %). La curva del gato cae justo ahí, después del segundo 34 |
+| **Arreglo de 10 segundos:** quitar la pregunta final | Le costaba 15 puntos y traía 3 comentarios | ✅ La fórmula del gato acaba en bucle, sin pregunta. La pregunta va en el comentario fijado |
+| **4. El tema** (el más importante; no se arregla editando) | Mismo canal y misma fórmula: 2,1 millones contra 45.000. Ganan los peligros dentro de tu casa o de tu cuerpo, montados sobre un error que comete todo el mundo. Y elegir una sola línea | ❌ Es nuestro punto flojo. El único gran éxito, el pez dorado en los lagos (43K), es justo eso: un error común con una consecuencia enorme. La fórmula del gato parece tener techo en ~3,7K |
+
+### Los dos números
+
+- **Se quedaron para mirar.** En su canal: 75 % → 26.000 vistas, 67 % → 10.000, 63 % → 1.192. Meta: 79 % o más.
+- **Porcentaje medio visto.** Sus 5 videos con 79 % o más salieron todos; de los 11 por debajo, solo 2 pasaron de 3.000. **En nuestro canal casi se repite:** con 79 % o más, 3 de 4 pasaron de 3.000 (pez dorado 82 %, ojos azules 82,6 %, gato 80,2 %; *Ocean sizes*, 101 %, no). Por debajo, solo 2 de unos 13 (memoria del pez 75,9 %, gecko 66,6 %).
+
+### Reglas nuevas (se suman a las de la sección 5)
+
+1. **Guion:** `python3 tools/script.py ../VIDEO/narration.txt --story N` tiene que decir "Guion OK" antes de grabar la voz. `N` es la última frase en la que pasa algo.
+2. **Primera frase con "you" o "your"**, de 14 palabras o menos. Mejor si le pasa algo a él ("You wake up with…") que si se imagina algo ("If your…").
+3. **Lo que va después de la historia, como mucho el 28 % del video.** Si hay un dato real, se cuenta con acción o va al comentario fijado.
+4. **Ninguna pregunta ni "comment" al final.** La última frase empalma con la primera.
+5. **Un plano por frase.** Después de renderizar, `python3 tools/pace.py ../VIDEO/out/VIDEO.mp4 ../VIDEO/words.json ../VIDEO/narration.txt --story N` dice cuánto se mueve cada frase y marca las que se quedan quietas.
+6. **Antes de elegir tema, tres preguntas:** ¿le puede pasar al espectador en su casa o en su cuerpo? ¿Hay un error que comete todo el mundo? ¿Lo ha sentido alguna vez y no le hizo caso?
+
+### Dónde se aplicó
+
+- **`lizard-tylosaurus/`, versión 2:** sin las dos frases que solo explicaban lo del *Tylosaurus rex* (7,5 s). Lo de después de la historia baja del 39 % al 28 %.
+- **`ear-roach/`:** el primer guion con los cuatro cambios, para probar el tema. La decisión "Solo fórmula del gato" sigue en pie hasta que el usuario diga otra cosa: esta es una prueba al lado.
+- **Cómo leer la prueba:** comparar a las 48 h con el gato (81,3 % / 80,2 %). Si se quedan y lo ven igual, pero pasa de 3,7K, el techo era el tema.

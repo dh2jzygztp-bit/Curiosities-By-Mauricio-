@@ -13,6 +13,8 @@
 - "And this isn't made up. This is ___" con Mauricio; "Weirder still…"; "So next time your cat stares at you like that, remember…" y bucle.
 - 46–51 s, barra naranja, música de siempre. Sin 3D, sin rebobinado, sin forma final en el fotograma 0.
 
+**Antes de montar el video (27 dic, `../RETENCION.md`, sección 8):** la historia acaba en el segundo 30,3 y quedan 19 s de explicación (39 %; la meta es 28 %). Quitar de la voz "In one cave in Texas, its bones were found next to piles of baby mammoths" (3,9 s) lo deja en 45,3 s y un 33 %. Y el gatito congelado, actuado (lo encuentran, lo descongelan, abre un ojo), no contado con un dibujo quieto.
+
 **Lo único que cambia:** el animal, la presa y la historia real. En el gato, la curva caía después del segundo 34; aquí la historia más fuerte (el gatito congelado) va justo ahí.
 
 ## Datos

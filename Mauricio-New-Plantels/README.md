@@ -18,6 +18,10 @@ Curiosities-By-Mauricio-/
   my-new-video/
 ```
 
+0. Check the script before recording the voice (rules in `../RETENCION.md`, section 8). `N` is the last sentence in which something still happens:
+   ```bash
+   python3 tools/script.py ../my-new-video/narration.txt --story N
+   ```
 1. Make the folder and copy `videos/_template.js` into it as `video.js`. Edit the shots.
 2. Preview: open `player.html?v=../my-new-video/video.js` in Chrome. Click or press Space to play/pause, use ←/→ to jump, or drag across the frame to scrub.
 3. Render from this folder:
@@ -25,6 +29,10 @@ Curiosities-By-Mauricio-/
    node tools/build.js ../my-new-video/video.js
    ```
    This writes `../my-new-video/out/my-new-video.mp4` (voice + sound effects, **no music**). The file is named after the folder.
+4. Check the pace of the result, sentence by sentence (it marks the ones where the picture stays still, and how long the video goes on after the story ends). It needs numpy and ffmpeg:
+   ```bash
+   python3 tools/pace.py ../my-new-video/out/my-new-video.mp4 ../my-new-video/words.json ../my-new-video/narration.txt --story N
+   ```
 
 Paths inside a video script (`voice`, `env`, `img`) are relative to that script's folder. Scripts inside `videos/` still work and render to `out/`.
 
@@ -159,4 +167,4 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
   - `Pup.set({len, fin, tf, nose, bite, hl}, …)`: each part goes 0..1 from dog to Basilosaurus; `hl` paints a part lime while it changes.
   - `fit(points, az, el, fov, box)` finds the camera that fits those points inside a box of the screen, so the animal is never cut off. `hull('all' | 'front' | 'head' | 'tail')` gives the points.
   - Word times come from `window.DOGT`, written by `../dog-basilosaurus/gen.js` from `words.json`.
-- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets. `tools/hook.js`: checks the first second (frame 0 bright, with contrast, already moving) in a few seconds; run it before `build.js`.
+- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets. `tools/hook.js`: checks the first second (frame 0 bright, with contrast, already moving) in a few seconds; run it before `build.js`. `tools/script.py`: checks the script before the voice is recorded (length, first line about the viewer, no question at the end, nothing left over after the story). `tools/pace.py`: measures how much the picture moves in each sentence of a finished video.
