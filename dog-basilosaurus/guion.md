@@ -10,7 +10,7 @@ Tema elegido por el usuario el 27 dic 2026 entre tres opciones (las otras: galli
 - **Voz:** segunda toma de ElevenLabs (`voice_raw.mp3`), porque dice todo el guion y solo hizo falta acelerarla un 5 %.
 - **Tiempos reales:** gancho 0–4,1 s · problema 1 hasta 10,7 · problema 2 hasta 19,9 · problema 3 hasta 26,5 · problema 4 hasta 35,5 · parte real 35,5–46 · mirada a cámara y bucle 46–48,6.
 - **De los dos videos de @CapaOcultaYT que mandó el usuario** se copió la forma de contar, sin usar imágenes suyas: animal entero y centrado con la cámara girando despacio, la parte que cambia en verde lima, el fantasma verde de la forma final encima del perro, la flecha que mide, "CHOMP!" y "CRUNCH!", la barra al 50 % y el enemigo que huye al final.
-- **Gancho:** luz 149, contraste 51, movimiento 38 ("Gancho OK"). El tiburón cae desde delante de la cámara y el último fotograma enlaza con el primero.
+- **Gancho (cambiado el 27 dic a petición del usuario: "quiero que el inicio sea el perro mordiendo al tiburón con un buen zoom que retenga"):** el fotograma 0 es ya la mordida: el tiburón enorme delante y, detrás, el perro con su cola en la boca. A los 0,2 s cierra la boca ("CHOMP!") y la cámara entra de golpe hasta los dientes; a los 0,85 s, segundo zoom a los ojos; en "sharks" (1,4 s), tirón atrás: el tiburón ni lo nota ("?"). Control: luz 153, contraste 53, movimiento 51 ("Gancho OK"); el arranque anterior (el tiburón cayendo) tenía 38. En "remember" el tiburón cae y el perro le salta a la cola: el último fotograma es el primero.
 
 ## Por qué este tema
 
