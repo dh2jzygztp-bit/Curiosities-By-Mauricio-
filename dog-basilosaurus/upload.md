@@ -33,4 +33,6 @@ Which upgrade would you give your dog: limo mode, the propeller, the snorkel or 
 cd Mauricio-New-Plantels && node ../dog-basilosaurus/gen.js && node tools/build.js ../dog-basilosaurus/video.js --name dog-basilosaurus --workers 4 --music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.68
 ```
 
+El archivo final va a −14 LUFS (`volume` + `alimiter`) y comprimido con `-crf 23` (44 MB).
+
 Música: la canción del usuario (`parakeet-terror-bird/music_user.mp3`), por debajo de la voz. Si pide crédito o licencia, añádelo a la descripción.
