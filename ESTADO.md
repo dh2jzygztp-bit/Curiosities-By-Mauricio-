@@ -23,7 +23,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 ## Reglas aprendidas (las que más pesan)
 
 - Las reglas del estilo ilustrado y los datos reales del canal: `Mauricio-New-Plantels/ESTILO_ILUSTRADO.md`.
-- **Skipeados contra vistas:** `SKIPEADOS_VS_VISTAS.md` (27 dic 2026). Los 4 Shorts con 75 % o más de "se quedaron" pasan de 3.000 vistas; los otros 9 asentados no pasan de 1.500. Faltan los datos de 26 Shorts.
+- **Skipeados y tiempo visto contra vistas:** `SKIPEADOS_VS_VISTAS.md` (27 dic 2026). Los 4 Shorts con 75 % o más de "se quedaron" pasan de 3.000 vistas; los otros 9 asentados no pasan de 1.500. El % visto también cuenta a partir del 75 %, pero menos; los segundos vistos, casi nada. Faltan "se quedaron" de 26 Shorts y el tiempo visto de 11.
 - Las 4 reglas que salieron de la curva de la pitón (`burmese-python/guion.md`):
   1. La segunda frase sigue la imagen y la historia del gancho.
   2. Mauricio no aparece antes del segundo 10.
