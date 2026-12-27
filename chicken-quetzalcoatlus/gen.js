@@ -4,21 +4,21 @@ const fs = require('fs'), path = require('path');
 const words = JSON.parse(fs.readFileSync(path.join(__dirname, 'words.json'), 'utf8'));
 const norm = w => w.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9']/g, '');
 const LIST = `if0:if chick0:chicken had0:had hunt0:hunt dino0:dinosaurs it0:it turn0:turn into0:into quetz0:quetzalcoatlus
-p1:problem one1:one rex1:rex your1:your chick1:chicken nug1:nugget so1:so grows1:grows tall1:tall gir1:giraffe lab1:this growth1:growth spurt1:spurt but1:but heavy1:heavy fly1:fly
+p1:problem one1:one rex1:trex your1:your chick1:chicken nug1:nugget so1:so grows1:grows tall1:tall gir1:giraffe lab1:this growth1:growth spurt1:spurt but1:but heavy1:heavy fly1:fly
 its1:it's flying1:flying two1:two nap1:napkins so2:so wings2:wings stretch2:stretch wide2:wide small2:small plane2:plane lab2:this hang2:hang glider2:glider thats:that's half2:half quetz2:quetzalcoatlus but2:but ground2:ground wings2b:wings drag2:drag
 its2:it's jog2:jogging wed2:wedding dress2:dress so3:so folds3:folds them3:them walks3:walks fours3:fours lab3:this four3:fourwheel drive3:drive but3:but baby3:baby dino3:dinosaurs hide3:hide ferns3:ferns
 its3:it's last3:last chip3:chip can3:can so4:so beak4:beak grows4:grows long4:long tooth4:toothless lab4:these chop4:chopsticks
 what:what told5:told real5:real in5:in nine5:nineteen stud5:student texas5:texas found5:found giant5:giant hollow5:hollow bone5:bone from5:from big5:biggest flew5:flew
-now:now rex6:rex back6:back one6:one jump6:jump gone6:gone and6:and crazy6:craziest quetz6:quetzalcoatlus wasnt6:wasn't dino6:dinosaur but6:but chick6:chicken is6:is`.split(/\s+/).map(x => x.split(':'));
+now:now rex6:trex back6:back one6:one jump6:jump gone6:gone and6:and crazy6:craziest quetz6:quetzalcoatlus wasnt6:wasn't dino6:dinosaur but6:but chick6:chicken is6:is`.split(/\s+/).map(x => x.split(':'));
 const a = {}; { let i = 0; for (const [n, w] of LIST){ while (i < words.length && norm(words[i][2]) !== w) i++; if (i >= words.length) throw new Error('anchor ' + n); a[n] = words[i][0]; a[n + '_e'] = words[i][1]; i++; } }
 const TOTAL = +(a.is6_e + .45).toFixed(2);
 const shots = [['Open', 0], ['Nugget', a.p1], ['Grow', a.so1], ['Spurt', a.lab1], ['Heavy', a.but1], ['Napkin', a.its1], ['Wings', a.so2], ['Glider', a.lab2], ['Half', a.thats], ['Drag', a.but2], ['Dress', a.its2], ['Fold', a.so3], ['Drive', a.lab3],
   ['Hide', a.but3], ['Can', a.its3], ['Beak', a.so4], ['Chop', a.lab4], ['Real', a.what], ['Texas', a.in5], ['Bone', a.found5], ['Flew', a.from5], ['Back', a.now], ['Jump', a.one6], ['Land', a.and6], ['Hen', a.but6]].map(([n, t]) => ['q3' + n, Math.max(0, t - (n === 'Open' ? 0 : .04))]);
 const Y = '#FFD23E';
-const G = ['If your *chicken*', 'had to hunt', '*dinosaurs*', 'it would turn', 'into a', {big: 'Quetzalcoatlus', color: Y}, '*Problem* *one*', 'to a *T.* *rex*', 'your chicken', 'is a *nugget*', 'So it *grows*', 'as tall as', 'a *giraffe*', 'This is its', {big: 'GROWTH SPURT'}, 'but now it\'s', 'too *heavy*', 'to fly',
+const G = ['If your *chicken*', 'had to hunt', '*dinosaurs*', 'it would turn', 'into a', {big: 'Quetzalcoatlus', color: Y}, '*Problem* *one*', 'to a *T-Rex*', 'your chicken', 'is a *nugget*', 'So it *grows*', 'as tall as', 'a *giraffe*', 'This is its', {big: 'GROWTH SPURT'}, 'but now it\'s', 'too *heavy*', 'to fly',
   "It's like flying", 'with two', '*napkins*', 'So its wings', '*stretch*', 'as wide as', 'a small *plane*', 'This is its', {big: 'HANG GLIDER'}, "That's half", 'your Quetzalcoatlus', 'but on the ground', 'those wings *drag*', "It's like jogging", 'in a', '*wedding* *dress*', 'So it *folds* them', 'and walks', 'on *all* *fours*', 'This is its', {big: 'FOUR-WHEEL DRIVE'},
   'but baby', 'dinosaurs *hide*', 'in the *ferns*', "It's like getting", 'the *last* *chip*', 'out of the can', 'So its beak', 'grows *long*', 'and *toothless*', 'These are its', {big: 'CHOPSTICKS'}, 'What if', 'I told you', 'it was *real*', 'In nineteen', 'seventy-one', 'a student', 'in *Texas*', 'found one *giant*', '*hollow* *bone*', 'from one of', 'the *biggest*', 'animals that', 'ever *flew*',
-  'Now the *T.* *rex*', 'is *back*', 'One *jump*', 'and your chicken', 'is *gone*', 'And the', '*craziest* part', 'The Quetzalcoatlus', "*wasn't*", 'a dinosaur', 'but your chicken', '*is*'];
+  'Now the *T-Rex*', 'is *back*', 'One *jump*', 'and your chicken', 'is *gone*', 'And the', '*craziest* part', 'The Quetzalcoatlus', "*wasn't*", 'a dinosaur', 'but your chicken', '*is*'];
 let wi = 0; const caps = [];
 const take = d => { const w = words[wi++]; if (!w || norm(d) !== norm(w[2])) throw new Error(`caption "${d}" vs "${w && w[2]}" @${wi - 1}`); return [w[0], w[1], d]; };
 for (const g of G) caps.push(typeof g === 'string' ? {w: g.split(' ').map(take)} : {w: g.big.split(' ').map(take), big: true, ...(g.color ? {color: g.color} : {})});

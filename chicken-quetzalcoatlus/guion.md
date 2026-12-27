@@ -1,8 +1,8 @@
 # Gallina → Quetzalcoatlus (27 dic 2026)
 
-**Estado: tema aprobado por el usuario el 27 dic ("Hacer la gallina"). Escenas hechas en 3D; falta la voz.** El guion está en `narration.txt`: 180 palabras, ~49 s al ritmo del perro (179 palabras en 48,3 s).
+**Estado: tema aprobado por el usuario el 27 dic ("Hacer la gallina"). Escenas hechas en 3D; falta la voz.** El guion está en `narration.txt`: 178 palabras, ~49 s al ritmo del perro (179 palabras en 48,3 s).
 
-**Cuando llegue la voz:** guardarla como `voice_raw.mp3` y `voice.mp3`; `python3 tools/voice.py ../chicken-quetzalcoatlus/voice.mp3 ../chicken-quetzalcoatlus/voice_env.js`; cambiar `words.json` por los tiempos reales (los de ahora son inventados, calculados con el guion); `node ../chicken-quetzalcoatlus/gen.js`; `node tools/hook.js`; mirar una hoja de fotogramas y hacer el render con la música del usuario, como en el perro (`--music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.68`). El render tarda ~8 min. `gen.js` espera "T." y "rex" como dos palabras.
+**Cuando llegue la voz:** guardarla como `voice_raw.mp3` y `voice.mp3`; `python3 tools/voice.py ../chicken-quetzalcoatlus/voice.mp3 ../chicken-quetzalcoatlus/voice_env.js`; cambiar `words.json` por los tiempos reales (los de ahora son inventados, calculados con el guion); `node ../chicken-quetzalcoatlus/gen.js`; `node tools/hook.js`; mirar una hoja de fotogramas y hacer el render con la música del usuario, como en el perro (`--music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.68`). El render tarda ~8 min. `gen.js` espera "T-Rex" como una sola palabra (si Whisper la parte en dos, juntarla en `words.json`).
 
 **Título:** `What if your chicken had to hunt dinosaurs?` La misma fórmula que el gato y el gecko, los dos con más vistas de los últimos.
 
@@ -40,6 +40,8 @@
 | 44,2–48,6 | `q3Land`, `q3Hen` | Aterriza en el plano del fotograma 0 y dice que no con la cabeza: "DINOSAUR ✗". Se convierte en la gallina: "DINOSAUR ✓". Misma cámara que el fotograma 0: bucle |
 
 **Ajustes:** 3D simple; `progressBar: {h: 22, y: 1822}` (la barra naranja del gecko, pedido del usuario; sin `progressCircle`). La gallina lleva un pañuelo azul y conserva la cresta roja en todas las formas: se ve siempre que es "tu gallina". La parte que cambia se pone lima y se queda con el color del Quetzalcoatlus. Bruma en el bosque para que los personajes resalten.
+
+**Música:** el usuario pidió "Everything in Its Right Place" (Radiohead, 27 dic). Tiene derechos: no se descarga ni se mezcla aquí. Se le da el video sin música (`out/chicken-quetzalcoatlus.mp4`) para que la añada con el selector de sonidos de Shorts si aparece; si no, la canción de siempre.
 
 ## Datos
 
