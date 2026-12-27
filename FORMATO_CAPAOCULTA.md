@@ -187,3 +187,31 @@ Son lagartija → dragón de Komodo (86 s), cerdo → cerdo del infierno (90 s) 
    - corta a primer plano solo en la parte que cambia;
    - el plano dura 1–3 s.
 10. **Sus modelos no son realistas:** son 3D muy simple, con pocos polígonos y colores lisos. Lo que los hace funcionar es que se entienden enseguida: un solo modelo, la parte que cambia de color, la medida y el icono.
+
+## 10. Los 8 estudiados y los 48 que se ven en el canal (27 dic)
+
+**Con qué se ha hecho:** 8 Shorts revisados a fondo (los 6 de arriba, perro → chupacabras y rinoceronte → triceratops), 6 tiras públicas de un fotograma por segundo (cigüeña, iguana, pez → dunkleósteus, avestruz → tiranosaurio, armadillo, caballo) y las vistas públicas de los 48 Shorts visibles. YouTube frenó la descarga a mitad, así que fechas y "me gusta" solo hay de una parte.
+
+**La edición es casi la misma en los que triunfan y en los que no.** Fotograma 0 con la forma final, ◄◄, nombre a los 3–4 s, 5–6 arreglos con apodo, círculos, barra al 50 %, "¿y si te digo que…?" y el enemigo que vuelve: el caballo (37K) lo tiene todo igual que la cigüeña (786K). Lo que más cambia es el tema.
+
+| | 200K o más (11 videos) | 40K o menos (13 videos) |
+|---|---|---|
+| Qué piden | Cazar, pescar o comer algo imposible: 7 de 11 | 4 de 13 (delfín, perro, nutria, hámster) |
+| Dónde acaba | Casi siempre un monstruo: chupacabras, leviatán, quetzalcoatlus, mosasaurio, Nessie, velocirraptor | A menudo un animal de hoy sin miedo: perro salchicha, pulpo, tiburón ballena, ornitorrinco, pez plano |
+
+- Mediana de los 48: ~66K. La mitad vieja va por 108K y la nueva por 45K: parte de la diferencia es solo tiempo publicado, y 10 de los 13 de abajo son de la mitad nueva.
+- El perro no basta: el chupacabras tiene 1M y el de los pingüinos, 29K.
+- Desde el 18 dic el orden casi no ha cambiado: cigüeña 669 → 786K, iguana 419 → 468K, gallina 210 → 237K, elefante 28 → 38K.
+- Son vistas de un canal con mucho público. Sirven para comparar sus temas entre sí, no para predecir las nuestras.
+
+**Lo mejor de cada uno:** tabla en `chicken-quetzalcoatlus/guion.md`.
+
+**Receta para el próximo:**
+
+1. Mascota de casa y "hunt" en el título: `What if your ___ had to hunt ___?`
+2. Un final que no sea el que todos esperan.
+3. Fotograma 0 tranquilo y claro: la forma final en su mundo, ◄◄ y la mascota grande. Sin zoom violento.
+4. Un solo lugar en casi todo el video. Un salto de imagen cada 1,5–2 s (ellos 1,7–2,5; nuestro perro, 0,8).
+5. Comparaciones en un círculo; el animal no sale de la pantalla.
+6. La historia sigue abierta hasta el final: vuelve el enemigo y el giro va en la última frase.
+7. Barra naranja (`progressBar: true`), sin la bolita.

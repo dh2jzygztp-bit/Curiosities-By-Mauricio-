@@ -108,3 +108,10 @@ Misma medición en todos (zona central, 10 fotogramas/s). "Saltos" = cortes o go
 2. **Pañuelo azul** (`C.band` en `basilo3d-art.js`; se probaron amarillo, azul, morado y verde). El azul es el que más resalta contra el naranja. Miniatura rehecha.
 - **Fallo corregido:** en la versión con el arranque nuevo faltaban los sonidos de la aparición del Basilosaurus (2,3–3,5 s); un comentario en `gen.js` los había dejado fuera.
 - **Medido después:** lugares distintos, de ~11 a ~8. En las tres comparaciones la imagen cambia un 28 % menos (17,0 → 12,2). En el video entero casi no se nota: un salto cada 0,8 s, igual que antes (64 → 61), porque el resto son los cortes entre escenas y el arranque.
+
+## Resultados (27 dic, primeras horas)
+
+- Publicado el 27 dic con la miniatura WRONG DOG (id `rkUT9SengAM`). Datos del usuario, unas pocas horas después: **1.100 vistas, 65 % se quedaron, 0:37 de 0:48,6 (~76 % visto)**.
+- **Comparar con el gato a la misma edad, no con su dato final.** El gato, a las 3,7 h: 629 vistas, 70,2 % y ~70 % visto; días después, 81,3 % y 80,2 %. O sea: el perro lleva más vistas y más parte vista, pero 5 puntos menos de "se quedaron".
+- La barra vuelve a ser la naranja por decisión del usuario. Con un solo video no se puede saber si la bolita ayudó o no.
+- Falta: las mismas cifras y la curva a las 48 h (29 dic). Mirar si hay caída hacia el segundo 35.
