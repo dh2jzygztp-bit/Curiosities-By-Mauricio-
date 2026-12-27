@@ -82,3 +82,22 @@ El usuario mandó tres grabaciones: el circulito de bolitas de @twistcubed (Reel
 ## Título
 
 "What if your dog had to hunt sharks?" (36 caracteres). No nombra la ballena ni el Basilosaurus.
+
+## Comparación con las referencias (27 dic 2026, antes de subirlo)
+
+Misma medición en todos (zona central, 10 fotogramas/s). "Saltos" = cortes o golpes de cámara grandes.
+
+| Video | Vistas públicas | Dura | Movimiento medio | Un salto cada | Movimiento 0–0,5 s | Contraste foto 0 | Palabras/s |
+|---|---|---|---|---|---|---|---|
+| Capa Oculta, perro → chupacabras | 1 M | 91,7 s | 22 | 1,7 s | 27 | 29 | 3,6 |
+| Capa Oculta, rinoceronte → triceratops | 96 K | 86,3 s | 22 | 2,5 s | 49 | 49 | 3,6 |
+| Gato (81,3 % se quedaron) | 3,7 K | 50,1 s | 29 | 1,4 s | 40 | 51 | 3,4 |
+| Gecko | 3,3 K | 49,2 s | 32 | 1,0 s | 38 | 50 | 3,5 |
+| Periquito (66,4 % se quedaron) | 1,1 K | 67,2 s | 20 | 1,7 s | 44 | 46 | 3,4 |
+| Pez dorado v3 (3D) | 378 | 62,3 s | 25 | 1,3 s | 38 | 57 | 3,4 |
+| **Perro** | sin publicar | 48,6 s | **38** | **0,8 s** | **62** | **58** | 3,7 |
+
+- **El control del gancho no predice vistas:** el perro de 1 M no lo pasaría (contraste 29) y el pez dorado sí (378 vistas). Sirve para no arrancar oscuro o quieto, nada más.
+- **Es el video más cargado de los siete:** ~11 lugares distintos en 48,6 s, contra 2 en cada uno de Capa Oculta. Ellos meten las comparaciones en un círculo pequeño y el animal nunca sale de la pantalla; aquí el barco, la sopa y la motosierra ocupan toda la pantalla.
+- **La historia acaba en el 34,8** (el tiburón huye) y quedan 13,5 s. En el gato la curva cae a partir de los 34 s. Capa Oculta hace volver al enemigo en los últimos 4 s.
+- **Parecido:** perro color caramelo con pañuelo rojo, igual que el suyo.
