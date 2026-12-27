@@ -126,6 +126,15 @@ def squish(length=0.7):
     t = T(length); x = filt(noise(length), lo=150, hi=900) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t) ** 2)
     blips = sum(np.sin(2 * np.pi * np.cumsum(np.full(len(t), f) * (1 + 0.6 * t)) / SR) * np.exp(-((t - c) / 0.03) ** 2) for f, c in [(260, .1), (340, .28), (220, .45), (300, .6)])
     return norm(x * env(len(t), 0.05, length * 0.6) + 0.5 * blips) * 0.6
+def splash(length=0.8):
+    """something falls into water: a thump, a burst of spray and a few drops"""
+    t = T(length); r = np.random.default_rng(21); f = 150 * np.exp(-t * 9) + 55
+    out = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.003, 0.09) * 0.8
+    out = out + norm(filt(noise(length), lo=500, hi=6500)) * env(len(t), 0.012, 0.17) * 1.1 + norm(filt(noise(length), lo=200, hi=1400)) * env(len(t), 0.03, 0.22) * 0.7
+    for _ in range(7):
+        tt = T(0.05); f0 = r.uniform(700, 1700)
+        _place(out, np.sin(2 * np.pi * np.cumsum(f0 * (1 + 9 * tt)) / SR) * env(len(tt), 0.002, 0.014) * r.uniform(0.12, 0.3), r.uniform(0.18, length - 0.12))
+    return norm(out) * 0.7
 def scrape(length=1.0):
     """pebbles dragged and dropped one by one"""
     out = np.zeros(int(length * SR)); r = np.random.default_rng(9)
@@ -233,7 +242,7 @@ def drop(hit_at=0.75):
     return norm(out) * 0.95
 
 SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
-       'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'scrape': scrape, 'kick': kick,
+       'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'splash': splash, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone, 'drop': drop}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
 LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone'}

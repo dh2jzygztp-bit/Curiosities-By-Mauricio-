@@ -33,7 +33,7 @@ void main(){ vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N; vec3 E = norma
  vec3 k = mix(dark*(1. - ha), vec3(1.), l); k *= mix(.93, 1.05, clamp(nl*.5 + .5, 0., 1.)); k *= mix(.66, 1., smoothstep(.0, .75, ao)); vec3 o = col*mix(k, vec3(1.), flatA);
  float hi = smoothstep(.86, .9, nl)*l; o += col*hi*.10*(1. - flatA); vec3 Hh = normalize(sun + E); float sp = smoothstep(.0, .06, pow(max(dot(N, Hh), 0.), 60.) - .55)*spec*sh; o = mix(o, vec3(1.), sp);
  float fr = 1. - max(dot(N, E), 0.); o += rimC*rim*smoothstep(.62, .74, fr)*smoothstep(-.1, .5, N.y)*(1. - flatA)*.55; o += cz*vec3(.9, 1., .95)*(1. - flatA);
- o = mix(o, col*1.12 + .1, glow*.6); o = mix(o, vec3(1., .86, .3), glow*smoothstep(.45, .6, fr));
+ float ag = abs(glow); vec3 gc = glow < 0. ? vec3(1., .30, .24) : vec3(.72, 1., .16); o = mix(o, gc*(.76 + .24*smoothstep(.0, .5, dot(o, vec3(.33)))), ag*.86); o = mix(o, mix(gc, vec3(1.), .55), ag*smoothstep(.5, .62, fr));   // glow > 0: the part that changes (lime); < 0: the part with the problem (red)
  float d = length(cameraPosition - vP), f = fogM*smoothstep(fogR.x, fogR.y, d); o = mix(o, skyc(normalize(vP - cameraPosition)), f); gl_FragColor = vec4(o, alpha); }`;
 const mats = new Map();
 // toon(hex or GLSL paint code, {u: extra uniforms, blob: has paint attributes, side, trans, add})
