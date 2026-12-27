@@ -1,6 +1,6 @@
 # Gato → Homotherium (27 dic 2026)
 
-**Estado: guion escrito, a la espera de la voz.** Decisión del usuario del 27 dic: "Solo fórmula del gato". Fuera serpientes y tortugas ("ya lo intentamos y nada").
+**Estado: guion y voz listos (`voice.mp3`, 49,2 s); falta el video.** Guardado para otro día: el usuario no quiere dos gatos seguidos, y antes van `../trex-cat/` y `../lizard-tylosaurus/`. Decisión del usuario del 27 dic: "Solo fórmula del gato". Fuera serpientes y tortugas ("ya lo intentamos y nada").
 
 **Título:** `What if your cat had to hunt mammoths?`
 
