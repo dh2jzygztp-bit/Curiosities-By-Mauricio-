@@ -32,3 +32,7 @@
 2. `What if your dog had to hunt bears?`
 3. `What if your pig had to hunt rhinos?`
 4. `What if your cat had to hunt crocodiles?`
+
+## Voz
+
+Liam, ElevenLabs v4: la segunda de las dos tomas (`voice_raw.mp3`, 56,3 s), la más clara en "saw teeth". Pausas recortadas y velocidad ×1,06, más un hueco de 0,15 s después de "cat" para el golpe: `voice.mp3`, 49,2 s. Tiempos de cada palabra: `words.json`.

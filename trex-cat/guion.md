@@ -1,6 +1,6 @@
 # Gato → T. rex (27 dic 2026)
 
-**Estado: guion escrito, a la espera de la voz.** El usuario pidió el 27 dic hacer dinosaurios también, con la receta del gato. Va antes que `../homotherium-cat/`.
+**Estado (27 dic): voz grabada y recortada; video en construcción.** El usuario pidió hacer dinosaurios también, con la receta del gato. Va antes que `../homotherium-cat/`.
 
 **Título:** `What if your cat had to hunt a triceratops?` (una presa concreta, como "bison" y "a stegosaurus"; "dinosaurs" ya lo usó la gallina).
 
@@ -14,3 +14,7 @@
 - **Brazos pequeños:** brazos cortos y cráneos grandes van juntos en estos dinosaurios, pero no se sabe la causa. [Universidad de California](https://www.universityofcalifornia.edu/news/why-t-rex-has-tiny-arms). Decirlo en la descripción.
 - **La historia real:** los "Dueling Dinosaurs" de Montana. En octubre de 2025, un estudio en *Nature* concluyó que el tiranosaurio era un *Nanotyrannus* adulto, de unos 20 años, y no un T. rex joven. [NC State](https://www.eurekalert.org/news-releases/1103512). Algunos expertos no están convencidos del todo ([National Geographic](https://www.nationalgeographic.com/science/article/nanotyrannus-t-rex-dueling-dinosaur-fossil-debate)). El guion dice "buried right next to", no "peleando".
 - Para la descripción: en Montana hay un cuerno de Triceratops arrancado de un mordisco de T. rex y curado: ese sobrevivió ([Florida Museum](https://www.floridamuseum.ufl.edu/fossilproject/blog/featured-fossil-triceratops-vs-tyrannosaurus)). Un gato no se convertiría en un T. rex ni es pariente suyo.
+
+## Voz
+
+Liam, ElevenLabs v4: la segunda de las dos tomas (`voice_raw.mp3`, 60,2 s). La primera tiene un ruido en "shrink...". Pausas recortadas y velocidad ×1,10, más un hueco de 0,15 s después de "cat" para el golpe: `voice.mp3`, 50,4 s. Tiempos de cada palabra: `words.json`.
