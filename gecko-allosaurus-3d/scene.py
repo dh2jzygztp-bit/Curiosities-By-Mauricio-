@@ -1,6 +1,6 @@
 # "Gecko → Allosaurus" in 3D (Blender). Same voice, words and times as gecko-allosaurus/ (2D).
 #   python scene.py OUTDIR WxH samples t1,t2,…      one JPG per time: f_<ms>.jpg, plus a_<ms>.json with screen points for the kit's labels
-#   python scene.py OUTDIR WxH samples plan:k/n     every frame of the video (30 per second in the opening, 15 in the rest), share k of n; skips the ones already done
+#   python scene.py OUTDIR WxH samples plan:k/n     every frame of the video (30 per second in the opening, 15 in the rest), share k of n (open: only the opening, rest: only the rest, back: the rest from the end); skips the ones already done
 import sys, os, json, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'Mauricio-New-Plantels', 'blender3d'))
 from lib3d import *
@@ -9,7 +9,7 @@ ALT = json.load(open(os.path.join(HERE, 'alt.json'))); A = lambda k: ALT[k]
 OUT, SIZE, SPP, WHAT = sys.argv[1], [int(v) for v in sys.argv[2].split('x')], int(sys.argv[3]), sys.argv[4]
 CH = .56; tC = A('this0'); LAND = .75; tR = A('it0')-.03; TOTAL = ALT['total']
 FAST = [round(i/30, 4) for i in range(-11, int((tC+CH)*30)+1)]; SLOW = [round(i/15, 4) for i in range(math.ceil(A('p1')*15-.5), int(TOTAL*15)+1)]
-if WHAT.startswith('plan:'): k, n = [int(v) for v in WHAT[5:].split('/')]; TS_ = [t for t in (FAST+SLOW)[k::n] if not os.path.exists('%s/f_%06d.jpg' % (OUT, round(t*1000)+1000))]
+if WHAT[:5] in ('plan:', 'open:', 'rest:', 'back:'): k, n = [int(v) for v in WHAT[5:].split('/')]; TS_ = [t for t in {'p': FAST+SLOW, 'o': FAST, 'r': SLOW, 'b': SLOW[::-1]}[WHAT[0]][k::n] if not os.path.exists('%s/f_%06d.jpg' % (OUT, round(t*1000)+1000))]
 else: TS_ = [float(v) for v in WHAT.split(',')]
 if not TS_: print('nothing to do'); sys.exit()
 os.makedirs(OUT, exist_ok=True); T0 = time.time(); S = init(*SIZE, SPP)
@@ -117,18 +117,18 @@ pulse = lambda t, a, b: tin(t, a, a+.2)*(1-tin(t, b, b+.4))*(.62+.14*math.sin(t*
 def open_(t, base=False):   # the living room: also the last frames of the video (base), so that the loop joins
     T_ = .32; u = 1 if t >= LAND else ((t+T_)**2-T_**2)/((LAND+T_)**2-T_**2) if t > -.3 else 0; z = 7.6*(1-u) if t >= 0 else 7.6+(-t)*13; tI = tR+.07; d = max(0, t-tI); tJ = A('stego0'); tB = tJ+.2; tF = tR-.36; vis = {'room', 'gecko'}; sx, sy, sk = -.2, 2.6, .74
     if not base and d < .55:
-        vis.add('stego'); ST.pose(max(t, 0), place((sx+d*31, sy, z+(12*d-13*d*d if d else 0)), sk, 0, (-16*(1-u) if t < LAND else -5*bump(t, LAND, .2))+d*210, 0, (0, 0, 2.4)), {8: 14*tin(t, 1.0, 1.3), 6: 4+8*bump(t, LAND, .25)}, {7: -10*tin(t, 1.0, 1.3)})
+        vis.add('stego'); ST.pose(max(t, 0), place((sx+d*40, sy+.3, z+(12*d-13*d*d if d else 0)), sk, 0, (-16*(1-u) if t < LAND else -5*bump(t, LAND, .2))+d*210, 0, (0, 0, 2.4)), {8: 14*tin(t, 1.0, 1.3), 6: 4+8*bump(t, LAND, .25)}, {7: -10*tin(t, 1.0, 1.3)})
     CK.location = (sx, sy, 0); q = .001 if (t < LAND or base) else 1.25*out((t-LAND)/.07)*(1.35 if t > tI else 1); CK.scale = (q, q, 1)
     # gecko: looks up, jumps at the crash, crouches, leaps and bites the leg; the kick sends it back to the rug
     g0 = V((-.4, -2.9, .09)); hunt = ez(tin(t, .95, 1.2))*(1-tin(t, tJ-.04, tJ+.05)); lp = ez(tin(t, tJ-.04, tB)); bk = tin(t, tF, tR+.04); on = 0 if base else lp if t < tF else 1-bk; sc = .62; bite = tB < t < tF; tug = .5+.5*math.sin(t*19)
-    B0 = Euler((0, rad(-20), rad(20))).to_matrix() @ V((3.45*sc, 0, 1.15*sc)); leg = V((.72, 1.62, 1.2))-B0; p = g0.lerp(leg, on); p.z += (1.1*bump(t, tJ-.04, .24)+(2.6*math.sin(bk*math.pi) if t >= tF else 0)+.55*bump(t, LAND, .28) if not base else 0); p.x -= .35*hunt
+    B0 = Euler((0, rad(-17), rad(20))).to_matrix() @ V((3.45*sc, 0, 1.15*sc)); leg = V((.72, 1.62, 1.5))-B0; p = g0.lerp(leg, on); p.z += (1.1*bump(t, tJ-.04, .24)+(2.6*math.sin(bk*math.pi) if t >= tF else 0)+.55*bump(t, LAND, .28) if not base else 0); p.x -= .35*hunt
     if bite: p += V((-.12, -.12, 0))*tug
-    ppt = 0 if base else -20*on+5*hunt-(360*bk if t >= tF else 0); jw = 3+(0 if base else 34*bump(t, tJ-.02, .26)+(13+7*math.sin(t*38) if bite else 0)+20*tin(t, LAND, LAND+.05)*(1-tin(t, 1.0, 1.15))); up_ = 0 if base else -26*tin(t, .1, .5)*(1-tin(t, LAND+.15, 1.0)); gsk.mix(0); gsk.glow(0)
+    ppt = 0 if base else -17*on+5*hunt-(360*bk if t >= tF else 0); jw = 3+(0 if base else 34*bump(t, tJ-.02, .26)+(13+7*math.sin(t*38) if bite else 0)+20*tin(t, LAND, LAND+.05)*(1-tin(t, 1.0, 1.15))); up_ = 0 if base else -26*tin(t, .1, .5)*(1-tin(t, LAND+.15, 1.0)); gsk.mix(0); gsk.glow(0)
     GK.pose(max(t, 0), place(p, sc, 20*on, ppt, 0, (0, 0, .9) if t >= tF else (0, 0, 0)), {7: up_*.6, 6: up_*.5, 5: 8*hunt, 4: -4*hunt}, {0: 0, 5: 5*math.sin(t*19)*bite, 4: -4*math.sin(t*19)*bite, 7: 0 if base else -8*hunt}, .8*bite, 1+1.2*hunt, jaw=jw, eye=1+.12*tin(t, LAND, LAND+.06)*(1-tin(t, 1.0, 1.2)) if not base else 1, wide=lerp(1.35, .8, max(hunt, on)) if not base else 1.35, look=(.3, .5 if t < LAND and not base else 0))
     ANCH['gecko'] = GK.rig.at(7, (.9, 0, .9)); ANCH['stego'] = V((3.4*sk+.2, sy, 3.4*sk))
     # the Allosaurus, already formed, rams it out of the room
-    if t > tR-.12 and not base:
-        vis.add('allo'); u = out(tin(t, tR-.12, tR+.2)); g = lerp(.5, 1.05, ez(tin(t, tC, tC+.26))); mv = 1-tin(t, tR+.08, tR+.24); jw = (58*g if t >= tC else 8+30*(1-ez(tin(t, tR+.25, tR+.5)))+4*math.sin(t*3)); yw = -34*ez(tin(t, tR+.35, tC+.05)); full(t, place((lerp(-13, -.9, u), 2.4, .1*abs(math.sin(t*20))*mv), .84, lerp(0, -20, ez(tin(t, tR+.3, tC))), 7*mv), {7: 8*mv, 8: 6*mv, 6: 0}, {8: yw*.35, 7: yw*.25}, legs=(t*20, mv) if mv else None, jaw=jw, pitch=(10*mv-(16*g if t >= tC else 0)), yaw=yw*.5)
+    if t > tR-.05 and not base:
+        vis.add('allo'); u = out(tin(t, tR-.05, tR+.38)); g = lerp(.5, 1.05, ez(tin(t, tC, tC+.26))); mv = 1-tin(t, tR+.2, tR+.42); jw = (58*g if t >= tC else 8+30*(1-ez(tin(t, tR+.25, tR+.5)))+4*math.sin(t*3)); yw = -34*ez(tin(t, tR+.35, tC+.05)); full(t, place((lerp(-13, -.9, u), 1.6, .1*abs(math.sin(t*20))*mv), .84, lerp(0, -20, ez(tin(t, tR+.3, tC))), 7*mv), {7: 8*mv, 8: 6*mv, 6: 0}, {8: yw*.35, 7: yw*.25}, legs=(t*20, mv) if mv else None, jaw=jw, pitch=(10*mv-(16*g if t >= tC else 0)), yaw=yw*.5)
     PUFF.set(t, [] if base else [(LAND, (sx, sy-1.2, 0), 5.4, .75), (LAND+.01, (sx, sy-1, 0), 3.4, .95), (tI, (-.4, 1.2, 0), 6, .85), (tI+.03, (1.5, 1.2, 1.4), 4, .7)], 9); show(vis | {'cam'})
     sh = 0 if base else .42*kick(t, (LAND, .55), (tI, .8)); wideV = ((-.1, 0, 3.0), 18.2, 7, 11, 40, .0)
     if t < tC or base:
@@ -172,7 +172,7 @@ def shot(t):
     if n == 'Giant':
         g, w, j = roar(t, A('giant'), A('mode')+.2, 4, 40); m = ez(tin(t, A('lab1'), A('lab1')+.5)); gsk.mix(m); gsk.glow(.7*(1-tin(t, A('lab1')+.25, A('lab1')+.6))); show(JU | {'gecko'}); giant(t, 0, 0, 1, jaw=j, bp={7: 6*w-10*g, 6: 4*w-10*g, 5: -5*g}, by={7: -10, 6: -6}, look=(-.2, 0)); view((1.2, 0, 1.55), 11.5-1.6*ez((t-A('lab1'))/1.3), 46+8*ez((t-A('lab1'))/1.4), 3, 40, .02, 0, .1*kick(t, (A('giant'), .9)), t); PUFF.set(t, [(A('giant'), (0, 0, 0), 4, .5)], 12); return
     if n == 'Belly':   # drags itself along: the belly leaves a red, glowing groove
-        gsk.mix(1); x = (t-A('but1'))*1.7; show(JU | {'gecko', 'drag'}); giant(t, x, 0, 1, walk=1, jaw=10, bp={5: 3, 7: 4+3*math.sin(t*12)}, look=(0, -.6), blink=.35); GK.rig.root.matrix_world = place((x, 0, -.16+.05*math.sin(t*13)), 1, 3*math.sin(t*13)); r = tin(t, A('belly'), A('belly')+.15); RS.scale = (max(.001, r), 1, 1); RS.location = (x-.2, -.62, .05); k = int((t-A('belly'))/.16); PUFF.set(t, [(A('belly')+i*.16, (1.7*(A('belly')+i*.16-A('but1'))-1.8, -.9, 0), 1.0, .32) for i in range(max(0, k-3), k+1)], 7) if t > A('belly') else None; view((x+.1, 0, 1.0), lerp(17, 12.5, ez((t-A('belly')+.15)/.35)), 14, lerp(6, 2.5, ez((t-A('belly')+.15)/.35)), 40, .05, 0, .02*(t > A('drags')), t); return
+        gsk.mix(1); x = (t-A('but1'))*1.7; show(JU | {'gecko', 'drag'}); giant(t, x, 0, 1, walk=1, jaw=10, bp={5: 3, 7: 4+3*math.sin(t*12)}, look=(0, -.6), blink=.35); GK.rig.root.matrix_world = place((x, 0, -.16+.05*math.sin(t*13)), 1, 3*math.sin(t*13)); r = tin(t, A('belly'), A('belly')+.15); RS.scale = (max(.001, r), 1, 1); RS.location = (x-.2, -.62, .05); k = int((t-A('belly'))/.16); PUFF.set(t, [(A('belly')+i*.16, (1.7*(A('belly')+i*.16-A('but1'))-1.8, -.9, 0), 1.0, .32) for i in range(max(0, k-3), k+1)], 7) if t > A('belly') else None; view((x+.35, 0, 1.0), lerp(17, 13.2, ez((t-A('belly')+.15)/.35)), 14, lerp(6, 2.5, ez((t-A('belly')+.15)/.35)), 40, .05, 0, .02*(t > A('drags')), t); return
     if n == 'Truck':
         s = A('its1'); u = (t-s); x = -9*(1-out(u/.55))+.5*u; wob = 5*math.sin(t*9)*tin(t, A('roller')-.1, A('roller')+.2); show({'cam', 'truck'}); TR.matrix_world = place((x+.35*math.sin(t*5), .2*math.sin(t*7), .05*abs(math.sin(t*14))), 1, 3*math.sin(t*4.4), .5*wob, wob, (0, 0, 0)); [setattr(E, 'rotation_euler', (0, 0, rad(16*math.sin(t*9+i*1.7)*tin(t, A('roller')-.1, A('skates'))))) for i, E in enumerate(SK_)]; z = ez(tin(t, A('roller')-.12, A('roller')+.25)); view(L3((.3, 0, 2.5), (1.6, 0, 1.5), z), lerp(19.5, 12, z), lerp(26, 36, u/1.6), lerp(5, 3, z), 40, .02, 0, .03*z, t); PUFF.set(t, [(A('roller')+i*.2, (x-2.6, -1, 0), .9, .22) for i in range(6)], 5); return
     if n in ('Stand', 'Seesaw', 'Half'):   # up on two legs, the tail grows as a counterweight, then the body turns blue
@@ -183,7 +183,7 @@ def shot(t):
         else: lean = 0; z0 = 0; bal = (9 if n == 'Seesaw' else 2)*math.sin((t-A('lab2'))*4.6+.6)
         bsk.mix(m); hsk.mix(0); bsk.glow(glow*(1-m)); show(JU | {'allo'} | ({'see'} if n == 'Seesaw' and t > A('lab2')+.12 else set())); dino(t, place((0, 0, z0), 1, 0, lean+bal, 0, (.2, 0, 2.9)), {}, {8: -bal*.6, 7: -bal*.4}, jaw=6+8*bump(t, sw, .5), tail=tl, look=(0, -.3 if n == 'Stand' else 0))
         PUFF.set(t, [(sw, (0, 0, 0), 3.4, .6), (A('legs')+.2, (0, -.4, 0), 2.6, .35)], 14)
-        if n == 'Stand': z = ez(tin(t, A('giant2')-.1, A('tail')+.1))*(1-ez(tin(t, A('balance')-.05, A('balance')+.35))); view(L3((.9 if t < A('giant2') else -.1, 0, 3.0), (-1.5, 0, 3.1), z), lerp(17.5 if t < A('giant2') else 22, 16.5, z), lerp(34, -38, z), 5, 40, .02, 0, .12*kick(t, (sw, .5), (A('legs')+.2, .5)), t)
+        if n == 'Stand': z = ez(tin(t, A('giant2')-.1, A('tail')+.1))*(1-ez(tin(t, A('balance')-.05, A('balance')+.35))); g2 = ez(tin(t, A('giant2')-.15, A('tail'))); view(L3((lerp(1.5, .1, g2), 0, 3.0), (-1.5, 0, 3.1), z), lerp(lerp(17.5, 22, g2), 17, z), lerp(34, -38, z), 5, 40, .02, 0, .12*kick(t, (sw, .5), (A('legs')+.2, .5)), t)
         elif n == 'Seesaw': SEE.matrix_world = Matrix.Translation((.2, -.2, 6.7+.4*(1-back((t-A('lab2')-.12)/.3)))) @ Matrix.Scale(max(.001, back((t-A('lab2')-.12)/.3)), 4); PL.rotation_euler = (0, rad(bal*1.5), 0); view((-.1, 0, 4.0), 22.5, 26, 4, 40, .0)
         else: u = ez((t-A('thats'))/1.2); view((-.1, 0, 3.4), 20.5, 26+30*u, 6, 40, .03)
         return
@@ -219,7 +219,7 @@ def shot(t):
         if n == 'Spike': fi = A('fits')+.08; u = lerp(.0, .42, ez(tin(t, A('stego6')-.15, A('spike')+.1))); k = inn(tin(t, A('fits')-.12, fi)); bone((0, 0, 3.0), 1, 0, 0); q = lerp(lerp(6.5, 1.9, u/.42), 0, k); D = V((.62, -.68, .38)).normalized(); tip = V((-.05, -.15, 3.12))+D*q; PKE.matrix_world = Matrix.Translation(tip) @ V((0, 0, 1)).rotation_difference(D).to_matrix().to_4x4() @ Matrix.Scale(1.0, 4); ANCH['fit'] = V((1.1, 0, 5.6)); PUFF.set(t, [(fi, (-.1, -.8, 3.0), 1.4, .22)], 12); view((.45, 0, 3.5), lerp(12.6, 11.4, ez((t-A('and6'))/1.4)), 10, 4, 40, .0, 0, .14*kick(t, (fi, .8)), t); return
         r = back((t-A('healing')+.1)/.45)*(t > A('healing')-.1); bone((0, 0, 3.0), 1, -5+3*math.sin(t*1.5), 0); q = max(.001, .6+.4*r) if r else .001; HR.scale = (q, 1, q); HR.location = ((1-q)*-.05, 0, (1-q)*.12); ANCH['hole'] = V((-.05, 0, 3.12)); view((-.05, 0, 3.35), lerp(9.0, 7.2, ez((t-A('the7'))/1.0)), -8+8*ez((t-A('the7'))/1.1), 2, 40, .0); return
     if n == 'Run':
-        s = A('it8')-.04; x = (t-s)*9.5; show(JU | {'allo', 'stego'}); full(t, place((x, 0, .16*abs(math.sin(t*15))), 1, 0, 8, 0, (.2, 0, 2.9)), {7: 6, 8: 6}, {0: 6*math.sin(t*15)}, legs=(t*15, 1), jaw=26+8*math.sin(t*15), pitch=-6, look=(-.6, .2)); ST.pose(t, place((-6.4, 1.6, 0), .95, 0), {8: -8}, {}); k = int((t-s)/.1); PUFF.set(t, [(s+i*.1, (9.5*i*.1-1.2, -.2, 0), 1.6, .45) for i in range(max(0, k-5), k+1)], 5); view((x*.9+.2, 0, 2.9), 18.5, 26, 4, 40, .03, 0, .05, t); ANCH['tail'] = AL.rig.at(2); return
+        s = A('it8')-.04; x = (t-s)*9.5; show(JU | {'allo', 'stego'}); full(t, place((x, 0, .16*abs(math.sin(t*15))), 1, 0, 8, 0, (.2, 0, 2.9)), {7: 6, 8: 6}, {0: 6*math.sin(t*15)}, legs=(t*15, 1), jaw=26+8*math.sin(t*15), pitch=-6, look=(-.6, .2)); ST.pose(t, place((-6.4, 1.6, 0), .95, 0), {8: -8}, {}); k = int((t-s)/.1); PUFF.set(t, [(s+i*.1, (9.5*i*.1-1.2, -.2, 0), 1.6, .45) for i in range(max(0, k-5), k+1)], 5); view((x*.94+1.3, 0, 2.9), 19.5, 26, 4, 40, .03, 0, .05, t); ANCH['tail'] = AL.rig.at(2); return
     # Stare: it looks at you; its shadow is an Allosaurus. Then the first frame again (loop)
     rm = A('remember')-.1
     if t >= rm: open_(0, True); k = ez(tin(t, rm, TOTAL-.12)); a = (L3((-.2, -2.2, 1.0), (-.1, 0, 3.0), k), lerp(9.0, 18.2, k), lerp(20, 7, k), lerp(8, 11, k)); view(*a, 40); return
@@ -235,7 +235,9 @@ def paint_shadow(on):   # in the "like that" shot the Allosaurus is only a silho
         for i, m in enumerate(o['mats']): o.material_slots[i].material = SHM if on else bpy.data.materials[m]
 last = False
 for t in TS_:
-    k = round(t*1000)+1000; sil = name_at(t) == 'Stare' and A('like')-.12 < t < A('remember')-.1
+    k = round(t*1000)+1000
+    if WHAT[4:5] == ':' and os.path.exists('%s/f_%06d.jpg' % (OUT, k)): continue   # another process made it
+    sil = name_at(t) == 'Stare' and A('like')-.12 < t < A('remember')-.1
     if sil != last: paint_shadow(sil); last = sil
     shot(t); S.render.filepath = '%s/f_%06d.jpg' % (OUT, k); t1 = time.time(); bpy.ops.render.render(write_still=True); P = {}
     for n, p in ANCH.items(): q = world_to_camera_view(S, CO, V(p)); P[n] = [round(q.x*1080), round((1-q.y)*1920)]
