@@ -262,7 +262,7 @@ def rhino(name, parent):
     for sg in (1, -1): ball('re', (2.72, sg*.4, 1.72), .085, flat('#0B0916', .5), parent, 0, 14); ball('rg', (2.76, sg*.47, 1.76), .025, flat('#FFFFFF', 1.2), parent, 0, 8)
     return o
 class Puffs:   # cartoon dust: puffs(t, [(time, position, spread, size)])
-    def __init__(s, n=30, col='#F6EBD3'): random.seed(9); s.o = [ball('puff', (0, 0, -50), .01, emis(col), None, 0, 14, False) for _ in range(n)]; s.r = [(random.uniform(0, 6.28), random.uniform(.55, 1), random.uniform(.25, 1), random.uniform(.6, 1)) for _ in range(n)]
+    def __init__(s, n=30, col='#F6EBD3'): random.seed(9); s.o = [ball('puff', (0, 0, -50), .01, emis(col), None, 0, 48, False) for _ in range(n)]; s.r = [(random.uniform(0, 6.28), random.uniform(.55, 1), random.uniform(.25, 1), random.uniform(.6, 1)) for _ in range(n)]
     def set(s, t, evs, per=10):
         k = 0
         for t0, p, sp, sz in evs:
