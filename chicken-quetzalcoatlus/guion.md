@@ -54,3 +54,21 @@
 - **T. rex en Texas:** solo hay restos dudosos en la misma formación. El video es un "¿y si…?", así que no se dice que vivieran juntos.
 - **La gallina es un dinosaurio y el pterosaurio no:** [Museo de Historia Natural de Utah](https://nhmu.utah.edu/articles/why-arent-pterosaurs-dinosaurs), [AMNH](https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur).
 - En la descripción: una gallina no se convertiría en un Quetzalcoatlus ni desciende de él.
+
+## Resultados
+
+**27 dic, 32 min después de publicarlo:** 44 vistas, 35 % se quedaron (dato del usuario). Con tan pocas vistas el valor real puede estar entre ~23 % y ~50 %: bajo en cualquier caso, pero provisional.
+
+Los primeros 3 s comparados con los otros tres "What if your ___ had to hunt ___?" (son hipótesis, no están probadas):
+
+| | Gato (81,3 %) y gecko (80,3 %) | Perro (65 % en las primeras horas) | Gallina (35 % a los 32 min) |
+|---|---|---|---|
+| Lugar | El salón de casa | El salón de casa | Un bosque |
+| Fotograma 0 | La mascota y un gigante que **cae del techo** | El perro mordiendo un tiburón | Un animal que casi nadie conoce, con otro colgando |
+| Segundo 0–1 | Una sola imagen que se entiende | Un zoom a la mordida | Tres imágenes: monstruo, rebobinado y gallina quieta |
+| Peligro en pantalla | Desde el fotograma 0 | Desde el fotograma 0 | Desde el segundo ~1,2 |
+| El monstruo final | Se guarda hasta el segundo ~2,5–3 | Se guarda (fantasma en el 2,3) | Se enseña ya en el fotograma 0 |
+
+"Gancho OK" solo mide luz, contraste y movimiento: no sabe si la imagen se entiende.
+
+**Arreglo propuesto, sin hacer (falta el sí del usuario):** la gallina en el salón y el T. rex cayendo del techo desde el fotograma 0, sin monstruo ni rebobinado. Misma voz.
