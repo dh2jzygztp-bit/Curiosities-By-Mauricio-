@@ -267,5 +267,5 @@ S.a2Thumb = c => { const t = 1.2, gy = 1500; c.fillStyle = T.lgv(c, 0, gy, '#FF8
   for (const [w, col] of [[44, '#FFFFFF'], [28, '#F01818']]){ c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(150, 1230); c.quadraticCurveTo(128, 1350, 190, 1472); c.moveTo(94, 1408); c.lineTo(194, 1480); c.lineTo(238, 1366); c.stroke(); }
   const txt = (s, y, sz, a, b, mw) => { c.save(); c.font = `${sz}px "Luckiest Guy", "Baloo 2"`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const m = c.measureText(s).width; c.translate(W/2, y); if (m > mw) c.scale(mw/m, mw/m); c.lineJoin = 'round'; c.strokeStyle = '#1A1230'; c.lineWidth = sz*.21; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 14; c.shadowOffsetY = 12; c.strokeText(s, 0, 0); c.shadowColor = 'rgba(0,0,0,0)'; c.fillStyle = T.lgv(c, -sz*.72, 0, a, b); c.fillText(s, 0, 0); c.restore(); };
   txt('30,000x', 292, 270, '#FFF38A', '#FFC21E', 960); txt('BIGGER GECKO', 452, 150, '#FFFFFF', '#E9EEF8', 900); };
-window.A2S = {stateAt};
+window.A2S = {stateAt, slots, radial, run, lines};
 })();
