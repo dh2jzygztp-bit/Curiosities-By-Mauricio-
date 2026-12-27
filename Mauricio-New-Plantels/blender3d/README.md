@@ -14,6 +14,12 @@ Idea del usuario: probar un video en 3D para ver cómo le va en **TikTok**. No s
 3. `allo3d-scenes.js` (en el kit) pone encima contador, casillas, etiquetas; `video.js` lleva subtítulos y sonidos.
 4. `node build3d.js audio` y `finish.sh PYTHON`: los dos MP4 en `out/`.
 
+**A 60 fps y 1080×1920 de verdad (lo que pidió el usuario):** `finish60.sh PYTHON` hace todo: las 2.953 imágenes (`render60.sh`) y los dos MP4 `…_60fps…`. Detalles:
+
+- Cada imagen se dibuja una vez a 1620×2880 y se reduce a 1080×1920. Sale más nítida que con varias muestras a 1080 y tarda la mitad.
+- Con tres procesos a la vez van unas 25 imágenes por minuto: **unas 2 horas para 49 s**. Una tarea en segundo plano se corta a las 2 horas; basta con volver a lanzar `finish60.sh`, que sigue donde se quedó. No lanzar dos a la vez.
+- A tamaño completo y 60 fps se notan cosas que antes no: las líneas pintadas (papel de pared, tablas) no deben dar sombra, porque salen puntitos que parpadean; las bolas de polvo necesitan 48 segmentos; y el grano del kit se quita con `grain: false` en `video.js`.
+
 Lo que se aprendió: mirar siempre una hoja de fotogramas seguidos, no solo fotos sueltas (ahí se ven objetos que asoman antes de tiempo o tapan lo importante); para que se note que algo crece, la cámara debe seguirlo con 0,2 s de retraso.
 
 ## Instalar Blender en una sesión nueva
