@@ -11,9 +11,21 @@ What if your dog had to hunt sharks?
 
 ## Descripción (pegar tal cual, sin hashtags)
 
-This is a "what if": your dog would not evolve into a Basilosaurus, and whales do not come from dogs. The closest living relatives of whales are hippos. Basilosaurus lived in the sea roughly 41 to 34 million years ago, and the largest species (B. cetoides) was about 17 to 20 meters long. "Thirty dogs" compares an average great white shark (about 680 to 1,090 kg) with a 30 kg dog. Its name means "king lizard" because the first bones, described by Richard Harlan in 1834, were thought to belong to a reptile. Its nostrils were already partway up the snout, but not yet on top of the head like in modern whales. The bite was at least 16,400 newtons: that is an estimate from a model of the skull, and one of the strongest ever estimated for a mammal. Remains of young Dorudon, a smaller whale, were found inside a Basilosaurus in Egypt, and their skulls have bite marks that fit its teeth. Fish and small sharks, up to about 50 cm long, were found inside the ribs of a Basilosaurus from Mississippi; there is no proof that it hunted great white sharks. Its tiny back legs had real feet and toes, but it could not walk on them. The four-legged animal at the end is Pakicetus, one of the earliest known relatives of whales, about 50 million years old. The colors, the bandana and the fight scenes are artistic.
+Four problems, four fixes, and your dog ends up as a 60-foot sea monster that really existed: Basilosaurus.
 
-Sources: Snively, Fahlke & Welsh, PLoS ONE (2015); Voss et al., PLoS ONE (2019); Gingerich, Smith & Simons, Science (1990); Swift & Barnes (1996), stomach contents of Basilosaurus cetoides; Encyclopedia of Alabama; Oceana
+This is a "what if": your dog would not really evolve into one. The colors, the bandana and the fight scenes are artistic.
+
+What is real:
+• Basilosaurus lived in the sea roughly 41 to 34 million years ago. The largest species (B. cetoides) was about 17 to 20 meters long.
+• "Thirty dogs" compares an average great white shark (about 680 to 1,090 kg) with a 30 kg dog.
+• Its bite was at least 16,400 newtons, estimated from a model of the skull. It is one of the strongest ever estimated for a mammal.
+• Fish and small sharks, up to about 50 cm long, were found inside the ribs of a Basilosaurus from Mississippi. There is no proof that it hunted great white sharks.
+• Its name means "king lizard" because the first bones, described by Richard Harlan in 1834, were thought to belong to a reptile. It was actually a whale.
+• Its nostrils were already partway up the snout, but not yet on top of the head like in modern whales.
+• Its tiny back legs had real feet and toes, but it could not walk on them.
+• The four-legged animal at the end is Pakicetus, one of the earliest known relatives of whales, about 50 million years old. Whales do not come from dogs: their closest living relatives are hippos.
+
+Sources: Snively, Fahlke & Welsh, PLoS ONE (2015); Voss et al., PLoS ONE (2019); Gingerich, Smith & Simons, Science (1990); Swift & Barnes (1996); Encyclopedia of Alabama; Oceana
 
 ## Miniatura
 
