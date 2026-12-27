@@ -1,0 +1,52 @@
+# Perro → Basilosaurus
+
+"If your dog had to hunt sharks… it would turn into this."
+
+Tema elegido por el usuario el 27 dic 2026 entre tres opciones (las otras: gallina → T. rex y rana → Beelzebufo). **Estado: guion escrito, a la espera de la voz.**
+
+## Por qué este tema
+
+- **Repite la fórmula que funciona:** "What if your ___ had to hunt ___?". El 27 dic, el gato lleva 3.766 vistas y el gecko 3.386 (en 5 días). El periquito (1.140) y el pez dorado (378) salieron con "From X to Y".
+- **El perro no se ha usado en el canal.** En @CapaOcultaYT, "¿Y si tu perro acabara siendo el chupacabras?" pasó del millón. En contra: su "¿Y si tu perro quisiera cazar pingüinos?" se quedó en 29K.
+- **El final no se adivina:** nadie espera que un perro acabe en una ballena.
+
+## Guion para ElevenLabs (Liam, v4)
+
+Está en `narration.txt`: 172 palabras. Al ritmo del gecko (174 palabras en 49 s) son ~48,4 s, dentro de los 46–51 s. Si la toma pasa de 51 s, se acelera con `atempo`.
+
+| Segundo aprox. | Frase | Qué se ve | Duda que queda abierta |
+|---|---|---|---|
+| 0–3,4 | If your dog had to hunt sharks… it would turn into this. | El perro en el salón. A los 0,75 s cae un tiburón (sonido `drop`). El perro le muerde la cola y no pasa nada. En "this", la forma final entera | ¿En qué? ¿Cómo? |
+| 3,4–12,1 | Problem one … LIMO MODE | Se encienden las 4 casillas. Balanza: tiburón contra 30 perros. El perro se alarga a saltos junto a una pista de bolos, "18 M". Check. Chapotea sin avanzar | ¿Cómo nada con ese cuerpo? |
+| 12,1–21,7 | cruise ship with spoons … PROPELLER | Un crucero remado con cucharas. Las patas se vuelven aletas; la cola saca la suya. Barra al 50 % | ¿Cómo respira? |
+| 21,7–27,9 | soup nose first … SNORKEL | El perro con la nariz en un plato de sopa. Primer plano del hocico: la nariz sube | ¿Y si el tiburón muerde? |
+| 27,9–35,5 | boxing a chainsaw … BEAR TRAP | Guantes contra una motosierra. Los dientes crecen y la boca se cierra de golpe. El tiburón huye con un "!" | ¿Existió? |
+| 35,5–45,3 | And it was real … the size of a dog | Aparece el nombre. Mauricio en la excavación con el esqueleto; los tiburones en la barriga; las patitas de atrás; el animal de cuatro patas a la orilla | |
+| 45,3–48,4 | So next time your dog… remember. | El perro mira fijo a cámara. **Bucle** con la primera frase | |
+
+- **"Whale" no sale hasta el segundo ~37.** Antes es "this" y "your sea monster".
+- **El tiburón del principio vuelve y pierde** ("Now the shark runs"), como en las referencias (`FORMATO_CAPAOCULTA.md`).
+- **Mauricio no sale antes del segundo 10:** entra en la parte real.
+- **2D plano, animal de perfil y entero,** con casillas, brillo naranja y la música del usuario, como el gecko.
+- **Zoom caótico y rebobinado:** se decide cuando el usuario mande la curva del gecko. Si la curva cae ahí, se quita.
+
+## Datos comprobados (27 dic 2026)
+
+- **"Thirty dogs":** Oceana da 1.500–2.400 libras (680–1.090 kg) para un tiburón blanco medio. Con un perro de 30 kg, son 23–36 perros.
+- **"As long as a bowling lane":** una pista mide 18,3 m desde la línea de falta (de memoria). *B. cetoides* medía unos 17–20 m y *B. isis* unos 15–18 m.
+- **Aletas y cola:** las patas de delante eran aletas para dirigir. La aleta de la cola era probablemente pequeña y nadaba ondulando casi todo el cuerpo. **No dibujar una cola enorme de ballena azul.**
+- **Nariz:** ya estaba más atrás en el hocico, pero todavía por delante de los ojos. Por eso el guion dice "slide up its snout" y no "to the top of its head".
+- **Mordida:** al menos 16.400 N, la mayor estimada para un mamífero en ese estudio. Snively, Fahlke y Welsh, 2015, *PLoS ONE*. Es una estimación con un modelo del cráneo de *B. isis*. "Skull-crushing": hay marcas de mordida en cráneos de *Dorudon* jóvenes, otra ballena.
+- **"Sharks in its belly":** restos dentro de las costillas de un *B. cetoides* de Misisipi, con peces y tiburones de hasta unos 50 cm. Eran tiburones pequeños.
+- **"Tiny back legs":** Gingerich, Smith y Simons, 1990, *Science*. Tenía pies con dedos y no servían para caminar en tierra.
+- **"A four-legged animal the size of a dog":** *Pakicetus*, hace unos 50 millones de años, en lo que hoy es Pakistán. Unas fuentes lo comparan con un perro grande o un lobo; el museo de Londres, con una cabra.
+
+## A tener en cuenta (para la descripción)
+
+- Es un "what if": un perro no se convertiría en *Basilosaurus*, y las ballenas **no vienen de los perros**. Sus parientes vivos más cercanos son los hipopótamos.
+- El tiburón blanco grande es del "what if"; no hay pruebas de que *Basilosaurus* los cazara.
+- Los tiburones de la barriga son de *B. cetoides*; las patas mejor conservadas y la mordida son de *B. isis*.
+
+## Título
+
+"What if your dog had to hunt sharks?" (36 caracteres). No nombra la ballena ni el Basilosaurus.
