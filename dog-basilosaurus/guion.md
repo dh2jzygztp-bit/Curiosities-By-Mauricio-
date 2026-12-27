@@ -2,7 +2,15 @@
 
 "If your dog had to hunt sharks… it would turn into a Basilosaurus."
 
-Tema elegido por el usuario el 27 dic 2026 entre tres opciones (las otras: gallina → T. rex y rana → Beelzebufo). **Estado: guion escrito, con lo aprendido de los ejemplos del 27 dic. A la espera de la voz.**
+Tema elegido por el usuario el 27 dic 2026 entre tres opciones (las otras: gallina → T. rex y rana → Beelzebufo). **Estado: video hecho entero en 3D el 27 dic (48,6 s), a la espera del visto bueno del usuario. Datos para subir en `upload.md`.**
+
+## Cómo quedó
+
+- **Todo en 3D**, por pedido del usuario ("lo quiero en 3d solamente"). Motor propio con sombreado de dibujo: `toon3d.js`, `basilo3d-art.js`, `basilo3d-sets.js` y `basilo3d-scenes.js` en el kit. Mauricio es su dibujo de siempre (`MAU.mauBust`) puesto dentro de la escena 3D. La versión 2D que se había empezado se descartó.
+- **Voz:** segunda toma de ElevenLabs (`voice_raw.mp3`), porque dice todo el guion y solo hizo falta acelerarla un 5 %.
+- **Tiempos reales:** gancho 0–4,1 s · problema 1 hasta 10,7 · problema 2 hasta 19,9 · problema 3 hasta 26,5 · problema 4 hasta 35,5 · parte real 35,5–46 · mirada a cámara y bucle 46–48,6.
+- **De los dos videos de @CapaOcultaYT que mandó el usuario** se copió la forma de contar, sin usar imágenes suyas: animal entero y centrado con la cámara girando despacio, la parte que cambia en verde lima, el fantasma verde de la forma final encima del perro, la flecha que mide, "CHOMP!" y "CRUNCH!", la barra al 50 % y el enemigo que huye al final.
+- **Gancho:** luz 149, contraste 51, movimiento 38 ("Gancho OK"). El tiburón cae desde delante de la cámara y el último fotograma enlaza con el primero.
 
 ## Por qué este tema
 
@@ -13,6 +21,8 @@ Tema elegido por el usuario el 27 dic 2026 entre tres opciones (las otras: galli
 ## Guion para ElevenLabs (Liam, v4)
 
 Está en `narration.txt`: 179 palabras. Al ritmo del gecko (174 palabras en 49 s) son ~50,4 s, dentro de los 46–51 s. Si la toma pasa de 51 s, se acelera con `atempo`.
+
+*(Tiempos estimados antes de grabar la voz; los reales están en "Cómo quedó".)*
 
 | Segundo aprox. | Frase | Qué se ve | Duda que queda abierta |
 |---|---|---|---|
@@ -28,7 +38,7 @@ Está en `narration.txt`: 179 palabras. Al ritmo del gecko (174 palabras en 49 s
 - **La sorpresa que queda guardada es que era una ballena** (segundo ~39): el nombre suena a reptil y significa "rey lagarto". No decir "whale" antes, ni en el título ni en la miniatura.
 - **El tiburón del principio vuelve y pierde** ("Now the shark runs"), como en las referencias (`FORMATO_CAPAOCULTA.md`).
 - **Mauricio no sale antes del segundo 10:** entra en la parte real.
-- **2D plano, animal de perfil y entero,** con casillas, brillo naranja y la música del usuario, como el gecko.
+- **3D, animal entero y centrado,** con casillas, la parte que cambia en verde lima y la música del usuario.
 - **Circulito en vez de la barra de abajo** (pedido y aprobado por el usuario, 27 dic): `progressCircle: true` del kit. Un solo sitio, abajo a la derecha (centro x 705, y 1486, radio 125), y una sola secuencia del primer fotograma al último: una bolita, dos agujas que giran, cada vez que se juntan las bolitas se multiplican, al final se pone rojo y explota en "remember". No taparlo: los botones de YouTube empiezan en x ≈ 880 y el nombre del canal en y ≈ 1645 (medido en su grabación). **Dejar libre esa zona al componer:** animal y rótulos por encima de y ≈ 1320, o a la izquierda de x ≈ 540.
 - **Pañuelo rojo en el perro, y no se lo quita nunca:** sigue puesto en el Basilosaurus. Es lo que hace el chupacabras de CapaOculta para que se vea que sigue siendo *tu* perro.
 - **Zoom caótico y rebobinado:** se decide cuando el usuario mande la curva del gecko. Si la curva cae ahí, se quita.
