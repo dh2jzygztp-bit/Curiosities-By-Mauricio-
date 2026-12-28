@@ -73,6 +73,13 @@ if (KIT_SIZE[0] > KIT_SIZE[1]) document.documentElement.classList.add('wide');
 <script src="bite2d-sets.js"></script>
 <script src="bite2d-scenes.js"></script>
 <script src="templates.js"></script>
+<script src="night2d-kit.js"></script>
+<script src="night2d-art.js"></script>
+<script src="night2d-sets.js"></script>
+<script src="night2d-scenes-a.js"></script>
+<script src="night2d-scenes-b.js"></script>
+<script src="night2d-scenes-c.js"></script>
+<script src="night2d-scenes-d.js"></script>
 <script>
 'use strict';
 // =====================================================================
@@ -153,6 +160,7 @@ function renderAt(t){
   composite(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
   vignette(ctx, .35); grain(ctx, t, .045);
+  if (CFG.overlay) ANI.scenes[CFG.overlay](ctx, t);   // a drawing over every shot, under the captions (night2d-kit.js: the clock and the counter)
   if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
   if (CFG.progressBar) progressBar(ctx, t, CFG.progressBar === true ? {} : CFG.progressBar);
@@ -244,6 +252,7 @@ function sfxEvents(){
     const T = s.s, n = s.tpl_name;
     (s.hits || []).forEach(h => add(T + h, 'hit'));
     (s.sfx || []).forEach(([h, k, g, l]) => add(T + h, k, g ?? 1, l));
+    if (s.tpl.sfx) (s.tpl.sfx(s) || []).forEach(([h, k, g, l]) => add(T + h, k, g ?? 1, l));   // a template that brings its own sounds (night2d-kit.js)
     if (n === 'react') add(T, 'boom');
     if (n === 'title') (s.lines || []).forEach((_, j) => add(T + (s.at ?? .05) + j*(s.stagger ?? .4), j === s.lines.length - 1 ? 'boom' : 'hit'));
     if (n === 'nope') add(T + (s.stampAt ?? .55), 'stamp');
