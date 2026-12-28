@@ -241,11 +241,75 @@ def drop(hit_at=0.75):
         _place(out, g * r.uniform(0.1, 0.28), t0)
     return norm(out) * 0.95
 
+# ---- the ear video (roach): small legs, a hair dryer, a drum kit...
+def _swell(t, length, a=0.02, r=0.06): return np.minimum(1, t / a) * np.minimum(1, np.maximum(0, length - t) / r)
+def skitter(length=0.6):
+    """six little legs running: a fast patter of dry taps over a papery rustle"""
+    t = T(length); r = np.random.default_rng(31); out = 0.05 * norm(filt(noise(length), lo=2500, hi=9000)) * (0.6 + 0.4 * np.sin(2 * np.pi * 27 * t)); k = 0.0
+    while k < length - 0.02:
+        tt = T(0.02); f = r.uniform(1700, 4600)
+        g = np.sin(2 * np.pi * f * tt) * env(len(tt), 0.0003, 0.0035) + 0.7 * filt(noise(0.02), lo=2200) * env(len(tt), 0.0002, 0.0035) + 0.5 * np.sin(2 * np.pi * f * 0.31 * tt) * env(len(tt), 0.0003, 0.005)
+        _place(out, g * r.uniform(0.35, 1), k); k += r.uniform(0.016, 0.031)
+    return norm(out) * _swell(t, length, 0.004, 0.03) * 0.6
+def drums():
+    """a one-second drum solo: bass drum, snare, a run of toms and a crash at both ends"""
+    L = 2.3; out = np.zeros(int(L * SR)); tb = T(0.5); r = np.random.default_rng(4)
+    bass = np.sin(2 * np.pi * np.cumsum(48 + 130 * np.exp(-tb / 0.03)) / SR) * env(len(tb), 0.001, 0.13) + 0.35 * filt(noise(0.5), lo=1500) * env(len(tb), 0.0003, 0.008)
+    snare = norm(filt(noise(0.5), lo=900, hi=9000)) * env(len(tb), 0.0005, 0.08) + 0.6 * np.sin(2 * np.pi * 195 * tb) * env(len(tb), 0.0005, 0.06)
+    tom = lambda f: np.sin(2 * np.pi * np.cumsum(f * (1 + 0.6 * np.exp(-tb / 0.03))) / SR) * env(len(tb), 0.001, 0.11)
+    tc = T(1.4); crash = (norm(filt(noise(1.4), lo=3500)) + 0.25 * sum(np.sin(2 * np.pi * f * tc + i) for i, f in enumerate([3170, 4230, 5390, 6410, 7730]))) * env(len(tc), 0.001, 0.42)
+    for k in (0, 0.42, 0.84, 1.2): _place(out, bass * 1.0, k)
+    for k in (0.24, 0.6, 1.02): _place(out, snare * 0.75, k)
+    for i in range(10): _place(out, tom([210, 175, 140, 110][(i // 3) % 4]) * r.uniform(0.32, 0.5), i * 0.1208 + 0.06)
+    _place(out, crash * 0.42, 0); _place(out, crash * 0.5, 1.2)
+    return norm(np.tanh(1.4 * out)) * 0.95
+def dryer(length=2.0):
+    """a hair dryer: a motor that spins up under a wide rush of air"""
+    t = T(length); f = 210 * np.minimum(1, 0.4 + 0.6 * t / 0.25) * (1 + 0.012 * np.sin(2 * np.pi * 3.1 * t)); ph = 2 * np.pi * np.cumsum(f) / SR
+    motor = sum(np.sin(k * ph) / k ** 0.7 for k in (1, 2, 3, 5, 8, 13)); air = norm(filt(noise(length), lo=400, hi=6500, order=2))
+    return norm(air + 0.22 * motor) * _swell(t, length, 0.12, 0.08) * 0.42
+def sizzle(length=1.2):
+    """something frying: a steady hiss full of spits and crackles"""
+    t = T(length); r = np.random.default_rng(12); out = norm(filt(noise(length), lo=3500, hi=12000)) * (0.22 + 0.1 * np.sin(2 * np.pi * 6.3 * t + 1))
+    for _ in range(int(length * 70)):
+        tt = T(0.012); _place(out, filt(noise(0.012), lo=1800) * env(len(tt), 0.0002, 0.0022) * r.uniform(0.1, 0.55), r.uniform(0, max(0.01, length - 0.02)))
+    return norm(out) * _swell(t, length, 0.03, 0.08) * 0.5
+def glug(length=1.2):
+    """a thick liquid poured in: rising bubbles over a soft pour"""
+    t = T(length); r = np.random.default_rng(17); out = norm(filt(noise(length), lo=250, hi=1600)) * 0.16; k = 0.02
+    while k < length - 0.1:
+        d = r.uniform(0.05, 0.1); tt = T(d); f0 = r.uniform(190, 360); f = f0 * (1 + 1.5 * (tt / d) ** 1.4)
+        _place(out, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / d) ** 0.7 * r.uniform(0.5, 1), k); k += r.uniform(0.06, 0.13)
+    return norm(out) * _swell(t, length, 0.01, 0.06) * 0.7
+def plip():
+    """one drop of water"""
+    t = T(0.3); f = 520 + 1500 * np.minimum(1, t / 0.055) ** 2
+    return norm(np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.002, 0.035) + 0.3 * np.sin(2 * np.pi * 2900 * t) * env(len(t), 0.0005, 0.01)) * 0.7
+def spray(length=0.8):
+    """an aerosol: pssst"""
+    t = T(length); return norm(filt(noise(length), lo=2600, hi=11500)) * _swell(t, length, 0.012, 0.09) * 0.42
+def snore(length=1.4):
+    """a deep breath in that rattles, and a long breath out"""
+    t = T(length); u = t / length; r1 = np.clip(np.sin(np.pi * u / 0.52), 0, 1) * (u < 0.52); r2 = np.clip(np.sin(np.pi * (u - 0.6) / 0.4), 0, 1) * (u > 0.6)
+    pulse = np.maximum(0, np.sin(2 * np.pi * np.cumsum(34 + 10 * u) / SR)) ** 3; rasp = norm(filt(noise(length), lo=140, hi=1100)) * (0.15 + pulse)
+    return norm(rasp * r1 + 0.28 * norm(filt(noise(length), lo=700, hi=2800)) * r2) * 0.6
+def shing():
+    """a blade leaves its sheath: a scrape that turns into a bright ring"""
+    t = T(1.1); sc = filt(noise(1.1), lo=3000, hi=9000) * np.minimum(1, t / 0.09) * np.exp(-np.maximum(0, t - 0.09) / 0.05)
+    ring = sum(a * np.sin(2 * np.pi * f * t + i) for i, (f, a) in enumerate([(2093, .7), (3322, 1), (4751, .7), (6270, .5), (7919, .3)])) * np.minimum(1, t / 0.05) * np.exp(-t / 0.28)
+    return norm(norm(sc) + 0.6 * norm(ring)) * 0.6
+def horn(length=0.7):
+    """a train horn, far too close"""
+    t = T(length); bend = 1 - 0.03 * np.exp(-t / 0.05); x = sum(np.sign(np.sin(2 * np.pi * np.cumsum(f * bend) / SR)) * a for f, a in [(277.2, 1), (329.6, .9), (415.3, .9), (554.4, .5)])
+    return norm(filt(x, lo=180, hi=2600, order=2) + 0.1 * filt(noise(length), lo=900, hi=5000)) * _swell(t, length, 0.03, 0.12) * 0.6
+
 SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'splash': splash, 'scrape': scrape, 'kick': kick,
-       'creep': creep, 'night': night, 'drone': drone, 'drop': drop}
+       'creep': creep, 'night': night, 'drone': drone, 'drop': drop,
+       'skitter': skitter, 'drums': drums, 'dryer': dryer, 'sizzle': sizzle, 'glug': glug, 'plip': plip, 'spray': spray, 'snore': snore, 'shing': shing, 'horn': horn}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
-LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone'}
+LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone', 'rewind',
+            'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn'}
 
 
 def decode(path, start=0.0, length=None):
