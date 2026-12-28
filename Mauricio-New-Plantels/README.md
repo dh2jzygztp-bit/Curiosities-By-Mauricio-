@@ -108,6 +108,25 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 
 **Icons (`icon`):** skull crown clock bomb bulb money fire globe book question warning check cross flag trophy ship emu soldier sub torpedo nuke mushroom thermometer (`iconOpt:{level:.9}`) calendar (`iconOpt:{month:'OCT', day:27}`) ear radio (`{dead:true}`). Your own pictures go in through `img`.
 
+## Long horizontal videos (1920×1080)
+
+First used in `../eight-bugs-night/` (8:03, 181 shots). Copy its `gen.js` as a start. What is different from a Short:
+
+- **Size:** `size:[1920, 1080]` in `video.js`. The player, `build.js`, `stills.js` and `hook.js` read it (`tools/size.js`). A video that says nothing is still 1080×1920.
+- **Shots:** they all use one template, `night` (`night2d-kit.js`). A shot names its scene and carries its own words: `{tpl:'night', art:'h0Lip', dur:1.7, w:[[0.04, 0.2, 'word'], …]}`. The scene asks for the words (`k.w('kick')` = when "kick" starts, `k.e('kick')` = when it ends) and brings its own sounds, so nothing is timed by hand. If a scene asks for a word that is not said, it stops with the name of the scene.
+- **`gen.js`** has one line per shot, `['a5Kick', 'but ice']`: the scene and the first words of its sentence. It finds them in `words.json` and writes `video.js`, the captions, the clock and `music.json`.
+  ```bash
+  node ../eight-bugs-night/gen.js --until "Midnight"
+  ```
+  writes only the first part (`part.js`), to look at it before the rest is drawn.
+- **`overlay:'name'`** on the video draws one scene over every shot, under the captions (here, the clock and the 1/8 counter). Keep the important things out of the two upper corners and above y 900.
+- **Voice:** `take.py` reads takes of any length. `--level 5` turns up the whispered sentences (only their volume). A `pauses.json` next to the narration sets some pauses by hand, longer or shorter: `[["Seven to go.", 0.9], …]`.
+- **Music:** `tools/music.py` plays our own tunes from `music.json` (one per part of the video, silent where the joke needs it). Nobody can claim them.
+  ```bash
+  python3 tools/music.py ../eight-bugs-night/music.json /tmp/night.wav
+  ```
+- **Render:** with `--cache DIR`, `build.js` draws one-second pieces and later draws only the missing ones.
+
 ## Voiceover
 
 With two takes from ElevenLabs, measure both and prepare the better one (it needs `numpy` and `onnxruntime`; the word finder, 95 MB, downloads itself the first time):
@@ -154,7 +173,7 @@ While it mixes, `build.js` prints **"words covered by the effects"** (it needs `
 
 ## Requirements
 
-Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short takes about 3 minutes to render on 4 cores.
+Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short takes about 3 minutes to render on 4 cores; the 8-minute video, about half an hour.
 
 ## Files
 
@@ -184,6 +203,11 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - **`tylo2d-art.js` (`TY`), `tylo2d-sets.js` (`TYS`), `tylo2d-scenes.js`:** the bearded dragon → Tylosaurus and everything wet. `TY.liz(c, x, y, L, st, o)` morphs with `st = {head, pad, fin, blk, col, body, beard}` (0–1; keep `col` at 0 until the reveal, the colours in between are muddy), `TY.lizPts` gives its points (snout, top, belly, tail…), `TY.plesio` the green plesiosaur with a free neck (`head:[x, y]`, `hdir`, `nd` to look back, `headS` for a bigger head). `TYS`: `sea`, `split`/`splitF` (half above, half below water), `floodB`/`floodF` (flooded room), `splash`, `bubbles`, `weed`, `fish`, `duck`, `bus`, `house`, `street`, `kansas`, `museum`, `club`, `poolCart`, `rope`, `person` (fossil hunter, two scientists), skeletons with palate teeth, `maw` (the open mouth from the front), `frontT` (the monster from the front, with paddles and bib), `sticker`, `crown`, `tub` and `heldSkull` for Mauricio. In the scenes file, `jaws(c, k, t)` is a transition: giant teeth shut over the screen and open on the next shot. The scenes `ly…` read the word times in `window.TYX`. Used in `../lizard-tylosaurus/`, whose `gen.js` writes `video.js`.
 - **`roach2d-art.js` (`RO`), `roach2d-sets.js` (`ROS`), `roach2d-scenes.js`:** something inside your body. `RO.roach(c, x, y, L, o)` is the cockroach from the side (`ph` walks, `rot`, `toast` cooks it, `eye`, `mouth`, `ant`, `over` for a helmet), `RO.roachF(c, x, y, s, o)` the same one from the front with free hands (`hands:[[x, y], …]`, `mids`, `hat:'night'`, `over`; `part:'body'` or `'arms'` to put a hole between the two), `RO.legsOut` the six legs kicking out of a hole. `RO.headT(c, x, y, s, o)` is Mauricio's head turned to show his ear, `RO.ear` the ear alone, `RO.headPt` tells where the ear hole is. `ROS`: `canal` (inside the ear from the side, with `dark` and `heat`), `tunnel` (the same from the front), `swab`, `tub`, `dryer`/`dryerAt` (held by the handle), `bust` (doctors, 80s doctors, intern), `clinic`, `eighties`, `hall`, `bedTop`, `pillow`, `night` (`day: 1` for the morning), `drumKit`, `globe` + `pin`, `jar`, `oil`, `numb` (spray), `shoe`, `score`, `platter`, `forceps`, `page` (calendar), `cheese`, `smell`, `spray` (drops; `r0` = how far from the centre they start) and `bam`. The scenes `er…` read the word times in `window.ERX`. Used in `../ear-roach/`, whose `gen.js` writes `video.js`.
 - **`bite2d-art.js` (`BI`), `bite2d-sets.js` (`BIS`), `bite2d-scenes.js`:** something living under your skin. `BI.grub(c, P, R, o)` is the baby larva: `P` = the points of its spine from the head to the tail (`BI.up`, `BI.down` make them), `hands`, `hook` (how far its hooks are out), `blue` (no air), `neck` (it gets thin at the rim of a hole), `hat:'bonnet'|'goggles'`, `bib`, `binky`, `dia` (diaper), `faceRot: Math.PI` when it hangs upside down, `held(g, i, p)` for what it holds, and `part:'body'|'arms'` to put a finger between the two. `BI.fly` is its mother with a ski mask and pearls, `BI.mosq` the mosquito (`eggs`, `hatch`, `full` of blood, `tie`, `ant` = length of the antennae, `skip` = far legs left out; `eye`: n, angry, half, wide, happy, shut, x; `mouth`: `grin` with fangs, `smile`, or any of `RO.mouth`). Its face is always the same one: two equal eyes, thick eyebrows, the snout between them and the needle coming out of the snout; `probeA` and `probe` are the needle's angle and length. To make it bite an exact point use `pose()` and `stand()` in `bite2d-scenes.js`. `BI.nerd` is the invented scientist. `BIS`: `mound` + `inHole` + `lip` (the bump like a volcano, and what comes out of it), `arm` (a bare forearm with bumps `b:[[x, h, w, open]]`; draw what sits on it in `over(g, Y)`), `under` (a cut through the skin: pore, fat, the cave, `sq` squeezes it, `lift` pulls the skin up, `alarm`), `jungle`, `palm`, `hideout`, `nineties`, `stage`, `nursery`, `person` (patients and the bacon chef), `bacon`, `clock`, `cradle`, `camera`, `balloon`, `siren`, `thermo`; and, inside an `inked()`, `glueG`, `creamG`, `sackG`, `caseG`, `bookG`, `peanut`, `chart`, `plungerG`, `vacuumG`, `tongsG`, `thumbG`. The scenes `mb…` read the word times in `window.MBX`. Used in `../mosquito-bite/`, whose `gen.js` writes `video.js`.
+- **`night2d-*.js`: a night in a bedroom, horizontal, with eight bugs.** Used in `../eight-bugs-night/`.
+  - `night2d-kit.js` (`NK`, scenes in `NS`): `scene(name, draw, sounds)`, the camera `view(c, u, [[u, x, y, zoom, curve]], {sh, p, rot}, fn)`, backgrounds that ignore the camera (`flat`, `rays`, `vig`, `dark`, `spot`, `flash`), big words (`big`, `small`, `card`), the "MISTAKE #n" stamp, the `meter` (how likely tonight) and the flip clock.
+  - `night2d-art.js` (`NA`): the characters. `spider` (hanging, standing, running), `spiderTop` (from above), `bedbug`, `mite`, `kiss` (kissing bug, `full` 0–1), `tick` (`full`, helmet), `guy` (any person: skin, hair cut, clothes), `head2` (Mauricio asleep, from above). The mosquito, the fly and the larva come from `bite2d-*`, the cockroach from `roach2d-*`.
+  - `night2d-sets.js` (`NT`): `bed` (the bedroom from the side, with the web in the corner and the wrapped bugs), `top` (you from above), `skin` (a pore landscape), rooms, streets and props.
+  - `night2d-scenes-a.js` … `-e.js`: the 181 scenes, hour by hour. What several hours share (`cast`, the hour `card`, `mistake`, `tally`, `confetti`, `tv`…) is in `NX`.
 - **Never call `inked()` inside another `inked()`:** they share one hidden canvas and the outer drawing disappears. Draw the prop before or after, or with plain lines.
 - **Scene names are shared by all art files, and the last file loaded wins.** Give the scenes of a new video their own prefix. Known clash: `dunk-art.js` overrides several scenes of `smilo-art.js`, so re-rendering `../sabertooth-cat/` today would show fish scenes.
   - `Pup.set({len, fin, tf, nose, bite, hl}, …)`: each part goes 0..1 from dog to Basilosaurus; `hl` paints a part lime while it changes.

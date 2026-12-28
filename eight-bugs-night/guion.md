@@ -1,12 +1,12 @@
 # 8 Bugs That Crawl on You While You Sleep (video largo, guion del 28 dic 2026)
 
-**Estado (28 dic):** guion escrito y con el gancho rehecho; falta la voz. El usuario aprobó la idea ("Escribir el guion") y pidió que "ese hook tiene que ser buenísimo". **Dibujar el video todavía no está aprobado.** Es el primer video largo del canal.
+**Estado (28 dic): terminado.** 483 segundos (8:03), 181 planos, horizontal. El usuario aprobó la idea ("Escribir el guion"), pidió que "ese hook tiene que ser buenísimo" y mandó las dos tomas de la voz, que es su manera de decir "hazlo". Es el primer video largo del canal. Para subirlo: `upload.md`.
 
-- **Formato:** horizontal, 1920 × 1080. 1.558 palabras, unos **8:23** a 3,1 palabras por segundo (el ritmo de las tomas crudas de Liam).
-- **Voz:** `voice-part-1.txt`, `voice-part-2.txt` y `voice-part-3.txt` (3.047, 3.212 y 2.824 caracteres). `narration.txt` son las tres juntas.
+- **Formato:** horizontal, 1920 × 1080. 1.558 palabras, **8:03** con la voz ya montada.
+- **Voz:** la primera de las dos tomas de Liam (`voice_raw.mp3`), a su velocidad, con las pausas largas recortadas y los susurros un poco más altos (`voice.mp3`, `words.json`; `take.py --stop .38 --comma .2 --level 5 --start .65`). Las pausas que se dejaron a propósito están en `pauses.json`. El texto que se grabó: `voice-part-1.txt`, `voice-part-2.txt`, `voice-part-3.txt`; `narration.txt` son las tres juntas.
 - **Comprobar el guion:** `python3 tools/script.py ../eight-bugs-night/narration.txt --long` (desde el kit) → "Guion OK".
 - **Título:** `8 Bugs That Crawl on You While You Sleep` (41 caracteres).
-- **Miniatura (propuesta):** el fotograma 0 con tres palabras, **CLOSE YOUR MOUTH**.
+- **Miniatura:** el fotograma 0 con tres palabras, **CLOSE YOUR MOUTH** (`thumbnail.jpg`, con `node make-thumb.js`).
 
 ## El gancho
 
@@ -19,7 +19,7 @@ Cómo funciona:
 2. **0:02 y 0:03.** Cada frase lo empeora: la boca está abierta, y vas a respirar.
 3. **0:05.** Se congela justo cuando el aire se la lleva. "But relax... that's not until four AM": es un chiste y, a la vez, una promesa con hora. Para saber si te la tragas hay que quedarse.
 4. **0:07 a 0:21.** La promesa del título (ocho bichos, uno por hora) y un segundo gancho que es verdad: uno ya está en la cara del que mira (los ácaros, a las 2 AM).
-5. **4:44.** Las tres frases vuelven palabra por palabra, y ahora sí se ve qué pasa.
+5. **4:29.** Las tres frases vuelven palabra por palabra, y ahora sí se ve qué pasa.
 
 ### Las versiones que se compararon
 
@@ -58,7 +58,7 @@ Cómo funciona:
 
 ## Los planos
 
-Los tiempos son los calculados; se ajustan con la voz.
+Los tiempos son los del video terminado. Las escenas están en el kit, con el nombre `h0…` (gancho), `a0…` (11 PM), `b0…` (medianoche), `c0…`, `d0…`, `e0…`, `f0…`, `g0…`, `i0…` y `j0…` (7 AM); la lista completa, con la frase de cada una, está en `gen.js`. Algunos planos cambiaron un poco al dibujarlos.
 
 ### 0:00 · El gancho
 
@@ -98,7 +98,7 @@ Los tiempos son los calculados; se ajustan con la voz.
 | One down. Seven to go. | Contador 1/8. La cucaracha se escapa por la almohada y un hilo la pesca: ¡zip!, primer paquetito |
 | And up on the ceiling... somebody just woke up. | Oscuridad. Se abren ocho ojos |
 
-### 1:07 · Medianoche, el mosquito
+### 1:05 · Medianoche, el mosquito
 
 | Frase | Qué pasa en pantalla |
 |---|---|
@@ -121,7 +121,7 @@ Los tiempos son los calculados; se ajustan con la voz.
 | This one flies away, full and happy. | Vuela gorda y en zigzag hacia la ventana |
 | She never makes it to the window. Remember that. | Se queda parada en el aire: ¡boing!, un hilo. Sube. Segundo paquetito |
 
-### 1:53 · 1 AM, las chinches
+### 1:49 · 1 AM, las chinches
 
 | Frase | Qué pasa en pantalla |
 |---|---|
@@ -145,7 +145,7 @@ Los tiempos son los calculados; se ajustan con la voz.
 | So stay in your bed, and call a professional. | Llega el fumigador a cámara lenta |
 | And the spider? Halfway down. Three more hours. | La cámara sube por el hilo: está a mitad de camino, mira su reloj |
 
-### 2:45 · 2 AM, los ácaros de la cara
+### 2:40 · 2 AM, los ácaros de la cara
 
 | Frase | Qué pasa en pantalla |
 |---|---|
@@ -169,7 +169,7 @@ Los tiempos son los calculados; se ajustan con la voz.
 | So relax. They're family. And they're mostly harmless. | Retrato de familia con marco |
 | The next one isn't. | Se apaga la luz. Detrás de la cama asoman dos antenas |
 
-### 3:35 · 3 AM, el kissing bug
+### 3:28 · 3 AM, el kissing bug
 
 | Frase | Qué pasa en pantalla |
 |---|---|
@@ -196,7 +196,7 @@ Los tiempos son los calculados; se ajustan con la voz.
 | ...from Argentina to half of the United States... look behind your bed. | El mapa se enciende hacia arriba; la cama vista por detrás |
 | But not now. Right now... don't move. | Abres un ojo. Sobre tu cara cae una sombra con ocho patas |
 
-### 4:44 · 4 AM, la araña
+### 4:29 · 4 AM, la araña
 
 | Frase | Qué pasa en pantalla |
 |---|---|
@@ -220,7 +220,7 @@ Los tiempos son los calculados; se ajustan con la voz.
 | Lisa never existed. A famous fact-checking website made her up. | La foto se borra; una computadora guiña un ojo. Sin el logo de nadie |
 | But remember that spider. Because at seven AM... | Ella arregla su tela con cariño. Abajo, la luz cae sobre una chancla |
 
-### 5:44 · 5 AM, la garrapata
+### 5:30 · 5 AM, la garrapata
 
 | Frase | Qué pasa en pantalla |
 |---|---|
@@ -246,7 +246,7 @@ Los tiempos son los calculados; se ajustan con la voz.
 | Tweezers. Close to the skin. Pull straight up. | Tres planos secos. Pop. Un hilo se la lleva |
 | And then... check the cat. | El gato, con una en cada oreja y cara de culpable |
 
-### 6:46 · 6 AM, la larva
+### 6:25 · 6 AM, la larva
 
 | Frase | Qué pasa en pantalla |
 |---|---|
@@ -270,7 +270,7 @@ Los tiempos son los calculados; se ajustan con la voz.
 | Cover the hole instead. | Tapas el esnórquel |
 | It has to come up for air... and that's when the doctor grabs it. | Sale a respirar y las pinzas estaban esperando. Contador 8/8 |
 
-### 7:50 · 7 AM, tú
+### 7:24 · 7 AM, tú
 
 | Frase | Qué pasa en pantalla |
 |---|---|
@@ -319,23 +319,27 @@ Las páginas no se pueden abrir desde la nube (red limitada): los datos salen de
 - El medidor va con palabras, no con porcentajes: no hay un dato serio para cada uno.
 - "Bugs" incluye arañas, garrapatas y ácaros, que no son insectos. Alguien lo va a comentar: adelantarse en el comentario fijado.
 
-## La voz
+## Cómo rehacerlo
 
-- La misma voz y los mismos ajustes en las tres partes, una detrás de otra. Son 9.083 caracteres en total.
-- Las tres partes acaban donde cambia la hora, así que el corte no se nota.
-- Si una frase sale rara, se regraba solo ese párrafo.
-- Si lee "AM" como la palabra "am", escribir "A-M" en esa frase.
+Desde `Mauricio-New-Plantels/`. Dibujarlo entero son 484 trozos de un segundo; con `--cache` solo se dibujan los que falten.
 
-## Para subirlo (borrador)
+```bash
+node ../eight-bugs-night/gen.js
+```
 
-- **Comentario fijado:** "Yes, we know. Spiders, ticks and mites aren't insects. Go explain that to them at 4 AM."
-- **Cada hora sirve de Short** que enlaza a este video con "Video relacionado": ácaros, garrapata, kissing bug, chinches y la araña. La cucaracha y la larva ya tienen el suyo.
+```bash
+python3 tools/music.py ../eight-bugs-night/music.json /tmp/night.wav
+```
 
-## Qué falta
+```bash
+node tools/build.js ../eight-bugs-night/video.js --cache /tmp/night --music /tmp/night.wav --music-vol .3
+```
 
-1. La voz (las tres partes).
-2. Que el usuario diga si se dibuja.
-3. En el kit, un lienzo horizontal: `player.html` y el contorno de `cathunt-art.js` están fijos en 1080 × 1920.
-4. La habitación en horizontal, de lado y desde arriba, y el reloj.
-5. Cuatro bichos nuevos: chinche, ácaro, kissing bug y garrapata. La araña ya está en `hook.js`; el mosquito, la mosca y la larva, en `bite2d-*`; la cucaracha, en `roach2d-*`.
-6. Montarlo hora por hora y enseñar cada una antes de seguir.
+- **Mirar solo un pedazo:** `node gen.js --until "Midnight"` escribe `part.js` (el video hasta esa palabra) y se renderiza igual.
+- **Cambiar una escena:** se toca en `night2d-scenes-*.js` y se dibujan solo sus segundos con `--only 302-306`.
+- **Los sonidos** van al lado de cada escena, atados a la palabra. Al mezclar, `build.js` dice qué palabras quedan tapadas.
+
+## Lo que se puede sacar de aquí
+
+- **Cada hora sirve de Short** que enlaza a este video con "Video relacionado": ácaros, garrapata, kissing bug, chinches y la araña. La cucaracha y la larva ya tienen el suyo. Ojo: estas escenas son horizontales; para un Short hay que volver a encuadrarlas.
+- **La habitación, el reloj y los ocho bichos** quedan en el kit para otro video largo.
