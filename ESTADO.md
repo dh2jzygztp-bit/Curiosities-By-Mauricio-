@@ -1,4 +1,4 @@
-# Estado del canal y próximos pasos (actualizado 28 dic 2026, 18:02 UTC)
+# Estado del canal y próximos pasos (actualizado 28 dic 2026, 20:20 UTC)
 
 Nota para retomar en una sesión nueva: qué se hizo, dónde está, qué se aprendió y qué falta.
 Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8wkqp`), que se puso al día con `claude/charming-ptolemy-lnpxa0` el 17 dic 2026.
@@ -89,6 +89,18 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 - **`channel-banner/avatar.png`** (800 × 800, 388 KB): la foto de perfil, pedida por el usuario después del banner. Mauricio con una sonrisa enorme sobre rayos naranjas, los colores del título. Se rehace con `node make.js . avatar`; `avatar-preview.jpg` enseña cómo queda junto al banner, en un Short y en chiquito.
   - YouTube la recorta en círculo y en Shorts mide unos 36–48 px, así que solo lleva una cara. Se probaron a ese tamaño y se descartaron: el grito (la boca queda como un puntito y repite la cara del banner), Mauricio dentro de la boca del T. rex y los dientes encima de su cabeza (en chiquito no se entienden).
   - La foto que tenía el canal no se pudo ver desde aquí (el entorno no deja abrir `yt3.googleusercontent.com`).
+
+## Idea: un juego largo de 8 minutos (28 dic, propuesta; falta el visto bueno del usuario)
+
+Pedido del usuario: "quiero una idea para un juego largo de 8 minutos". Se le propuso esto, entendido como un video horizontal que se juega mientras se ve:
+
+- **La idea:** le pisaste la cola a tu gato. Cada minuto se convierte en algo peor y tú corres, saltas y te agachas en tu cuarto para que no te coma. 8 niveles de un minuto (45 s de carrera y 15 s para respirar con una curiosidad), 3 corazones y un reloj que baja de 8:00 a 0:00.
+- **Lo nuestro:** en varios niveles, la jugada es la que de verdad serviría. Dientes de sable: agáchate, porque primero tenía que agarrarte (`sabertooth-cat/guion.md`). Ave del terror: muévete a los lados, porque su cráneo aguantaba mal los golpes laterales (Degrange 2010). T. rex: no te quedes quieto (veía muy bien, Stevens 2006) y sigue corriendo (Sellers 2017: probablemente no podía correr; National Geographic lo resume en unas 12 mph, Newsweek en 17: mirar el artículo antes de escribir el guion).
+- **Por qué este tipo de juego** (páginas públicas de YouTube, 28 dic, sin créditos). Los "Immersive Interactive Warm-Up" con dinosaurios funcionan en canales pequeños: Run World Adventure (7.460 suscriptores), mediana de 43.000 vistas en sus últimos 30 videos, 1,5 M con un megalodón en 2 semanas y 578.000 con un T. rex; MaxWarmup (2.050 suscriptores, 7 videos), mediana de 37.500 y uno de 1,2 M; BlazeZone, 1,54 M y 1,15 M con dos de dinosaurios. También hay canales nuevos con 2 o 18 vistas.
+- **El otro tipo, elegir una carta de tres ("Can You Survive…? | Interactive Game", 8:01–10 min):** Scenaura (10.900 suscriptores, 9 videos) tiene una mediana de 60.000, pero con temas de vida diaria y K-pop. Los de osos, tiburones y gatos que salen en la búsqueda tienen entre 3 y 34 vistas.
+- **Riesgos:** ese público son niños y colegios. Si el video va dirigido a niños, hay que marcarlo como "creado para niños" y se pierden comentarios, pantallas finales y anuncios personalizados. Además, el público de los Shorts no tiene por qué pasarse a un video largo.
+- **Anuncios:** 8 minutos es el mínimo para ponerlos en medio, pero hace falta estar en el programa de socios, y desde el 1 de febrero de 2027 piden 8.000 horas en vez de 4.000 a los que entren nuevos.
+- **Qué haría falta:** un escenario horizontal que avance (nuevo en el kit), los monstruos que ya están dibujados, unas 300 palabras de voz (un Short lleva unas 170) y música libre. Primer paso propuesto: una prueba de 20 segundos.
 
 ## Reglas aprendidas (las que más pesan)
 
