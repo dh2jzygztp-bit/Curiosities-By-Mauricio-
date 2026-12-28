@@ -14,11 +14,13 @@ import numpy as np
 args = [a for k, a in enumerate(sys.argv) if k and not a.startswith('--') and sys.argv[k-1] != '--story']
 mp4, words, narr = args[:3]
 story = int(sys.argv[sys.argv.index('--story') + 1]) if '--story' in sys.argv else None
-FPS, W, H = 15, 108, 192
+size = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', mp4], capture_output=True, text=True, check=True).stdout.strip().split(',')
+WIDE = int(size[0]) > int(size[1])                                          # a long horizontal video
+FPS, W, H = (15, 192, 108) if WIDE else (15, 108, 192)
 
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp4, '-an', '-vf', f'fps={FPS},scale={W}:{H}', '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
 v = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32)
-keep = np.ones(H, bool); keep[132:148] = False; keep[184:] = False          # captions (y ~1330-1470) and progress bar
+keep = np.ones(H, bool); keep[slice(93, 105) if WIDE else slice(132, 148)] = False; keep[184:] = False   # captions (y ~1330-1470, or ~986 in a wide one) and progress bar
 d = np.abs(np.diff(v[:, keep], axis=0)).mean((1, 2)); d = np.concatenate([[d[0]], d])
 TOTAL = len(v) / FPS
 
