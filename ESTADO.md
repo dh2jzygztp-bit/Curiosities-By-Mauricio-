@@ -80,13 +80,15 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 - "From X to Y": periquito 1.140, pez dorado 379 y ahora la gallina, que despegó después del cambio (928 vistas a los 114 min).
 - Con esto todavía no se puede decir cuál es mejor: cambian también el animal, el estilo y la duración. **Prueba barata:** subir el triceratops con "What if…" y, si se queda pegado unas horas, cambiarlo a "From Cat to T-REX" y anotar la hora y las vistas antes y después.
 
-## Banner del canal (28 dic)
+## Banner y foto de perfil del canal (28 dic)
 
 - **`channel-banner/banner.png`** (2560 × 1440, 3,5 MB): es el archivo que se sube. El 28 dic el canal todavía no tenía banner. Se hace con `node make.js` dentro de esa carpeta (el dibujo está en `banner.js`, con los personajes del kit) y también saca `preview.jpg`, que enseña cómo se ve en teléfono, computadora y tele.
 - Idea: el T. rex rojo le arranca la «S» a CURIOSITIES y Mauricio entra en pánico. En la computadora se ven además el mosquito y la cucaracha; en la tele, el Allosaurus, el Tylosaurus, la larva y el gato.
 - YouTube recorta la imagen: el teléfono enseña solo el centro (1546 × 423), así que el título, la cara de Mauricio y el ojo del T. rex tienen que quedarse ahí.
 - La primera prueba (cielo celeste liso, Mauricio quieto) al usuario le pareció **"muy sosa"**. Lo que la arregló: una acción, azul intenso con rayos, explosión, letras con volumen y borde blanco de sticker.
-- La foto de perfil no se pudo ver desde aquí (el entorno no deja abrir `yt3.googleusercontent.com`), así que falta comprobar que combinen.
+- **`channel-banner/avatar.png`** (800 × 800, 388 KB): la foto de perfil, pedida por el usuario después del banner. Mauricio con una sonrisa enorme sobre rayos naranjas, los colores del título. Se rehace con `node make.js . avatar`; `avatar-preview.jpg` enseña cómo queda junto al banner, en un Short y en chiquito.
+  - YouTube la recorta en círculo y en Shorts mide unos 36–48 px, así que solo lleva una cara. Se probaron a ese tamaño y se descartaron: el grito (la boca queda como un puntito y repite la cara del banner), Mauricio dentro de la boca del T. rex y los dientes encima de su cabeza (en chiquito no se entienden).
+  - La foto que tenía el canal no se pudo ver desde aquí (el entorno no deja abrir `yt3.googleusercontent.com`).
 
 ## Reglas aprendidas (las que más pesan)
 

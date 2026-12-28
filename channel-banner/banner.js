@@ -75,5 +75,5 @@ function preview(o){ const B = draw(o), P = mk(1600, 1635), c = P.getContext('2d
 // the box of what has to be seen on every screen: [left, top, right, bottom]
 function boxes(){ const box = fn => { const b = mk(W, H), g = b.getContext('2d', {willReadFrequently: true}); fn(g); const D = g.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = 0, y1 = 0; for (let y = 0, i = 3; y < H; y++) for (let x = 0; x < W; x++, i += 4) if (D[i] > 128){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return [x0, y0, x1, y1]; };
   return JSON.stringify({safe: [SAFE[0], SAFE[1], SAFE[0] + SAFE[2], SAFE[1] + SAFE[3]], curiosities: box(g => word(g, L1, 180, [[0, '#FFF'], [1, '#FFF']])), byMauricio: box(g => word(g, L2, 118, [[0, '#FFF'], [1, '#FFF']], {dep: 14}))}); }
-window.BANNER = {draw, preview, boxes, SAFE};
+window.BANNER = {draw, preview, boxes, SAFE, kit: {mk, poly, TAU}};
 })();
