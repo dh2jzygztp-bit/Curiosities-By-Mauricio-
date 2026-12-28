@@ -81,7 +81,31 @@ node tools/build.js ../ear-roach/video.js --music ../parakeet-terror-bird/music_
 
 Los textos para subir y la miniatura están en `upload.md`.
 
-## Los siguientes de esta línea, si funciona (datos sin comprobar del todo)
+## Resultados
 
-1. **El ruido dentro de tu pared:** oyes un crujido, das unos golpecitos y son avispas. Tapar el agujero es el error: pueden acabar mordiendo el yeso hasta entrar en la casa ([Penn State](https://extension.psu.edu/german-yellowjackets)).
-2. **Las hormigas de tu cocina:** les echas insecticida y la colonia se parte en varias ([Universidad de California](https://ipm.ucanr.edu/TOOLS/ANTKEY/pharbio.html), hormiga faraón).
+Publicado el 28 dic a las 02:05 UTC (`5NUVtxzXrJc`). Capturas de Studio del usuario del 28 dic (hacia las 15:45 UTC) y página pública:
+
+| Video | Se quedaron | Media | % visto | Vistas |
+|---|---|---|---|---|
+| **Cucaracha (13,7 h)** | **82,3 %** | **0:46 de 0:50** | **92,1 %** | 1.607 |
+| Gato (4 días) | 81,3 % | 0:40 de 0:51 | 80,2 % | 3.715 |
+| Gecko (5 días) | 80,3 % | 0:33 de 0:50 | 66,6 % | 3.386 |
+| Pez dorado en los lagos | 75,4 % | | 82 % | 43K |
+| Perro (primeras horas) | 65 % | 0:37 de 0:49 | ~76 % | 1.100 |
+
+- **Es la mejor retención del canal** de un video con historia. En "se quedaron" empata con el gato; en lo que ven le saca 12 puntos.
+- **Pasa las dos metas del video de referencia** (79 % y 79 %; `../RETENCION.md`, sección 8). Es un solo video: dice que los cuatro cambios funcionan juntos, no cuál pesa más.
+- **Cada vista contada da 27,6 s de reproducción** (12,1 h entre 1.579 vistas). El gato daba 21,7 s (57 % de vistas interesadas por 0:38).
+- **Las vistas todavía no lo dicen todo:** Studio contaba 1.579 para el 27 dic (hora del Pacífico, que acaba a las 08:00 UTC) y la página pública 1.607 a las 15:48 UTC, así que por ahora está casi parado. El gato también se paró (631 la primera noche) y a los 4 días tenía 3.700. No tocar título ni miniatura y mirar a las 48 h (30 dic).
+- Las 34 impresiones de miniatura (8,8 % de clics, unos 3) no dicen nada: en el feed de Shorts no se ve la miniatura.
+- **Falta la curva** (la captura se corta justo donde empieza): ver si aguanta entre los segundos 4 y 9, donde los demás pierden unos 30 puntos.
+
+## Los siguientes de esta línea: "That's Not ___"
+
+La misma receta: algo que has sentido mil veces, que resulta ser un bicho, con el error de todo el mundo y una historia real. Datos sacados del buscador el 28 dic; las páginas no se pueden abrir desde la nube (red limitada), así que antes del guion hay que confirmar cada dato con varias búsquedas.
+
+1. **"That's Not a Mosquito Bite" (recomendado).** Vuelves de vacaciones con una picadura que no se quita: dentro vive la larva de un moscardón (*Dermatobia hominis*). La madre atrapa un mosquito en el aire y le pega los huevos; el calor de tu piel los abre ([CDC](https://www.cdc.gov/dpdx/myiasis), [Universidad de Florida](https://ask.ifas.ufl.edu/in775)). Respira por un agujerito, tiene púas hacia atrás y se queda de 5 a 10 semanas. El error: rascar y apretar; en un caso médico italiano la larva asomó y se volvió a meter (falta confirmar qué fuente desaconseja apretar). Los médicos también se equivocan: a un viajero que volvía de Costa Rica le diagnosticaron una picadura de mosquito ([caso](https://pmc.ncbi.nlm.nih.gov/articles/PMC1853312/), por confirmar). El experimento: en 1993, unos médicos pusieron **tocino** encima y en 3 horas salieron las 10 larvas de 3 pacientes ([JAMA, resumen](https://www.qxmd.com/r/8411575)). La historia real: un entomólogo de Harvard dejó crecer dos en su piel hasta el final y lo grabó ([Scientific American](https://www.scientificamerican.com/blog/compound-eye/giving-birth-to-a-tropical-parasite-video-not-for-the-squeamish/)). No dibujar ni nombrar al real.
+2. **"That's Not a Booger in Your Nose".** Una mujer de Edimburgo tuvo sangrados durante semanas después de un viaje a Asia; creía que era un coágulo y era una sanguijuela de 7,5 cm viviendo en su nariz ([NPR](https://www.npr.org/sections/thetwo-way/2014/10/13/355901461/-a-strange-situation-indeed-leech-spends-weeks-in-woman-s-nose), [Live Science](https://www.livescience.com/48288-how-could-a-3-inch-leech-hide-in-nose.html)).
+3. **"That's Not an Eyelash in Your Eye".** Una mujer de Oregón notó un pelo en el ojo; era un gusano, y en 20 días le sacaron 14 ([National Geographic](https://www.nationalgeographic.com/science/article/eye-worms-parasites-oregon-thelazia-gulosa-health-science), [caso médico](https://pmc.ncbi.nlm.nih.gov/articles/5928835/)). Es el más desagradable: un ojo con gusanos puede hacer que deslicen.
+4. **El ruido dentro de tu pared:** oyes un crujido, das unos golpecitos y son avispas. Tapar el agujero es el error: pueden acabar mordiendo el yeso hasta entrar en la casa ([Penn State](https://extension.psu.edu/german-yellowjackets)).
+5. **Las hormigas de tu cocina:** les echas insecticida y la colonia se parte en varias ([Universidad de California](https://ipm.ucanr.edu/TOOLS/ANTKEY/pharbio.html), hormiga faraón).

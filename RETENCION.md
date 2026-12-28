@@ -19,6 +19,7 @@ Vistas públicas del canal el 18 dic 2026 (página de Shorts). "Se quedaron" y "
 | Goldfish (*Why Do Goldfish Get HUGE in Lakes?*) | **40K** | 75,4 % | 82 % | Tu pez |
 | Ojos azules | **8,1K** | | 82,6 % | Tus ojos |
 | Memoria del goldfish | **3,6K** | | 75,9 % | Tu pez |
+| **Cucaracha en el oído (28 dic, 13,7 h)** | 1,6K | **82,3 %** | **92,1 %** | **Tu oído** |
 | Tortugas de orejas rojas | **2,0K** | | | Tu tortuga |
 | Perezoso | 1,0K | 47,3 % | 32 % | Animal exótico |
 | Tiburón de Groenlandia | 1,5K | 60,3 % | 57 % | Animal exótico |
@@ -155,3 +156,4 @@ Video: [My Shorts Were Stuck at 1,200 Views. Then One Hit 261,000 in 22 Hours](h
 - **`lizard-tylosaurus/`, versión 2:** sin las dos frases que solo explicaban lo del *Tylosaurus rex* (7,5 s). Lo de después de la historia baja del 39 % al 28 %.
 - **`ear-roach/`:** el primer guion con los cuatro cambios, para probar el tema. La decisión "Solo fórmula del gato" sigue en pie hasta que el usuario diga otra cosa: esta es una prueba al lado.
 - **Cómo leer la prueba:** comparar a las 48 h con el gato (81,3 % / 80,2 %). Si se quedan y lo ven igual, pero pasa de 3,7K, el techo era el tema.
+- **Resultado a las 13,7 h (28 dic): 82,3 % se quedaron, 0:46 de media, 92,1 % visto.** La mejor retención del canal en un video con historia; pasa las dos metas. 1.607 vistas y casi parado: falta ver si YouTube lo empuja, como hizo con el gato a partir del segundo día. Tabla en `ear-roach/guion.md`, "Resultados".
