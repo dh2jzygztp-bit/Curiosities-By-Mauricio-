@@ -1,4 +1,4 @@
-# Estado del canal y próximos pasos (actualizado 28 dic 2026, 17:07 UTC)
+# Estado del canal y próximos pasos (actualizado 28 dic 2026, 18:02 UTC)
 
 Nota para retomar en una sesión nueva: qué se hizo, dónde está, qué se aprendió y qué falta.
 Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8wkqp`), que se puso al día con `claude/charming-ptolemy-lnpxa0` el 17 dic 2026.
@@ -79,6 +79,14 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 - "What if your ___ had to hunt ___?": gato 3.769, gecko 3.387, perro 1.227.
 - "From X to Y": periquito 1.140, pez dorado 379 y ahora la gallina, que despegó después del cambio (928 vistas a los 114 min).
 - Con esto todavía no se puede decir cuál es mejor: cambian también el animal, el estilo y la duración. **Prueba barata:** subir el triceratops con "What if…" y, si se queda pegado unas horas, cambiarlo a "From Cat to T-REX" y anotar la hora y las vistas antes y después.
+
+## Banner del canal (28 dic)
+
+- **`channel-banner/banner.png`** (2560 × 1440, 3,5 MB): es el archivo que se sube. El 28 dic el canal todavía no tenía banner. Se hace con `node make.js` dentro de esa carpeta (el dibujo está en `banner.js`, con los personajes del kit) y también saca `preview.jpg`, que enseña cómo se ve en teléfono, computadora y tele.
+- Idea: el T. rex rojo le arranca la «S» a CURIOSITIES y Mauricio entra en pánico. En la computadora se ven además el mosquito y la cucaracha; en la tele, el Allosaurus, el Tylosaurus, la larva y el gato.
+- YouTube recorta la imagen: el teléfono enseña solo el centro (1546 × 423), así que el título, la cara de Mauricio y el ojo del T. rex tienen que quedarse ahí.
+- La primera prueba (cielo celeste liso, Mauricio quieto) al usuario le pareció **"muy sosa"**. Lo que la arregló: una acción, azul intenso con rayos, explosión, letras con volumen y borde blanco de sticker.
+- La foto de perfil no se pudo ver desde aquí (el entorno no deja abrir `yt3.googleusercontent.com`), así que falta comprobar que combinen.
 
 ## Reglas aprendidas (las que más pesan)
 
