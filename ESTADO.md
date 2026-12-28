@@ -1,4 +1,4 @@
-# Estado del canal y próximos pasos (actualizado 28 dic 2026, 20:20 UTC)
+# Estado del canal y próximos pasos (actualizado 28 dic 2026, 20:31 UTC)
 
 Nota para retomar en una sesión nueva: qué se hizo, dónde está, qué se aprendió y qué falta.
 Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8wkqp`), que se puso al día con `claude/charming-ptolemy-lnpxa0` el 17 dic 2026.
@@ -90,19 +90,36 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
   - YouTube la recorta en círculo y en Shorts mide unos 36–48 px, así que solo lleva una cara. Se probaron a ese tamaño y se descartaron: el grito (la boca queda como un puntito y repite la cara del banner), Mauricio dentro de la boca del T. rex y los dientes encima de su cabeza (en chiquito no se entienden).
   - La foto que tenía el canal no se pudo ver desde aquí (el entorno no deja abrir `yt3.googleusercontent.com`).
 
-## Idea: un juego largo de 8 minutos (28 dic, propuesta; falta el visto bueno del usuario)
+## Idea: un video largo de 8 minutos (28 dic, propuesta; falta el visto bueno del usuario)
 
-Pedido del usuario: "quiero una idea para un juego largo de 8 minutos". Se le propuso esto, entendido como un video horizontal que se juega mientras se ve:
+Pedido del usuario: "quiero una idea para un VIDEO largo de 8 minutos". (Primero escribió "juego" y se le propuso uno: descartado, era un malentendido.)
 
-- **La idea:** le pisaste la cola a tu gato. Cada minuto se convierte en algo peor y tú corres, saltas y te agachas en tu cuarto para que no te coma. 8 niveles de un minuto (45 s de carrera y 15 s para respirar con una curiosidad), 3 corazones y un reloj que baja de 8:00 a 0:00.
-- **Título:** "Your Cat Turns Into a Monster Every Minute. RUN! | 8-Minute Interactive Game". Primera frase: "You just stepped on your cat's tail."
-- **Niveles:** 1, el gato furioso (correr y saltar); 2, dientes de sable (agacharse); 3, cucaracha voladora (manotazos); 4, ave del terror (a los lados); 5, Allosaurus (todo mezclado y más rápido); 6, Tylosaurus (el cuarto se inunda: nadar con los brazos); 7, Quetzalcoatlus (correr agachado); 8, T. rex (correr sin parar hasta el 0:00). Final: vuelve a ser tu gato, se te duerme encima y tu pie baja otra vez hacia la cola.
-- **Lo nuestro:** en varios niveles, la jugada es la que de verdad serviría. Dientes de sable: agáchate, porque primero tenía que agarrarte (`sabertooth-cat/guion.md`). Ave del terror: muévete a los lados, porque su cráneo aguantaba mal los golpes laterales (Degrange 2010). T. rex: no te quedes quieto (veía muy bien, Stevens 2006) y sigue corriendo (Sellers 2017: probablemente no podía correr; National Geographic lo resume en unas 12 mph, Newsweek en 17: mirar el artículo antes de escribir el guion).
-- **Por qué este tipo de juego** (páginas públicas de YouTube, 28 dic, sin créditos). Los "Immersive Interactive Warm-Up" con dinosaurios funcionan en canales pequeños: Run World Adventure (7.460 suscriptores), mediana de 43.000 vistas en sus últimos 30 videos, 1,5 M con un megalodón en 2 semanas y 578.000 con un T. rex; MaxWarmup (2.050 suscriptores, 7 videos), mediana de 37.500 y uno de 1,2 M; BlazeZone, 1,54 M y 1,15 M con dos de dinosaurios. También hay canales nuevos con 2 o 18 vistas.
-- **El otro tipo, elegir una carta de tres ("Can You Survive…? | Interactive Game", 8:01–10 min):** Scenaura (10.900 suscriptores, 9 videos) tiene una mediana de 60.000, pero con temas de vida diaria y K-pop. Los de osos, tiburones y gatos que salen en la búsqueda tienen entre 3 y 34 vistas.
-- **Riesgos:** ese público son niños y colegios. Si el video va dirigido a niños, hay que marcarlo como "creado para niños" y se pierden comentarios, pantallas finales y anuncios personalizados. Además, el público de los Shorts no tiene por qué pasarse a un video largo.
-- **Anuncios:** 8 minutos es el mínimo para ponerlos en medio, pero hace falta estar en el programa de socios, y desde el 1 de febrero de 2027 piden 8.000 horas en vez de 4.000 a los que entren nuevos.
-- **Qué haría falta:** un escenario horizontal que avance (nuevo en el kit), los monstruos que ya están dibujados, unas 300 palabras de voz (un Short lleva unas 170) y música libre. Primer paso propuesto: una prueba de 20 segundos.
+- **Título:** "8 Bugs That Crawl on You While You Sleep". Horizontal (16:9), un poco más de 8 minutos.
+- **La idea:** una noche en tu cama, de 11 PM a 7 AM. 8 horas, 8 bichos, un minuto cada uno y un reloj en pantalla. Cada bicho trae el error que comete todo el mundo.
+- **Lo que aguanta los 8 minutos:** una araña cuelga sobre tu boca abierta desde el primer minuto y cada hora baja un poco más. A las 4 AM llega y se va: tragarse arañas dormido es un mito. A las 7 AM levantas la chancla para matarla, que es el último error: las arañas de casa se comen a los otros bichos.
+- **Arranque:** en el fotograma 0, la cucaracha ya tiene medio cuerpo en tu oreja. "There's a bug in your ear. And it's only 11 PM."
+
+| Hora | Quién llega | El error de todos | Fuente |
+|---|---|---|---|
+| 11 PM | Cucaracha, al oído | Meter un hisopo: la empujas más | `ear-roach/guion.md` |
+| 12 AM | Mosquito | Rascarte | Por comprobar |
+| 1 AM | Chinches | Irte al sofá: caminan más de 30 m en una noche | [CDC](https://cdc.gov/bed-bugs/about/) |
+| 2 AM | Ácaros de la cara | Creer que no los tienes: casi todos los adultos, y salen de noche a aparearse | [Universidad de Reading](https://www.reading.ac.uk/news/2022/Research-News/Secret-lives-of-skin-mites-in-our-faces) |
+| 3 AM | Kissing bug (chipo) | Aplastarla o frotarte: el parásito va en su caca | [NPS](https://nps.gov/articles/000/chagas.htm), [CDC](https://www.cdc.gov/chagas/spreads) |
+| 4 AM | Araña, a la boca | Creer que te la tragas | [Museo Burke](https://www.burkemuseum.org/collections-and-research/biology/arachnology-and-entomology/spider-myths/myth-you-swallow-spiders) |
+| 5 AM | Garrapata | Quemarla o ponerle vaselina: puede soltarte más líquido infectado | [CDC](https://cdc.gov/ticks/after-a-tick-bite) |
+| 6 AM | Larva de moscardón | Apretarla. Ojo: tarda días o semanas, así que la picadura es "la de tus vacaciones", no la del mosquito de las 12 | `mosquito-bite/guion.md` |
+| 7 AM | La araña otra vez | Matarla | [TIME](https://time.com/5678329/should-you-kill-spiders/) |
+
+- **Honesto en pantalla:** un medidor de lo probable que es cada uno esta noche (los ácaros, casi seguro; la cucaracha en el oído, rarísimo).
+- **Por qué este tema** (páginas públicas de YouTube, 28 dic, sin créditos): videos largos de bichos y tu cuerpo, en canales pequeños y del último mes.
+  - Insect Explained (3.790 suscriptores), "Every Bug In Your House Ranked, From Harmless To Get Out Now": 1,3 M en 2 semanas. Ojo: la mitad de sus otros videos no llega a 600 vistas.
+  - Hidden Host (250 suscriptores, 4 videos), "Every Parasite That Can Live Inside Your Body": 159.000 en 12 días. Los otros tres, entre 217 y 1.900.
+  - Busy Body Toons (1.940 suscriptores), "What Happens When a Bug Crawls Into Your Ear?", de 5:49 y en 2D plano: 128.000 en 2 semanas. Su mediana es de 3.000.
+  - Bug Bestiary (1.070 suscriptores): cuatro de "The Worst ___ Bites on Earth, Ranked" entre 103.000 y 143.000.
+  - En nuestro canal, `ear-roach/` tiene la mejor retención de un video con historia (82,3 % se quedaron, 92,1 % visto).
+- **Descartado:** "How Long Would Your Cat Survive in Every Prehistoric Era?". Un canal hizo 225.000, pero hay al menos 9 copias con menos de 350 vistas. Los títulos "While You Sleep, Hour by Hour" de canales nuevos tampoco pasan de 20 vistas: el gancho tiene que ser el bicho, no las horas.
+- **Qué haría falta:** guion de unas 1.400 palabras (como 8 Shorts), la habitación en horizontal y seis bichos nuevos; la cucaracha y la larva ya están. Cada hora se puede recortar como Short y enlazar al largo con "Video relacionado".
 
 ## Reglas aprendidas (las que más pesan)
 
