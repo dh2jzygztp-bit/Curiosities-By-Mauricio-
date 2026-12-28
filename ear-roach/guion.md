@@ -1,6 +1,6 @@
 # La cucaracha en el oído (guion escrito el 27 dic 2026)
 
-**Estado:** guion listo para ElevenLabs (`narration.txt`). Falta la voz. No está aprobado todavía: es **una prueba** al lado de la fórmula del gato, no un cambio de rumbo.
+**Estado (28 dic):** aprobado por el usuario ("vamos entonces"). Los 24 planos, los sonidos, la miniatura y los textos (`upload.md`) están hechos con tiempos provisionales. **Falta solo la voz.** Es **una prueba** al lado de la fórmula del gato, no un cambio de rumbo.
 
 **Título:** `That's Not Water in Your Ear` (28 caracteres)
 
@@ -57,21 +57,17 @@ Mauricio hace de "tú": es a quien le pasa, no el presentador. Por eso puede sal
 - **No usar:** "el insecto más común en los oídos" y "no puede darse la vuelta porque tiene púas": no encontré una fuente seria.
 - **Cuidado:** es un tema de salud. La descripción tiene que decir qué hacer: no meter nada, no calentarlo e ir al médico.
 
-## Para subir (borrador)
+## Cuando llegue la voz
 
-**Descripción:**
+`words.json` tiene ahora tiempos **inventados** (calculados por el número de sílabas) para poder dibujar. Con las dos tomas de ElevenLabs:
 
-This really happened. In January 2022, a man in New Zealand woke up with a blocked ear after a swim. He was told it was probably water, so he used a hair dryer all weekend. Three days later, a specialist pulled out a dead cockroach. (The cotton swab part is not from his story. It's just what most of us would do.)
+1. Escuchar las dos con whisper, comprobar que dicen las 168 palabras y elegir la mejor. Recortar las pausas y, si hace falta, acelerar un poco (`atempo`): el video tiene que quedar entre 46 y 51 s. La voz no se toca de ninguna otra forma.
+2. Guardar `voice.mp3` y los tiempos reales de cada palabra en `words.json`; `python3 tools/voice.py ../ear-roach/voice.mp3 ../ear-roach/voice_env.js` hace la boca.
+3. `node gen.js` recoloca los 25 planos, los 223 sonidos y los subtítulos: todo cuelga de las palabras.
+4. `node tools/hook.js ../ear-roach/video.js`: "Gancho OK". Mirar una hoja de fotogramas de todo el video.
+5. Render con `--music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.68` y sin música; volumen final −14 LUFS; `tools/pace.py`.
 
-The patient with a roach in each ear is from a 1985 letter in the New England Journal of Medicine.
-
-If something ever gets in your ear: don't push a cotton swab in, and don't heat it. See a doctor.
-
-Sources: Global News; UPI; NZ Herald; National Geographic; Mayo Clinic; N Engl J Med 1985;312:1197
-
-**Comentario fijado:** I'm sleeping with earmuffs from now on 😭 What's the worst thing that ever got in your ear?
-
-**Miniatura:** la oreja con las patas saliendo y "NOT WATER".
+Los textos para subir y la miniatura están en `upload.md`.
 
 ## Los siguientes de esta línea, si funciona (datos sin comprobar del todo)
 
