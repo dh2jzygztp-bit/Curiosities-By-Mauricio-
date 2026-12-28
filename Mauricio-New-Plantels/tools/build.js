@@ -27,10 +27,11 @@ const name = opt('name') || (base === 'video' ? path.basename(path.dirname(absVi
 const OUT = opt('out') ? path.resolve(opt('out')) : (inKit ? path.join(ROOT, 'out') : path.join(path.dirname(absVideo), 'out'));
 fs.mkdirSync(OUT, { recursive: true });
 const WORKERS = +opt('workers', 4);
-const url = 'file://' + path.join(ROOT, 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo);
+const { size, query } = require('./size')(absVideo);
+const url = 'file://' + path.join(ROOT, 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo) + query;
 
 async function openPage(browser) {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('PAGEERROR:', e.message));
   await page.goto(url);
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });

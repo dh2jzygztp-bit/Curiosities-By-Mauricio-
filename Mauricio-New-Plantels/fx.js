@@ -1,11 +1,11 @@
 'use strict';
 // =====================================================================
 //  MAURICIO NEW PLANTELS — effects: easing, backgrounds, camera, overlays,
-//  icons, captions.  Everything draws on a 1080x1920 canvas and is a pure
+//  icons, captions.  Everything draws on a 1080x1920 canvas (or window.KIT_SIZE) and is a pure
 //  function of time, so any frame can be rendered in any order.
 // =====================================================================
 (function(){
-const W = 1080, H = 1920, TAU = Math.PI*2;
+const [W, H] = window.KIT_SIZE || [1080, 1920], TAU = Math.PI*2;
 const OL = '#17120F';
 const FONT = '"Inter Display", Inter, sans-serif';
 const FONT_T = 'Anton, Impact, sans-serif';
@@ -226,7 +226,7 @@ function halftoneFrame(c, o = {}){ // dotted frame like comic panels
   for (let y = 0; y < H; y += s) for (let x = 0; x < W; x += s){ const dx = Math.min(x, W - x), dy = Math.min(y, H - y), d = Math.min(dx, dy); if (d > 170) continue; const r = (1 - d/170)*s*.42; c.beginPath(); c.arc(x + (y/s % 2)*s/2, y, r, 0, TAU); c.fill(); }
   c.restore();
 }
-const GRAIN = (() => { const g = document.createElement('canvas'); g.width = 270; g.height = 480; const gc = g.getContext('2d'); const id = gc.createImageData(270, 480); const r = rng(99); for (let i = 0; i < id.data.length; i += 4){ const v = r()*255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); return g; })();
+const GRAIN = (() => { const g = document.createElement('canvas'); g.width = W > H ? 480 : 270; g.height = W > H ? 270 : 480; const gc = g.getContext('2d'); const id = gc.createImageData(g.width, g.height); const r = rng(99); for (let i = 0; i < id.data.length; i += 4){ const v = r()*255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); return g; })();
 function grain(c, t, a = .05){ c.save(); c.globalAlpha = a; c.globalCompositeOperation = 'overlay'; const o = Math.floor(t*24) % 4; c.drawImage(GRAIN, -o*20, -o*30, W + 120, H + 160); c.restore(); }
 
 // ---------------------------------------------------------------- icons

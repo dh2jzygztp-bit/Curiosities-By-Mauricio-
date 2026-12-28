@@ -9,7 +9,7 @@
 //   slots(c, t, o)             the 4 problem slots along the top; num() big gold numbers; fx: ring, sparks, dust, cracks, speed, flash …
 (function(){
 'use strict';
-const TAU = Math.PI*2, W = 1080, H = 1920, {path, seg, mix, rng, tube} = A2D, INK = A2D.INK;
+const TAU = Math.PI*2, [W, H] = window.KIT_SIZE || [1080, 1920], {path, seg, mix, rng, tube} = A2D, INK = A2D.INK;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a)*u;
 const ease = u => { u = clamp(u); return u*u*(3 - 2*u); }, easeOut = u => 1 - Math.pow(1 - clamp(u), 3), easeIn = u => Math.pow(clamp(u), 3);
 const backOut = u => { u = clamp(u); return 1 + 2.7*Math.pow(u - 1, 3) + 1.7*Math.pow(u - 1, 2); };
@@ -26,7 +26,7 @@ const OC = []; const oc = i => { if (!OC[i]){ OC[i] = document.createElement('ca
 function silh(src, col){ const h = oc(1); h.drawImage(src.canvas, 0, 0); h.globalCompositeOperation = 'source-in'; h.fillStyle = col; h.fillRect(0, 0, W, H); return h; }
 function stamp(d, h, w, n = 20){ for (let k = 0; k < n; k++){ const a = k/n*TAU; d.drawImage(h.canvas, Math.cos(a)*w, Math.sin(a)*w); } }
 // where something was drawn (screen px, with room for the contour): the contour is stamped only there, which is many times faster for small figures
-let TINY = null; function extent(g, pad){ const w = 68, h = 120; if (!TINY){ TINY = document.createElement('canvas'); TINY.width = w; TINY.height = h; } const q = TINY.getContext('2d', {willReadFrequently: true}); q.clearRect(0, 0, w, h); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'medium'; q.drawImage(g.canvas, 0, 0, w, h); const D = q.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = -1, y1 = -1;
+let TINY = null; function extent(g, pad){ const w = W > H ? 120 : 68, h = W > H ? 68 : 120; if (!TINY){ TINY = document.createElement('canvas'); TINY.width = w; TINY.height = h; } const q = TINY.getContext('2d', {willReadFrequently: true}); q.clearRect(0, 0, w, h); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'medium'; q.drawImage(g.canvas, 0, 0, w, h); const D = q.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (D[i]){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 < 0) return null;
   const X0 = Math.max(0, Math.floor((x0 - 1)*W/w - pad)), Y0 = Math.max(0, Math.floor((y0 - 1)*H/h - pad)); return [X0, Y0, Math.min(W, Math.ceil((x1 + 2)*W/w + pad)) - X0, Math.min(H, Math.ceil((y1 + 2)*H/h + pad)) - Y0]; }
 function inked(c, fn, o = {}){ const lw = o.w || 7, g = oc(0); g.setTransform(c.getTransform()); fn(g); const R = extent(g, lw + 4); if (!R) return; const only = q => { q.save(); q.beginPath(); q.rect(...R); q.clip(); return q; };

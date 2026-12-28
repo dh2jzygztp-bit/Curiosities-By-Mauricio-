@@ -11,7 +11,9 @@
 @font-face{font-family:'Baloo 2';src:url(fonts/Baloo2-ExtraBold.ttf);font-weight:800}
 html,body{margin:0;padding:0;background:#111;overflow:hidden;font-family:system-ui,sans-serif}
 canvas{display:block;width:1080px;height:1920px}
+.wide canvas{width:1920px;height:1080px}
 body.preview canvas{width:auto;height:100vh;margin:0 auto}
+.wide body.preview canvas{width:100vw;height:auto}
 #hud{position:fixed;left:12px;top:12px;color:#ddd;font-size:14px;line-height:1.5;background:rgba(0,0,0,.6);padding:8px 12px;border-radius:8px;display:none;max-width:280px}
 body.preview #hud{display:block}
 #hud b{color:#A3E635}
@@ -20,6 +22,11 @@ body.preview #hud{display:block}
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><b>Mauricio New Plantels</b><br>Click / Space: play-pause · ←/→: ±1 s<br>Drag the mouse across the frame to scrub<br><span id="info"></span></div>
+<script>
+// the size of the picture: 1080x1920, or the one in ?size=1920x1080 (the tools read it from "size:[1920, 1080]" in the video script)
+window.KIT_SIZE = (m => m ? [+m[1], +m[2]] : [1080, 1920])(/[?&]size=(\d+)x(\d+)/.exec(location.search));
+if (KIT_SIZE[0] > KIT_SIZE[1]) document.documentElement.classList.add('wide');
+</script>
 <script src="mauricio.js"></script>
 <script src="cast.js"></script>
 <script src="fx.js"></script>

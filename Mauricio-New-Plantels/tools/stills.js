@@ -9,11 +9,12 @@ const path = require('path'), fs = require('fs');
   if (!video || !dir) { console.log('usage: node tools/stills.js <video.js> <outdir> [seconds...]'); process.exit(1); }
   fs.mkdirSync(dir, { recursive: true });
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const { size, query } = require('./size')(path.resolve(video)), wide = size.width > size.height;
+  const page = await browser.newPage({ viewport: size });
   page.on('pageerror', e => console.log('PAGEERROR:', e.message));
   page.on('console', m => { if (m.type() === 'error') console.log('console:', m.text()); });
   const relVideo = path.relative(path.resolve(__dirname, '..'), path.resolve(video)).split(path.sep).join('/');
-  await page.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo));
+  await page.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo) + query);
   await page.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
   let ts = times.map(Number);
   if (!ts.length) ts = await page.evaluate(() => CFG.shots.map((s, i) => { let t = 0; for (let j = 0; j < i; j++) t += CFG.shots[j].dur ?? TPL[CFG.shots[j].tpl].dur; return +(t + (s.dur ?? TPL[s.tpl].dur) * .6).toFixed(2); }));
@@ -25,13 +26,13 @@ const path = require('path'), fs = require('fs');
   }
   await browser.close();
   if (!times.length) {
-    const cols = Math.min(5, files.length), rows = Math.ceil(files.length / cols);
+    const cols = Math.min(5, files.length), rows = Math.ceil(files.length / cols), [cw, ch] = wide ? [480, 270] : [360, 640];
     const args = []; files.forEach(f => args.push('-i', f));
-    const pads = files.map((_, i) => `[${i}]scale=360:640[s${i}]`).join(';');
+    const pads = files.map((_, i) => `[${i}]scale=${cw}:${ch}[s${i}]`).join(';');
     const blanks = cols * rows - files.length;
     let chain = pads; let inputs = files.map((_, i) => `[s${i}]`).join('');
-    for (let b = 0; b < blanks; b++) { chain += `;color=c=black:s=360x640:d=1[b${b}]`; inputs += `[b${b}]`; }
-    const layout = Array.from({ length: cols * rows }, (_, i) => `${(i % cols) * 360}_${Math.floor(i / cols) * 640}`).join('|');
+    for (let b = 0; b < blanks; b++) { chain += `;color=c=black:s=${cw}x${ch}:d=1[b${b}]`; inputs += `[b${b}]`; }
+    const layout = Array.from({ length: cols * rows }, (_, i) => `${(i % cols) * cw}_${Math.floor(i / cols) * ch}`).join('|');
     execFileSync('ffmpeg', ['-v', 'error', '-y', ...args, '-filter_complex', `${chain};${inputs}xstack=inputs=${cols * rows}:layout=${layout}`, '-frames:v', '1', path.join(dir, 'sheet.jpg')]);
     console.log('sheet:', path.join(dir, 'sheet.jpg'));
   }

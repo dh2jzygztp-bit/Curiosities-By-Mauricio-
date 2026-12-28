@@ -10,16 +10,17 @@ const TIMES = [0, .25, .5, 1, 1.5, 2];
   const [v, outArg] = process.argv.slice(2);
   if (!v) { console.log('usage: node tools/hook.js ../my-video/video.js [strip.png]'); process.exit(2); }
   const out = outArg || path.join(path.dirname(path.resolve(__dirname, '..', v)), 'hook.png');
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  const { size, query } = require('./size')(path.resolve(__dirname, '..', v));
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: size });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1&v=' + v);
+  await p.goto('file://' + path.resolve(__dirname, '..', 'player.html') + '?render=1&v=' + v + query);
   await p.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
   const shots = [];
   for (const t of TIMES) { await p.evaluate(t => window.renderAt(t), t); shots.push((await p.locator('canvas').screenshot()).toString('base64')); }
   // Measure from the screenshots (data: URLs never taint the canvas, even if the video uses pictures).
-  const res = await p.evaluate(async (shots) => {
+  const res = await p.evaluate(async ([shots, wide]) => {
     const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = 'data:image/png;base64,' + s; });
-    const imgs = await Promise.all(shots.map(load)), w = 270, h = 480;
+    const imgs = await Promise.all(shots.map(load)), [w, h] = wide ? [480, 270] : [270, 480];
     const px = imgs.map(i => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(i, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; });
     const stats = px.map(d => { let s = 0, s2 = 0, sat = 0; const n = d.length / 4;
       for (let k = 0; k < d.length; k += 4) { const L = (d[k]*299 + d[k+1]*587 + d[k+2]*114)/1000, mx = Math.max(d[k], d[k+1], d[k+2]), mn = Math.min(d[k], d[k+1], d[k+2]); s += L; s2 += L*L; sat += mx ? (mx - mn)/mx*255 : 0; }
@@ -30,7 +31,7 @@ const TIMES = [0, .25, .5, 1, 1.5, 2];
     const sc = document.createElement('canvas'); sc.width = w*imgs.length; sc.height = h; const sx = sc.getContext('2d');
     imgs.forEach((i, k) => sx.drawImage(i, k*w, 0, w, h));
     return { stats, movimiento: diff/a.length, strip: sc.toDataURL('image/png').split(',')[1] };
-  }, shots);
+  }, [shots, size.width > size.height]);
   await b.close();
   require('fs').writeFileSync(out, Buffer.from(res.strip, 'base64'));
   if (errs.length) console.log('PAGEERROR', [...new Set(errs)].slice(0, 5).join('\n'));
