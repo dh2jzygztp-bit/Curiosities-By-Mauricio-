@@ -1,4 +1,4 @@
-// night2d-scenes-d.js: "8 Bugs That Crawl on You While You Sleep", 5 AM (the tick), 6 AM (the jellyfish larva) and 7 AM (the slipper). Shared pieces: window.NX (night2d-scenes-a.js, -b.js and -c.js).
+// night2d-scenes-d.js: "8 Bugs That Crawl on You While You Sleep", 5 AM (the tick). Shared pieces: window.NX (night2d-scenes-a.js, -b.js and -c.js).
 (function(){
 'use strict';
 const {W, H, TAU, OL, INK, NS, scene, view, flat, rays, vig, flash, dark, spot, zoomLines, stars, moon, lineTo, quad, big, small, card: label, stampM, stampSfx, meter, flip, kick, step, bounce, osc, GOLD, RED, WHITE, GREEN, ICE, inked, lg, rg, clamp, lerp, ease, easeOut, easeIn, backOut, tin, popIn, bump, full, px, path, mix, rng, txt, poly} = NK,
