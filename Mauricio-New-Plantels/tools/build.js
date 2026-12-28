@@ -92,7 +92,8 @@ async function renderRange(page, a, b, file, fps) {
 
   // the picture is encoded once; then each mix is brought to -14 LUFS (measured, corrected, limited) and joined to it
   const pic = path.join(OUT, `${name}_picture.mp4`);
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-map', '0:v', '-c:v', 'libx264', '-preset', 'medium', '-crf', opt('crf', '23'), '-pix_fmt', 'yuv420p', '-an', pic], { stdio: 'inherit' });
+  const long = info.total > 180;   // a long video is packed tighter: 8 minutes with the settings of a Short weigh 250 MB, and like this about 110, with the same look
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-map', '0:v', '-c:v', 'libx264', ...(long ? ['-preset', 'slow', '-tune', 'animation'] : ['-preset', 'medium']), '-crf', opt('crf', long ? '26' : '23'), '-pix_fmt', 'yuv420p', '-an', pic], { stdio: 'inherit' });
   const chain = db => `loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,volume=${db}dB,alimiter=limit=0.82:level=false`;
   const lufs = (audio, db) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', audio, '-af', chain(db) + ',ebur128', '-f', 'null', '-'], { encoding: 'utf8' }); const m = [...r.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop(); return m ? +m[1] : -14; };
   const mux = (audio, out) => { let db = 0; for (let i = 0; i < 2; i++) db += -14 - lufs(audio, db); db = Math.max(-3, Math.min(3, db));

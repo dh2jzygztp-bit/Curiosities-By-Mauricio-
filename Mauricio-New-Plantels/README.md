@@ -125,7 +125,7 @@ First used in `../eight-bugs-night/` (8:03, 181 shots). Copy its `gen.js` as a s
   ```bash
   python3 tools/music.py ../eight-bugs-night/music.json /tmp/night.wav
   ```
-- **Render:** with `--cache DIR`, `build.js` draws one-second pieces and later draws only the missing ones.
+- **Render:** with `--cache DIR`, `build.js` draws one-second pieces and later draws only the missing ones. A video of more than 3 minutes is packed tighter (`-preset slow -tune animation -crf 26`): 8 minutes weigh about 110 MB. `--crf 23` makes it bigger and a little finer.
 
 ## Voiceover
 

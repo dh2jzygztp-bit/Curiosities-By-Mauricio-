@@ -5,7 +5,7 @@
 - **Formato:** horizontal, 1920 × 1080. 1.558 palabras, **8:03** con la voz ya montada.
 - **Voz:** la primera de las dos tomas de Liam (`voice_raw.mp3`), a su velocidad, con las pausas largas recortadas y los susurros un poco más altos (`voice.mp3`, `words.json`; `take.py --stop .38 --comma .2 --level 5 --start .65`). Las pausas que se dejaron a propósito están en `pauses.json`. El texto que se grabó: `voice-part-1.txt`, `voice-part-2.txt`, `voice-part-3.txt`; `narration.txt` son las tres juntas.
 - **Comprobar el guion:** `python3 tools/script.py ../eight-bugs-night/narration.txt --long` (desde el kit) → "Guion OK".
-- **Título:** `8 Bugs That Crawl on You While You Sleep` (41 caracteres).
+- **Título:** `8 Bugs That Crawl on You While You Sleep` (40 caracteres).
 - **Miniatura:** el fotograma 0 con tres palabras, **CLOSE YOUR MOUTH** (`thumbnail.jpg`, con `node make-thumb.js`).
 
 ## El gancho
