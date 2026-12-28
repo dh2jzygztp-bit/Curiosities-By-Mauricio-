@@ -5,11 +5,13 @@
 //   node tools/build.js ../emu-war/video.js             (a video in its own folder → ../emu-war/out/emu-war.mp4)
 //        [--cache DIR]                   keep the rendered seconds in DIR (outside the repository)
 //        [--cache DIR --only 32-34,43-45] after a small fix: draw only those seconds again and take the rest from DIR
+//        [--only 32-34 --patch OLD.mp4]  ... and also pack only those seconds again: the rest of the picture is copied from OLD.mp4, a finished build of the
+//                                        same length (an 8 minute video takes a quarter of an hour to pack; a patch, about a minute)
 // Produces
 //   out/NAME.mp4             voice + sound effects, NO music  → upload this, add the song inside the app
 //   out/NAME_with_music.mp4  only with --music: the song mixed under the voice (preview / songs you have rights to)
 const { chromium } = require('playwright');
-const { spawn, spawnSync, execFileSync } = require('child_process');
+const { spawn, execFileSync } = require('child_process');
 const path = require('path'), fs = require('fs');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -93,13 +95,32 @@ async function renderRange(page, a, b, file, fps) {
   // the picture is encoded once; then each mix is brought to -14 LUFS (measured, corrected, limited) and joined to it
   const pic = path.join(OUT, `${name}_picture.mp4`);
   const long = info.total > 180;   // a long video is packed tighter: 8 minutes with the settings of a Short weigh 250 MB, and like this about 110, with the same look
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-map', '0:v', '-c:v', 'libx264', ...(long ? ['-preset', 'slow', '-tune', 'animation'] : ['-preset', 'medium']), '-crf', opt('crf', long ? '26' : '23'), '-pix_fmt', 'yuv420p', '-an', pic], { stdio: 'inherit' });
+  const H264 = ['-c:v', 'libx264', ...(long ? ['-preset', 'slow', '-tune', 'animation'] : ['-preset', 'medium']), '-crf', opt('crf', long ? '26' : '23'), '-pix_fmt', 'yuv420p', '-an'];
+  const ff = (...a) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...a.flat()], { stdio: 'inherit' }), list = (f, files) => { fs.writeFileSync(f, files.map(x => `file '${x}'`).join('\n')); return ['-f', 'concat', '-safe', '0', '-i', f]; };
+  const packets = f => execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time,flags', '-of', 'csv=p=0', f], { encoding: 'utf8', maxBuffer: 1 << 28 }).trim().split('\n').map(l => [Math.round(l.split(',')[0] * info.fps), /K/.test(l.split(',')[1])]);
+  const old = opt('patch');
+  if (!old) ff(list(path.join(OUT, `${name}_segs.txt`), segs), '-map', '0:v', H264, pic);
+  else {
+    if (!only) throw new Error('--patch needs --only: the seconds that change');
+    const P = packets(path.resolve(old)); if (P.length !== frames) throw new Error(`--patch: ${old} has ${P.length} frames and this video ${frames}`);
+    // each changed stretch grows to the key frames around it; the old file is cut there without touching it, and those stretches are packed from the new pieces
+    const keys = P.filter(q => q[1]).map(q => q[0]).sort((a, b) => a - b), R = [];
+    for (const [p, q] of only.map(([p, q]) => [Math.max(...keys.filter(k => k <= p * info.fps)), Math.min(frames, ...keys.filter(k => k >= q * info.fps))]).sort((a, b) => a[0] - b[0])) { const l = R[R.length - 1]; if (l && p <= l[1]) l[1] = Math.max(l[1], q); else R.push([p, q]); }
+    const cuts = [...new Set(R.flat())].filter(f => f > 0 && f < frames), D = fs.mkdtempSync(path.join(OUT, '_patch')), at = [0, ...cuts, frames];
+    ff('-i', path.resolve(old), '-map', '0:v', '-c', 'copy', '-f', 'segment', '-segment_times', cuts.map(f => (f / info.fps).toFixed(4)).join(','), '-segment_time_delta', '0.012', '-reset_timestamps', '1', path.join(D, 'old%03d.mp4'));
+    const parts = at.slice(0, -1).map((a, i) => { const b = at[i + 1], o = path.join(D, `old${String(i).padStart(3, '0')}.mp4`); if (!R.some(([p, q]) => a >= p && b <= q)) return o;
+      const s0 = Math.floor(a / step), n = path.join(D, `new${i}.mp4`); ff(list(path.join(D, `l${i}.txt`), segs.slice(s0, Math.ceil(b / step))), '-map', '0:v', '-vf', `trim=start_frame=${a - s0 * step}:end_frame=${b - s0 * step},setpts=PTS-STARTPTS`, H264, n); console.log(`  packed again: ${(a / info.fps).toFixed(1)}-${(b / info.fps).toFixed(1)} s`); return n; });
+    ff(list(path.join(D, 'all.txt'), parts), '-map', '0:v', '-c', 'copy', pic);
+    const N = packets(pic).map(q => q[0]).sort((a, b) => a - b); if (N.length !== frames || N.some((f, i) => f - N[0] !== i)) throw new Error(`the patched picture is wrong: ${N.length} frames of ${frames}`);
+    fs.rmSync(D, { recursive: true });
+  }
   const chain = db => `loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,volume=${db}dB,alimiter=limit=0.82:level=false`;
-  const lufs = (audio, db) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', audio, '-af', chain(db) + ',ebur128', '-f', 'null', '-'], { encoding: 'utf8' }); const m = [...r.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop(); return m ? +m[1] : -14; };
-  const mux = (audio, out) => { let db = 0; for (let i = 0; i < 2; i++) db += -14 - lufs(audio, db); db = Math.max(-3, Math.min(3, db));
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', pic, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', chain(db.toFixed(2)), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out], { stdio: 'inherit' });
-    console.log('→', out, `(${lufs(audio, db.toFixed(2)).toFixed(1)} LUFS)`); };
-  mux(mix, path.join(OUT, `${name}.mp4`)); if (music) mux(mixM, path.join(OUT, `${name}_with_music.mp4`));
+  const run = a => new Promise((ok, no) => { let e = ''; const r = spawn('ffmpeg', a); r.stderr.on('data', d => { e += d; }); r.on('close', c => c ? no(new Error('ffmpeg: ' + e.slice(-600))) : ok(e)); });
+  const lufs = async (audio, db) => { const m = [...(await run(['-hide_banner', '-nostats', '-i', audio, '-af', chain(db) + ',ebur128', '-f', 'null', '-'])).matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop(); return m ? +m[1] : -14; };
+  const mux = async (audio, out) => { let db = 0; for (let i = 0; i < 2; i++) db += -14 - await lufs(audio, db); db = Math.max(-3, Math.min(3, db));
+    await run(['-y', '-v', 'error', '-i', pic, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', chain(db.toFixed(2)), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out]);
+    console.log('→', out, `(${(await lufs(audio, db.toFixed(2))).toFixed(1)} LUFS)`); };
+  await Promise.all([mux(mix, path.join(OUT, `${name}.mp4`)), music && mux(mixM, path.join(OUT, `${name}_with_music.mp4`))]);   // both at the same time
   if (!cache) for (const s of segs) fs.unlinkSync(s);
   for (const f of [`${name}_segs.txt`, `${name}_mix.wav`, `${name}_mix_music.wav`, `${name}_picture.mp4`]) { try { fs.unlinkSync(path.join(OUT, f)); } catch (e) {} }
   console.log(`done in ${((Date.now() - t0) / 1000).toFixed(0)} s`);

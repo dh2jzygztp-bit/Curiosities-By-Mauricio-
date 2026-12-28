@@ -125,7 +125,8 @@ First used in `../eight-bugs-night/` (8:03, 181 shots). Copy its `gen.js` as a s
   ```bash
   python3 tools/music.py ../eight-bugs-night/music.json /tmp/night.wav
   ```
-- **Render:** with `--cache DIR`, `build.js` draws one-second pieces and later draws only the missing ones. A video of more than 3 minutes is packed tighter (`-preset slow -tune animation -crf 26`): 8 minutes weigh about 110 MB. `--crf 23` makes it bigger and a little finer.
+- **Render:** with `--cache DIR`, `build.js` draws one-second pieces and later draws only the missing ones. A video of more than 3 minutes is packed tighter (`-preset slow -tune animation -crf 26`): 8 minutes weigh about 110 MB. `--crf 23` makes it bigger and a little finer. Packing the whole picture takes a quarter of an hour, so for a small fix add `--patch OLD.mp4` (a finished build of the same length): `--cache DIR --only 51-54,210-212 --patch OLD.mp4` draws and packs only those stretches and copies the rest without touching it.
+- **Does anything stand still?** `tools/pace.py` also reads horizontal videos: look at the sentences it marks as still before calling it finished.
 
 ## Voiceover
 

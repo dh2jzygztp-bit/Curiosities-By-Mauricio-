@@ -59,7 +59,13 @@ No hay ningún video largo del canal con qué compararlo: estos números son el 
 
 ## Los archivos
 
-- Con música: `out/eight-bugs-night_with_music.mp4`. Sin música: el mismo nombre sin `_with_music`.
+- **El que se sube es el que tiene música**, tal como se mandó por el chat (`eight-bugs-night_with_music.mp4`). También va la versión sin música, por si hace falta cambiarla.
+- En `out/` está el mismo video partido en dos mitades (`..._part1.mp4` y `..._part2.mp4`), porque GitHub no acepta archivos de más de 100 MB. Es una copia de seguridad: no se pierde nada al juntarlas. Desde `out/`:
+
+```bash
+printf "file '%s'\n" "$PWD"/eight-bugs-night_with_music_part1.mp4 "$PWD"/eight-bugs-night_with_music_part2.mp4 > parts.txt && ffmpeg -f concat -safe 0 -i parts.txt -c copy eight-bugs-night_with_music.mp4
+```
+
 - La música es nuestra (`tools/music.py`, a partir de `music.json`), así que no hay reclamo de derechos.
 
 ## Fuentes

@@ -336,7 +336,7 @@ node tools/build.js ../eight-bugs-night/video.js --cache /tmp/night --music /tmp
 ```
 
 - **Mirar solo un pedazo:** `node gen.js --until "Midnight"` escribe `part.js` (el video hasta esa palabra) y se renderiza igual.
-- **Cambiar una escena:** se toca en `night2d-scenes-*.js` y se dibujan solo sus segundos con `--only 302-306`.
+- **Cambiar una escena:** se toca en `night2d-scenes-*.js` y se dibujan solo sus segundos con `--only 302-306`. Si además se añade `--patch` con el video terminado (con cualquiera de los dos archivos), solo se vuelven a empaquetar esos segundos y el resto se copia tal cual: tarda unos minutos, no media hora.
 - **Los sonidos** van al lado de cada escena, atados a la palabra. Al mezclar, `build.js` dice qué palabras quedan tapadas.
 
 ## Lo que se puede sacar de aquí
