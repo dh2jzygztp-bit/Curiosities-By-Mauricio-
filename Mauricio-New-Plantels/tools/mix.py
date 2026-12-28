@@ -307,13 +307,66 @@ def horn(length=0.7):
     t = T(length); bend = 1 - 0.03 * np.exp(-t / 0.05); x = sum(np.sign(np.sin(2 * np.pi * np.cumsum(f * bend) / SR)) * a for f, a in [(277.2, 1), (329.6, .9), (415.3, .9), (554.4, .5)])
     return norm(filt(x, lo=180, hi=2600, order=2) + 0.1 * filt(noise(length), lo=900, hi=5000)) * _swell(t, length, 0.03, 0.12) * 0.6
 
+# ---- the bug-bite video: a mosquito by the ear, a spring, ten little heads, a music box, a camera...
+def whine(length=1.0):
+    """a mosquito by the ear: a thin, nasal tone that wanders in pitch"""
+    t = T(length); f = 620 + 48 * np.sin(2 * np.pi * 1.3 * t) + 20 * np.sin(2 * np.pi * 5.1 * t + 1); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = filt(sum(np.sin(k * ph) / k ** 1.1 for k in range(1, 9)), lo=450, hi=5200, order=2)
+    return norm(x) * (0.75 + 0.25 * np.sin(2 * np.pi * 7.3 * t)) * _swell(t, length, 0.08, 0.12) * 0.36
+def boing():
+    """a spring: a low twang whose pitch bounces"""
+    t = T(0.6); f = (165 + 150 * t) * (1 + 0.5 * np.exp(-t / 0.2) * np.sin(2 * np.pi * 12 * t)); ph = 2 * np.pi * np.cumsum(f) / SR
+    return norm(sum(np.sin(k * ph) / k for k in (1, 2, 3, 4, 5))) * env(len(t), 0.002, 0.17) * 0.6
+def moles(length=0.6):
+    """ten little pops, one after the other, that climb a scale"""
+    out = np.zeros(int((length + 0.2) * SR))
+    for i, st in enumerate((0, 2, 4, 7, 9, 12, 14, 16, 19, 24)):
+        tt = T(0.14); f = 392 * 2 ** (st / 12) * (1 + 1.1 * np.exp(-tt / 0.016)); _place(out, np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(tt), 0.001, 0.042) * (0.8 + 0.02 * i), i * length / 10)
+    return norm(out) * 0.6
+def musicbox(length=2.2):
+    """a cradle song on a little music box (a melody of our own)"""
+    out = np.zeros(int(length * SR)); step = 0.21
+    for i, st in enumerate((7, 4, 7, None, 9, 7, 4, None, 5, 2, 5, None, 7, 4, 0, None)):
+        k = i * step
+        if st is None or k > length - 0.1: continue
+        tt = T(min(1.1, length - k)); f = 1046.5 * 2 ** (st / 12)
+        _place(out, (np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.3) + 0.35 * np.sin(2 * np.pi * f * 3.01 * tt) * np.exp(-tt / 0.07) + 0.3 * np.sin(2 * np.pi * f * 0.5 * tt) * np.exp(-tt / 0.35)) * np.minimum(1, tt / 0.001), k)
+    return norm(out) * _swell(T(length), length, 0.004, 0.12)[:len(out)] * 0.5
+def shutter():
+    """an old camera: click, the mirror, clack, and the flash charging again"""
+    out = np.zeros(int(0.75 * SR))
+    for k, a, f0 in ((0, 1.0, 1500), (0.07, 0.8, 950)):
+        tt = T(0.05); _place(out, (filt(noise(0.05), lo=900, hi=8000) * env(len(tt), 0.0003, 0.008) + 0.6 * np.sin(2 * np.pi * f0 * tt) * env(len(tt), 0.0004, 0.01)) * a, k)
+    tt = T(0.6); f = 1900 + 2600 * (tt / 0.6) ** 0.7; _place(out, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / 0.6) * 0.05, 0.12)
+    return norm(out) * 0.75
+def tada(length=0.9):
+    """two brass chords: ta-daaa"""
+    out = np.zeros(int(length * SR))
+    def brass(L, fs):
+        tt = T(L); x = sum(sum(np.sin(2 * np.pi * f * k * tt + k) / k ** (1.1 + 0.8 * np.exp(-tt / 0.05)) for k in range(1, 9)) for f in fs); return norm(x) * _swell(tt, L, 0.012, 0.09)
+    _place(out, brass(0.11, (392, 523.3, 659.3)) * 0.75, 0); _place(out, brass(max(0.2, length - 0.14), (523.3, 659.3, 784, 1046.5)), 0.14)
+    return norm(filt(out, lo=200, hi=5200, order=2)) * 0.5
+def toot(length=0.36):
+    """a rude little bubble"""
+    t = T(length); u = t / length; f = 128 - 34 * u + 9 * np.sin(2 * np.pi * 23 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = filt(np.maximum(0, np.sin(ph)) ** 5 * (0.75 + 0.25 * np.sin(2 * np.pi * 31 * t)), lo=110, hi=1500, order=2)
+    return norm(x) * _swell(t, length, 0.012, 0.06) * 0.6
+def gasp(length=0.36):
+    """ten small chests fill with air at the same time"""
+    t = T(length); r = np.random.default_rng(8); out = np.zeros(len(t))
+    for _ in range(7):
+        L = length * r.uniform(0.6, 0.85); tt = T(L); fc = r.uniform(1200, 2600); g = norm(filt(noise(L), lo=fc * 0.75, hi=fc * 1.5, order=3)) * np.sin(np.pi * tt / L) ** 0.8
+        ph = 2 * np.pi * np.cumsum(r.uniform(560, 900) * (1 + 0.5 * tt / L)) / SR; _place(out, g + 0.18 * np.sin(ph) * np.sin(np.pi * tt / L), r.uniform(0, length - L))
+    return norm(out) * _swell(t, length, 0.01, 0.04) * 0.55
+
 SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'splash': splash, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone, 'drop': drop,
-       'skitter': skitter, 'drums': drums, 'dryer': dryer, 'sizzle': sizzle, 'glug': glug, 'plip': plip, 'spray': spray, 'snore': snore, 'shing': shing, 'horn': horn}
+       'skitter': skitter, 'drums': drums, 'dryer': dryer, 'sizzle': sizzle, 'glug': glug, 'plip': plip, 'spray': spray, 'snore': snore, 'shing': shing, 'horn': horn,
+       'whine': whine, 'boing': boing, 'moles': moles, 'musicbox': musicbox, 'shutter': shutter, 'tada': tada, 'toot': toot, 'gasp': gasp}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
 LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone', 'rewind',
-            'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn'}
+            'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn', 'whine', 'moles', 'musicbox', 'tada', 'toot', 'gasp'}
 
 
 def decode(path, start=0.0, length=None):
