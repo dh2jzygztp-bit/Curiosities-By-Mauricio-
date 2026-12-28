@@ -42,5 +42,5 @@ for q, (a, s, n) in enumerate(rows):
     if flag: still.append(q + 1)
     print(f'{q+1:2d}  {a:5.1f}  {b-a:4.1f}  {cuts:4d}  {seg.mean():4.1f}  {roll.min():4.1f} at {(k0+m)/FPS:5.1f}{flag}   {s[:78]}')
 print(f'mean movement {d.mean():.1f} | half seconds with almost nothing moving: {100*np.mean([d[k:k+7].mean()<1.2 for k in range(len(d)-7)]):.0f} %')
-if story: a = rows[story][0]; print(f'story ends at {a:.1f} s; tail {TOTAL-a:.1f} s = {100*(TOTAL-a)/TOTAL:.0f} % of the video')
+if story: a = rows[story][0] if story < len(rows) else W_[-1][1]; print(f'story ends at {a:.1f} s; tail {TOTAL-a:.1f} s = {100*(TOTAL-a)/TOTAL:.0f} % of the video')
 if still: print('still sentences:', still)
