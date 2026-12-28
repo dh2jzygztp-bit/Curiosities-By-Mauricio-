@@ -35,7 +35,7 @@ I haven't stopped scratching since I made this 😭 What's the worst bug bite yo
 
 Es la segunda entrega de la línea de la cucaracha, así que se compara con ella (82,3 % se quedaron, 92,1 % visto):
 
-- **"Se quedaron"** dice si el fotograma 0 (el bebé mordiendo el dedo) y "it scratches back" funcionan. Meta: 80 % o más.
+- **"Se quedaron"** dice si el fotograma 0 (el mosquito picando) y "it scratches back" funcionan. Meta: 80 % o más.
 - **El porcentaje visto.** Meta: 85 % o más.
 - **La curva entre los segundos 3 y 8** (el secuestro del mosquito): es donde se va la gente cuando empieza la historia.
 - **El segundo 30** ("Bacon."): si la curva sube o se aplana ahí, el golpe funciona.

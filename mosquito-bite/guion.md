@@ -1,6 +1,8 @@
 # La picadura que respira (guion y video del 28 dic 2026)
 
-**Estado (28 dic):** terminado, listo para subir: `out/mosquito-bite_with_music.mp4` (48,6 s, −14 LUFS) y `out/mosquito-bite.mp4` sin música. Miniatura `thumbnail.jpg` ("NOT A BITE"). Los textos están en `upload.md`. Tema elegido por el usuario ("Picadura de mosquito"). Gancho: luz 184, contraste 54, movimiento 31.
+**Estado (28 dic):** terminado, listo para subir: `out/mosquito-bite_with_music.mp4` (48,6 s, −14 LUFS) y `out/mosquito-bite.mp4` sin música. Miniatura `thumbnail.jpg` ("NOT A BITE"). Los textos están en `upload.md`. Tema elegido por el usuario ("Picadura de mosquito"). Gancho: luz 181, contraste 55, movimiento 32.
+
+**Segunda versión del inicio (28 dic, pedido del usuario):** "es mejor que el mosquito te pique y luego hay algo ahí", "lo más simple posible que se entienda al instante" y "hazle la cara al mosquito bien". Antes empezaba con la larva agarrando el dedo. La voz es la misma; cambian los planos 1, 2 y 27, y la cara del mosquito en todos los planos donde sale. La primera versión está en el commit `938bb8e`.
 
 **Título:** `That's Not a Mosquito Bite` (26 caracteres). Reserva: `Your Mosquito Bite Is Breathing`.
 
@@ -8,7 +10,7 @@
 
 | Regla (`../RETENCION.md`, sección 8) | Cómo la cumple |
 |---|---|
-| 1. El fotograma 0 ya es el desastre | Primerísimo plano de la picadura con la larva asomada, agarrando el dedo que rasca. La voz dice "mosquito bite": la imagen la contradice |
+| 1. El fotograma 0 ya es el desastre | Un mosquito enorme con la aguja clavada en tu brazo, bebiendo, con cara de malo. Solo eso: un personaje, una acción y el brazo, sobre un fondo liso |
 | 2. La primera frase habla de ti | "You scratch a mosquito bite." Cinco palabras; el giro ("it scratches back") llega en el segundo 1,5 (en la cucaracha, en el 1,9) |
 | 3. Nada quieto, un plano por frase | 23 frases, 27 planos |
 | 4. El tema | Tu brazo, tus vacaciones, y el error de todos: rascar y apretar |
@@ -20,8 +22,8 @@
 
 | # | s | Frase | Qué pasa en pantalla |
 |---|---|---|---|
-| 1 | 0,0 | You scratch a mosquito bite. | El bulto rojo enorme, como un volcán. El dedo enguantado de Mauricio rasca y del cráter sale la larva y le agarra la punta |
-| 2 | 1,5 | And it scratches back. | La larva le rasca el dedo a él. La cámara se abre: la cara de Mauricio |
+| 1 | 0,0 | You scratch a mosquito bite. | El mosquito tiene la aguja en el brazo y se hincha de sangre; saca la aguja, se va contento y queda el bulto rojo. Llega el dedo y lo rasca |
+| 2 | 1,5 | And it scratches back. | El bulto de cerca: se abre un agujero, asoman dos ojos que miran el dedo... y sale la larva y lo rasca a él. La cámara se abre: la cara de Mauricio |
 | 3 | 3,0 | On your trip to Belize, a fly kidnapped a mosquito. | Selva al atardecer. Un mosquito vuela con su maletita; una mosca con pasamontañas lo caza en el aire con un saco |
 | 4 | 5,9 | She glued her eggs to its belly... | Guarida con una lámpara: le pega los huevos con una pistola de silicona |
 | 5 | 7,6 | ...and let it go. | Lo empuja al aire con un beso y un cartel de "BABY ON BOARD" |
@@ -46,7 +48,7 @@
 | 24 | 41,8 | called them his children... | Foto de familia con marco |
 | 25 | 42,9 | and filmed the birth. | Sala de partos: respira, la cámara en un trípode, "pop" y un globo de "IT'S A FLY!" |
 | 26 | 44,0 | So next time you get an itch... relax. | Mauricio en la cama, rascándose tranquilo |
-| 27 | 46,2 | It's probably just a mosquito bite. | Zoom al bulto: se abre un agujerito y asoman dos ojos → (48,2 s) el bebé sube y el dedo llega → fotograma 0 |
+| 27 | 46,2 | It's probably just a mosquito bite. | El dedo rasca un bulto pequeño y se va; llega volando otro mosquito, con huevos y el cartel "BABY ON BOARD", y se posa → (48,3 s) de cerca, baja la aguja → se clava en el fotograma 0 |
 
 El científico es un dibujo inventado: no se dibuja ni se nombra al real.
 
@@ -69,8 +71,8 @@ Las páginas no se pueden abrir desde la nube (red limitada): los datos salen de
 
 - **Toma elegida: la primera** (`voice_raw.mp3`, 54,5 s). La segunda es más lenta y tiene 15 palabras poco claras; la primera, ninguna. Se recortaron la respiración del principio y 21 pausas, y va a ×1,05. La voz no se tocó de ninguna otra forma.
 - **La canción se calla dos veces:** un instante antes de "Bacon." y desde "itch..." hasta el final. Así el "it's probably just a mosquito bite" se oye casi a solas, con el zumbido, y el bucle vuelve de golpe.
-- **278 sonidos.** De las 12 palabras que tapaban al principio quedan 2 ("for" y "and"), y se entienden.
-- **Comprobado en el archivo final:** un reconocedor de voz entiende las 169 palabras con la canción puesta, la voz y los subtítulos van a 5 ms, −14,0 LUFS, ningún momento quieto (movimiento medio 19,5) y la historia acaba en el segundo 44,0 (cola del 9 %).
+- **289 sonidos.** De las 12 palabras que tapaban al principio quedan 2 ("for" y "and"), y se entienden.
+- **Comprobado en el archivo final:** un reconocedor de voz entiende las 169 palabras con la canción puesta, la voz y los subtítulos van a 5 ms, −14,0 LUFS, ningún momento quieto (movimiento medio 19,9) y la historia acaba en el segundo 44,0 (cola del 9 %).
 
 Para rehacerlo, desde `Mauricio-New-Plantels/`:
 

@@ -13,3 +13,14 @@
 - If an old video needs Mauricio, draw him with `MAU.mauBust` / `MAU.mauFull` from `Mauricio-New-Plantels/mauricio.js`. See `arkhipov-short/index.html` for an example.
 - Put each video in its own folder next to the kit (for example `emu-war/`), with a `video.js`. Follow `Mauricio-New-Plantels/README.md`.
 - Don't re-render a finished video unless the user asks for it.
+
+## In every video (the user's fixed rules)
+
+1. **Frame 0 is already the disaster**, not the moment before it.
+2. **The first sentence is about "you"** and something happens to you.
+3. **Nothing stands still:** one shot per sentence, acted out, and no question at the end.
+4. **The topic comes first:** something that can happen to you, built on a mistake everybody makes.
+
+**And the opening has to be as simple as possible, clear at a glance:** one character, one action, and the place where it happens, on a plain background. No signs, sparks, speed lines or extra characters in the first second. If a small, silent picture of frame 0 needs the sentence to be understood, take something out.
+
+Details and data: `RETENCION.md`, section 8.

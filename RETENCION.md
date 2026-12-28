@@ -149,7 +149,8 @@ Video: [My Shorts Were Stuck at 1,200 Views. Then One Hit 261,000 in 22 Hours](h
 3. **Lo que va después de la historia, como mucho el 28 % del video.** Si hay un dato real, se cuenta con acción o va al comentario fijado.
 4. **Ninguna pregunta ni "comment" al final.** La última frase empalma con la primera.
 5. **Un plano por frase.** Después de renderizar, `python3 tools/pace.py ../VIDEO/out/VIDEO.mp4 ../VIDEO/words.json ../VIDEO/narration.txt --story N` dice cuánto se mueve cada frase y marca las que se quedan quietas.
-6. **Antes de elegir tema, tres preguntas:** ¿le puede pasar al espectador en su casa o en su cuerpo? ¿Hay un error que comete todo el mundo? ¿Lo ha sentido alguna vez y no le hizo caso?
+6. **El inicio, lo más simple posible** (pedido del usuario, 28 dic: "que se entienda al instante"). En el fotograma 0: un personaje, una acción y el sitio donde pasa, sobre un fondo liso. Nada de carteles, chispas, rayas de velocidad ni un segundo personaje en el primer segundo. Prueba: verlo en pequeño y sin sonido; si hace falta la frase para entenderlo, sobra algo.
+7. **Antes de elegir tema, tres preguntas:** ¿le puede pasar al espectador en su casa o en su cuerpo? ¿Hay un error que comete todo el mundo? ¿Lo ha sentido alguna vez y no le hizo caso?
 
 ### Dónde se aplicó
 

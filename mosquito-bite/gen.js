@@ -41,9 +41,11 @@ for (let i = 0; i < caps.length; i++){ const nx = caps[i + 1] ? caps[i + 1][0] :
 // ---------------------------------------------------------------- sound effects [t, kind, gain, length]
 const F = [], add = (t, k, g, l) => F.push(l == null ? [+Math.max(0, t).toFixed(2), k, g] : [+Math.max(0, t).toFixed(2), k, g, l]);
 const run = (t0, t1, step, f) => { for (let t = t0, i = 0; t < t1 - .02; t += step, i++) f(t, i); };
-// 1 it already bites / 2 it scratches back, and it is Mauricio's finger
-add(0, 'crunch', 1.2); add(0, 'boom', .9); add(0, 'hit', .6); add(.01, 'squish', .7, .35); add(a.scratch - .02, 'scrape', .7, .4); add(a.mosquito, 'squish', .45, .3); add(a.bite, 'crunch', 1.0); add(a.bite + .01, 'hit', .9); add(a.bite + .03, 'sting', .5);
-for (const [i, h] of [a.scratches, a.scratches + .15, a.scratches + .3].entries()){ add(h - .07, 'whoosh', .55, .16); add(h, i % 2 ? 'scrape' : 'shing', i % 2 ? .6 : .4, .2); } add(a.back - .04, 'whoosh', .5, .2); add(a.back + .01, 'boom', .9); add(a.back_e - .02, 'sting', .8); add(a.back + .28, 'hit', .6);
+// 1 the mosquito's needle is in your arm: it drinks, it leaves, your finger scratches / 2 a hole, two eyes, and it scratches back
+const off1 = a.mosquito - .08, burst2 = a.scratches - .07;
+add(0, 'stamp', .9); add(0, 'sting', .6); add(0, 'squish', .8, .2); add(.17, 'glug', 1.0, +(off1 - .19).toFixed(2)); add(off1, 'pop', 1.0); add(off1 + .06, 'whine', .8, .4); add(off1 + .07, 'boing', .5); for (const h of [0, .19, .37]) add(a.bite + h, 'scrape', .75, .13);
+add(a.and2, 'squish', .7, .16); add(a.and2 + .09, 'pop', .45); add(a.and2 + .17, 'tick', 1.0); add(a.and2 + .22, 'tick', .8); add(burst2, 'boing', .7); add(burst2, 'pop', .9); add(burst2 + .02, 'boom', .6);
+for (const [i, h] of [a.scratches + .06, a.scratches + .19, a.scratches + .32].entries()){ add(h - .06, 'whoosh', .5, .14); add(h, i % 2 ? 'scrape' : 'shing', i % 2 ? .6 : .4, .2); } add(a.back - .04, 'whoosh', .5, .2); add(a.back + .01, 'boom', .9); add(a.back_e - .02, 'sting', .8); add(a.back + .28, 'hit', .6);
 // 3 Belize, and the fly behind the leaf / 4 the glue / 5 it lets it go
 add(a.on3 - .02, 'whine', .75, +(a.fly - a.on3 - .05).toFixed(2)); add(a.belize - .07, 'whoosh', .4, .2); add(a.belize, 'stamp', .5); add(a.belize_e + .04, 'tick', 1.0); add(a.fly - .14, 'whoosh', .7, .26); add(a.fly, 'sting', .45); add(a.fly - .04, 'buzz', .75, +(a.kidnapped - a.fly).toFixed(2)); add(a.kidnapped - .12, 'whoosh', .8, .2); add(a.kidnapped + .04, 'stamp', .9); add(a.kidnapped + .05, 'squish', .5, .2); add(a.kidnapped + .1, 'skitter', 1.0, +(a.mosquito3 - a.kidnapped - .12).toFixed(2)); add(a.mosquito3 - .06, 'boing', .3); add(a.mosquito3_e - .02, 'buzz', .8, .36); add(a.she - .3, 'whoosh', .5, .26);
 for (const h of [a.glued - .02, a.glued + .17, a.eggs - .15, a.eggs + .03, a.eggs + .21, a.belly - .06]){ add(h - .02, 'squish', .7, .16); add(h + .03, 'pop', .45); } add(a.belly_e - .06, 'hit', .6); add(a.belly_e - .04, 'whine', .4, .26);
@@ -76,9 +78,9 @@ add(a.but - .02, 'whoosh', .3, .2); add(a.but + .24, 'tick', .8); add(a.scientis
 add(a.he - .02, 'musicbox', .7, +(a.called - a.he + .06).toFixed(2)); add(a.two - .04, 'pop', .6); add(a.two + .12, 'pop', .6); add(a.two23 - .06, 'whoosh', .35, .2); add(a.two23, 'pop', .45); add(a.months - .06, 'whoosh', .5, .24); add(a.months + .02, 'stamp', .35);
 add(a.called - .02, 'pop', .3); add(a.children - .02, 'shutter', 1.4); add(a.children - .02, 'whoosh', .4, .3); add(a.children_e - .02, 'ding', .6);
 add(a.and25 - .04, 'tick', .5); add(a.and25_e + .02, 'tick', .7); add(a.filmed, 'squish', .4, +(a.birth - a.filmed).toFixed(2)); add(a.filmed + .04, 'heart', .7, .4); add(a.birth, 'pop', 1.1); add(a.birth + .04, 'boing', .6); add(a.birth, 'splash', .3); add(a.birth_e - .04, 'tada', .7, .3);
-// 26 an itch... relax / 27 two eyes / the loop
-add(a.so26 - .02, 'whoosh', .3, .2); add(a.so26 + .04, 'scrape', .4, +(a.itch - a.so26 - .06).toFixed(2)); add(a.itch_e - .04, 'heart', 1.1, +(a.relax - a.itch_e + .3).toFixed(2)); add(a.relax_e, 'ding', .35); add(a.its27 - .06, 'whoosh', .2, .2); add(a.its27_e, 'scrape', .3, .5);
-add(a.bite27_e + .08, 'plip', 1.2); add(a.bite27_e + .1, 'squish', .5, .2); add(a.bite27_e + .32, 'tick', .8); add(LOOP - .02, 'whoosh', .6, .24); add(LOOP + .1, 'squish', .7, .2);
+// 26 an itch... relax / 27 another mosquito lands, with a baby on board / the loop: its needle comes down (and goes in at 0)
+add(a.so26 - .02, 'whoosh', .3, .2); add(a.so26 + .04, 'scrape', .4, +(a.itch - a.so26 - .06).toFixed(2)); add(a.itch_e - .04, 'heart', 1.1, +(a.relax - a.itch_e + .3).toFixed(2)); add(a.relax_e, 'ding', .35); add(a.its27 - .06, 'whoosh', .2, .2); add(a.its27_e, 'scrape', .3, .42);
+add(a.just27 + .1, 'whine', .38, +(a.bite27_e - a.just27 - .1).toFixed(2)); for (const h of [-.03, .03, .09]) add(a.bite27_e + h, 'tick', .9); add(a.bite27_e + .1, 'stamp', .35); add(a.bite27_e + .38, 'shing', .5); add(LOOP - .02, 'whoosh', .5, .24); add(TOTAL - .13, 'whoosh', .6, .13);
 F.sort((x, y) => x[0] - y[0]);
 // ---------------------------------------------------------------- write
 const MBX = {...Object.fromEntries(Object.entries(a).map(([k, v]) => [k, +v.toFixed(3)])), loop: LOOP, total: TOTAL}, out = [];
