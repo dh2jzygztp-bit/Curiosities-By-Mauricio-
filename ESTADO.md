@@ -1,4 +1,4 @@
-# Estado del canal y próximos pasos (actualizado 28 dic 2026, 20:31 UTC)
+# Estado del canal y próximos pasos (actualizado 28 dic 2026, 20:57 UTC)
 
 Nota para retomar en una sesión nueva: qué se hizo, dónde está, qué se aprendió y qué falta.
 Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8wkqp`), que se puso al día con `claude/charming-ptolemy-lnpxa0` el 17 dic 2026.
@@ -34,6 +34,7 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
 | `lizard-tylosaurus/` | **Publicado el 27 dic a las 23:48 UTC** (`WGMkrBc8i6k`), con el título "What if your lizard had to hunt a sea monster?". 1 vista a los 35 min, 29 a la 1 h 4 min y 878 a la 1 h 56 min y **2.312 a las 16 h**, el mejor arranque de los últimos (página pública, que puede ir con retraso). Falta saber cuál de las dos versiones subió (`out/lizard-tylosaurus_with_music.mp4`, 49,1 s, 2D, −14 LUFS). "What if your lizard had to hunt a sea monster?", la receta del gato con un monstruo marino: un dragón barbudo que se vuelve Tylosaurus (un mosasaurio). Remate: desde mayo de 2026 existe *Tylosaurus rex*, así que hay dos "T. rex". Va después del triceratops para no subir dos gatos seguidos. Voz: primera toma de ElevenLabs. Gancho: luz 153, contraste 56, movimiento 33. Miniatura con la fórmula del gecko: "BUS-SIZED LIZARD" **Versión 2** (`out/lizard-tylosaurus_v2_with_music.mp4`, 41,6 s): sin las dos frases del *Tylosaurus rex*, que solo explicaban (consejo 3 del video de referencia); ese dato pasa al comentario fijado. Queda por debajo de los 46–51 s: elige el usuario | `upload.md` (título, descripción, comentario), `guion.md`, `gen.js` → `video.js` (con `--v2`, `video_v2.js`); arte en `Mauricio-New-Plantels/tylo2d-*.js` |
 | `ear-roach/` | **Publicado el 28 dic a las 02:05 UTC** (`5NUVtxzXrJc`). A las 13,7 h: **82,3 % se quedaron, 0:46 de media, 92,1 % visto** (la mejor retención del canal en un video con historia) y 1.607 vistas (`out/ear-roach_with_music.mp4`, 49,2 s, 2D, −14 LUFS). "That's Not Water in Your Ear": una cucaracha en tu oído. El primero con los cuatro cambios del video de referencia: el desastre en el fotograma 0, le pasa a "tú", un plano por frase y un tema del cuerpo del espectador. Es una prueba al lado de la fórmula del gato. Voz: primera toma de ElevenLabs. Gancho: luz 133, contraste 98, movimiento 55. Ningún momento quieto y el doble de movimiento que el gato (18,7 contra 8,1; el triceratops, 9,9; `tools/pace.py`). La canción se calla en "Then it stops." y en el susurro del final | `narration.txt`, `guion.md` (los 24 planos, los datos y cómo rehacerlo), `upload.md`, `thumbnail.jpg`, `gen.js` → `video.js`; arte en `Mauricio-New-Plantels/roach2d-*.js` |
 | `mosquito-bite/` | **Terminado el 28 dic, listo para subir** (`out/mosquito-bite_with_music.mp4`, 48,6 s, 2D, −14 LUFS). "That's Not a Mosquito Bite": la larva de moscardón que vive debajo de una picadura, tema elegido por el usuario. Segunda entrega de la línea "That's Not ___" (la cucaracha: 82,3 % se quedaron, 92,1 % visto), con los mismos cuatro cambios. Voz: primera toma de ElevenLabs. **Inicio cambiado el mismo día por pedido del usuario:** el mosquito te pica, te rascas y algo sale de ahí (misma voz; mosquito con la cara nueva). Gancho: luz 181, contraste 55, movimiento 32. Miniatura "NOT A BITE" | `out/`, `thumbnail.jpg`, `upload.md` (título, descripción, comentario, qué mirar), `guion.md` (los 27 planos, los datos con fuentes, la orden para rehacerlo) |
+| `eight-bugs-night/` | **Video largo, el primero del canal: guion escrito el 28 dic, falta la voz** (tres partes, 9.083 caracteres, unos 8:23). "8 Bugs That Crawl on You While You Sleep". El usuario aprobó la idea y pidió el guion; **dibujarlo todavía no está aprobado** | `guion.md` (gancho comparado, planos hora por hora, datos), `voice-part-1/2/3.txt`, `hook.png` |
 
 ## Vistas públicas el 22 dic 2026 (leídas de la página del canal, sin gastar créditos)
 
@@ -90,28 +91,13 @@ Todo esto está en la rama principal del repositorio (`claude/eloquent-gates-y8w
   - YouTube la recorta en círculo y en Shorts mide unos 36–48 px, así que solo lleva una cara. Se probaron a ese tamaño y se descartaron: el grito (la boca queda como un puntito y repite la cara del banner), Mauricio dentro de la boca del T. rex y los dientes encima de su cabeza (en chiquito no se entienden).
   - La foto que tenía el canal no se pudo ver desde aquí (el entorno no deja abrir `yt3.googleusercontent.com`).
 
-## Idea: un video largo de 8 minutos (28 dic, propuesta; falta el visto bueno del usuario)
+## Video largo: "8 Bugs That Crawl on You While You Sleep" (28 dic, guion listo)
 
-Pedido del usuario: "quiero una idea para un VIDEO largo de 8 minutos". (Primero escribió "juego" y se le propuso uno: descartado, era un malentendido.)
+Pedido del usuario: "quiero una idea para un VIDEO largo de 8 minutos". Aprobó la idea con "Escribir el guion" y añadió: "ese hook tiene que ser buenísimo". Todo está en `eight-bugs-night/guion.md`.
 
-- **Título:** "8 Bugs That Crawl on You While You Sleep". Horizontal (16:9), un poco más de 8 minutos.
-- **La idea:** una noche en tu cama, de 11 PM a 7 AM. 8 horas, 8 bichos, un minuto cada uno y un reloj en pantalla. Cada bicho trae el error que comete todo el mundo.
-- **Lo que aguanta los 8 minutos:** una araña cuelga sobre tu boca abierta desde el primer minuto y cada hora baja un poco más. A las 4 AM llega y se va: tragarse arañas dormido es un mito. A las 7 AM levantas la chancla para matarla, que es el último error: las arañas de casa se comen a los otros bichos.
-- **Arranque:** en el fotograma 0, la cucaracha ya tiene medio cuerpo en tu oreja. "There's a bug in your ear. And it's only 11 PM."
-
-| Hora | Quién llega | El error de todos | Fuente |
-|---|---|---|---|
-| 11 PM | Cucaracha, al oído | Meter un hisopo: la empujas más | `ear-roach/guion.md` |
-| 12 AM | Mosquito | Rascarte | Por comprobar |
-| 1 AM | Chinches | Irte al sofá: caminan más de 30 m en una noche | [CDC](https://cdc.gov/bed-bugs/about/) |
-| 2 AM | Ácaros de la cara | Creer que no los tienes: casi todos los adultos, y salen de noche a aparearse | [Universidad de Reading](https://www.reading.ac.uk/news/2022/Research-News/Secret-lives-of-skin-mites-in-our-faces) |
-| 3 AM | Kissing bug (chipo) | Aplastarla o frotarte: el parásito va en su caca | [NPS](https://nps.gov/articles/000/chagas.htm), [CDC](https://www.cdc.gov/chagas/spreads) |
-| 4 AM | Araña, a la boca | Creer que te la tragas | [Museo Burke](https://www.burkemuseum.org/collections-and-research/biology/arachnology-and-entomology/spider-myths/myth-you-swallow-spiders) |
-| 5 AM | Garrapata | Quemarla o ponerle vaselina: puede soltarte más líquido infectado | [CDC](https://cdc.gov/ticks/after-a-tick-bite) |
-| 6 AM | Larva de moscardón | Apretarla. Ojo: tarda días o semanas, así que la picadura es "la de tus vacaciones", no la del mosquito de las 12 | `mosquito-bite/guion.md` |
-| 7 AM | La araña otra vez | Matarla | [TIME](https://time.com/5678329/should-you-kill-spiders/) |
-
-- **Honesto en pantalla:** un medidor de lo probable que es cada uno esta noche (los ácaros, casi seguro; la cucaracha en el oído, rarísimo).
+- **La idea:** una noche en tu cama, de 11 PM a 7 AM. 8 horas, 8 bichos, un minuto cada uno, y el error que comete todo el mundo con cada uno. Una araña baja del techo hasta tu boca abierta; a las 4 AM se asusta y se va (tragarse arañas es un mito), y a las 7 AM la matas: era la que se comía a los otros bichos. Ese es el noveno error.
+- **El gancho:** "There's a spider on your lip. Your mouth is open. And you're about to breathe in." Se congela, y "But relax... that's not until four AM." A las 4 AM la escena vuelve palabra por palabra. Se eligió entre siete versiones; la tabla está en el guion. La primera ("There's a bug in your ear. And it's only eleven PM.") repetía el fotograma 0 de la cucaracha.
+- **Fotograma 0 probado:** `hook.png` (visto desde arriba). Se entiende a 84 × 47 px, en gris y sin sonido.
 - **Por qué este tema** (páginas públicas de YouTube, 28 dic, sin créditos): videos largos de bichos y tu cuerpo, en canales pequeños y del último mes.
   - Insect Explained (3.790 suscriptores), "Every Bug In Your House Ranked, From Harmless To Get Out Now": 1,3 M en 2 semanas. Ojo: la mitad de sus otros videos no llega a 600 vistas.
   - Hidden Host (250 suscriptores, 4 videos), "Every Parasite That Can Live Inside Your Body": 159.000 en 12 días. Los otros tres, entre 217 y 1.900.
@@ -119,7 +105,7 @@ Pedido del usuario: "quiero una idea para un VIDEO largo de 8 minutos". (Primero
   - Bug Bestiary (1.070 suscriptores): cuatro de "The Worst ___ Bites on Earth, Ranked" entre 103.000 y 143.000.
   - En nuestro canal, `ear-roach/` tiene la mejor retención de un video con historia (82,3 % se quedaron, 92,1 % visto).
 - **Descartado:** "How Long Would Your Cat Survive in Every Prehistoric Era?". Un canal hizo 225.000, pero hay al menos 9 copias con menos de 350 vistas. Los títulos "While You Sleep, Hour by Hour" de canales nuevos tampoco pasan de 20 vistas: el gancho tiene que ser el bicho, no las horas.
-- **Qué haría falta:** guion de unas 1.400 palabras (como 8 Shorts), la habitación en horizontal y seis bichos nuevos; la cucaracha y la larva ya están. Cada hora se puede recortar como Short y enlazar al largo con "Video relacionado".
+- **Qué falta:** la voz; que el usuario diga si se dibuja; un lienzo horizontal en el kit (hoy está fijo en 1080 × 1920); la habitación en horizontal; y cuatro bichos nuevos (chinche, ácaro, kissing bug y garrapata). La araña ya está dibujada en `eight-bugs-night/hook.js`, y el mosquito, la mosca, la larva y la cucaracha, en el kit. Cada hora se puede recortar como Short y enlazar al largo con "Video relacionado".
 
 ## Reglas aprendidas (las que más pesan)
 
@@ -137,6 +123,7 @@ Pedido del usuario: "quiero una idea para un VIDEO largo de 8 minutos". (Primero
 - El último fotograma igual al primero (bucle).
 - Barra de progreso naranja y amarilla abajo en todo el video, para que se vea cuánto falta (idea del usuario, 18 dic 2026): `progressBar:true` en el `video.js`.
 - Fotograma 0 con luz ≥ 110, contraste ≥ 50 y ya en movimiento (`tools/hook.js`).
+- **El gancho no va susurrado (medido el 28 dic):** los susurros de Liam salen unos 6,5 dB más bajos que el resto. Para abrir, [nervous] (cucaracha, 82,3 %) o [excited]; [whispers], para el final o para una escena que vuelve.
 - **Fijo en todos los videos (pedido del usuario, 28 dic):** los 4 cambios (`RETENCION.md`, sección 8) y **el inicio lo más simple posible**: un personaje, una acción y el sitio, sobre fondo liso, que se entienda al instante y sin sonido.
 - Golpe de sonido en el fotograma 0, como el whoosh de los videos de El Comandante. En `tools/mix.py` existe el sonido `intro` (no se tapa con la voz); para videos de terror hay además fall, buzz, sting, heart, crunch, squish, scrape, kick, creep, night y drone (ver `Mauricio-New-Plantels/README.md`).
 

@@ -22,6 +22,7 @@ Curiosities-By-Mauricio-/
    ```bash
    python3 tools/script.py ../my-new-video/narration.txt --story N
    ```
+   For a long video (8 to 9 minutes) use `--long` instead of `--story N`. Example: `../eight-bugs-night/`.
 1. Make the folder and copy `videos/_template.js` into it as `video.js`. Edit the shots.
 2. Preview: open `player.html?v=../my-new-video/video.js` in Chrome. Click or press Space to play/pause, use ←/→ to jump, or drag across the frame to scrub.
 3. Render from this folder:
