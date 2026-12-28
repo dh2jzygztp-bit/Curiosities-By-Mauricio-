@@ -1,6 +1,7 @@
 // Build a video script into MP4s.
 //   node tools/build.js videos/NAME.js [--workers 4] [--music song.mp3 --music-start 0 --music-vol 0.22] [--no-sfx] [--name N] [--out DIR]
 //        [--music2 other.mp3 --music2-at 22.9 --music2-start 0 --music2-vol 0.22 --music-end 22.7]   (switch songs at a second of the video)
+//        [--music-gaps 26.1-27.1,44.1-49.2]   (the song goes silent there: a dead stop, a whisper)
 //   node tools/build.js ../emu-war/video.js             (a video in its own folder → ../emu-war/out/emu-war.mp4)
 // Produces
 //   out/NAME.mp4             voice + sound effects, NO music  → upload this, add the song inside the app
@@ -76,6 +77,7 @@ async function renderRange(browser, a, b, file, fps) {
   if (music && opt('music2')) { py.push('--music2', path.resolve(opt('music2')), '--music2-at', opt('music2-at', '0'), '--music2-start', opt('music2-start', '0'));
     if (opt('music2-vol')) py.push('--music2-vol', opt('music2-vol'));
     if (opt('music-end')) py.push('--music-end', opt('music-end')); }
+  if (music && opt('music-gaps')) py.push('--music-gaps', opt('music-gaps'));
   execFileSync('python3', py, { cwd: ROOT, stdio: 'inherit' });
 
   const mux = (audio, out) => execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, `${name}_segs.txt`), '-i', audio,

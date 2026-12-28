@@ -8,12 +8,16 @@ and (optionally) a music track ducked under the voice.
 --music2 switches songs at a given second of the video (for the mood change at the twist):
 the first song fades out over 0.25 s just before --music2-at (or before --music-end, to leave a gap
 with no music for a hit) and the second fades in from --music2-at.
+--music-gaps 26.1-27.1,44.1-49.2 silences the song in those seconds (a dead stop, a whisper at the end).
+
+With words.json next to the voice, it also lists the words that the effects or the song cover, in the band where
+speech is understood and that a phone plays: lower or move the sounds it names until the list is empty.
 
 Writes the clean mix (voice + SFX, for adding a song inside TikTok / Shorts / Reels) and, when
 --music is given, a second mix with the song under the voice (for previews, or songs you have
 the rights to). No samples are used: every effect is synthesized here.
 """
-import argparse, json, subprocess, wave
+import argparse, json, os, subprocess, wave
 import numpy as np
 
 SR = 44100
@@ -336,6 +340,20 @@ def follower(x, attack=0.02, release=0.35, hop=256):
     return np.interp(np.arange(n), np.arange(frames) * hop, out)
 
 
+def covered(voice_path, voice, layers, floor=3):
+    """Print the words of words.json that stand less than `floor` dB over each layer (500-4000 Hz)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(voice_path)), 'words.json')
+    if not os.path.exists(path): return
+    level = lambda x, i, j: 10 * np.log10(np.mean(x[i:j] ** 2) + 1e-9)
+    v = filt(voice, 500, 4000)
+    for name, rest in layers:
+        r = filt(rest, 500, 4000); low = []
+        for s, e, text, *_ in json.load(open(path)):
+            i, j = int(max(0, s - .02) * SR), min(len(v), int((e + .04) * SR)); d = level(v, i, j) - level(r, i, j) if j > i else 99
+            if d < floor: low.append((d, f'{text} {s:.1f}s ({d:.0f})'))
+        print(f'words covered by {name}:', ', '.join(t for _, t in sorted(low)) or 'none')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--events', required=True); ap.add_argument('--total', type=float, required=True)
@@ -344,7 +362,7 @@ def main():
     ap.add_argument('--music'); ap.add_argument('--music-start', type=float, default=0.0)
     ap.add_argument('--music-vol', type=float, default=0.22); ap.add_argument('--out-music')
     ap.add_argument('--music2'); ap.add_argument('--music2-at', type=float); ap.add_argument('--music2-start', type=float, default=0.0)
-    ap.add_argument('--music2-vol', type=float); ap.add_argument('--music-end', type=float)
+    ap.add_argument('--music2-vol', type=float); ap.add_argument('--music-end', type=float); ap.add_argument('--music-gaps', default='')
     a = ap.parse_args()
     N = int(a.total * SR)
     voice = np.zeros(N)
@@ -359,9 +377,9 @@ def main():
         if key not in cache: cache[key] = SFX[kind](ln) if ln else SFX[kind]()
         s = cache[key]; i = int(t * SR); j = min(N, i + len(s))
         if i < N: (free if kind in NODUCK else sfx)[i:j] += s[:j - i] * gain
-    # SFX sit a little lower when someone is talking
+    # SFX sit a little lower when someone is talking, and lower still where speech is understood (500-4000 Hz)
     duck_v = np.clip(follower(voice) / 0.05, 0, 1) if a.voice else np.zeros(N)
-    clean = voice + sfx * a.sfx_vol * (1 - 0.35 * duck_v) + free * a.sfx_vol
+    clean = voice + (sfx * (1 - 0.35 * duck_v) - filt(sfx, 500, 4000) * 0.28 * duck_v) * a.sfx_vol + free * a.sfx_vol
     write(a.out, clean * 0.9 / max(1.0, np.max(np.abs(clean))))
     if a.music:
         m = decode(a.music, a.music_start, a.total); mus = np.zeros(N); mus[:min(N, len(m))] = m[:N]
@@ -374,9 +392,13 @@ def main():
             s2 *= np.clip((n - i2) / (0.3 * SR), 0, 1) * (a.music2_vol if a.music2_vol is not None else a.music_vol)
             mus = mus + s2
         fade = np.minimum(1, np.arange(N) / (0.4 * SR)) * np.minimum(1, (N - np.arange(N)) / (1.2 * SR))
+        for gap in filter(None, a.music_gaps.split(',')):
+            p, q = (float(x) * SR for x in gap.split('-')); n = np.arange(N)
+            fade = fade * np.clip(np.maximum((p - n) / (.1 * SR), (n - q) / (.06 * SR)), 0, 1)     # out in .1 s before it, in again in .06 s
         duck = 1 - 0.55 * np.clip(follower(voice, 0.03, 0.4) / 0.04, 0, 1) if a.voice else np.ones(N)
-        full = clean + mus * fade * duck
+        full = clean + (mus * duck - filt(mus, 500, 4000) * 0.35 * (1 - duck)) * fade
         write(a.out_music or a.out.replace('.wav', '_music.wav'), full * 0.9 / max(1.0, np.max(np.abs(full))))
+    if a.voice: covered(a.voice, voice, [('the effects', clean - voice)] + ([('effects + song', full - voice)] if a.music else []))
 
 
 if __name__ == '__main__':

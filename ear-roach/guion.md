@@ -1,6 +1,6 @@
 # La cucaracha en el oído (guion escrito el 27 dic 2026)
 
-**Estado (28 dic):** aprobado por el usuario ("vamos entonces"). Los 24 planos, los sonidos, la miniatura y los textos (`upload.md`) están hechos con tiempos provisionales. **Falta solo la voz.** Es **una prueba** al lado de la fórmula del gato, no un cambio de rumbo.
+**Estado (28 dic):** aprobado por el usuario ("vamos entonces"). **Video terminado** con la voz del usuario (49,2 s); la miniatura y los textos están en `upload.md`. Es **una prueba** al lado de la fórmula del gato, no un cambio de rumbo.
 
 **Título:** `That's Not Water in Your Ear` (28 caracteres)
 
@@ -23,28 +23,28 @@ Mauricio hace de "tú": es a quien le pasa, no el presentador. Por eso puede sal
 | # | s | Frase | Qué pasa en pantalla |
 |---|---|---|---|
 | 1 | 0,0 | You wake up with water in your ear. | La oreja enorme, con seis patas y dos antenas pataleando y una gota que salta. Mauricio abre los ojos de golpe |
-| 2 | 2,3 | Except... water doesn't have legs. | Sacude la cabeza para sacar el agua; en "legs" asoma la cara de la cucaracha y mira a la cámara |
-| 3 | 3,7 | Last night, a cockroach climbed onto your pillow. | De noche. La cucaracha escala la almohada como una montaña; la cámara sube con ella |
-| 4 | 6,1 | To a roach, your earwax smells like cheese. | Lo ve ella: la oreja es una quesería con letrero de neón, y el olor la levanta por el aire |
-| 5 | 8,4 | So it squeezed in. | Desde dentro del oído: la luz de la entrada se tapa mientras se mete a presión |
-| 6 | 9,5 | Dark, warm, tight... the perfect bedroom. | Un golpe por palabra: apaga la lámpara, se tapa con la manta, se pone el gorro de dormir |
-| 7 | 11,2 | Until it got stuck. | Intenta darse la vuelta y no cabe; las paredes se abomban |
-| 8 | 12,4 | Now it's kicking. | Por fuera: la cabeza de Mauricio salta con cada patada |
-| 9 | 13,3 | And the wall it's kicking... is your eardrum. | El tímpano es un tambor de verdad: bum, bum, ondas por toda la pantalla |
-| 10 | 15,6 | So you grab a cotton swab. | Lo desenvaina como una espada, con brillo |
-| 11 | 17,3 | Big mistake. | Desde dentro: el bastoncillo llega como un tren por el túnel |
-| 12 | 17,9 | You just pushed it deeper. | La cucaracha, aplastada de cara contra el tímpano como contra un cristal |
-| 13 | 19,3 | Your doctor says: it's just water, use a hair dryer. | El médico mira con la linterna; dentro, la cucaracha levanta un cartel de "WATER" |
-| 14 | 22,2 | And all weekend... that water keeps wiggling. | Viernes, sábado y domingo arrancados del calendario; Mauricio con el secador y el pelo cada vez peor |
-| 15 | 24,2 | Then it stops. | Silencio. Solo un latido y la cámara acercándose a la oreja |
-| 16 | 25,1 | Because you just cooked a cockroach... inside your own head. | Dentro es un horno con luz naranja. "Ding". La cucaracha, asada en un plato con perejil |
-| 17 | 28,0 | And this isn't made up. | Unas pinzas entran en la oreja y tiran |
-| 18 | 29,4 | It happened to a man in New Zealand, and he got lucky. | Globo que gira hasta Nueva Zelanda; la cucaracha sale con un "pop" (no se dibuja al hombre real) |
-| 19 | 32,9 | In nineteen eighty-five, one patient had a roach in EACH ear. | Hospital de los 80. Asoma una por la izquierda y, en "EACH", otra por la derecha |
-| 20 | 36,0 | So the doctors ran an experiment. | Dos médicos con gafas y un marcador como de boxeo: OIL contra SPRAY |
-| 21 | 37,8 | Oil in one: it died in there. | Glug, glug: se hunde con el pulgar arriba |
-| 22 | 39,8 | Numbing spray in the other: it shot out, ran across the floor... and an intern stepped on it. | Sale como un cohete, la cámara la persigue por el suelo y cae un zapato |
-| 23 | 45,0 | So next time your ear feels weird... relax. | Mauricio se mete en la cama, aliviado |
+| 2 | 1,8 | Except... water doesn't have legs. | Sacude la cabeza para sacar el agua; en "legs" asoma la cara de la cucaracha y mira a la cámara |
+| 3 | 4,0 | Last night, a cockroach climbed onto your pillow. | De noche. La cucaracha escala la almohada como una montaña; la cámara sube con ella |
+| 4 | 6,5 | To a roach, your earwax smells like cheese. | Lo ve ella: la oreja es una quesería con letrero de neón, y el olor la levanta por el aire |
+| 5 | 9,0 | So it squeezed in. | Desde dentro del oído: la luz de la entrada se tapa mientras se mete a presión |
+| 6 | 10,4 | Dark, warm, tight... the perfect bedroom. | Un golpe por palabra: apaga la lámpara, se tapa con la manta, se pone el gorro de dormir |
+| 7 | 13,3 | Until it got stuck. | Intenta darse la vuelta y no cabe; las paredes se abomban |
+| 8 | 14,5 | Now it's kicking. | Por fuera: la cabeza de Mauricio salta con cada patada |
+| 9 | 15,4 | And the wall it's kicking... is your eardrum. | El tímpano es un tambor de verdad: bum, bum, ondas por toda la pantalla |
+| 10 | 17,5 | So you grab a cotton swab. | Lo desenvaina como una espada, con brillo |
+| 11 | 18,9 | Big mistake. | Desde dentro: el bastoncillo llega como un tren por el túnel |
+| 12 | 19,8 | You just pushed it deeper. | La cucaracha, aplastada de cara contra el tímpano como contra un cristal |
+| 13 | 21,1 | Your doctor says: it's just water, use a hair dryer. | El médico mira con la linterna; dentro, la cucaracha levanta un cartel de "WATER" |
+| 14 | 23,6 | And all weekend... that water keeps wiggling. | Viernes, sábado y domingo arrancados del calendario; Mauricio con el secador y el pelo cada vez peor |
+| 15 | 26,1 | Then it stops. | Silencio. Solo un latido y la cámara acercándose a la oreja |
+| 16 | 27,1 | Because you just cooked a cockroach... inside your own head. | Dentro es un horno con luz naranja. "Ding". La cucaracha, asada en un plato con perejil |
+| 17 | 30,2 | And this isn't made up. | Unas pinzas entran en la oreja y tiran |
+| 18 | 31,4 | It happened to a man in New Zealand, and he got lucky. | Globo que gira hasta Nueva Zelanda; la cucaracha sale con un "pop" (no se dibuja al hombre real) |
+| 19 | 33,8 | In nineteen eighty-five, one patient had a roach in EACH ear. | Hospital de los 80. Asoma una por la izquierda y, en "EACH", otra por la derecha |
+| 20 | 36,9 | So the doctors ran an experiment. | Dos médicos con gafas y un marcador como de boxeo: OIL contra SPRAY |
+| 21 | 38,6 | Oil in one: it died in there. | Glug, glug: se hunde con el pulgar arriba |
+| 22 | 40,4 | Numbing spray in the other: it shot out, ran across the floor... and an intern stepped on it. | Sale como un cohete, la cámara la persigue por el suelo y cae un zapato |
+| 23 | 44,9 | So next time your ear feels weird... relax. | Mauricio se mete en la cama, aliviado |
 | 24 | 47,3 | It's probably just water. | Cae una gota de la oreja. Detrás de la almohada suben dos antenas → fotograma 0 |
 
 ## Datos
@@ -57,15 +57,27 @@ Mauricio hace de "tú": es a quien le pasa, no el presentador. Por eso puede sal
 - **No usar:** "el insecto más común en los oídos" y "no puede darse la vuelta porque tiene púas": no encontré una fuente seria.
 - **Cuidado:** es un tema de salud. La descripción tiene que decir qué hacer: no meter nada, no calentarlo e ir al médico.
 
-## Cuando llegue la voz
+## La voz y el sonido
 
-`words.json` tiene ahora tiempos **inventados** (calculados por el número de sílabas) para poder dibujar. Con las dos tomas de ElevenLabs:
+- **Toma elegida: la primera** (`voice_raw.mp3`, 55,2 s). La segunda dice lo mismo, pero es 4 s más lenta. Se recortaron la respiración del principio y 22 pausas, y va a ×1,06. La voz no se tocó de ninguna otra forma. "You" suena a las 0,07 s.
+- **La canción se calla dos veces**: en "Then it stops." y desde el pisotón ("stepped on it") hasta el final. Así el susurro del final se oye solo, con grillos, y el bucle vuelve de golpe.
+- **Ningún golpe encima de una palabra:** al mezclar, `tools/mix.py` avisa de las palabras que tapan los sonidos. De 24 quedaron 2, y se entienden.
 
-1. `python3 tools/take.py TOMA.mp3 ../ear-roach --dry` con cada una: dice cuánto duraría y qué palabras no se oyen bien. Elegir la mejor.
-2. `python3 tools/take.py TOMA.mp3 ../ear-roach --tempo 1.05` (la velocidad que haga falta para quedar entre 46 y 51 s): recorta las pausas y escribe `voice.mp3`, `words.json` y `voice_env.js`. La voz no se toca de ninguna otra forma.
-3. `node gen.js` recoloca los 25 planos, los 223 sonidos y los subtítulos: todo cuelga de las palabras.
-4. `node tools/hook.js ../ear-roach/video.js`: "Gancho OK". Mirar una hoja de fotogramas de todo el video.
-5. Render con `--music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.68` y sin música; volumen final −14 LUFS; `tools/pace.py`.
+Para rehacerlo, desde `Mauricio-New-Plantels/`:
+
+```bash
+python3 tools/take.py ../ear-roach/voice_raw.mp3 ../ear-roach --tempo 1.06 --start .47
+```
+
+```bash
+(cd ../ear-roach && node gen.js) && node tools/hook.js ../ear-roach/video.js
+```
+
+```bash
+node tools/build.js ../ear-roach/video.js --music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.68 --music-gaps 26.1-27.1,44.1-49.2
+```
+
+`gen.js` coloca los 25 planos, los 219 sonidos y los subtítulos: todo cuelga de las palabras de `words.json`. El volumen final se sube después a −14 LUFS.
 
 Los textos para subir y la miniatura están en `upload.md`.
 

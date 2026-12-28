@@ -1,6 +1,6 @@
 # La cucaracha en el oído: datos para subir
 
-**Falta la voz.** Cuando esté el video, se sube `out/ear-roach_with_music.mp4` (con la canción de siempre). El mismo nombre sin `_with_music` es sin música, por si prefieres poner una canción dentro de YouTube.
+**Listo para subir:** `out/ear-roach_with_music.mp4` (49 s, con la canción de siempre). El mismo nombre sin `_with_music` es sin música, por si prefieres poner una canción dentro de YouTube.
 
 Miniatura: `thumbnail.jpg` (la cucaracha saliendo de la oreja y "NOT WATER"). Se genera así:
 

@@ -119,7 +119,7 @@ python3 tools/take.py TAKE.mp3 ../my-new-video --dry
 python3 tools/take.py TAKE.mp3 ../my-new-video --tempo 1.05
 ```
 
-`--dry` says how long it would be and which words of `narration.txt` it does not hear clearly. Without it, `take.py` shortens the long pauses, writes `voice.mp3`, `words.json` (when every word starts and ends; a video's `gen.js` hangs everything on it) and `voice_env.js`. It never changes the voice itself.
+`--dry` says how long it would be and which words of `narration.txt` it does not hear clearly. Without it, `take.py` shortens the long pauses, writes `voice.mp3`, `words.json` (when every word starts and ends; a video's `gen.js` hangs everything on it) and `voice_env.js`. If the take opens with a breath, `take.py` says so and gives the `--start SECONDS` that skips it, so the first word lands on the first picture. It never changes the voice itself.
 
 If you already have the final `voice.mp3` and only need the mouth:
 
@@ -146,6 +146,10 @@ To change the music at the twist (rule 6 of `../RETENCION.md`), add a second son
 ```bash
 node tools/build.js ../my-new-video/video.js --music light.mp3 --music-vol 0.2 --music2 dark.mp3 --music2-at 22.9 --music2-start 4 --music2-vol 0.22
 ```
+
+`--music-gaps 26.1-27.1,44.1-49.2` silences the song in those seconds: a dead stop ("Then it stops."), or a whisper at the end.
+
+While it mixes, `build.js` prints **"words covered by the effects"** (it needs `words.json` next to the voice). A ding, a pop or a crunch right on a word hides it: move the sound to the end of the word (`a.word_e` in a `gen.js`) or lower it until the list is empty or only has words that do not matter.
 
 ## Requirements
 
