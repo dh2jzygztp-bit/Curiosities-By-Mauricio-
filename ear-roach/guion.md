@@ -61,8 +61,8 @@ Mauricio hace de "tú": es a quien le pasa, no el presentador. Por eso puede sal
 
 `words.json` tiene ahora tiempos **inventados** (calculados por el número de sílabas) para poder dibujar. Con las dos tomas de ElevenLabs:
 
-1. Escuchar las dos con whisper, comprobar que dicen las 168 palabras y elegir la mejor. Recortar las pausas y, si hace falta, acelerar un poco (`atempo`): el video tiene que quedar entre 46 y 51 s. La voz no se toca de ninguna otra forma.
-2. Guardar `voice.mp3` y los tiempos reales de cada palabra en `words.json`; `python3 tools/voice.py ../ear-roach/voice.mp3 ../ear-roach/voice_env.js` hace la boca.
+1. `python3 tools/take.py TOMA.mp3 ../ear-roach --dry` con cada una: dice cuánto duraría y qué palabras no se oyen bien. Elegir la mejor.
+2. `python3 tools/take.py TOMA.mp3 ../ear-roach --tempo 1.05` (la velocidad que haga falta para quedar entre 46 y 51 s): recorta las pausas y escribe `voice.mp3`, `words.json` y `voice_env.js`. La voz no se toca de ninguna otra forma.
 3. `node gen.js` recoloca los 25 planos, los 223 sonidos y los subtítulos: todo cuelga de las palabras.
 4. `node tools/hook.js ../ear-roach/video.js`: "Gancho OK". Mirar una hoja de fotogramas de todo el video.
 5. Render con `--music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.68` y sin música; volumen final −14 LUFS; `tools/pace.py`.

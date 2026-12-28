@@ -109,6 +109,20 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 
 ## Voiceover
 
+With two takes from ElevenLabs, measure both and prepare the better one (it needs `numpy` and `onnxruntime`; the word finder, 95 MB, downloads itself the first time):
+
+```bash
+python3 tools/take.py TAKE.mp3 ../my-new-video --dry
+```
+
+```bash
+python3 tools/take.py TAKE.mp3 ../my-new-video --tempo 1.05
+```
+
+`--dry` says how long it would be and which words of `narration.txt` it does not hear clearly. Without it, `take.py` shortens the long pauses, writes `voice.mp3`, `words.json` (when every word starts and ends; a video's `gen.js` hangs everything on it) and `voice_env.js`. It never changes the voice itself.
+
+If you already have the final `voice.mp3` and only need the mouth:
+
 ```bash
 python3 tools/voice.py ../my-new-video/voice.mp3 ../my-new-video/voice_env.js
 ```
@@ -169,4 +183,4 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
   - `Pup.set({len, fin, tf, nose, bite, hl}, …)`: each part goes 0..1 from dog to Basilosaurus; `hl` paints a part lime while it changes.
   - `fit(points, az, el, fov, box)` finds the camera that fits those points inside a box of the screen, so the animal is never cut off. `hull('all' | 'front' | 'head' | 'tail')` gives the points.
   - Word times come from `window.DOGT`, written by `../dog-basilosaurus/gen.js` from `words.json`.
-- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets. `tools/hook.js`: checks the first second (frame 0 bright, with contrast, already moving) in a few seconds; run it before `build.js`. `tools/script.py`: checks the script before the voice is recorded (length, first line about the viewer, no question at the end, nothing left over after the story). `tools/pace.py`: measures how much the picture moves in each sentence of a finished video.
+- `tools/build.js`: render to MP4. `tools/mix.py`: sound effects and music. `tools/take.py`: raw take → `voice.mp3` + word times. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets. `tools/hook.js`: checks the first second (frame 0 bright, with contrast, already moving) in a few seconds; run it before `build.js`. `tools/script.py`: checks the script before the voice is recorded (length, first line about the viewer, no question at the end, nothing left over after the story). `tools/pace.py`: measures how much the picture moves in each sentence of a finished video.
