@@ -2,17 +2,19 @@
 
 **Por qué este tema:** lo eligió el usuario el 29 dic ("Guion del pedo") entre tres "Why" de la vida diaria. Es el que más sube en canales chicos ese día: con "never hold in a fart", 7 de 8 sacaron ×5 o más. Los mejores del tema: 3,5 millones en 14 días (canal de 7.680 suscriptores), 511.000 en 6 días, 75.000 en 3 (canal de 705), 30.000 y 23.000 en un día (canales de 18 y de 100). Y es un error que comete todo el mundo. **La ola está ahora:** cuanto antes salga, mejor.
 
-**Estado:** guion escrito el 29 dic, a la espera de que el usuario lo apruebe. Falta la voz y todos los dibujos.
+**Estado:** terminado el 29 dic, listo para subir (`out/fart-dentist_with_music.mp4`; textos en `upload.md`).
+
+**Lo que mandó el usuario para los dibujos (29 dic), y que gobierna el video entero:** "quiero que la animacion siga profundamente el guion, y no este sobre estimulada" y "lo mas simple posible con detalles en el fondo y lo principal en escena". Por eso cada plano enseña lo que dice su frase con una sola acción, lo principal va grande y delante, y el fondo está dibujado pero quieto y en tonos suaves. Se quitaron los chistes de fondo, los objetos que rebotan y las sacudidas de cámara, y hay 51 sonidos (el cachorro llevaba 255).
 
 **La historia en una frase:** te lo aguantas en el dentista, una parte te sale por la boca, todos los expertos te dicen que lo sueltes, y tú, por educación, te lo sigues aguantando.
 
 ## El fotograma 0
 
-Tu cara, acostada en el sillón del dentista y mirando a la cámara, llena la pantalla. Tienes la boca abierta como un garaje y de ahí **ya está saliendo** un chorro de nube verde. Detrás, una pared lisa de color menta y la lámpara redonda. Nada más: ni dentista, ni letreros, ni gente.
+Tu cara, acostada en el sillón del dentista, llena la pantalla. Tienes la boca abierta como un garaje y de ahí **ya está saliendo** una nube verde. Detrás, el sillón azul, una pared lisa de color menta y la lámpara redonda. Nada más: ni dentista, ni letreros, ni gente.
 
-- **Antes de 0,8 s:** ruido de cojín pedorro, la campanilla aletea como una bandera, se te salen los ojos y la nube pega contra la cámara.
-- **Al segundo 2:** aparece la dentista con el pelo hacia atrás, como en un túnel de viento.
-- **Segundos 3 a 7, el giro:** ella no huele nada… pero lo que huele sigue dentro de ti.
+- **En el primer medio segundo:** suena, la nube crece hasta salirse de la pantalla y el golpe te echa la cabeza hacia atrás.
+- **Al segundo 1,8:** la misma nube tapa la cámara; cuando se abre, está la dentista con el pelo de punta.
+- **Segundos 4 a 8, el giro:** ella no huele nada… pero lo que huele sigue dentro de ti.
 
 Es la receta de `../RETENCION.md`, sección 11 (la de la cucaracha): algo imposible que ya está saliendo de tu cuerpo, en un sitio de todos los días, grande y claro; y luego un giro, no un dato.
 
@@ -41,7 +43,7 @@ Leídos 170 videos del tema (títulos y descripciones; 150 tenían descripción)
 |---|---|
 | 1. El fotograma 0 ya es el desastre | El pedo ya te está saliendo por la boca |
 | 2. La primera frase habla de ti y te pasa algo | "You just farted out of your mouth." |
-| 3. Nada quieto, un plano por frase | 28 frases y 32 planos, todos con una acción |
+| 3. Nada quieto, un plano por frase | 28 frases y 31 planos, todos con una sola acción; ningún medio segundo quieto |
 | 4. El tema | Algo que te puede pasar hoy, por un error que comete todo el mundo |
 | Sin pregunta final | Bucle: "relax… and open wide" → "You just farted out of your mouth." |
 
@@ -49,50 +51,62 @@ Leídos 170 videos del tema (títulos y descripciones; 150 tenían descripción)
 
 **La duda que aguanta el video:** si vas a poder aguantar lo que queda dentro. Se abre en el segundo 5 y no se cierra: explota en el bucle.
 
-**El chiste que se prepara y vuelve:** el romano "so polite" que casi se muere por educado (segundo 37) y "But you're polite too" (segundo 45).
+**El chiste que se prepara y vuelve:** el romano "so polite" que casi se muere por educado (segundo 38) y "But you're polite too" (segundo 44).
 
 **Cada 10 o 12 segundos vuelve a pasarte algo a ti** (el botón, el sillón que tiembla), para que las tres opiniones no parezcan una lista de datos.
 
 ## Los planos
 
-Los segundos son estimados; los buenos saldrán de la voz.
+Los segundos son los de la voz. Cada plano tiene una acción, y cae en la palabra que la nombra.
 
 | Segundo | Frase | Qué pasa en pantalla |
 |---|---|---|
-| 0,0 | You just farted out of your mouth. | El fotograma 0: el chorro verde sale de tu boca, la campanilla aletea y la nube tapa la cámara |
-| 2,0 | Right in your dentist's face. | La dentista, con el pelo hacia atrás, las gafas de aumento torcidas y la mascarilla en la frente; sigue sujetando el espejito |
-| 3,5 | Good news: she can't smell it. | Olfatea tres veces, se encoge de hombros y pulgar arriba; la nube se vuelve blanca y le sale un halo |
-| 5,2 | Bad news: the smelly part is still inside you. | Te pone la placa de rayos X en la barriga: dentro hay una mofeta de brazos cruzados que mira el reloj y te saluda |
-| 7,8 | That's what you get for holding it in. | La sala de espera, hace un rato: tú, con las piernas en nudo y la cara morada, y una señora que se cambia de silla |
-| 10,1 | Part of it took the emergency exit: | Dentro de ti: la puerta de abajo, con candado y cadena; se enciende la luz roja y las nubecitas blancas echan a correr |
-| 11,6 | your blood... your lungs... your mouth. | Bajan en flotador por la sangre, rebotan en los pulmones como en un castillo inflable y salen disparadas por la boca |
-| 13,8 | Your dentist wants a second opinion. | Aprieta un botón rojo; se abre la puerta de golpe |
-| 15,6 | So a doctor makes you blow into a bag... | Una doctora te mete una bolsa en la boca; soplas y la bolsa se infla hasta que levanta a la doctora del suelo |
-| 18,0 | and finds fart gas in your breath. | La aguja del aparato llega al final y suena la campana |
-| 20,2 | It's a real test. | Sello en el papel |
-| 21,3 | You passed. | Estrella dorada en tu babero, y confeti |
-| 21,9 | Your pants pop a button. | La barriga sube como un pan; el botón sale disparado: lámpara, espejo, diploma… |
-| 23,3 | Third opinion: a surgeon. | …y la frente del cirujano que entra, que ni pestañea |
-| 24,5 | He wrote a real medical paper about farting on planes. | Un avión: una fila de pasajeros con los cachetes inflados y las piernas cruzadas; él pasa por el pasillo tomando notas |
-| 27,4 | The title? | La portada del artículo de verdad |
-| 28,0 | Just let it go. | Todos se relajan a la vez y el avión pega un acelerón |
-| 29,1 | Unless you're the pilot. | Se abre la cabina: el piloto eres tú, con gorra, sudando |
-| 30,3 | Hold it, and you can't concentrate. | Aprietas, se te cruzan los ojos y el avión hace eses |
-| 32,0 | Let it go... and your co-pilot can't. | Suspiro de alivio; el copiloto se pone verde y pega la cara a la ventanilla |
-| 34,0 | Your chair starts shaking. | De vuelta en el dentista: el sillón vibra y bailan las herramientas; la mofeta salta en tu barriga como en una cama elástica |
-| 35,2 | Fourth opinion: a Roman emperor. | Trompetas: se asoma a tu boca un emperador con toga, laurel y un racimo de uvas |
-| 36,6 | He heard about a man so polite, he held one in... | Un banquete romano: un invitado elegantísimo se pone rojo, morado y verde sin perder la sonrisa |
-| 39,6 | and almost died. | Cae tieso de espaldas, todavía sonriendo; al emperador se le cae la uva |
-| 40,6 | So he planned a law: at dinner, farting is allowed. | Desenrolla un pergamino que cruza toda la mesa; pulgar arriba; todos se relajan |
-| 43,5 | Even the loud ones. | Uno hace volar los platos; el trompetista lo mira con envidia |
-| 44,7 | But you're polite too. | Tú, con un corbatín encima del babero y cara de ángel; los cuatro expertos: "¡no!" |
-| 45,8 | So you squeeze. | Se te encogen los dedos de los pies |
-| 46,7 | You smile. | Sonrisa con todos los dientes y un ojo que tiembla |
-| 47,3 | You hold it. | Dentro: la mofeta empuja la puerta con el hombro y las cadenas crujen |
-| 48,1 | And your dentist says: relax... | La dentista, dulcísima, con la lámpara detrás como un halo; al fondo, los demás se ponen la mascarilla y se van de puntillas |
-| 49,3 | and open wide. | La mofeta sonríe y se da la vuelta; abres la boca… → fotograma 0 |
+| 0,0 | You just farted out of your mouth. | El fotograma 0: la nube verde sale de tu boca y crece hasta tapar la cámara |
+| 2,0 | Right in your dentist's face. | La nube se abre: la dentista, con el pelo de punta y las gafas torcidas, parpadea |
+| 3,8 | Good news: she can't smell it. | Olfatea la nube, que se vuelve blanca; pulgar arriba |
+| 5,8 | Bad news: the smelly part is still inside you. | Una pantalla de rayos X sobre tu barriga: dentro hay una mofeta de brazos cruzados que te saluda |
+| 8,5 | That's what you get for holding it in. | La sala de espera, hace un rato: te pones morado y las piernas se te hacen un nudo |
+| 10,1 | Part of it took the emergency exit: | Dentro de ti: la mofeta delante de la puerta con cadenas, y una nubecita blanca que sube por la escalera de EMERGENCY EXIT |
+| 11,5 | your blood... your lungs... your mouth. | Un solo viaje hacia arriba, sin cortes: la vena, los pulmones y tu boca |
+| 13,8 | Your dentist wants a second opinion. | Mirando hacia arriba desde el sillón: al lado de la dentista se asoma una doctora |
+| 15,5 | So a doctor makes you blow into a bag... | Soplas tres veces y la bolsa se llena |
+| 17,7 | and finds fart gas in your breath. | La aguja del aparato llega al final y se enciende FART GAS |
+| 19,5 | It's a real test. | La hoja: HYDROGEN BREATH TEST, con todo marcado |
+| 20,6 | You passed. | Te pega una estrella en el babero |
+| 21,3 | Your pants pop a button. | La barriga sube como un pan y el botón sale hacia la cámara |
+| 22,6 | Third opinion: a surgeon. | Entre las dos se asoma el cirujano |
+| 24,0 | He wrote a real medical paper about farting on planes. | Él escribe en su asiento del avión; a la señora de al lado se le escapa, y la nube sube |
+| 26,7 | The title? Just let it go. | El artículo de verdad; un marcador amarillo pasa por "just let it go" |
+| 28,2 | Unless you're the pilot. | Una gorra de piloto que se levanta: eres tú |
+| 29,6 | Hold it, and you can't concentrate. | Te pones morado, se te cruzan los ojos y el avión se inclina |
+| 31,1 | Let it go... and your co-pilot can't. | Alivio; la nube pasa al otro asiento y el copiloto se pone verde |
+| 33,3 | Your chair starts shaking. | De vuelta en el dentista: el sillón tiembla y tú te agarras |
+| 34,8 | Fourth opinion: a Roman emperor. | Delante de los tres se asoma un emperador; ellos lo miran |
+| 36,5 | He heard about a man so polite, he held one in... and almost died. | El invitado brinda y sonríe, se pone morado y se cae hacia atrás; solo queda en alto la mano con la copa |
+| 40,1 | So he planned a law: at dinner, farting is allowed. | Desenrolla la ley: LEX, un muñequito en la mesa, le llega el plato, se le escapa, y visto bueno |
+| 42,7 | Even the loud ones. | El invitado ruidoso y su nube |
+| 43,8 | But you're polite too. | Te sale un corbatín encima del babero |
+| 44,8 | So you squeeze. | Las piernas se te retuercen |
+| 45,7 | You smile. | Sonrisa con todos los dientes y un ojo que tiembla |
+| 46,5 | You hold it. | La mofeta empuja la puerta con cadenas |
+| 47,2 | And your dentist says: relax... | La dentista, dulcísima, con el espejito |
+| 49,1 | and open wide. | Aguantas morado, y la boca se abre sola… |
+| 50,2 | (bucle) | …y sale la nube: el fotograma 0 |
 
-**Hay que dibujar:** tu cara gigante con la boca abierta, la dentista (moño, gafas de aumento que le hacen los ojos enormes), la mofeta, las nubecitas blancas, la doctora, el cirujano, el copiloto, el emperador y su invitado; el consultorio (de frente, y visto desde el sillón mirando hacia arriba), tu interior (la puerta, la sangre, los pulmones), el avión y la cabina, y el banquete. **Sonidos nuevos:** el del fotograma 0 (más grande que `toot`), torno de dentista, botón que rebota, música de spa y alarma.
+## La voz y cómo rehacerlo
+
+- **Voz:** la única toma del usuario (`voice_raw.mp3`), que decía las 175 palabras. Solo se acortaron silencios y se aceleró un 7 %; las pausas de "your blood...", "your lungs...", "he held one in..." y "relax..." se dejaron a propósito (`pauses.json`).
+
+```bash
+cd Mauricio-New-Plantels
+python3 tools/take.py ../fart-dentist/voice_raw.mp3 ../fart-dentist --start .16 --level 5 --comma .14 --stop .24 --tempo 1.07
+node ../fart-dentist/gen.js
+node tools/build.js ../fart-dentist/video.js --music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.5 --music-gaps 48.62-50.15
+```
+
+- **Música:** la de siempre, más baja que otras veces, y se calla de "relax..." hasta el bucle.
+- **Sonidos:** 51, uno o dos por plano, siempre de lo que se ve. Nuevo en el kit: `fart` (el del fotograma 0).
+- **Comprobado en el archivo final:** 50,5 s, −14 LUFS, el transcriptor oye todas las palabras, movimiento medio 10,5 (el cachorro, 19,1) y ningún medio segundo quieto. Gancho: luz 157, contraste 75, movimiento 41.
 
 ## Datos
 
@@ -111,16 +125,8 @@ Las páginas no se pueden abrir desde la nube: los datos salen de los resúmenes
 
 **Why You Should Never Hold In a Fart** (35 caracteres). Es la serie "Why" que pidió el usuario y lleva dentro las palabras que mejor van ("never hold in a fart": 7 de 8 canales chicos con ×5 o más). **No poner "out of your mouth" en el título:** con esas palabras, solo 2 de 8, y ninguno pasa de 20.000. De reserva, si se queda pegado: `Never Hold In a Fart at the Dentist` (los de "at Christmas dinner" y "on a first date" son de los que suben).
 
-**Miniatura:** el fotograma 0 con "WRONG EXIT".
+**Miniatura:** el fotograma 0 con "WRONG EXIT" (`thumbnail.jpg`).
 
-## Descripción (borrador)
+## Descripción, comentario y qué mirar
 
-Real: if you hold it in, some of the gas goes into your blood, up to your lungs and out with your breath. No sound, no smell.
-
-Holding one in now and then won't hurt you. Your pants may disagree.
-
-Sources: Hackensack Meridian Health, Science News Explores, University of Rochester (the bag), New Zealand Medical Journal 2013 (the planes), Suetonius (the emperor)
-
-## Comentario fijado (idea)
-
-In 2018 a plane really had to stop in Vienna because two guys fought over another guy's farts. So... depends where you let it go 😅
+Los textos finales están en `upload.md`.
