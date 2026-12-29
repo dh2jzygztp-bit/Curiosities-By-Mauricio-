@@ -69,8 +69,71 @@ Se le enseñaron 36 miniaturas en tres láminas, y una cuarta con el video del b
 
 - **Cómo te ve tu mascota o qué piensan de ti los animales:** 10 canales distintos (de 143.000 a 3,8 millones). "Your Dog Doesn't See You as Human" funcionó casi con el mismo título en perros, gatos y periquitos. Son Dogunee97, quark5050, Meowtopia-k8z, Felunee, ColeExplains09, ExplainInPaint1, bobbydoggyy, UncannyShift2D, TheBudgieMind y CatClub5. Comprobado aparte, en canales de menos de 100.000 suscriptores y sin contar los videos que encontraron nuestras búsquedas: 4 de 31 de este tema llegaron a 50.000 vistas y 10 veces lo normal (13 %), contra el 4,6 % de los 11.057 videos largos. Son pocos: es una pista, no una prueba.
 - **Los peores padres del reino animal:** 5 canales (de 207.000 a 1,8 millones), cuatro de ellos desde noviembre.
-- **"Every … Explained":** 7,8 % contra 4,6 % (593 videos).
+- **"Every … Explained":** 7,8 % contra 4,6 % (593 videos). Ver más abajo: lo que ayuda es la forma del título, no el tema.
 - **Dormir y soñar:** 2,3 %, por debajo de lo normal, aunque los que pegan son enormes. **Bichos:** 4,7 %, lo normal.
+
+## Qué tienen en común por título y por tema
+
+Pedido del usuario (29 dic): "que los agrupes y retengas todo lo que tienen en comun segun el titulo y el tema, no queremos copiar directamente el tema, queremos saber que es lo que los hace funcionar tan bien". Se le enseñó en dos láminas más (la 5 y la 6).
+
+### Los cuatro moldes
+
+Las 36, agrupadas por lo que **promete el título**:
+
+| Molde | Cuántas | Cómo empieza | Qué promete | Cuáles |
+|---|---|---|---|---|
+| **La colección completa** | 15 | Every…, 10…, Levels of…, From… to… | Verlos todos: cuál es el tuyo, cuál es el peor, cuál viene después | 1, 2, 3, 7, 8, 9, 10, 11, 12, 14, 19, 21, 22, 25, 29 |
+| **El experimento** | 10 | What If…, How Long Would… | Algo imposible que crece paso a paso, y quieres llegar al final | 5, 26, 28, 30, 31, 32, 33, 34, 35, 36 |
+| **El que te mira** | 5 | Your Dog Doesn't See You…, What Do Animals Think… | Un secreto sobre ti que el otro nunca te dice | 15, 16, 17, 18, 24 |
+| **La pregunta rara** | 6 | Why…, How…, What Happens When… | Una sola respuesta a algo que dabas por hecho | 4, 6, 13, 20, 23, 27 |
+
+**Lo que comparte la mayoría:** 25 de 36 prometen muchas respuestas o muchos pasos, no una sola. 23 de 36 te meten a ti, tu cuerpo, tus sueños, tu casa o tu mascota. 28 de 36 tienen un título de 60 caracteres o menos, y la mitad, de 45 o menos.
+
+### Lo que sí cambia las probabilidades: cuántas respuestas promete el título
+
+Se compararon 5.196 videos largos de 274 canales de menos de 200.000 suscriptores. No se contaron los videos que encontraron nuestras búsquedas, porque llevan nuestras palabras en el título. Aquí **explotar** es pasar de 10.000 vistas y sacar 10 veces lo normal de su canal (lo hace el 7 %).
+
+| Título | Explotan | Margen (95 %) |
+|---|---|---|
+| Colección (Every, listas, niveles, rankings, "Your life as every…") | 138 de 1.221: **11,3 %** | 9,1 a 13,4 |
+| Experimento (What If, How Long, Why It Sucks To Be Born As) | 82 de 1.015: **8,1 %** | 6,0 a 10,3 |
+| Una sola pregunta (Why, How, What Happens, Do Animals, Your Dog) | 51 de 1.203: **4,2 %** | 2,6 a 6,2 |
+| Los demás títulos | 92 de 1.757: 5,2 % | 3,7 a 6,8 |
+
+- **Con el mismo tema pasa igual.** En los diez temas con datos la colección explota más que la pregunta suelta: animales 15 contra 7 de cada 100, historia 15 contra 4, dinosaurios 14 contra 5, cuerpo y sueño 12 contra 5, mascotas 10 contra 3, bichos 8 contra 2.
+- **Dentro de un mismo canal también:** más o menos el doble de probabilidades (2,1 veces; entre 1,3 y 4,1; 41 canales).
+- **Pidiendo 100.000 vistas:** 7,5 % contra 2,6 %. **En canales de menos de 20.000 suscriptores:** 12,9 % contra 3,2 %. **En canales que viven de Shorts, como el nuestro:** 10 de 152 contra 8 de 623 (pocos datos).
+- **No se está gastando:** en los videos de los últimos 45 días, 9,2 % contra 4,2 %.
+- **"Every X Explained" a secas rinde menos** que con algo más ("…That's Actually Saving Your Life", "…Ranked, From Harmless To Get Out Now"): 8,4 % contra 12,6 %. Es una pista, no una prueba.
+
+### Lo que no ayuda
+
+- **Repetir un tema que ya había explotado en otro canal:** 7,0 % contra 7,0 %. El usuario tenía razón: copiar el tema no sirve.
+- **"You" o "your" en el título:** 6,9 % contra 7,0 %. Una pregunta con "?": 6,3 % contra 7,3 %.
+- **Que el tema lo conozca todo el mundo:** en una primera prueba a ciegas (384 títulos clasificados sin ver las vistas) parecía ayudar. En una segunda, con videos que no habían encontrado nuestras búsquedas (309 títulos), la ventaja desapareció.
+- **El título solo no basta:** entre dos videos del mismo canal, un programa que solo lee el título acierta cuál explotó 54 de cada 100 veces. Una moneda acierta 50.
+
+### Cómo usarlo con temas nuestros
+
+1. El tema sale de la vida cotidiana, como siempre (regla 4). No se copia el de otro canal.
+2. **Un "Why" suelto es para un Short.** Para un largo se juntan varios en una colección ("Every…", "N things…", de normal a peor) o se vuelve un experimento que crece ("What If You Never…": la primera noche, el primer mes, el primer año).
+3. Cada parte abre la siguiente antes de cerrarse (regla 5): eso es lo que promete una colección.
+4. Título de 60 caracteres o menos, con algo más que "Every X Explained".
+5. Miniatura: una sola escena y tres palabras o menos que no estén en el título.
+6. **Si uno explota, se repite el molde, no el tema.** Después del primer éxito, los videos con la misma forma de título sacaron más que los demás en 63 de cada 100 canales (1,6 veces en el canal del medio; entre 1,0 y 2,0).
+
+Ejemplos de la forma (no aprobados, y sin comprobar como éxitos):
+
+- Colección: "Everything You've Swallowed by Accident, Ranked" (chicle, semilla, pelo, bicho). Tragarse cosas tiene videos sueltos para niños con millones de vistas (chicle 16,8 millones, un pelo 20,6). Como colección solo aparecieron videos recientes con pocas vistas y uno para niños con 116.000.
+- Experimento: "What If You Never Washed Your Sheets Again?". Ya hay varios sueltos: uno de hace seis años con 313.000 y otros recientes con menos de 250.
+- El que te mira: "What Your Dentist Knows About You and Never Says". No apareció ninguno grande con esta forma.
+- "8 Bugs That WILL Crawl on You While You Sleep" ya es una colección ordenada por horas.
+
+**El molde no garantiza nada:** "Every … Noise Your Body Makes" y "Every … Noise Your House Makes at Night" ya existen en varios canales pequeños con menos de 100 vistas.
+
+### Cuánto esperar
+
+De 803 canales que viven de Shorts, con menos de 100.000 suscriptores y algún video largo, el 10 % tiene uno de más de 10.000 vistas. Con 1 a 4 videos largos, el 3 %. Con 20 o más, el 36 % (también porque a quien le va bien sigue subiendo). El primero casi nunca explota.
 
 ## Las miniaturas cambiadas
 
@@ -86,4 +149,5 @@ La nuestra ("CLOSE YOUR MOUTH", tu cara durmiendo y la araña) ya va en esa lín
 ## Límites
 
 - La búsqueda de YouTube enseña antes lo que ya funcionó, y se eligió a mano entre los éxitos: esto dice cómo son los que explotaron, no por qué.
+- Los moldes salen de comparar, no de un experimento: los canales que hacen colecciones pueden ser mejores en otras cosas. Que se repita dentro de un mismo canal ayuda, pero no lo prueba.
 - No se vieron los clics ni las impresiones de nadie, que es lo que mide de verdad una miniatura.
