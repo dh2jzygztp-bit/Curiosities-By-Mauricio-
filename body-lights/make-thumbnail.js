@@ -1,8 +1,8 @@
-// node body-lights/make-thumbnail.js  ->  body-lights/thumbnail.jpg (1280x720)
+// node body-lights/make-thumbnail.js  ->  body-lights/thumbnail-engine.jpg (1280x720). An early version: the light on the chest. The one in use is thumbnail.jpg (make-thumbnail-levels.js)
 // thumb/plate.png + thumb/icon.png = the picture made with vidIQ (body, words, light), without its head and turned round, so YouTube's time label (bottom right) never covers the light.
 // Mauricio's head is ours: vidIQ gave him the hair of the reference picture's character.
 const { chromium } = require('playwright'); const fs = require('fs'), KIT = __dirname + '/../Mauricio-New-Plantels'; const url = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
-const O = Object.assign({ cx: 318, cy: 291, s: 2.03, rot: .01, lw: .74, icon: 1.2, ix: 296, iy: 596, F: 1 }, JSON.parse(process.argv[2] || '{}')), OUT = process.argv[3] || __dirname + '/thumbnail.jpg';
+const O = Object.assign({ cx: 318, cy: 291, s: 2.03, rot: .01, lw: .74, icon: 1.2, ix: 296, iy: 596, F: 1 }, JSON.parse(process.argv[2] || '{}')), OUT = process.argv[3] || __dirname + '/thumbnail-engine.jpg';
 (async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280*O.F, height: 720*O.F } }); p.on('pageerror', e => console.log('PAGE ERROR', e.message)); 
   await p.goto('file://' + KIT + '/player.html?render=1&v=../ear-roach/video.js'); await p.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
   await p.evaluate(async ({ plate, icon, O }) => { const img = async u => { const i = new Image(); i.src = u; await i.decode(); return i; }, P = await img(plate), I = await img(icon), W = 1280*O.F, H = 720*O.F, TAU = Math.PI*2, K = H/712, OX = -(1280*K - W)/2, OY = -4*K;

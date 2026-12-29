@@ -131,6 +131,36 @@ Ejemplos de la forma (no aprobados, y sin comprobar como éxitos):
 
 **El molde no garantiza nada:** "Every … Noise Your Body Makes" y "Every … Noise Your House Makes at Night" ya existen en varios canales pequeños con menos de 100 vistas.
 
+### El molde de los niveles (29 dic, para `body-lights/`)
+
+Pedido del usuario: "y si lo hacemos estilo como los niveles". Se miraron 28 videos largos con esta forma: "The 5 Levels of…", "Every Level of…" o "Every… Ranked, From Harmless to…".
+
+| Video | Vistas | Lo normal en su canal |
+|---|---|---|
+| EVERY LEVEL OF DREAMING (Decoded Minds) | 5,71 millones | 6.700 |
+| **The 5 Levels of Dreams** (Darwin's Lab) | 4,06 millones | 7.400 |
+| EVERY LEVEL OF CONSCIOUSNESS (Decoded Minds) | 3,56 millones | 6.700 |
+| **The 5 Levels of Fear Explained** (Eniqma) | 2,44 millones | 25.000 |
+| Every Radiation Level Explained in 13 Minutes (The Saster) | 1,88 millones | 1.150 |
+| Every Level of NIGHTMARES Explained in 10 Minutes (The Brainster) | 1,82 millones | 5.800 |
+| Every Bug In Your House Ranked, From Harmless To Get Out Now (Insect Explained) | 1,37 millones en 14 días | 570 |
+| Every Drug Withdrawal Ranked: From Annoying to Deadly (Body Extremes) | 114.000 en 21 días | 230 |
+
+- **Por qué tira:** un número en una lista no dice nada (la 6 no promete ser peor que la 5). Un nivel sí: cada uno promete que el siguiente es peor, y el último es la razón para quedarse.
+- **Cinco mejor que nueve:** en una miniatura de teléfono, cinco escalones se ven y nueve no. Con dos señales por nivel el video dura lo mismo.
+- **No siempre funciona:** en el mismo canal de NIGHTMARES (1,82 millones), "Every Level of FEAR" se quedó en 24.000. Y se buscaron por esta forma, así que salen los que funcionaron: la tabla dice hasta dónde puede llegar, no la probabilidad.
+
+**Lo que se aprendió haciendo la nuestra** (el usuario echó para atrás tres versiones):
+
+1. **El último nivel es el gancho.** Tiene que dar un golpe solo, sin leer nada y sin los demás escalones. Una cara sonriendo no es un gancho, aunque la idea ("te sientes bien y es el peor") sea buena.
+2. **Los escalones pequeños, una cosa cada uno, y todas distintas.** Una cara con un detalle no se entiende a 168 píxeles; un ojo, una uña o un inodoro, sí.
+3. **La esquina de abajo a la derecha es del reloj de YouTube:** ahí no puede ir nada importante.
+4. **vidIQ, para la pieza grande** (12 créditos), con nuestro boceto y nuestro personaje de referencia. La composición y las letras se hacen aparte.
+
+### Las uñas con puntos blancos (29 dic)
+
+Pedido del usuario: "hay miniaturas con puntos blancos en las uñas?". Sí. De 338 videos de uñas encontrados, 167 hablan de lo blanco. Los que más: FactTechz (en hindi), 27,4 millones; Alor Poth (en bengalí), 7,3 millones; G.S World (en hindi), 2,5 millones; Insider Tech (en inglés, "What white marks on nails mean about health"), 1,1 millones; Natural Health Remedies (en inglés, "What Causes White Spots On Nails"), 206.000. Casi todas son iguales: la foto de un dedo enorme con una flecha o un círculo rojo. Dibujadas no hay casi ninguna.
+
 ### Cuánto esperar
 
 De 803 canales que viven de Shorts, con menos de 100.000 suscriptores y algún video largo, el 10 % tiene uno de más de 10.000 vistas. Con 1 a 4 videos largos, el 3 %. Con 20 o más, el 36 % (también porque a quien le va bien sigue subiendo). El primero casi nunca explota.

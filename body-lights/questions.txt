@@ -1,24 +1,25 @@
 # La cadena de preguntas: frase que la abre, frase que la responde, pregunta (las frases, como las numera tools/script.py --long)
 # Las cuatro que cruzan el video entero
-1    161  ¿Por qué se te pusieron amarillos los ojos?
-2    266  ¿Qué haces cuando se enciende una luz? (te pones los lentes, hasta que ya no puedes)
-9    236  ¿Cuál es la que nunca se enciende?
-42   254  ¿Qué esconde la abuela en la lata de galletas?
-# Las de cada luz
-16   23   ¿Qué es la manchita blanca?
-35   183  ¿Cómo puede salvarte la vida un rayón en la uña?
-41   263  ¿Cómo va a salvarte la abuela, si nunca acierta?
-45   62   ¿Es sangre?
-69   76   ¿De dónde sale lo verde?
-92   100  ¿Por qué salta el párpado?
-114  121  ¿Quién te hizo ese anillo en la pierna?
-125  133  ¿Para qué aprietas con el dedo?
-134  136  ¿Por qué se queda el agua en las piernas?
-148  154  ¿Por qué tienes las manos naranjas?
-166  185  ¿Fue el sofá o es algo malo?
-171  179  ¿Quién era ese hombre?
-200  207  ¿Qué son los gusanitos?
-217  223  ¿Quién era el campeón?
-230  236  Si no hay ninguna luz, ¿qué te pasa?
-243  244  ¿Qué le pasó al presidente?
-250  257  ¿Por qué se quedó callada la abuela?
+1    192  ¿Por qué se te pusieron amarillos los ojos?
+2    268  ¿Qué haces cuando se enciende una luz? (te pones los lentes, hasta que ya no puedes)
+10   238  ¿Cuál es la que nunca se enciende?
+45   256  ¿Qué esconde la abuela en la lata de galletas?
+# Las de cada señal
+20   27   ¿Qué es la manchita blanca?
+39   164  ¿Cómo puede salvarte la vida un rayón en la uña?
+44   265  ¿Cómo va a acertar la abuela, si nunca acierta?
+50   56   ¿De dónde sale lo verde?
+71   79   ¿Por qué salta el párpado?
+92   99   ¿Quién te hizo ese anillo en la pierna?
+102  109  ¿Para qué aprietas con el dedo?
+112  114  ¿Por qué se queda el agua en las piernas?
+120  142  ¿Cuál es el gemelo malvado? (el rojo que no es de la cena)
+124  132  ¿Por qué está rojo?
+146  167  ¿Fue el sofá o es algo malo?
+151  159  ¿Quién era ese hombre?
+179  183  ¿Por qué tienes las manos naranjas?
+202  208  ¿Qué son los gusanitos?
+218  224  ¿Quién era el campeón?
+232  238  Si no hay ninguna luz, ¿qué te pasa?
+244  246  ¿Qué le pasó al presidente?
+252  256  ¿Por qué se quedó callada la abuela?

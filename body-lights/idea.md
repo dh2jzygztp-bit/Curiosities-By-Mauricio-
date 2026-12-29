@@ -1,22 +1,39 @@
-# 9 Warning Lights Your Body Has (One Never Turns On) — idea para el segundo video largo (29 dic 2026)
+# Segundo video largo: de "9 Warning Lights" a "The 5 Levels of Body Warning Signs" (29 dic 2026)
 
-**Estado: aprobada ("Escribir el guion") y con el guion escrito: `guion.md`, que manda sobre esta página.** Pedido original: "Idea para otro largo". Lo que cambió después: el video ya no empieza por la chaqueta sino por los **ojos amarillos**, el orden de las nueve luces es otro (la mancha blanca, el rojo, el pañuelo verde, el párpado, el calcetín, los ojos, la uña del pie, los gusanitos y la presión) y la miniatura es `thumbnail-eyes.jpg`.
+**Estado: guion en cinco niveles, escrito y comprobado: `guion.md`, que manda sobre esta página.** Aquí queda cómo nació la idea y cómo se fue cambiando. Lo de abajo, desde "La idea de las nueve luces", es la primera versión.
+
+## Cómo pasó a cinco niveles (29 dic, por la noche)
+
+| Lo que dijo el usuario | Lo que se hizo |
+|---|---|
+| "hay miniaturas con puntos blancos en las uñas?" | Sí, y con millones de vistas (`../MINIATURAS_LARGOS.md`). La uña es el nivel 1 y la miniatura de reserva |
+| "siento que a la miniatura le falta algo para atrapar", "y si lo hacemos estilo como los niveles", "9 señales de tu cuerpo mas preocupantes en escala" | Una escala de color, de la que se ignora a la que mata |
+| "tambien el video entero", "y si lo hacemos de 5 en vez de 9" | El guion entero en cinco niveles. Siguen las nueve señales, dos por nivel, para que dure ocho minutos |
+| "se ve terrible la 5 no representa ningun gancho visual usa vid iq" | En el 5 solo había una cara sonriendo. Ahora la sonrisa es de papel, está rota y debajo hay una calavera |
+| "la 2 y la 3 no se entienden" | Eran la misma cara y unos dedos, en pequeño. Ahora cada escalón es una cosa distinta y sola: una uña, un ojo, un inodoro, una cara |
+| "usa vid iq" | La cara rota, hecha con vidIQ (12 créditos; quedan 5) y montada en nuestra miniatura |
+
+**Cómo se pidió a vidIQ:** `vidiq_image_generate`, cuadrada, sin elegir modelo (el de siempre es el más barato), con dos imágenes nuestras de referencia: el boceto de la cara rota y el personaje entero. Salió a la primera. Original: <https://ai-thumbnails.s3.amazonaws.com/editor/2514523b-9d0e-4475-9f76-6ac536c55b85/0d984662-ef6e-4e99-919b-6be4bfeed91f.jpeg>. El encargo decía, en resumen: vuelve a dibujar el boceto como una ilustración acabada, misma composición; la mitad izquierda, él, tranquilo y sobre blanco; la rotura, de papel de verdad y de arriba abajo; la derecha, una calavera del mismo tamaño con una brasa en el ojo y los dientes siguiendo la línea de su sonrisa, sobre rojo; contornos gruesos, legible del tamaño de un sello, sin sangre ni texto.
+
+**Lo que enseña:** pedir una sola pieza grande sale mejor y más barato (12 créditos) que pedir la miniatura entera (22), y no toca ni el personaje ni las letras.
+
+## La idea de las nueve luces (la primera versión)
 
 - **Título:** `9 Warning Lights Your Body Has (One Never Turns On)` (51 caracteres). Otra opción: `Every Warning Light Your Body Has (One Never Turns On)` (54).
 - **La idea:** tu cuerpo es un carro y tiene luces de aviso. Son nueve señales que ves en ti cualquier día, de la que no es nada a la que es de ir al hospital hoy. Verde: ignórala. Amarilla: arréglalo esta noche. Roja: médico. La última es la más peligrosa y nunca se enciende.
 - **El error de siempre (regla 4):** ves la luz y cierras la chaqueta. Además, cada luz trae su propio error ("te falta leche", "fueron las zanahorias", "me habré dado un golpe").
-- **Miniatura anterior:** `thumbnail.jpg` (1280×720, `node make-thumbnail.js`): te abres la chaqueta y tienes encendida la luz del motor. Tres palabras: **YOURS IS ON**. Se entiende a 168 píxeles de ancho. El primer boceto está en `sketch.jpg`.
+- **Primera miniatura:** `thumbnail-engine.jpg` (1280×720, `node make-thumbnail.js`): te abres la chaqueta y tienes encendida la luz del motor. Tres palabras: **YOURS IS ON**. Se entiende a 168 píxeles de ancho. El primer boceto está en `sketch.jpg`.
 
-## Miniatura nueva, con una advertencia de verdad (29 dic)
+## Segunda miniatura, con una advertencia de verdad (29 dic)
 
 - **Lo que dijo el usuario, por orden:** "usa una de esas advertencias en la miniatura no tiene más sentido?", "el personaje está perfecto, lo que no me termina de convencer es la cámara en el pecho" (con el original de vidIQ, el del pelo de punta) y "fondo blanco".
 - **Cómo quedó:** `thumbnail-eyes.jpg` (`node make-thumbnail-eyes.js`, sin gastar créditos). El mismo personaje, más cerca, mirando a la cámara, con los ojos amarillos encendidos. Sin luz en el pecho. Las mismas tres palabras. En fondo azul: `node make-thumbnail-eyes.js '{"bg":"blue"}' otra.jpg`.
 - **Lo que enseña:** leyó la luz del motor como una cámara. Un símbolo dibujado hay que descifrarlo; algo que le pasa a una cara se entiende solo. En modo oscuro, el blanco resalta mucho más que el azul; en modo claro se pierde el borde, pero la cara y las letras se leen igual.
 
-## Miniatura con vidIQ (pedido del usuario, 29 dic: "usa vid iq para la miniatura porfa, que elija entre las miniaturas ya investigadas por nosotros")
+## La primera miniatura con vidIQ (pedido del usuario, 29 dic: "usa vid iq para la miniatura porfa, que elija entre las miniaturas ya investigadas por nosotros")
 
 - **Referencia elegida entre las 36 de `MINIATURAS_LARGOS.md`: la 14, "YOU WERE AWAKE"** ([QuietWhysofficial](https://www.youtube.com/watch?v=fJWjHT5V17U), 486.000 vistas contra 554 de lo normal). Es la única del cuerpo que ya usa lo de nuestro boceto: noche azul, brillo naranja y un muñeco de cara blanca. Se toman la luz, el acabado y las letras enormes; no su personaje, su cama ni sus palabras.
-- **Resultado:** el usuario dijo "Gastar 22 créditos" y salió a la primera (quedan 17). Original de vidIQ: <https://ai-thumbnails.s3.amazonaws.com/editor/2514523b-9d0e-4475-9f76-6ac536c55b85/22257d20-a42b-4a3b-82e7-4c0bc7b67688.png>. Acertó la luz, las letras y la chaqueta.
+- **Resultado:** el usuario dijo "Gastar 22 créditos" y salió a la primera (quedaron 17). Original de vidIQ: <https://ai-thumbnails.s3.amazonaws.com/editor/2514523b-9d0e-4475-9f76-6ac536c55b85/22257d20-a42b-4a3b-82e7-4c0bc7b67688.png>. Acertó la luz, las letras y la chaqueta.
 - **Lo que hubo que arreglar a mano, sin gastar más:** (1) le puso a Mauricio el pelo de punta del personaje de la referencia, aunque el encargo decía que no: la cabeza es la del kit; (2) la luz era pequeña: 20 % más grande; (3) estaba a la derecha y el reloj del video ("8:05") le tapaba media luz en la lista de sugeridos: ahora él va a la izquierda y las letras a la derecha; (4) traía una raya negra arriba y abajo.
 - **Para la próxima:** lo importante, lejos de la esquina de abajo a la derecha, y contar con que la IA cambia la cara.
 - **Cómo se pidió:** nuestro `sketch.jpg` como `currentThumbnail` (se sube gratis con `vidiq_upload_image`), la 14 en `referenceImages` (`https://i.ytimg.com/vi/fJWjHT5V17U/maxresdefault.jpg`), el título del video, `purpose: thumbnail`, `orientation: landscape` y este encargo:
