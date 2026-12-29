@@ -145,7 +145,7 @@ Video: [My Shorts Were Stuck at 1,200 Views. Then One Hit 261,000 in 22 Hours](h
 ### Reglas nuevas (se suman a las de la sección 5)
 
 1. **Guion:** `python3 tools/script.py ../VIDEO/narration.txt --story N` tiene que decir "Guion OK" antes de grabar la voz. `N` es la última frase en la que pasa algo.
-2. **Primera frase con "you" o "your"**, de 14 palabras o menos. Mejor si le pasa algo a él ("You wake up with…") que si se imagina algo ("If your…").
+2. **Primera frase con "you" o "your"**, de 14 palabras o menos. **Comprobado el 29 dic en 49 canales:** los Shorts que le hablan al espectador desde la primera palabra hacen ×1,56 lo normal de su canal. Mejor si le pasa algo a él ("You wake up with…") que si se imagina algo ("If your…"): sale ×1,41 [0,88–2,11], aunque eso todavía no está probado (`INVESTIGACION_SHORTS.md`, secciones 2 y 3).
 3. **Lo que va después de la historia, como mucho el 28 % del video.** Si hay un dato real, se cuenta con acción o va al comentario fijado.
 4. **Ninguna pregunta ni "comment" al final.** La última frase empalma con la primera.
 5. **Un plano por frase.** Después de renderizar, `python3 tools/pace.py ../VIDEO/out/VIDEO.mp4 ../VIDEO/words.json ../VIDEO/narration.txt --story N` dice cuánto se mueve cada frase y marca las que se quedan quietas.
@@ -185,6 +185,8 @@ Y al revés, donde no hay ola nadie sube: con los 24 conejos de Australia, los 8
 
 ### Cómo estaban los temas el 29 de diciembre
 
+**Hay una lista más nueva y más grande, del mismo día, en `INVESTIGACION_SHORTS.md`, sección 5.** Cambia dos cosas de esta: el estornudo queda descartado (de 12 canales chicos, solo uno subió) y la garrapata pasa a "medio".
+
 | Tema | Veces sobre lo normal, en canales de menos de 50.000 suscriptores | El mejor |
 |---|---|---|
 | **La manta del gato callejero** | ×64, ×18, ×16, ×4,7, ×2,9; otros cuatro, ×1 o menos | 2,9 M en dos días, de un canal con 3 videos. Doce horas después, otro canal con 7 videos sacó 1,2 M con el mismo tema |
@@ -199,7 +201,7 @@ Y al revés, donde no hay ola nadie sube: con los 24 conejos de Australia, los 8
 1. **El tema se comprueba antes de escribir el guion**, con tres o cuatro formas de decirlo. Se hace si varios canales chicos sacaron ×5 o más en las últimas dos o tres semanas.
 2. **Hay que ir rápido.** El pez salió a los seis días del grande. Un mes después, los que entran en ese tema se quedan casi todos entre 1.000 y 8.000 vistas.
 3. **El mismo tema, no el mismo video:** guion, dibujos, chistes e historia real propios. Pedido del usuario (29 dic): **antes de escribir se miran los demás videos del tema** y el guion no se puede parecer. Se hace gratis con `python3 tools/others.py "tema" "otra forma" --words palabra --script ../VIDEO/narration.txt`. En la manta, 46 de 63 descripciones hablaban de la paja, 30 de levantar la caja y 16 de la puerta de 15 cm: nada de eso es el centro del nuestro. La tabla está en `cat-blanket/guion.md`. Límite: se leen títulos y descripciones; las voces no se oyen.
-4. **El error tiene que ser de todos los días** (darle una manta a un gato, aguantarse un estornudo), no algo raro que le pasa a uno de cada mil (una cucaracha en el oído). Los títulos que se repiten en los que suben empiezan por "Never…" o "Don't…".
+4. **El error tiene que ser de todos los días** (darle una manta a un gato, aguantarse un estornudo), no algo raro que le pasa a uno de cada mil (una cucaracha en el oído). Muchos de los que suben empiezan por "Never…" o "Don't…", pero la palabra no es lo que los hace subir: dentro de un mismo canal no cambia casi nada (`INVESTIGACION_SHORTS.md`, sección 3).
 5. **La retención sigue siendo necesaria, pero no basta.** La cucaracha tiene la mejor del canal (82,3 % y 92,1 %) y se quedó en 1.633.
 
 Lo dice también la propia YouTube: un video con buenos números puede recibir menos impresiones si otros funcionan mejor para ese espectador, y hay temas con más público que otros ([factores externos](https://support.google.com/youtube/answer/16558238?hl=en)). Leído en el resumen del buscador: la página no se puede abrir desde la nube.
@@ -207,3 +209,13 @@ Lo dice también la propia YouTube: un video con buenos números puede recibir m
 **Las probabilidades, sin adornos.** Cuántos de los Shorts recientes que salen en la búsqueda pasan de 20.000 vistas: pez dorado en el lago, 9 de 22; garrapata, 5 de 17; manta del gato callejero, 4 de 24; los 24 conejos, 0 de 23; las cobras, 0 de 23; la memoria del pez dorado, 0 de 23; "what if your cat had to hunt", 0 de 22. Hasta con ola hay muchos que no suben: en el de la manta, más de la mitad se queda por debajo de 2.000. Elegir bien el tema no asegura el éxito; elegirlo mal casi asegura las 1.400 de siempre.
 
 **Límites:** es la primera página de la búsqueda, que enseña antes lo que ya funcionó, y cambia un poco de una vez a otra. Son pocos canales. Sirve para comparar temas entre sí, no para prometer vistas.
+
+## 10. Qué cambia después de mirar 2.310 canales (29 dic 2026)
+
+Pedido del usuario: una investigación grande de canales y éxitos parecidos a los nuestros. Todo está en **`INVESTIGACION_SHORTS.md`**. Lo que se queda como forma de trabajar:
+
+1. **El tema se elige el mismo día en que se empieza**, con `tools/demand.py`: al menos 3 canales chicos con ×5 o más en las dos últimas semanas. Subirlo antes de que pasen unos 6 días del grande (lo que tardó el pez: un solo caso).
+2. **Con 2D, mascotas antes que cuerpo, animales salvajes o peligros:** el doble de posibilidades de pasar de 10.000 dentro del mismo canal.
+3. **Copiar el ángulo que pega, no el tema general**, y contar otra historia.
+4. **Si uno pasa de 10.000, los 3 o 4 siguientes son del mismo animal con otro error.**
+5. **No perder tiempo en** si el título dice NEVER, si la frase empieza por If, los hashtags o la hora. Dibujar el lugar entero en vez del fondo liso parecía clave y al repetir la prueba no se confirmó: se puede probar, no es una regla.
