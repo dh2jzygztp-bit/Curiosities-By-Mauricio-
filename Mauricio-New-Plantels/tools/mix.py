@@ -359,14 +359,71 @@ def gasp(length=0.36):
         ph = 2 * np.pi * np.cumsum(r.uniform(560, 900) * (1 + 0.5 * tt / L)) / SR; _place(out, g + 0.18 * np.sin(ph) * np.sin(np.pi * tt / L), r.uniform(0, length - L))
     return norm(out) * _swell(t, length, 0.01, 0.04) * 0.55
 
+# ---- the chicken video: a hen, a chick, a T. rex, velcro, coins, a cash register, an audience
+def _voice(f, length, forms, bright=1.0, rough=0.0, seed=3):
+    """a throat: a buzzing tone (f = pitch in Hz, one value per sample) through resonances [(Hz, width, gain)]"""
+    n = len(f); r = np.random.default_rng(seed); ph = 2 * np.pi * np.cumsum(f * (1 + rough * filt(r.standard_normal(n), hi=60))) / SR
+    x = sum(np.sin(k * ph) / k ** (1.35 / bright) for k in range(1, 26)); X = np.fft.rfft(x); q = np.fft.rfftfreq(n, 1 / SR); G = 0.06 + sum(g * np.exp(-0.5 * ((q - fc) / w) ** 2) for fc, w, g in forms)
+    return norm(np.fft.irfft(X * G * (q < 9000), n))
+def roar(length=1.1):
+    """a T. rex, far too close: a torn, low scream that falls"""
+    t = T(length); u = t / length; f = (58 + 62 * np.exp(-((u - 0.22) / 0.2) ** 2)) * (1 - 0.25 * u)
+    low = _voice(f, length, [(260, 130, 1), (620, 200, .8), (1350, 380, .5), (2500, 600, .22)], bright=1.3, rough=0.5, seed=5)
+    hi = _voice(f * 3.02 * (1 + 0.02 * np.sin(2 * np.pi * 19 * t)), length, [(700, 260, 1), (1700, 500, .7), (3200, 700, .3)], bright=1.2, rough=0.35, seed=9)
+    air = norm(filt(noise(length), lo=220, hi=3600, order=2)); trem = 0.62 + 0.38 * np.sin(2 * np.pi * np.cumsum(31 - 9 * u) / SR)
+    return norm(np.tanh(2.6 * (low + 0.55 * hi + 0.42 * air) * trem)) * _swell(t, length, 0.035, min(0.3, length * 0.4)) * 0.85
+def growl(length=0.6):
+    """the same T. rex, swallowed: a rumble from inside a belly"""
+    t = T(length); f = 52 + 14 * np.sin(np.pi * t / length)
+    return norm(filt(_voice(f, length, [(150, 80, 1), (330, 120, .5)], bright=1.1, rough=0.4, seed=12), hi=520, order=3) * (0.6 + 0.4 * np.sin(2 * np.pi * 24 * t))) * _swell(t, length, 0.05, 0.15) * 0.7
+def _hen(d, f0, f1, f2, seed=2):
+    tt = T(d); u = tt / d; f = np.where(u < .35, f0 + (f1 - f0) * (u / .35) ** .7, f1 + (f2 - f1) * ((u - .35) / .65)); return _voice(f, d, [(1050, 300, 1), (1900, 420, .8), (3100, 600, .4)], bright=1.25, rough=0.12, seed=seed) * np.minimum(1, tt / 0.006) * np.clip((d - tt) / min(0.05, d * .5), 0, 1) ** .8
+def cluck():
+    """bok"""
+    return _hen(0.095, 430, 760, 380) * 0.62
+def bagawk(length=0.8):
+    """bok bok ba-GAWK"""
+    out = np.zeros(int((length + 0.05) * SR)); k = max(0.3, length * 0.55)
+    for i in range(2): _place(out, _hen(0.085, 400, 640, 380, 2 + i) * 0.6, i * (length - k) / 2)
+    tt = T(k); u = tt / k; f = np.where(u < .18, 480 + 700 * (u / .18), 1180 - 330 * ((u - .18) / .82) + 26 * np.sin(2 * np.pi * 17 * tt))
+    _place(out, _voice(f, k, [(1150, 330, 1), (2300, 480, .9), (3600, 700, .45)], bright=1.35, rough=0.16, seed=7) * _swell(tt, k, 0.012, 0.1), length - k)
+    return norm(out)[:int(length * SR)] * 0.66
+def peep():
+    """a two-day-old chick"""
+    d = 0.13; tt = T(d); u = tt / d; f = 2900 + 1900 * np.sin(np.pi * np.minimum(1, u * 1.15)) ** 0.8; ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) + 0.22 * np.sin(2 * ph)) * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.6 * 0.42
+def velcro(length=0.34):
+    """rrrrip"""
+    t = T(length); u = t / length; rate = 70 + 190 * u ** 1.3; g = np.maximum(0, np.sin(2 * np.pi * np.cumsum(rate) / SR)) ** 6
+    return norm(filt(noise(length), lo=1500, hi=10500) * (0.12 + g)) * _swell(t, length, 0.006, 0.02) * 0.62
+def _clink(d, k=1.0): tt = T(d); return sum(a * np.sin(2 * np.pi * f * k * tt + i) for i, (f, a) in enumerate([(3120, 1), (5230, .8), (7480, .45), (9100, .25)])) * env(len(tt), 0.0006, d * .3)
+def coin():
+    """one coin on a table: it jumps, it jumps less, it lies down"""
+    out = np.zeros(int(1.0 * SR)); k, gap, g = 0.0, 0.2, 1.0
+    for i in range(9): _place(out, _clink(0.3, 1 + .02 * (i % 3)) * g, k); k += gap; gap *= 0.68; g *= 0.74
+    return norm(out) * 0.5
+def kaching():
+    """a cash register: click, bell, drawer"""
+    out = np.zeros(int(0.95 * SR)); tt = T(0.05); _place(out, filt(noise(0.05), lo=900, hi=7000) * env(len(tt), 0.0004, 0.01) * 0.8, 0); tb = T(0.8)
+    for k, g in ((0.07, 1.0), (0.17, .8)): _place(out, sum(a * np.sin(2 * np.pi * f * tb + i) for i, (f, a) in enumerate([(2093, 1), (4186, .6), (5274, .5), (6272, .3)])) * env(len(tb), 0.001, 0.2) * g * .5, k)
+    td = T(0.12); _place(out, norm(filt(noise(0.12), lo=200, hi=2600)) * env(len(td), 0.002, 0.04) * 0.7, 0.26)
+    return norm(out) * 0.62
+def applause(length=1.6):
+    """a full theatre"""
+    t = T(length); r = np.random.default_rng(21); out = 0.12 * norm(filt(noise(length), lo=700, hi=5200))
+    for _ in range(int(length * 150)): tt = T(0.03); fc = r.uniform(900, 2300); _place(out, filt(noise(0.03), lo=fc * .7, hi=fc * 1.6, order=2) * env(len(tt), 0.0004, 0.007) * r.uniform(0.2, 1), r.uniform(0, max(0.01, length - 0.04)))
+    return norm(out) * _swell(t, length, 0.1, min(0.4, length * .35)) * 0.5
+
 SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'splash': splash, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone, 'drop': drop,
        'skitter': skitter, 'drums': drums, 'dryer': dryer, 'sizzle': sizzle, 'glug': glug, 'plip': plip, 'spray': spray, 'snore': snore, 'shing': shing, 'horn': horn,
-       'whine': whine, 'boing': boing, 'moles': moles, 'musicbox': musicbox, 'shutter': shutter, 'tada': tada, 'toot': toot, 'gasp': gasp}
+       'whine': whine, 'boing': boing, 'moles': moles, 'musicbox': musicbox, 'shutter': shutter, 'tada': tada, 'toot': toot, 'gasp': gasp,
+       'roar': roar, 'growl': growl, 'cluck': cluck, 'bagawk': bagawk, 'peep': peep, 'velcro': velcro, 'coin': coin, 'kaching': kaching, 'applause': applause}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
 LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone', 'rewind',
-            'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn', 'whine', 'moles', 'musicbox', 'tada', 'toot', 'gasp'}
+            'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn', 'whine', 'moles', 'musicbox', 'tada', 'toot', 'gasp',
+            'roar', 'growl', 'bagawk', 'velcro', 'applause'}
 
 
 def decode(path, start=0.0, length=None):
