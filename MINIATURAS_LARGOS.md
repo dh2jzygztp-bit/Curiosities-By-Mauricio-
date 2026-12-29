@@ -182,3 +182,16 @@ La nuestra ("CLOSE YOUR MOUTH", tu cara durmiendo y la araña) ya va en esa lín
 - La búsqueda de YouTube enseña antes lo que ya funcionó, y se eligió a mano entre los éxitos: esto dice cómo son los que explotaron, no por qué.
 - Los moldes salen de comparar, no de un experimento: los canales que hacen colecciones pueden ser mejores en otras cosas. Que se repita dentro de un mismo canal ayuda, pero no lo prueba.
 - No se vieron los clics ni las impresiones de nadie, que es lo que mide de verdad una miniatura.
+
+## Cómo muestran la presión alta los más vistos (30 dic 2026)
+
+Miré las miniaturas de los 48 videos largos y los 48 Shorts con más vistas del tema, en inglés, español y otros idiomas (búsqueda pública de YouTube, sin créditos).
+
+- **El aparato, el brazalete o el número:** 21 de los 48 largos. Es lo que la gente reconoce al instante (138/62, "antes 160/100, después 120/80").
+- **Comida, bebidas o plantas para bajarla:** 14 de 48. Es el tema más buscado, pero no el nuestro.
+- **El cuerpo por dentro:** 5 de 48. El más visto de todos (TED-Ed, 18 millones) lo cuenta con un muñeco hecho de tuberías rojas; otro de 2 millones, con una manguera de jardín.
+- **Alguien con las manos en la cabeza:** 3 de 48. No nos sirve: nuestro nivel 5 no avisa.
+- **Algo que dé miedo (calavera, monstruo):** 0 de 48.
+- **Shorts:** más de la mitad son un doctor hablando a cámara.
+
+Para nosotros: en la miniatura, la calavera (nadie la usa y guarda el misterio); dentro del video, cuando se dice la respuesta, las tuberías a punto de reventar y el medidor en rojo, que es lo que todos reconocen.

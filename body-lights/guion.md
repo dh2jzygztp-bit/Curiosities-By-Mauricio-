@@ -8,6 +8,7 @@
 - **Título:** `The 5 Levels of Body Warning Signs (Level 5 Is Invisible)` (57 caracteres). Se buscó con ocho formas de decirlo (83 videos): nadie lo tiene. De reserva: `The 5 Levels of Warning Signs Your Body Gives You` (49).
 - **Miniatura:** `thumbnail.jpg` (`node make-thumbnail-levels.js`): cuatro escalones pequeños, uno por nivel (la uña con puntos blancos, el ojo que salta, el inodoro en rojo, los ojos amarillos), y un 5 gigante: tú sonríes y no te enteras, y desde adentro una calavera con colmillos te abre la cara con sus garras. El 5 arde en su frente. **HALF OF YOU ARE HERE.** Tu mitad y el papel roto son de la imagen que hizo vidIQ con nuestro boceto (12 créditos, `thumb-eyes/level5-vidiq.jpg`); la calavera, las garras y el fuego los dibujamos nosotros encima (`make-level5.js`, `level5-art.js`), igual que los escalones, las letras y la flecha.
 - **De reserva:** `thumbnail-scream.jpg` (la misma, pero él ya se dio cuenta y grita), `thumbnail-nail.jpg` (la uña con puntos blancos, LEVEL 1, contra la cara rota, LEVEL 5) y `thumbnail-shades.jpg` (se baja los lentes, LEVEL 4). Sirven para la prueba de miniaturas de YouTube. De la versión de nueve luces: `thumbnail-eyes.jpg` y `thumbnail-engine.jpg`.
+- **Con la presión a la vista:** `thumbnail-pressure.jpg` (la calavera con arterias hinchadas y un medidor en rojo en lugar del ojo). Da una pista de la respuesta, así que sirve para probarla contra la principal, no para reemplazarla.
 
 ## Los cinco niveles
 
@@ -276,7 +277,7 @@ Tiempos del comprobador; los de verdad salen de la voz. **Lo que manda en pantal
 | And now... level five. The one you couldn't count. You look in the mirror. | El último escalón, apagado. Aprietas el contador y no hace clic. El mismo espejo del principio |
 | Nothing. No light. Your nails are fine. Even your eyes are white again. You feel great. | Ojos blancos, uñas limpias, sonrisa |
 | And that's exactly what it looks like. | La sonrisa dura un segundo de más. En el espejo, la mitad de la cara se rasga como papel: debajo está la calavera. Es la miniatura. Te tocas: no hay nada |
-| It's high blood pressure. | Por dentro, una manguera a punto de reventar |
+| It's high blood pressure. | En la mitad rota, las arterias se hinchan como mangueras a punto de reventar y el ojo se vuelve un medidor con la aguja en rojo (`thumbnail-pressure.jpg`) |
 | Almost half the adults in the United States have it. And about four out of ten of them... have no idea. | Diez personas, se marcan casi la mitad. Luego diez de las que la tienen: cuatro silban |
 | In nineteen forty-four, they checked President Franklin Roosevelt. One eighty-six over one-oh-eight. | Un escritorio, una manga subida y la aguja en 186/108. Sin su cara |
 | Yours should be under one twenty over eighty. | La misma aguja baja a 120/80 |
