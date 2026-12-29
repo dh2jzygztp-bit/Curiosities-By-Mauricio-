@@ -102,6 +102,16 @@ def find(f):
             if run > best[1] - best[0]: best = (f + 1 - run, f + 1)
         if best[1] - best[0] >= 6 and w[1] > best[0]:
             w[1] = max(best[0], p[1] + 2); w[0] = max(p[1], min(w[0], w[1] - 5))
+    # the first word of a sentence, not heard well and stuck to the end of the one before: it goes after the pause, where there is sound
+    for p, w, n in zip(out, out[1:], out[2:]):
+        if w[3] >= -4 or not re.search(r'[.?!]$', p[2]): continue
+        runs, s0 = [], None
+        for f in range(p[1], n[0] + 1):
+            if f < n[0] and mute[f]: s0 = f if s0 is None else s0
+            elif s0 is not None: runs.append((s0, f)); s0 = None
+        if not runs: continue
+        a, b = max(runs, key=lambda r: r[1] - r[0])
+        if b - a >= 4 and n[0] - b >= 2 and w[0] < b: w[0] = b; w[1] = max(b + 2, min([r[0] for r in runs if r[0] > b] + [n[0]]))
     out = [[w[0] * k, w[1] * k, *w[2:]] for w in out]
     # soft starts (w, y, vowels) are heard late: after a pause, a word starts where its sound starts
     e = np.array([20 * np.log10(np.sqrt((raw[i:i + 160] ** 2).mean()) + 1e-6) for i in range(0, len(raw) - 160, 160)]); floor = np.percentile(e, 95) - 22

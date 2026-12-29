@@ -20,7 +20,7 @@ const wear = (Q, fn) => { const keep = {}; for (const k in Q){ keep[k] = M[k]; M
 // n · w (wide) · tiny · pop (they come out of the head) · half · happy · shut · sq (> <) · cross · x. sd = -1 left, 1 right
 function eye(g, x, y, sd, kind, o = {}, r = 24){ const lk = o.look || [0, 0], t = o.t || 0, lidC = o.lid || '#FFFFFF'; g.save(); g.translate(x, y); g.lineCap = g.lineJoin = 'round';
   if (o.blink && !['happy', 'shut', 'sq', 'x'].includes(kind)) kind = 'shut';
-  const ball = R => { el(g, 0, 0, R); fill(g, '#FFFFFF'); ln(g, 6); }, pup = (q, k = .38, X = lk[0], Y = lk[1]) => { const a = X*r*k, b = Y*r*k + 1; el(g, a, b, q); fill(g, OL); el(g, a + q*.36, b - q*.36, Math.max(1.6, q*.32)); fill(g, '#FFFFFF'); };
+  const ball = R => { el(g, 0, 0, R); fill(g, typeof o.white === 'function' ? o.white(g, R) : o.white || '#FFFFFF'); ln(g, 6); }, pup = (q, k = .38, X = lk[0], Y = lk[1]) => { const a = X*r*k, b = Y*r*k + 1; el(g, a, b, q); fill(g, OL); el(g, a + q*.36, b - q*.36, Math.max(1.6, q*.32)); fill(g, '#FFFFFF'); };
   if (kind === 'happy'){ g.beginPath(); g.arc(0, r*.42, r*.86, Math.PI*1.12, Math.PI*1.88); ln(g, 8); }
   else if (kind === 'shut'){ g.beginPath(); g.moveTo(-r*.9, 1); g.quadraticCurveTo(0, r*.62, r*.9, 1); ln(g, 7.5); }
   else if (kind === 'sq'){ g.beginPath(); g.moveTo(-sd*r*.74, -r*.62); g.lineTo(sd*r*.56, 0); g.lineTo(-sd*r*.74, r*.62); ln(g, 8); }

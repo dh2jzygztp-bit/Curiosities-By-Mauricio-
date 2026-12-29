@@ -16,6 +16,7 @@
 //    expr    one of Object.keys(EXPR)          (default 'neutral')
 //    talk    0..1 mouth opening (from the voice envelope)
 //    t       time in seconds (drives sweat, tears, sparkles, waving)
+//    tap     (mauFull) 0..1 his right foot goes up on its heel: tap, tap
 //    pose    bust arm pose name, Object.keys(POSES)  or {L:..., R:...}
 //    look    [x,y] pupil direction -1..1      blink true/false
 //    tilt    head rotation (rad)  headX, headY  head offset
@@ -378,7 +379,7 @@ function mauFull(c, x, y, s, p = {}){
   const step = p.walk ? Math.sin(p.walk)*16 : 0;
   limb(c, [[-26, hemY + 6], [-30 + step, -16]], 24, M.pants, 12);
   limb(c, [[26, hemY + 6], [30 - step, -16]], 24, M.pants, 12);
-  for (const sx of [-1, 1]){ c.fillStyle = M.shoes; c.strokeStyle = OL; c.lineWidth = 6; c.beginPath(); c.ellipse(sx*38 + (sx < 0 ? step : -step), -9, 34, 14, 0, 0, TAU); c.fill(); c.stroke(); }
+  for (const sx of [-1, 1]){ const tp = sx > 0 ? (p.tap || 0) : 0; c.fillStyle = M.shoes; c.strokeStyle = OL; c.lineWidth = 6; c.beginPath(); c.ellipse(sx*38 + (sx < 0 ? step : -step), -9 - 13*tp, 34, 14, -.5*tp, 0, TAU); c.fill(); c.stroke(); }
   const arm = side => {
     const a = fArm(side < 0 ? (p.armL || 'down') : (p.armR || 'down'));
     const sx = side*(sw - 12), sy = shY + 18;
