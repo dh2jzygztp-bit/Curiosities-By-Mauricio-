@@ -158,3 +158,50 @@ Video: [My Shorts Were Stuck at 1,200 Views. Then One Hit 261,000 in 22 Hours](h
 - **`ear-roach/`:** el primer guion con los cuatro cambios, para probar el tema. La decisión "Solo fórmula del gato" sigue en pie hasta que el usuario diga otra cosa: esta es una prueba al lado.
 - **Cómo leer la prueba:** comparar a las 48 h con el gato (81,3 % / 80,2 %). Si se quedan y lo ven igual, pero pasa de 3,7K, el techo era el tema.
 - **Resultado a las 13,7 h (28 dic): 82,3 % se quedaron, 0:46 de media, 92,1 % visto.** La mejor retención del canal en un video con historia; pasa las dos metas. 1.607 vistas y casi parado: falta ver si YouTube lo empuja, como hizo con el gato a partir del segundo día. Tabla en `ear-roach/guion.md`, "Resultados".
+
+## 9. El tema tira más que la retención (29 dic 2026)
+
+**Qué se midió.** Para cada tema, los Shorts de los últimos dos meses que salen en la búsqueda pública de YouTube, y cuánto sacó cada uno comparado con lo normal (la mediana) de su propio canal. Un canal enorme saca millones con cualquier cosa. Lo que dice si un tema tira es que les pase a varios canales chicos. Se hace gratis, en unos segundos:
+
+```bash
+cd Mauricio-New-Plantels && python3 tools/demand.py "never give a stray cat a blanket" "tick on your skin"
+```
+
+### Nuestro único éxito iba montado en una ola
+
+*Never Grow Your Goldfish In A Lake* (canal TooFar) salió el 29 de noviembre y va por 24,7 millones. *Why Do Goldfish Get HUGE in Lakes?* salió el 5 de diciembre, seis días después. A los demás canales que salen en la búsqueda con ese tema les pasó lo mismo que a nosotros (el octavo entró tres semanas más tarde y sacó ×3):
+
+| Canal | Suscriptores | Lo normal | Con el pez en el lago | Veces |
+|---|---|---|---|---|
+| TooFar | 23.400 | 29.000 | 24,7 M | ×828 |
+| Ijustclipedu | 834 | 1.400 | 655.000 | ×468 |
+| NightProtocol | 25.400 | 63.000 | 5,1 M | ×81 |
+| ObviouslyNotTV | 259 | 1.500 | 65.000 | ×43 |
+| **Nosotros** | 117 | 1.400 | 43.000 | **×31** |
+| zonklerr | 877 | 14.000 | 115.000 | ×8 |
+| HugosAquatics | 176 | 1.400 | 10.000 | ×7 |
+
+Y al revés, donde no hay ola nadie sube: con los 24 conejos de Australia, los 8 canales chicos sacaron entre 1.200 y 1.900 vistas (nosotros, 1.300). Tortugas, caracol y cobras, igual.
+
+### Cómo estaban los temas el 29 de diciembre
+
+| Tema | Veces sobre lo normal, en canales de menos de 50.000 suscriptores | El mejor |
+|---|---|---|
+| **La manta del gato callejero** | ×64, ×18, ×16, ×4,7, ×2,9; otros cuatro, ×1 o menos | 2,9 M en dos días, de un canal con 3 videos. Doce horas después, otro canal con 7 videos sacó 1,2 M con el mismo tema |
+| La garrapata en la piel | ×17, ×5,4, ×3,3, ×2,8, ×2,4; dos, menos de ×1 | 87.000 en 14 días |
+| Aguantarse un estornudo | ×158, ×12,5, ×3,1, ×2,1; los demás, alrededor de ×1 | 91.000 en un día, de un canal de 38 suscriptores |
+| El hámster enterrado vivo | ×4,2, ×4, ×1,4; los demás, ×1 o menos | 2,9 M, pero de un canal de 9 millones de suscriptores: no cuenta |
+| "What if your cat had to hunt…" | los nuestros: ×2,7, ×2,4, ×1,9, ×1, ×1 | 3.776 (el nuestro) |
+| Una cucaracha en el oído | casi no hay Shorts recientes | 8.800 |
+
+### Qué cambia
+
+1. **El tema se comprueba antes de escribir el guion**, con tres o cuatro formas de decirlo. Se hace si varios canales chicos sacaron ×5 o más en las últimas dos o tres semanas.
+2. **Hay que ir rápido.** El pez salió a los seis días del grande. Un mes después, los que entran en ese tema se quedan casi todos entre 1.000 y 8.000 vistas.
+3. **El mismo tema, no el mismo video:** guion, dibujos, chistes e historia real propios.
+4. **El error tiene que ser de todos los días** (darle una manta a un gato, aguantarse un estornudo), no algo raro que le pasa a uno de cada mil (una cucaracha en el oído). Los títulos que se repiten en los que suben empiezan por "Never…" o "Don't…".
+5. **La retención sigue siendo necesaria, pero no basta.** La cucaracha tiene la mejor del canal (82,3 % y 92,1 %) y se quedó en 1.633.
+
+Lo dice también la propia YouTube: un video con buenos números puede recibir menos impresiones si otros funcionan mejor para ese espectador, y hay temas con más público que otros ([factores externos](https://support.google.com/youtube/answer/16558238?hl=en)). Leído en el resumen del buscador: la página no se puede abrir desde la nube.
+
+**Límites:** es la primera página de la búsqueda, que enseña antes lo que ya funcionó, y cambia un poco de una vez a otra. Son pocos canales. Sirve para comparar temas entre sí, no para prometer vistas.

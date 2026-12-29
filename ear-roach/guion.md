@@ -98,6 +98,8 @@ Publicado el 28 dic a las 02:05 UTC (`5NUVtxzXrJc`). Capturas de Studio del usua
 - **Cada vista contada da 27,6 s de reproducción** (12,1 h entre 1.579 vistas). El gato daba 21,7 s (57 % de vistas interesadas por 0:38).
 - **Las vistas todavía no lo dicen todo:** Studio contaba 1.579 para el 27 dic (hora del Pacífico, que acaba a las 08:00 UTC) y la página pública 1.607 a las 15:48 UTC, así que por ahora está casi parado. El gato también se paró (631 la primera noche) y a los 4 días tenía 3.700. No tocar título ni miniatura y mirar a las 48 h (30 dic).
 - Las 34 impresiones de miniatura (8,8 % de clics, unos 3) no dicen nada: en el feed de Shorts no se ve la miniatura.
+- **A las 24 h (29 dic, 01:50 UTC): 1.633 vistas y 16 me gusta. Se paró.** 1.579 llegaron en las primeras 6 horas y solo 54 en las 18 siguientes. A esa edad va tercera de las cinco del fin de semana: lagartija 2.580, gallina ~1.700, cucaracha 1.633, triceratops 1.440, perro ~1.390.
+- **Por qué, con lo que se puede ver:** no fue la retención. Lo más probable es que el tema tenga poco público en Shorts: en la búsqueda pública casi no hay Shorts recientes de una cucaracha en el oído, y el mejor tiene 8.800 vistas (`../RETENCION.md`, sección 9). No está probado. Falta mirar en Studio la columna "Restricciones": YouTube no deja abrir la página del video desde la nube.
 - **Falta la curva** (la captura se corta justo donde empieza): ver si aguanta entre los segundos 4 y 9, donde los demás pierden unos 30 puntos.
 
 ## Los siguientes de esta línea: "That's Not ___"

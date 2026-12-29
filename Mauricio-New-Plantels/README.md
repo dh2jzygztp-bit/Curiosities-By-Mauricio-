@@ -18,7 +18,11 @@ Curiosities-By-Mauricio-/
   my-new-video/
 ```
 
-0. Check the script before recording the voice (rules in `../RETENCION.md`, section 8). `N` is the last sentence in which something still happens:
+0. Check that people want the topic right now, before writing a word (free, no credits; how to read it in `../RETENCION.md`, section 9):
+   ```bash
+   python3 tools/demand.py "never give a stray cat a blanket" "tick on your skin"
+   ```
+   Then check the script before recording the voice (rules in `../RETENCION.md`, section 8). `N` is the last sentence in which something still happens:
    ```bash
    python3 tools/script.py ../my-new-video/narration.txt --story N
    ```
@@ -214,4 +218,4 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
   - `Pup.set({len, fin, tf, nose, bite, hl}, …)`: each part goes 0..1 from dog to Basilosaurus; `hl` paints a part lime while it changes.
   - `fit(points, az, el, fov, box)` finds the camera that fits those points inside a box of the screen, so the animal is never cut off. `hull('all' | 'front' | 'head' | 'tail')` gives the points.
   - Word times come from `window.DOGT`, written by `../dog-basilosaurus/gen.js` from `words.json`.
-- `tools/build.js`: render to MP4, already at -14 LUFS (under 4 minutes for 49 s of flat drawings). After a small fix there is no need to draw everything again: render once with `--cache DIR` (a folder outside the repository) and then `--cache DIR --only 32-34,43-45` draws only those seconds. `tools/mix.py`: sound effects and music. `tools/take.py`: raw take → `voice.mp3` + word times. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets. `tools/hook.js`: checks the first second (frame 0 bright, with contrast, already moving) in a few seconds; run it before `build.js`. `tools/script.py`: checks the script before the voice is recorded (length, first line about the viewer, no question at the end, nothing left over after the story). `tools/pace.py`: measures how much the picture moves in each sentence of a finished video.
+- `tools/build.js`: render to MP4, already at -14 LUFS (under 4 minutes for 49 s of flat drawings). After a small fix there is no need to draw everything again: render once with `--cache DIR` (a folder outside the repository) and then `--cache DIR --only 32-34,43-45` draws only those seconds. `tools/mix.py`: sound effects and music. `tools/take.py`: raw take → `voice.mp3` + word times. `tools/voice.py`: voice envelope and phrase timings. `tools/stills.js`: still frames and contact sheets. `tools/hook.js`: checks the first second (frame 0 bright, with contrast, already moving) in a few seconds; run it before `build.js`. `tools/demand.py`: how much a topic is lifting small channels right now, from public YouTube pages. `tools/script.py`: checks the script before the voice is recorded (length, first line about the viewer, no question at the end, nothing left over after the story). `tools/pace.py`: measures how much the picture moves in each sentence of a finished video.

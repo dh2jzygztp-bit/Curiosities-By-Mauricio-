@@ -4,7 +4,9 @@ Es el primer video largo del canal: horizontal, 1920 × 1080, 8:03. Se sube como
 
 Miniatura: `thumbnail.jpg` (el fotograma 0 con la araña más grande y **CLOSE YOUR MOUTH**). Se rehace con `node make-thumb.js`.
 
-## Título (40 caracteres)
+**Publicado el 29 dic 2026 a las 00:13 UTC** (`Mjq60wIo31E`). El usuario cambió el título a **"8 Bugs That WILL Crawl on You While You Sleep"**.
+
+## Título propuesto (40 caracteres)
 
 8 Bugs That Crawl on You While You Sleep
 
