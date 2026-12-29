@@ -1,23 +1,27 @@
 [nervous] You just froze a stray cat. With a blanket.
 
-[mischievous] It was shivering outside, so you gave it your fluffiest one. And that blanket drank all the snow off its paws.
+[mischievous] You left it outside... and it drank all the snow off her paws.
 
 [nervous] Then the sun went down. And your fluffy blanket... turned into a frozen pizza.
 
 [sarcastic] The cat gives you one star.
 
-[excited] So you build it a mansion. Bad idea. There's no heater in there... the CAT is the heater.
+[excited] So you knit her a sweater. That's just a blanket... with sleeves.
 
-[mischievous] So you bring it warm milk. Even worse. Most cats can't digest milk. Now it's freezing... AND it has diarrhea.
+[sarcastic] Half a star.
+
+[mischievous] So you bring her warm milk. Even worse. Most cats can't digest milk. Now she's freezing... AND she has diarrhea.
 
 [sarcastic] Zero stars.
 
-[dramatic] And this really happened. In twenty twenty, a man in Canada found three kittens... stuck to the ice by their tails.
+[dramatic] And cats really do freeze. In Montana, one got so cold... the thermometer couldn't read her.
 
-[amazed] So he melted it... with his coffee.
+[amazed] Vets thawed her out with hair dryers... and blankets.
 
-[excited] So what does a stray cat want? Straw. Water slides right off it, and the cat rolls up like a burrito.
+[dramatic] In Canada, three kittens got stuck to the ice... by their tails. A man melted it... with his coffee.
 
-[amused] Small box, pile of straw... and the heater does the rest. Five stars.
+[excited] So what gets five stars? Your couch. Same cat, same blanket... but dry.
 
-[whispers] And it sleeps warm all winter. Until some nice person comes along... and gives it a blanket.
+[amused] And if she won't come in? Straw. She rolls up in it like a burrito.
+
+[whispers] And she sleeps warm all winter. Until some nice person comes along... and leaves her a blanket.
