@@ -219,3 +219,83 @@ Pedido del usuario: una investigación grande de canales y éxitos parecidos a l
 3. **Copiar el ángulo que pega, no el tema general**, y contar otra historia.
 4. **Si uno pasa de 10.000, los 3 o 4 siguientes son del mismo animal con otro error.**
 5. **No perder tiempo en** si el título dice NEVER, si la frase empieza por If, los hashtags o la hora. Dibujar el lugar entero en vez del fondo liso parecía clave y al repetir la prueba no se confirmó: se puede probar, no es una regla.
+
+## 11. Los ganchos, del mejor al peor (29 dic 2026)
+
+Pedido del usuario: *"quiero que evalues cuales han sido los mejores ganchos de los shorts"*.
+
+**Cómo se midió.** El número del gancho es "Se quedaron para mirar" (YouTube Studio): de cada 100 personas a las que les sale el Short, cuántas no deslizan. Lo hay de 14 de los 46 Shorts, más uno que no cuenta (la gallina → Quetzalcoatlus: 35 %, con solo 44 vistas). Aparte se miraron los primeros 4 segundos de cada video terminado, cuadro a cuadro.
+
+| # | Short | Se quedaron | Edad del dato | Vistas (29 dic) | Lo que se ve en el segundo 0 y qué pasa | Primeras palabras |
+|---|---|---|---|---|---|---|
+| 1 | Cucaracha en el oído | **82,3 %** | 13,7 h | 1.600 | Unas patas de cucaracha salen de una oreja que llena la pantalla, y patalean | "You wake up with water in your ear" |
+| 2 | Gato y bisonte | **81,3 %** (70,2 % a las 3,7 h) | 4 días | 3.700 | Un bisonte en el aire, en la sala, encima de la alfombra del gato; cae y raja el piso a los 0,8 s | "If your cat had to hunt bison" |
+| 3 | Gecko y estegosaurio | **80,3 %** | 5 días | 3.300 | Lo mismo con un dinosaurio; al segundo y medio el gecko ya le muerde la pata | "If your gecko had to hunt…" |
+| 4 | Pez dorado en el lago | **75,4 %** | final | 43.000 | Una niña lanza la pecera; el pez vuela y llena la pantalla a los 0,5 s | "She dumped her tiny goldfish…" |
+| 5 | Pulpo que se come los brazos | 71,1 % | final | 1.400 | Un pulpo herido, de cerca; solo se acerca la cámara | "This octopus is eating…" |
+| 6 | Periquito → ave del terror | 66,4 % | 2 días | 1.100 | Un pájaro cayendo, solo en el cielo; la sorpresa llega a los 4,2 s | "If your parakeet had to…" |
+| 7 | Perro y tiburón (3D) | 65 % | primeras horas | 1.400 | El perro ya muerde al tiburón en la sala; destello y cartel "CHOMP!" | "If your dog had to hunt…" |
+| 8 | Pitón con un venado | 62,6 % | final | 1.300 | Medio venado en la boca, quieto; se acerca la cámara | "This snake swallowed…" |
+| 9 | Tiburón de Groenlandia | 60,3 % | final | 1.500 | Un tiburón gris en agua oscura | "This shark was swimming…" |
+| 10 | Rana congelada | 59,1 % | final | 1.000 | Una rana en un bloque de hielo; se acerca la cámara | "This frog freezes solid…" |
+| 11 | Avispa y cucaracha zombi | 55,3 % | final | 1.000 | Dos bichos chiquitos abajo, en una escena oscura | "This zombie cockroach is…" |
+| 12 | Rata que busca al gato | ~50 % (leído de la barra) | 5 h | 1.200 | Una rata chiquita camina; el gato la mira sentado | "This rat is walking…" |
+| 13 | Tortuga de Fernandina | 49,7 % | final | 1.100 | Una tortuga quieta con rayos detrás | "This tortoise was supposed…" |
+| 14 | Perezoso | 47,3 % | final | 1.100 | **Negro**; luego un perezoso colgado, de noche | "Biologists followed sloths…" |
+
+Por la cantidad de gente, cada número puede moverse 2 o 3 puntos: **los tres primeros están empatados**. Y sube con los días, así que el perro y la rata están contados por lo bajo.
+
+### Qué tienen los cuatro de arriba
+
+1. **Es tu cuerpo o tu mascota.** Los cuatro. De los otros diez, solo el periquito y el perro.
+2. **En el primer segundo le pasa algo:** le sale, le cae encima, lo lanzan. En ocho de los otros diez hay un animal quieto o caminando y lo que se mueve es la cámara.
+3. **Pasa en un sitio de todos los días:** tu cama, tu sala, el lago con su muelle.
+4. **Ninguno empieza por "This" y el nombre del animal.** Siete de los otros diez sí, y ninguno pasó del 72 %.
+
+**Las dos comparaciones más limpias:**
+
+- **Gato contra rata.** El mismo día (18 dic), el mismo dibujo, un gato en los dos y casi la misma edad del dato: 70,2 % contra ~50 %. En uno cae un bisonte en la sala; en el otro, una rata chiquita camina.
+- **Gecko contra periquito.** La misma frase ("If your ___ had to…") y el mismo dibujo, subidos con dos días de diferencia: 80,3 % contra 66,4 % (a los 5 y a los 2 días). **La frase no es el gancho: lo es lo que pasa mientras se dice.**
+
+**El que no encaja: el perro.** Lo tiene todo y sacó 65 % en las primeras horas (el gato, a esa edad, 70,2 %). Es el único de esa receta en 3D, con destello y cartel. Falta su número de hoy.
+
+### El gancho no es solo el primer segundo
+
+Porcentaje de la curva en los segundos 4 y 9:
+
+| Short | Segundo 4 | Segundo 9 | Pierde |
+|---|---|---|---|
+| **Pez dorado** | 116 | 102 | **14** |
+| Pulpo | 106 | 79 | 27 |
+| Avispa | 105 | 75 | 30 |
+| Pitón | 104 | 74 | 30 |
+| Gecko | 112 | ~77 | ~35 |
+| Tiburón de Groenlandia | 105 | 70 | 35 |
+| Rana | 109 | 71 | 38 |
+
+El gecko frena tan bien como el gato y luego pierde a un tercio, porque explica un dato ("a stegosaurus weighs as much as a rhino"). El pez, en esos mismos segundos, le da la vuelta a la historia: "Happy ending, right? Wrong." **El mejor arranque completo del canal sigue siendo el suyo.** De la cucaracha falta la curva; con un 92,1 % visto, tiene que aguantar muy bien.
+
+### Gancho y vistas
+
+De los cuatro que llegan al 75 %, tres pasaron de 3.000 vistas. De los otros diez, ninguno pasa de 1.600. Pero el mejor de todos, la cucaracha, se quedó en 1.600: el gancho abre la puerta y el tema decide cuánta gente entra (sección 9).
+
+### "Gancho OK" no quiere decir que el gancho sea bueno
+
+12 de estos 14 pasan los límites de `tools/hook.js` (luz, contraste y movimiento) y sacaron desde 49,7 % hasta 82,3 %. Es lo mínimo para que se vea bien, nada más. También se probó medir cuánto cambia la imagen quitando el acercamiento de la cámara, y tampoco separa los buenos de los malos: hay que mirarlo.
+
+### La receta
+
+1. **Segundo 0:** algo imposible ya le está saliendo o cayendo a tu cuerpo o a tu mascota, en tu casa. Grande y claro.
+2. **Antes del primer segundo:** el golpe.
+3. **Segundos 3 a 9:** un giro ("Except… water doesn't have legs"), nunca un dato explicado.
+4. **Nunca:** "This + animal", un animal solo en su ambiente, un fondo oscuro ni un acercamiento de cámara en lugar de una acción.
+
+### Cómo saber si es verdad
+
+La clasificación se hizo sabiendo ya los resultados, así que la prueba de verdad son los que faltan. Predicción, para cuando tengan dos días o más:
+
+- **Lagartija, triceratops, picadura y gallina con cola:** cumplen la receta. Deberían salir en 75 % o más.
+- **La manta:** cumple a medias (la gata ya está congelada, casi quieta, y es callejera). Debería salir más baja.
+- Si dos de los cuatro primeros salen por debajo del 70 %, la receta está mal y hay que corregirla aquí.
+
+**Límites.** Son 14 videos y cambian varias cosas a la vez: los de arriba son también los de dibujo claro, y varios de los de abajo son del estilo oscuro de antes del 18 de diciembre. De otros canales no se puede hacer este ranking: YouTube solo le enseña ese número al dueño.

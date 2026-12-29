@@ -1,8 +1,8 @@
 # La gallina con cola de dinosaurio: datos para subir
 
-**Listo para subir:** `out/chicken-tail_with_music.mp4` (49,6 s, con la canción de siempre). El mismo nombre sin `_with_music` es sin música, por si prefieres poner una canción dentro de YouTube.
+**Publicado el 29 dic 2026, poco antes de las 13:42 UTC** (`Blf0m-YIWAA`), con el título "You Gave Your Chicken a Dinosaur Tail".
 
-Corre prisa: es el tema que más sube ahora en canales chicos y ya salen copias. Mejor antes del 31.
+**Archivo:** `out/chicken-tail_with_music.mp4` (49,6 s, con la canción de siempre). El mismo nombre sin `_with_music` es sin música, por si prefieres poner una canción dentro de YouTube.
 
 Miniatura: `thumbnail.jpg` (el T. rex saliendo del pico y "IT REMEMBERS"). Se genera así, y luego se pasa a JPG:
 
