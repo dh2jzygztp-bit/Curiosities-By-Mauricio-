@@ -20,17 +20,13 @@ Your Blanket Just Froze a Stray Cat
 
 ## Descripción (pegar tal cual, sin hashtags)
 
-The blanket isn't evil. Outside, it's basically a towel: it soaks up snow and wet paws, and then it can freeze. Inside your house, a dry blanket is perfect. Ask any cat.
+Outside, a blanket soaks up snow and can freeze. Inside, a dry one is perfect.
 
-Is a stray cat freezing right now? Bring her in, dry her off, wrap her in warm, dry blankets and call a vet. No hot water and no hair dryer on frozen skin: the dryers in this video were used by vets.
+Freezing cat? Bring her in, dry her off, wrap her in warm, dry blankets and call a vet. No hot water or hair dryers (those were vets). Won't come in? Straw, not hay.
 
-She won't come in? Put straw in her shelter. Straw, not hay: hay soaks up water. And check for an owner or a chip first, because she may already have a couch.
+Both stories are real: Montana 2019, Canada 2020.
 
-Both stories are real. In Montana in 2019, Fluffy was so cold that the clinic's thermometers couldn't read her temperature. About an hour later she was growling, and now she's an indoor cat. In Canada in 2020, an oil worker found three kittens with their tails frozen to the ice. One got loose on its own, and he poured his coffee on the ice to free the other two. One family adopted all three.
-
-The pizza, the washing machine and the toilet are our jokes.
-
-Sources: Alley Cat Allies; Humane World for Animals; Cats Protection; WebMD; PetSafe; PetMD; VCA; AP; KGW; CBS; Live Science; CTV; Food Network
+Sources: Alley Cat Allies, PetMD, VCA, WebMD, KGW, CTV
 
 ## Comentario fijado
 
