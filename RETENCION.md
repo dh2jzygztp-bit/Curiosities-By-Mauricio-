@@ -198,7 +198,7 @@ Y al revés, donde no hay ola nadie sube: con los 24 conejos de Australia, los 8
 
 1. **El tema se comprueba antes de escribir el guion**, con tres o cuatro formas de decirlo. Se hace si varios canales chicos sacaron ×5 o más en las últimas dos o tres semanas.
 2. **Hay que ir rápido.** El pez salió a los seis días del grande. Un mes después, los que entran en ese tema se quedan casi todos entre 1.000 y 8.000 vistas.
-3. **El mismo tema, no el mismo video:** guion, dibujos, chistes e historia real propios.
+3. **El mismo tema, no el mismo video:** guion, dibujos, chistes e historia real propios. Pedido del usuario (29 dic): **antes de escribir se miran los demás videos del tema** y el guion no se puede parecer. Se hace gratis con `python3 tools/others.py "tema" "otra forma" --words palabra --script ../VIDEO/narration.txt`. En la manta, 46 de 63 descripciones hablaban de la paja, 30 de levantar la caja y 16 de la puerta de 15 cm: nada de eso es el centro del nuestro. La tabla está en `cat-blanket/guion.md`. Límite: se leen títulos y descripciones; las voces no se oyen.
 4. **El error tiene que ser de todos los días** (darle una manta a un gato, aguantarse un estornudo), no algo raro que le pasa a uno de cada mil (una cucaracha en el oído). Los títulos que se repiten en los que suben empiezan por "Never…" o "Don't…".
 5. **La retención sigue siendo necesaria, pero no basta.** La cucaracha tiene la mejor del canal (82,3 % y 92,1 %) y se quedó en 1.633.
 

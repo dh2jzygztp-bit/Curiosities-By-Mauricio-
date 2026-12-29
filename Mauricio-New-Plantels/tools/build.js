@@ -72,6 +72,7 @@ async function renderRange(page, a, b, file, fps) {
     if (!only || !fs.existsSync(f) || only.some(([p, q]) => a / info.fps < q && b / info.fps > p)) todo.push([a, b, f]);
   }
   let done = 0; const N = todo.length;
+  if (only) console.log('  drawing only: ' + todo.map(([a, b]) => `${a / info.fps}-${+(b / info.fps).toFixed(2)} s`).join(', '));
   await Promise.all(Array.from({ length: Math.min(WORKERS, N) }, async () => {
     const page = await openPage(browser);
     while (todo.length) { const [a, b, f] = todo.shift(), tmp = f.replace(/\.mp4$/, '_part.mp4'); await renderRange(page, a, b, tmp, info.fps); fs.renameSync(tmp, f); done++; if (done % 6 === 0 || done === N) console.log(`  ${done}/${N} pieces, ${((Date.now() - t0) / 1000).toFixed(0)} s`); }
