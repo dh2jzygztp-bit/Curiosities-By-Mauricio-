@@ -102,6 +102,31 @@ Canales de menos de 50.000 suscriptores que salen en la búsqueda del último me
 
 **La gallina, comprobado:** criaron doce pollitos desde los dos o tres días de vida, en tres grupos: unos con una cola postiza (un palo con base de arcilla sujeto con un chaleco de velcro, el 15 % de su peso), otros con el mismo peso en el lomo y otros sin nada. Los de la cola quedaban con el muslo más vertical y, al caminar, movían más el muslo que la rodilla, como se cree que hacían los dinosaurios ([Grossi y otros, 2014](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3915051/), [Science News](https://www.sciencenews.org/blog/scicurious/weighted-butt-gives-chickens-dinosaur-strut)). Ganó un Ig Nobel en 2015 ([PBS](https://www.pbs.org/newshour/science/oddest-science-experiments-year)). **Ojo:** el desatascador que sale en algunos videos viene de un video viral, no del estudio (era un palo con arcilla). Contarlo bien ya nos hace distintos. **Un giro que no puede tener nadie más: uno de los autores se llama Mauricio** (Mauricio Canals). No cumple del todo la regla 4 (no es un error que comete todo el mundo); sí puede cumplir las otras tres: "You just stuck a tail on your chicken…".
 
+### Temas de "Why" de la vida diaria (29 dic, por la tarde)
+
+El usuario decidió volver a la serie "Why" con cosas de la vida cotidiana. Se miraron 57 preguntas con `tools/demand.py` (gratis). "Canales chicos": menos de 50.000 suscriptores.
+
+| Tema | Canales chicos con ×5 o más | Los mejores | Para nosotros |
+|---|---|---|---|
+| **Aguantarse un pedo** | 6 de 7, y 4 de 5 con otra búsqueda | 3,5 M (14 días, canal de 7.680); 511.000 (6 días); 75.000 (3 días, canal de 705); 36.000 (5 días, de 108); 30.000 y 23.000 en un día | **El recomendado.** Lo hace todo el mundo, da risa y el dato es verdad |
+| **Tragarse el chicle** | 6 de 8, 3 de 8 y 1 de 8, según la búsqueda | 630.000 (4 días, canal de 187); 21.000 (3 días); 10.000 y 10.000 en un día | Bueno. Muchos se quedan en 1.200: el ángulo importa |
+| **Quitarle el moho al pan y comerse el resto** | 4 de 8 y 1 de 8 | 106.000 (5 días, canal de 170); 22.000 (13 días, de 22) | Bueno, con menos ola |
+| Aguantarse la caca | 3 de 5 | 318.000, 104.000, 89.000 (8 días, canal de 705), 25.000 | Es el mismo chiste que el del pedo: solo como segundo |
+| Frotarse los ojos | 3 de 8 | 19.000 en un día (canal de 1.140) | Primo de los ojos azules; con "ver estrellas", todos en 1.200 |
+| Por qué hay tan pocos ojos verdes | 1 de 2 | 680.000 (30 días, canal de 1.780) | El primo más cercano de nuestro éxito, pero no hay error que cometer |
+| Dedos arrugados en el agua | varios | 5,1 M (8 días, canal de 125.000) | Bueno. Le falta el error |
+| Los que se quedan en 1.000–5.000 | de 0 a 2 de 8 | | Tic del ojo, moscas flotantes, hipo, oídos en el avión, ojos rojos en la piscina, bastoncillos, sonámbulos, cepillarse de noche, despertarse a las 3, la pierna dormida |
+
+**Ojo:** un "Why do you…?" que solo explica se queda casi siempre en la prueba de 1.000 a 1.400 vistas. Los que suben tienen un error que comete todo el mundo.
+
+**Datos comprobados para el del pedo:**
+
+- Si te lo aguantas, una parte del gas pasa a la sangre y sale por la boca al respirar ([CBS](https://www.cbsnews.com/amp/philadelphia/news/fart-mouth-study), [Mental Floss](https://www.mentalfloss.com/science/biology/farts-can-leak-out-your-mouth-if-you-hold-them-in)). Lo que huele no pasa: por la boca sale sin olor. En el video no se puede decir que apesta.
+- Tokio, 15 de abril de 2016: en una operación con láser, el gas de la paciente se prendió y le quemó la cintura y las piernas, según el informe del propio hospital ([CBS](https://www.cbsnews.com/amp/newyork/news/surgery-gas-fire), [Snopes](https://www.snopes.com/2016/10/31/fart-fire-during-surgery/)). La mujer quedó malherida: contarlo sin burlarse de ella, o no contarlo.
+- 11 de febrero de 2018: un vuelo de Dubái a Ámsterdam aterrizó en Viena por la pelea que empezó un pasajero que no paraba ([Yahoo](https://www.yahoo.com/news/pilot-makes-emergency-landing-fight-171540478.html), [NL Times](https://nltimes.nl/node/38137)). **Es la historia para el final.** A quién bajaron del avión, cada medio lo cuenta distinto.
+
+**Para el del pan:** en 1951 un pueblo francés, Pont-Saint-Esprit, enfermó y alucinó por un pan. La causa todavía se discute ([Smithsonian](https://www.smithsonianmag.com/arts-culture/how-deadly-bread-bewitched-a-french-village-123126177/)), así que no se puede echar la culpa al moho.
+
 ## 6. El plan
 
 1. **El tema se elige el mismo día en que se empieza**, con `tools/demand.py`. Se hace si al menos 3 canales chicos tienen ×5 o más en las dos últimas semanas.

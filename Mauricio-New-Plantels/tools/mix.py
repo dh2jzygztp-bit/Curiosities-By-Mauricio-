@@ -414,16 +414,65 @@ def applause(length=1.6):
     for _ in range(int(length * 150)): tt = T(0.03); fc = r.uniform(900, 2300); _place(out, filt(noise(0.03), lo=fc * .7, hi=fc * 1.6, order=2) * env(len(tt), 0.0004, 0.007) * r.uniform(0.2, 1), r.uniform(0, max(0.01, length - 0.04)))
     return norm(out) * _swell(t, length, 0.1, min(0.4, length * .35)) * 0.5
 
+# ---- the puppy video: wolves, a puppy that howls, a dishwasher, noses, a tongue, a window, a cow, a floorboard
+def howl(length=1.2):
+    """a wolf, from its hill: it climbs, it holds, it falls"""
+    t = T(length); u = t / length; f = np.interp(u, [0, .12, .3, .72, 1], [300, 420, 610, 570, 380]) * (1 + 0.014 * np.sin(2 * np.pi * 5.4 * t) * np.clip((u - .25) / .2, 0, 1))
+    return norm(_voice(f, length, [(600, 190, 1), (1230, 260, .42), (2300, 500, .12)], bright=0.8, rough=0.05, seed=31) + 0.04 * norm(filt(noise(length), lo=500, hi=2600))) * _swell(t, length, 0.07, min(0.3, length * .3)) * 0.6
+def awoo(length=0.6):
+    """an eight-week-old puppy tries to do the same: high, shaky, and its voice cracks"""
+    t = T(length); u = t / length; f = np.interp(u, [0, .1, .28, .32, .8, 1], [520, 700, 1080, 960, 1040, 700]) * (1 + 0.03 * np.sin(2 * np.pi * 8.5 * t) * np.clip((u - .3) / .2, 0, 1))
+    return norm(_voice(f, length, [(1050, 260, 1), (2150, 420, .5), (3300, 600, .2)], bright=0.95, rough=0.09, seed=37)) * _swell(t, length, 0.03, min(0.14, length * .3)) * 0.55
+def yap():
+    """one small bark"""
+    d = 0.14; tt = T(d); u = tt / d; f = 480 + 560 * np.sin(np.pi * np.minimum(1, u * 1.25)) ** 0.8
+    return norm(_voice(f, d, [(950, 280, 1), (1900, 420, .8), (3000, 600, .35)], bright=1.3, rough=0.14, seed=41) + 0.18 * norm(filt(noise(d), lo=900, hi=5000))) * np.minimum(1, tt / 0.005) * np.clip((d - tt) / 0.06, 0, 1) * 0.58
+def beep():
+    """a dishwasher that has finished"""
+    d = 0.2; tt = T(d); return (np.sin(2 * np.pi * 1568 * tt) + 0.25 * np.sin(2 * np.pi * 3136 * tt)) * _swell(tt, d, 0.006, 0.03) * 0.4
+def sniff(length=0.4):
+    """a wet nose, working: short breaths in, each one climbs"""
+    out = np.zeros(int((length + 0.05) * SR)); k = max(1, round(length / 0.13)); d = length / k
+    for i in range(k):
+        tt = T(d * .86); u = tt / tt[-1]; lo = norm(filt(noise(len(tt) / SR + 1 / SR)[:len(tt)], lo=1100, hi=2600, order=3)); hi = norm(filt(noise(len(tt) / SR + 1 / SR)[:len(tt)], lo=2600, hi=6500, order=3))
+        _place(out, (lo * (1 - u) + hi * u) * np.sin(np.pi * u) ** 0.7 * (0.75 + 0.25 * (i % 2)), i * d)
+    return norm(out)[:int(length * SR)] * 0.5
+def lick(length=0.34):
+    """a very big tongue, from the chin to the ears"""
+    t = T(length); u = t / length; x = np.zeros(len(t)); hop = 512; nz = noise(length + 0.05)
+    for i in range(0, len(t), hop):
+        seg = nz[i:i + hop * 2][:len(t) - i]
+        if len(seg) < 64: break
+        fc = 420 + 2100 * (i / len(t)) ** 1.6; x[i:i + len(seg)] += filt(seg, lo=fc * .6, hi=fc * 1.5, order=3) * np.hanning(len(seg))
+    f = 170 + 420 * u ** 2; wet = np.maximum(0, np.sin(2 * np.pi * np.cumsum(38 + 40 * u) / SR)) ** 4
+    return norm(norm(x) * (0.45 + 0.55 * wet) + 0.35 * np.sin(2 * np.pi * np.cumsum(f) / SR) * wet) * _swell(t, length, 0.02, 0.05) * 0.62
+def glass():
+    """a window goes: the crack, and the pieces on the floor"""
+    L = 0.95; out = np.zeros(int(L * SR)); r = np.random.default_rng(17); tt = T(0.3); _place(out, norm(filt(noise(0.3), lo=1800, hi=12000)) * env(len(tt), 0.0008, 0.06), 0)
+    for i in range(34):
+        k = 0.6 * r.random() ** 1.7; tq = T(0.3); f = r.uniform(2300, 8800); _place(out, (np.sin(2 * np.pi * f * tq) + .5 * np.sin(2 * np.pi * f * 1.47 * tq + 1)) * env(len(tq), 0.0005, r.uniform(.02, .09)) * r.uniform(.15, .55) * (1 - k), k)
+    return norm(out) * 0.6
+def moo(length=0.6):
+    """a cow that got the message too"""
+    t = T(length); u = t / length; f = np.interp(u, [0, .25, .7, 1], [118, 158, 146, 104])
+    return norm(_voice(f, length, [(320, 120, 1), (760, 170, .55), (1500, 300, .16)], bright=1.05, rough=0.06, seed=43)) * _swell(t, length, 0.05, 0.12) * 0.62
+def creak(length=0.42):
+    """a floorboard at night: it holds on, it lets go, it holds on"""
+    t = T(length); u = t / length; g = np.maximum(0, np.sin(2 * np.pi * np.cumsum(46 + 78 * np.sin(np.pi * u) ** 1.4 + 14 * np.sin(2 * np.pi * 6 * t)) / SR)) ** 9
+    x = filt(g * (1 + .3 * noise(length)[:len(t)]), lo=280, hi=2600, order=2) + 0.6 * filt(g, lo=760, hi=1150, order=3)
+    return norm(x) * _swell(t, length, 0.02, 0.09) * 0.6
+
 SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'splash': splash, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone, 'drop': drop,
        'skitter': skitter, 'drums': drums, 'dryer': dryer, 'sizzle': sizzle, 'glug': glug, 'plip': plip, 'spray': spray, 'snore': snore, 'shing': shing, 'horn': horn,
        'whine': whine, 'boing': boing, 'moles': moles, 'musicbox': musicbox, 'shutter': shutter, 'tada': tada, 'toot': toot, 'gasp': gasp,
-       'roar': roar, 'growl': growl, 'cluck': cluck, 'bagawk': bagawk, 'peep': peep, 'velcro': velcro, 'coin': coin, 'kaching': kaching, 'applause': applause}
+       'roar': roar, 'growl': growl, 'cluck': cluck, 'bagawk': bagawk, 'peep': peep, 'velcro': velcro, 'coin': coin, 'kaching': kaching, 'applause': applause,
+       'howl': howl, 'awoo': awoo, 'yap': yap, 'beep': beep, 'sniff': sniff, 'lick': lick, 'glass': glass, 'moo': moo, 'creak': creak}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
 LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone', 'rewind',
             'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn', 'whine', 'moles', 'musicbox', 'tada', 'toot', 'gasp',
-            'roar', 'growl', 'bagawk', 'velcro', 'applause'}
+            'roar', 'growl', 'bagawk', 'velcro', 'applause', 'howl', 'awoo', 'sniff', 'lick', 'moo', 'creak'}
 
 
 def decode(path, start=0.0, length=None):

@@ -150,7 +150,7 @@ for i, (p, q) in enumerate(zip(W, W[1:])):
     a, b = quiet(p[1], q[0]) if q[0] - p[1] > .03 else ((p[1] + q[0]) / 2,) * 2
     if b <= a: a = b = (p[1] + q[0]) / 2
     goal = BY_HAND.get(i, STOP if re.search(r'[.?!]$', p[2]) else COMMA); m = (a + b) / 2
-    if i in BY_HAND and goal > b - a: more.append((m, goal - (b - a)))
+    if i in BY_HAND and goal > b - a + .02: more.append((m, goal - (b - a)))
     elif b - a > goal + (0 if i in BY_HAND else .03):
         h = (b - a - goal) / 2; cuts.append((m - h, m + h)); big.append((p[2], round(b - a, 2)))
 end = min(len(x) / SR, W[-1][1] + .35); keep = []; p = 0

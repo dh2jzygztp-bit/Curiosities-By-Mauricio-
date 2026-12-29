@@ -2,7 +2,7 @@
 
 **Por qué este tema:** la primera noche del cachorro es una de las dos olas que siguen vivas (`../INVESTIGACION_SHORTS.md`) y es de temporada: los cachorros de Navidad están llegando a las casas ahora. Mirado el 29 dic: 17 millones en 10 días, 1,3 millones en 21, 267.000 en 4 y 205.000 en 3; 4 de los 7 canales chicos que salen en la búsqueda sacaron ×5 o más. Además cumple la regla del tema: un error que comete todo el mundo (dejarlo solo en la cocina la primera noche).
 
-**Estado:** guion escrito el 29 dic, a la espera de que el usuario lo apruebe. Falta la voz y todos los dibujos.
+**Estado:** terminado el 29 dic (`out/puppy-wolves_with_music.mp4`, 50,3 s). Guion aprobado ese día ("Dibujar el cachorro"), voz del usuario, 37 planos.
 
 **La historia en una frase:** tu cachorro aúlla solo en la cocina, vienen los lobos, y no quieren comérselo: quieren la custodia.
 
@@ -54,7 +54,7 @@ También se buscaron videos de lobos que adoptan cachorros (14): hay historias t
 
 ## Los planos
 
-Los segundos son estimados; los buenos saldrán de la voz.
+Los segundos son los estimados antes de grabar; los del video salen de `words.json`. Al dibujarlo, cinco frases se partieron en dos imágenes (los científicos en el bosque y la madriguera, frotar y oler, la madre que cuenta y el abrazo, y el chicle y el aspersor), y el último plano es el bucle.
 
 | Segundo | Frase | Qué pasa en pantalla |
 |---|---|---|
@@ -103,10 +103,30 @@ Las páginas no se pueden abrir desde la nube: los datos salen de los resúmenes
 - **El pug:** Romeo, un lobo negro que vivió cerca de Juneau, Alaska, entre 2003 y 2009 y jugaba con los perros. Cogió un pug con la boca, lo llevó un segundo y medio y lo soltó sin un rasguño ([NPR, 2008](https://www.npr.org/sections/bryantpark/2008/01/about_that_wolf_a_romeo_update.html)). "Adoptó" es broma. Lo cuenta el fotógrafo que estaba allí; el mismo invierno se perdió un pomerania y no apareció, así que **no** decimos que Romeo nunca hizo daño a un perro.
 - **El consejo:** las primeras noches, dormir en el mismo cuarto que él ([PDSA](https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/first-day-and-night-with-puppy), [Royal Kennel Club](https://www.royalkennelclub.com/health-and-dog-care/health-dog-care/health/health-and-care/a-z-of-health-and-care-issues/why-does-my-new-puppy-cry/)), y no dejarlo llorar solo ([Blue Cross](https://www.bluecross.org.uk/pet-advice/dogs-night-time-and-home-alone)).
 
-## Título (provisional)
+## Título
 
 **Never Leave Your Puppy Alone on Night One**. Lleva las palabras de la ola; el lobo lo pone la imagen.
 
-## Comentario fijado (idea)
+## Comentario fijado
 
 The pug is real, and he was fine. The wolf's name was Romeo 🐺
+
+## La voz
+
+Dos tomas del usuario en ElevenLabs (Liam). Se usó la primera, la más clara, menos "You ignored it.", que viene de la segunda (en la primera decía "He ignored it"). `voice_raw.mp3` ya es la unión de las dos. No se cambió la voz: solo las pausas, el volumen y un 7 % más de ritmo.
+
+```bash
+cd Mauricio-New-Plantels && python3 tools/take.py ../puppy-wolves/voice_raw.mp3 ../puppy-wolves --start .79 --level 5 --comma .14 --tempo 1.07
+```
+
+## Cómo rehacerlo
+
+`node gen.js` (dentro de esta carpeta) escribe `video.js`: los planos, los textos y los 255 sonidos, colgados de las palabras. Las escenas están en `Mauricio-New-Plantels/pup2d-scenes.js` (dibujos: `pup2d-art.js` y `pup2d-sets.js`). Render:
+
+```bash
+cd Mauricio-New-Plantels && node tools/build.js ../puppy-wolves/video.js --music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.68 --music-gaps 9.02-9.80,29.84-30.21,46.82-49.90
+```
+
+La canción se calla en el aullido, cuando se ve el pug, y desde "Nobody move." hasta el bucle.
+
+**Comprobado con el archivo final:** 50,27 s, −14 LUFS; el último cuadro empalma con el primero; ningún medio segundo quieto (movimiento medio 19,1; el de la gallina, 17,7). Los sonidos y la canción no tapan ninguna palabra, y `tools/hear.py` escribe bien las 171. Gancho: luz 139, contraste 72, movimiento 50.
