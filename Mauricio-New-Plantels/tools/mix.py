@@ -351,6 +351,12 @@ def toot(length=0.36):
     t = T(length); u = t / length; f = 128 - 34 * u + 9 * np.sin(2 * np.pi * 23 * t); ph = 2 * np.pi * np.cumsum(f) / SR
     x = filt(np.maximum(0, np.sin(ph)) ** 5 * (0.75 + 0.25 * np.sin(2 * np.pi * 31 * t)), lo=110, hi=1500, order=2)
     return norm(x) * _swell(t, length, 0.012, 0.06) * 0.6
+def fart(length=0.8):
+    """a big one, through a mouth: loose lips that flap, a lot of air, and the pitch sags at the end"""
+    t = T(length); u = t / length; f = 92 + 26 * np.sin(2 * np.pi * (2.1 * u + .1)) - 30 * u ** 2 + 10 * np.sin(2 * np.pi * 9.5 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+    flap = np.maximum(0, np.sin(ph)) ** 6 * (0.7 + 0.3 * np.sin(2 * np.pi * 27 * t + 1)); air = noise(length)[:len(t)]
+    x = 0.12 * norm(filt(flap, lo=80, hi=320, order=2)) + norm(filt(flap, lo=330, hi=1500, order=2)) + 0.5 * norm(filt(flap * air, lo=600, hi=2600, order=2))   # most of it over 300 Hz, so that a phone plays it
+    return norm(np.tanh(1.6 * norm(x))) * _swell(t, length, 0.006, min(0.09, length * .3)) * 0.8
 def gasp(length=0.36):
     """ten small chests fill with air at the same time"""
     t = T(length); r = np.random.default_rng(8); out = np.zeros(len(t))
@@ -466,12 +472,12 @@ SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'splash': splash, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone, 'drop': drop,
        'skitter': skitter, 'drums': drums, 'dryer': dryer, 'sizzle': sizzle, 'glug': glug, 'plip': plip, 'spray': spray, 'snore': snore, 'shing': shing, 'horn': horn,
-       'whine': whine, 'boing': boing, 'moles': moles, 'musicbox': musicbox, 'shutter': shutter, 'tada': tada, 'toot': toot, 'gasp': gasp,
+       'whine': whine, 'boing': boing, 'moles': moles, 'musicbox': musicbox, 'shutter': shutter, 'tada': tada, 'toot': toot, 'fart': fart, 'gasp': gasp,
        'roar': roar, 'growl': growl, 'cluck': cluck, 'bagawk': bagawk, 'peep': peep, 'velcro': velcro, 'coin': coin, 'kaching': kaching, 'applause': applause,
        'howl': howl, 'awoo': awoo, 'yap': yap, 'beep': beep, 'sniff': sniff, 'lick': lick, 'glass': glass, 'moo': moo, 'creak': creak}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
 LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone', 'rewind',
-            'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn', 'whine', 'moles', 'musicbox', 'tada', 'toot', 'gasp',
+            'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn', 'whine', 'moles', 'musicbox', 'tada', 'toot', 'fart', 'gasp',
             'roar', 'growl', 'bagawk', 'velcro', 'applause', 'howl', 'awoo', 'sniff', 'lick', 'moo', 'creak'}
 
 

@@ -297,10 +297,11 @@ function poseOf(p){ return typeof p === 'string' ? (POSES[p] || POSES.idle) : (p
 function mixArm(a, b, k){ a = armOf(a); b = armOf(b); return {w:[a.w[0] + (b.w[0]-a.w[0])*k, a.w[1] + (b.w[1]-a.w[1])*k], r:a.r + (b.r-a.r)*k, s:(a.s||1) + ((b.s||1)-(a.s||1))*k, g:k < .5 ? a.g : b.g, f:k < .5 ? a.f : b.f, wave:k < .5 ? a.wave : b.wave, rub:k < .5 ? a.rub : b.rub, hide:a.hide && b.hide}; }
 function mixPose(a, b, k){ a = poseOf(a); b = poseOf(b); return {L:mixArm(a.L, b.L, k), R:mixArm(a.R, b.R, k)}; }
 
-function bustBody(c){
+function bustBody(c, hem = 980){   // hem = where the jacket ends (a seated body: ~520)
+  const hw = hem < 980 ? 200 : 236;
   c.lineJoin = 'round'; c.strokeStyle = OL; c.lineWidth = 8;
   // jacket
-  const jacket = () => { c.beginPath(); c.moveTo(-48, 112); c.bezierCurveTo(-120, 130, -176, 150, -200, 210); c.bezierCurveTo(-222, 262, -228, 400, -236, 980); c.lineTo(236, 980); c.bezierCurveTo(228, 400, 222, 262, 200, 210); c.bezierCurveTo(176, 150, 120, 130, 48, 112); c.closePath(); };
+  const jacket = () => { c.beginPath(); c.moveTo(-48, 112); c.bezierCurveTo(-120, 130, -176, 150, -200, 210); c.bezierCurveTo(-222, 262, -228, 400, -hw, hem); c.lineTo(hw, hem); c.bezierCurveTo(228, 400, 222, 262, 200, 210); c.bezierCurveTo(176, 150, 120, 130, 48, 112); c.closePath(); };
   c.fillStyle = M.jacket; jacket(); c.fill();
   c.save(); jacket(); c.clip(); c.fillStyle = M.jacketD; c.beginPath(); c.moveTo(150, 140); c.bezierCurveTo(200, 200, 210, 400, 200, 980); c.lineTo(260, 980); c.lineTo(260, 120); c.closePath(); c.fill();
   c.fillStyle = M.jacketL; c.beginPath(); c.ellipse(-140, 200, 40, 14, -.5, 0, TAU); c.fill(); c.restore();
@@ -308,7 +309,7 @@ function bustBody(c){
   // shirt V + lapels
   c.fillStyle = M.shirt; c.beginPath(); c.moveTo(-54, 112); c.lineTo(0, 250); c.lineTo(54, 112); c.closePath(); c.fill(); c.stroke();
   c.fillStyle = M.jacketD; for (const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx*54, 112); c.lineTo(sx*92, 128); c.lineTo(sx*60, 220); c.lineTo(sx*96, 236); c.lineTo(sx*8, 340); c.lineTo(0, 252); c.closePath(); c.fill(); c.stroke(); }
-  ln(c, [[0, 252], [0, 980]], 6, OL);
+  ln(c, [[0, 252], [0, hem]], 6, OL);
   // "?" pin and pocket
   c.fillStyle = M.pin; circ(c, -120, 300, 28); c.fill(); c.lineWidth = 7; c.stroke();
   c.fillStyle = OL; c.font = '900 38px "Inter Display", Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', -120, 302);
@@ -345,7 +346,7 @@ function mauBust(c, x, y, s, p = {}){
   if (p.squash && p.squash !== 1){ c.translate(0, 600); c.scale(1/Math.sqrt(p.squash), p.squash); c.translate(0, -600); }
   const breath = Math.sin(t*2.4)*3;
   c.save(); c.translate(0, breath*.5);
-  bustBody(c);
+  bustBody(c, p.hem);
   c.restore();
   for (const [side, A] of [[-1, L], [1, Rr]]) if (!A.f) bustArm(c, side, A, t);
   c.save(); c.translate(p.headX || 0, (p.headY || 0) + breath*.2); c.rotate(p.tilt || 0);
@@ -408,5 +409,5 @@ function mauFull(c, x, y, s, p = {}){
   c.restore();
 }
 
-window.MAU = {OL, M, EXPR, GEST, ARMP, POSES, ARMS, mauHead, mauBust, mauFull, hand, mixPose, mixArm, poseOf, star, heart, limb, ln, circ};
+window.MAU = {OL, M, EXPR, GEST, ARMP, POSES, ARMS, mauHead, mauBust, mauFull, hand, hairPath, mixPose, mixArm, poseOf, star, heart, limb, ln, circ};
 })();
