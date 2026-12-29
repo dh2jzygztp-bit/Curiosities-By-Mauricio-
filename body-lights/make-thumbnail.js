@@ -1,0 +1,25 @@
+// node body-lights/make-thumbnail.js  ->  body-lights/thumbnail.jpg (1280x720)
+// thumb/plate.png + thumb/icon.png = the picture made with vidIQ (body, words, light), without its head and turned round, so YouTube's time label (bottom right) never covers the light.
+// Mauricio's head is ours: vidIQ gave him the hair of the reference picture's character.
+const { chromium } = require('playwright'); const fs = require('fs'), KIT = __dirname + '/../Mauricio-New-Plantels'; const url = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
+const O = Object.assign({ cx: 318, cy: 291, s: 2.03, rot: .01, lw: .74, icon: 1.2, ix: 296, iy: 596, F: 1 }, JSON.parse(process.argv[2] || '{}')), OUT = process.argv[3] || __dirname + '/thumbnail.jpg';
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280*O.F, height: 720*O.F } }); p.on('pageerror', e => console.log('PAGE ERROR', e.message)); 
+  await p.goto('file://' + KIT + '/player.html?render=1&v=../ear-roach/video.js'); await p.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
+  await p.evaluate(async ({ plate, icon, O }) => { const img = async u => { const i = new Image(); i.src = u; await i.decode(); return i; }, P = await img(plate), I = await img(icon), W = 1280*O.F, H = 720*O.F, TAU = Math.PI*2, K = H/712, OX = -(1280*K - W)/2, OY = -4*K;
+    const mk = () => { const v = document.createElement('canvas'); v.width = W; v.height = H; return v; }, cv = mk(); cv.style.cssText = `position:fixed;left:0;top:0;width:${W}px;height:${H}px;max-width:none;max-height:none;z-index:9`; document.body.appendChild(cv); const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high';
+    c.setTransform(K, 0, 0, K, OX, OY); c.drawImage(P, 0, 0);
+    // the light, bigger, in the same place
+    c.save(); c.globalCompositeOperation = 'lighter'; c.translate(O.ix, O.iy); c.scale(1, .74); let g = c.createRadialGradient(0, 0, 10, 0, 0, 136); g.addColorStop(0, 'rgba(255,120,20,.30)'); g.addColorStop(.55, 'rgba(255,110,20,.14)'); g.addColorStop(1, 'rgba(255,110,20,0)'); c.fillStyle = g; c.fillRect(-140, -140, 280, 280); c.restore();
+    c.save(); c.globalCompositeOperation = 'lighten'; c.drawImage(I, O.ix - 130*O.icon, O.iy - 88*O.icon, 260*O.icon, 188*O.icon); c.restore();
+    // Mauricio's head on its own layer, warm shade instead of blue, thinner lines to match the hands
+    const M = MAU.M, keep = M.shade; M.shade = '#F6CFA4'; MAU.EXPR.luz = Object.assign({}, MAU.EXPR.oops, { mouth: 'none' });
+    const hv = mk(), h = hv.getContext('2d'), d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'lineWidth'); Object.defineProperty(h, 'lineWidth', { get(){ return d.get.call(this); }, set(v){ d.set.call(this, v*O.lw); } });
+    h.setTransform(K, 0, 0, K, OX, OY); h.translate(O.cx, O.cy); h.rotate(O.rot); h.scale(O.s, O.s); MAU.mauHead(h, { expr: 'luz', look: [-.1, 1], t: 0 }); M.shade = keep;
+    h.save(); h.beginPath(); h.arc(0, 0, 97.4, 0, TAU); h.clip(); h.rotate(-O.rot); h.globalCompositeOperation = 'multiply'; g = h.createLinearGradient(0, 100, 0, 6); g.addColorStop(0, '#FFCB55'); g.addColorStop(.32, '#FFE0A0'); g.addColorStop(1, '#FFFFFF'); h.fillStyle = g; h.fillRect(-110, 6, 220, 100); h.restore();
+    { const y = O.my || 56, grin = () => { h.beginPath(); h.moveTo(-41, y + 1); h.quadraticCurveTo(-24, y - 17, 0, y - 17); h.quadraticCurveTo(24, y - 17, 41, y + 1); h.quadraticCurveTo(50, y + 13, 39, y + 20); h.quadraticCurveTo(20, y + 9, 0, y + 9); h.quadraticCurveTo(-20, y + 9, -39, y + 20); h.quadraticCurveTo(-50, y + 13, -41, y + 1); h.closePath(); }; // worried teeth: the corners go down
+      h.strokeStyle = MAU.OL; h.lineJoin = h.lineCap = 'round'; grin(); h.fillStyle = '#FFF8E8'; h.fill(); h.save(); grin(); h.clip(); h.lineWidth = 4.2; h.beginPath(); h.moveTo(-48, y + 13); h.quadraticCurveTo(-22, y - 4, 0, y - 4); h.quadraticCurveTo(22, y - 4, 48, y + 13); for (const x of [-27, -9, 9, 27]){ const e = Math.abs(x)/27; h.moveTo(x*.94, y - 20 + 10*e*e); h.lineTo(x*1.04, y + 12 + 8*e*e); } h.stroke(); h.restore(); h.lineWidth = 7; grin(); h.stroke(); }
+    // its glow, only where the old hair was (the glow round the shoulders is already in the picture)
+    const gv = mk(), q = gv.getContext('2d'); for (const [bl, al] of [[34, .95], [14, .8]]){ q.filter = `blur(${bl}px)`; q.globalAlpha = al; q.drawImage(hv, 0, 0); q.drawImage(hv, 0, 0); } q.filter = 'none'; q.globalAlpha = 1; q.globalCompositeOperation = 'source-in'; q.fillStyle = '#F2A548'; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'destination-in'; g = q.createLinearGradient(0, OY + 320*K, 0, OY + 392*K); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(0, 0, W, H);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = .82; c.drawImage(gv, 0, 0); c.globalAlpha = 1; c.drawImage(hv, 0, 0);
+  }, { plate: url(__dirname + '/thumb/plate.png'), icon: url(__dirname + '/thumb/icon.png'), O });
+  await p.screenshot({ path: OUT, type: 'jpeg', quality: 95 }); await b.close(); })();

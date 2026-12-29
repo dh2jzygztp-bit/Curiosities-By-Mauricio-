@@ -5,13 +5,15 @@
 - **Título:** `9 Warning Lights Your Body Has (One Never Turns On)` (51 caracteres). Otra opción: `Every Warning Light Your Body Has (One Never Turns On)` (54).
 - **La idea:** tu cuerpo es un carro y tiene luces de aviso. Son nueve señales que ves en ti cualquier día, de la que no es nada a la que es de ir al hospital hoy. Verde: ignórala. Amarilla: arréglalo esta noche. Roja: médico. La última es la más peligrosa y nunca se enciende.
 - **El error de siempre (regla 4):** ves la luz y cierras la chaqueta. Además, cada luz trae su propio error ("te falta leche", "fueron las zanahorias", "me habré dado un golpe").
-- **Miniatura:** `sketch.jpg` (`node make-sketch.js`): te abres la chaqueta y tienes encendida la luz del motor. Tres palabras: **YOURS IS ON**. Se entiende a 336 píxeles de ancho.
+- **Miniatura:** `thumbnail.jpg` (1280×720, `node make-thumbnail.js`): te abres la chaqueta y tienes encendida la luz del motor. Tres palabras: **YOURS IS ON**. Se entiende a 168 píxeles de ancho. El primer boceto está en `sketch.jpg`.
 
 ## Miniatura con vidIQ (pedido del usuario, 29 dic: "usa vid iq para la miniatura porfa, que elija entre las miniaturas ya investigadas por nosotros")
 
 - **Referencia elegida entre las 36 de `MINIATURAS_LARGOS.md`: la 14, "YOU WERE AWAKE"** ([QuietWhysofficial](https://www.youtube.com/watch?v=fJWjHT5V17U), 486.000 vistas contra 554 de lo normal). Es la única del cuerpo que ya usa lo de nuestro boceto: noche azul, brillo naranja y un muñeco de cara blanca. Se toman la luz, el acabado y las letras enormes; no su personaje, su cama ni sus palabras.
-- **Precio:** `vidiq_generate_thumbnail`, 22 créditos. Quedaban 39 el 29 dic a las 21:05 UTC, así que alcanza para un intento (retocarla cuesta otros 22). **Falta el sí del usuario.**
-- **Cómo pedirla:** nuestro `sketch.jpg` como `currentThumbnail` (se sube gratis con `vidiq_upload_image`), la 14 en `referenceImages` (`https://i.ytimg.com/vi/fJWjHT5V17U/maxresdefault.jpg`), el título del video, `purpose: thumbnail`, `orientation: landscape` y este encargo:
+- **Resultado:** el usuario dijo "Gastar 22 créditos" y salió a la primera (quedan 17). Original de vidIQ: <https://ai-thumbnails.s3.amazonaws.com/editor/2514523b-9d0e-4475-9f76-6ac536c55b85/22257d20-a42b-4a3b-82e7-4c0bc7b67688.png>. Acertó la luz, las letras y la chaqueta.
+- **Lo que hubo que arreglar a mano, sin gastar más:** (1) le puso a Mauricio el pelo de punta del personaje de la referencia, aunque el encargo decía que no: la cabeza es la del kit; (2) la luz era pequeña: 20 % más grande; (3) estaba a la derecha y el reloj del video ("8:05") le tapaba media luz en la lista de sugeridos: ahora él va a la izquierda y las letras a la derecha; (4) traía una raya negra arriba y abajo.
+- **Para la próxima:** lo importante, lejos de la esquina de abajo a la derecha, y contar con que la IA cambia la cara.
+- **Cómo se pidió:** nuestro `sketch.jpg` como `currentThumbnail` (se sube gratis con `vidiq_upload_image`), la 14 en `referenceImages` (`https://i.ytimg.com/vi/fJWjHT5V17U/maxresdefault.jpg`), el título del video, `purpose: thumbnail`, `orientation: landscape` y este encargo:
 
 > Redraw the CURRENT thumbnail (our own sketch) as a polished 2D cartoon YouTube thumbnail. Keep it the same picture: same man, same pose, same three words.
 > CHARACTER, keep exactly: round pure-white head with a thick black outline, black side-swept hair with a pointed quiff on the right, big round white eyes looking DOWN at his own chest, worried raised eyebrows, clenched teeth, one blue sweat drop, round white hands, dark-green jacket. No nose, no beard, no realistic skin.
