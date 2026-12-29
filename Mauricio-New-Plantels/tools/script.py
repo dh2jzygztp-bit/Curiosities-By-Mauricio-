@@ -6,9 +6,15 @@
 
 --story N  the number of the last sentence in which something still happens (see the printed list). What comes after it is
            the "tail": the sentences that only explain.
+
+The chain of questions (the user's rule, 29 Dec 2026: there is always a question, it gets its answer, and before that
+answer the next question is already open). Write it in questions.txt, next to narration.txt, one question per line:
+
+    1  3   What is blowing that bubble?        opened by sentence 1, answered by sentence 3
+
 It cannot tell a good story from a bad one: it only catches what is easy to forget.
 """
-import sys, re
+import os, sys, re
 
 args = [a for k, a in enumerate(sys.argv) if k and not a.startswith('--') and sys.argv[k-1] != '--story']
 story = int(sys.argv[sys.argv.index('--story') + 1]) if '--story' in sys.argv else None
@@ -40,6 +46,25 @@ if LONG:                                                      # where a long vid
         run = 0 if YOU.search(s) else run + 1
         if run > best: best, at = run, i
     say(best <= 14, f'el tramo más largo sin hablar de "you": {best} frases, de la {at - best + 2} a la {at + 1} (hasta 14)')
+
+# the chain of questions: the viewer must never have everything answered before the end
+path = os.path.join(os.path.dirname(os.path.abspath(args[0])), 'questions.txt'); n = len(S)
+start = [sum(map(wc, S[:i]))/RATE for i in range(n + 1)]       # when each sentence starts
+if not os.path.exists(path): say(False, 'falta questions.txt al lado del guion: qué frase abre cada pregunta y cuál la responde')
+else:
+    lines = [l.split(None, 2) for l in open(path) if l.strip() and not l.lstrip().startswith('#')]
+    Q = sorted((int(a), int(b), q.strip()) for a, b, q in lines)
+    print(f'\nPreguntas: {len(Q)} (█ abierta, ✓ respondida)')
+    for a, b, q in Q: print(f'  {a:2d} → {b:2d}  ' + ''.join('✓' if i == b else '█' if a <= i < b else '·' for i in range(1, n + 1)) + f'  {q}')
+    print()
+    wrong = [q for a, b, q in Q if not 1 <= a < b <= n]; say(not wrong, 'cada pregunta se abre y se responde más adelante' + (f': revisar {"; ".join(wrong)}' if wrong else ''))
+    say(Q[0][0] == 1, 'la primera se abre en la primera frase')
+    end = max(b for _, b, _ in Q)
+    alone = [f'la frase {b} responde "{q}" y no deja otra abierta' for a, b, q in Q if b != end and not any(x < b < y for x, y, _ in Q)]
+    say(not alone, 'antes de responder una, la siguiente ya está abierta' + (': ' + '; '.join(alone) if alone else ''))
+    say(end >= n - 1, f'la última se responde al final: frase {end} de {n}')
+    opens = sorted({a for a, _, _ in Q}) + [end]; gap, at = max((start[y - 1] - start[x - 1], x) for x, y in zip(opens, opens[1:])); most = 60 if LONG else 12
+    say(gap <= most, f'lo más que tarda en abrirse otra: {gap:.0f} s, desde la frase {at} (hasta {most} s)')
 if story: tail = 1 - sum(map(wc, S[:story]))/total; say(tail <= .28, f'lo que queda después de la historia: {100*tail:.0f} % (hasta 28 %)')
 print(f'\nFrases con "you": {sum(bool(YOU.search(s)) for s in S)} de {len(S)}. A mano: ¿el fotograma 0 enseña lo que sale mal? ¿Lo ha vivido el espectador? ¿Se puede actuar cada frase?')
 print('Guion OK.' if not bad else f'{bad} por revisar.')

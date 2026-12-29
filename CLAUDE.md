@@ -20,7 +20,8 @@
 2. **The first sentence is about "you"** and something happens to you.
 3. **Nothing stands still:** one shot per sentence, acted out, and no question at the end.
 4. **The topic comes first:** something that can happen to you, built on a mistake everybody makes.
+5. **There is always an open question** (29 Dec 2026). Every question gets its answer, and before that answer the next question is already open. The last answer comes in the last sentence and causes the first one again. Write the chain in `questions.txt`, next to `narration.txt`; `tools/script.py` checks it.
 
 **And the opening has to be as simple as possible, clear at a glance:** one character, one action, and the place where it happens, on a plain background. No signs, sparks, speed lines or extra characters in the first second. If a small, silent picture of frame 0 needs the sentence to be understood, take something out.
 
-Details and data: `RETENCION.md`, section 8.
+Details and data: `RETENCION.md`, sections 8 and 12.

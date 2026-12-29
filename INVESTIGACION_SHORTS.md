@@ -109,7 +109,7 @@ El usuario decidió volver a la serie "Why" con cosas de la vida cotidiana. Se m
 | Tema | Canales chicos con ×5 o más | Los mejores | Para nosotros |
 |---|---|---|---|
 | **Aguantarse un pedo** | 7 de 8 con "never hold in a fart"; 6 de 7 y 4 de 5 con otras | 3,5 M (14 días, canal de 7.680); 511.000 (6 días); 75.000 (3 días, canal de 705); 36.000 (5 días, de 108); 30.000 y 23.000 en un día | **El recomendado.** Lo hace todo el mundo, da risa y el dato es verdad |
-| **Tragarse el chicle** | 6 de 8, 3 de 8 y 1 de 8, según la búsqueda | 630.000 (4 días, canal de 187); 21.000 (3 días); 10.000 y 10.000 en un día | Bueno. Muchos se quedan en 1.200: el ángulo importa |
+| **Tragarse el chicle** | 6 de 8, 3 de 8 y 1 de 8, según la búsqueda (por la noche: 2, 3 y 1 de 8) | 665.000 (4 días, canal de 205); 21.000 (3 días); 10.000 y 10.000 en un día | **El siguiente** (`gum-evidence/`). Muchos se quedan en 1.200: el ángulo importa |
 | **Quitarle el moho al pan y comerse el resto** | 4 de 8 y 1 de 8 | 106.000 (5 días, canal de 170); 22.000 (13 días, de 22) | Bueno, con menos ola |
 | Aguantarse la caca | 3 de 5 | 318.000, 104.000, 89.000 (8 días, canal de 705), 25.000 | Es el mismo chiste que el del pedo: solo como segundo |
 | Frotarse los ojos | 3 de 8 | 19.000 en un día (canal de 1.140) | Primo de los ojos azules; con "ver estrellas", todos en 1.200 |

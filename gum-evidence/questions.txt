@@ -1,0 +1,8 @@
+# La cadena de preguntas: frase que la abre, frase que la responde, pregunta (las frases, como las numera tools/script.py)
+1   3   ¿Qué está soplando ese globo?
+2   14  ¿Cómo va a salir de ahí?
+4   11  ¿Por qué ruge, si no tienes hambre?
+6   7   ¿Por qué el estómago no puede con el chicle?
+12  22  ¿Cuál es el límite?
+17  28  ¿Qué tiene que ver tu cara con una valla?
+23  30  Entonces, ¿qué haces con el chicle?

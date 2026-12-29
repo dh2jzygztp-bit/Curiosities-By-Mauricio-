@@ -2,7 +2,7 @@
 
 **Por qué este tema:** lo eligió el usuario el 29 dic ("Guion del pedo") entre tres "Why" de la vida diaria. Es el que más sube en canales chicos ese día: con "never hold in a fart", 7 de 8 sacaron ×5 o más. Los mejores del tema: 3,5 millones en 14 días (canal de 7.680 suscriptores), 511.000 en 6 días, 75.000 en 3 (canal de 705), 30.000 y 23.000 en un día (canales de 18 y de 100). Y es un error que comete todo el mundo. **La ola está ahora:** cuanto antes salga, mejor.
 
-**Estado:** terminado el 29 dic, listo para subir (`out/fart-dentist_with_music.mp4`; textos en `upload.md`).
+**Estado:** publicado el 29 dic a las 18:05 UTC (`FoRn5eJndEc`; video en `out/fart-dentist_with_music.mp4`, textos en `upload.md`).
 
 **Lo que mandó el usuario para los dibujos (29 dic), y que gobierna el video entero:** "quiero que la animacion siga profundamente el guion, y no este sobre estimulada" y "lo mas simple posible con detalles en el fondo y lo principal en escena". Por eso cada plano enseña lo que dice su frase con una sola acción, lo principal va grande y delante, y el fondo está dibujado pero quieto y en tonos suaves. Se quitaron los chistes de fondo, los objetos que rebotan y las sacudidas de cámara, y hay 51 sonidos (el cachorro llevaba 255).
 

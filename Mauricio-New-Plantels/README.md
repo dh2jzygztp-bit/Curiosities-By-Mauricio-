@@ -30,7 +30,7 @@ Curiosities-By-Mauricio-/
 
    Then check the script before recording the voice (rules in `../RETENCION.md`, section 8). `N` is the last sentence in which something still happens:
    ```bash
-   python3 tools/script.py ../my-new-video/narration.txt --story N
+   python3 tools/script.py ../my-new-video/narration.txt --story N      # also needs questions.txt: the chain of questions (fixed rule 5 in ../CLAUDE.md)
    ```
    For a long video (8 to 9 minutes) use `--long` instead of `--story N`. Example: `../eight-bugs-night/`.
 1. Make the folder and copy `videos/_template.js` into it as `video.js`. Edit the shots.

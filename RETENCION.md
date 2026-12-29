@@ -94,7 +94,7 @@ Porcentaje de la curva de retención en cada segundo (leído de las capturas; lo
 
 1. **El tema toca al espectador:** su mascota, su casa, su cuerpo, su comida (tácticas 6 y 10). Si el animal es exótico, el video tiene que llegar al espectador antes del final ("Maybe you").
 2. **Un antagonista con un objetivo, presentado antes del segundo 10** (táctica 4): "it only wants one thing".
-3. **Siempre hay una duda abierta.** Cada 5–8 s se responde una duda y se abre otra (tácticas 3 y 9). Se revisa en el guion: al lado de cada frase, qué duda queda abierta.
+3. **Siempre hay una duda abierta.** Cada 5–8 s se responde una duda y se abre otra (tácticas 3 y 9). Se revisa en el guion: al lado de cada frase, qué duda queda abierta. **Desde el 29 dic es regla fija del usuario y se comprueba: sección 12.**
 4. **Nunca se cuenta el final antes del último tercio** (táctica 14). Prohibido: "This one didn't", "she's dead", "comes back to life" en el gancho.
 5. **Escalada hacia el espectador** (táctica 13): cada paso es más grande y más cercano que el anterior, y el espectador entra antes del segundo 30 (rata → gato → tú; después, hasta dónde llega: el mar, las nutrias, una ley).
 6. **La música cambia en el giro** (táctica 12): ligera o misteriosa hasta el giro, oscura después, con un golpe de sonido en el cambio. Hoy `tools/mix.py` mezcla una sola pista; hay que añadirle una segunda pista que entre en un segundo dado.
@@ -299,3 +299,32 @@ La clasificación se hizo sabiendo ya los resultados, así que la prueba de verd
 - Si dos de los cuatro primeros salen por debajo del 70 %, la receta está mal y hay que corregirla aquí.
 
 **Límites.** Son 14 videos y cambian varias cosas a la vez: los de arriba son también los de dibujo claro, y varios de los de abajo son del estilo oscuro de antes del 18 de diciembre. De otros canales no se puede hacer este ranking: YouTube solo le enseña ese número al dueño.
+
+## 12. Las preguntas, encadenadas (29 dic 2026, regla fija del usuario)
+
+Pedido: *"quiero que en los proximos guiones siempre haya una pregunta y que luego se resuelva y que antes de resolverse la anterior se haya habierto otra pregunta"*.
+
+**Lo que tiene que cumplir cada guion:**
+
+1. Siempre hay al menos una pregunta abierta. La primera se abre en la primera frase.
+2. Todas se responden dentro del video.
+3. La siguiente se abre **antes** de que se responda la anterior.
+4. La última se responde en la última frase, y esa respuesta provoca otra vez la primera (el bucle). Sigue sin haber ninguna pregunta al final.
+
+**Dos maneras de abrir una, y se mezclan:** decirla ("So why not gum?") o dejar algo sin explicar ("That's how your face ends up on a billboard."). Si se dicen todas, suena a examen.
+
+**Cómo se comprueba.** Al lado de `narration.txt` va `questions.txt`, con una línea por pregunta: la frase que la abre, la que la responde y la pregunta. `python3 tools/script.py ../VIDEO/narration.txt --story N` dibuja la cadena y no dice "Guion OK" si falta el archivo, si una respuesta deja al espectador sin nada pendiente, si la última no llega al final o si pasan más de 12 segundos sin abrir otra. (Los 12 segundos los pusimos nosotros, a partir de la regla 3 de la sección 5; el resto es la regla del usuario.)
+
+**Ejemplo, `../gum-evidence/` (el primero escrito entero así):**
+
+```
+   1 →  3  ██✓···························  ¿Qué está soplando ese globo?
+   2 → 14  ·████████████✓················  ¿Cómo va a salir de ahí?
+   4 → 11  ···███████✓···················  ¿Por qué ruge, si no tienes hambre?
+   6 →  7  ·····█✓·······················  ¿Por qué el estómago no puede con el chicle?
+  12 → 22  ···········██████████✓········  ¿Cuál es el límite?
+  17 → 28  ················███████████✓··  ¿Qué tiene que ver tu cara con una valla?
+  23 → 30  ······················███████✓  Entonces, ¿qué haces con el chicle?
+```
+
+**Por qué tiene sentido, y qué falta por ver.** Es el arreglo de lo que ya habíamos visto en la sección 3: "cada frase cierra su propia duda", y la gente se iba poco a poco entre los segundos 10 y 30 (la pitón, 1,6 puntos por segundo). En nuestro canal todavía no está probado: el del chicle es el primero con la cadena entera. A las 48 h se mira su curva entre los segundos 10 y 30 contra la de la pitón y la del pedo.
