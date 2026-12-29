@@ -44,6 +44,10 @@ Curiosities-By-Mauricio-/
    ```bash
    python3 tools/pace.py ../my-new-video/out/my-new-video.mp4 ../my-new-video/words.json ../my-new-video/narration.txt --story N
    ```
+5. Check that every word still comes through with the effects and the song on top. A transcriber listens to the result and this lists what it writes differently from the script (it needs `pip install faster-whisper`). `tools/mix.py` only measures loudness and can miss a covered word:
+   ```bash
+   python3 tools/hear.py ../my-new-video/out/my-new-video_with_music.mp4 ../my-new-video/narration.txt
+   ```
 
 Paths inside a video script (`voice`, `env`, `img`) are relative to that script's folder. Scripts inside `videos/` still work and render to `out/`.
 
@@ -58,7 +62,7 @@ A shot looks like this:
 - `tpl`: which template (see below). `dur`: seconds (each template has a default).
 - `in`: transition into the shot: `cut` (default) `flash` `whip` `zoom` `swirl` `slide` `blur` `iris`.
 - `beats`: `[time, expression, pose]` changes during the shot. Mauricio snaps into each one with a little overshoot, cut-out style.
-- `say`: the caption. Words pop in one by one, and `*stars*` make a word red. Write `1962|nineteensixtytwo` to show "1962" but time it like the spoken words.
+- `say`: the caption. Words pop in one by one, and `*stars*` make a word red. Write `1962|nineteensixtytwo` to show "1962" but time it like the spoken words. `T.~rex` is one caption word with a space in it, so "T." and "rex" show up together.
 - `capY:560`: move the captions of this shot up or down (the default is 1230, mid-screen), so they don't cover a face.
 - `hits:[0.8]` adds a punch zoom, shake and impact sound at 0.8 s. `push:0.1` sets the slow camera push-in.
 - `sfx:[[0.5, 'sting', 1], [1.2, 'heart', .7, 2.0]]` on a shot places sound effects by hand (time in the shot, kind, gain, and a length for the long ones). The same list on the video (`sfx:` next to `shots`) takes absolute times; `noCutSfx:true` removes the automatic tick on every cut. Kinds: whoosh, pop, tick, hit, boom, stamp, ding, alarm, rumble, intro (the opening sting for frame 0: a whoosh into a deep hit at 0.26 s, never ducked under the voice), drop (the other opener for frame 0: a loud, deep falling whistle, then a heavy crash and a long rumble, about 3 s in all; the crash comes at the second given as its length, default 0.75; never ducked, and loud on a phone speaker too; land the falling thing on screen on that frame), and for dark or nature videos fall (dirt falling plus a thud), buzz (insect wings), sting, heart (heartbeat), crunch, squish, splash (something falls into water), scrape (pebbles), kick, creep (rising dread), night (wind and far crickets, for the whole video) and drone (low bed). For small animals and gags: skitter (little legs running), dryer (hair dryer), sizzle (frying), glug (thick liquid), plip (one drop), spray (aerosol), snore, shing (a blade is drawn), horn (train) and drums (a drum solo: hits at 0, .24, .42, .6, .84, 1.02 and 1.2 s), whine (a mosquito by the ear), boing (a spring), moles (ten pops that climb a scale, for ten things that appear one after the other), musicbox (a cradle song of our own), shutter (an old camera), tada (two brass chords), toot (a rude bubble) and gasp (small chests filling with air). Example: `../jewel-wasp/video.js`.
@@ -224,6 +228,10 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
   - The blanket is a character: `bf: {mood, open, look}` is its face, `wet`, `fat`, `ic` and `fl` (each 0–1) soak it, swell it, freeze it and dry it. Also spread out (`sheet`), folded (`bundle`) or frozen into a pizza (`pizza`).
   - `ST2.ice(c, x, y, s, fn)` puts anything in a block of ice, `ST2.kit` is a kitten stuck by the tail (`taut: 1` = the tail stretches like a rubber band), `ST2.fluffy` a long-haired cat (`fr` frozen, `puff` blow-dried).
   - `STS` has the places (`night`, `mont`, `rink`, `room`, `couch`, `house`, `clinicS`) and the props (`card` = a review with stars, `phone`, `washer`, `loo`, `thermo`, `digi`, `bale`, `pileS`, `monthP`…). The full list is at the top of each file. Word times come from `window.STX`, written by `../cat-blanket/gen.js`.
+- **`chick2d-art.js` (`CK`), `chick2d-sets.js` (`CKS`), `chick2d-scenes.js`:** a hen that walks like a T. rex, the red T. rex and a chick. Used in `../chicken-tail/`.
+  - The hen: `CK.faceF` (huge face, front view: `gape` opens the beak, `inside` / `out` draw what is in her throat or comes out of it), `CK.henS` (side view: `post` 0 = a normal hen → 1 = T. rex walk, `tail`, `vest`, `wing`) and `CK.henF` (standing, front view, `wings` left and right). Eyes: `eye`, `look`, `blink`.
+  - The red T. rex: `CK.rexF` (head from the front, `jaw`) and `rexB` in the scenes file (whole body on a catwalk). `CK.tailD` is the red tail on its own (`wood: 1` = a plain stick). Also `chick` (with its velcro jacket), `shell`, `dog` (on two legs, with a suitcase), `nug` and `nugRex` (nuggets).
+  - `CKS` has the places (`kitchen`, `dino`, `pawn`, `bath`, `runway`, `street`, `freezer`) and the props (`fridge`, `glassW`, `bill`, `heap`, `jk` = a tiny jacket, `micro`, `cleaver`, `coin`…). The full list is at the top of each file. Word times come from `window.CKX`, written by `../chicken-tail/gen.js`.
 - **Never call `inked()` inside another `inked()`:** they share one hidden canvas and the outer drawing disappears. Draw the prop before or after, or with plain lines.
 - **Scene names are shared by all art files, and the last file loaded wins.** Give the scenes of a new video their own prefix. Known clash: `dunk-art.js` overrides several scenes of `smilo-art.js`, so re-rendering `../sabertooth-cat/` today would show fish scenes.
   - `Pup.set({len, fin, tf, nose, bite, hl}, …)`: each part goes 0..1 from dog to Basilosaurus; `hl` paints a part lime while it changes.

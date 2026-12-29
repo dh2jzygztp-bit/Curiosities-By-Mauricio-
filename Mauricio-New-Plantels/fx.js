@@ -320,7 +320,7 @@ function drawCaptions(c, t, chunks, o = {}){
   }
   if (o.one){ // one word at a time, centred, soft shadow (documentary style); hot words use o.hot
     const ws = ch.words; let cur = null; for (let i = 0; i < ws.length; i++) if (t >= ws[i].s - .03) cur = ws[i];
-    if (!cur) return; const k = pop(t, cur.s - .03, .12), word = cur.d.toUpperCase(), sz = size*(o.oneScale || 1);
+    if (!cur) return; const k = pop(t, cur.s - .03, .12), word = cur.d.toUpperCase().replace(/~/g, ' '), sz = size*(o.oneScale || 1);   // ~ = a space inside one word: 'T.~rex'
     c.save(); c.font = `900 ${sz}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineJoin = 'round'; c.translate(W/2, y0); c.scale(lerp(.85, 1, k), lerp(.85, 1, k));
     c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 18; c.shadowOffsetY = 4; c.lineWidth = sz*.1; c.strokeStyle = 'rgba(0,0,0,.55)'; c.strokeText(word, 0, 0);
     c.fillStyle = cur.hot ? (o.hot || '#F5C542') : '#FFFFFF'; c.fillText(word, 0, 0); c.restore(); return;

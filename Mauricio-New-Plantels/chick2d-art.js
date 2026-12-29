@@ -21,13 +21,13 @@ function combF(g, x, y, s, o = {}){ g.save(); g.translate(x, y); g.scale(s, s); 
 
 // ---------------------------------------------------------------- THE FACE, front view, huge (the opening). Origin = between the eyes; ~700 px wide at s = 1, its neck goes down to y = 900.
 // o: t, eye, eyeR (the other one), look, blink, gape 0..1 (how open the beak is), inside(g) = what is in its throat (drawn inside the beak), out(g) = what comes out (drawn over the beak), comb (wobble), wat (wattles swing)
-const HEADF = [[0, -322], [128, -312], [232, -246], [292, -134], [310, 10], [316, 150], [340, 300], [392, 470], [470, 700], [560, 960], [-560, 960], [-470, 700], [-392, 470], [-340, 300], [-316, 150], [-310, 10], [-292, -134], [-232, -246], [-128, -312]];
+const HEADF = [[0, -322], [128, -312], [232, -246], [292, -134], [310, 10], [316, 150], [340, 300], [392, 470], [470, 700], [556, 960], [700, 1420], [-700, 1420], [-556, 960], [-470, 700], [-392, 470], [-340, 300], [-316, 150], [-310, 10], [-292, -134], [-232, -246], [-128, -312]];
 function beakF(k, d = 0){ const w = lerp(96, 214, k) + d, up = lerp(34, -66, k) - d, dn = lerp(150, 420, k) + d, cy = lerp(76, 150, k); return [[0, up], [w*.3, up + (cy - up)*.22], [w*.8, lerp(up, cy, .74)], [w, cy + 4], [w*.84, lerp(cy, dn, .32)], [w*.36, lerp(cy, dn, .82)], [0, dn], [-w*.36, lerp(cy, dn, .82)], [-w*.84, lerp(cy, dn, .32)], [-w, cy + 4], [-w*.8, lerp(up, cy, .74)], [-w*.3, up + (cy - up)*.22]]; }
 function faceF(g, o = {}){ const t = o.t || 0, k = o.gape ?? 1, lk = o.look || [0, 0], er = o.eyeS || 98, L = (w = 8) => line(g, w, OL);
   combF(g, 0, -296 - 10*k, 1.12, {w: o.comb || 0});
   path(g, HEADF); g.fillStyle = rg(g, -40, -60, 60, 760, [[0, '#FFFFFF'], [.42, '#F6F9FF'], [.74, P.sh], [1, P.lo]]); g.fill();
   // neck feathers: rows of soft scallops
-  g.save(); path(g, HEADF); g.clip(); for (let r = 0; r < 5; r++) for (let i = -5; i <= 5; i++){ const x = i*104 + (r % 2 ? 52 : 0), y = 470 + r*104 + Math.abs(i)*-9; if (Math.abs(x) < 210 && r < 1) continue; g.beginPath(); g.arc(x, y, 52, .1*Math.PI, .9*Math.PI); line(g, 6, '#B9C7E2'); } g.restore();
+  g.save(); path(g, HEADF); g.clip(); for (let r = 0; r < 9; r++) for (let i = -6; i <= 6; i++){ const x = i*104 + (r % 2 ? 52 : 0), y = 470 + r*104 + Math.abs(i)*-9; if (Math.abs(x) < 210 && r < 1) continue; g.beginPath(); g.arc(x, y, 52, .1*Math.PI, .9*Math.PI); line(g, 6, '#B9C7E2'); } g.restore();
   // cheeks
   g.fillStyle = 'rgba(255,120,130,.28)'; for (const q of [-1, 1]){ g.beginPath(); g.ellipse(q*262, 70, 40, 26, 0, 0, TAU); g.fill(); }
   partsF(g, o); }
