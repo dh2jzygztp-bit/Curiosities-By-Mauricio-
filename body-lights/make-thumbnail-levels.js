@@ -1,18 +1,19 @@
-// node body-lights/make-thumbnail-levels.js [levels|shades|nail] ['{"option":value}'] [OUT.jpg]   (1280x720)
-//   levels  four small steps and a giant level 5: half of his face smiles, the other half is a skull  ->  thumbnail.jpg
-//           (the big face, thumb-eyes/level5.jpg, was made with vidIQ from our own sketch: '{"sketch":1}' draws the sketch)
+// node body-lights/make-thumbnail-levels.js [levels|scream|shades|nail] ['{"option":value}'] [OUT.jpg]   (1280x720)
+//   levels  four small steps and a giant level 5: he smiles while a skull with claws tears his face open from inside  ->  thumbnail.jpg
+//           (the big face is thumb-eyes/level5.jpg: make-level5.js draws it over the vidIQ picture; '{"sketch":1}' draws the first sketch, '{"mark":"white"}' puts a white 5 on his hair)
+//   scream  the same, but he knows it                                                           ->  thumbnail-scream.jpg
 //   shades  he lowers his sunglasses and his eyes are yellow                                    ->  thumbnail-shades.jpg
 //   nail    the nail with the white spots (level 1) against the torn face (level 5)            ->  thumbnail-nail.jpg
 // The drawings are in thumb-art.js.
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'); const D = __dirname + '/', b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(f).toString('base64');
-const kind = process.argv[2] || 'levels', O = JSON.parse(process.argv[3] || '{}'), OUT = process.argv[4] || D + { levels: 'thumbnail.jpg', shades: 'thumbnail-shades.jpg', nail: 'thumbnail-nail.jpg' }[kind];
+const kind = process.argv[2] || 'levels', O = JSON.parse(process.argv[3] || '{}'), OUT = process.argv[4] || D + { levels: 'thumbnail.jpg', scream: 'thumbnail-scream.jpg', shades: 'thumbnail-shades.jpg', nail: 'thumbnail-nail.jpg' }[kind];
 (async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); p.on('pageerror', e => console.log('PAGE ERROR', e.message)); p.on('console', m => console.log(m.text()));
   await p.setContent(`<style>@font-face{font-family:LG;src:url(${b64(path.join(D, '../Mauricio-New-Plantels/fonts/LuckiestGuy.woff2'), 'font/woff2')})}body{margin:0;background:#fff}</style><body></body>`); await p.addScriptTag({ path: D + 'thumb-art.js' });
   await p.evaluate(async ({ hair, five5, kind, O }) => { const load = async u => { const i = new Image(); i.src = u; await i.decode(); return i; }, i = await load(hair), five = await load(five5); await document.fonts.load('80px LG'); const A = ART({ hair: i }), OL = A.OL, TAU = Math.PI*2, [cv, c] = A.layer(); document.body.appendChild(cv); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, 1280, 720);
     const text = (s, x, y, size, fill, o = {}) => { c.save(); c.translate(x, y); if (o.turn) c.rotate(o.turn); c.font = `${size}px LG`; c.textAlign = o.align || 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; if (o.line !== 0){ c.lineWidth = o.line || size*.16; c.strokeStyle = o.edge || OL; c.strokeText(s, 0, 0); } c.fillStyle = fill; c.fillText(s, 0, 0); const w = c.measureText(s).width; c.restore(); return w; };
     const box = (x, y, w, h, top, low, draw) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, top); g.addColorStop(1, low); c.fillStyle = g; c.fillRect(x, y, w, h); draw && draw(); c.restore(); };
     const put = (x, y, z, f, turn = 0) => { c.save(); A.at(c, x, y, z, turn); f(c); c.restore(); };
-    if (kind === 'levels'){ // four small steps and a giant level 5: his smile is torn like paper and there is a skull under it. "Half of you", half a face
+    if (kind === 'levels' || kind === 'scream'){ // four small steps and a giant level 5: his face is torn like paper and something is coming out. "Half of you", half a face
       const X = O.x || [0, 136, 284, 436, 604], Y = O.y || [520, 470, 418, 362], C = [['#5BD66F', '#21A443'], ['#FFE14A', '#F7B500'], ['#FFB03A', '#F57C00'], ['#FF5A4C', '#C8140F']], W = i => X[i + 1] - X[i], M = i => X[i] + W(i)/2, P = O.p || 940, PY = O.py || 402, Z = O.z || 1.4;
       if (!O.sketch) c.drawImage(five, O.fivex ?? 524, O.fivey ?? -40, O.five || 760, O.five || 760); else {   // the picture made with vidIQ from this sketch
       const T = []; let sd = O.seed || 7; const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647; for (let k = 0; k <= 27; k++) T.push([P + 6 + (k % 2 ? 13 : -13)*(.35 + rnd()*.95) + Math.sin(k*.5)*9, k*28 - 8]); const edge = () => T.forEach(([x, y]) => c.lineTo(x, y));
@@ -25,7 +26,8 @@ const kind = process.argv[2] || 'levels', O = JSON.parse(process.argv[3] || '{}'
       box(X[0], Y[0], W(0), 720 - Y[0], ...C[0], () => A.finger(c, M(0), Y[0] + 80, 100, 220)); box(X[1], Y[1], W(1), 720 - Y[1], ...C[1], () => A.bigEye(c, M(1), Y[1] + 184, 59));
       box(X[2], Y[2], W(2), 720 - Y[2], ...C[2], () => A.toilet(c, M(2), Y[2] + 208, 122)); box(X[3], Y[3], W(3), 720 - Y[3], ...C[3], () => put(M(3) + 9, Y[3] + 224, .54, q => { A.body(q); A.head(q, 'scared', { sweat: 0 }); }));
       c.fillStyle = OL; for (let k = 0; k < 4; k++){ if (k) c.fillRect(X[k] - 4, Y[k] - 4, 8, 724 - Y[k]); c.fillRect(X[k] - 4, Y[k] - 4, W(k) + 8, 8); } c.fillRect(X[4] - 4, Y[3] - 4, 8, 724 - Y[3]);
-      const S = [66, 70, 74, 84]; for (let k = 0; k < 4; k++) text(String(k + 1), M(k), Y[k] + S[k] - (k === 3 ? 2 : 0), S[k], '#FFFFFF'); text('5', O.fx || 784, O.fy || 186, O.fs || 186, O.fc || '#FFFFFF', { line: O.fl ?? 24 });
+      const S = [66, 70, 74, 84]; for (let k = 0; k < 4; k++) text(String(k + 1), M(k), Y[k] + S[k] - (k === 3 ? 2 : 0), S[k], '#FFFFFF'); if (O.mark === 'white') text('5', O.fx || 784, O.fy || 186, O.fs || 186, O.fc || '#FFFFFF', { line: O.fl ?? 24 });
+      else { const z = 196; c.save(); c.translate(1052, 214); c.rotate(.03); c.font = z + 'px LG'; c.textAlign = 'center'; c.lineJoin = 'round'; c.shadowColor = '#FF2A00'; c.shadowBlur = 46; c.lineWidth = 26; c.strokeStyle = '#140203'; c.strokeText('5', 0, 0); c.strokeText('5', 0, 0); c.shadowBlur = 0; const g = c.createLinearGradient(0, -z*.76, 0, 0); g.addColorStop(0, '#FFF3A6'); g.addColorStop(.42, '#FFB31F'); g.addColorStop(1, '#FF3A0A'); c.fillStyle = g; c.fillText('5', 0, 0); c.restore(); }   // the number burns on its forehead
       text(O.a || 'HALF OF YOU', 22, 112, O.sa || 98, '#0B0808', { align: 'left', line: 0 }); text(O.b || 'ARE HERE', 22, 224, O.sb || 118, '#E5190F', { align: 'left', line: 0 });
       c.strokeStyle = c.fillStyle = '#E5190F'; c.lineWidth = 24; c.beginPath(); c.moveTo(60, 292); c.quadraticCurveTo(290, 326, 508, 280); c.stroke(); c.save(); c.translate(546, 270); c.rotate(-.22); c.beginPath(); c.moveTo(34, 0); c.lineTo(-36, -42); c.lineTo(-36, 42); c.closePath(); c.fill(); c.restore();
     }
@@ -37,5 +39,5 @@ const kind = process.argv[2] || 'levels', O = JSON.parse(process.argv[3] || '{}'
       box(0, 0, 640, 720, '#5BD66F', '#21A443', () => A.finger(c, 320, 214, 330, 700)); box(640, 0, 640, 720, '#FFFFFF', '#FFFFFF', () => c.drawImage(five, O.nx ?? 590, O.ny ?? 0, O.n || 720, O.n || 720)); c.fillStyle = OL; c.fillRect(634, 0, 12, 720);
       text('LEVEL 1', 320, 150, 150, '#FFFFFF'); text('LEVEL 5', 960, 150, 150, '#FFFFFF');   // 1 = the lightest, 5 = the one you cannot see
     }
-  }, { hair: b64(D + 'thumb-eyes/hair.png', 'image/png'), five5: b64(D + 'thumb-eyes/level5.jpg', 'image/jpeg'), kind, O });
+  }, { hair: b64(D + 'thumb-eyes/hair.png', 'image/png'), five5: b64(D + (kind === 'scream' ? 'thumb-eyes/level5-scream.jpg' : 'thumb-eyes/level5.jpg'), 'image/jpeg'), kind, O });
   await p.screenshot(Object.assign({ path: OUT }, OUT.endsWith('jpg') ? { type: 'jpeg', quality: 95 } : {})); await b.close(); })();

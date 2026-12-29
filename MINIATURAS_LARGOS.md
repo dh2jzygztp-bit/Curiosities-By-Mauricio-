@@ -150,12 +150,13 @@ Pedido del usuario: "y si lo hacemos estilo como los niveles". Se miraron 28 vid
 - **Cinco mejor que nueve:** en una miniatura de teléfono, cinco escalones se ven y nueve no. Con dos señales por nivel el video dura lo mismo.
 - **No siempre funciona:** en el mismo canal de NIGHTMARES (1,82 millones), "Every Level of FEAR" se quedó en 24.000. Y se buscaron por esta forma, así que salen los que funcionaron: la tabla dice hasta dónde puede llegar, no la probabilidad.
 
-**Lo que se aprendió haciendo la nuestra** (el usuario echó para atrás tres versiones):
+**Lo que se aprendió haciendo la nuestra** (el usuario echó para atrás cuatro versiones):
 
 1. **El último nivel es el gancho.** Tiene que dar un golpe solo, sin leer nada y sin los demás escalones. Una cara sonriendo no es un gancho, aunque la idea ("te sientes bien y es el peor") sea buena.
 2. **Los escalones pequeños, una cosa cada uno, y todas distintas.** Una cara con un detalle no se entiende a 168 píxeles; un ojo, una uña o un inodoro, sí.
 3. **La esquina de abajo a la derecha es del reloj de YouTube:** ahí no puede ir nada importante.
 4. **vidIQ, para la pieza grande** (12 créditos), con nuestro boceto y nuestro personaje de referencia. La composición y las letras se hacen aparte.
+5. **Una calavera no asusta sola; asusta lo que hace.** La primera sonreía, limpia y clara, y parecía de Halloween. Lo que la volvió amenazante: el ceño que le tapa medio ojo, una brasa pequeña y no un sol, la boca abierta con colmillos de largos distintos, la frente en sombra, el fuego solo en el borde y, sobre todo, **unas garras que le abren la cara a él**: ya no son dos mitades, es algo que está saliendo. El número del último nivel va en lo que da miedo, no en la mitad tranquila.
 
 ### Las uñas con puntos blancos (29 dic)
 

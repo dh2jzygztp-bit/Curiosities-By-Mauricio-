@@ -1,0 +1,6 @@
+// node body-lights/make-level5.js   draws the face of level 5 -> thumb-eyes/level5.jpg (he smiles, he does not know) and thumb-eyes/level5-scream.jpg (he knows). The drawing is in level5-art.js.
+const { chromium } = require('playwright'); const fs = require('fs'); const D = __dirname + '/', web = f => 'data:image/webp;base64,' + fs.readFileSync(D + 'thumb-eyes/' + f).toString('base64');
+(async () => { const b = await chromium.launch(); for (const [good, out, O] of [['level5-good.webp', 'level5.jpg', { claw: 1, dim: 1 }], ['level5-blank.webp', 'level5-scream.jpg', { claw: 1, dim: 1, scared: 1 }]]){ const p = await b.newPage({ viewport: { width: 1536, height: 1536 } }); p.on('pageerror', e => console.log('PAGE ERROR', e.message));
+  await p.setContent('<style>body{margin:0;background:#fff}canvas{display:block}</style><body></body>'); await p.addScriptTag({ path: D + 'level5-art.js' });
+  await p.evaluate(async ({ good, paper, O }) => { const load = async u => { const i = new Image(); i.src = u; await i.decode(); return i; }; document.body.appendChild(EVIL(await load(good), O, await load(paper))); }, { good: web(good), paper: web('level5-paper.webp'), O });
+  await p.screenshot({ path: D + 'thumb-eyes/' + out, type: 'jpeg', quality: 94 }); await p.close(); } await b.close(); })();
