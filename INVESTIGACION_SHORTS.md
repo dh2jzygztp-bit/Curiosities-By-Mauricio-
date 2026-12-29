@@ -108,7 +108,7 @@ El usuario decidió volver a la serie "Why" con cosas de la vida cotidiana. Se m
 
 | Tema | Canales chicos con ×5 o más | Los mejores | Para nosotros |
 |---|---|---|---|
-| **Aguantarse un pedo** | 6 de 7, y 4 de 5 con otra búsqueda | 3,5 M (14 días, canal de 7.680); 511.000 (6 días); 75.000 (3 días, canal de 705); 36.000 (5 días, de 108); 30.000 y 23.000 en un día | **El recomendado.** Lo hace todo el mundo, da risa y el dato es verdad |
+| **Aguantarse un pedo** | 7 de 8 con "never hold in a fart"; 6 de 7 y 4 de 5 con otras | 3,5 M (14 días, canal de 7.680); 511.000 (6 días); 75.000 (3 días, canal de 705); 36.000 (5 días, de 108); 30.000 y 23.000 en un día | **El recomendado.** Lo hace todo el mundo, da risa y el dato es verdad |
 | **Tragarse el chicle** | 6 de 8, 3 de 8 y 1 de 8, según la búsqueda | 630.000 (4 días, canal de 187); 21.000 (3 días); 10.000 y 10.000 en un día | Bueno. Muchos se quedan en 1.200: el ángulo importa |
 | **Quitarle el moho al pan y comerse el resto** | 4 de 8 y 1 de 8 | 106.000 (5 días, canal de 170); 22.000 (13 días, de 22) | Bueno, con menos ola |
 | Aguantarse la caca | 3 de 5 | 318.000, 104.000, 89.000 (8 días, canal de 705), 25.000 | Es el mismo chiste que el del pedo: solo como segundo |
@@ -118,6 +118,8 @@ El usuario decidió volver a la serie "Why" con cosas de la vida cotidiana. Se m
 | Los que se quedan en 1.000–5.000 | de 0 a 2 de 8 | | Tic del ojo, moscas flotantes, hipo, oídos en el avión, ojos rojos en la piscina, bastoncillos, sonámbulos, cepillarse de noche, despertarse a las 3, la pierna dormida |
 
 **Ojo:** un "Why do you…?" que solo explica se queda casi siempre en la prueba de 1.000 a 1.400 vistas. Los que suben tienen un error que comete todo el mundo.
+
+**Elegido el 29 dic: el del pedo** (`fart-dentist/`). Al mirarlo por partes, no todo el tema sube igual: "never hold in a fart", 7 de 8 canales chicos con ×5 o más; con "out of your mouth" en el título, 2 de 8 y ninguno pasa de 20.000; "why do you fart more on a plane", casi todos en 1.200; el emperador romano, 21 videos y ninguno pasa de 3.500. El título lleva las palabras que suben; lo demás va dentro del video.
 
 **Datos comprobados para el del pedo:**
 
