@@ -7,6 +7,20 @@
 - **El error de siempre (regla 4):** ves la luz y cierras la chaqueta. Además, cada luz trae su propio error ("te falta leche", "fueron las zanahorias", "me habré dado un golpe").
 - **Miniatura:** `sketch.jpg` (`node make-sketch.js`): te abres la chaqueta y tienes encendida la luz del motor. Tres palabras: **YOURS IS ON**. Se entiende a 336 píxeles de ancho.
 
+## Miniatura con vidIQ (pedido del usuario, 29 dic: "usa vid iq para la miniatura porfa, que elija entre las miniaturas ya investigadas por nosotros")
+
+- **Referencia elegida entre las 36 de `MINIATURAS_LARGOS.md`: la 14, "YOU WERE AWAKE"** ([QuietWhysofficial](https://www.youtube.com/watch?v=fJWjHT5V17U), 486.000 vistas contra 554 de lo normal). Es la única del cuerpo que ya usa lo de nuestro boceto: noche azul, brillo naranja y un muñeco de cara blanca. Se toman la luz, el acabado y las letras enormes; no su personaje, su cama ni sus palabras.
+- **Precio:** `vidiq_generate_thumbnail`, 22 créditos. Quedaban 39 el 29 dic a las 21:05 UTC, así que alcanza para un intento (retocarla cuesta otros 22). **Falta el sí del usuario.**
+- **Cómo pedirla:** nuestro `sketch.jpg` como `currentThumbnail` (se sube gratis con `vidiq_upload_image`), la 14 en `referenceImages` (`https://i.ytimg.com/vi/fJWjHT5V17U/maxresdefault.jpg`), el título del video, `purpose: thumbnail`, `orientation: landscape` y este encargo:
+
+> Redraw the CURRENT thumbnail (our own sketch) as a polished 2D cartoon YouTube thumbnail. Keep it the same picture: same man, same pose, same three words.
+> CHARACTER, keep exactly: round pure-white head with a thick black outline, black side-swept hair with a pointed quiff on the right, big round white eyes looking DOWN at his own chest, worried raised eyebrows, clenched teeth, one blue sweat drop, round white hands, dark-green jacket. No nose, no beard, no realistic skin.
+> ACTION: he pulls his jacket open with both fists, like a superhero, and in the middle of his chest a car CHECK-ENGINE warning light (the classic orange engine-block symbol) is switched ON and glowing. That glow is the only light: warm orange rim light on his chin, hands and jacket edges.
+> BACKGROUND: plain dark navy night, nothing else. No dashboard, no car, no extra icons, arrows, circles, sparks or other people.
+> TEXT: only "YOURS IS ON", huge heavy rounded capitals with a thick black outline, on the left. "YOURS IS" in white, "ON" in the same glowing yellow-orange as the light. Spell it exactly. No other text or numbers.
+> From the reference image take ONLY the lighting and finish: deep navy night, warm orange glow around the figure, hand-painted shading, big bold letters. Do NOT copy its characters, bed, room or words.
+> It must read at phone size: his face and the orange light are the two biggest things.
+
 ## Cómo empieza y cómo termina
 
 - **Fotograma 0:** el mismo dibujo, sin palabras. "Your body just turned on a warning light. And you did what everybody does." Cierras la chaqueta.
