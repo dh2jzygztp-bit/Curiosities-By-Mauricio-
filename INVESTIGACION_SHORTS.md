@@ -131,7 +131,7 @@ El usuario decidió volver a la serie "Why" con cosas de la vida cotidiana. Se m
 
 ## 6. El plan
 
-1. **El tema se elige el mismo día en que se empieza**, con `tools/demand.py`. Se hace si al menos 3 canales chicos tienen ×5 o más en las dos últimas semanas.
+1. **El tema se elige el mismo día en que se empieza**, con `tools/demand.py --week --channels` y unas diez formas de decir el mismo tema. Se hace si más o menos 1 de cada 4 canales chicos pasa de 10.000 y el del medio saca el doble de lo suyo. (El criterio de antes, "al menos 3 canales con ×5", no servía: casi cualquier tema lo cumple. `RETENCION.md`, sección 13.)
 2. **Subirlo antes de que pasen unos 6 días del grande.** (Es lo que tardó nuestro pez; es un solo caso, no una ley.)
 3. **Copiar el ángulo que pega y contar otra historia** (`tools/others.py`: ninguna frase de 5 palabras igual).
 4. **Primeras palabras a "tú"** y 46–50 segundos, como hasta ahora.
@@ -168,4 +168,5 @@ Las páginas de vidIQ, Metricool y YouTube no se pueden abrir desde la nube: eso
 - El estilo de dibujo y los fotogramas se clasificaron a ojo, sin ver las vistas.
 - Las voces no se oyen: de los videos se leyó el título y lo que sale escrito en pantalla.
 - Se hicieron unas 20 pruebas; con tantas, alguna puede salir bien por suerte.
+- **Las tablas de la sección 5 usan pocas búsquedas por tema.** Medidos otra vez el 29 dic por la noche con diez formas de decirlo, el chicle y el pedo bajan mucho, y suben el bicho en el oído y el bastoncillo (`RETENCION.md`, sección 13).
 - YouTube ya no deja abrir las páginas de cada Short sin entrar con una cuenta. No se intentó saltarlo.

@@ -1,0 +1,89 @@
+# Videos largos de nuestro nicho que explotaron, y sus miniaturas (29 dic 2026)
+
+Pedido del usuario: "busca canales con videos largos que explotaron en este mismo nicho y presentame las miniaturas. puede ser un solo hit y que luego cambiasen de miniatura, quiero las que tuvieron un boom."
+
+Se le enseñaron 36 miniaturas en tres láminas, y una cuarta con el video del boom al lado de lo que ese canal subió después. Las imágenes son de otros canales: no están en el repositorio.
+
+## Cómo se buscó
+
+- 118 búsquedas en inglés (bichos, cuerpo, sueño, mascotas, animales, dinosaurios y "what if") y los canales de Shorts de `INVESTIGACION_SHORTS.md`: unos 3.000 canales leídos, gratis.
+- **Explotó** = 100.000 vistas o más y al menos 6 veces lo normal de su propio canal (en las 36, de 12 a más de 10.000 veces). "Lo normal" es la mediana de sus últimos videos largos, sin contar el del boom.
+- Hay 2.021 videos así en 706 canales. Las 36 se eligieron a mano: temas como los nuestros, la mayoría dibujadas, y canales pequeños cuando se pudo.
+
+## Las 36
+
+| Nº | Canal (suscriptores) | Video | Vistas | Lo normal | Qué dice la miniatura | Miniatura cambiada |
+|---|---|---|---|---|---|---|
+| 1 | @InsectExplained (3.840) | [Every Bug In Your House Ranked, From Harmless To Get Out Now](https://www.youtube.com/watch?v=lU55hDAfTZM) | 1.368.000 | 446 | THE SMALL ONE IS WORSE |  |
+| 2 | @BennyGoesWild3 (11.000) | [From the Most Harmless House Spider to the One That Can Bite Through Your Shoe](https://www.youtube.com/watch?v=tffvolxtukQ) | 891.000 | 71.000 | cuadrícula de 8 arañas; una tapada con “???” y BITES THROUGH SHOES |  |
+| 3 | @MrYasei (5.380) | [Every House Fly Type Explained in 10 minutes](https://www.youtube.com/watch?v=KAMlZLzzEUU) | 583.000 | 857 | cuadrícula de 8 moscas con su nombre | día 85 |
+| 4 | @AntLoreYT (2.780) | [Why It Sucks To Be Born As A Fire Ant Queen](https://www.youtube.com/watch?v=wgP_kGLG2WM) | 691.000 | 6.200 | THE THRONE IS A TRAP… |  |
+| 5 | @showermath (2.240) | [What If Every Ant on Earth Declared War on Humans? (2.4 Million Each)](https://www.youtube.com/watch?v=hjhIwYUiUHY) | 537.000 | 179 | RUN. |  |
+| 6 | @BusyBodyToons (1.990) | [What Happens When a Bug Crawls Into Your Ear?](https://www.youtube.com/watch?v=1Nrq29iTaRk) | 132.000 | 3.900 | BUG IN MY EAR! y un reloj, 2:47 AM |  |
+| 7 | @BonaOF (119.000) | [Every Body Glitch Explained](https://www.youtube.com/watch?v=6XIh4jZhTto) | 5.330.000 | 12.000 | cuadrícula de 8 dibujos con su nombre |  |
+| 8 | @JustCuriousVideos (8.650) | [7 weird body parts ◀and their real purpose](https://www.youtube.com/watch?v=9wL13pIzb3M) | 1.158.000 | 1.400 | What is THIS?! |  |
+| 9 | @theinsighter77 (4.930) | [Every Body Glitch Explained — Brain Freeze to Sleep Paralysis](https://www.youtube.com/watch?v=cH_ms2Kg-Po) | 995.000 | 2.300 | cuadrícula de 10 dibujos con su nombre | día 41 |
+| 10 | @SaikomanExplainer (2.320) | [Every Useless Body Part That's Actually Saving Your Life (Explained)](https://www.youtube.com/watch?v=YS8j_KScHoE) | 883.000 | 972 | WITHOUT THESE, YOU’RE DONE! y 10 dibujos |  |
+| 11 | @decodedmindsss (64.000) | [EVERY LEVEL OF DREAMING](https://www.youtube.com/watch?v=Fue130RyEfo) | 5.707.000 | 8.500 | MOST PEOPLE STOP HERE |  |
+| 12 | @DarwinsLab (57.000) | [The 5 Levels of Dreams](https://www.youtube.com/watch?v=70uiojFntuc) | 4.055.000 | 7.400 | 5 columnas: level 1 a level 5 |  |
+| 13 | @SticklyExplains (60.000) | [Why Do Predators Ignore Sleeping Humans?](https://www.youtube.com/watch?v=XWQz7Fh2X58) | 2.237.000 | 602 | WHY NOT ATTACK? |  |
+| 14 | @QuietWhysofficial (2.360) | [Every Weird Thing Your Body Does While You Sleep](https://www.youtube.com/watch?v=fJWjHT5V17U) | 486.000 | 554 | YOU WERE AWAKE |  |
+| 15 | @Dogunee97 (50.000) | [Your Dog Doesn’t See You as Human – (Here’s What You Really Are to Them)](https://www.youtube.com/watch?v=qNa4rnSkfBY) | 3.835.000 | 5.000 | THIS IS WHAT YOUR DOG SEES! |  |
+| 16 | @quark5050 (22.000) | [What Do Animals Think Of Humans?](https://www.youtube.com/watch?v=vIqTRyX-cq0) | 2.529.000 | 15.000 | WHAT DO THEY THINK? |  |
+| 17 | @UncannyShift2D (373) | [Your Cat Thinks You’re Just Useless Big Cat 🐱](https://www.youtube.com/watch?v=1TL0__1NoNY) | 246.000 | 635 | HER RATING 1/10 | día 12 |
+| 18 | @TheBudgieMind (7.810) | [Your Budgie Doesn't See You as a Human (Science Finally Explains)](https://www.youtube.com/watch?v=SNiycqdE3h4) | 193.000 | 934 | WHAT IT SEES | día 13 |
+| 19 | @TommySpeaksFacts (6.810) | [10 CUTE Animals You Should NEVER Touch (#1 Looks Like a Teddy Bear)](https://www.youtube.com/watch?v=POoyGM7Q3FU) | 1.277.000 | 60.000 | DON’T TOUCH. |  |
+| 20 | @Bioquiry (1.850) | [Why Do Some Animals Look Calm While Being Eaten Alive?](https://www.youtube.com/watch?v=xkW3lhCWOPE) | 1.342.000 | 122 | NO REACTION?! |  |
+| 21 | @FramedFurry (1.030) | [Worst Animal Parents In The Animal Kingdom — Part 1](https://www.youtube.com/watch?v=16YAIabRqJw) | 207.000 | 89 | Worst Animal Parents |  |
+| 22 | @YouvsAnimals (2.890) | [Never Put Your Finger Near These 10 Animals 😨](https://www.youtube.com/watch?v=aE7TPLHzpvw) | 118.000 | 547 | sin palabras: el dedo delante de la tortuga |  |
+| 23 | @the_thought_vortex (27.000) | [How Humans Accidentally Created Dogs](https://www.youtube.com/watch?v=UHmfCIZCPjk) | 2.644.000 | 877 | HOW HUMANS ACCIDENTALLY CREATED DOGS |  |
+| 24 | @BradikininVideos (69.000) | [If Your Cat Ever Watches You Sleep… DO NOT OPEN YOUR EYES](https://www.youtube.com/watch?v=JGRGlHESsXw) | 1.893.000 | 64.000 | DON’T MOVE | día 8 |
+| 25 | @LionExplorer.studio (1.260) | [Every Banned Dog Breed Explained in 15 Minutes](https://www.youtube.com/watch?v=MClX_DvGv10) | 778.000 | 423 | cuadrícula de 6 perros con su nombre, uno en rojo |  |
+| 26 | @OccamHQ (3.380) | [How Long Would Your Pet Survive in the Wild?](https://www.youtube.com/watch?v=thtoMGvpWIU) | 556.000 | 17.000 | 1 DAY / 3 DAYS / ??? |  |
+| 27 | @Inkexplainer96 (193.000) | [What Did Ancient Humans Actually Do All Day?](https://www.youtube.com/watch?v=49_Ph2q6uIM) | 19.704.000 | 318.000 | NO JOBS | día 11 |
+| 28 | @FossilVideos (66.000) | [How Long You’d Last in Every Prehistoric Era](https://www.youtube.com/watch?v=nAWpLtG-kNs) | 14.282.000 | 152.000 | 12 Minutes | día 2 |
+| 29 | @Mavora-917 (70.000) | [12 Ancient Monsters That Ruled the Earth](https://www.youtube.com/watch?v=ltQ7R14zz4E) | 5.170.000 | 21.000 | EXTINCT / ALIVE | día 19 |
+| 30 | @StickManiaw (26.000) | [What If a Giganotosaurus Was Born Today?](https://www.youtube.com/watch?v=e7KTkJZ22oI) | 2.381.000 | 88.000 | NOT THE KING | día 7 |
+| 31 | @Jurassiko11 (9.070) | [How Long Would Prehistoric Predators Survive in Today's World](https://www.youtube.com/watch?v=JIwV_02LsGs) | 950.000 | 36.000 | tabla: MONTHS / WEEKS / DAYS / ? | día 2 |
+| 32 | @BackFromExtinction24 (1.560) | [What If an Ankylosaurus Was Born Today?](https://www.youtube.com/watch?v=qa8U7FpCyEI) | 286.000 | 16.000 | WRONG MEAL | día 11 |
+| 33 | @RaphExplores (92.000) | [What If You Were Born With the Genetics of EVERY Animal?](https://www.youtube.com/watch?v=gvF0sq_nFiw) | 2.517.000 | 79.000 | BORN LIKE THIS. |  |
+| 34 | @OddbitExplores (1.120) | [What If You Could Turn Into ANY Animal You Touched?](https://www.youtube.com/watch?v=sp0jQBu_5cM) | 357.000 | 1.300 | 61 MPH |  |
+| 35 | @WhatIfChannnel (851) | [What If You Could Turn Into ANY Animal?](https://www.youtube.com/watch?v=5axfqrNf9hw) | 280.000 | 684 | ANY ANIMAL? |  |
+| 36 | @WhatIfLeoDid (823) | [What If You Couldn't Pee for 30 Days?](https://www.youtube.com/watch?v=uV_gzgCKRqs) | 163.000 | 407 | 45 liters.. all at once | día 12 |
+
+"Miniatura cambiada": la actual se subió ese día después de publicar el video, así que la del primer día era otra.
+
+## Qué se repite (contado a ojo)
+
+- **Una sola escena con pocas palabras** en 26 de 36, casi siempre con un personaje o un animal enorme. En la mitad de las 36 hay tres palabras o menos.
+- **La frase no repite el título: cuenta otra cosa.** "RUN." con "What If Every Ant on Earth Declared War on Humans?"; "YOU WERE AWAKE" con "Every Weird Thing Your Body Does While You Sleep"; "THE SMALL ONE IS WORSE" con "Every Bug In Your House Ranked".
+- **Cuadrícula o paneles** en 10 de 36: de 6 a 10 dibujos con su nombre sobre fondo claro ("Every … Explained"), o comparaciones ("1 DAY / 3 DAYS / ???"). Varias dejan una casilla con misterio.
+
+## Lo que la miniatura no explica
+
+- **Con el mismo estilo, el siguiente video no explota.** InsectExplained: 1,4 millones y luego 34.000, 16.000, 11.000 y 29.000 con miniaturas gemelas. YouvsAnimals: 118.000 y luego 332, 465, 1.400 y 525. WhatIfChannnel: 280.000 y luego 1.179, 492, 657 y 336.
+- **Cambiar de estilo tampoco lo trajo de vuelta.** MrYasei tuvo 583.000, 334.000 y 107.000 con la cuadrícula blanca; al dejarla (noviembre), nunca pasó de 1.900, aunque ya venía bajando. FramedFurry: 207.000 con un dibujo sencillo y menos de 3.000 con fotos negras. UncannyShift2D: 246.000 y luego menos de 1.000.
+- Como se eligieron por tener un boom, es normal que lo de después sea menos. Lo que sí queda claro es que el estilo solo no basta.
+
+## Temas que explotaron en varios canales
+
+- **Cómo te ve tu mascota o qué piensan de ti los animales:** 10 canales distintos (de 143.000 a 3,8 millones). "Your Dog Doesn't See You as Human" funcionó casi con el mismo título en perros, gatos y periquitos. Son Dogunee97, quark5050, Meowtopia-k8z, Felunee, ColeExplains09, ExplainInPaint1, bobbydoggyy, UncannyShift2D, TheBudgieMind y CatClub5. Comprobado aparte, en canales de menos de 100.000 suscriptores y sin contar los videos que encontraron nuestras búsquedas: 4 de 31 de este tema llegaron a 50.000 vistas y 10 veces lo normal (13 %), contra el 4,6 % de los 11.057 videos largos. Son pocos: es una pista, no una prueba.
+- **Los peores padres del reino animal:** 5 canales (de 207.000 a 1,8 millones), cuatro de ellos desde noviembre.
+- **"Every … Explained":** 7,8 % contra 4,6 % (593 videos).
+- **Dormir y soñar:** 2,3 %, por debajo de lo normal, aunque los que pegan son enormes. **Bichos:** 4,7 %, lo normal.
+
+## Las miniaturas cambiadas
+
+- 12 de las 36 no son las del primer día (3, 9, 17, 18, 24, 27, 28, 29, 30, 31, 32 y 36). En 7 de ellas la actual llegó entre los días 7 y 13, lo que encaja con la prueba A/B de miniaturas de YouTube, que dura hasta dos semanas ([YouTube](https://support.google.com/youtube/answer/13861714)). Que fuera eso es una suposición.
+- Esa prueba solo sirve para videos largos públicos, desde una computadora y con las funciones avanzadas activadas. Para "8 Bugs…" se podría usar.
+- **Cómo se sabe, gratis:** la cabecera `etag` de `https://i.ytimg.com/vi/ID/maxresdefault.jpg` es la hora en que se subió la miniatura actual (segundos desde 1970). Se compara con la fecha de publicación del RSS del canal (`feeds/videos.xml?channel_id=…`, o `playlist_id=UULP…` para los más vistos).
+- La miniatura original no se puede ver ahí. vidIQ la guarda (`vidiq_video_change_history`, 5 créditos por video: preguntar antes).
+
+## Para "8 Bugs That WILL Crawl on You While You Sleep"
+
+La nuestra ("CLOSE YOUR MOUTH", tu cara durmiendo y la araña) ya va en esa línea: una cara enorme y tres palabras que no están en el título. El 29 de diciembre llevaba 19 horas y 38 vistas: es pronto para culpar a la miniatura. Si se quiere probar otra, los dos estilos que más se repiten en bichos son la cuadrícula con una casilla de misterio y el bicho gigante con una frase corta.
+
+## Límites
+
+- La búsqueda de YouTube enseña antes lo que ya funcionó, y se eligió a mano entre los éxitos: esto dice cómo son los que explotaron, no por qué.
+- No se vieron los clics ni las impresiones de nadie, que es lo que mide de verdad una miniatura.

@@ -22,6 +22,10 @@ Curiosities-By-Mauricio-/
    ```bash
    python3 tools/demand.py "never give a stray cat a blanket" "tick on your skin"
    ```
+   Before choosing, measure the finalists properly: about ten wordings of ONE topic, this week, small channels only (`../RETENCION.md`, section 13). A good topic has about 1 in 4 small channels over 10,000 views and the middle one at double its usual:
+   ```bash
+   python3 tools/demand.py --week --channels "bug in your ear" "roach in your ear" "spider in your ear"
+   ```
    Look at what the other videos on that topic already say, and leave it out (also free; it reads titles and descriptions, it cannot hear the voices):
    ```bash
    python3 tools/others.py "tick on your skin" "how to remove a tick" --words tick

@@ -13,7 +13,7 @@ cd Mauricio-New-Plantels && node tools/thumb.js ../ear-roach/video.js ../ear-roa
 That's Not Water in Your Ear
 
 - Le habla a quien lo lee y deja la pregunta abierta: entonces, ¿qué es? No dice "cucaracha": eso lo enseña el primer fotograma.
-- Si se queda pegado unas horas, la alternativa es `There's a Roach in Your Ear` (27 caracteres). Anotar la hora y las vistas antes y después del cambio.
+- Si se queda pegado, la alternativa es `There's a Roach in Your Ear. Don't Poke It.` (29 dic: el tema del bicho en el oído es el que más sube esa semana, `../RETENCION.md`, sección 13; el video está parado en 1.644 vistas y el título actual no dice qué es). Propuesto al usuario, sin aprobar. No hay garantía: "A bug crawled in your ear. Don't poke it.", de otro canal, lleva 1.300. Anotar la hora y las vistas antes y después del cambio.
 
 ## Descripción (pegar tal cual, sin hashtags)
 

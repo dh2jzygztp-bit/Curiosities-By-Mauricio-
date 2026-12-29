@@ -2,6 +2,8 @@
 
 **Por qué este tema:** es el segundo "Why" de la vida diaria (la línea que eligió el usuario el 29 dic). Se midió ese día contra el del pan con moho: "What Happens to Gum You Swallow?" lleva 665.000 vistas en 4 días en un canal de 205 suscriptores, y otros dos canales de 29 y 36 suscriptores van por 21.000 (3 días) y 10.000 (1 día). El grande del pan (579.000) ya tiene 21 días, y con "never cut the mold off" ningún canal chico de 7 llegó a ×5. **Ojo:** muchos del chicle se quedan en 1.200, así que el ángulo importa. Conviene subirlo antes del 31 de diciembre (menos de unos 6 días después del grande).
 
+**Medido otra vez el 29 dic por la noche, con diez formas de decirlo:** el tema es más flojo de lo que parecía. Solo 5 de 54 canales chicos pasan de 10.000 (9 %) y el del medio saca lo normal suyo. El del oído y el bastoncillo va mucho mejor (12 de 36, 33 %). Se propuso al usuario cambiar el orden; está sin decidir (`../RETENCION.md`, sección 13).
+
 **Estado:** guion escrito el 29 dic y comprobado ("Guion OK"). Falta la voz del usuario (ElevenLabs, Liam).
 
 **La historia en una frase:** te tragas el chicle y sale mal, lo escupes y sale peor, así que te lo vuelves a tragar.
