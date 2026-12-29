@@ -1,11 +1,17 @@
 # 9 Warning Lights Your Body Has (One Never Turns On) — idea para el segundo video largo (29 dic 2026)
 
-**Estado: idea enseñada al usuario, sin aprobar.** Pedido: "Idea para otro largo". No escribir el guion ni dibujar hasta que diga que sí.
+**Estado: aprobada ("Escribir el guion") y con el guion escrito: `guion.md`, que manda sobre esta página.** Pedido original: "Idea para otro largo". Lo que cambió después: el video ya no empieza por la chaqueta sino por los **ojos amarillos**, el orden de las nueve luces es otro (la mancha blanca, el rojo, el pañuelo verde, el párpado, el calcetín, los ojos, la uña del pie, los gusanitos y la presión) y la miniatura es `thumbnail-eyes.jpg`.
 
 - **Título:** `9 Warning Lights Your Body Has (One Never Turns On)` (51 caracteres). Otra opción: `Every Warning Light Your Body Has (One Never Turns On)` (54).
 - **La idea:** tu cuerpo es un carro y tiene luces de aviso. Son nueve señales que ves en ti cualquier día, de la que no es nada a la que es de ir al hospital hoy. Verde: ignórala. Amarilla: arréglalo esta noche. Roja: médico. La última es la más peligrosa y nunca se enciende.
 - **El error de siempre (regla 4):** ves la luz y cierras la chaqueta. Además, cada luz trae su propio error ("te falta leche", "fueron las zanahorias", "me habré dado un golpe").
-- **Miniatura:** `thumbnail.jpg` (1280×720, `node make-thumbnail.js`): te abres la chaqueta y tienes encendida la luz del motor. Tres palabras: **YOURS IS ON**. Se entiende a 168 píxeles de ancho. El primer boceto está en `sketch.jpg`.
+- **Miniatura anterior:** `thumbnail.jpg` (1280×720, `node make-thumbnail.js`): te abres la chaqueta y tienes encendida la luz del motor. Tres palabras: **YOURS IS ON**. Se entiende a 168 píxeles de ancho. El primer boceto está en `sketch.jpg`.
+
+## Miniatura nueva, con una advertencia de verdad (29 dic)
+
+- **Lo que dijo el usuario, por orden:** "usa una de esas advertencias en la miniatura no tiene más sentido?", "el personaje está perfecto, lo que no me termina de convencer es la cámara en el pecho" (con el original de vidIQ, el del pelo de punta) y "fondo blanco".
+- **Cómo quedó:** `thumbnail-eyes.jpg` (`node make-thumbnail-eyes.js`, sin gastar créditos). El mismo personaje, más cerca, mirando a la cámara, con los ojos amarillos encendidos. Sin luz en el pecho. Las mismas tres palabras. En fondo azul: `node make-thumbnail-eyes.js '{"bg":"blue"}' otra.jpg`.
+- **Lo que enseña:** leyó la luz del motor como una cámara. Un símbolo dibujado hay que descifrarlo; algo que le pasa a una cara se entiende solo. En modo oscuro, el blanco resalta mucho más que el azul; en modo claro se pierde el borde, pero la cara y las letras se leen igual.
 
 ## Miniatura con vidIQ (pedido del usuario, 29 dic: "usa vid iq para la miniatura porfa, que elija entre las miniaturas ya investigadas por nosotros")
 

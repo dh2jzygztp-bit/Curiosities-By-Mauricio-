@@ -1,0 +1,24 @@
+# La cadena de preguntas: frase que la abre, frase que la responde, pregunta (las frases, como las numera tools/script.py --long)
+# Las cuatro que cruzan el video entero
+1    161  ¿Por qué se te pusieron amarillos los ojos?
+2    266  ¿Qué haces cuando se enciende una luz? (te pones los lentes, hasta que ya no puedes)
+9    236  ¿Cuál es la que nunca se enciende?
+42   254  ¿Qué esconde la abuela en la lata de galletas?
+# Las de cada luz
+16   23   ¿Qué es la manchita blanca?
+35   183  ¿Cómo puede salvarte la vida un rayón en la uña?
+41   263  ¿Cómo va a salvarte la abuela, si nunca acierta?
+45   62   ¿Es sangre?
+69   76   ¿De dónde sale lo verde?
+92   100  ¿Por qué salta el párpado?
+114  121  ¿Quién te hizo ese anillo en la pierna?
+125  133  ¿Para qué aprietas con el dedo?
+134  136  ¿Por qué se queda el agua en las piernas?
+148  154  ¿Por qué tienes las manos naranjas?
+166  185  ¿Fue el sofá o es algo malo?
+171  179  ¿Quién era ese hombre?
+200  207  ¿Qué son los gusanitos?
+217  223  ¿Quién era el campeón?
+230  236  Si no hay ninguna luz, ¿qué te pasa?
+243  244  ¿Qué le pasó al presidente?
+250  257  ¿Por qué se quedó callada la abuela?
