@@ -6,9 +6,8 @@
 - **Para ElevenLabs (Liam):** `voice-part-1.txt`, `voice-part-2.txt` y `voice-part-3.txt`. `narration.txt` son las tres juntas.
 - **Comprobar el guion** (desde el kit): `python3 tools/script.py ../body-lights/narration.txt --long` → "Guion OK". La cadena de preguntas está en `questions.txt`.
 - **Título:** `The 5 Levels of Body Warning Signs (Level 5 Is Invisible)` (57 caracteres). Se buscó con ocho formas de decirlo (83 videos): nadie lo tiene. De reserva: `The 5 Levels of Warning Signs Your Body Gives You` (49).
-- **Miniatura:** `thumbnail.jpg` (`node make-thumbnail-levels.js`): cuatro escalones pequeños, uno por nivel (la uña con puntos blancos, el ojo que salta, el inodoro en rojo, los ojos amarillos), y un 5 gigante: tú sonríes y no te enteras, y desde adentro una calavera con colmillos te abre la cara con sus garras. El 5 arde en su frente. **HALF OF YOU ARE HERE.** Tu mitad y el papel roto son de la imagen que hizo vidIQ con nuestro boceto (12 créditos, `thumb-eyes/level5-vidiq.jpg`); la calavera, las garras y el fuego los dibujamos nosotros encima (`make-level5.js`, `level5-art.js`), igual que los escalones, las letras y la flecha.
-- **De reserva:** `thumbnail-scream.jpg` (la misma, pero él ya se dio cuenta y grita), `thumbnail-nail.jpg` (la uña con puntos blancos, LEVEL 1, contra la cara rota, LEVEL 5) y `thumbnail-shades.jpg` (se baja los lentes, LEVEL 4). Sirven para la prueba de miniaturas de YouTube. De la versión de nueve luces: `thumbnail-eyes.jpg` y `thumbnail-engine.jpg`.
-- **El brazo (idea del usuario, 30 dic):** `thumbnail-arm.jpg`: el nivel 5 es un puño cerrado con una vena hinchada a punto de reventar y SILENT KILLER pequeño arriba. Una sola cosa, se lee en el teléfono. La dibuja `arm-art.js`. Falta que el usuario diga si pasa a ser la principal; la otra queda para "Test & compare".
+- **Miniatura:** `thumbnail.jpg` (`node make-thumbnail-levels.js`): cuatro escalones pequeños, uno por nivel (la uña con puntos blancos, el ojo que salta, el inodoro en rojo, los ojos amarillos), y un nivel 5 gigante: un puño cerrado con una vena hinchada a punto de reventar y SILENT KILLER pequeño arriba. **HALF OF YOU ARE HERE.** Fue idea del usuario ("porq no pones un brazo con una vena hinchada apunto de estallar") y la eligió él ("mejor el brazo si"). La dibuja `arm-art.js`, sin créditos.
+- **De reserva:** `thumbnail-skull.jpg` (`… levels`: tú sonríes y una calavera con colmillos te abre la cara desde adentro; tu mitad y el papel roto son de la imagen que hizo vidIQ, `thumb-eyes/level5-vidiq.jpg`, y el resto lo dibujan `make-level5.js` y `level5-art.js`), `thumbnail-scream.jpg` (la misma, pero él ya se dio cuenta y grita), `thumbnail-nail.jpg` (la uña, LEVEL 1, contra la cara rota, LEVEL 5) y `thumbnail-shades.jpg` (se baja los lentes, LEVEL 4). Sirven para la prueba de miniaturas de YouTube. De la versión de nueve luces: `thumbnail-eyes.jpg` y `thumbnail-engine.jpg`.
 - **Con la presión a la vista:** `thumbnail-pressure.jpg` (la calavera con arterias hinchadas y un medidor en rojo en lugar del ojo). Da una pista de la respuesta, así que sirve para probarla contra la principal, no para reemplazarla.
 
 ## Los cinco niveles
@@ -78,7 +77,7 @@ Las otras 16 son de cada señal y se abren antes de que se cierre la anterior (`
 - **La abuela.** Una explicación equivocada en cada señal y un marcador: cero de una, "Still zero" en el nivel cuatro, y su único punto al final. Con el sofá casi acierta y el punto queda en el aire.
 - **La lata de galletas.** Te pega en la mano (1), no suena a galletas (2), pita (4), y al final es el aparato de la presión.
 - **El gemelo malvado.** En el nivel tres hay dos señales con un doble: la remolacha y la sangre, el golpe y la mancha mala. El malo siempre es el del bigote.
-- **La calavera de la miniatura.** Sale en el espejo del nivel cinco, un segundo, cuando te sientes perfecto. Al encender la luz se tapa los ojos: la han visto.
+- **La calavera.** Sale en el espejo del nivel cinco, un segundo, cuando te sientes perfecto. Al encender la luz se tapa los ojos: la han visto.
 - **El abuelo.** Su foto está detrás de la abuela desde el minuto 0:31. Nadie la menciona hasta el final: "He always felt great, too."
 - **El doctor del rayón.** Es un chiste en el nivel uno y la explicación que hace falta en el tres.
 - **Cosas que haces tú:** contar tus luces, mirarte las uñas, apretarte la pierna sin soltar durante 14 segundos, mirar una pared blanca, mirarte al espejo.
@@ -277,8 +276,8 @@ Tiempos del comprobador; los de verdad salen de la voz. **Lo que manda en pantal
 |---|---|
 | And now... level five. The one you couldn't count. You look in the mirror. | El último escalón, apagado. Aprietas el contador y no hace clic. El mismo espejo del principio |
 | Nothing. No light. Your nails are fine. Even your eyes are white again. You feel great. | Ojos blancos, uñas limpias, sonrisa |
-| And that's exactly what it looks like. | La sonrisa dura un segundo de más. En el espejo, la mitad de la cara se rasga como papel: debajo está la calavera. Es la miniatura. Te tocas: no hay nada |
-| It's high blood pressure. | En la mitad rota, las arterias se hinchan como mangueras a punto de reventar y el ojo se vuelve un medidor con la aguja en rojo (`thumbnail-pressure.jpg`) |
+| And that's exactly what it looks like. | La sonrisa dura un segundo de más. En el espejo, la mitad de la cara se rasga como papel: debajo está la calavera. Te tocas: no hay nada |
+| It's high blood pressure. | **Es la miniatura:** tu puño cerrado y la vena del brazo, que se hincha un poco más con cada latido, a punto de reventar |
 | Almost half the adults in the United States have it. And about four out of ten of them... have no idea. | Diez personas, se marcan casi la mitad. Luego diez de las que la tienen: cuatro silban |
 | In nineteen forty-four, they checked President Franklin Roosevelt. One eighty-six over one-oh-eight. | Un escritorio, una manga subida y la aguja en 186/108. Sin su cara |
 | Yours should be under one twenty over eighty. | La misma aguja baja a 120/80 |

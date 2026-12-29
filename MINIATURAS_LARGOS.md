@@ -194,4 +194,4 @@ Miré las miniaturas de los 48 videos largos y los 48 Shorts con más vistas del
 - **Algo que dé miedo (calavera, monstruo):** 0 de 48.
 - **Shorts:** más de la mitad son un doctor hablando a cámara.
 
-Para nosotros: en la miniatura, la calavera (nadie la usa y guarda el misterio); dentro del video, cuando se dice la respuesta, las tuberías a punto de reventar y el medidor en rojo, que es lo que todos reconocen.
+**Lo que eligió el usuario:** ni calavera ni aparato, sino un brazo con una vena hinchada a punto de reventar y SILENT KILLER pequeño arriba. Es una sola cosa, se reconoce en un segundo y en pequeño se lee mejor que la calavera (`body-lights/thumbnail.jpg`). La calavera queda para probarla contra esta.
