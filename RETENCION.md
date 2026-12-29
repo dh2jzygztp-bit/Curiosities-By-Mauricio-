@@ -167,6 +167,8 @@ Video: [My Shorts Were Stuck at 1,200 Views. Then One Hit 261,000 in 22 Hours](h
 cd Mauricio-New-Plantels && python3 tools/demand.py "never give a stray cat a blanket" "tick on your skin"
 ```
 
+**Desde el 29 de diciembre por la noche hay una medida más justa, `--week` (sección 13).** Esta enseña casi solo los ganadores.
+
 ### Nuestro único éxito iba montado en una ola
 
 *Never Grow Your Goldfish In A Lake* (canal TooFar) salió el 29 de noviembre y va por 24,7 millones. *Why Do Goldfish Get HUGE in Lakes?* salió el 5 de diciembre, seis días después. A los demás canales que salen en la búsqueda con ese tema les pasó lo mismo que a nosotros (el octavo entró tres semanas más tarde y sacó ×3):
@@ -214,7 +216,7 @@ Lo dice también la propia YouTube: un video con buenos números puede recibir m
 
 Pedido del usuario: una investigación grande de canales y éxitos parecidos a los nuestros. Todo está en **`INVESTIGACION_SHORTS.md`**. Lo que se queda como forma de trabajar:
 
-1. **El tema se elige el mismo día en que se empieza**, con `tools/demand.py`: al menos 3 canales chicos con ×5 o más en las dos últimas semanas. Subirlo antes de que pasen unos 6 días del grande (lo que tardó el pez: un solo caso).
+1. **El tema se elige el mismo día en que se empieza**, con `tools/demand.py --week --channels` (sección 13): cerca de 1 de cada 4 canales chicos pasa de 10.000 y el de en medio saca el doble de lo suyo. Subirlo antes de que pasen unos 6 días del grande (lo que tardó el pez: un solo caso).
 2. **Con 2D, mascotas antes que cuerpo, animales salvajes o peligros:** el doble de posibilidades de pasar de 10.000 dentro del mismo canal.
 3. **Copiar el ángulo que pega, no el tema general**, y contar otra historia.
 4. **Si uno pasa de 10.000, los 3 o 4 siguientes son del mismo animal con otro error.**
@@ -328,3 +330,75 @@ Pedido: *"quiero que en los proximos guiones siempre haya una pregunta y que lue
 ```
 
 **Por qué tiene sentido, y qué falta por ver.** Es el arreglo de lo que ya habíamos visto en la sección 3: "cada frase cierra su propia duda", y la gente se iba poco a poco entre los segundos 10 y 30 (la pitón, 1,6 puntos por segundo). En nuestro canal todavía no está probado: el del chicle es el primero con la cadena entera. A las 48 h se mira su curva entre los segundos 10 y 30 contra la de la pitón y la del pedo.
+
+## 13. Qué dicen los videos sobre subir las vistas, y qué aguanta al probarlo (29 dic 2026)
+
+Pedido: *"necesito que veas varios videos para mejorar en las vistas de shorts"*.
+
+**Qué se pudo mirar.** De 159 videos encontrados se eligieron 22. YouTube solo enseñó la página de 7 (descripción, capítulos y, en 3, su propio resumen); en las otras 15 pidió la comprobación de "no soy un robot" y no se insistió. **Ninguno se pudo escuchar:** los subtítulos salen vacíos y la transcripción de vidIQ cuesta 5 créditos por video (quedan 19; no se gastó ninguno). Por eso, en vez de creerlos, sus consejos se probaron con los Shorts de otros canales: los 2.310 ya guardados y lo que se subió esta semana. También se miraron fotogramas de más de 100 Shorts que están subiendo.
+
+### Lo que dicen, probado
+
+| Consejo | Quién lo dice | Al probarlo | Qué hacemos |
+|---|---|---|---|
+| Subirse a la moda "In this town…" | [mr miro](https://www.youtube.com/watch?v=o5my2_-Hvsg), y otro video entero sobre 1.371 Shorts | Es enorme: 18 de los 25 primeros de la búsqueda pasan de 20.000. Pero es de muñecos de Roblox en 3D. Con "2D animation" en la búsqueda, 0 de 8 canales chicos suben (la excepción: un canal de monigotes con 1 millón). En 49 canales parecidos al nuestro que lo probaron, ×1,03 [0,82–1,34] | **No** |
+| La forma del título | casi todos | 12 formas, cada Short contra sus 6 vecinos en el tiempo del mismo canal: todas entre ×0,81 y ×1,14. "Why you should never…" ×1,10 [1,00–1,23]; "Never…" ×1,14 [1,03–1,20]; "Why…" ×0,98; "What happens…" ×1,03; emojis ×1,01 | No gastar tiempo ahí |
+| Contarlo en partes | idea común | "Part 1, 2, 3": ×0,81 [0,69–0,89], mejor solo en 59 de 179 canales | **No** |
+| Repetir lo que ya pegó | [Social Sunil](https://www.youtube.com/watch?v=oOZgY08rlHs) | Ya estaba comprobado: de 14 % a 32 % de pasar de 10.000 (`INVESTIGACION_SHORTS.md`, sección 2) | **Sí**, en cuanto uno pase de 10.000 |
+| Temas que le tocan al espectador | Social Sunil, mr miro | Coincide con la sección 9 | **Sí** |
+| Un arranque lento no condena un video | Todd Beaupré, el que dirige las recomendaciones de YouTube ([entrevista oficial](https://www.youtube.com/watch?v=rHLjxrbXmmY); leído en resúmenes: [OutlierKit](https://outlierkit.com/resources/youtube-video-slow-start/), [PPC Land](https://ppc.land/subscribers-skip-90-of-uploads-in-their-feed-youtube-director-says/)) | Nuestro gato se paró la primera noche y despegó después | No borrar, no volver a subir, no juzgar el primer día |
+
+**¿Y el fallo de YouTube del 21 de diciembre?** YouTube reconoció que algunos Shorts salían con 0 vistas o caían de golpe, y lo dio por arreglado ([hilo oficial](https://support.google.com/youtube/thread/482113939?hl=en); hay creadores que dicen que sigue). **No es nuestro caso:** los 8 últimos Shorts con más de 12 horas tienen una mediana de 1.600 vistas; los 15 anteriores, 1.200, y con mucho más tiempo para juntarlas (p = 0,014). Vamos algo mejor que antes.
+
+### Dos ideas nuestras que parecían buenas y se cayeron
+
+Se escriben para no volver a tropezar. En las dos se clasificaron los títulos **sin ver las vistas**.
+
+1. *"Un 'nunca' que ya sabe todo el mundo no sube."* Lo parecía mirando los mejores y los peores de 344 "Why you should never…". En los 248 del medio: peligros que todo el mundo conoce ×1,14; costumbres de casa ×1,05; animales salvajes ×1,00. Casualidad (p = 0,77).
+2. *"Sube lo que pasa en tu vida y es al revés de lo que crees."* Nuestros tres mejores "Why" lo cumplen (el pez en el lago, los ojos azules, la memoria del pez) y los otros 11 no. En 260 títulos "Why" de 260 canales: ×0,95 [0,74–1,00]. Nada.
+
+### Nuestra forma de medir los temas tenía dos fallos
+
+1. **La búsqueda normal enseña casi solo ganadores**, así que un tema muerto puede parecer vivo. La medida nueva cuenta todo lo que se subió en los últimos siete días y ya tiene un día o más, también lo que no fue a ninguna parte.
+2. **"×5 o más" no distingue un tema de otro:** así sale entre el 21 % y el 31 % en los ocho temas de la tabla. Y con pocas formas de decirlo, baila: el chicle dio 7 % con tres y 22 % con diez, la misma noche. Lo que sí distingue es **cuántos canales chicos pasan de 10.000** y cuánto saca el de en medio.
+
+```bash
+cd Mauricio-New-Plantels && python3 tools/demand.py --week "swallow gum" "cotton swab ear" "hold your poop"   # vistazo: un tema por búsqueda
+python3 tools/demand.py --week --channels "cotton swab ear" "earwax" "never clean your ears" …              # UN tema dicho de unas diez formas
+```
+
+Subidos esta semana por canales de menos de 50.000 suscriptores (29 dic por la noche, diez formas de decir cada tema):
+
+| Tema | Shorts | Pasan de 10.000 | El de en medio | Solo canales como el nuestro (500 a 3.000 vistas normales) |
+|---|---|---|---|---|
+| **Un bicho en el oído** | 26 | **9 (35 %)** | ×2,6 | 3 de 16 |
+| **El bastoncillo y la cera del oído** | 36 | **12 (33 %)** | ×1,9 | 5 de 21 |
+| Hurgarse la nariz | 18 | 4 (22 %) | ×1,7 | 3 de 13 |
+| Frotarse los ojos | 24 | 5 (21 %) | ×1,3 | 3 de 17 |
+| Aguantarse la caca | 29 | 5 (17 %) | ×2,8 | 3 de 22 |
+| Explotarse un grano | 52 | 8 (15 %) | ×2,2 | 3 de 35 |
+| Aguantarse un pedo | 48 | 5 (10 %) | ×1,5 | 2 de 35 |
+| **Tragarse el chicle** | 54 | 5 (9 %) | ×1,0 | 3 de 37 |
+
+- **El oído gana:** 21 de 62 (34 %) contra 32 de 225 (14 %) de los otros seis temas (p = 0,0008). Entre canales como el nuestro, 8 de 37 (22 %) contra 17 de 159 (11 %): la misma dirección, pero ahí no está demostrado (p = 0,10).
+- **No es solo esta semana.** En los 2.310 canales guardados, cada Short contra sus vecinos: bastoncillo y cera, ×1,31 [1,06–2,00], mejor en 44 de 67 canales; chicle, ×1,08 [1,00–1,25]; pedo, ×1,12 [0,90–1,25]. El mejor de todo el año es el de los granos, ×1,58 [1,31–1,98]: para otro día.
+- **El dibujo no es problema aquí** (con "In this town" sí lo era): *Does a Q-Tip Really Clean Your Ear?* (264 suscriptores, 30.000), *You Cleaned Your Ear, and the World Went Muffled* (38, 31.000) y *What cotton swabs really do to your ears* (40, 12.000) son dibujos.
+- **Ojo:** contarlo como todos se queda en unas 1.000 vistas. De los 25 primeros "Why You Should Never Clean Your Ears With Cotton Swabs" de la búsqueda normal, 18 no llegan a 2.600 y 3 pasan de 10.000. Casi todos cuentan lo mismo: el bastoncillo empuja la cera, el oído se limpia solo, ve al médico.
+
+### El tema de la semana es el de nuestra cucaracha
+
+- *Something Is Moving in Your Child's Ear. Put the Swab Down.* (canal TheSafeMove, 23.800 suscriptores): **11 millones en 4 días**; lo normal en ese canal son 73.000.
+- *There's a Cockroach in Your Ear. Now What?*: 31.000 en 2 días, en un canal de 36 suscriptores.
+- La nuestra tiene la misma escena ("So you grab a cotton swab. Big mistake. You just pushed it deeper") y la mejor retención del canal (82,3 % y 92,1 %), y sigue en 1.643. El título, *That's Not Water in Your Ear 🪳*, esconde el tema.
+
+**Lo que hace distinto ese canal:** te pasa algo ahora mismo y el título te dice qué no hacer. *You Wake Up With Something in Your Nose. Don't Sniff* (1,5 M), *Your Tongue Is Stuck to the Pole. Don't Pull* (71.000), *Baby Goes Quiet in the High Chair? Turn Around* (2,7 M). Otro canal, de 2.009 suscriptores y con 2.500 de vistas normales, sacó 114.000 en menos de un día con *If something is walking in your ear, don't dig*. Es una pista de dos canales, no una prueba (empezar el título por "Don't" o "Stop" da ×1,10 [0,99–1,20]), y va con lo que pidió el usuario: cosas que la gente pueda usar.
+
+### Qué cambia
+
+1. **El tema se elige con `--week --channels` y unas diez formas de decirlo.** Se queda si pasa de 10.000 cerca de 1 de cada 4 canales chicos y el de en medio saca el doble de lo suyo. Los dos del oído lo pasan; el chicle y el pedo, no.
+2. **La cucaracha:** cambiarle el título por uno que diga el tema, *There's a Roach in Your Ear. Don't Poke It.* Es gratis y no hay ninguna garantía. Anotar la hora y las vistas de antes y después (`ear-roach/upload.md`).
+3. **El siguiente Short, propuesto: el bastoncillo en el oído**, mejor antes del 31 de diciembre (el grande es del 25). Contado de otra forma que los demás. El guion del chicle se guarda.
+4. **Que sirva para algo:** el espectador se va sabiendo qué hacer.
+5. Nada de "In this town", ni partes, ni más vueltas a la forma del título.
+
+**Límites.** La búsqueda de "esta semana" también ordena por lo que interesa, así que sigue enseñando algo más los que van bien; por eso se compara un tema con otro y no se promete nada. Son de 18 a 54 Shorts por tema, y entre ocho temas alguno sale primero aunque sea por suerte. Lo mismo con las 12 formas de título. Lo que dicen los videos por dentro sigue sin saberse.
