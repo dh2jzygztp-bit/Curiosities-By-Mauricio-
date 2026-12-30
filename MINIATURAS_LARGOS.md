@@ -117,6 +117,7 @@ Se compararon 5.196 videos largos de 274 canales de menos de 200.000 suscriptore
 
 1. El tema sale de la vida cotidiana, como siempre (regla 4). No se copia el de otro canal.
 2. **Un "Why" suelto es para un Short.** Para un largo se juntan varios en una colección ("Every…", "N things…", de normal a peor) o se vuelve un experimento que crece ("What If You Never…": la primera noche, el primer mes, el primer año).
+   - **Matiz del 30 dic (canales como el nuestro):** con menos de 300 suscriptores que viven de Shorts, pasan de 1.000 vistas 4 de cada 100 "What if…" y 0 de cada 100 listas; con 300–5.000, 26 contra 10. Los mejores son los "What if" contados como historia (nacer o vivir con algo imposible). Los márgenes se tocan: es una pista. Nuestros dos largos son listas; el siguiente, un "What if…" con historia.
 3. Cada parte abre la siguiente antes de cerrarse (regla 5): eso es lo que promete una colección.
 4. Título de 60 caracteres o menos, con algo más que "Every X Explained".
 5. Miniatura: una sola escena y tres palabras o menos que no estén en el título.

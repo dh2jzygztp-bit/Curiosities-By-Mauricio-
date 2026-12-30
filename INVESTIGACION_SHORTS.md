@@ -6,6 +6,10 @@ Pedido del usuario: *"quiero que hagas una investigacion extensiva de datos que 
 
 **Cómo se lee:** "lo normal" es la mediana de vistas del propio canal. ×5 quiere decir cinco veces lo normal *de ese canal*. Así un canal grande no engaña. Entre corchetes va el margen de error.
 
+> **Corrección del 30 dic** (`ESTADO.md`, "Evaluación del canal (30 dic)"; 1.850 canales y 536 Shorts mirados uno por uno sin ver las vistas):
+> - **El dibujo pesa más de lo que decía este informe.** En nuestros seis últimos temas, canales de menos de 300 suscriptores: plano, 2 de 31 pasan de 10.000; con volumen (3D o dibujo con luz, sombra y profundidad), 15 de 45. En todos los temas: 3,1 % contra 8,0 %, ×2,6 [1,4–4,9]. Aquí salía ×1,85 [0,85–4,05] porque el estilo se anotaba por canal y muchos canales "2D" tienen Shorts con volumen.
+> - **"Never…" e "If…" ayudan un poco en los canales chiquitos:** dentro del mismo canal, ×1,6 [1,0–2,8] y ×1,7 [1,1–2,6] con 20–300 suscriptores; con 300–3.000, casi nada (×1,1 y ×1,0). La línea 5 y la sección 3 mezclaban tamaños.
+
 ## Lo importante en 7 líneas
 
 1. **Manda el tema, y sobre todo si está subiendo esa semana.** Es lo único que multiplica por 10 o por 100. Nosotros hemos entrado en una ola 2 veces de 45: el pez en el lago (43.000) y la manta (recién subida).
@@ -136,7 +140,7 @@ El usuario decidió volver a la serie "Why" con cosas de la vida cotidiana. Se m
 3. **Copiar el ángulo que pega y contar otra historia** (`tools/others.py`: ninguna frase de 5 palabras igual).
 4. **Primeras palabras a "tú"** y 46–50 segundos, como hasta ahora.
 5. **Si uno pasa de 10.000, los 3 o 4 siguientes son del mismo animal con otro error.** Nada de cambiar de tema.
-6. **2D para mascotas.** Dinosaurios y animales salvajes, solo si hay ola o en 3D.
+6. **2D para mascotas.** Dinosaurios y animales salvajes, solo si hay ola o en 3D. (30 dic: el cuerpo, los bichos y los peligros, también mejor con volumen.)
 7. **Medir a los 10 Shorts**, no uno por uno. Lo que habría que ver: la mediana por encima de 2.000 y al menos uno de más de 10.000. Si no sale ninguno, tampoco está todo perdido: con una posibilidad de 6 de cada 100 por Short (la de los canales 2D chicos con mascotas), a la mitad le pasa eso en 10 intentos. Las olas deberían mejorarlo.
 
 ## 7. Canales para mirar (la receta, no los guiones)
