@@ -124,10 +124,13 @@ node tools/build.js ../haircut-ears/video.js --name haircut-ears --crf 18 --musi
 **Dos músicas (30 dic):** el usuario pidió "una música interesante, así como de dato que no sabías" y luego "usa hide and sneak".
 
 - **La nuestra** (`score.py`, hecha para este video segundo a segundo; receta en el README del kit, "Music written for one video"): misterio punteado como el de los grandes canales en 3D, y al final la barbería de los dibujos ("shave and a haircut") se queda sin su respuesta, que es el golpe del fotograma 0. Nadie la puede reclamar. A `--music-vol 0.5` va 14,5 dB por debajo de la voz y no tapa ninguna palabra.
-- **"Hide and Sneak"** (The Fly Guy Five, Epidemic Sound, 2:01, 72 BPM; una de las que usa Zack D. Films). Es de pago: hace falta un plan activo del usuario, y el archivo no se sube al repositorio, que es público. Con el archivo, el mismo truco del oído tapado:
+- **"Hide and Sneak", la elegida** (The Fly Guy Five, Epidemic Sound, 2:01, 72 BPM; una de las que usa Zack D. Films). El usuario activó su plan y conectó el conector el 30 dic, y se bajó de su cuenta (`DownloadRecording`, id `b197b8d9-37f2-4d19-a8cb-da99233434b0`, WAV). **Es de pago: ni la canción ni un video que la lleve se suben al repositorio, que es público.** Antes de publicar, el canal tiene que estar conectado en Epidemic.
+
+`song.py` la corta para que cada momento caiga en su sitio: suena desde su primera nota; se ahoga cuando se tapa el oído (20,2); calla mientras pregunta el barbero; dos compases enteros apagados, y donde tenía que venir el siguiente golpe viene "Don't." (29,5); el parón que hace la propia canción cae en la aspiradora, y su momento más grande (1:22,7), en el "Pop" (41,465); calla en "I asked: same as mine?", el último acorde cae en "nodded" y, al repetirse el video, su tema vuelve a empezar en el pulso justo. A `--music-vol 0.75` va 14 dB por debajo de la voz y no tapa ninguna palabra.
 
 ```bash
-node tools/build.js ../haircut-ears/video.js --name haircut-ears --crf 18 --music ARCHIVO --music-vol 0.5 --music-gaps 20.9-22.9 --music-muffle 20.25-41.46
+python3 ../haircut-ears/song.py "ES_Hide and Sneak - The Fly Guy Five.wav" /tmp/song_cut.wav
+node tools/build.js ../haircut-ears/video.js --name haircut-ears --crf 18 --music /tmp/song_cut.wav --music-vol 0.75 --music-fade 0,0
 ```
 
 **Miniatura:** `cover` en `scene.py` y las palabras en `cover.js` (los dos comandos están escritos ahí).
