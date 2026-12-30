@@ -6,6 +6,7 @@ El Mauricio de siempre (la misma cara, el mismo traje verde, el mismo tupé), mo
 - `mau3d.py`: el muñeco. `m = Mau()` lo crea y `m.pose('scream', turn=12, nod=-9, look=(-.7, 1.1), l={…}, r={…})` lo pone en cada fotograma.
   - Con otra paleta es otro personaje: `Mau('bar', skin='#E0A06C', hair='#3A2418', jacket='#FFFFFF', badge=False)` es el barbero.
   - `m.haircut('bald')` lo deja calvo; `m.haircut((x0, x1, yc))`, a medio rapar.
+  - La marca de enojo sale en su sien izquierda; si la cara mira a la derecha queda tapada: `face=dict(vein='l')` la pasa a la otra.
   - Cada brazo: `dict(p=(x, y, z) de la muñeca, hand='open' | 'relax' | 'fist' | 'point' | 'pinch' | 'cup' | 'claw' | 'thumb' | 'peace', fwd=hacia dónde van los dedos, palm=hacia dónde mira la palma, elbow=hacia dónde se dobla, reach=1.5 si el brazo tiene que llegar más lejos)`.
 - `b3.py`: las piezas para construir cualquier cosa. `put` crea un objeto con su contorno (`ink=.022`); `tube`, `ball`, `loft` y `slab` hacen las formas; `field` funde varias en una sola, como plastilina; `light`, `cyc` (fondo liso), `camera`, `render`.
 - `sheet.py`: vuelve a dibujar la lámina de las caras.

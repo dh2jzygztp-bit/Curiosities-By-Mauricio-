@@ -18,6 +18,7 @@ No copyright: the notes are ours and the sounds are the free MuseScore General s
 
 Then: node tools/build.js ../VIDEO/video.js --music ../VIDEO/music.wav --music-vol .5 --music-fade 0,0
 An example with every trick: ../haircut-ears/score.py
+A finished song cut to follow a video (cut(), at the end of this file's helpers): ../haircut-ears/song.py
 """
 import os, re, struct, subprocess, tempfile, wave
 from concurrent.futures import ThreadPoolExecutor
@@ -43,6 +44,31 @@ def band_pass(x, lo=None, hi=None, order=2):
     if hi: X *= 1 / np.sqrt(1 + (f / hi) ** (2 * order))
     if lo: X *= 1 / np.sqrt(1 + (lo / f) ** (2 * order))
     return np.fft.irfft(X, len(x))
+
+
+def finish(x, total, out, ear=(), stops=(), ride=(), soft=1.35):   # the filter, the hand on the volume and the silences; then the file
+    N = int(total * SR); x = np.concatenate([x, np.zeros(max(0, N - len(x)))])[:N]
+    if ear:   # the filter moves: done on short pieces of the sound
+        W, H = 2048, 512; win = np.sin(np.pi * (np.arange(W) + .5) / W); y = np.zeros(N + 2 * W); p = np.concatenate([np.zeros(W), x, np.zeros(W)]); f = np.fft.rfftfreq(W, 1 / SR); K = [t for t, _ in ear]; V = [np.log(c or 18000) for _, c in ear]; z = np.zeros(len(p) + W); norm = np.zeros(len(p) + W)
+        for i in range(0, len(p) - W, H):
+            c = np.exp(np.interp((i + W / 2 - W) / SR, K, V)); g = np.ones(len(f)) if c > 15000 else 1 / np.sqrt(1 + (f / c) ** 5) * (1 + .5 * np.exp(-((f - c * .8) / (c * .35)) ** 2)) * min(1.9, (15000 / c) ** .22); z[i:i + W] += np.fft.irfft(np.fft.rfft(p[i:i + W] * win) * g, W) * win; norm[i:i + W] += win ** 2
+        x = (z / np.maximum(norm, 1e-6))[W:W + N]
+    n = np.arange(N) / SR
+    if ride: x *= 10 ** (np.interp(n, [t for t, _ in ride], [d for _, d in ride]) / 20)
+    for a, b in stops: x *= np.clip(np.maximum((a - n) / .05, (n - b) / .004), 0, 1)
+    x = band_pass(np.concatenate([x, np.zeros(SR)]), 45)[:N]; pk = np.abs(x).max(); x = (np.tanh(x / pk * soft) / np.tanh(soft) if soft else x / pk) * .92      # a soft ceiling: the loudest hits come down a little
+    with wave.open(out, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes())
+    return x
+
+def cut(song, total, parts, out, **k):
+    """A finished song (one the user has a licence for) cut to follow the video. parts = [(from, to, second of the song), …], in seconds of the video;
+    ear, stops and ride as in save(). Choose the seconds with tools/look_song.py. Example: ../haircut-ears/song.py"""
+    s = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', song, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4').astype('f8'); x = np.zeros(int(total * SR))
+    for a, b, p in parts:
+        i, n = int(a * SR), int((min(b, total) - a) * SR); q = s[int(p * SR):int(p * SR) + n].copy(); n = len(q); f = min(n // 2, int(.012 * SR)); q[-f:] *= np.linspace(1, 0, f)
+        if p > 0: q[:f // 4] *= np.linspace(0, 1, f // 4)
+        x[i:i + n] += q
+    return finish(x, total, out, soft=0, **k)
 
 
 class Band:
@@ -115,14 +141,4 @@ class Band:
             if stems is not None: stems[k] = y[:N]
         T = np.arange(int(room * 1.4 * SR)) / SR; rng = np.random.default_rng(3); ir = band_pass(rng.standard_normal(len(T)) * np.exp(-6.9 * T / room) * np.clip(T / .012, 0, 1), 260, 5200); ir /= np.sqrt((ir ** 2).sum()); L = 1 << int(np.ceil(np.log2(len(wet) + len(ir))))
         x = (dry + np.fft.irfft(np.fft.rfft(wet, L) * np.fft.rfft(ir, L), L)[:len(dry)])[:N]
-        if ear:   # the filter moves: done on short pieces of the sound
-            W, H = 2048, 512; win = np.sin(np.pi * (np.arange(W) + .5) / W); y = np.zeros(N + 2 * W); p = np.concatenate([np.zeros(W), x, np.zeros(W)]); f = np.fft.rfftfreq(W, 1 / SR); K = [t for t, _ in ear]; V = [np.log(c or 18000) for _, c in ear]; z = np.zeros(len(p) + W); norm = np.zeros(len(p) + W)
-            for i in range(0, len(p) - W, H):
-                c = np.exp(np.interp((i + W / 2 - W) / SR, K, V)); g = np.ones(len(f)) if c > 15000 else 1 / np.sqrt(1 + (f / c) ** 5) * (1 + .5 * np.exp(-((f - c * .8) / (c * .35)) ** 2)) * min(1.9, (15000 / c) ** .22); z[i:i + W] += np.fft.irfft(np.fft.rfft(p[i:i + W] * win) * g, W) * win; norm[i:i + W] += win ** 2
-            x = (z / np.maximum(norm, 1e-6))[W:W + N]
-        n = np.arange(N) / SR
-        if ride: x *= 10 ** (np.interp(n, [t for t, _ in ride], [d for _, d in ride]) / 20)
-        for a, b in stops: x *= np.clip(np.maximum((a - n) / .05, (n - b) / .004), 0, 1)
-        x = band_pass(np.concatenate([x, np.zeros(SR)]), 45)[:N]; pk = np.abs(x).max(); x = np.tanh(x / pk * 1.35) / np.tanh(1.35) * .92      # a soft ceiling: the loudest hits come down a little
-        with wave.open(out, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes())
-        return x
+        return finish(x, self.total, out, ear, stops, ride)
