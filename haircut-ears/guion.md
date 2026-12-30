@@ -62,7 +62,7 @@ Estilo tranquilo: cada plano sigue su frase con una sola acción, lo principal g
 
 | Segundo | Plano | Frase | Qué pasa en pantalla |
 |---|---|---|---|
-| 0,0 | `bald` | You cleaned your ears... and now you're bald. | Fotograma 0: media cabeza rapada y la máquina comiéndose el tupé; en "ears" nos miras; en "bald" cae el resto, brilla la calva y te quedas con los ojos aguados |
+| 0,0 | `bald` | You cleaned your ears... and now you're bald. | Fotograma 0: media cabeza rapada y la máquina comiéndose el tupé; en "ears" nos miras; en "bald" cae el resto, brilla la calva, te quedas con los ojos aguados y la cera se asoma a reírse |
 | 2,9 | `peek` | You didn't want the barber to see what's in there. | Ante el espejo, te asomas a mirarte la oreja y ahí está la cera, que te saluda |
 | 4,9 | `sword` | So you grabbed a cotton swab. | Sacas el hisopo del bote como una espada |
 | 6,3 | `yellow` | It came out yellow. | La punta amarilla, enorme, delante de tu cara |
@@ -115,10 +115,20 @@ Casi todas las páginas se han leído solo en los resúmenes del buscador (30 di
 cd Mauricio-New-Plantels
 python3 blender3d/render.py ../haircut-ears/scene.py ../haircut-ears/frames
 node ../haircut-ears/gen.js
-node tools/build.js ../haircut-ears/video.js --name haircut-ears --crf 18 --music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.5 --music-gaps 20.9-22.9 --music-muffle 20.25-41.46
+python3 ../haircut-ears/score.py
+node tools/build.js ../haircut-ears/video.js --name haircut-ears --crf 18 --music ../haircut-ears/music.wav --music-vol 0.5 --music-fade 0,0
 ```
 
 **La música cuenta la historia:** suena normal, se queda apagada cuando se tapa el oído (20,3), calla mientras pregunta el barbero y vuelve de golpe con el "pop" (41,5).
+
+**Dos músicas (30 dic):** el usuario pidió "una música interesante, así como de dato que no sabías" y luego "usa hide and sneak".
+
+- **La nuestra** (`score.py`, hecha para este video segundo a segundo; receta en el README del kit, "Music written for one video"): misterio punteado como el de los grandes canales en 3D, y al final la barbería de los dibujos ("shave and a haircut") se queda sin su respuesta, que es el golpe del fotograma 0. Nadie la puede reclamar. A `--music-vol 0.5` va 14,5 dB por debajo de la voz y no tapa ninguna palabra.
+- **"Hide and Sneak"** (The Fly Guy Five, Epidemic Sound, 2:01, 72 BPM; una de las que usa Zack D. Films). Es de pago: hace falta un plan activo del usuario, y el archivo no se sube al repositorio, que es público. Con el archivo, el mismo truco del oído tapado:
+
+```bash
+node tools/build.js ../haircut-ears/video.js --name haircut-ears --crf 18 --music ARCHIVO --music-vol 0.5 --music-gaps 20.9-22.9 --music-muffle 20.25-41.46
+```
 
 **Miniatura:** `cover` en `scene.py` y las palabras en `cover.js` (los dos comandos están escritos ahí).
 
