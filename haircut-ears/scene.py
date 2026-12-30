@@ -90,18 +90,20 @@ def tunes(t, M, n=(('na', 0.), ('nb', .5)), speed=.95):   # notes that fly into 
 
 # ---------------------------------------------------------------- shots: make() builds, pose(G, t) places everything for second t of the shot
 def bald_make():
-    cyc(YELLOW, 6, 0); m = Mau(); m.haircut((-.02, .30, -.42), .66); cape(m); chair(); g = Arm(m.H); G = dict(m=m, g=g, key=None); v, f = cached('quiff-rest', lambda: quiff((.36, .37, -9))); G['fall'] = put('fall', v, f, m.hairm, None, ink=.022); return G
-def bald(G, t):   # 1. You cleaned your ears... and now you're bald.   The hair comes off on "now"; the shine, on "bald"
+    cyc(YELLOW, 6, 0); m = Mau(); m.haircut((-.02, .30, -.42), .66); cape(m); chair(); g = Arm(m.H); G = dict(m=m, g=g, key=None, w=Wax(par=m.H, limbs=False)); v, f = cached('quiff-rest', lambda: quiff((.36, .37, -9))); G['fall'] = put('fall', v, f, m.hairm, None, ink=.022); return G
+WAXED = 1.06   # when the wax pops out of the ear
+def bald(G, t):   # 1. You cleaned your ears... and now you're bald.   After "ears" the wax leans out and laughs; the hair comes off on "now"; the shine, on "bald"
     m, g = G['m'], G['g']; c = at(1, 'now')+.10; x = round(key(t, (0, -.02), (.50, .16), (.80, .17), (1.35, .34), (c-.05, .36))/.03)*.03; gone = t >= c; do = 'bald' if gone else (x, x+.32, -.42) if x < .30 else (x, x+.01, -9)
     if do != G['key']: m.haircut(do, .66); G['key'] = do
     sh = math.sin(t*55)*(t < c)
-    if t < c+.33: m.pose('scream', turn=12+sh*1.6-7*ease(.62, .82, t)*(1-ease(1.30, 1.48, t)), nod=-9+sh*.6, tilt=3, look=key(t, (.0, (-.75, 1.15)), (.60, (-.45, 1.15)), (.74, (.05, -.05)), (1.28, (.05, -.05)), (1.42, (.30, 1.15))), face=dict(hairup=0, sweat=0, jaw=.55+.10*math.sin(t*30)*(t < c)), t=t)
-    else: k = ease(c+.33, c+.53, t); m.pose('sad', turn=12-10*k, nod=-9-3*k, tilt=3, look=(-.15, .85), face=dict(up=(.08, .08), upt=(-8, -8), pup=.86), blink=float(2.72 < t < 2.84), t=t)
+    if t < c+.33: m.pose('scream', turn=12+sh*1.6-7*ease(.62, .82, t)-11*ease(1.02, 1.24, t), nod=-9+sh*.6, tilt=3, look=key(t, (.0, (-.75, 1.15)), (.60, (-.45, 1.15)), (.74, (.05, -.05)), (1.10, (.05, -.05)), (1.20, (.95, -.05)), (1.52, (.95, -.05)), (1.64, (.30, 1.15))), face=dict(hairup=0, sweat=0, jaw=.55+.10*math.sin(t*30)*(t < c)), t=t)
+    else: k = ease(c+.33, c+.53, t); m.pose('sad', turn=-6+4*k, nod=-9-3*k, tilt=3, look=(-.15, .85), face=dict(up=(.08, .08), upt=(-8, -8), pup=.86), blink=float(2.72 < t < 2.84), t=t)
+    u = spring(t-WAXED, 2.6, 6.5); G['w'].at(EH+EW*lerp(-.16, .17, u)+A(0, -.06*u, 0) if t > WAXED else A(0, 0, -60), lerp(.14, .235, u), rot=(0, 5*math.sin(t*21), 24), limbs=False, expr='laugh', t=t)
     under(m); up = ease(c+.06, c+.45, t); buzz = A(0, 0, .012*math.sin(t*190)) if t < c else 0; g.at(A(.10+(x+.02), -.50, 1.17-.20*max(0, x-.05)**1.2)+A(-.9, .4, 1.7)*up+buzz, (.86, .02, -.40))
     q = t-c; o = G['fall']; o.hide_render = o.children[0].hide_render = not gone
     if gone: bpy.context.view_layer.update(); M = m.H.matrix_world.copy(); o.matrix_world = Matrix.Translation((2.7*q, -.9*q, 1.5*q-5.6*q*q))@M@Matrix.Translation((.6, -.4, 1.1))@Euler((0, 3.4*q, .4*q)).to_matrix().to_4x4()@Matrix.Translation((-.6, .4, -1.1))
     for i, (p, v, r) in enumerate((((-1.42, -1.0, 5.2), -.10, 1.0), ((1.62, -.9, 5.35), .10, -.9), ((-.80, -1.34, 4.0), .05, .2), ((.62, -1.42, 3.72), -.05, -.4), ((1.5, -1.2, 7.4), .12, -.2), ((-1.5, -1.1, 9.6), .02, .5), ((1.45, -1.0, 10.4), .03, -.7))): z = 1.2+(p[2]-.75-1.2-1.45*t)%8.6-.25*math.sin(t*3+i); tuft('tuft%d' % i, (p[0]+v*t+.10*math.sin(t*5+i), p[1], z), (0, r+.9*math.sin(t*4+i*2), 0), .27, m.hairm)
-    glint((-.52, -1.55, 6.02), t, at(1, 'bald')-.03, .5); camera((0, -13.2, 7.6), (0, 0, 4.92), 72+9*ease(0, .5, t)+3*ease(.5, 2.9, t))   # quick push in: hook.js asks for motion in the first half second
+    glint((-.52, -1.55, 6.02), t, at(1, 'bald')-.03, .5); r = .13*ease(.95, 1.4, t); camera((r, -13.2, 7.6), (r, 0, 4.92), 72+9*ease(0, .5, t)-5*ease(.95, 1.4, t)+2*ease(1.4, 2.9, t))   # quick push in (hook.js asks for motion in the first half second), and back a little to make room for the wax
 
 def peek_make(): bath(); m = Mau(); hole(m); return dict(m=m, w=Wax(par=m.H, limbs=False))
 def peek(G, t):   # 2. You didn't want the barber to see what's in there.   In front of the mirror he pulls his ear, and the wax looks out
@@ -252,7 +254,7 @@ def nod(G, t):   # 28. And you nodded... because this morning...   He says yes t
     else: m.pose('nervous', turn=12-8*see, nod=-4-3*see, tilt=3, look=(-.9*see, 1.0*see), face=dict(sweat=0), t=t)
     under(m); plug(G['w'], .06, .15, expr='smug'); a = ease(.95, 1.65, t); g.at(A(-.62, -.62, 1.10)*a+A(-2.3, .2, 3.0)*(1-a)+A(0, 0, .012*math.sin(t*190)), (.86, .02, -.40)); FRONT(72)
 
-def cover_make(): G = bald_make(); G['w'] = Wax(par=G['m'].H, limbs=False); return G
+cover_make = bald_make
 def cover(G, t):   # the cover: frame 0 lower down, with room for the words, and the wax laughing in his ear
     m = G['m']; m.haircut((.12, .44, -.42), .66); m.pose('scream', turn=-10, nod=-7, tilt=4, look=(-.35, .95), face=dict(hairup=0, sweat=0, jaw=.62), t=0.); under(m); G['g'].at(A(.24, -.50, 1.15), (.86, .02, -.40)); G['w'].at(EH+EW*.17+A(0, -.06, 0), .235, rot=(0, 0, 24), limbs=False, expr='laugh'); show(G['fall'], False); G['fall'].children[0].hide_render = True
     for i, (x, y, z, r) in enumerate(((-1.35, -1.0, 4.3, 1.0), (1.55, -.9, 6.9, -.9), (-.75, -1.34, 3.2, .2), (.62, -1.42, 2.9, -.4), (1.62, -1.0, 3.5, -.6), (-1.55, -1.1, 6.0, .5))): tuft('tuft%d' % i, (x, y, z), (0, r, 0), .30, m.hairm)
