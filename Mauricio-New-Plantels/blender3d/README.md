@@ -41,6 +41,16 @@ Y cuando se entienda, el plano entero, en dos procesos a la vez:
 for i in 0 1; do python3 scene.py bald /tmp/bald --size 720x1280 --spp 8 --part $i/2 & done; wait
 ```
 
+## Meterlo en el video
+
+`scene.py` guarda un JPG por dibujo (`frames/bald_0000.jpg`, `_0001.jpg`…; la carpeta `frames/` no se sube al repositorio). En `video.js`, la plantilla `seq` los pone uno detrás de otro, y encima van los subtítulos, la barra y los sonidos de siempre:
+
+```js
+VIDEO({vignette:.1, grain:0, shots:[ {tpl:'seq', pics:'frames/bald_', n:35, fps:15, dur:2.33, say:'…', sfx:[…]} ]});
+```
+
+Después, `node tools/hook.js` como con cualquier video. **Ojo con el arranque en 3D:** el primer plano daba 16 de movimiento (el mínimo es 25) aunque el pelo y la máquina se movían; con un acercamiento rápido de cámara en el primer medio segundo (de 72 a 81 mm) se arregló.
+
 ## Tiempos medidos (4 núcleos, sin tarjeta gráfica; Cycles con 8 muestras y limpieza de ruido)
 
 | Tamaño | Cada fotograma |

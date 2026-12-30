@@ -68,7 +68,7 @@ def bald(G, t):   # 1. You cleaned your ears... and now you're bald.
     q = t-.80; o = G['fall']; o.hide_render = o.children[0].hide_render = not gone; M = m.H.matrix_world if gone else None
     if gone: bpy.context.view_layer.update(); M = m.H.matrix_world.copy(); o.matrix_world = Matrix.Translation((2.7*q, -.9*q, 1.5*q-5.6*q*q))@M@Matrix.Translation((.6, -.4, 1.1))@Euler((0, 3.4*q, .4*q)).to_matrix().to_4x4()@Matrix.Translation((-.6, .4, -1.1))
     for i, (p, v, r) in enumerate((((-1.42, -1.0, 5.2), -.10, 1.0), ((1.62, -.9, 5.35), .10, -.9), ((-.80, -1.34, 4.0), .05, .2), ((.62, -1.42, 3.72), -.05, -.4), ((1.5, -1.2, 7.4), .12, -.2))): z = p[2]-.75-1.45*t-.25*math.sin(t*3+i); tuft('tuft%d' % i, (p[0]+v*t+.10*math.sin(t*5+i), p[1], z), (0, r+.9*math.sin(t*4+i*2), 0), .27, m.hairm)
-    star('glint', (-.52, -1.55, 6.02), .55*math.sin(math.pi*clamp((t-1.45)/.55))); camera((0, -13.2, 7.6), (0, 0, 4.92), 72+4*ease(0, 2.3, t))
+    star('glint', (-.52, -1.55, 6.02), .55*math.sin(math.pi*clamp((t-1.45)/.55))); camera((0, -13.2, 7.6), (0, 0, 4.92), 72+9*ease(0, .5, t)+3*ease(.5, 2.3, t))   # quick push in: hook.js asks for motion in the first half second
 def same_make(): cyc(YELLOW, 6, 0); b = barber(); lights(); return dict(b=b)
 def same(G, t):   # 27. "I asked: same as mine?"   He taps his head, says it and laughs
     b = G['b']; tap = max(0, math.sin(t*2*math.pi*2.2))*(t < .95); say = .25+.75*abs(math.sin(t*10.5)) if t < 1.05 else 1.; ha = math.sin(t*2*math.pi*5)*ease(1.0, 1.15, t)
