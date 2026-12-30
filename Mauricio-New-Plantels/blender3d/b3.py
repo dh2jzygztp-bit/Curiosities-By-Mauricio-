@@ -65,6 +65,9 @@ def normals(v, f):
     return n/(np.linalg.norm(n, axis=1, keepdims=True)+1e-12)
 def outward(v, f):   # every face of a closed shape looks out (the outline needs it)
     f = [np.asarray(k) for k in f if len(k)]; t = np.concatenate([k if k.shape[1] == 3 else np.concatenate([k[:, [0, 1, 2]], k[:, [0, 2, 3]]]) for k in f]); return [k[:, ::-1] for k in f] if vol(v-v.mean(0), t) < 0 else f
+def crease(v, f, w, r):   # widths for put(…, ink=…): w where the shape is open, nothing where two parts of it face each other closer than r (a pit in the palm, the inside of an elbow); there the outline would come out as a black speck
+    from scipy.spatial import cKDTree
+    v = np.asarray(v, 'f8'); n = normals(v, outward(v, f if isinstance(f, list) else [f])); T = cKDTree(v); q = np.min([T.query(v+n*k)[0]/k for k in np.linspace(.3, 1, 4)*r], 0); return list(w*ss(.35, .92, q))
 def put(name, v, f, m, parent=None, ink=0., col=None, smooth=True, keep=None):
     """creates the object or, if it exists, gives it the new shape. ink = width of its outline"""
     v = np.asarray(v, 'f8'); o = bpy.data.objects.get(name)
@@ -99,7 +102,7 @@ def cr(P, n=8, closed=False):   # smooth curve through the points (any number of
     if not closed: out.append(P[-1])
     return np.array(out)
 def clampi(k, L): return max(0, min(L-1, k))
-def tube(P, r, seg=16, closed=False, flat=1., up=None, cap=5):   # r: number or one per point; flat: thickness across `up`
+def tube(P, r, seg=16, closed=False, flat=1., up=None, cap=5, tidy=False):   # r: number or one per point; flat: thickness across `up`; tidy: inside a tight bend the rings would cross each other: there they meet in one crease (elbows)
     P = np.asarray(P, 'f8'); n = len(P); r = np.ones(n)*r; T = (np.roll(P, -1, 0)-np.roll(P, 1, 0)) if closed else np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)+1e-12
     u = np.asarray(up if up is not None else ((0, 0, 1) if abs(T[0][2]) < .9 else (0, 1, 0)), 'f8'); F = []
     for i in range(n):
@@ -108,7 +111,16 @@ def tube(P, r, seg=16, closed=False, flat=1., up=None, cap=5):   # r: number or 
         a = np.linspace(0, math.pi/2, cap+1)[1:]; pre = [(P[0]-T[0]*r[0]*math.sin(k)*.98, r[0]*max(.02, math.cos(k)), F[0]) for k in a[::-1]]; post = [(P[-1]+T[-1]*r[-1]*math.sin(k)*.98, r[-1]*max(.02, math.cos(k)), F[-1]) for k in a]
         S = pre+[(P[i], r[i], F[i]) for i in range(n)]+post
     else: S = [(P[i], r[i], F[i]) for i in range(n)]
-    an = np.arange(seg)*2*math.pi/seg; v = np.concatenate([c+k*(np.cos(an)[:, None]*w+np.sin(an)[:, None]*u0*flat) for c, k, (u0, w) in S]); m = len(S); j = np.arange(seg); k = (j+1) % seg; R = range(m if closed else m-1)
+    an = np.arange(seg)*2*math.pi/seg; v = np.concatenate([c+k*(np.cos(an)[:, None]*w+np.sin(an)[:, None]*u0*flat) for c, k, (u0, w) in S]); m = len(S)
+    if tidy and not closed:
+        t = np.concatenate([np.repeat(T[:1], cap, 0), T, np.repeat(T[-1:], cap, 0)]); G = v.reshape(m, seg, 3); back = ((G[1:]-G[:-1])*(t[1:]+t[:-1])[:, None]).sum(2) < 0
+        for q in np.flatnonzero(back.any(0)):
+            B = []
+            for i in range(m):
+                B.append((G[i, q].copy(), t[i], 1))
+                while len(B) > 1 and (B[-1][0]-B[-2][0])@(B[-1][1]+B[-2][1]) < 0: (p1, t1, n1_), (p0, t0, n0_) = B.pop(), B.pop(); k = n0_+n1_; B.append(((p0*n0_+p1*n1_)/k, (t0*n0_+t1*n1_)/k, k))
+            G[:, q] = np.concatenate([np.repeat(b[0][None], b[2], 0) for b in B])
+    j = np.arange(seg); k = (j+1) % seg; R = range(m if closed else m-1)
     q = np.concatenate([np.stack([i*seg+j, i*seg+k, ((i+1) % m)*seg+k, ((i+1) % m)*seg+j], 1) for i in R]); fs = [q]
     if not closed: fs += [np.stack([np.full(seg-2, 0), np.arange(2, seg), np.arange(1, seg-1)], 1), np.stack([np.full(seg-2, (m-1)*seg), (m-1)*seg+np.arange(1, seg-1), (m-1)*seg+np.arange(2, seg)], 1)]
     return v, fs

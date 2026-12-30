@@ -15,9 +15,9 @@ FONT = os.path.join(HERE, '..', 'fonts', 'Baloo2-ExtraBold.ttf')
 CACHE = os.environ.get('B3_CACHE', '/tmp/b3-cache')
 def cached(key, make):   # soft shapes take seconds to build: keep them on disk
     import inspect
-    os.makedirs(CACHE, exist_ok=True); p = os.path.join(CACHE, hashlib.md5((key+inspect.getsource(make)+(inspect.getsource(quiff)+inspect.getsource(cap) if 'quiff' in key else '')).encode()).hexdigest()+'.npz')
+    os.makedirs(CACHE, exist_ok=True); p = os.path.join(CACHE, hashlib.md5((key+inspect.getsource(make)+(inspect.getsource(quiff)+inspect.getsource(cap) if 'quiff' in key else '')+(inspect.getsource(hand)+inspect.getsource(finger)+repr((HANDS, FING)) if 'hand' in key else '')).encode()).hexdigest()+'.npz')
     if os.path.exists(p): z = np.load(p); return z['v'], z['f']
-    v, f = make(); np.savez(p, v=v, f=f); return v, f
+    v, f = make(); q = p+'.%d.npz' % os.getpid(); np.savez(q, v=v, f=f); os.replace(q, p); return v, f   # written apart: four processes may ask for it at once
 
 # ---------------------------------------------------------------- hair and ears
 def quiff(cut=None):   # one big wave to the right, like in the drawings, made of thick locks. cut = (x0, x1, yc): shaved where x < x0, and where x0 < x < x1 up to depth yc
@@ -81,7 +81,9 @@ def hand(kind, cell=.0145, smooth=2):
     cu, sp, th = HANDS[kind]
     def f(P):
         d = d_ball(P, (0, 0, .235), (.215, .112, .235)); d = smin(d, d_strand(P, [(0, 0, -.03, .112), (0, 0, .05, .116), (0, 0, .14, .13)], 4), .06)
-        for (x, L, w), a, q in zip(FING, cu, sp): d = smin(d, d_strand(P, finger(x, L, w, a, q), 5), .018)
+        for (x, L, w), a, q in zip(FING, cu, sp):
+            F = finger(x, L, w, a, q); d = smin(d, d_strand(P, F, 5), .018)
+            if sum(a) > 180: c = np.mean([k[:3] for k in F[1:]], 0); d = smin(d, d_strand(P, [(x-.03, c[1], c[2], .052), (x+.002, c[1], c[2], .052)], 3), .02)   # a finger rolled up leaves a hole in the middle, and there the outline is a black dot
         return smin(d, d_strand(P, th, 6), .035)
     return field(f, (-.42, -.50, -.24), (.60, .24, .92), cell, smooth)
 def ik(a, b, la, lb, hint):   # elbow between shoulder a and wrist b
@@ -119,7 +121,7 @@ class Mau:
             P = cr([(s*.36, .02, 1.95), (s*.37, 0, 1.45), (s*.38, -.02, .95), (s*.385, 0, .30)], 6); put(n+'.leg%d' % s, *tube(P, np.linspace(.295, .235, len(P)), 26), self.pants, self.root, ink=.022); v, f = ball((0, 0, 0), 1, 36, 24); v = v*A(.255, .43, .19); v[:, 2] = np.maximum(v[:, 2], -.115); put(n+'.shoe%d' % s, v+A(s*.41, -.16, .118), f, self.shoe, self.root, ink=.020); put(n+'.sole%d' % s, *loft([sq(.27, .445, z, 2.2, 36, s*.41, -.16) for z in (0, .012, .05, .062)]), mat('sole', '#F3EFE8', .6), self.root, ink=.012)
         if not C['badge']: [show(bpy.data.objects[n+k], False) for k in ('.pin', '.q')]; bpy.data.objects[n+'.pocket'].data.materials[0] = self.greend
         for sd in 'lr':
-            for k in HANDS: v, f = cached('hand.'+k, lambda k=k: hand(k)); v = v*A(1, 1, 1) if sd == 'l' else v*A(-1, 1, 1); o = put(n+'.h%s.%s' % (sd, k), v, f if sd == 'l' else f[:, ::-1], mat('neck'+self.K, self.pal['skin'], .42, .35, coat=.12), T, ink=.018); o.rotation_mode = 'QUATERNION'
+            for k in HANDS: v, f = cached('hand.'+k, lambda k=k: hand(k)); v = v*A(1, 1, 1) if sd == 'l' else v*A(-1, 1, 1); o = put(n+'.h%s.%s' % (sd, k), v, f if sd == 'l' else f[:, ::-1], mat('neck'+self.K, self.pal['skin'], .42, .35, coat=.12), T, ink=crease(v, f, .018, .024)); o.rotation_mode = 'QUATERNION'
             self.arms[sd] = empty(n+'.hold%s' % sd, T)
     def headM(self):   # head → body coordinates for the current pose
         return Matrix.Translation(self.neck.location)@self.neck.rotation_quaternion.to_matrix().to_4x4()@Matrix.Scale(self.neck.scale[0], 4)@Matrix.Translation(self.H.location)
@@ -128,7 +130,7 @@ class Mau:
         s = -1 if sd == 'l' else 1; p, F, N = (np.asarray(k, 'f8') for k in (p, fwd, palm))
         if on == 'head': M = self.headM(); q = M.to_3x3(); p = np.array(M@V(p)); F = np.array(q@V(F)); N = np.array(q@V(N))
         sh = A(s*.78, .02, 3.40); hint = A(s*.75, .25, -.70) if elbow is None else np.asarray(elbow, 'f8'); e, w = ik(sh, p, .92*reach, .86*reach, hint); F = n1(F); N = n1(N-F*(N@F)); X = np.cross(-N, F)   # columns x (thumb side for l), y = -palm, z = fingers. A bent wrist goes a little forward: its end would come out of the cuff
-        c = cr([sh-n1(e-sh)*.12, sh+(e-sh)*.18, sh+(e-sh)*.72, e+(w-e)*.02+n1((sh+w)/2-e)*.02, e+(w-e)*.32, w-n1(w-e)*.02], 7); t = np.linspace(0, 1, len(c)); put(self.n+'.sleeve'+sd, *tube(c, np.interp(t, [0, .2, .55, 1], [.225, .235, .205, .195]), 26, cap=6), self.green, self.torso, ink=.022)
+        c = cr([sh-n1(e-sh)*.12, sh+(e-sh)*.18, sh+(e-sh)*.72, e+(w-e)*.02+n1((sh+w)/2-e)*.02, e+(w-e)*.32, w-n1(w-e)*.02], 7); t = np.linspace(0, 1, len(c)); s = tube(c, np.interp(t, [0, .2, .55, 1], [.225, .235, .205, .195]), 26, cap=6, tidy=True); put(self.n+'.sleeve'+sd, *s, self.green, self.torso, ink=crease(*s, .022, .06))
         d = n1(w-e); put(self.n+'.cuff'+sd, *tube([w-d*.10, w-d*.02, w+d*.055], [.204, .212, .204], 26, cap=3), self.greend, self.torso, ink=.016); Mx = Matrix(np.stack([X, -N, F], 1).tolist()).to_4x4(); Mx.translation = V(w+d*.09+F*.085*(1-d@F)); k = size*1.02; self.wrist = w
         for h in HANDS: o = bpy.data.objects[self.n+'.h%s.%s' % (sd, h)]; show(o, h == hand); o.matrix_local = Mx@Matrix.Scale(k, 4)
         self.arms[sd].matrix_local = Mx@Matrix.Scale(k, 4)

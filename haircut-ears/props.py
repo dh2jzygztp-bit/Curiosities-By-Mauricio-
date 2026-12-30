@@ -51,7 +51,7 @@ def bowler(name='hat', par=None):   # brim at z = 0
 # ---------------------------------------------------------------- the ear canal: it runs along y, the way out is towards the camera (−y) and the eardrum is at y = YD
 TR, YD = 1.6, 7.2
 def canal(crawl=0., y0=-4.2, y1=YD+.1, half=False, name='canal'):   # crawl: how far the skin has moved outwards. half: only the far side, for the view from the side
-    ny, na = 170, 84; y = np.linspace(y0, y1, ny)[:, None]; a = (np.linspace(math.pi/2, 3*math.pi/2, na) if half else np.arange(na)*2*math.pi/na)[None]; ph = (y+crawl)*3.3
+    ny, na = 260, 160 if half else 256; y = np.linspace(y0, y1, ny)[:, None]; a = (np.linspace(math.pi/2, 3*math.pi/2, na) if half else np.arange(na)*2*math.pi/na)[None]; ph = (y+crawl)*3.3
     r = TR*(1+.034*np.sin(ph+.5*np.sin(2*a))+.022*np.sin(3*a+y*.7))*(1+.75*ss(-1.6, y0, y)**2); X = (r*np.cos(a), y+0*a, r*np.sin(a)); v = np.stack(X, -1).reshape(-1, 3)
     i, j = np.meshgrid(np.arange(ny-1), np.arange(na-(1 if half else 0)), indexing='ij'); k = (j+1) % na; f = np.stack([i*na+j, i*na+k, (i+1)*na+k, (i+1)*na+j], -1).reshape(-1, 4)
     b = (.5+.5*np.sin(ph+.5*np.sin(2*a))).reshape(-1, 1); d = np.repeat(ss(-1, YD, y), na, 1).reshape(-1, 1); col = mix(mix(C0('#D9605A'), C0('#F6A79B'), b), mix(C0('#B8403F'), C0('#E07A70'), b), d); return put(name, v, f, mat('canal', '#F09A8E', .46, .4, coat=.16, attr='Col'), None, col=col)

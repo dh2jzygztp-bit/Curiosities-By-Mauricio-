@@ -180,16 +180,45 @@ export void recall(const uniform Scene &S, const uniform Past &Q, uniform int n0
   }
 }
 // A shadow that moves: round every pixel (9 x 9), the new light against the remembered one. More difference than their noise explains = the memory is old there, and less of it is used
-export void react(uniform int W, uniform int H, uniform int r, const uniform float E[], const uniform float RH[], const uniform float RN[], uniform float RF[], uniform float t4[], uniform float s4[]) {
+export void react(uniform int W, uniform int H, uniform int r, const uniform float E[], const uniform float RH[], const uniform float RN[], uniform float RF[], uniform float SD[], uniform float t4[], uniform float s4[]) {
   uniform int n = W*H;
   foreach (i = 0 ... n) { float d = 0; float y = 0; float o = 0; if (RN[i] > 0) { y = lum(g3(RH, i*3)); d = lum(g3(E, i*3))-y; o = 1; } t4[i] = d; t4[n+i] = d*d; t4[2*n+i] = y; t4[3*n+i] = o; }
   foreach (y = 0 ... H, x = 0 ... W) { int i = y*W+x; for (uniform int c = 0; c < 4; c++) { float s = 0; for (uniform int k = -r; k <= r; k++) { int q = clamp(x+k, 0, W-1); s += t4[c*n+y*W+q]; } s4[c*n+i] = s; } }
   foreach (y = 0 ... H, x = 0 ... W) {
-    int i = y*W+x;
+    int i = y*W+x; SD[i] = -1;
     if (RN[i] > 0) {
       float a[4]; for (uniform int c = 0; c < 4; c++) { float s = 0; for (uniform int k = -r; k <= r; k++) { int q = clamp(y+k, 0, H-1); s += s4[c*n+q*W+x]; } a[c] = s; }
-      float o = max(a[3], 1.f); float m = a[0]/o; float v = max(0.f, a[1]/o-m*m); float y0 = a[2]/o; float se = sqrt(v/o); float e = (abs(m)-1.6f*se-.025f*y0)/(.12f*y0+1e-3f); if (e > 0) RF[i] = max(RF[i], min(.5f, e*.5f));
+      float o = max(a[3], 1.f); float m = a[0]/o; float v = max(0.f, a[1]/o-m*m); float y0 = a[2]/o; SD[i] = sqrt(v); float se = sqrt(v/o); float e = (abs(m)-1.6f*se-.025f*y0)/(.12f*y0+1e-3f); if (e > 0) RF[i] = max(RF[i], min(.5f, e*.5f));
     }
+  }
+}
+// a bright dot alone is an accident of the dice, not light: nothing shines more than the brightest of the 24 around it
+export void despeck(uniform int W, uniform int H, uniform float E[], uniform float t[]) {
+  uniform int n = W*H; foreach (i = 0 ... n) t[i] = lum(g3(E, i*3));
+  foreach (y = 0 ... H, x = 0 ... W) {
+    int i = y*W+x; float m = 0; float l = t[i];
+    for (uniform int j = -2; j <= 2; j++) for (uniform int k = -2; k <= 2; k++) if (j != 0 || k != 0) { int yy = clamp(y+j, 0, H-1); int xx = clamp(x+k, 0, W-1); m = max(m, t[yy*W+xx]); }
+    if (l > m) { float s = (m+1e-6f)/l; E[i*3] *= s; E[i*3+1] *= s; E[i*3+2] *= s; }
+  }
+}
+// The remembered light, smoothed over the same thing (same number, same way of facing), and only as much as its own noise (V: how much it still trembles, squared); a shadow stands out from the noise and stays.
+// Without it, the cleaner takes the grain that the memory carries along for scratches. One pass per step: 1, 2, 4, 8 pixels. (The quick exp() gives rubbish under -87: hence the -20)
+export void soften(uniform int W, uniform int H, uniform int st, const uniform int G[], const uniform float T[], const uniform float N[], const uniform float E[], const uniform float V[], uniform float O[], uniform float OV[]) {
+  static const uniform float K[3] = {.375f, .25f, .0625f};
+  foreach (y = 0 ... H, x = 0 ... W) {
+    int i = y*W+x; f3 e = g3(E, i*3); float v = V[i]; int g = G[i]; f3 s = e; float ov = v;
+    if (g != -1 && v > 0) {
+      f3 n = g3(N, i*3); float l = lum(e); float z = T[i]; float a = 1/(3.f*sqrt(v)+1e-4f); float w = K[0]*K[0]; s = e*w; float sv = v*w*w;
+      for (uniform int j = -2; j <= 2; j++) for (uniform int k = -2; k <= 2; k++) if (j != 0 || k != 0) {
+        int xx = x+k*st; int yy = y+j*st;
+        if (xx >= 0 && yy >= 0 && xx < W && yy < H) {
+          int m = yy*W+xx;
+          if (G[m] == g && abs(T[m]-z) < .03f*z) { f3 q = g3(E, m*3); float c = 1-dot(n, g3(N, m*3)); uniform float kk = K[abs(j)]*K[abs(k)]; float ww = kk*exp(max(-20.f, -abs(lum(q)-l)*a-max(c, 0.f)*40)); s += q*ww; w += ww; sv += V[m]*ww*ww; }
+        }
+      }
+      s *= 1/w; ov = max(sv/(w*w), v*.3f);
+    }
+    O[i*3] = s.x; O[i*3+1] = s.y; O[i*3+2] = s.z; OV[i] = ov;
   }
 }
 export void blend(uniform int n0, uniform int n1, uniform int keep, const uniform int OG[], uniform float E[], const uniform float RH[], const uniform float RF[], uniform float ON[]) {

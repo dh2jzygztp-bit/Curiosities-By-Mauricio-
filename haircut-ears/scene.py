@@ -33,7 +33,7 @@ NOW = [0.]; at = lambda n, x: on(n, x)-NOW[0]; end = lambda n, x: off(n, x)-NOW[
 # ---------------------------------------------------------------- the barbershop
 def lights(k=1.):
     world('#E4ECFF', .56*k); light('key', (-4.5, -6, 9.5), (0, 0, 4.6), 330*k, 3.4, '#FFF3E0'); light('fill', (6, -5, 5), (0, 0, 4), 130*k, 5, '#CFE0FF'); light('rim', (3.5, 4.0, 8.5), (0, 0, 4.8), 420*k, 2.2); light('rim2', (-4, 4, 6), (0, 0, 4.8), 160*k, 2, '#FFE2B8'); light('wall', (0, -3, 16), (0, 6, 5), 1500, 9)
-    only([bpy.data.objects['wall']], [o for o in bpy.data.objects if o.type == 'MESH' and o.name != 'cyc']); only([bpy.data.objects[q] for q in ('rim', 'rim2')], [bpy.data.objects['cyc']])
+    only([bpy.data.objects['wall']], [o for o in bpy.data.objects if o.type == 'MESH' and o.name != 'cyc']); only([bpy.data.objects[q] for q in ('rim', 'rim2')], [o for o in bpy.data.objects if o.name in ('cyc', 'shelf-1', 'shelf1', 'b1', 'b2', 'b3', 'pot', 'plant')])   # the lamps behind him nearly touch the bathroom's shelves: there they burn, and the wall beside them glitters
 def rr(hw, z0, z1, k, n=10): return [(sx*(hw-k)+k*math.cos(t), (z1-k if up else z0+k)+k*math.sin(t)) for sx, up, a0 in ((1, 0, -90), (1, 1, 0), (-1, 1, 90), (-1, 0, 180)) for t in np.radians(np.linspace(a0, a0+90, n))]
 def chair():
     put('back', *slab(rr(1.42, .8, 4.30, .55), lambda x, z: 1.55, .42, .16), mat('leather', '#C9352C', .38, .5, coat=.35), None, ink=.026); put('backrim', *tube(np.array([(x, 1.42, z) for x, z in rr(1.44, .8, 4.32, .57)]), .075, 12, closed=True, up=(0, 1, 0)), mat('chrome', '#D4DBE4', .18, .9, coat=.6), None, ink=.016)
@@ -57,7 +57,7 @@ def clippers(name='clip', par=None):
 class Arm:
     def __init__(self, H, tool=None):
         self.H = H; self.c = (tool or clippers)(par=H); self.h = empty('bhand', H); self.tan = mat('bskin', '#E0A06C', .5, .35, coat=.1); self.tan2 = mat('bskin2', '#C07E4C', .6, .3)   # the forearm is next to the lamp
-        put('bfist', *cached('hand.fist', lambda: hand('fist')), self.tan, self.h, ink=.018)
+        h = cached('hand.fist', lambda: hand('fist')); put('bfist', *h, self.tan, self.h, ink=crease(*h, .018, .024))
     def at(self, tip, d, F=(.10, -.80, -.42), K=1.10):   # tip of the blade, where it points, and the fingers
         d = n1(np.asarray(d, 'f8')); y = A(.1, .75, .6); y = n1(y-d*(y@d)); place(self.c, tip-d*.64*K, np.stack([np.cross(y, d), y, d], 1), K); F = np.asarray(F, 'f8'); F = n1(F-d*(F@d)); B = np.stack([d, np.cross(F, d), F], 1); w = tip-d*.95*K-B@(A(0, -.17, .40)*1.12); place(self.h, w, B, 1.12)
         q = cr([w+F*.10, w-F*.25+A(-.05, 0, .06), w+A(-.52, .71, .71), w+A(-.72, .95, .96)], 8); put('barm', *tube(q, np.interp(np.linspace(0, 1, len(q)), [0, .4, 1], [.135, .175, .20]), 24), self.tan2, self.H, ink=.022); put('bsleeve', *tube(np.linspace(w+A(-.50, .68, .68), w+A(-1.6, 1.98, 2.02), 9), np.linspace(.275, .34, 9), 26), mat('bwhite', '#FFFFFF', .7, .2), self.H, ink=.022)
@@ -181,7 +181,8 @@ def swell(G, t):   # 11. The wax drank the water, swelled, and plugged your ear.
     elif bpy.data.objects.get('straw'): show(bpy.data.objects['straw'], False)
     camera((0, -7.0, .75), (0, 4, -.30), 60); zoom(ease(a-.14, a+.22, t)*(1-ease(b+.10, c-.10, t)), 1.45, (0, 2.5, -.32), (.5, .43)); zoom(snap(t, c-.02), 1.12, (0, 1.5, -.25), (.5, .43))   # close while it drinks; back as it swells, so that it is the wax that fills the picture
 
-def ask_make(): cyc(YELLOW, 6, 0); b = barber(); return dict(b=b, c=clippers('clip'))
+def ask_make():   # so close, a varnished chin would mirror his own collar
+    cyc(YELLOW, 6, 0); b = barber(); k = b.skin.node_tree.nodes['Principled BSDF'].inputs; k['Coat Weight'].default_value = 0; k['Roughness'].default_value = .5; k['Specular IOR Level'].default_value = .2; return dict(b=b, c=clippers('clip'))
 def ask(G, t):   # 12. Right then, he asked you a question.   Very close: only his moustache moves, and nothing is heard
     b = G['b']; a = at(12, 'he')-.10; say = (.15+.85*abs(math.sin((t-a)*8.2)))*ease(a, a+.12, t); up = n1(A(.10, -.15, 1)); g = A(.86, -1.75, 3.22+.05*math.sin(t*5)); b.pose('talk', turn=-4+3*math.sin(t*2.6), nod=-9+3*math.sin(t*4.1), tilt=5*math.sin(t*2.2+.6), look=(.0, -.15), t=t, blink=float(.42 < t < .54 or 1.62 < t < 1.74), face=dict(bot=lip(FACES['talk'], .4+.9*say), brow=[[.10, .16, .06], [.10, .16, .06]]), r=grab(g, up, (-.35, -1, 0), reach=1.2)); moustache(b, 1+.07*say); place(G['c'], g+up*.15, frame(up, (0, 1, 0))@turn_z(180), .95); camera((0, -13, 3.5), (0, 0, 4.16), 168+8*ease(0, 2.1, t)); zoom(ease(a, at(12, 'question')+.10, t), 1.24, (0, -1, 4.22), (.5, .45))
 

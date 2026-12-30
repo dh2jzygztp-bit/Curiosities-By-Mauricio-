@@ -40,7 +40,7 @@ def library():   # built the first time, and again when its source changes
     d = os.path.join(CACHE, 'fast3d'); f = os.path.join(d, 'fast3d.so'); src = [os.path.join(HERE, 'fast3d', x) for x in ('fast3d.ispc', 'fast3d.cpp')]
     if not os.path.exists(f) or os.path.getmtime(f) < max(map(os.path.getmtime, src)): r = subprocess.run(['bash', os.path.join(HERE, 'fast3d', 'build.sh'), d], capture_output=True, text=True); assert r.returncode == 0, r.stdout+r.stderr
     return f
-def setup(w, h, spp=1, denoise=4, quality=0, bounces=2, oidn=True, keep=16, react=1):   # denoise: 4 fast, 5 balanced, 6 high, -1 none
+def setup(w, h, spp=1, denoise=4, quality=1, bounces=2, oidn=True, keep=16, react=1):   # denoise: 4 fast, 5 balanced, 6 high, -1 none
     global so, BN
     if so is None: so = C.CDLL(library()); so.fr_buf.restype = C.POINTER(C.c_float); so.fr_buf.argtypes = [C.c_int]; assert [so.fr_sizes(k) for k in range(4)] == [C.sizeof(k) for k in (In, Mat, Light, Obj)], [so.fr_sizes(k) for k in range(4)]+[C.sizeof(k) for k in (In, Mat, Light, Obj)]; r = so.fr_open(next(iter(sum((glob.glob(os.path.join(p, 'bpy', 'lib', 'libOpenImageDenoise.so.2')) for p in sys.path), [])), 'libOpenImageDenoise.so.2').encode() if oidn else b''); assert r == 0, r; BN = np.ascontiguousarray(noise())
     CFG.update(w=w, h=h, spp=spp, denoise=denoise, quality=quality, bounces=bounces, keep=keep, react=react)
