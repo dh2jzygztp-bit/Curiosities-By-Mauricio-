@@ -236,6 +236,17 @@ Pedido del usuario: "quiero una idea para un VIDEO largo de 8 minutos". Aprobó 
 
 ## Pendiente
 
+- **Vistas el 30 dic a las 18:35 UTC (RSS del canal, gratis):** pedo 844 a las 24,5 h (836 a las 22 h: parado); cachorro 1.733 a las 25 h; gallina 1.170 a las 29 h; manta 1.903 a las 39 h; picadura 1.297 a las 45 h; cucaracha 1.647 a las 64,5 h; lagartija 3.079; triceratops 1.490; quetzal 2.056; perro 1.474. Largos: niveles del cuerpo 8 a las 13,5 h; bichos 41 a las 42 h.
+- **Temas medidos para el segundo Short en 3D (30 dic, `tools/demand.py --week --channels`; elige el usuario):**
+
+  | Tema | Canales chicos que pasan de 10.000 | De nuestro tamaño (500–3.000 de costumbre) | El del medio | El mejor |
+  |---|---|---|---|---|
+  | Oído, cera, hisopo (el que se está haciendo) | 34 % | 7 de 20 | ×2 | |
+  | **No abraces a tu perro** | 26 % (6 de 23) | 1 de 12 | ×1,4 | **567.000 en 5 días, ×88 lo suyo** ("NEVER Hug Your Dog", un canal de 4.680 suscriptores) |
+  | Morderse las uñas | 18 % (3 de 17) | 1 de 7 | ×1,1 | 45.000 |
+  | Despertar a un sonámbulo | 18 % (3 de 17) | 1 de 12 | ×1,1 | 32.000 |
+
+  Vistazos rápidos, sin la prueba completa: el teléfono en el baño, 3 de 12 (28.000); tronarse el cuello, lentes de contacto, pelos de la nariz y el perro que te lame la cara, ninguno. **El del abrazo cuenta un día entero por abrazos** (arriba, la hora y "HUG 1"; un corgi que bosteza): dibujo con contorno, una pregunta que sube de número. Ninguno de los tres llega a lo del oído: si el del corte de pelo funciona, mejor otro del oído ("si uno pasa de 10.000, los 3 o 4 siguientes del mismo tema").
 - **`chicken-tail/`: publicado el 29 dic, poco antes de las 13:42 UTC (`Blf0m-YIWAA`).** Vistas a las 24 h (30 dic, 13:42) y a las 48 h (31 dic); a las 48 h, pedir "se quedaron", duración media y curva (qué mirar, en su `upload.md`). Es la primera prueba completa de "elegir el tema por la ola" y del comienzo raro al estilo de la cucaracha.
 - **`puppy-wolves/`: publicado el 29 dic a las 17:15 UTC (`gsjxurNuJ-c`).** 1.101 vistas a las 3 h 46 min. Vistas a las 24 h (30 dic, 17:15) y a las 48 h (31 dic); a las 48 h, pedir "se quedaron", duración media y curva (qué mirar, en su `upload.md`).
 - **`fart-dentist/`: publicado el 29 dic a las 18:05 UTC (`FoRn5eJndEc`).** 1 vista a los 84 min y 100 a las 2 h 56 min: ya se mueve, no hizo falta el título de reserva. Vistas a las 24 h (30 dic, 18:05) y a las 48 h (31 dic); a las 48 h, pedir "se quedaron", duración media y curva (qué mirar, en su `upload.md`). **Es también la prueba de la animación tranquila** que pidió el usuario el 29 dic ("quiero que la animacion siga profundamente el guion, y no este sobre estimulada" y "lo mas simple posible con detalles en el fondo y lo principal en escena"): se mueve la mitad que el cachorro (10,5 contra 19,1) y lleva 51 sonidos en vez de 255. Son temas distintos, así que la comparación solo orienta: mirar sobre todo la curva. Mientras el usuario no diga otra cosa, los siguientes van así.
