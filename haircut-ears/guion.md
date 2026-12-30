@@ -4,7 +4,7 @@
 
 **Es el primero de los cinco Shorts en 3D con contorno** (el usuario eligió "Hisopo en 3D" el 30 dic y pidió hacerlo con Blender). Si ninguno de los cinco pasa de 5.000 vistas a los tres días, la idea era mala y se cambia.
 
-**Estado (30 dic):** guion escrito y comprobado ("Guion OK"), Mauricio en 3D hecho y el primer plano animado. Falta que el usuario grabe la voz (ElevenLabs, Liam).
+**Estado (30 dic, 18:40 UTC):** voz puesta, los 33 planos animados y el montaje escrito; se está renderizando.
 
 **La historia en una frase:** te limpias los oídos para que el barbero no vea la cera, el hisopo la empuja, el agua del lavado la hincha, te quedas sordo justo cuando te pregunta algo, dices que sí con la cabeza… y sales calvo.
 
@@ -12,20 +12,22 @@
 
 | Pregunta | Se abre | Se responde |
 |---|---|---|
-| 1. ¿Cómo puede dejarte calvo limpiarte los oídos? | "You cleaned your ears... and now you're bald." (0) | "You smiled... and you nodded." (25,6) |
-| 2. ¿Adónde se fue el resto de la cera? | "But that was just the crumbs." (8,4) | "Every twist packed the wax in…" (13,5) |
-| 3. ¿Qué pasó cuando te lavaron el pelo? | "You could still hear... until he washed your hair." (16,4) | "The wax drank the water, swelled…" (19) |
-| 4. ¿Qué te preguntó el barbero? | "Right then, he asked you a question." (21,9) | "I asked: same as mine?" (47,8) |
-| 5. ¿Por qué le dijiste que sí? | "You smiled... and you nodded." (25,6) | "And you nodded... because this morning..." (49,3) |
-| 6. Si no es con otro hisopo, ¿cómo se destapa? | "…reaching for another swab." (27,1) | "So a doctor vacuums it out." (40,3) |
-| 7. ¿Cómo iba a salir sola la cera? | "And that wax was already leaving." (32,9) | "The skin in there crawls outward…" (34,6) |
-| 8. ¿Por qué te dejó justo así? | "You march back, and ask the barber why." (43,5) | "I asked: same as mine?" (47,8) |
+| 1. ¿Cómo puede dejarte calvo limpiarte los oídos? | "You cleaned your ears... and now you're bald." (0) | "You smiled... and you nodded." (24,4) |
+| 2. ¿Adónde se fue el resto de la cera? | "But that was just the crumbs." (8,1) | "Every twist packed the wax in…" (12,6) |
+| 3. ¿Qué pasó cuando te lavaron el pelo? | "You could still hear... until he washed your hair." (15,5) | "The wax drank the water, swelled…" (17,7) |
+| 4. ¿Qué te preguntó el barbero? | "Right then, he asked you a question." (20,9) | "I asked: same as mine?" (46,5) |
+| 5. ¿Por qué le dijiste que sí? | "You smiled... and you nodded." (24,4) | "And you nodded... because this morning..." (48,2) |
+| 6. Si no es con otro hisopo, ¿cómo se destapa? | "…reaching for another swab." (25,9) | "So a doctor vacuums it out." (39,9) |
+| 7. ¿Cómo iba a salir sola la cera? | "And that wax was already leaving." (33,1) | "The skin in there crawls outward…" (34,8) |
+| 8. ¿Por qué te dejó justo así? | "You march back, and ask the barber why." (43,0) | "I asked: same as mine?" (46,5) |
+
+(Segundos con la voz del usuario.)
 
 `questions.txt` guarda la cadena y `python3 tools/script.py ../haircut-ears/narration.txt --story 27` la comprueba.
 
 ## Guion para ElevenLabs
 
-Está en `narration.txt` (177 palabras, unos 51 s).
+Está en `narration.txt` (177 palabras; 49,9 s con la voz).
 
 ## Las reglas (`../RETENCION.md`, sección 8)
 
@@ -38,7 +40,7 @@ Está en `narration.txt` (177 palabras, unos 51 s).
 | 5. La cadena de preguntas | Ocho, sin un solo hueco |
 | El inicio más simple | Una persona, una máquina, un fondo liso |
 
-**El giro:** el barbero es calvo. Su cabeza no puede salir en pantalla antes del segundo 45,8: hasta entonces, solo manos, bata y bigote.
+**El giro:** el barbero es calvo. Su cabeza no sale en pantalla antes del segundo 45: hasta entonces, solo manos, bata y bigote.
 
 ## Lo que cuentan los demás, y qué hacemos nosotros
 
@@ -54,41 +56,41 @@ Leídos sus títulos y descripciones (las voces no se oyen desde aquí). Ninguno
 
 **Comprobación (30 dic):** contra 19 videos del tema, ni una frase de 5 palabras seguidas en común.
 
-## Los planos (borrador)
+## Los planos (33, con los tiempos de la voz)
 
-Estilo tranquilo: cada plano sigue su frase con una sola acción, lo principal grande y delante, el fondo con detalles pero quieto.
+Estilo tranquilo: cada plano sigue su frase con una sola acción, lo principal grande y delante, el fondo con detalles pero quieto. El nombre es el de `scene.py`. La cera es un personaje: una bola amarilla con las 32 caras de Mauricio, que asoma en tu oreja cada vez que se ve.
 
-| Segundo | Frase | Qué pasa en pantalla |
-|---|---|---|
-| 0,0 | You cleaned your ears... and now you're bald. | Fotograma 0: media cabeza rapada, la máquina empuja el tupé; en "bald" cae el resto y te quedas mirando |
-| 2,3 | You didn't want the barber to see what's in there. | Esa mañana, delante del espejo: te estiras la oreja y asoma algo amarillo |
-| 5,2 | So you grabbed a cotton swab. | Sacas el hisopo del bote como una espada |
-| 6,9 | It came out yellow. | La punta amarilla, enorme, delante de tu cara |
-| 8,1 | Perfect. | Sonrisa de anuncio |
-| 8,4 | But that was just the crumbs. | Unas miguitas en el algodón; la cámara entra en la oreja |
-| 10,1 | The rest went the other way. | Dentro, la bola de cera rueda hacia el fondo |
-| 11,8 | Your ear is a dead end. | El túnel se acaba: al final, el tímpano |
-| 13,5 | Every twist packed the wax in, like loading a cannon. | El hisopo carga la bola en un cañón, a golpes |
-| 16,4 | You could still hear... until he washed your hair. | La música pasa por una rendija; en "washed" cae el agua |
-| 19,0 | The wax drank the water, swelled, and plugged your ear. | La bola bebe, se hincha y encaja: silencio |
-| 21,9 | Right then, he asked you a question. | Solo el bigote moviéndose: "wah, wah, wah" |
-| 23,9 | So you did what everybody does. | Tu cara de no haber oído nada |
-| 25,6 | You smiled... and you nodded. | Sonríes, dices que sí; detrás se enciende la máquina |
-| 27,1 | Now you're home, bald, still plugged, reaching for another swab. | En casa, calvo, la mano va al bote |
-| 30,0 | Don't. | La mano se congela |
-| 30,3 | Behind that plug is your eardrum. | El tapón visto de lado y, detrás, el tímpano |
-| 32,0 | Thin as paper. | Tiembla como una hoja |
-| 32,9 | And that wax was already leaving. | La bola de cera sale andando con una maleta |
-| 34,6 | The skin in there crawls outward, as fast as your nails grow, taking it along. | El suelo del túnel la lleva hacia la luz |
-| 38,9 | You kept pushing it back. | Llega el hisopo y la devuelve al fondo |
-| 40,3 | So a doctor vacuums it out. | Una doctora con una aspiradora diminuta |
-| 42,1 | Pop. | La bola sale volando |
-| 42,4 | You can hear again. | Vuelven los sonidos; te brillan los ojos |
-| 43,5 | You march back, and ask the barber why. | Entras calvo y furioso; del barbero solo se ve la espalda |
-| 45,8 | He points at his own bald head. | La cámara sube: es calvo, y le brilla la cabeza |
-| 47,8 | "I asked: same as mine?" | Su carcajada |
-| 49,3 | And you nodded... because this morning... | Tú diciendo que sí, con todo tu pelo; vuelve la máquina |
-| (bucle) | | Media cabeza rapada: el fotograma 0 |
+| Segundo | Plano | Frase | Qué pasa en pantalla |
+|---|---|---|---|
+| 0,0 | `bald` | You cleaned your ears... and now you're bald. | Fotograma 0: media cabeza rapada y la máquina comiéndose el tupé; en "ears" nos miras; en "bald" cae el resto, brilla la calva y te quedas con los ojos aguados |
+| 2,9 | `peek` | You didn't want the barber to see what's in there. | Ante el espejo, te asomas a mirarte la oreja y ahí está la cera, que te saluda |
+| 4,9 | `sword` | So you grabbed a cotton swab. | Sacas el hisopo del bote como una espada |
+| 6,3 | `yellow` | It came out yellow. | La punta amarilla, enorme, delante de tu cara |
+| 7,3 | `perfect` | Perfect. | Sonrisa de anuncio y pulgar arriba |
+| 8,1 | `crumbs` | But that was just the crumbs. | Unas miguitas en el algodón, se cae una, y la cámara entra en la oreja |
+| 9,5 | `rest` | The rest went the other way. | Dentro, la bola de cera rueda hacia el fondo |
+| 11,0 | `dead` | Your ear is a dead end. | Un callejón con su señal; el fondo es el tímpano |
+| 12,6 | `pack`, `boom` | Every twist packed the wax in, / like loading a cannon. | El hisopo la aplasta con tres golpes; luego, el mismo gesto cargando un cañón |
+| 15,4 | `hear`, `wash` | You could still hear... / until he washed your hair. | Llevas la cabeza con la música; cae el agua |
+| 17,6 | `swell` | The wax drank the water, swelled, and plugged your ear. | Se bebe el charco con pajita, se hincha y se queda encajada |
+| 20,8 | `ask` | Right then, he asked you a question. | Solo el bigote moviéndose; la voz suena a "wah wah" y no se ve que es calvo |
+| 22,9 | `huh` | So you did what everybody does. | Ojos a un lado, ojos al otro |
+| 24,4 | `smile` | You smiled... and you nodded. | Sonríes y dices que sí |
+| 25,9 | `home`, `reach` | Now you're home, bald, still plugged, / reaching for another swab. | En el baño, calvo; la mano va al bote |
+| 29,6 | `dont` | Don't. | La mano se congela |
+| 30,2 | `behind` | Behind that plug is your eardrum. | El oído cortado de lado: la bola y, detrás, el tímpano |
+| 31,9 | `paper` | Thin as paper. | Tiembla como una hoja |
+| 33,0 | `leaving` | And that wax was already leaving. | La bola sale andando con maleta y bombín |
+| 34,7 | `crawl`, `nails`, `along` | The skin in there crawls outward, / as fast as your nails grow, / taking it along. | El suelo la lleva hacia la luz; a una mano le crecen las uñas |
+| 38,5 | `push` | You kept pushing it back. | Llega el hisopo y la manda al fondo |
+| 39,9 | `doc` | So a doctor vacuums it out. | Una doctora con una aspiradora diminuta |
+| 41,4 | `pop` | Pop. | La bola sale volando |
+| 42,0 | `again` | You can hear again. | Vuelve la música; te brillan los ojos |
+| 43,0 | `march` | You march back, and ask the barber why. | Entras calvo y rojo de furia; del barbero solo se ve la mano |
+| 45,0 | `points` | He points at his own bald head. | Es calvo, y le brilla la cabeza |
+| 46,4 | `same` | "I asked: same as mine?" | Dos calvos, uno al lado del otro |
+| 48,1 | `nod` | And you nodded... because this morning... | Tú diciendo que sí, con todo tu pelo; se enciende la máquina |
+| (bucle) | | | Media cabeza rapada: el fotograma 0 |
 
 ## Datos
 
@@ -103,12 +105,21 @@ Casi todas las páginas se han leído solo en los resúmenes del buscador (30 di
 - **Se vuelve a oír:** casi siempre del todo ([MedlinePlus](https://medlineplus.gov/ency/article/000979.htm)); mejora el 83 % ([UCL](https://discovery.ucl.ac.uk/10164454/1/90.full.pdf)).
 - **La barbería es inventada:** no es una noticia; es la historia con la que se cuentan los datos.
 
-## Cómo se hace en 3D
+## Cómo se hizo en 3D
 
-`scene.py` tiene los planos, uno por nombre. Uno suelto, repartido en dos procesos:
+- **Voz:** la primera de las dos tomas (`voice_raw.mp3`), con `python3 tools/take.py ../haircut-ears/voice_raw.mp3 ../haircut-ears --level 5 --comma .14 --stop .24 --tempo 1.05` y las tres pausas de `pauses.json` (el oído tapado, la pregunta del barbero, "same as mine?").
+- **Planos:** `scene.py` los 33, uno por nombre; `props.py`, las cosas y los lugares. Los momentos salen de `words.json`, así que con otra toma se ajustan solos.
+- **Montaje:** `gen.js` escribe `video.js` (planos, subtítulos y sonidos).
 
 ```bash
-python3 scene.py bald /ruta/fuera/del/repo --size 720x1280 --spp 8 --part 0/2
+cd Mauricio-New-Plantels
+python3 blender3d/render.py ../haircut-ears/scene.py ../haircut-ears/frames
+node ../haircut-ears/gen.js
+node tools/build.js ../haircut-ears/video.js --name haircut-ears --crf 18 --music ../parakeet-terror-bird/music_user.mp3 --music-vol 0.5 --music-gaps 20.9-22.9 --music-muffle 20.25-41.46
 ```
+
+**La música cuenta la historia:** suena normal, se queda apagada cuando se tapa el oído (20,3), calla mientras pregunta el barbero y vuelve de golpe con el "pop" (41,5).
+
+**Miniatura:** `cover` en `scene.py` y las palabras en `cover.js` (los dos comandos están escritos ahí).
 
 Cómo instalar Blender, qué trae el Mauricio en 3D y los tiempos: `../Mauricio-New-Plantels/blender3d/README.md`.

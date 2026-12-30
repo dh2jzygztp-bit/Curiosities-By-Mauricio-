@@ -15,7 +15,7 @@ for (let i = 0; i < caps.length; i++){ const nx = caps[i + 1] ? caps[i + 1][0] :
 // ---------------------------------------------------------------- sound effects [t, kind, gain, length]: few on purpose, always the thing that is seen
 const F = [], add = (t, k, g, l) => F.push(l == null ? [+Math.max(0, t).toFixed(2), k, g] : [+Math.max(0, t).toFixed(2), k, g, l]), dur = (x, y) => +Math.max(.12, y - x).toFixed(2);
 // 1. the clippers and the bald head · 2. the wax looks out · 3. the sword · 4. yellow · 5. perfect
-add(0, 'clippers', .5, dur(0, A(1, 'now') + .42)); add(A(1, 'now') + .12, 'whoosh', .45, .4); add(A(1, 'bald') - .02, 'shing', .5);
+add(0, 'clippers', .5, dur(0, A(1, 'now') + .42)); add(A(1, 'now') + .12, 'whoosh', .45, .4); add(A(1, 'bald') - .02, 'shing', .34);
 add(A(2, 'in') - .02, 'pop', .55); add(A(3, 'grabbed') + .12, 'shing', .45); add(T0(4) + .04, 'squish', .35, .22); add(A(4, 'yellow') + .02, 'ding', .25); add(T0(5) + .20, 'ding', .35);
 // 6. a crumb falls, and into the ear · 7. pushed in · 8. the dead end · 9. three blows, and the cannon
 add(A(6, 'just'), 'plip', .5); add(A(6, 'crumbs') + .14, 'whoosh', .5, .42); add(A(7, 'went') - .1, 'fall', .28, .9); add(C('dead') + .48, 'hit', .6); add(C('dead') + .54, 'boing', .3); add(E(8, 'end') + .02, 'ding', .25);
