@@ -33,8 +33,8 @@ Cómo funciona:
 2. **0:02.** "But you know exactly what to do" abre la pregunta que se cierra en la última frase.
 3. **0:04.** La respuesta es la peor posible: te pones unos lentes de sol. Es el error de todo el mundo (tapar el aviso), hecho chiste, y desde ahí los llevas puestos hasta el nivel cuatro.
 4. **0:08 a 0:19.** La promesa y la escala: el uno se ignora, el cuatro es de hospital, y el cinco, el más peligroso, nunca se enciende.
-5. **0:19.** "We'll get to your eyes. They're not a one": tus ojos quedan pendientes hasta el minuto 5:55. Mientras tanto te pone a contar las que tienes: "Keep count. Look at your fingernails. Go ahead. I'll wait."
-6. **8:45.** Todo vuelve: se te enciende una luz, sabes exactamente qué hacer, buscas los lentes... y los tiene puestos la abuela.
+5. **0:19.** "We'll get to your eyes. They're not a one": tus ojos quedan pendientes hasta el minuto 5:27. Mientras tanto te pone a contar las que tienes: "Keep count. Look at your fingernails. Go ahead. I'll wait."
+6. **8:10.** Todo vuelve: se te enciende una luz, sabes exactamente qué hacer, buscas los lentes... y los tiene puestos la abuela.
 
 ### Las versiones que se compararon
 
@@ -60,12 +60,12 @@ Las seis que cruzan el video:
 
 | Se abre | Pregunta | Se responde |
 |---|---|---|
-| 0:00 | ¿Por qué se te pusieron amarillos los ojos? | 6:28, el hígado |
-| 0:02 | ¿Qué haces cuando se enciende una luz? | 8:52, la última frase |
-| 0:15 | ¿Cuál es la que nunca se enciende? | 7:51, la presión alta |
-| 1:06 | ¿Cómo puede salvarte la vida un rayón en la uña? | 5:28, enseña si la mancha se mueve |
-| 1:13 | ¿Cómo va a acertar la abuela, si nunca acierta? | 8:47, midiéndote la presión |
-| 1:16 | ¿Qué esconde la abuela en la lata de galletas? | 8:33, el aparato que la mide |
+| 0:00 | ¿Por qué se te pusieron amarillos los ojos? | 6:03, el hígado |
+| 0:02 | ¿Qué haces cuando se enciende una luz? | 8:19, la última frase |
+| 0:16 | ¿Cuál es la que nunca se enciende? | 7:21, la presión alta |
+| 1:03 | ¿Cómo puede salvarte la vida un rayón en la uña? | 5:00, enseña si la mancha se mueve |
+| 1:09 | ¿Cómo va a acertar la abuela, si nunca acierta? | 8:12, midiéndote la presión |
+| 1:13 | ¿Qué esconde la abuela en la lata de galletas? | 7:59, el aparato que la mide |
 
 Las otras 16 son de cada señal y se abren antes de que se cierre la anterior (`questions.txt`).
 

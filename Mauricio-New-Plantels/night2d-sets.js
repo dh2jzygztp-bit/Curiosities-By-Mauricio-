@@ -9,7 +9,7 @@
 const {W, H, TAU, OL, INK, inked, lg, rg, clamp, lerp, ease, easeOut, easeIn, backOut, tin, popIn, bump, full, px, path, mix, rng, txt, poly, osc, lineTo, quad, big, stars, moon, flip, kick} = NK, {ln, ink, oval, fill, eye, mouth, pack, web, head2, headPt} = NA;
 const box = (c, x, y, w, h, r, col, lw = 8, edge = OL) => { c.beginPath(); c.roundRect(x, y, w, h, r); fill(c, col); if (lw) ln(c, lw, edge); };
 const disc = (c, x, y, r, col, lw = 8, edge = OL) => { c.beginPath(); c.arc(x, y, r, 0, TAU); fill(c, col); if (lw) ln(c, lw, edge); };
-const at = (c, x, y, s, rot, fn) => { c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.scale(s, s); fn(c); c.restore(); };
+const at = (c, x, y, s, rot, fn) => { c.save(); c.translate(x, y); if (rot) c.rotate(rot); Array.isArray(s) ? c.scale(s[0], s[1]) : c.scale(s, s); fn(c); c.restore(); };
 const shade = (c, x, y, w, h = .12, a = .26) => { c.save(); c.fillStyle = `rgba(14,10,46,${a})`; oval(c, x, y, w, w*h); c.fill(); c.restore(); };
 
 // ---------------------------------------------------------------- THE BEDROOM from the side
