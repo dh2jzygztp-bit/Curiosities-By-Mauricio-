@@ -37,7 +37,7 @@ const S = n => shots.find(s => s.n === n), at = n => S(n).t, word = (n, w, m = 1
 const args = process.argv.slice(2), opt = k => args.includes(k) ? find(args[args.indexOf(k) + 1].split(' ').map(nrm).join(' '), 0) : null, from = opt('--from'), until = opt('--until');
 const END = +(W[W.length - 1][1] + TAIL).toFixed(2), T0 = from == null ? 0 : shots.find(s => s.i >= from).t, T1 = until == null ? END : shots.find(s => s.i >= until && s.t > T0).t;
 // ---------------------------------------------------------------- the little staircase in the corner: which level we are on. The fifth step never lights up until Grandma's machine beeps
-const LBX = {from: at('q0One'), levels: [[at('q0One'), 1], [at('s0Two'), 2], [at('u0Three'), 3], [at('w0Four'), 4], [at('y0Five'), 5]], on5: word('y17On', 'light')[0], hide: [[at('x0White'), at('x3Soap')], [at('x6Names'), at('x9Peel')], [at('y0Five'), at('y3Pressure')], [at('y16Cuff'), at('y17On')]]};
+const LBX = {from: at('q0One'), levels: [[at('q0One'), 1], [at('s0Two'), 2], [at('u0Three'), 3], [at('w0Four'), 4], [at('y0Five'), 5]], on5: word('y17On', 'turned')[0], hide: [[at('x0White'), at('x3Soap')], [at('x6Names'), at('x9Peel')], [at('y0Five'), at('y3Pressure')], [at('y16Cuff'), at('y17On')]]};
 // ---------------------------------------------------------------- the music (Mauricio-New-Plantels/tools/music.py)
 const TUNES = [['p0Yellow', 'tense', 0, .8], ['p1Plan', 'sneak'], ['p3Leak', 'hush'], ['p5Steps', 'sneak'], ['p8Five', 'hush'], ['p9Peek', 'spy'],
   ['q0One', 'oompah'], ['q5Memory', 'lullaby'], ['q6Door', 'sneak', 2], ['q8Bean', 'tango'], ['q12Grave', 'lullaby'], ['q13Laugh', 'spy'], ['q14Green', 'oompah'], ['q16Tin', 'hush'],
