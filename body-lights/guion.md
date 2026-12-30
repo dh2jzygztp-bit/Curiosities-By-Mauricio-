@@ -1,9 +1,9 @@
 # The 5 Levels of Body Warning Signs (Level 5 Is Invisible) (segundo video largo, guion del 29 dic 2026)
 
-**Estado: guion en cinco niveles, escrito y comprobado. Falta la voz.** Empezó como "9 Warning Lights Your Body Has (One Never Turns On)". El usuario pidió pasarlo a niveles ("y si lo hacemos estilo como los niveles", "9 señales de tu cuerpo mas preocupantes en escala", "tambien el video entero") y luego dejarlo en cinco ("y si lo hacemos de 5 en vez de 9"). La versión de nueve luces está en el historial (`bd56a44`). No dibujar hasta tener la voz o su sí.
+**Estado: terminado el 30 dic 2026 (8:23, con la voz del usuario). Los textos para subirlo están en `upload.md`.** Empezó como "9 Warning Lights Your Body Has (One Never Turns On)". El usuario pidió pasarlo a niveles ("y si lo hacemos estilo como los niveles", "9 señales de tu cuerpo mas preocupantes en escala", "tambien el video entero") y luego dejarlo en cinco ("y si lo hacemos de 5 en vez de 9"). La versión de nueve luces está en el historial (`bd56a44`).
 
-- **Formato:** horizontal, 1920 × 1080. 1.655 palabras: 8:54 según el comprobador. El primer video largo hablaba un poco más rápido (1.558 palabras, 8:03), así que lo normal es que quede sobre 8:30.
-- **Para ElevenLabs (Liam):** `voice-part-1.txt`, `voice-part-2.txt` y `voice-part-3.txt`. `narration.txt` son las tres juntas.
+- **Formato:** horizontal, 1920 × 1080. 1.655 palabras, 8:23, 160 planos.
+- **Voz:** la segunda de las dos tomas de ElevenLabs (Liam) que mandó el usuario, porque actúa más; las dos dicen las 1.655 palabras. Solo se tocaron las pausas (`pauses.json`), el volumen de los susurros y la velocidad (un 4 % más rápida). `voice_raw.mp3` es la toma tal cual. El texto que leyó: `voice-part-1.txt`, `-2` y `-3`; `narration.txt` son las tres juntas.
 - **Comprobar el guion** (desde el kit): `python3 tools/script.py ../body-lights/narration.txt --long` → "Guion OK". La cadena de preguntas está en `questions.txt`.
 - **Título:** `The 5 Levels of Body Warning Signs (Level 5 Is Invisible)` (57 caracteres). Se buscó con ocho formas de decirlo (83 videos): nadie lo tiene. De reserva: `The 5 Levels of Warning Signs Your Body Gives You` (49).
 - **Miniatura:** `thumbnail.jpg` (`node make-thumbnail-levels.js`): cuatro escalones pequeños, uno por nivel (la uña con puntos blancos, el ojo que salta, el inodoro en rojo, los ojos amarillos), y un nivel 5 gigante: un puño cerrado con una vena hinchada a punto de reventar y SILENT KILLER pequeño arriba. **HALF OF YOU ARE HERE.** Fue idea del usuario ("porq no pones un brazo con una vena hinchada apunto de estallar") y la eligió él ("mejor el brazo si"). La dibuja `arm-art.js`, sin créditos.
@@ -84,7 +84,7 @@ Las otras 16 son de cada señal y se abren antes de que se cierre la anterior (`
 
 ## Los planos
 
-Tiempos del comprobador; los de verdad salen de la voz. **Lo que manda en pantalla es una sola cosa por frase**, grande y en el centro; los detalles van al fondo y quietos. La escalera sale al empezar cada nivel y cuando una señal sube; el marcador, solo cuando cambia. No hay ninguna luz en el pecho: el usuario la leyó como una cámara.
+Los tiempos de los títulos son los del comprobador. Los de verdad salen de la voz: nivel 1 en 0:28, nivel 2 en 1:56, nivel 3 en 3:38, nivel 4 en 5:27, nivel 5 en 7:08 (`node gen.js --list` da los de cada plano). **Lo que manda en pantalla es una sola cosa por frase**, grande y en el centro; los detalles van al fondo y quietos. La escalera sale al empezar cada nivel y cuando una señal sube; el marcador, solo cuando cambia. No hay ninguna luz en el pecho: el usuario la leyó como una cámara.
 
 ### 0:00 · El gancho
 
@@ -331,3 +331,22 @@ Las páginas no se pueden abrir desde la nube (red limitada): los datos salen de
 ## En qué se diferencia de los demás videos (comprobado el 29 dic)
 
 `tools/others.py` comparó el guion de cinco niveles con unos 30 videos de cada tema: ninguna frase de cinco palabras repetida. Lo que hacen los demás y aquí no está: "never ignore", "your body is trying to tell you", "silent killer", la retina explicada con nombres, y la historia de Marley contada como un dato suelto.
+
+## Cómo rehacerlo
+
+Desde `Mauricio-New-Plantels/`. Dibujarlo entero son 503 trozos de un segundo; con `--cache` solo se dibujan los que falten.
+
+```bash
+node ../body-lights/gen.js
+```
+
+```bash
+python3 tools/music.py ../body-lights/music.json /tmp/lights.wav
+```
+
+```bash
+node tools/build.js ../body-lights/video.js --cache /tmp/lights --music /tmp/lights.wav --music-vol .24
+```
+
+- **Dónde está cada cosa** (en el kit): los planos en `lights2d-scenes-1.js` (gancho y nivel 1) hasta `-5.js` (nivel 5 y final), los personajes en `lights2d-art.js`, los objetos en `lights2d-props.js` y los lugares en `lights2d-sets.js`. El nivel 5 usa además dos dibujos de las miniaturas: `level5-art.js` (la calavera) y `arm-art.js` (el brazo).
+- **Mirar una parte sin dibujarlo todo:** `node ../body-lights/gen.js --until "level three look closer"` escribe `part.js` con todo lo anterior a esa frase.
