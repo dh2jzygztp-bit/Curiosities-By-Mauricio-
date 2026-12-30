@@ -12,14 +12,14 @@
 
 | Pregunta | Se abre | Se responde |
 |---|---|---|
-| 1. ¿Cómo puede dejarte calvo limpiarte los oídos? | "You cleaned your ears... and now you're bald." (0) | "You smiled... and you nodded." (24,4) |
-| 2. ¿Adónde se fue el resto de la cera? | "But that was just the crumbs." (8,1) | "Every twist packed the wax in…" (12,6) |
-| 3. ¿Qué pasó cuando te lavaron el pelo? | "You could still hear... until he washed your hair." (15,5) | "The wax drank the water, swelled…" (17,7) |
-| 4. ¿Qué te preguntó el barbero? | "Right then, he asked you a question." (20,9) | "I asked: same as mine?" (46,5) |
-| 5. ¿Por qué le dijiste que sí? | "You smiled... and you nodded." (24,4) | "And you nodded... because this morning..." (48,2) |
-| 6. Si no es con otro hisopo, ¿cómo se destapa? | "…reaching for another swab." (25,9) | "So a doctor vacuums it out." (39,9) |
-| 7. ¿Cómo iba a salir sola la cera? | "And that wax was already leaving." (33,1) | "The skin in there crawls outward…" (34,8) |
-| 8. ¿Por qué te dejó justo así? | "You march back, and ask the barber why." (43,0) | "I asked: same as mine?" (46,5) |
+| 1. ¿Cómo puede dejarte calvo limpiarte los oídos? | "You cleaned your ears... and now you're bald." (0) | "You smiled... and you nodded." (26,4) |
+| 2. ¿Adónde se fue el resto de la cera? | "But that was just the crumbs." (8,9) | "Every twist packed the wax in…" (13,8) |
+| 3. ¿Qué pasó cuando te lavaron el pelo? | "You could still hear... until he washed your hair." (16,9) | "The wax drank the water, swelled…" (19,3) |
+| 4. ¿Qué te preguntó el barbero? | "Right then, he asked you a question." (22,7) | "I asked: same as mine?" (50,4) |
+| 5. ¿Por qué le dijiste que sí? | "You smiled... and you nodded." (26,4) | "And you nodded... because this morning..." (52,2) |
+| 6. Si no es con otro hisopo, ¿cómo se destapa? | "…reaching for another swab." (30,4) | "So a doctor vacuums it out." (43,3) |
+| 7. ¿Cómo iba a salir sola la cera? | "And that wax was already leaving." (35,9) | "The skin in there crawls outward…" (37,7) |
+| 8. ¿Por qué te dejó justo así? | "You march back, and ask the barber why." (46,7) | "I asked: same as mine?" (50,4) |
 
 (Segundos con la voz del usuario.)
 
@@ -40,7 +40,7 @@ Está en `narration.txt` (177 palabras; 54,1 s con la voz).
 | 5. La cadena de preguntas | Ocho, sin un solo hueco |
 | El inicio más simple | Una persona, una máquina, un fondo liso |
 
-**El giro:** el barbero es calvo. Su cabeza no sale en pantalla antes del segundo 45: hasta entonces, solo manos, bata y bigote.
+**El giro:** el barbero es calvo. Su cabeza no sale en pantalla antes del segundo 48: hasta entonces, solo manos, bata y bigote.
 
 ## Lo que cuentan los demás, y qué hacemos nosotros
 
@@ -63,33 +63,33 @@ Estilo tranquilo: cada plano sigue su frase con una sola acción, lo principal g
 | Segundo | Plano | Frase | Qué pasa en pantalla |
 |---|---|---|---|
 | 0,0 | `bald` | You cleaned your ears... and now you're bald. | Fotograma 0: media cabeza rapada y la máquina comiéndose el tupé; en "ears" nos miras; en "bald" cae el resto, brilla la calva, te quedas con los ojos aguados y la cera se asoma a reírse |
-| 2,9 | `peek` | You didn't want the barber to see what's in there. | Ante el espejo, te asomas a mirarte la oreja y ahí está la cera, que te saluda |
-| 4,9 | `sword` | So you grabbed a cotton swab. | Sacas el hisopo del bote como una espada |
-| 6,3 | `yellow` | It came out yellow. | La punta amarilla, enorme, delante de tu cara |
-| 7,3 | `perfect` | Perfect. | Sonrisa de anuncio y pulgar arriba |
-| 8,1 | `crumbs` | But that was just the crumbs. | Unas miguitas en el algodón, se cae una, y la cámara entra en la oreja |
-| 9,5 | `rest` | The rest went the other way. | Dentro, la bola de cera rueda hacia el fondo |
-| 11,0 | `dead` | Your ear is a dead end. | Un callejón con su señal; el fondo es el tímpano |
-| 12,6 | `pack`, `boom` | Every twist packed the wax in, / like loading a cannon. | El hisopo la aplasta con tres golpes; luego, el mismo gesto cargando un cañón |
-| 15,4 | `hear`, `wash` | You could still hear... / until he washed your hair. | Llevas la cabeza con la música; cae el agua |
-| 17,6 | `swell` | The wax drank the water, swelled, and plugged your ear. | Se bebe el charco con pajita, se hincha y se queda encajada |
-| 20,8 | `ask` | Right then, he asked you a question. | Solo el bigote moviéndose; la voz suena a "wah wah" y no se ve que es calvo |
-| 22,9 | `huh` | So you did what everybody does. | Ojos a un lado, ojos al otro |
-| 24,4 | `smile` | You smiled... and you nodded. | Sonríes y dices que sí |
-| 25,9 | `home`, `reach` | Now you're home, bald, still plugged, / reaching for another swab. | En el baño, calvo; la mano va al bote |
-| 29,6 | `dont` | Don't. | La mano se congela |
-| 30,2 | `behind` | Behind that plug is your eardrum. | El oído cortado de lado: la bola y, detrás, el tímpano |
-| 31,9 | `paper` | Thin as paper. | Tiembla como una hoja |
-| 33,0 | `leaving` | And that wax was already leaving. | La bola sale andando con maleta y bombín |
-| 34,7 | `crawl`, `nails`, `along` | The skin in there crawls outward, / as fast as your nails grow, / taking it along. | El suelo la lleva hacia la luz; a una mano le crecen las uñas |
-| 38,5 | `push` | You kept pushing it back. | Llega el hisopo y la manda al fondo |
-| 39,9 | `doc` | So a doctor vacuums it out. | Una doctora con una aspiradora diminuta |
-| 41,4 | `pop` | Pop. | La bola sale volando |
-| 42,0 | `again` | You can hear again. | Vuelve la música; te brillan los ojos |
-| 43,0 | `march` | You march back, and ask the barber why. | Entras calvo y rojo de furia; del barbero solo se ve la mano |
-| 45,0 | `points` | He points at his own bald head. | Es calvo, y le brilla la cabeza |
-| 46,4 | `same` | "I asked: same as mine?" | Dos calvos, uno al lado del otro |
-| 48,1 | `nod` | And you nodded... because this morning... | Tú diciendo que sí, con todo tu pelo; se enciende la máquina |
+| 3,2 | `peek` | You didn't want the barber to see what's in there. | Ante el espejo, te asomas a mirarte la oreja y ahí está la cera, que te saluda |
+| 5,4 | `sword` | So you grabbed a cotton swab. | Sacas el hisopo del bote como una espada |
+| 6,9 | `yellow` | It came out yellow. | La punta amarilla, enorme, delante de tu cara |
+| 8,0 | `perfect` | Perfect. | Sonrisa de anuncio y pulgar arriba |
+| 8,9 | `crumbs` | But that was just the crumbs. | Unas miguitas en el algodón, se cae una, y la cámara entra en la oreja |
+| 10,4 | `rest` | The rest went the other way. | Dentro, la bola de cera rueda hacia el fondo |
+| 12,0 | `dead` | Your ear is a dead end. | Un callejón con su señal; el fondo es el tímpano |
+| 13,7 | `pack`, `boom` | Every twist packed the wax in, / like loading a cannon. | El hisopo la aplasta con tres golpes; luego, el mismo gesto cargando un cañón |
+| 16,8 | `hear`, `wash` | You could still hear... / until he washed your hair. | Llevas la cabeza con la música; cae el agua |
+| 19,3 | `swell` | The wax drank the water, swelled, and plugged your ear. | Se bebe el charco con pajita, se hincha y se queda encajada |
+| 22,6 | `ask` | Right then, he asked you a question. | Solo el bigote moviéndose; la voz suena a "wah wah" y no se ve que es calvo |
+| 24,8 | `huh` | So you did what everybody does. | Ojos a un lado, ojos al otro |
+| 26,3 | `smile` | You smiled... and you nodded. | Sonríes y dices que sí |
+| 28,0 | `home`, `reach` | Now you're home, bald, still plugged, / reaching for another swab. | En el baño, calvo; la mano va al bote |
+| 32,1 | `dont` | Don't. | La mano se congela |
+| 32,7 | `behind` | Behind that plug is your eardrum. | El oído cortado de lado: la bola y, detrás, el tímpano |
+| 34,6 | `paper` | Thin as paper. | Tiembla como una hoja |
+| 35,9 | `leaving` | And that wax was already leaving. | La bola sale andando con maleta y bombín |
+| 37,7 | `crawl`, `nails`, `along` | The skin in there crawls outward, / as fast as your nails grow, / taking it along. | El suelo la lleva hacia la luz; a una mano le crecen las uñas |
+| 41,8 | `push` | You kept pushing it back. | Llega el hisopo y la manda al fondo |
+| 43,2 | `doc` | So a doctor vacuums it out. | Una doctora con una aspiradora diminuta |
+| 45,0 | `pop` | Pop. | La bola sale volando |
+| 45,6 | `again` | You can hear again. | Vuelve la música; te brillan los ojos |
+| 46,7 | `march` | You march back, and ask the barber why. | Entras calvo y rojo de furia; del barbero solo se ve la mano |
+| 48,8 | `points` | He points at his own bald head. | Es calvo, y le brilla la cabeza |
+| 50,4 | `same` | "I asked: same as mine?" | Dos calvos, uno al lado del otro |
+| 52,2 | `nod` | And you nodded... because this morning... | Tú diciendo que sí, con todo tu pelo; se enciende la máquina |
 | (bucle) | | | Media cabeza rapada: el fotograma 0 |
 
 ## Datos
