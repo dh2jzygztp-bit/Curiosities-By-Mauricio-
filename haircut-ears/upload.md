@@ -1,6 +1,12 @@
 # El corte de pelo: datos para subir
 
-**Todavía no hay video:** falta la voz (`narration.txt`) y animar el resto de los planos.
+## Archivos
+
+- `out/haircut-ears_with_music.mp4`: con nuestra música (`score.py`), hecha para este video. Se sube tal cual; nadie la puede reclamar.
+- `out/haircut-ears.mp4`: solo voz y efectos, para ponerle "Hide and Sneak" desde la app: Añadir sonido → `Hide and Sneak The Fly Guy Five`, al 10–15 % de volumen. Desde aquí no se puede ver si está en la lista de Shorts.
+- `thumbnail.jpg`: "JUST A TRIM". Se rehace con `cover` de `scene.py` y `cover.js`.
+
+49,9 s, vertical 1080 × 1920, 30 fps, −14 LUFS. **Video relacionado** (en Studio): "The 5 Levels of Body Warning Signs…", que es el largo que más se le parece.
 
 ## Título (38 caracteres)
 
