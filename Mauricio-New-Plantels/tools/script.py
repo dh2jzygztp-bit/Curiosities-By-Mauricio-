@@ -20,7 +20,7 @@ args = [a for k, a in enumerate(sys.argv) if k and not a.startswith('--') and sy
 story = int(sys.argv[sys.argv.index('--story') + 1]) if '--story' in sys.argv else None
 raw = open(args[0]).read(); tags = re.findall(r'\[([^\]]+)\]', raw)
 text = re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', ' ', raw).replace('…', '... ')).strip()
-S = [s for s in re.split(r'(?<=[.?!])\s+(?=[A-Z])', text) if s]
+S = [s for s in re.split(r'(?:(?<=[.?!])|(?<=[.?!]"))\s+(?="?[A-Z])', text) if s]
 wc = lambda s: len([q for q in s.split() if re.search(r'\w', q)])
 YOU = re.compile(r"\b(you|your|yours|yourself|you're|you've|you'll)\b", re.I)
 LONG = '--long' in sys.argv; args = [a for a in args if a != '--long']
@@ -37,7 +37,7 @@ if LONG: say(480 <= sec <= 545, f'duración: {int(sec//60)}:{sec%60:02.0f} (de 8
 else: say(sec <= 51.5, f'duración: {sec:.0f} s (hasta 51 s)')
 first = S[0]; say(bool(YOU.search(first)), 'la primera frase habla del espectador (you / your)' + ('' if re.match(r"\W*you\b", first, re.I) else ': mejor todavía si empieza por "You…" y le pasa algo a él'))
 say(wc(first) <= 14, f'la primera frase es corta: {wc(first)} palabras (hasta 14)')
-last = ' '.join(S[-2:]); say('?' not in last and not re.search(r'\b(comment|subscribe|follow|let me know|would you)\b', last, re.I), 'el final no pregunta ni pide nada (la pregunta va en el comentario fijado)')
+last = re.sub(r'"[^"]*"', '', ' '.join(S[-2:])); say('?' not in last and not re.search(r'\b(comment|subscribe|follow|let me know|would you)\b', last, re.I), 'el final no pregunta ni pide nada (la pregunta va en el comentario fijado)')
 long = [i + 1 for i, s in enumerate(S) if wc(s) > 22]; say(not long, 'ninguna frase pasa de 22 palabras' + (f': partir la {", ".join(map(str, long))}' if long else ''))
 calm = sum(q in ('serious', 'calm') for q in tags); say(calm*4 <= max(1, len(tags)), f'como mucho 1 de cada 4 frases con [serious] o [calm]: {calm} de {len(tags)}')
 if LONG:                                                      # where a long video goes flat: too many sentences in a row that are not about the viewer

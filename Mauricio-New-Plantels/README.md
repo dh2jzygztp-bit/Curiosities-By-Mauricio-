@@ -5,7 +5,7 @@ A library of **ready-made Mauricio shots** for vertical shorts (1080×1920, 30 f
 You write a video as a list of shots, and the kit animates, captions, adds sound effects and renders it to MP4.
 
 - **Watch it:** `out/showreel.mp4` is a 44 s short about the Great Emu War (1932) that uses the first 14 templates (`scene` is not in it yet). A small "TEMPLATE · name" chip at the top tells you which one you're seeing.
-- **Look up the character:** `docs/sheet_expr.png` (27 expressions), `docs/sheet_poses.png` (22 arm poses), `docs/sheet_hands.png` (7 hand gestures), `docs/sheet_full.png` (full-body Mauricio).
+- **Look up the character:** `docs/sheet_expr.png` (32 expressions; the same faces in 3D: `docs/sheet_expr_3d.jpg`), `docs/sheet_poses.png` (22 arm poses), `docs/sheet_hands.png` (7 hand gestures), `docs/sheet_full.png` (full-body Mauricio).
 
 ## Make a new video
 
@@ -120,7 +120,7 @@ Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX
 - **on top:** `name` (banner: `nameAt`, `nameY`, `nameSize`), `word` (`wordAt`, `wordY`), `stamp` (`stampAt`, `stampX`, `stampY`, `stampSize`), and `tint:'rgba(0,0,0,.3)'`.
 - **narrator:** Mauricio's corner badge is on by default. `narr:'happy'` changes his expression, `narrX`/`narrY` move him, and `narrator:false` hides him.
 
-**Expressions (`expr`):** neutral talk happy laugh wow shock scream cry sad angry rage smug evil think suspicious nervous oops deadpan dead dizzy starstruck love wink confused disgust determined calm
+**Expressions (`expr`):** neutral talk happy laugh wow shock scream cry sad angry rage smug evil think suspicious nervous oops deadpan dead dizzy starstruck love wink confused disgust determined calm huh pain sleep tired innocent
 
 **Bust poses (`pose`):** idle chin point pointUp pointOut pointLeft pointCam wave shrug facepalm cheeks stop thumbs peace fists present presentLeft mouth temple hold claws scheme
 
@@ -196,6 +196,8 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 
 ## Files
 
+- `faces.js`: **one table with Mauricio's 32 faces**, used by the drawn Mauricio (`mauricio.js`) and by the Blender one (`blender3d/mau3d.py`). Change a face there and it changes in both. A page that draws him has to load it before `mauricio.js`; without it he keeps his old faces. A face added in a video (`MAU.EXPR.name = {eyes, brow, mouth…}`) still works.
+- `blender3d/`: **Mauricio in real 3D, made with Blender** (its own `README.md`: how to install it, how to pose him, how long it takes). `../haircut-ears/scene.py` is the first video made with it.
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up; `hem: 520` ends the jacket there, for a seated body), `mauFull` (full body), `mauHead`, `hand`, `hairPath` (his hair, to put it on another head), plus the `EXPR`, `POSES` and `GEST` tables.
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
 - `cast.js`: the story characters (Arkhipov, captain, commissar, sailors) used by `scene`.

@@ -1,0 +1,9 @@
+# La cadena de preguntas: frase que la abre, frase que la responde, pregunta (las frases, como las numera tools/script.py)
+1   14  ¿Cómo puede dejarte calvo limpiarte los oídos?
+6   9   ¿Adónde se fue el resto de la cera?
+10  11  ¿Qué pasó cuando te lavaron el pelo?
+12  27  ¿Qué te preguntó el barbero?
+14  28  ¿Por qué le dijiste que sí?
+15  22  Si no es con otro hisopo, ¿cómo se destapa?
+19  20  ¿Cómo iba a salir sola la cera?
+25  27  ¿Por qué te dejó justo así?

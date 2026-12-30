@@ -468,17 +468,25 @@ def creak(length=0.42):
     x = filt(g * (1 + .3 * noise(length)[:len(t)]), lo=280, hi=2600, order=2) + 0.6 * filt(g, lo=760, hi=1150, order=3)
     return norm(x) * _swell(t, length, 0.02, 0.09) * 0.6
 
+# ---- the haircut video: hair clippers
+def clippers(length=1.0):
+    """hair clippers: a hard hum full of harmonics that sinks when they bite into the hair, the crackle of the cut, and free again at the end"""
+    t = T(length); u = t / length; r = np.random.default_rng(51); load = np.interp(u, [0, .12, .82, .9, 1], [.6, 1, 1, .1, 0]); f = 124 - 16 * load + 1.5 * np.sin(2 * np.pi * 7 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR; hum = filt(sum(np.sin(k * ph + k * k) / k ** .75 for k in range(1, 34)) * (0.82 + 0.18 * np.sin(ph / 2)), lo=180, hi=5200, order=2)
+    grains = (r.random(len(t)) < 420 * load / SR) * r.standard_normal(len(t)); cut = filt(np.convolve(grains, np.exp(-np.arange(90) / 22.0))[:len(t)], lo=1800, hi=9000)
+    return norm(norm(hum) + 0.45 * norm(cut)) * _swell(t, length, 0.008, 0.06) * 0.5
+
 SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'splash': splash, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone, 'drop': drop,
        'skitter': skitter, 'drums': drums, 'dryer': dryer, 'sizzle': sizzle, 'glug': glug, 'plip': plip, 'spray': spray, 'snore': snore, 'shing': shing, 'horn': horn,
        'whine': whine, 'boing': boing, 'moles': moles, 'musicbox': musicbox, 'shutter': shutter, 'tada': tada, 'toot': toot, 'fart': fart, 'gasp': gasp,
        'roar': roar, 'growl': growl, 'cluck': cluck, 'bagawk': bagawk, 'peep': peep, 'velcro': velcro, 'coin': coin, 'kaching': kaching, 'applause': applause,
-       'howl': howl, 'awoo': awoo, 'yap': yap, 'beep': beep, 'sniff': sniff, 'lick': lick, 'glass': glass, 'moo': moo, 'creak': creak}
+       'howl': howl, 'awoo': awoo, 'yap': yap, 'beep': beep, 'sniff': sniff, 'lick': lick, 'glass': glass, 'moo': moo, 'creak': creak, 'clippers': clippers}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
 LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone', 'rewind',
             'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn', 'whine', 'moles', 'musicbox', 'tada', 'toot', 'fart', 'gasp',
-            'roar', 'growl', 'bagawk', 'velcro', 'applause', 'howl', 'awoo', 'sniff', 'lick', 'moo', 'creak'}
+            'roar', 'growl', 'bagawk', 'velcro', 'applause', 'howl', 'awoo', 'sniff', 'lick', 'moo', 'creak', 'clippers'}
 
 
 def decode(path, start=0.0, length=None):
