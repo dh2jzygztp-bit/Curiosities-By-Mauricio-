@@ -64,8 +64,8 @@ def tuft(name, p, rot, s, m):   # a little bunch of cut hair
         u = np.linspace(-1, 1, 11); put(name, *join(*[tube(np.stack([u*n+dx, .1*(k % 2)+0*u, .55*n*(1-u*u)+(k-1.5)*.24], 1), .135*np.sqrt(np.clip(1-abs(u)**2.4, .02, 1)), 12) for k, (n, dx) in enumerate(((.72, -.10), (1.0, .02), (.86, .12), (.60, .05)))]), m, None, ink=.062)
     o = bpy.data.objects[name]; o.location = p; o.rotation_mode = 'XYZ'; o.rotation_euler = rot; o.scale = (s,)*3
 def star(name, p, s):   # a glint
-    if bpy.data.objects.get(name) is None: a = np.arange(16)*math.pi/8; r = np.where(np.arange(16) % 4 == 0, 1, np.where(np.arange(16) % 4 == 2, .20, .17)); q = np.stack([r*np.cos(a), 0*a, r*np.sin(a)], 1); put(name, np.concatenate([q, [(0, 0, 0)]]), np.stack([np.arange(16), (np.arange(16)+1) % 16, np.full(16, 16)], 1), flat('glint', '#FFFFFF', 1.3))
-    o = bpy.data.objects[name]; o.location = p; o.scale = (max(s, 1e-3),)*3; o.hide_render = s < .02
+    if bpy.data.objects.get(name) is None: k = np.arange(14)[:, None]/14; c = -.15; Q = (1-k)**2*A(1, 0)+2*k*(1-k)*A(c, c)+k*k*A(0, 1); q = np.concatenate([Q@np.array(m) for m in ([[1, 0], [0, 1]], [[0, 1], [-1, 0]], [[-1, 0], [0, -1]], [[0, -1], [1, 0]])]); n = len(q); put(name, np.concatenate([np.stack([q[:, 0], 0*q[:, 0], q[:, 1]], 1), [(0, 0, 0)]]), np.stack([np.arange(n), (np.arange(n)+1) % n, np.full(n, n)], 1), flat('glint', '#FFFFFF', 1.3))   # four points joined by curves
+    o = bpy.data.objects[name]; o.location = p; o.scale = (max(s*.8, 1e-3),)*3; o.hide_render = s < .02
 
 # ---------------------------------------------------------------- helpers for the shots
 FRONT = lambda lens=72, z=4.92, h=7.6, x=0., d=13.2: camera((x, -d, h), (x, 0, z), lens)
