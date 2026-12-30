@@ -476,17 +476,23 @@ def clippers(length=1.0):
     grains = (r.random(len(t)) < 420 * load / SR) * r.standard_normal(len(t)); cut = filt(np.convolve(grains, np.exp(-np.arange(90) / 22.0))[:len(t)], lo=1800, hi=9000)
     return norm(norm(hum) + 0.45 * norm(cut)) * _swell(t, length, 0.008, 0.06) * 0.5
 
+def mumble(length=1.3):
+    """somebody talks to you and your ears are plugged: only the tune of a question gets through, no words"""
+    t = T(length); u = t / length; n = max(2, round(length * 4.4)); o = np.abs(np.sin(np.pi * n * u)) ** .7 * (1 - .35 * (np.floor(n * u) % 3 == 1)); f = (118 + 16 * np.sin(2 * np.pi * 1.3 * t) + 9 * np.sin(2 * np.pi * 3.1 * t + 1)) * (1 + .42 * np.clip((u - .74) / .26, 0, 1) ** 1.5)
+    ph = 2 * np.pi * np.cumsum(f) / SR; s = sum(np.sin(k * ph) / k ** .9 for k in range(1, 16)); x = filt(s, lo=90, hi=300, order=2) * (.35 + .65 * o) + .9 * filt(s, lo=300, hi=620, order=2) * o ** 2
+    return norm(filt(x, hi=700, order=2)) * _swell(t, length, 0.03, 0.08) * 0.6
+
 SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'splash': splash, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone, 'drop': drop,
        'skitter': skitter, 'drums': drums, 'dryer': dryer, 'sizzle': sizzle, 'glug': glug, 'plip': plip, 'spray': spray, 'snore': snore, 'shing': shing, 'horn': horn,
        'whine': whine, 'boing': boing, 'moles': moles, 'musicbox': musicbox, 'shutter': shutter, 'tada': tada, 'toot': toot, 'fart': fart, 'gasp': gasp,
        'roar': roar, 'growl': growl, 'cluck': cluck, 'bagawk': bagawk, 'peep': peep, 'velcro': velcro, 'coin': coin, 'kaching': kaching, 'applause': applause,
-       'howl': howl, 'awoo': awoo, 'yap': yap, 'beep': beep, 'sniff': sniff, 'lick': lick, 'glass': glass, 'moo': moo, 'creak': creak, 'clippers': clippers}
+       'howl': howl, 'awoo': awoo, 'yap': yap, 'beep': beep, 'sniff': sniff, 'lick': lick, 'glass': glass, 'moo': moo, 'creak': creak, 'clippers': clippers, 'mumble': mumble}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
 LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone', 'rewind',
             'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn', 'whine', 'moles', 'musicbox', 'tada', 'toot', 'fart', 'gasp',
-            'roar', 'growl', 'bagawk', 'velcro', 'applause', 'howl', 'awoo', 'sniff', 'lick', 'moo', 'creak', 'clippers'}
+            'roar', 'growl', 'bagawk', 'velcro', 'applause', 'howl', 'awoo', 'sniff', 'lick', 'moo', 'creak', 'clippers', 'mumble'}
 
 
 def decode(path, start=0.0, length=None):
@@ -535,7 +541,7 @@ def main():
     ap.add_argument('--music'); ap.add_argument('--music-start', type=float, default=0.0)
     ap.add_argument('--music-vol', type=float, default=0.22); ap.add_argument('--out-music')
     ap.add_argument('--music2'); ap.add_argument('--music2-at', type=float); ap.add_argument('--music2-start', type=float, default=0.0)
-    ap.add_argument('--music2-vol', type=float); ap.add_argument('--music-end', type=float); ap.add_argument('--music-gaps', default='')
+    ap.add_argument('--music2-vol', type=float); ap.add_argument('--music-end', type=float); ap.add_argument('--music-gaps', default=''); ap.add_argument('--music-muffle', default='')
     a = ap.parse_args()
     N = int(a.total * SR)
     voice = np.zeros(N)
@@ -564,6 +570,8 @@ def main():
             if L > 0: s2[i2:i2 + L] = norm(m2[:L]) * 0.9
             s2 *= np.clip((n - i2) / (0.3 * SR), 0, 1) * (a.music2_vol if a.music2_vol is not None else a.music_vol)
             mus = mus + s2
+        for part in filter(None, a.music_muffle.split(',')):   # heard with plugged ears: only the low notes get through
+            p, q = (float(x) * SR for x in part.split('-')); n = np.arange(N); k = np.clip(np.minimum((n - p) / (.18 * SR), (q - n) / (.03 * SR)), 0, 1); low = filt(mus, hi=260, order=2); low *= .8 * np.sqrt(np.mean(mus ** 2) / (np.mean(low ** 2) + 1e-12)); mus = mus * (1 - k) + low * k
         fade = np.minimum(1, np.arange(N) / (0.4 * SR)) * np.minimum(1, (N - np.arange(N)) / (1.2 * SR))
         for gap in filter(None, a.music_gaps.split(',')):
             p, q = (float(x) * SR for x in gap.split('-')); n = np.arange(N)

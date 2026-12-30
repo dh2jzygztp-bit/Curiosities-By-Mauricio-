@@ -71,13 +71,16 @@ def hairs(par=None):   # a few curly hairs near the way out
     for a, y, ln, c in ((62, -1.7, .62, .5), (98, -2.3, .85, -.6), (128, -1.5, .5, .4), (246, -2.0, .72, .7), (284, -2.6, .9, -.5), (312, -1.6, .5, -.6)):
         a = R(a); r = TR*(1+.75*ss(-1.6, -4.2, y)**2); u, w = -A(math.cos(a), 0, math.sin(a)), A(-math.sin(a), 0, math.cos(a)); b = -u*r; G.append(tube(cr([b-u*.05, b+u*ln*.35+w*c*ln*.10, b+u*ln*.70+w*c*ln*.42, b+u*ln*.78+w*c*ln*.95], 7), np.linspace(.034, .007, 22), 8))
     return put('hairs', *join(*G), mat('earhair', '#4A241C', .5, .4), par)
-def drum(wob=0., t=0., y=YD, name='drum', par=None):   # the eardrum: a thin skin, pulled in at the middle. wob = how much it trembles
+def drum(wob=0., t=0., y=YD, name='drum', par=None, half=False):   # the eardrum: a thin skin, pulled in at the middle. wob = how much it trembles. half: cut in two, for the view from the side
+    if half:
+        q = np.linspace(-1, 1, 41); w = np.abs(q); z = .50*(1-w**2)**1.2+wob*.20*np.sin(w*7-t*38)*(1-w**4); m = mat('drumcut', '#FFFFFF', .20, .5, coat=.8); put(name+'.cut', *tube(np.stack([0*q-.02, y+z, q*TR*1.0], 1), .085, 14), m, par, ink=.030)
+        put(name+'.ends', *join(*[ball((-.02, y, s*TR*1.02), (.20, .24, .20), 24, 16) for s in (-1, 1)]), mat('drumrim', '#E8857A', .35, .4, coat=.3), par, ink=.022); return
     nr, na = 26, 72; q = np.linspace(0, 1, nr)[:, None]; a = (np.arange(na)*2*math.pi/na)[None]; r = q*TR*1.02; z = .34*(1-q**1.5)+wob*.16*np.sin(q*7-t*38)*(1-q**4)+0*a; v = np.stack([r*np.cos(a), y+z, r*np.sin(a)], -1).reshape(-1, 3)
     i, j = np.meshgrid(np.arange(nr-1), np.arange(na), indexing='ij'); k = (j+1) % na; f = np.stack([i*na+j, (i+1)*na+j, (i+1)*na+k, i*na+k], -1).reshape(-1, 4); c = mix(C0('#FFF1E2'), C0('#F3B9A6'), np.repeat(q**2.2, na, 1).reshape(-1, 1)); put(name, v, f, mat('drum', '#FBE3D2', .22, .5, coat=.7, attr='Col'), par, col=c)
     b = np.arange(80)*2*math.pi/80; put(name+'.rim', *tube(np.stack([TR*.99*np.cos(b), np.full(80, y-.03), TR*.99*np.sin(b)], 1), .10, 14, closed=True), mat('drumrim', '#E8857A', .35, .4, coat=.3), par, ink=.018)
     l = np.linspace(0, 1, 9); put(name+'.bone', *tube(np.stack([.10*(1-l), y+.34*(1-(np.abs(1-l)*.92)**1.5)-.05+wob*.1*np.sin(l*5-t*38), TR*.92*(1-l)], 1), np.interp(l, [0, 1], [.10, .065]), 14), mat('drumbone', '#FFFAF0', .3, .4, coat=.4), par, ink=.012)
 def earlight(k=1.):   # from the way out, next to the camera, and a warm one behind the ball
-    world('#FFF0E8', .62*k); light('key', (-1.5, -7.2, 1.9), (0, 1.8, -.1), 760*k, 1.5, '#FFF8EC'); light('fill', (1.9, -6.6, -.6), (0, 2, 0), 300*k, 1.8, '#FFEDE6'); light('back', (.5, 5.6, 1.20), (0, 1.8, .2), 46*k, .8, '#FFE2C0'); light('deep', (-.5, 4.4, .9), (0, YD, -.1), 60*k, .8, '#FFF1E2')
+    world('#FFF0E8', .62*k); light('key', (-2.4, -12.5, 3.4), (0, 1.8, -.1), 1500*k, 2., '#FFF8EC'); light('fill', (2.6, -11.5, -1.), (0, 2, 0), 560*k, 2.6, '#FFEDE6'); light('back', (.5, 5.6, 1.20), (0, 1.8, .2), 60*k, .8, '#FFE2C0'); light('deep', (-.5, 4.4, .9), (0, YD, -.1), 70*k, .8, '#FFF1E2')
 
 # ---------------------------------------------------------------- the swab: its tip is at the origin and it looks to +z, the stick goes down
 def swab(name='swab', wax=0., L=3.4, par=None, crumbs=0):
@@ -85,7 +88,7 @@ def swab(name='swab', wax=0., L=3.4, par=None, crumbs=0):
     e = empty(name, par); P = np.array([(.02, 0), (.10, -.025), (.165, -.10), (.195, -.24), (.190, -.42), (.150, -.60), (.095, -.74), (.075, -.80)])[::-1]; z = np.linspace(-.80, 0, 44); r = np.interp(z, P[:, 1], P[:, 0]); r[-3:] = [.12, .075, .012]; a = np.arange(54)*2*math.pi/54
     X = [np.stack([q*(1+.055*np.sin(3*a+h*13))*np.cos(a), q*(1+.055*np.sin(3*a+h*13))*np.sin(a), np.full(54, h)], 1) for q, h in zip(r, z)]; v, f = loft(X); g = np.sin(v[:, 0]*17+2)*np.sin(v[:, 1]*15+1)*.5+np.sin(v[:, 2]*11+v[:, 0]*9)*.5; k = np.clip((v[:, 2]+.80*wax+.05*g+(wax-.55)*.5)*7*wax, 0, 1)[:, None] if wax else 0*v[:, :1]; col = mix(C0('#FFFFFF'), mix(C0('#F2B01E'), C0('#C97A0E'), np.clip(g, 0, 1)[:, None]*.6), k)
     put(name+'.tip', v, f, mat('cotton', '#FFFFFF', .85, .15, sheen=.4, attr='Col', bump=.5, bscale=(22, 22, 22)), e, ink=.016, col=col); put(name+'.stick', *tube([(0, 0, h) for h in np.linspace(-.74, -L, 6)], .062, 18), mat('stick', '#4DB2EE', .3, .5, coat=.5), e, ink=.016)
-    if crumbs: G = np.random.default_rng(3); put(name+'.crumbs', *join(*[ball((.185*math.cos(b), .185*math.sin(b), h), A(.05, .045, .04)*q, 14, 10) for b, h, q in zip(R(1)*np.array([-95, -60, -120, -30, -150, -80, -100])[:crumbs], (-.10, -.24, -.32, -.40, -.18, -.46, -.20), (1.3, 1.0, .9, .75, .8, .7, .6))]), mat('waxlump', WAX, .30, .4, coat=.45), e, ink=.010)
+    if crumbs: G = np.random.default_rng(3); put(name+'.crumbs', *join(*[ball((.185*math.cos(b), .185*math.sin(b), h), A(.05, .045, .04)*q, 14, 10) for b, h, q in zip(R(1)*np.array([-95, -60, -120, -30, -150, -80, -100])[:crumbs], (-.10, -.24, -.32, -.40, -.18, -.46, -.20), (1.0, .75, .62, .5, .55, .48, .42))]), mat('waxlump', WAX, .30, .4, coat=.45), e, ink=.010)
     return e
 def aim(o, tip, d, k=1., spin=0.): B = frame(d, (0, 1, .01) if abs(n1(np.asarray(d, 'f8'))[2]) > .95 else (0, 0, 1)); return place(o, tip, B@turn_z(spin), k)
 
@@ -117,8 +120,8 @@ def note(name, col='#6A55E8', two=False):
     G += [tube([(.20, 0, .90), (.98, 0, 1.0)], .09, 10, flat=.7, up=(0, -1, 0)), tube([(.20, 0, .70), (.98, 0, .80)], .06, 10, flat=.7, up=(0, -1, 0))] if two else [tube(cr([(.20, 0, .94), (.32, 0, .74), (.52, 0, .60), (.50, 0, .34)], 7), np.linspace(.085, .02, 22), 10)]
     put(name+'.b', *join(*G), m, e, ink=.030); return e
 def pool(z, t, y0=-4.2, y1=YD, name='pool'):   # water lying in the canal, up to height z
-    x, y = np.linspace(-1, 1, 24), np.linspace(y0, y1, 90); X, Y = np.meshgrid(x, y, indexing='ij'); hw = np.sqrt(np.clip((TR*(1+.75*ss(-1.6, -4.2, Y)**2)*1.03)**2-z*z, 0, None)); Z = z+.035*np.sin(Y*3.4+t*7)*np.cos(X*3+t*3)+.02*np.sin(Y*7-t*9); v = np.stack([X*hw, Y, Z], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(23), np.arange(89), indexing='ij'); f = np.stack([i*90+j, (i+1)*90+j, (i+1)*90+j+1, i*90+j+1], -1).reshape(-1, 4)
-    return put(name, v, f, mat('water2', '#58B9FF', .10, .7, coat=.8), None)
+    x, y = np.linspace(-1, 1, 24), np.linspace(y0, y1, 90); X, Y = np.meshgrid(x, y, indexing='ij'); hw = np.sqrt(np.clip((TR*(1+.75*ss(-1.6, -4.2, Y)**2)*1.03)**2-z*z, 0, None)); Z = z+.030*np.sin(Y*1.5+t*5)+.012*np.sin(X*4+Y*1.1-t*4); v = np.stack([X*hw, Y, Z], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(23), np.arange(89), indexing='ij'); f = np.stack([i*90+j, (i+1)*90+j, (i+1)*90+j+1, i*90+j+1], -1).reshape(-1, 4)
+    return put(name, v, f, mat('water2', '#5CC0FF', .14, .5, coat=.3, emit=.40), None)
 
 # ---------------------------------------------------------------- one-shot things
 def deadend(name='sign', par=None):   # foot at the origin
@@ -137,14 +140,17 @@ def bunhair():   # the doctor's hair: a parting, two side locks and a bun
     g = cap(L); return field(lambda P: smin(g(P), d_ball(P, (.0, .30, 1.42), (.46, .44, .40)), .06), (-1.35, -1.2, -.85), (1.35, 1.45, 1.95), .032, 2)
 def doctor():
     d = Mau('doc', skin='#C98A5E', blush='#D9604F', hair='#5A2D1E', brow='#3A1C12', jacket='#FFFFFF', jacketd='#DCE8F4', shirt='#7FD0E8', pants='#33415C', badge=False); v, f = cached('bunhair', bunhair); put('doc.hair', v, f, d.hairm, d.H, ink=.022); a = np.arange(64)*2*math.pi/64; r = lambda k: 1+.10*max(0, math.cos(k-math.pi*1.5))
-    put('doc.band', *tube(np.stack([1.10*np.cos(a), 1.10*np.sin(a), .66+.0*a-.10*np.sin(a)], 1), .055, 12, closed=True), mat('band', '#2B3040', .5, .3), d.H, ink=.014); v, f = lathe([(.02, .05), (.20, .02), (.30, -.05), (.32, -.07), (.30, -.10), (.02, -.09)][::-1]); put('doc.mirror', v@frame((0, -1, .38)).T+A(.0, -1.13, .80), f, mat('mirror', '#DDE8F3', .06, 1., coat=.8), d.H, ink=.020); return d
+    put('doc.strap', *tube(np.stack([1.10*np.cos(a), 1.10*np.sin(a), .66+.0*a-.10*np.sin(a)], 1), .055, 12, closed=True), mat('band', '#2B3040', .5, .3), d.H, ink=.014); v, f = lathe([(.02, .05), (.20, .02), (.30, -.05), (.32, -.07), (.30, -.10), (.02, -.09)][::-1]); put('doc.mirror', v@frame((0, -1, .38)).T+A(.0, -1.13, .80), f, mat('mirror', '#DDE8F3', .06, 1., coat=.8), d.H, ink=.020); return d
 def vacuum(name='vac', par=None):   # the tip of the nozzle is at the origin and looks to +z; the hand goes round z ≈ −1.1
     e = empty(name, par); put(name+'.n', *tube([(0, 0, -.72), (0, 0, -.40), (0, 0, -.02)], [.085, .060, .050], 16), mat('chrome2', '#C9D6E4', .15, .9, coat=.6), e, ink=.016); put(name+'.b', *lathe([(.10, -1.72), (.20, -1.66), (.23, -1.45), (.23, -.98), (.17, -.80), (.10, -.70)]), mat('vacb', '#F0433A', .3, .5, coat=.6), e, ink=.022); return e
+def hose(P, r=.15, name='hose'):   # a ribbed hose through the points P
+    q = cr(P, 26); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]); n = int(L[-1]/.022); s = np.linspace(0, L[-1], n); c = np.stack([np.interp(s, L, q[:, k]) for k in range(3)], 1); return put(name, *tube(c, r*(1+.16*np.sin(s*46)), 18), mat('hose', '#8D99AB', .45, .4, coat=.3), None, ink=.022)
 def nails(g, name='nails', par=None, sd=1):   # the nails of hand('open') seen from its back, g = how far they have grown
     G, N = [], []; cu, sp, th = HANDS['open']
     for (x, L, w), a, q in zip(FING, cu, sp):
         P = finger(x, L, w, a, q); p, o = A(*P[-1][:3]), A(*P[-2][:3]); u = n1(p-o); b = p+u*w*.15; back = n1(A(0, 1, 0)-u*(A(0, 1, 0)@u)); s = np.cross(u, back); M = np.stack([s, back, u], 1)
         G.append((lambda V_, f: (V_@M.T+b+back*w*.80, f))(*ball((0, 0, -.02), A(w*.80, .020, .085), 22, 14)))
         if g > .02: z = np.linspace(.03, .06+g, 12); N.append((lambda V_, f: (V_@M.T+b+back*w*.84, f))(*tube(np.stack([0*z, -.10*g*((z-.03)/max(g, .1))**2, z], 1), w*.74*np.sqrt(np.clip(1-((z-.03)/(.03+g))**6, .12, 1)), 14, flat=.24, up=(0, 1, 0), cap=3)))
-    put(name, *join(*G), mat('nail', '#FFC9BC', .2, .5, coat=.7), par, ink=.006)
-    if N: put(name+'.w', *join(*N), mat('nailw', '#FFF6E6', .2, .5, coat=.7), par, ink=.010)
+    put(name, *join(*G), mat('nail', '#FF9C8C', .2, .5, coat=.7), par, ink=.006); o = bpy.data.objects.get(name+'.w')
+    if N: show(put(name+'.w', *join(*N), mat('nail', '#FF9C8C', .2, .5, coat=.7), par, ink=.012), True)
+    elif o: show(o, False)

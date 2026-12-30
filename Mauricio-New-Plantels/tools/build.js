@@ -2,6 +2,7 @@
 //   node tools/build.js videos/NAME.js [--workers 4] [--music song.mp3 --music-start 0 --music-vol 0.22] [--no-sfx] [--name N] [--out DIR]
 //        [--music2 other.mp3 --music2-at 22.9 --music2-start 0 --music2-vol 0.22 --music-end 22.7]   (switch songs at a second of the video)
 //        [--music-gaps 26.1-27.1,44.1-49.2]   (the song goes silent there: a dead stop, a whisper)
+//        [--music-muffle 20.3-41.5]   (the song is heard there as through a wall: a plugged ear, under water)
 //   node tools/build.js ../emu-war/video.js             (a video in its own folder → ../emu-war/out/emu-war.mp4)
 //        [--cache DIR]                   keep the rendered seconds in DIR (outside the repository)
 //        [--cache DIR --only 32-34,43-45] after a small fix: draw only those seconds again and take the rest from DIR
@@ -91,6 +92,7 @@ async function renderRange(page, a, b, file, fps) {
     if (opt('music2-vol')) py.push('--music2-vol', opt('music2-vol'));
     if (opt('music-end')) py.push('--music-end', opt('music-end')); }
   if (music && opt('music-gaps')) py.push('--music-gaps', opt('music-gaps'));
+  if (music && opt('music-muffle')) py.push('--music-muffle', opt('music-muffle'));
   execFileSync('python3', py, { cwd: ROOT, stdio: 'inherit' });
 
   // the picture is encoded once; then each mix is brought to -14 LUFS (measured, corrected, limited) and joined to it

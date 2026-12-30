@@ -35,11 +35,27 @@ Cada plano es una función que coloca todo para el segundo `t` (mirar `bald` en 
 python3 scene.py bald /tmp/prueba --size 360x640 --spp 6 --at 0,.4,.8,1.2
 ```
 
-Y cuando se entienda, el plano entero, en dos procesos a la vez:
+Para ver varios planos de una vez, tres momentos de cada uno en una lámina (o los segundos que se digan):
 
 ```bash
-for i in 0 1; do python3 scene.py bald /tmp/bald --size 720x1280 --spp 8 --part $i/2 & done; wait
+python3 look.py ../../haircut-ears/scene.py /tmp/prueba.png bald peek sword:0,.5,1.1
 ```
+
+Cuando se entiendan, todos los planos enteros. Si se corta, se vuelve a lanzar igual y sigue donde estaba:
+
+```bash
+python3 render.py ../../haircut-ears/scene.py ../../haircut-ears/frames
+```
+
+Y para revisar el movimiento, los fotogramas ya hechos en tiras:
+
+```bash
+python3 look.py --strip ../../haircut-ears/frames /tmp/tira.png bald nod
+```
+
+**Los tiempos salen de la voz:** `scene.py` lee `words.json` y cada plano dice `at(15, 'bald')` (el segundo del plano en que la frase 15 dice "bald"). Con otra toma de voz, los planos se ajustan solos. `python3 scene.py --list` escribe `shots.json` y `gen.js` arma el video con eso.
+
+**Piezas ya hechas que sirven para otros videos** (`../../haircut-ears/props.py`): la bola de cera (`Wax`: cualquier bola con las 32 caras, brazos y piernas), el oído por dentro (`canal`, `drum`, `cutaway` para verlo de lado), hisopo, baño, frasco, ducha, espuma, agua, notas musicales, cañón, maleta, sombrero, doctora, aspiradora y manguera, uñas que crecen. En `scene.py`: silla, capa, máquina de cortar, barbero, brillos (`glint`), un puño que agarra un palo (`grab`), andar enfadado (`stride`).
 
 ## Meterlo en el video
 
@@ -56,7 +72,7 @@ Después, `node tools/hook.js` como con cualquier video. **Ojo con el arranque e
 | Tamaño | Cada fotograma |
 |---|---|
 | 360×640 | 2 s |
-| 720×1280 | 10 s (dos procesos a la vez, 20 s cada uno) |
+| 720×1280 | 9,4 s (cuatro procesos de un hilo a la vez, 37 s cada uno; con dos de dos hilos, 10 s) |
 | 1080×1920 | 20 s |
 
 Un Short de 51 segundos a 15 dibujos por segundo son unos 765 fotogramas: **unas 2 horas a 720×1280 y algo más de 4 a 1080×1920.** Hacerlo por planos, en segundo plano, y mirar cada plano al terminar.
