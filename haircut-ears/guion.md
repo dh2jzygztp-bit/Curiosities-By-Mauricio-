@@ -4,7 +4,7 @@
 
 **Es el primero de los cinco Shorts en 3D con contorno** (el usuario eligió "Hisopo en 3D" el 30 dic y pidió hacerlo con Blender). Si ninguno de los cinco pasa de 5.000 vistas a los tres días, la idea era mala y se cambia.
 
-**Estado (30 dic, 18:40 UTC):** voz puesta, los 33 planos animados y el montaje escrito; se está renderizando.
+**Estado (30 dic, 22:20 UTC):** voz a la velocidad de Zack D. Films, los 31 planos con su zoom y la canción cortada; se está dibujando a 60 por segundo.
 
 **La historia en una frase:** te limpias los oídos para que el barbero no vea la cera, el hisopo la empuja, el agua del lavado la hincha, te quedas sordo justo cuando te pregunta algo, dices que sí con la cabeza… y sales calvo.
 
@@ -27,7 +27,7 @@
 
 ## Guion para ElevenLabs
 
-Está en `narration.txt` (177 palabras; 49,9 s con la voz).
+Está en `narration.txt` (177 palabras; 54,1 s con la voz).
 
 ## Las reglas (`../RETENCION.md`, sección 8)
 
@@ -107,31 +107,34 @@ Casi todas las páginas se han leído solo en los resúmenes del buscador (30 di
 
 ## Cómo se hizo en 3D
 
-- **Voz:** la primera de las dos tomas (`voice_raw.mp3`), con `python3 tools/take.py ../haircut-ears/voice_raw.mp3 ../haircut-ears --level 5 --comma .14 --stop .24 --tempo 1.05` y las tres pausas de `pauses.json` (el oído tapado, la pregunta del barbero, "same as mine?").
-- **Planos:** `scene.py` los 33, uno por nombre; `props.py`, las cosas y los lugares. Los momentos salen de `words.json`, así que con otra toma se ajustan solos.
+- **Voz:** la primera de las dos tomas (`voice_raw.mp3`), con `python3 tools/take.py ../haircut-ears/voice_raw.mp3 ../haircut-ears --level 5 --comma .16 --stop .30 --tempo 1.0` y las tres pausas de `pauses.json` (el oído tapado, la pregunta del barbero, "same as mine?").
+- **La velocidad, como la de Zack D. Films** (el usuario lo pidió el 30 dic): sus Shorts van a 4,06 sílabas por segundo (de 3,45 a 4,41; 7 medidos por el sonido) y el nuestro iba a 4,71. Con la toma sin acelerar y pausas un poco más largas queda en **4,35**, como los suyos más largos. Más lento pasaría de 55 s. Los suyos duran 34 s normalmente (de 25 a 54) y tienen unas 93 palabras; este tiene 177.
+- **Planos:** `scene.py` los 31, uno por nombre, cada uno con un zoom claro en la palabra fuerte; `props.py`, las cosas y los lugares. Los momentos salen de `words.json`, así que con otra toma se ajustan solos.
 - **Montaje:** `gen.js` escribe `video.js` (planos, subtítulos y sonidos).
 
 ```bash
 cd Mauricio-New-Plantels
-python3 blender3d/render.py ../haircut-ears/scene.py ../haircut-ears/frames
+python3 blender3d/render.py ../haircut-ears/scene.py ../haircut-ears/frames --fast
+python3 ../haircut-ears/scene.py --list --fps 60
 node ../haircut-ears/gen.js
-python3 ../haircut-ears/score.py
-node tools/build.js ../haircut-ears/video.js --name haircut-ears --crf 18 --music ../haircut-ears/music.wav --music-vol 0.5 --music-fade 0,0
+python3 ../haircut-ears/song.py "ES_Hide and Sneak - The Fly Guy Five.wav" /tmp/song_cut.wav
+node tools/build.js ../haircut-ears/video.js --name haircut-ears --best --crf 16 --music /tmp/song_cut.wav --music-vol 0.95 --music-fade 0,0 --out /tmp/haircut
 ```
 
-**La música cuenta la historia:** suena normal, se queda apagada cuando se tapa el oído (20,3), calla mientras pregunta el barbero y vuelve de golpe con el "pop" (41,5).
+Son 3.262 dibujos (60 por segundo, 1080×1920) con nuestro dibujante rápido (`blender3d/fast.py`): algo menos de dos horas. El video con la canción se guarda fuera del repositorio.
 
 **Dos músicas (30 dic):** el usuario pidió "una música interesante, así como de dato que no sabías" y luego "usa hide and sneak".
 
-- **La nuestra** (`score.py`, hecha para este video segundo a segundo; receta en el README del kit, "Music written for one video"): misterio punteado como el de los grandes canales en 3D, y al final la barbería de los dibujos ("shave and a haircut") se queda sin su respuesta, que es el golpe del fotograma 0. Nadie la puede reclamar. A `--music-vol 0.5` va 14,5 dB por debajo de la voz y no tapa ninguna palabra.
+- **La nuestra** (`score.py`, hecha para este video segundo a segundo; receta en el README del kit, "Music written for one video"): misterio punteado como el de los grandes canales en 3D, y al final la barbería de los dibujos ("shave and a haircut") se queda sin su respuesta, que es el golpe del fotograma 0. Nadie la puede reclamar. Sus tiempos son los de la voz de antes (49,9 s): si se vuelve a usar, hay que pasarlos a los de `words.json`.
 - **"Hide and Sneak", la elegida** (The Fly Guy Five, Epidemic Sound, 2:01, 72 BPM; una de las que usa Zack D. Films). El usuario activó su plan y conectó el conector el 30 dic, y se bajó de su cuenta (`DownloadRecording`, id `b197b8d9-37f2-4d19-a8cb-da99233434b0`, WAV). **Es de pago: ni la canción ni un video que la lleve se suben al repositorio, que es público.** Antes de publicar, el canal tiene que estar conectado en Epidemic.
 
-`song.py` la corta para que cada momento caiga en su sitio: suena desde su primera nota; se ahoga cuando se tapa el oído (20,2); calla mientras pregunta el barbero; dos compases enteros apagados, y donde tenía que venir el siguiente golpe viene "Don't." (29,5); el parón que hace la propia canción cae en la aspiradora, y su momento más grande (1:22,7), en el "Pop" (41,465); calla en "I asked: same as mine?", el último acorde cae en "nodded" y, al repetirse el video, su tema vuelve a empezar en el pulso justo. A `--music-vol 0.75` va 14 dB por debajo de la voz y no tapa ninguna palabra.
+`song.py` la corta para que cada momento caiga en su sitio:
 
-```bash
-python3 ../haircut-ears/song.py "ES_Hide and Sneak - The Fly Guy Five.wav" /tmp/song_cut.wav
-node tools/build.js ../haircut-ears/video.js --name haircut-ears --crf 18 --music /tmp/song_cut.wav --music-vol 0.75 --music-fade 0,0
-```
+- **Suena sola desde el primer instante** (el usuario: "quita el sonido inicial, quiero que esa música se escuche desde el principio"), más fuerte los tres primeros segundos y sin ningún efecto encima.
+- Se ahoga cuando se tapa el oído (22,0) y calla mientras pregunta el barbero (22,5–25,3).
+- Dos compases enteros apagados, y donde tenía que venir el siguiente golpe viene "Don't." (32,0).
+- El parón que hace la propia canción cae en la aspiradora, y su momento más grande (1:22,7), en el "Pop" (45,0), con todo abierto.
+- Calla en "I asked: same as mine?"; el último acorde cae en "nodded" y, al repetirse el video, su tema vuelve a empezar en el pulso justo.
 
 **Miniatura:** `cover` en `scene.py` y las palabras en `cover.js` (los dos comandos están escritos ahí).
 

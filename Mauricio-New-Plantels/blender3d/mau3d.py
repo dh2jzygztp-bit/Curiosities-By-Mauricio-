@@ -55,6 +55,10 @@ def ear_col(v):
     a, b, w = v[:, 0], v[:, 1], v[:, 2]; s, p, k = (np.array(rgb(c)[:3]) for c in (SKIN, '#F19A92', '#4A1016')); m = np.exp(-(((a+.01)/.15)**2+((b+.01)/.19)**2)**2)*ss(.12, .02, w-.0)[...]; c = s*(1-m[:, None]*.85)+p*m[:, None]*.85
     h = np.exp(-(((a+.075)/.062)**2+((b+.03)/.062)**2)**3)*ss(.075, .035, w); return c*(1-h[:, None])+k*h[:, None]
 
+def soft(P, n=112, r=.017):   # a closed outline with even steps and its corners rounded off (always n points: the renderer remembers its light)
+    Q = np.concatenate([P, P[:1]]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; u = np.arange(n)*d[-1]/n; q = np.stack([np.interp(u, d, Q[:, k]) for k in (0, 1)], 1); f = np.fft.fftfreq(n, d[-1]/n)
+    return np.real(np.fft.ifft(np.fft.fft(q, axis=0)*np.exp(-2*(math.pi*f*r)**2)[:, None], axis=0))
+
 # ---------------------------------------------------------------- hands: wrist at the origin, fingers to +z, palm to -y, thumb to +x
 FING = [(.150, .30, .064), (.050, .345, .066), (-.052, .32, .064), (-.148, .25, .058)]   # index … little: x, length, radius
 def finger(x, L, w, a, spread=0.):
@@ -92,8 +96,9 @@ class Mau:
         self.skin = mat('skin'+K, SKIN, .42, .35, coat=.12, attr='Col'); self.white = mat('eyewhite', '#FFFFFF', .12, .6, coat=.5); self.water = mat('water', '#66C2FF', .08, .7, coat=1); self.black = flat('ink1', INK); self.pupil = flat('pupil', '#120B0D'); self.shine = flat('shine', '#FFFFFF', 1.15); self.hairm = mat('hair'+K, P['hair'], .50, .40, bump=.35, bscale=(1.1, 13, 13)); self.browm = mat('brow'+K, P['brow'], .6, .3); self.toothm = mat('tooth', '#FFFFFF', .22, .5, coat=.4); self.tongm = mat('tongue', TONGUE, .35, .5, coat=.3)
         self.ball = ball((0, 0, 0), 1, 112, 76); v, f = cached('quiff', quiff); self.hair = put(n+'.hair', v, f, self.hairm, self.H, ink=.022); v, f = cached('spikes', spikes); self.hair2 = put(n+'.hairup', v, f, self.hairm, self.H, ink=.022)
         v, f = cached('ear', ear); c = ear_col(v)*(np.array(rgb(P['skin'])[:3])/np.array(rgb(SKIN)[:3]))
+        th = np.arctan2(v[:, 1]+.02, v[:, 0]); ro = np.hypot(v[:, 0], v[:, 1]+.02); kb = ((th+math.pi)/(2*math.pi)*72).astype(int) % 72; mx = np.zeros(72); np.maximum.at(mx, kb, ro); edge = .02*ss(.76, .92, ro/np.maximum(mx, 1e-6)[kb])
         for s in (-1, 1):
-            al = R(38); X, B, W = A(math.sin(al)*s, math.cos(al), 0), A(0, 0, 1), A(math.cos(al)*s, -math.sin(al), 0); q = v*1.08; w = A(s*1.02, .06, -.03)+q[:, :1]*X+q[:, 1:2]*(B+X*.10)+q[:, 2:]*W; put(n+'.ear%d' % s, w, f if s > 0 else f[:, ::-1], self.skin, self.H, ink=.02, col=c)
+            al = R(38); X, B, W = A(math.sin(al)*s, math.cos(al), 0), A(0, 0, 1), A(math.cos(al)*s, -math.sin(al), 0); q = v*1.08; w = A(s*1.02, .06, -.03)+q[:, :1]*X+q[:, 1:2]*(B+X*.10)+q[:, 2:]*W; put(n+'.ear%d' % s, w, f if s > 0 else f[:, ::-1], self.skin, self.H, ink=list(edge), col=c)
         self.f = None; self.arms = {}
         if body: self.build()
         cut = put(n+'.cut', *ball((0, 0, 9), .01), self.black, self.H); cut.hide_render = True; cut.display_type = 'WIRE'; self.cut = cut
@@ -103,13 +108,13 @@ class Mau:
     def build(self):
         n, T = self.n, self.torso; K, C = self.K, self.pal; self.green = mat('jacket'+K, C['jacket'], .72, .25, sheen=.25); self.greend = mat('jacketd'+K, C['jacketd'], .72, .25, sheen=.2); self.shirt = mat('shirt'+K, C['shirt'], .7, .2); self.pants = mat('pants'+K, C['pants'], .75, .2, sheen=.2); self.shoe = mat('shoe', '#17141A', .28, .5, coat=.4); self.lime = mat('lime', '#B9E93A', .45, .35)
         z = cr(SEC, 5); put(n+'.jacket', *loft([sq(q[1], q[2], q[0], 2.7) for q in z]), self.green, T, ink=.024); put(n+'.throat', *tube([(0, .02, 3.55), (0, .02, 3.9), (0, .02, 4.3)], [.29, .27, .27], 28), mat('neck'+self.K, self.pal['skin'], .42, .35, coat=.12), T, ink=.022); a = np.arange(40)*2*math.pi/40; put(n+'.band', *tube(np.stack([.285*np.cos(a), .02+.285*np.sin(a), 3.86+.05*np.sin(a)], 1), .062, 14, closed=True), self.shirt, T, ink=.014)
-        fr = self.front; V0 = [(-.27, 3.84), (0, 3.80), (.27, 3.84), (.14, 3.34), (0, 2.80), (-.14, 3.34)]; put(n+'.vee', *slab(V0, fr, .012, .07), self.shirt, T)
+        fr = self.front; flatp = lambda k, P, fn, th, step, m: put(n+k+'.line', *piping(P, fn, th*.8), self.black, put(n+k, *slab(dense(P), fn, th, step), m, T)); V0 = [(-.23, 3.856), (0, 3.856), (.23, 3.856), (.14, 3.34), (0, 2.80), (-.14, 3.34)]; put(n+'.vee', *slab(dense(V0), fr, .012, .07), self.shirt, T)
         for s in (-1, 1):
-            m = lambda P: [(x*s, z) for x, z in P][::s]; put(n+'.lapel%d' % s, *slab(m([(.23, 3.86), (.40, 3.80), (.60, 3.50), (.44, 3.44), (.51, 3.33), (.03, 2.70), (-.01, 2.80), (.13, 3.34)]), fr, .050, .07), self.greend, T, ink=.014); put(n+'.collar%d' % s, *slab(m([(.02, 3.70), (.24, 3.92), (.33, 3.78), (.17, 3.54)]), lambda x, z: fr(x, min(z, 3.80))-.045, .040, .06), self.shirt, T, ink=.013)
+            m = lambda P: [(x*s, z) for x, z in P][::s]; flatp('.lapel%d' % s, m([(.23, 3.86), (.40, 3.80), (.60, 3.50), (.44, 3.44), (.51, 3.33), (.03, 2.70), (-.01, 2.80), (.13, 3.34)]), fr, .050, .07, self.greend); flatp('.collar%d' % s, m([(.02, 3.70), (.24, 3.92), (.33, 3.78), (.17, 3.54)]), lambda x, z: fr(x, min(z, 3.80))-.045, .040, .06, self.shirt)
         c = np.array([(0, fr(0, z)-.006, z) for z in np.linspace(2.72, 1.76, 9)]); put(n+'.zip', *tube(c, .013, 8), self.black, T)
         for i, z in enumerate((2.55, 2.20)): put(n+'.button%d' % i, *ball((.10, fr(.10, z)-.012, z), (.045, .022, .045), 20, 12), self.greend, T, ink=.010)
-        rr = lambda x0, x1, z0, z1, k=.035: [(x1-k, z0), (x1, z0+k), (x1, z1-k), (x1-k, z1), (x0+k, z1), (x0, z1-k), (x0, z0+k), (x0+k, z0)]; put(n+'.pocket', *slab(rr(.36, .68, 2.98, 3.16), fr, .035, .06), self.lime, T, ink=.014)
-        a = np.arange(28)*2*math.pi/28; q = [(-.50+.155*math.cos(k), 3.08+.155*math.sin(k)) for k in a]; put(n+'.pin', *slab(q, fr, .045, .06), self.lime, T, ink=.016); c = bpy.data.curves.new(n+'.q', 'FONT'); c.body = '?'; c.font = bpy.data.fonts.load(FONT); c.extrude = .012; c.align_x = c.align_y = 'CENTER'; c.size = .27; o = bpy.data.objects.new(n+'.q', c); bpy.context.scene.collection.objects.link(o); o.parent = T; o.location = (-.50, fr(-.50, 3.08)-.062, 3.085); o.rotation_euler = (R(90), 0, R(-9)); c.materials.append(self.black)
+        rr = lambda x0, x1, z0, z1, k=.035: [(x1-k, z0), (x1, z0+k), (x1, z1-k), (x1-k, z1), (x0+k, z1), (x0, z1-k), (x0, z0+k), (x0+k, z0)]; flatp('.pocket', rr(.36, .68, 2.98, 3.16), fr, .035, .06, self.lime)
+        a = np.arange(28)*2*math.pi/28; q = [(-.50+.155*math.cos(k), 3.08+.155*math.sin(k)) for k in a]; flatp('.pin', q, fr, .045, .06, self.lime); c = bpy.data.curves.new(n+'.q', 'FONT'); c.body = '?'; c.font = bpy.data.fonts.load(FONT); c.extrude = .012; c.align_x = c.align_y = 'CENTER'; c.size = .27; o = bpy.data.objects.new(n+'.q', c); bpy.context.scene.collection.objects.link(o); o.parent = T; o.location = (-.50, fr(-.50, 3.08)-.062, 3.085); o.rotation_euler = (R(90), 0, R(-9)); c.materials.append(self.black)
         for s in (-1, 1):
             P = cr([(s*.36, .02, 1.95), (s*.37, 0, 1.45), (s*.38, -.02, .95), (s*.385, 0, .30)], 6); put(n+'.leg%d' % s, *tube(P, np.linspace(.295, .235, len(P)), 26), self.pants, self.root, ink=.022); v, f = ball((0, 0, 0), 1, 36, 24); v = v*A(.255, .43, .19); v[:, 2] = np.maximum(v[:, 2], -.115); put(n+'.shoe%d' % s, v+A(s*.41, -.16, .118), f, self.shoe, self.root, ink=.020); put(n+'.sole%d' % s, *loft([sq(.27, .445, z, 2.2, 36, s*.41, -.16) for z in (0, .012, .05, .062)]), mat('sole', '#F3EFE8', .6), self.root, ink=.012)
         if not C['badge']: [show(bpy.data.objects[n+k], False) for k in ('.pin', '.q')]; bpy.data.objects[n+'.pocket'].data.materials[0] = self.greend
@@ -122,9 +127,9 @@ class Mau:
         """p = wrist. on='head': p, fwd and palm are given in the head's own coordinates (0,0,0 = middle of the head), so the hand moves with it. reach > 1 = a longer arm"""
         s = -1 if sd == 'l' else 1; p, F, N = (np.asarray(k, 'f8') for k in (p, fwd, palm))
         if on == 'head': M = self.headM(); q = M.to_3x3(); p = np.array(M@V(p)); F = np.array(q@V(F)); N = np.array(q@V(N))
-        sh = A(s*.78, .02, 3.40); hint = A(s*.75, .25, -.70) if elbow is None else np.asarray(elbow, 'f8'); e, w = ik(sh, p, .92*reach, .86*reach, hint); F = n1(F); N = n1(N-F*(N@F)); X = np.cross(-N, F)   # columns x (thumb side for l), y = -palm, z = fingers
+        sh = A(s*.78, .02, 3.40); hint = A(s*.75, .25, -.70) if elbow is None else np.asarray(elbow, 'f8'); e, w = ik(sh, p, .92*reach, .86*reach, hint); F = n1(F); N = n1(N-F*(N@F)); X = np.cross(-N, F)   # columns x (thumb side for l), y = -palm, z = fingers. A bent wrist goes a little forward: its end would come out of the cuff
         c = cr([sh-n1(e-sh)*.12, sh+(e-sh)*.18, sh+(e-sh)*.72, e+(w-e)*.02+n1((sh+w)/2-e)*.02, e+(w-e)*.32, w-n1(w-e)*.02], 7); t = np.linspace(0, 1, len(c)); put(self.n+'.sleeve'+sd, *tube(c, np.interp(t, [0, .2, .55, 1], [.225, .235, .205, .195]), 26, cap=6), self.green, self.torso, ink=.022)
-        d = n1(w-e); put(self.n+'.cuff'+sd, *tube([w-d*.10, w-d*.02, w+d*.055], [.204, .212, .204], 26, cap=3), self.greend, self.torso, ink=.016); Mx = Matrix(np.stack([X, -N, F], 1).tolist()).to_4x4(); Mx.translation = V(w+d*.09); k = size*1.02; self.wrist = w
+        d = n1(w-e); put(self.n+'.cuff'+sd, *tube([w-d*.10, w-d*.02, w+d*.055], [.204, .212, .204], 26, cap=3), self.greend, self.torso, ink=.016); Mx = Matrix(np.stack([X, -N, F], 1).tolist()).to_4x4(); Mx.translation = V(w+d*.09+F*.085*(1-d@F)); k = size*1.02; self.wrist = w
         for h in HANDS: o = bpy.data.objects[self.n+'.h%s.%s' % (sd, h)]; show(o, h == hand); o.matrix_local = Mx@Matrix.Scale(k, 4)
         self.arms[sd].matrix_local = Mx@Matrix.Scale(k, 4)
     def haircut(self, do=None, stubble=.16):   # None = his hair · 'bald' · (x0, x1, yc) = half shaved (see quiff)
@@ -146,6 +151,9 @@ class Mau:
         c = cr(uv, n); q = self.S(c[:, 0], c[:, 1], lift); t = np.linspace(0, 1, len(q)); rr = r*(1-.45*(2*abs(t-.5))**4) if ends else r; return self.part(name, *tube(q, rr, 12), m or self.black)
     def part(self, name, v, f, m, **k): self.used.add(self.n+'.'+name); o = put(self.n+'.'+name, v, f, m, self.H, **k); show(o, True); return o
     # ---- one eye
+    def rim(self, c, re, R0, e, W, U, h):   # where the skin of this face meets the eyeball: a raised cheek covers a little of the eye, and its line goes with it
+        a = np.arange(96)*2*math.pi/96; dr = np.outer(np.cos(a), W)+np.outer(np.sin(a), U); rr = R0*np.linspace(1.14, .60, 28)[:, None]; E = c+e*np.sqrt(re*re-rr*rr)[..., None]+dr*rr[..., None]; l = np.linalg.norm(E, axis=-1, keepdims=True); g = l[..., 0]-np.linalg.norm(self.deform(E/l), axis=-1)
+        k = np.maximum(1, (g > 0).argmax(0)); j = np.arange(96); g0, g1 = g[k-1, j], g[k, j]; r = rr[k-1, 0]+(rr[k, 0]-rr[k-1, 0])*np.clip(-g0/(g1-g0+1e-9), 0, 1); p = e*h+dr*(r*1.035)[:, None]; l = np.linalg.norm(p, axis=1, keepdims=True); return self.deform(p/l)*l
     def eye(self, i, s, f, blink):
         kind = f['eyes'][i]; R0 = .272*f['ring'][i]; re = R0*1.27; e = n1(A(s*(.352+.10*max(0, f['ring'][i]-1.1)), -.925, .085+f.get('eyez', 0))); h = math.sqrt(1-R0*R0); c = e*(h-math.sqrt(re*re-R0*R0)); W = n1(np.cross(A(0, 0, 1), e)); U = np.cross(e, W); on = lambda a, b, r: c+(lambda d: d/np.linalg.norm(d, axis=-1, keepdims=True))(e+np.multiply.outer(np.asarray(a, 'f8'), W)+np.multiply.outer(np.asarray(b, 'f8'), U))*r
         T = lambda k: 'eye%d.%s' % (i, k)
@@ -156,24 +164,27 @@ class Mau:
             elif kind == 'squeeze': [ln('l%d' % k, s*(-.12+.28*np.linspace(0, 1, 9)), k*np.linspace(0, 1, 9)*.14, .034) for k in (-1, 1)]
             else: ln('l1', t*.21, -.075*(1-t*t)+.02, .032*(1-.5*abs(t)**5))
             return
-        self.part(T('ball'), *ball(c, re, 48, 32), self.white); a = np.arange(48)*2*math.pi/48; rc = e*h; self.part(T('ring'), *tube(np.array([rc+(W*math.cos(k)+U*math.sin(k))*R0*1.035 for k in a]), .024, 10, closed=True, up=e), self.black)
+        self.part(T('ball'), *ball(c, re, 72, 48), self.white); self.part(T('ring'), *tube(self.rim(c, re, R0, e, W, U, h), .024, 14, closed=True, up=e), self.black)
         g = n1(e*.62+A(0, -1, 0)*.38+W*f['look'][0]*.50+U*f['look'][1]*.46); gw = n1(np.cross(A(0, 0, 1), g)); gu = np.cross(g, gw); at = lambda a, b, r: c+(lambda d: d/np.linalg.norm(d, axis=-1, keepdims=True))(g+np.multiply.outer(np.asarray(a, 'f8'), gw)+np.multiply.outer(np.asarray(b, 'f8'), gu))*r
         def disc(o, rad, r, seg=36, rings=5): th = np.arange(seg)*2*math.pi/seg; k = np.linspace(0, 1, rings+1)[1:]; v = np.concatenate([at(o[0], o[1], r)[None]]+[at(o[0]+rad*q*np.cos(th), o[1]+rad*q*np.sin(th), r) for q in k]); j = np.arange(seg); l = (j+1) % seg; return v, [np.stack([np.zeros(seg, int), 1+j, 1+l], 1)]+[np.stack([1+m*seg+j, 1+(m+1)*seg+j, 1+(m+1)*seg+l, 1+m*seg+l], 1) for m in range(rings-1)]
         def shape(o, P, r):   # a filled outline on the eye
-            P = np.asarray(P); n = len(P); v = np.concatenate([at(o[0], o[1], r)[None]]+[at(o[0]+P[:, 0]*q, o[1]+P[:, 1]*q, r) for q in (.33, .66, 1)]); j = np.arange(n); l = (j+1) % n; return v, [np.stack([np.zeros(n, int), 1+j, 1+l], 1)]+[np.stack([1+m*n+j, 1+(m+1)*n+j, 1+(m+1)*n+l, 1+m*n+l], 1) for m in range(2)]
+            P = np.asarray(P); n = len(P); v = np.concatenate([at(o[0], o[1], r)[None]]+[at(o[0]+P[:, 0]*q, o[1]+P[:, 1]*q, r) for q in (.17, .33, .5, .67, .83, 1)]); j = np.arange(n); l = (j+1) % n; return v, [np.stack([np.zeros(n, int), 1+j, 1+l], 1)]+[np.stack([1+m*n+j, 1+(m+1)*n+j, 1+(m+1)*n+l, 1+m*n+l], 1) for m in range(5)]
         if kind == 'open':
             p = .43*f['pup']*(1 if f['pup'] > .9 else .97)/f['ring'][i]**.5; self.part(T('pupil'), *disc((0, 0), p, re*1.006), self.pupil); self.part(T('shine'), *disc((-p*.36, p*.40), max(.065, p*.30), re*1.016, 20, 3), self.shine)
             if f.get('shine') or f['pup'] > .95: self.part(T('shine2'), *disc((p*.38, -p*.40), p*.15, re*1.016, 16, 2), self.shine)
-        elif kind == 'star': q = np.array([(math.cos(math.pi/2+k*math.pi/5)*(.62 if k % 2 == 0 else .29), math.sin(math.pi/2+k*math.pi/5)*(.62 if k % 2 == 0 else .29)) for k in range(10)]); self.part(T('sym'), *shape((0, 0), q, re*1.008), mat('gold', '#FFC21A', .3, coat=.5)); self.part(T('symo'), *tube(at(q[:, 0], q[:, 1], re*1.012), .017, 8, closed=True, up=g), self.black)
+        elif kind == 'star': q = np.array([(math.cos(math.pi/2+k*math.pi/5)*(.62 if k % 2 == 0 else .29), math.sin(math.pi/2+k*math.pi/5)*(.62 if k % 2 == 0 else .29)) for k in range(10)]); self.part(T('sym'), *shape((0, 0), dense(q, .06), re*1.008), mat('gold', '#FFC21A', .3, coat=.5)); q = np.asarray(dense(q, .06)); self.part(T('symo'), *tube(at(q[:, 0], q[:, 1], re*1.012), .017, 8, closed=True, up=g), self.black)
         elif kind == 'heart': t = np.linspace(0, 2*math.pi, 41)[:-1]; q = np.stack([16*np.sin(t)**3, 13*np.cos(t)-5*np.cos(2*t)-2*np.cos(3*t)-np.cos(4*t)], 1)*.034+A(0, .05); self.part(T('sym'), *shape((0, .02), q, re*1.008), mat('heart', '#F0364C', .25, coat=.6)); self.part(T('symo'), *tube(at(q[:, 0], q[:, 1]+.02, re*1.012), .017, 8, closed=True, up=g), self.black)
         elif kind == 'spiral': t = np.linspace(.06, 1, 70); q = t*.60; w = t*5.2*math.pi+f.get('t', 0)*6; self.part(T('sym'), *tube(at(q*np.cos(w), q*np.sin(w), re*1.006), .022, 8), self.black)
         # lids: shells that turn over the eyeball
-        rl = re*1.05
+        rl = re*1.05; under = lerp(-56, 6, max(f['lo'][i], blink*.42)) > lerp(56, -44, max(f['up'][i], blink))-2; nb, na = 88, 25
         for nm, shut, tilt, sg in (('up', max(f['up'][i], blink), f['upt'][i]*(1-blink), 1), ('lo', max(f['lo'][i], blink*.42), f['upt'][i]*-.0, -1)):
             if shut < .03: continue
-            th = R(lerp(56, -44, shut)) if sg > 0 else R(lerp(-56, 6, shut)); ti = R(tilt); Ut = U*math.cos(ti)-s*W*math.sin(ti); Wt = np.cross(Ut, e); ax = (Ut*math.cos(th)-e*math.sin(th))*sg; ed = e*math.cos(th)+Ut*math.sin(th); sd = np.cross(ax, ed); al = np.linspace(0, math.pi/2, 15); be = np.arange(44)*2*math.pi/44
-            rg = [np.array([c+(ax*math.cos(k)+(ed*math.cos(b)+sd*math.sin(b))*math.sin(k))*rl for b in be]) for k in al[1:]]+[np.array([c+(ed*math.cos(b)+sd*math.sin(b))*re*.97 for b in be])]; v = np.concatenate([[c+ax*rl]]+rg); j = np.arange(44); l = (j+1) % 44; F = [np.stack([np.zeros(44, int), 1+j, 1+l], 1)]+[np.stack([1+m*44+j, 1+(m+1)*44+j, 1+(m+1)*44+l, 1+m*44+l], 1) for m in range(len(rg)-1)]
-            self.part(T(nm), v, F, self.lid0); bm = math.acos(clamp(math.cos(math.asin(min(1, R0*1.04/re)))/max(.05, math.cos(th)), .02, .999)); b = np.linspace(-bm, bm, 21); self.part(T(nm+'e'), *tube(np.array([c+(ed*math.cos(k)+sd*math.sin(k))*rl*1.004 for k in b]), (.024 if sg > 0 else .013)*(1-.25*abs(b/bm)**3), 10), self.black)
+            rl = re*(1.05 if sg > 0 or not under else 1.034)
+            th = R(lerp(56, -44, shut)) if sg > 0 else R(lerp(-56, 6, shut)); ti = R(tilt); Ut = U*math.cos(ti)-s*W*math.sin(ti); Wt = np.cross(Ut, e); ax = (Ut*math.cos(th)-e*math.sin(th))*sg; ed = e*math.cos(th)+Ut*math.sin(th); sd = np.cross(ax, ed); al = np.linspace(0, math.pi/2, na); be = np.arange(nb)*2*math.pi/nb
+            rg = [np.array([c+(ax*math.cos(k)+(ed*math.cos(b)+sd*math.sin(b))*math.sin(k))*rl for b in be]) for k in al[1:]]+[np.array([c+(ed*math.cos(b)+sd*math.sin(b))*re*.97 for b in be])]; v = np.concatenate([[c+ax*rl]]+rg); j = np.arange(nb); l = (j+1) % nb; F = [np.stack([np.zeros(nb, int), 1+j, 1+l], 1)]+[np.stack([1+m*nb+j, 1+(m+1)*nb+j, 1+(m+1)*nb+l, 1+m*nb+l], 1) for m in range(len(rg)-1)]
+            self.part(T(nm), v, F, self.lid0)
+            if sg < 0 and under: continue
+            bm = math.acos(clamp(math.cos(math.asin(min(1, R0*1.00/re)))/max(.05, math.cos(th)), .02, .999)); b = np.linspace(-bm, bm, 41); self.part(T(nm+'e'), *tube(np.array([c+(ed*math.cos(k)+sd*math.sin(k))*rl*1.004 for k in b]), (.024 if sg > 0 else .013)*(1-.45*abs(b/bm)**4), 10), self.black)
     # ---- mouth
     def mouth(self, f, talk):
         lin, top, bot = f.get('line'), f.get('top'), f.get('bot'); T = FACES['talk']
@@ -191,7 +202,7 @@ class Mau:
         else:
             P = np.concatenate([top, bot[::-1][1:-1]]); n = len(P); q = self.S(P[:, 0], P[:, 1]); c = q.mean(0); back = c+(q-c)*A(.86, 1, .86); a, b = q-A(0, .30, 0), back+A(0, .46, 0); mid = q+A(0, .03, 0); v = np.concatenate([a, mid, b, [a.mean(0)], [b.mean(0)]]); j = np.arange(n); k = (j+1) % n; F = [np.stack([j, k, n+k, n+j], 1), np.stack([n+j, n+k, 2*n+k, 2*n+j], 1), np.stack([np.full(n, 3*n), k, j], 1), np.stack([np.full(n, 3*n+1), 2*n+j, 2*n+k], 1)]
             tri = np.concatenate([F[0][:, [0, 1, 2]], F[0][:, [0, 2, 3]], F[1][:, [0, 1, 2]], F[1][:, [0, 2, 3]], F[2], F[3]]); F = [x[:, ::-1] for x in F] if vol(v, tri) < 0 else F; col = np.concatenate([np.tile(rgb(MOUTH)[:3], (2*n, 1)), np.tile(rgb(MOUTHD)[:3], (n, 1)), [rgb(MOUTH)[:3]], [rgb(MOUTHD)[:3]]])
-            put(self.n+'.cut', v, F, self.black, self.H, col=col); self.cut.hide_render = True; self.open = True; self.part('lip', *tube(self.S(P[:, 0], P[:, 1], .002), .027, 12, closed=True), self.black)
+            put(self.n+'.cut', v, F, self.black, self.H, col=col); self.cut.hide_render = True; self.open = True; L = soft(P); self.part('lip', *tube(self.S(L[:, 0], L[:, 1], .011), .027, 14, closed=True), self.black)
             u0, u1 = top[0, 0], top[-1, 0]; vt = lambda u: np.interp(u, top[:, 0], top[:, 1]); vb = lambda u: np.interp(u, bot[:, 0], bot[:, 1])
             def row(name, us, a, b, dy, hy=.05):   # one tooth per gap of us, from height a(u) to b(u)
                 G = []
@@ -255,7 +266,7 @@ class Mau:
         if not o.modifiers: b = o.modifiers.new('mouth', 'BOOLEAN'); b.operation = 'DIFFERENCE'; b.object = self.cut; b.solver = 'EXACT'
         o.modifiers[0].show_render = o.modifiers[0].show_viewport = self.open
         for i, s in enumerate((-1, 1)):
-            b = [k*.86 if k > 0 else k for k in f['brow'][i]]; c = cr([(s*.13, .455+b[0]), (s*.25, .50+(b[0]+b[1])/2), (s*.38, .495+b[1]), (s*.52, .43+(b[1]+b[2])/2), (s*.62, .37+b[2])], 6); q = self.S(c[:, 0], c[:, 1], .045); t = np.linspace(0, 1, len(q)); self.part('brow%d' % i, *tube(q, np.interp(t, [0, .12, .4, 1], [.040, .058, .056, .022]), 14, flat=.62, up=(0, -1, 0)), self.browm, ink=.014)
+            b = [k*.86 if k > 0 else k for k in f['brow'][i]]; c = cr([(s*.13, .455+b[0]), (s*.25, .50+(b[0]+b[1])/2), (s*.38, .495+b[1]), (s*.52, .43+(b[1]+b[2])/2), (s*.62, .37+b[2])], 6); q = self.S(c[:, 0], c[:, 1], .062); t = np.linspace(0, 1, len(q)); self.part('brow%d' % i, *tube(q, np.interp(t, [0, .12, .4, 1], [.040, .058, .056, .022]), 14, flat=.62, up=(0, -1, 0)), self.browm, ink=.014)
         for k in list(bpy.data.objects):
             if k.name.startswith(self.n+'.') and k.parent == self.H and '#' not in k.name and k.name not in self.used and k.name.split('.')[1] in ('eye0', 'eye1', 'lip', 'dim0', 'dim1', 'chin', 't1', 't2', 'tongue', 'uvula', 'tout', 'brow0', 'brow1', 'sw0', 'sw1', 'tear0', 'tear1', 'glint0', 'glint1', 'vein0', 'vein1', 'vein2', 'vein3', 'sign?', 'signZ', 'signZ2', 'bag0', 'bag1'): show(k, False)
         lift = max(max(b) for b in f['brow']); self.hair.rotation_euler = (R(-34*max(0, lift-.12)), 0, 0); self.hair.location = (0, .10*max(0, lift-.12), .35*max(0, lift-.12)); up = f.get('hairup', 0) > .4 and not self.do; show(self.hair, not up and self.do != 'bald'); show(self.hair2, up)

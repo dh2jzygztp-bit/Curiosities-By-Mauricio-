@@ -9,6 +9,8 @@ El Mauricio de siempre (la misma cara, el mismo traje verde, el mismo tupé), mo
   - La marca de enojo sale en su sien izquierda; si la cara mira a la derecha queda tapada: `face=dict(vein='l')` la pasa a la otra.
   - Cada brazo: `dict(p=(x, y, z) de la muñeca, hand='open' | 'relax' | 'fist' | 'point' | 'pinch' | 'cup' | 'claw' | 'thumb' | 'peace', fwd=hacia dónde van los dedos, palm=hacia dónde mira la palma, elbow=hacia dónde se dobla, reach=1.5 si el brazo tiene que llegar más lejos)`.
 - `b3.py`: las piezas para construir cualquier cosa. `put` crea un objeto con su contorno (`ink=.022`); `tube`, `ball`, `loft` y `slab` hacen las formas; `field` funde varias en una sola, como plastilina; `light`, `cyc` (fondo liso), `camera`, `render`.
+  - `dense` + `piping`: la línea de tinta, del mismo grosor, alrededor de una pieza plana (solapas, cuello de la camisa, un cartel).
+- `fast.py` y `fast3d/`: **nuestro dibujante rápido** (ver más abajo). Hace los fotogramas definitivos: 1080×1920 a 60 por segundo.
 - `sheet.py`: vuelve a dibujar la lámina de las caras.
 - `allo3d.py`, `shots_test.py`, `prueba_3d.mp4`: la primera prueba con Blender (22 dic, el Allosaurus del gecko, pensada para TikTok).
 
@@ -26,6 +28,12 @@ pip install --break-system-packages bpy==5.3.1 scikit-image
 apt-get update && apt-get install -y --no-install-recommends mesa-vulkan-drivers libegl1 libegl-mesa0 libgl1-mesa-dri
 ```
 
+Y para el dibujante rápido (la primera vez se compila solo, en medio minuto, dentro de `$B3_CACHE`):
+
+```bash
+apt-get install -y --no-install-recommends libembree-dev ispc patchelf g++
+```
+
 La línea "CUEW initialization failed" que sale al renderizar no es un fallo. Si la descarga de `bpy` se frena, bajar el archivo de PyPI en trozos de 15 MB (`curl -r`), unirlos y comprobar el sha256.
 
 ## Hacer un plano
@@ -33,8 +41,10 @@ La línea "CUEW initialization failed" que sale al renderizar no es un fallo. Si
 Cada plano es una función que coloca todo para el segundo `t` (mirar `bald` en `../../haircut-ears/scene.py`). Las formas suaves tardan en calcularse la primera vez y se guardan en la carpeta `$B3_CACHE` (fuera del repositorio). Primero, unos momentos sueltos en pequeño:
 
 ```bash
-python3 scene.py bald /tmp/prueba --size 360x640 --spp 6 --at 0,.4,.8,1.2
+python3 scene.py bald /tmp/prueba --fast --size 270x480 --at 0,.4,.8,1.2
 ```
+
+**Un zoom claro por plano, en la palabra fuerte** (el usuario pidió "más zooms" el 30 dic 2026): `zoom(k, z, p, at)` va al final de la función del plano, después de `camera()`. `k` va de 0 a 1 (cuánto lleva hecho), `z` es cuántas veces más grande, `p` el punto del espacio que se acerca y `at` dónde queda en la pantalla (.43 de alto, para no tapar los subtítulos). `ease(at(8, 'dead')-.12, at(8, 'dead')+.20, t)` es un zoom suave; `snap(t, at(8, 'dead'))`, uno con rebote.
 
 Para ver varios planos de una vez, tres momentos de cada uno en una lámina (o los segundos que se digan):
 
@@ -45,8 +55,10 @@ python3 look.py ../../haircut-ears/scene.py /tmp/prueba.png bald peek sword:0,.5
 Cuando se entiendan, todos los planos enteros. Si se corta, se vuelve a lanzar igual y sigue donde estaba:
 
 ```bash
-python3 render.py ../../haircut-ears/scene.py ../../haircut-ears/frames
+python3 render.py ../../haircut-ears/scene.py ../../haircut-ears/frames --fast
 ```
+
+Eso hace 60 dibujos por segundo a 1080×1920. Sin `--fast` dibuja Cycles, a 15 por segundo y 720×1280: es la referencia para comparar cómo se ve algo nuevo.
 
 Y para revisar el movimiento, los fotogramas ya hechos en tiras:
 
@@ -54,7 +66,7 @@ Y para revisar el movimiento, los fotogramas ya hechos en tiras:
 python3 look.py --strip ../../haircut-ears/frames /tmp/tira.png bald nod
 ```
 
-**Los tiempos salen de la voz:** `scene.py` lee `words.json` y cada plano dice `at(15, 'bald')` (el segundo del plano en que la frase 15 dice "bald"). Con otra toma de voz, los planos se ajustan solos. `python3 scene.py --list` escribe `shots.json` y `gen.js` arma el video con eso.
+**Los tiempos salen de la voz:** `scene.py` lee `words.json` y cada plano dice `at(15, 'bald')` (el segundo del plano en que la frase 15 dice "bald"). Con otra toma de voz, los planos se ajustan solos. `python3 scene.py --list --fps 60` escribe `shots.json` y `gen.js` arma el video con eso.
 
 **Piezas ya hechas que sirven para otros videos** (`../../haircut-ears/props.py`): la bola de cera (`Wax`: cualquier bola con las 32 caras, brazos y piernas), el oído por dentro (`canal`, `drum`, `cutaway` para verlo de lado), hisopo, baño, frasco, ducha, espuma, agua, notas musicales, cañón, maleta, sombrero, doctora, aspiradora y manguera, uñas que crecen. En `scene.py`: silla, capa, máquina de cortar, barbero, brillos (`glint`), un puño que agarra un palo (`grab`), andar enfadado (`stride`).
 
@@ -63,17 +75,31 @@ python3 look.py --strip ../../haircut-ears/frames /tmp/tira.png bald nod
 `scene.py` guarda un JPG por dibujo (`frames/bald_0000.jpg`, `_0001.jpg`…; la carpeta `frames/` no se sube al repositorio). En `video.js`, la plantilla `seq` los pone uno detrás de otro, y encima van los subtítulos, la barra y los sonidos de siempre:
 
 ```js
-VIDEO({vignette:.1, grain:0, shots:[ {tpl:'seq', pics:'frames/bald_', n:35, fps:15, dur:2.33, say:'…', sfx:[…]} ]});
+VIDEO({fps:60, vignette:.1, grain:0, shots:[ {tpl:'seq', pics:'frames/bald_', n:140, fps:60, dur:2.33, say:'…', sfx:[…]} ]});
 ```
+
+Con `fps: 60` arriba, el video entero (subtítulos y barra incluidos) sale a 60. El montaje final, con la mejor calidad: `node tools/build.js ../haircut-ears/video.js --name haircut-ears --best --crf 16`.
 
 Después, `node tools/hook.js` como con cualquier video. **Ojo con el arranque en 3D:** el primer plano daba 16 de movimiento (el mínimo es 25) aunque el pelo y la máquina se movían; con un acercamiento rápido de cámara en el primer medio segundo (de 72 a 81 mm) se arregló.
 
-## Tiempos medidos (4 núcleos, sin tarjeta gráfica; Cycles con 8 muestras y limpieza de ruido)
+## El dibujante rápido (`fast.py`)
 
-| Tamaño | Cada fotograma |
-|---|---|
-| 360×640 | 2 s |
-| 720×1280 | 9,4 s (cuatro procesos de un hilo a la vez, 37 s cada uno; con dos de dos hilos, 10 s) |
-| 1080×1920 | 20 s |
+Un Short a 60 por segundo son más de 3.200 dibujos: con Cycles, unas 18 horas a 1080×1920. `fast.py` lee la misma escena de Blender (las mismas formas, materiales, luces y cámara), la dibuja con nuestro propio programa (`fast3d/`: ISPC y Embree, con la limpieza de ruido de Blender) y tarda unos **8 segundos por dibujo con cuatro planos a la vez**.
 
-Un Short de 51 segundos a 15 dibujos por segundo son unos 765 fotogramas: **unas 2 horas a 720×1280 y algo más de 4 a 1080×1920.** Hacerlo por planos, en segundo plano, y mirar cada plano al terminar.
+- **Cómo lo consigue:** cada píxel recuerda la luz de los dibujos anteriores, así que basta una muestra nueva por píxel. Donde algo aparece, cambia de forma o le cambia la sombra, olvida y vuelve a empezar con más muestras.
+- **Por eso cada plano se dibuja entero, en orden y en un solo proceso.** Si se corta, al seguir dibuja diez cuadros sin guardarlos para volver a coger memoria.
+- **Lo que sabe hacer:** lo que usa `b3.py`: los materiales `mat`, `flat` e `inkmat`, luces de área cuadradas (`light`) y un mundo de un solo color. No sabe de cristal, humo, desenfoque ni texturas de imagen.
+- **Al meter algo nuevo** (un material, un líquido, un cristal), comparar un cuadro con Cycles: `python3 scene.py PLANO /tmp/a --fast --at 1` y `python3 scene.py PLANO /tmp/b --spp 8 --at 1`.
+- Si se cambia algo en `fast3d/`, compilar una vez antes de lanzar varios procesos: `bash fast3d/build.sh $B3_CACHE/fast3d`.
+
+## Tiempos medidos (4 núcleos, sin tarjeta gráfica)
+
+| Tamaño | Dibujante rápido | Cycles (8 muestras y limpieza de ruido) |
+|---|---|---|
+| 270×480 | 1 s | |
+| 360×640 | | 2 s |
+| 540×960 | 2 s | |
+| 720×1280 | | 9,4 s (cuatro procesos de un hilo a la vez, 37 s cada uno) |
+| 1080×1920 | 8 s | 20 s |
+
+Un Short de 54 segundos a 60 dibujos por segundo son 3.262 fotogramas: **algo menos de dos horas a 1080×1920** en segundo plano. Mirar cada plano al terminar.

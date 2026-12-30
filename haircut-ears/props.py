@@ -46,7 +46,7 @@ def suitcase(name='bag', par=None):   # handle at the origin, the case hangs bel
     for x in (-.24, .24): p = put(name+'.s%d' % (x > 0), *box(.045, .183, .312, 7, .02), mat('bagstrap', '#F2C14E', .5, .3), e, ink=.010); p.location = (x, 0, -.42)
     put(name+'.h', *tube(cr([(-.15, 0, -.12), (-.13, 0, .0), (.13, 0, .0), (.15, 0, -.12)], 6), .034, 12), mat('bagstrap', '#F2C14E', .5, .3), e, ink=.014); return e
 def bowler(name='hat', par=None):   # brim at z = 0
-    e = empty(name, par); m = mat('hat', '#3B2A4A', .6, .3, sheen=.3); put(name+'.top', *lathe([(.40, 0), (.44, .10), (.45, .26), (.38, .42), (.20, .50), (.03, .52)]), m, e, ink=.024); put(name+'.brim', *lathe([(.40, -.02), (.62, -.01), (.66, .02), (.62, .05), (.40, .06)]), m, e, ink=.022); put(name+'.band', *lathe([(.452, .06), (.462, .07), (.468, .15), (.458, .16)]), mat('hatband', '#F2553D', .5, .3), e); return e
+    e = empty(name, par); m = mat('hat', '#3B2A4A', .6, .3, sheen=.3); put(name+'.top', *lathe(cr([(.40, 0), (.44, .10), (.45, .26), (.38, .42), (.20, .50), (.03, .52)], 7), 72), m, e, ink=.024); put(name+'.brim', *lathe(cr([(.40, -.02), (.60, -.02), (.66, .02), (.60, .06), (.40, .06)], 5), 72), m, e, ink=.022); put(name+'.band', *lathe([(.452, .06), (.462, .07), (.468, .15), (.458, .16)], 72), mat('hatband', '#F2553D', .5, .3), e); return e
 
 # ---------------------------------------------------------------- the ear canal: it runs along y, the way out is towards the camera (−y) and the eardrum is at y = YD
 TR, YD = 1.6, 7.2
@@ -78,7 +78,7 @@ def drum(wob=0., t=0., y=YD, name='drum', par=None, half=False):   # the eardrum
     nr, na = 26, 72; q = np.linspace(0, 1, nr)[:, None]; a = (np.arange(na)*2*math.pi/na)[None]; r = q*TR*1.02; z = .34*(1-q**1.5)+wob*.16*np.sin(q*7-t*38)*(1-q**4)+0*a; v = np.stack([r*np.cos(a), y+z, r*np.sin(a)], -1).reshape(-1, 3)
     i, j = np.meshgrid(np.arange(nr-1), np.arange(na), indexing='ij'); k = (j+1) % na; f = np.stack([i*na+j, (i+1)*na+j, (i+1)*na+k, i*na+k], -1).reshape(-1, 4); c = mix(C0('#FFF1E2'), C0('#F3B9A6'), np.repeat(q**2.2, na, 1).reshape(-1, 1)); put(name, v, f, mat('drum', '#FBE3D2', .22, .5, coat=.7, attr='Col'), par, col=c)
     b = np.arange(80)*2*math.pi/80; put(name+'.rim', *tube(np.stack([TR*.99*np.cos(b), np.full(80, y-.03), TR*.99*np.sin(b)], 1), .10, 14, closed=True), mat('drumrim', '#E8857A', .35, .4, coat=.3), par, ink=.018)
-    l = np.linspace(0, 1, 9); put(name+'.bone', *tube(np.stack([.10*(1-l), y+.34*(1-(np.abs(1-l)*.92)**1.5)-.05+wob*.1*np.sin(l*5-t*38), TR*.92*(1-l)], 1), np.interp(l, [0, 1], [.10, .065]), 14), mat('drumbone', '#FFFAF0', .3, .4, coat=.4), par, ink=.012)
+    l = np.linspace(0, 1, 40); put(name+'.bone', *tube(np.stack([.10*(1-l), y+.34*(1-(np.abs(1-l)*.92)**1.5)-.05+wob*.1*np.sin(l*5-t*38), TR*.92*(1-l)], 1), np.interp(l, [0, 1], [.10, .065]), 14), mat('drumbone', '#FFFAF0', .3, .4, coat=.4), par, ink=.012)
 def earlight(k=1.):   # from the way out, next to the camera, and a warm one behind the ball
     world('#FFF0E8', .62*k); light('key', (-2.4, -12.5, 3.4), (0, 1.8, -.1), 1500*k, 2., '#FFF8EC'); light('fill', (2.6, -11.5, -1.), (0, 2, 0), 560*k, 2.6, '#FFEDE6'); light('back', (.5, 5.6, 1.20), (0, 1.8, .2), 60*k, .8, '#FFE2C0'); light('deep', (-.5, 4.4, .9), (0, YD, -.1), 70*k, .8, '#FFF1E2')
 
@@ -121,7 +121,7 @@ def note(name, col='#6A55E8', two=False):
     put(name+'.b', *join(*G), m, e, ink=.030); return e
 def pool(z, t, y0=-4.2, y1=YD, name='pool'):   # water lying in the canal, up to height z
     x, y = np.linspace(-1, 1, 24), np.linspace(y0, y1, 90); X, Y = np.meshgrid(x, y, indexing='ij'); hw = np.sqrt(np.clip((TR*(1+.75*ss(-1.6, -4.2, Y)**2)*1.03)**2-z*z, 0, None)); Z = z+.030*np.sin(Y*1.5+t*5)+.012*np.sin(X*4+Y*1.1-t*4); v = np.stack([X*hw, Y, Z], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(23), np.arange(89), indexing='ij'); f = np.stack([i*90+j, (i+1)*90+j, (i+1)*90+j+1, i*90+j+1], -1).reshape(-1, 4)
-    return put(name, v, f, mat('water2', '#5CC0FF', .14, .5, coat=.3, emit=.40), None)
+    return put(name, v, f, mat('water2', '#5CC0FF', .34, .22, emit=.40), None)
 
 # ---------------------------------------------------------------- one-shot things
 def deadend(name='sign', par=None):   # foot at the origin

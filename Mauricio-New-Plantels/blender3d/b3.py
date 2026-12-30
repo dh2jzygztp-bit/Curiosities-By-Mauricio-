@@ -126,6 +126,12 @@ def slab(poly, front, th, step=.09, lift=0.):   # a flat piece cut to the outlin
     for q in t:
         for i in range(3): e = (q[i], q[(i+1) % 3]); ed[e] = 1
     rim = np.array([(a, b) for a, b in ed if (b, a) not in ed]); return np.concatenate([f, b]), [t, t[:, ::-1]+N, np.stack([rim[:, 1], rim[:, 0], rim[:, 0]+N, rim[:, 1]+N], 1)]
+def dense(poly, step=.05):   # the same outline with more points, so that a piece cut to it follows a curved surface
+    P = np.asarray(poly, 'f8'); return np.concatenate([np.linspace(a, b, max(1, int(np.linalg.norm(b-a)/step))+1)[:-1] for a, b in zip(P, np.roll(P, -1, 0))])
+def piping(poly, front, y=0., r=.0115, step=.05):   # an ink line of even width round a flat piece (the outline shell of a thin slab breaks up: most of it stays under the cloth): put(…, flat('ink1', INK), the piece)
+    G = []
+    for a, b in zip(np.asarray(poly, 'f8'), np.roll(np.asarray(poly, 'f8'), -1, 0)): q = np.linspace(a, b, max(2, int(np.linalg.norm(b-a)/step)+2)); G.append(tube([(u, front(u, w)-y, w) for u, w in q], r, 10, cap=3))
+    return join(*G)
 def inside(poly, P):
     x, y = P[:, 0], P[:, 1]; c = np.zeros(len(P), bool); q = np.roll(poly, 1, 0)
     for (x1, y1), (x2, y2) in zip(poly, q): c ^= ((y1 > y) != (y2 > y)) & (x < (x2-x1)*(y-y1)/((y2-y1) if y2 != y1 else 1e-12)+x1)

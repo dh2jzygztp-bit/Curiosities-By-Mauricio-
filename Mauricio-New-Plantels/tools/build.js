@@ -5,6 +5,7 @@
 //        [--music-muffle 20.3-41.5]   (the song is heard there as through a wall: a plugged ear, under water)
 //        [--music-fade .4,1.2]   (seconds to come in and to go out; 0,0 for music written for the video with tools/band.py)
 //   node tools/build.js ../emu-war/video.js             (a video in its own folder → ../emu-war/out/emu-war.mp4)
+//        [--best]                        (for a video at 60 fps, or made of pictures of Blender: hardly any loss before the last encode, and that one slower)
 //        [--cache DIR]                   keep the rendered seconds in DIR (outside the repository)
 //        [--cache DIR --only 32-34,43-45] after a small fix: draw only those seconds again and take the rest from DIR
 //        [--only 32-34 --patch OLD.mp4]  ... and also pack only those seconds again: the rest of the picture is copied from OLD.mp4, a finished build of the
@@ -30,7 +31,7 @@ const base = path.basename(absVideo, '.js');
 const name = opt('name') || (base === 'video' ? path.basename(path.dirname(absVideo)) : base);
 const OUT = opt('out') ? path.resolve(opt('out')) : (inKit ? path.join(ROOT, 'out') : path.join(path.dirname(absVideo), 'out'));
 fs.mkdirSync(OUT, { recursive: true });
-const WORKERS = +opt('workers', 4);
+const WORKERS = +opt('workers', 4), BEST = has('best');
 const { size, query } = require('./size')(absVideo);
 const url = 'file://' + path.join(ROOT, 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo) + query;
 
@@ -44,10 +45,10 @@ async function openPage(browser) {
 // pieces are temporary: a light, almost lossless encode (the real one happens once, at the end)
 async function renderRange(page, a, b, file, fps) {
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'superfast', '-crf', '12', '-pix_fmt', 'yuv420p', '-r', String(fps), file], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264', '-preset', 'superfast', '-crf', BEST ? '5' : '12', '-pix_fmt', 'yuv420p', '-r', String(fps), file], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = a; f < b; f++) {
     await page.evaluate(t => window.renderAt(t), f / fps);
-    const buf = await page.screenshot({ type: 'jpeg', quality: 94 });
+    const buf = await page.screenshot({ type: 'jpeg', quality: BEST ? 100 : 94 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
   }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
@@ -100,7 +101,7 @@ async function renderRange(page, a, b, file, fps) {
   // the picture is encoded once; then each mix is brought to -14 LUFS (measured, corrected, limited) and joined to it
   const pic = path.join(OUT, `${name}_picture.mp4`);
   const long = info.total > 180;   // a long video is packed tighter: 8 minutes with the settings of a Short weigh 250 MB, and like this about 110, with the same look
-  const H264 = ['-c:v', 'libx264', ...(long ? ['-preset', 'slow', '-tune', 'animation'] : ['-preset', 'medium']), '-crf', opt('crf', long ? '26' : '23'), '-pix_fmt', 'yuv420p', '-an'];
+  const H264 = ['-c:v', 'libx264', ...(long || BEST ? ['-preset', 'slow', '-tune', 'animation'] : ['-preset', 'medium']), '-crf', opt('crf', long ? '26' : '23'), '-pix_fmt', 'yuv420p', '-an'];
   const ff = (...a) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...a.flat()], { stdio: 'inherit' }), list = (f, files) => { fs.writeFileSync(f, files.map(x => `file '${x}'`).join('\n')); return ['-f', 'concat', '-safe', '0', '-i', f]; };
   const packets = f => execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time,flags', '-of', 'csv=p=0', f], { encoding: 'utf8', maxBuffer: 1 << 28 }).trim().split('\n').map(l => [Math.round(l.split(',')[0] * info.fps), /K/.test(l.split(',')[1])]);
   const old = opt('patch');

@@ -112,7 +112,7 @@ if (KIT_SIZE[0] > KIT_SIZE[1]) document.documentElement.classList.add('wide');
 //  Video scripts call VIDEO({...}) — see videos/showreel.js.
 // =====================================================================
 const {W, H, clamp, lerp, prog, ease, easeIn, easeOut, kick, buildCaptions, drawCaptions, text, grain, vignette} = FX;
-const FPS = 30;
+const FPS = 30;   // of the voice's envelope, and of the video unless it says fps: 60
 const cv = document.getElementById('c'); cv.width = W; cv.height = H;
 const ctx = cv.getContext('2d');
 const mk = () => { const o = document.createElement('canvas'); o.width = W; o.height = H; return o; };
@@ -320,7 +320,7 @@ sc.onload = () => {
     layout();
     // a shot made of pictures (tpl 'seq') has to load them first: then renderAt gives back a promise
     const paint = renderAt; window.renderAt = t => { const N = SHOTS.filter(s => s.tpl.need && t > s.s - .3 && t < s.e + .3).map(s => s.tpl.need(t - s.s, s)); return N.length ? Promise.all(N).then(() => paint(t)) : paint(t); };
-    window.TOTAL = TOTAL; window.FPS = FPS; window.SFX_EVENTS = sfxEvents(); window.CFG = CFG;
+    window.TOTAL = TOTAL; window.FPS = CFG.fps || FPS; window.SFX_EVENTS = sfxEvents(); window.CFG = CFG;
     window.ready = true;
     if (!params.has('render')) startPreview();
   });
