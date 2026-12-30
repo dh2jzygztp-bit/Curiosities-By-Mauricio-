@@ -77,13 +77,13 @@ HANDS = {   # curl of index, middle, ring, little · spread · thumb
  'thumb':  ([F1]*4, (0, 0, 0, 0), [(.14, -.04, .16, .085), (.29, -.05, .24, .078), (.46, -.05, .27, .066)]),
  'peace':  ([F0, F0, F1, F1], (12, -10, 0, 0), [(.15, -.05, .12, .085), (.12, -.20, .24, .078), (-.04, -.27, .29, .066)]),
 }
-def hand(kind):
+def hand(kind, cell=.0145, smooth=2):
     cu, sp, th = HANDS[kind]
     def f(P):
         d = d_ball(P, (0, 0, .235), (.215, .112, .235)); d = smin(d, d_strand(P, [(0, 0, -.03, .112), (0, 0, .05, .116), (0, 0, .14, .13)], 4), .06)
         for (x, L, w), a, q in zip(FING, cu, sp): d = smin(d, d_strand(P, finger(x, L, w, a, q), 5), .018)
         return smin(d, d_strand(P, th, 6), .035)
-    return field(f, (-.42, -.50, -.24), (.60, .24, .92), .0145, 2)
+    return field(f, (-.42, -.50, -.24), (.60, .24, .92), cell, smooth)
 def ik(a, b, la, lb, hint):   # elbow between shoulder a and wrist b
     d = b-a; L = np.linalg.norm(d); m = min(L, (la+lb)*.999); u = d/(L+1e-9); b = a+u*m; x = (la*la-lb*lb+m*m)/(2*m); h = math.sqrt(max(0, la*la-x*x)); w = np.asarray(hint, 'f8'); w = n1(w-u*(w@u)); return a+u*x+w*h, b
 GREEN, GREEND, ORANGE = '#2F8A5B', '#1F5F40', '#F28C28'

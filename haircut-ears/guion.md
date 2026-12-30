@@ -4,7 +4,7 @@
 
 **Es el primero de los cinco Shorts en 3D con contorno** (el usuario eligió "Hisopo en 3D" el 30 dic y pidió hacerlo con Blender). Si ninguno de los cinco pasa de 5.000 vistas a los tres días, la idea era mala y se cambia.
 
-**Estado (30 dic, 22:20 UTC):** voz a la velocidad de Zack D. Films, los 31 planos con su zoom y la canción cortada; se está dibujando a 60 por segundo.
+**Estado (30 dic, 22:20 UTC):** voz a la velocidad de Zack D. Films, los 33 planos con su zoom y la canción cortada; se está dibujando a 60 por segundo.
 
 **La historia en una frase:** te limpias los oídos para que el barbero no vea la cera, el hisopo la empuja, el agua del lavado la hincha, te quedas sordo justo cuando te pregunta algo, dices que sí con la cabeza… y sales calvo.
 
@@ -109,7 +109,7 @@ Casi todas las páginas se han leído solo en los resúmenes del buscador (30 di
 
 - **Voz:** la primera de las dos tomas (`voice_raw.mp3`), con `python3 tools/take.py ../haircut-ears/voice_raw.mp3 ../haircut-ears --level 5 --comma .16 --stop .30 --tempo 1.0` y las tres pausas de `pauses.json` (el oído tapado, la pregunta del barbero, "same as mine?").
 - **La velocidad, como la de Zack D. Films** (el usuario lo pidió el 30 dic): sus Shorts van a 4,06 sílabas por segundo (de 3,45 a 4,41; 7 medidos por el sonido) y el nuestro iba a 4,71. Con la toma sin acelerar y pausas un poco más largas queda en **4,35**, como los suyos más largos. Más lento pasaría de 55 s. Los suyos duran 34 s normalmente (de 25 a 54) y tienen unas 93 palabras; este tiene 177.
-- **Planos:** `scene.py` los 31, uno por nombre, cada uno con un zoom claro en la palabra fuerte; `props.py`, las cosas y los lugares. Los momentos salen de `words.json`, así que con otra toma se ajustan solos.
+- **Planos:** `scene.py` los 33, uno por nombre, cada uno con un zoom claro en la palabra fuerte; `props.py`, las cosas y los lugares. Los momentos salen de `words.json`, así que con otra toma se ajustan solos.
 - **Montaje:** `gen.js` escribe `video.js` (planos, subtítulos y sonidos).
 
 ```bash

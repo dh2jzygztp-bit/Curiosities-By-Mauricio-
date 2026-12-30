@@ -133,7 +133,7 @@ def cannon(name='cannon'):   # the barrel turns around the origin of `name`.b an
     e = empty(name); b = empty(name+'.b', e, (0, 0, 1.15)); iron = mat('iron', '#3A4152', .38, .6, coat=.35); wood = mat('wood', '#B9703A', .55, .3); P = [(.02, -1.32), (.13, -1.30), (.16, -1.20), (.12, -1.08), (.34, -1.02), (.60, -.92), (.66, -.80), (.70, -.78), (.70, -.64), (.64, -.62), (.60, .10), (.64, .12), (.64, .26), (.58, .28), (.54, 1.18), (.58, 1.24), (.68, 1.30), (.70, 1.42), (.66, 1.50), (.50, 1.52), (.48, 1.40), (.48, .4), (.02, .38)]
     put(name+'.barrel', *lathe(P, 56), iron, b, ink=.030); a = np.arange(64)*2*math.pi/64
     for i, y in enumerate((-.86, .86)):
-        w = empty(name+'.w%d' % i, e, (.0, y, .85)); put(name+'.tire%d' % i, *tube(np.stack([.80*np.cos(a), 0*a, .80*np.sin(a)], 1), .10, 14, closed=True, up=(0, 1, 0)), wood, w, ink=.026); put(name+'.spk%d' % i, *join(*[tube([(0, 0, 0), (.76*math.cos(k), 0, .76*math.sin(k))], .055, 10) for k in np.arange(8)*math.pi/4+.2]), wood, w, ink=.018); put(name+'.hub%d' % i, *ball((0, -.04 if y < 0 else .04, 0), (.17, .14, .17), 26, 16), mat('brass', '#F2C14E', .25, .7, coat=.5), w, ink=.018)
+        w = empty(name+'.w%d' % i, e, (.0, y, .85)); put(name+'.tire%d' % i, *tube(np.stack([.80*np.cos(a), 0*a, .80*np.sin(a)], 1), .10, 14, closed=True, up=(0, 1, 0)), wood, w, ink=.026); put(name+'.spk%d' % i, *join(*[tube([(0, 0, 0), (.76*math.cos(k), 0, .76*math.sin(k))], .055, 10) for k in np.arange(8)*math.pi/4+.2]), wood, w, ink=.018); put(name+'.hub%d' % i, *ball((0, -.10 if y < 0 else .10, 0), (.17, .10, .17), 40, 26), mat('brass', '#F2C14E', .25, .7, coat=.5), w, ink=.018)
     o = put(name+'.bed', *box(1.05, .42, .16, 8, .06), wood, e, ink=.026); o.location = (.55, 0, .80); o.rotation_euler = (0, R(20), 0); return e, b
 def bunhair():   # the doctor's hair: a parting, two side locks and a bun
     L = [[(.10, -.70, .80, .20), (-.45, -.72, .78, .22), (-.86, -.40, .48, .19), (-1.02, -.10, .02, .12), (-.98, .0, -.40, .03)], [(.05, -.70, .82, .18), (.55, -.68, .74, .21), (.90, -.36, .42, .18), (1.02, -.08, -.02, .12), (.98, .02, -.40, .03)], [(-.5, .2, .9, .3), (0, .15, 1.08, .32), (.5, .2, .9, .3)], [(-.55, .75, .45, .28), (0, .95, .35, .32), (.55, .75, .45, .28)], [(-.4, .90, -.1, .22), (0, 1.0, -.2, .24), (.4, .90, -.1, .22)]]
@@ -149,8 +149,8 @@ def nails(g, name='nails', par=None, sd=1):   # the nails of hand('open') seen f
     G, N = [], []; cu, sp, th = HANDS['open']
     for (x, L, w), a, q in zip(FING, cu, sp):
         P = finger(x, L, w, a, q); p, o = A(*P[-1][:3]), A(*P[-2][:3]); u = n1(p-o); b = p+u*w*.15; back = n1(A(0, 1, 0)-u*(A(0, 1, 0)@u)); s = np.cross(u, back); M = np.stack([s, back, u], 1)
-        G.append((lambda V_, f: (V_@M.T+b+back*w*.80, f))(*ball((0, 0, -.02), A(w*.80, .020, .085), 22, 14)))
-        if g > .02: z = np.linspace(.03, .06+g, 12); N.append((lambda V_, f: (V_@M.T+b+back*w*.84, f))(*tube(np.stack([0*z, -.10*g*((z-.03)/max(g, .1))**2, z], 1), w*.74*np.sqrt(np.clip(1-((z-.03)/(.03+g))**6, .12, 1)), 14, flat=.24, up=(0, 1, 0), cap=3)))
+        G.append((lambda V_, f: (V_@M.T+b+back*w*.80, f))(*ball((0, 0, -.02), A(w*.80, .020, .085), 48, 30)))
+        if g > .02: z = np.linspace(.03, .06+g, 24); N.append((lambda V_, f: (V_@M.T+b+back*w*.84, f))(*tube(np.stack([0*z, -.10*g*((z-.03)/max(g, .1))**2, z], 1), w*.74*np.sqrt(np.clip(1-((z-.03)/(.03+g))**6, .12, 1)), 30, flat=.24, up=(0, 1, 0), cap=5)))
     put(name, *join(*G), mat('nail', '#FF9C8C', .2, .5, coat=.7), par, ink=.006); o = bpy.data.objects.get(name+'.w')
     if N: show(put(name+'.w', *join(*N), mat('nail', '#FF9C8C', .2, .5, coat=.7), par, ink=.012), True)
     elif o: show(o, False)
