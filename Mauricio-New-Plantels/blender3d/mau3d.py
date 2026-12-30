@@ -226,7 +226,10 @@ class Mau:
             for i, s in enumerate((-1, 1)):
                 c = cr([(s*.36, -.12), (s*.45, -.30), (s*.50, -.52), (s*.47, -.74)], 8); q = self.S(c[:, 0], c[:, 1], .035); k = np.linspace(0, 1, len(q)); w = (.088+.020*np.sin(k*11-t*14))*np.interp(k, [0, .12, .9, 1], [.60, 1, 1.1, .9]); self.part('tear%d' % i, *tube(q, w, 24, flat=.55, up=(0, -1, .15), cap=7), self.water, ink=.017); self.part('glint%d' % i, *tube(q[3:-9]+A(-.030, -.045, 0), .012, 10), self.shine); self.drop('sw%d' % i, self.S(s*.93, -.02, .22)+A(s*.10, 0, .10*math.sin(t*9+i)), .10, (-s*.8, 0, .5))
         if f.get('vein'):
-            c = A(.60, .52); [self.part('vein%d' % k, *tube(self.S(*(c[:, None]+np.array([[math.cos(a+b)*d for b, d in ((-.55, .155), (-.34, .066), (.34, .066), (.55, .155))], [math.sin(a+b)*d for b, d in ((-.55, .155), (-.34, .066), (.34, .066), (.55, .155))]])), .04), .030, 12), mat('vein', '#E5342B', .35, coat=.4), ink=.010) for k, a in enumerate((R(45), R(135), R(225), R(315)))]
+            def side(uv):   # the same mark on his other temple (vein='l'), laid flat on the skin: for a head turned to the viewer's right
+                az, el = R(-60), R(47); n = A(math.sin(az)*math.cos(el), -math.cos(az)*math.cos(el), math.sin(el)); u = A(math.cos(az), math.sin(az), 0); w = np.cross(u, n); w = w if w[2] > 0 else -w; q = n+np.outer(uv[0], u)+np.outer(uv[1], w); q /= np.linalg.norm(q, axis=1, keepdims=True); return q[:, 0], q[:, 2]
+            arms = [np.array([[math.cos(a+b)*d for b, d in ((-.55, .155), (-.34, .066), (.34, .066), (.55, .155))], [math.sin(a+b)*d for b, d in ((-.55, .155), (-.34, .066), (.34, .066), (.55, .155))]]) for a in (R(45), R(135), R(225), R(315))]
+            for k, q in enumerate(arms): self.part('vein%d' % k, *tube(self.S(*(side(1.25*q) if f['vein'] == 'l' else A(.60, .52)[:, None]+q), .04), .030, 12), mat('vein', '#E5342B', .35, coat=.4), ink=.010)
         if f.get('qmark'): self.sign('?', (-1.20, -.35, .98), .72, -8)
         if f.get('zzz'): self.sign('Z', (1.40, -.40, .42), .40, 12, '#7CC8FF'); self.sign('Z', (1.62, -.30, .80), .58, 12, '#7CC8FF', '2')
         if f.get('bags'): [self.line('bag%d' % i, [(s*.21, -.235), (s*.35, -.30), (s*.51, -.225)], .014) for i, s in enumerate((-1, 1))]
