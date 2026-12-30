@@ -9,6 +9,7 @@ and (optionally) a music track ducked under the voice.
 the first song fades out over 0.25 s just before --music2-at (or before --music-end, to leave a gap
 with no music for a hit) and the second fades in from --music2-at.
 --music-gaps 26.1-27.1,44.1-49.2 silences the song in those seconds (a dead stop, a whisper at the end).
+--music-fade .4,1.2 seconds to come in and to go out (0,0 for music written for the video: tools/band.py).
 
 With words.json next to the voice, it also lists the words that the effects or the song cover, in the band where
 speech is understood and that a phone plays: lower or move the sounds it names until the list is empty.
@@ -541,7 +542,7 @@ def main():
     ap.add_argument('--music'); ap.add_argument('--music-start', type=float, default=0.0)
     ap.add_argument('--music-vol', type=float, default=0.22); ap.add_argument('--out-music')
     ap.add_argument('--music2'); ap.add_argument('--music2-at', type=float); ap.add_argument('--music2-start', type=float, default=0.0)
-    ap.add_argument('--music2-vol', type=float); ap.add_argument('--music-end', type=float); ap.add_argument('--music-gaps', default=''); ap.add_argument('--music-muffle', default='')
+    ap.add_argument('--music2-vol', type=float); ap.add_argument('--music-end', type=float); ap.add_argument('--music-gaps', default=''); ap.add_argument('--music-muffle', default=''); ap.add_argument('--music-fade', default='.4,1.2')
     a = ap.parse_args()
     N = int(a.total * SR)
     voice = np.zeros(N)
@@ -572,7 +573,7 @@ def main():
             mus = mus + s2
         for part in filter(None, a.music_muffle.split(',')):   # heard with plugged ears: only the low notes get through
             p, q = (float(x) * SR for x in part.split('-')); n = np.arange(N); k = np.clip(np.minimum((n - p) / (.18 * SR), (q - n) / (.03 * SR)), 0, 1); low = filt(mus, hi=260, order=2); low *= .8 * np.sqrt(np.mean(mus ** 2) / (np.mean(low ** 2) + 1e-12)); mus = mus * (1 - k) + low * k
-        fade = np.minimum(1, np.arange(N) / (0.4 * SR)) * np.minimum(1, (N - np.arange(N)) / (1.2 * SR))
+        fi, fo = (max(.002, float(x)) for x in a.music_fade.split(',')); fade = np.minimum(1, np.arange(N) / (fi * SR)) * np.minimum(1, (N - np.arange(N)) / (fo * SR))
         for gap in filter(None, a.music_gaps.split(',')):
             p, q = (float(x) * SR for x in gap.split('-')); n = np.arange(N)
             fade = fade * np.clip(np.maximum((p - n) / (.1 * SR), (n - q) / (.06 * SR)), 0, 1)     # out in .1 s before it, in again in .06 s

@@ -181,6 +181,20 @@ node tools/build.js ../my-new-video/video.js --music song.mp3 --music-start 30 -
 
 That also writes `my-new-video_with_music.mp4`, where the song is ducked under the voice automatically. `--music-gaps 26.1-27.1` silences it for a moment, and `--music-muffle 20.3-41.5` plays it as heard through a wall (a plugged ear, under water) until the second it opens again.
 
+### Music written for one video (`tools/band.py`)
+
+A little band of real, recorded instruments (plucked strings, marimba, celesta, clarinet, tuba, choir…) that follows the script second by second: one note per step, a dead stop for the joke, a filter while the ears are plugged. The notes are ours and the sounds are free (MuseScore General, MIT / CC0), so nobody can claim it. `../haircut-ears/score.py` is the example: copy it, keep the parts that fit, and change the seconds.
+
+```bash
+apt-get install -y --no-install-recommends fluidsynth musescore-general-soundfont
+python3 ../haircut-ears/score.py
+node tools/build.js ../haircut-ears/video.js --music ../haircut-ears/music.wav --music-vol 0.5 --music-fade 0,0
+```
+
+- **Style** (what the big 3D curiosity channels use, 30 Dec 2026): short plucked notes, about 3 per second, that die in 0.1–0.2 s; minor, with a bass that goes down one step per bar; nothing long in the middle, where the voice is. `--music-vol 0.5` leaves it about 14 dB under the voice.
+- **The end asks for the beginning:** the last bar leaves a famous tag unfinished ("shave and a haircut…") and its answer ("two bits") is on frame 0.
+- **"Royalty free" is not "free":** Epidemic Sound's songs (the ones Zack D. Films uses, such as "Hide and Sneak") need a subscription or a licence. Do not download them: the user adds them in Shorts, or sends the file with their own licence.
+
 To change the music at the twist (rule 6 of `../RETENCION.md`), add a second song and the second of the video where it comes in. The first song fades out just before that second, and the second song fades in from there. `--music-end` stops the first song earlier, to leave a hit with no music between the two:
 
 ```bash
