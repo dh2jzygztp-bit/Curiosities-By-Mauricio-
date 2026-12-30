@@ -20,7 +20,7 @@ def cached(key, make):   # soft shapes take seconds to build: keep them on disk
     v, f = make(); q = p+'.%d.npz' % os.getpid(); np.savez(q, v=v, f=f); os.replace(q, p); return v, f   # written apart: four processes may ask for it at once
 
 # ---------------------------------------------------------------- hair and ears
-def quiff(cut=None):   # one big wave to the right, like in the drawings, made of thick locks. cut = (x0, x1, yc): shaved where x < x0, and where x0 < x < x1 up to depth yc
+def quiff(cut=None, loose=0):   # one big wave to the right, like in the drawings, made of thick locks. cut = (x0, x1, yc): shaved where x < x0, and where x0 < x < x1 up to depth yc. loose = the piece that falls off: hollow under like a wig, and round where it was cut (.2 = how round)
     L = [[(-.86, -.34, .60, .17), (-.58, -.64, .93, .24), (.0, -.74, 1.14, .30), (.58, -.64, 1.25, .27), (1.05, -.50, 1.20, .16), (1.31, -.43, 1.02, .06), (1.36, -.42, .88, .015)],
          [(-.93, -.18, .50, .16), (-.72, -.40, .88, .28), (-.18, -.45, 1.18, .33), (.42, -.36, 1.33, .29), (.86, -.24, 1.46, .17), (1.12, -.18, 1.55, .07), (1.26, -.14, 1.64, .015)],
          [(-.80, .25, .62, .24), (-.42, .10, 1.06, .32), (.12, .05, 1.26, .33), (.58, .10, 1.20, .25), (.84, .18, .98, .14)],
@@ -28,7 +28,8 @@ def quiff(cut=None):   # one big wave to the right, like in the drawings, made o
          [(-.98, .05, .30, .12), (-.98, -.10, .10, .10), (-.94, -.20, -.12, .02)], [(.72, -.52, .72, .16), (.92, -.32, .46, .13), (.98, -.20, .16, .08), (.95, -.20, -.10, .02)],
          [(-.55, .75, .55, .26), (-.62, .92, .10, .22), (-.50, .98, -.30, .10), (-.46, 1.02, -.52, .02)], [(.0, .85, .55, .28), (.0, 1.04, .05, .24), (.02, 1.02, -.38, .12), (.04, 1.04, -.62, .02)], [(.55, .75, .55, .26), (.64, .92, .10, .22), (.52, .98, -.32, .10), (.5, 1.02, -.55, .02)]]
     g = cap(L)
-    if cut: x0, x1, yc = cut; f0 = g; g = lambda P: smax(f0(P), -np.minimum(P[..., 0]-x0, np.maximum(np.maximum(x0-.02-P[..., 0], P[..., 0]-x1), P[..., 1]-yc)), .035)
+    if cut: x0, x1, yc = cut; f0 = g; g = lambda P: smax(f0(P), -np.minimum(P[..., 0]-x0, np.maximum(np.maximum(x0-.02-P[..., 0], P[..., 0]-x1), P[..., 1]-yc)), loose or .035)
+    if loose: f1 = g; g = lambda P: smax(f1(P), .78-np.sqrt((P*P).sum(-1)), .08)
     return field(g, (-1.35, -1.35, -.85), (1.6, 1.4, 1.85), .03, 2)
 def spikes():   # the same hair standing on end
     L = []

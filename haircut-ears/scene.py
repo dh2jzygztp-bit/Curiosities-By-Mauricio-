@@ -101,7 +101,7 @@ def tunes(t, M, n=(('na', 0.), ('nb', .5)), speed=.95):   # notes that fly into 
 
 # ---------------------------------------------------------------- shots: make() builds, pose(G, t) places everything for second t of the shot
 def bald_make():
-    cyc(YELLOW, 6, 0); m = Mau(); m.haircut((-.02, .30, -.42), .66); cape(m); chair(); g = Arm(m.H); G = dict(m=m, g=g, key=None, w=Wax(par=m.H, limbs=False)); v, f = cached('quiff-rest', lambda: quiff((.36, .37, -9))); G['fall'] = put('fall', v, f, m.hairm, None, ink=.022); return G
+    cyc(YELLOW, 6, 0); m = Mau(); m.haircut((-.02, .30, -.42), .66); cape(m); chair(); g = Arm(m.H); G = dict(m=m, g=g, key=None, w=Wax(par=m.H, limbs=False)); v, f = cached('quiff-rest', lambda: quiff((.36, .37, -9), .2)); G['fall'] = put('fall', v, f, m.hairm, None, ink=.022); return G
 WAXED = 1.06   # when the wax pops out of the ear
 def bald(G, t):   # 1. You cleaned your ears... and now you're bald.   On "ears" we go to the ear: the wax leans out and laughs. Out again on "now": the hair comes off; and in on "bald"
     m, g = G['m'], G['g']; c = at(1, 'now')+.10; x = round(key(t, (0, -.02), (.50, .16), (.80, .17), (1.35, .34), (c-.05, .36))/.03)*.03; gone = t >= c; do = 'bald' if gone else (x, x+.32, -.42) if x < .30 else (x, x+.01, -9)

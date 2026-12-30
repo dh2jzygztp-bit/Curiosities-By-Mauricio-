@@ -8,7 +8,7 @@ pixel is enough and nothing trembles. The first three pictures of a shot take mo
 It knows what b3.py uses: Principled (colour, roughness, specular, coat, sheen, bump), emission, square area lamps with light linking, a plain world and the #ink shells.
 Needs: apt-get install -y ispc libembree-dev patchelf g++   (it builds itself the first time, in $B3_CACHE/fast3d)
 """
-import bpy, numpy as np, ctypes as C, os, sys, time, math, glob, subprocess
+import bpy, numpy as np, ctypes as C, os, sys, time, math, glob, subprocess, hashlib, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.environ.get('B3_CACHE', '/tmp/b3-cache'); P = C.c_void_p
 class Mat(C.Structure): _fields_ = [('col', C.c_float*3)]+[(k, C.c_float) for k in ('rough', 'ior', 'coat', 'sheen', 'emit', 'bump')]+[('bsc', C.c_float*3), ('flat', C.c_int), ('vcol', C.c_int), ('Es', C.c_float*33)]
 class Light(C.Structure): _fields_ = [(k, C.c_float*3) for k in 'cuvnL']+[(k, C.c_float) for k in ('hu', 'hv', 'area')]
@@ -36,10 +36,13 @@ def changed(new, m=.30):   # boxes round the things that have just appeared, gon
         l = LATE.get(k, -99); LATE[k] = FRAME[0]
         if FRAME[0]-l > 3: v = np.concatenate([q[0] for q in (a, b) if q]); lo, hi = v.min(0), v.max(0); e = min(m, .5*float(np.linalg.norm(hi-lo))); B.append(np.concatenate([lo-e, hi+e]))
     return B
-def library():   # built the first time, and again when its source changes
-    d = os.path.join(CACHE, 'fast3d'); f = os.path.join(d, 'fast3d.so'); src = [os.path.join(HERE, 'fast3d', x) for x in ('fast3d.ispc', 'fast3d.cpp')]
-    if not os.path.exists(f) or os.path.getmtime(f) < max(map(os.path.getmtime, src)): r = subprocess.run(['bash', os.path.join(HERE, 'fast3d', 'build.sh'), d], capture_output=True, text=True); assert r.returncode == 0, r.stdout+r.stderr
-    return f
+def library():   # built the first time, and again when its source changes: each version in a folder of its own, so that it never changes under a process that is using it
+    src = [os.path.join(HERE, 'fast3d', x) for x in ('build.sh', 'fast3d.cpp', 'fast3d.ispc', 'split.py')]; d = os.path.join(CACHE, 'fast3d-'+hashlib.md5(b''.join(open(x, 'rb').read() for x in src)).hexdigest()[:10])
+    if not os.path.exists(d):
+        q = d+'.%d' % os.getpid(); r = subprocess.run(['bash', src[0], q], capture_output=True, text=True); assert r.returncode == 0, r.stdout+r.stderr
+        try: os.rename(q, d)
+        except OSError: shutil.rmtree(q)   # another process was quicker
+    return os.path.join(d, 'fast3d.so')
 def setup(w, h, spp=1, denoise=4, quality=1, bounces=2, oidn=True, keep=16, react=1):   # denoise: 4 fast, 5 balanced, 6 high, -1 none
     global so, BN
     if so is None: so = C.CDLL(library()); so.fr_buf.restype = C.POINTER(C.c_float); so.fr_buf.argtypes = [C.c_int]; assert [so.fr_sizes(k) for k in range(4)] == [C.sizeof(k) for k in (In, Mat, Light, Obj)], [so.fr_sizes(k) for k in range(4)]+[C.sizeof(k) for k in (In, Mat, Light, Obj)]; r = so.fr_open(next(iter(sum((glob.glob(os.path.join(p, 'bpy', 'lib', 'libOpenImageDenoise.so.2')) for p in sys.path), [])), 'libOpenImageDenoise.so.2').encode() if oidn else b''); assert r == 0, r; BN = np.ascontiguousarray(noise())
