@@ -1,19 +1,32 @@
 #!/usr/bin/env python3
 """The haircut Short in Blender (Mauricio in 3D, ink outline).
 
-    python3 scene.py SHOT OUT_DIR [--size 720x1280] [--spp 8] [--fps 15] [--part 0/2] [--at 0,1.2]
+    python3 scene.py SHOT OUT_DIR [--size 720x1280] [--spp 8] [--fps 15] [--part 0/2] [--threads 2] [--at 0,1.2]
+    python3 scene.py --list                    the shots in order: name, start, seconds, pictures
 
-It writes OUT_DIR/SHOT_0000.jpg, … (--at: only those seconds), which video.js shows with {tpl:'seq', pics:'frames/SHOT_', n:…}. --part i/n makes every n-th frame, so several can run at once.
+It writes OUT_DIR/SHOT_0000.jpg, … (--at: only those seconds), which video.js shows with {tpl:'seq', pics:'frames/SHOT_', n:…}. --part i/n makes every n-th frame, so several can run at once; pictures that are already there are skipped.
+The times come from words.json (when each word is said): at(5, 'perfect') = the second of the shot in which sentence 5 says "perfect". The things and places are in props.py.
 """
-import sys, os, time
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'Mauricio-New-Plantels', 'blender3d'))
-from mau3d import *
+import sys, os, time, json, re
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path[:0] = [HERE, os.path.join(HERE, '..', 'Mauricio-New-Plantels', 'blender3d')]
+from props import *
+HERE = os.path.dirname(os.path.abspath(__file__))   # mau3d has a HERE of its own
 YELLOW, TEAL = '#F2B632', '#1F8A97'
 ease = lambda a, b, t: float(ss(a, b, t))
 def key(t, *K):   # value at time t from (time, value) pairs, eased
     for (a, x), (b, y) in zip(K, K[1:]):
         if t < b: return x if t <= a else lerp(np.asarray(x, 'f8'), np.asarray(y, 'f8'), ease(a, b, t)) if np.ndim(x) else lerp(x, y, ease(a, b, t))
     return K[-1][1]
+def spring(t, f=3.2, d=7.): return 0. if t <= 0 else 1-math.exp(-d*t)*math.cos(2*math.pi*f*t)   # 0 → 1 with a bounce
+def knock(t, f=5., d=9.): return 0. if t <= 0 else math.exp(-d*t)*math.sin(2*math.pi*f*t)   # a shake that dies away
+SEN = [[]]   # the 28 sentences: [(start, end, word), …]
+for a, b, x in json.load(open(os.path.join(HERE, 'words.json'), encoding='utf8')):
+    SEN[-1].append((a, b, re.sub(r"[^a-z']", '', x.lower().replace('\u2019', "'"))))
+    if x[-1] in '.?!' and not x.endswith('...'): SEN.append([])
+SEN = [q for q in SEN if q]; assert len(SEN) == 28, len(SEN)
+word = lambda n, x: next(q for q in SEN[n-1] if q[2] == x)
+on, off, T0 = (lambda n, x: word(n, x)[0]), (lambda n, x: word(n, x)[1]), (lambda n: SEN[n-1][0][0])
+NOW = [0.]; at = lambda n, x: on(n, x)-NOW[0]; end = lambda n, x: off(n, x)-NOW[0]
 
 # ---------------------------------------------------------------- the barbershop
 def lights(k=1.):
@@ -39,13 +52,12 @@ def clippers(name='clip', par=None):
     e = empty(name, par); body, met = mat('clipb', '#2A2E38', .32, .5, coat=.5), mat('metal', '#D3DBE5', .2, .8)
     put(name+'.body', *loft([sq(a, b, z, 3.2, 40) for z, a, b in ((-.62, .10, .09), (-.58, .135, .115), (-.30, .15, .125), (.0, .165, .13), (.26, .185, .135), (.34, .18, .125), (.37, .15, .10))]), body, e, ink=.022); put(name+'.head', *loft([sq(a, b, z, 4, 40, 0, .02) for z, a, b in ((.33, .165, .085), (.40, .205, .080), (.50, .220, .060), (.52, .215, .045))]), met, e, ink=.020)
     put(name+'.teeth', *join(*[tube([(x, .02, .50), (x, .015, .64)], [.019, .011], 8) for x in np.linspace(-.19, .19, 9)]), met, e, ink=.012); put(name+'.sw', *ball((0, -.13, .02), (.045, .04, .10), 24, 14), mat('clipr', '#E5342B', .35, .5, coat=.4), e, ink=.012); return e
-def place(o, B, p, k=1.): M = Matrix(B.tolist()).to_4x4(); M.translation = V(p); o.matrix_local = M@Matrix.Scale(k, 4)
 class Arm:
-    def __init__(self, H):
-        self.H = H; self.c = clippers(par=H); self.h = empty('bhand', H); self.tan = mat('bskin', '#E0A06C', .5, .35, coat=.1); self.tan2 = mat('bskin2', '#C07E4C', .6, .3)   # the forearm is next to the lamp
+    def __init__(self, H, tool=None):
+        self.H = H; self.c = (tool or clippers)(par=H); self.h = empty('bhand', H); self.tan = mat('bskin', '#E0A06C', .5, .35, coat=.1); self.tan2 = mat('bskin2', '#C07E4C', .6, .3)   # the forearm is next to the lamp
         put('bfist', *cached('hand.fist', lambda: hand('fist')), self.tan, self.h, ink=.018)
     def at(self, tip, d, F=(.10, -.80, -.42), K=1.10):   # tip of the blade, where it points, and the fingers
-        d = n1(np.asarray(d, 'f8')); y = A(.1, .75, .6); y = n1(y-d*(y@d)); place(self.c, np.stack([np.cross(y, d), y, d], 1), tip-d*.64*K, K); F = np.asarray(F, 'f8'); F = n1(F-d*(F@d)); B = np.stack([d, np.cross(F, d), F], 1); w = tip-d*.95*K-B@(A(0, -.17, .40)*1.12); place(self.h, B, w, 1.12)
+        d = n1(np.asarray(d, 'f8')); y = A(.1, .75, .6); y = n1(y-d*(y@d)); place(self.c, tip-d*.64*K, np.stack([np.cross(y, d), y, d], 1), K); F = np.asarray(F, 'f8'); F = n1(F-d*(F@d)); B = np.stack([d, np.cross(F, d), F], 1); w = tip-d*.95*K-B@(A(0, -.17, .40)*1.12); place(self.h, w, B, 1.12)
         q = cr([w+F*.10, w-F*.25+A(-.05, 0, .06), w+A(-.52, .71, .71), w+A(-.72, .95, .96)], 8); put('barm', *tube(q, np.interp(np.linspace(0, 1, len(q)), [0, .4, 1], [.135, .175, .20]), 24), self.tan2, self.H, ink=.022); put('bsleeve', *tube(np.linspace(w+A(-.50, .68, .68), w+A(-1.6, 1.98, 2.02), 9), np.linspace(.275, .34, 9), 26), mat('bwhite', '#FFFFFF', .7, .2), self.H, ink=.022)
 def tuft(name, p, rot, s, m):   # a little bunch of cut hair
     if bpy.data.objects.get(name) is None:
@@ -55,35 +67,200 @@ def star(name, p, s):   # a glint
     if bpy.data.objects.get(name) is None: a = np.arange(16)*math.pi/8; r = np.where(np.arange(16) % 4 == 0, 1, np.where(np.arange(16) % 4 == 2, .20, .17)); q = np.stack([r*np.cos(a), 0*a, r*np.sin(a)], 1); put(name, np.concatenate([q, [(0, 0, 0)]]), np.stack([np.arange(16), (np.arange(16)+1) % 16, np.full(16, 16)], 1), flat('glint', '#FFFFFF', 1.3))
     o = bpy.data.objects[name]; o.location = p; o.scale = (max(s, 1e-3),)*3; o.hide_render = s < .02
 
-# ---------------------------------------------------------------- shots: name → (seconds, make, pose at t)
-def bald_make():
-    cyc(YELLOW, 6, 0); m = Mau(); m.haircut((-.02, .30, -.42), .66); cape(m); chair(); g = Arm(m.H); G = dict(m=m, g=g, key=None); v, f = cached('quiff-rest', lambda: quiff((.36, .37, -9))); G['fall'] = put('fall', v, f, m.hairm, None, ink=.022); lights(); return G
-def bald(G, t):   # 1. You cleaned your ears... and now you're bald.
-    m, g = G['m'], G['g']; x = round(key(t, (0, -.02), (.75, .36))/.03)*.03; gone = t >= .80; do = 'bald' if gone else (x, x+.32, -.42) if x < .30 else (x, x+.01, -9)
-    if do != G['key']: m.haircut(do, .66); G['key'] = do
-    sh = math.sin(t*55)*(1 if t < .8 else 0); scr = t < 1.15
-    if scr: m.pose('scream', turn=12+sh*1.2, nod=-9+sh*.5, tilt=3, look=(-.75+1.1*ease(.1, .8, t), 1.15), face=dict(hairup=0, sweat=0, jaw=.55+.10*math.sin(t*30)*(t < .8)), t=t)
-    else: k = ease(1.15, 1.35, t); m.pose('sad', turn=12-10*k, nod=-9-3*k, tilt=3, look=(-.15, .85), face=dict(up=(.08, .08), upt=(-8, -8), pup=.86), blink=float(1.74 < t < 1.86), t=t)
-    under(m); up = ease(.86, 1.25, t); buzz = A(0, 0, .012*math.sin(t*190)) if t < .8 else 0; g.at(A(.10+(x+.02), -.50, 1.17-.20*max(0, x-.05)**1.2)+A(-.9, .4, 1.7)*up+buzz, (.86, .02, -.40))
-    q = t-.80; o = G['fall']; o.hide_render = o.children[0].hide_render = not gone; M = m.H.matrix_world if gone else None
-    if gone: bpy.context.view_layer.update(); M = m.H.matrix_world.copy(); o.matrix_world = Matrix.Translation((2.7*q, -.9*q, 1.5*q-5.6*q*q))@M@Matrix.Translation((.6, -.4, 1.1))@Euler((0, 3.4*q, .4*q)).to_matrix().to_4x4()@Matrix.Translation((-.6, .4, -1.1))
-    for i, (p, v, r) in enumerate((((-1.42, -1.0, 5.2), -.10, 1.0), ((1.62, -.9, 5.35), .10, -.9), ((-.80, -1.34, 4.0), .05, .2), ((.62, -1.42, 3.72), -.05, -.4), ((1.5, -1.2, 7.4), .12, -.2))): z = p[2]-.75-1.45*t-.25*math.sin(t*3+i); tuft('tuft%d' % i, (p[0]+v*t+.10*math.sin(t*5+i), p[1], z), (0, r+.9*math.sin(t*4+i*2), 0), .27, m.hairm)
-    star('glint', (-.52, -1.55, 6.02), .55*math.sin(math.pi*clamp((t-1.45)/.55))); camera((0, -13.2, 7.6), (0, 0, 4.92), 72+9*ease(0, .5, t)+3*ease(.5, 2.3, t))   # quick push in: hook.js asks for motion in the first half second
-def same_make(): cyc(YELLOW, 6, 0); b = barber(); lights(); return dict(b=b)
-def same(G, t):   # 27. "I asked: same as mine?"   He taps his head, says it and laughs
-    b = G['b']; tap = max(0, math.sin(t*2*math.pi*2.2))*(t < .95); say = .25+.75*abs(math.sin(t*10.5)) if t < 1.05 else 1.; ha = math.sin(t*2*math.pi*5)*ease(1.0, 1.15, t)
-    b.pose('happy', turn=10, nod=-3+3*ha, tilt=-9-2*ha, t=t, face=dict(bot=lip(FACES['happy'], say)), lean=1.2*ha, r=dict(p=(1.42+.09*tap, -.62, 5.98+.05*tap), hand='point', fwd=(-.95, .18, -.02), palm=(0, -.9, -.45), elbow=(1, .1, -.2), reach=1.5), l=dict(p=(-.95, -.55, 2.35), hand='fist', fwd=(.7, -.6, .2), palm=(0, .4, -1), elbow=(-1, .5, 0))); moustache(b, 1+.05*say)
-    star('glint', (-.62, -1.35, 6.30), .6*math.sin(math.pi*clamp((t-.10)/.5))); camera((0, -13.2, 6.4), (0, 0, 4.55), 76+3*ease(0, 1.6, t))
+# ---------------------------------------------------------------- helpers for the shots
+FRONT = lambda lens=72, z=4.92, h=7.6, x=0., d=13.2: camera((x, -d, h), (x, 0, z), lens)
+def headM(turn=0., nod=0., tilt=0., x=0.): return np.array(Matrix.Translation((x, 0, 3.95))@Euler((R(-nod), R(tilt), R(turn)), 'YXZ').to_matrix().to_4x4()@Matrix.Scale(1.13, 4)@Matrix.Translation((0, 0, 1.0)))   # head → world, the same sum as Mau.pose
+def world_(M, p, w=1): q = M@np.append(np.asarray(p, 'f8'), w); return q[:3] if w else n1(q[:3])
+EX, EW, EZ = A(.616, .788, 0), A(.788, -.616, 0), A(0, 0, 1)   # his left ear (the viewer's right) in the coordinates of the head: towards the back, out of it, up
+EH = A(1.02, .06, -.03)+1.08*(-.055*EX-.03*EZ+.02*EW)   # its hole
+def plug(w, out=.05, s=.15, **face): w.at(EH+EW*out, s, rot=(0, 0, 52), limbs=False, **face)   # the wax looking out of the ear
+def grab(grip, up=(0, 0, 1), F=(-.15, -1, 0), sd='r', hand='fist', **k):   # a fist round a stick that points to `up` (or a thumb up)
+    up, F = n1(np.asarray(up, 'f8')), n1(np.asarray(F, 'f8')); F = n1(F-up*(F@up)); N = np.cross(F, up) if sd == 'r' else np.cross(up, F); return dict(p=np.asarray(grip, 'f8')-F*.42-N*.14, hand=hand, fwd=F, palm=N, **k)
 def lip(f, k): return [[x, a[1]+(z-a[1])*k if 0 < i < len(f['bot'])-1 else z] for i, ((x, z), a) in enumerate(zip(f['bot'], f['top']))]   # the lower edge of the mouth, k of the way open
-def nod_make(): cyc(YELLOW, 6, 0); m = Mau(); cape(m); chair(); g = Arm(m.H); lights(); return dict(m=m, g=g)
+def glint(p, t, a, d=.45, s=.55): star('glint', p, s*math.sin(math.pi*clamp((t-a)/d)))
+def pulse(t, T, w=.07): return max(math.exp(-((t-q)/w)**2) for q in T)
+def salon(bald=False, bg=YELLOW): cyc(bg, 6, 0); m = Mau(); m.haircut('bald', .66) if bald else None; cape(m); chair(); return m
+def stride(m, a):   # stiff angry steps
+    for s in (-1, 1):
+        for k in ('leg', 'shoe', 'sole'): o = bpy.data.objects['%s.%s%d' % (m.n, k, s)]; o.rotation_mode = 'QUATERNION'; o.matrix_local = Matrix.Translation((0, 0, 1.9+max(0, math.cos(a)*s)*.16))@Matrix.Rotation(R(27)*math.sin(a)*s, 4, 'X')@Matrix.Translation((0, 0, -1.9))
+def tunes(t, M, n=(('na', 0.), ('nb', .5)), speed=.95):   # notes that fly into his ear
+    for nm, o in n:
+        e = bpy.data.objects.get(nm) or note(nm, '#6A55E8' if nm == 'na' else '#F0508A', nm == 'nb'); u = (t*speed+o) % 1; P = [A(2.25, -1.5, 7.75), A(1.55, -1.7, 6.95), A(2.05, -1.5, 6.0), world_(M, EH+EW*.25)]; q = cr(P, 20); k = u*(len(q)-1); i = int(k); p = lerp(q[i], q[min(i+1, len(q)-1)], k-i); s = .62*ease(0, .16, u)*(1-.86*ease(.62, 1, u)); place(e, p, np.array(Matrix.Rotation(R(16*math.sin(t*8+o*6)), 3, 'Y')), max(s, .001))
+
+# ---------------------------------------------------------------- shots: make() builds, pose(G, t) places everything for second t of the shot
+def bald_make():
+    cyc(YELLOW, 6, 0); m = Mau(); m.haircut((-.02, .30, -.42), .66); cape(m); chair(); g = Arm(m.H); G = dict(m=m, g=g, key=None); v, f = cached('quiff-rest', lambda: quiff((.36, .37, -9))); G['fall'] = put('fall', v, f, m.hairm, None, ink=.022); return G
+def bald(G, t):   # 1. You cleaned your ears... and now you're bald.   The hair comes off on "now"; the shine, on "bald"
+    m, g = G['m'], G['g']; c = at(1, 'now')+.10; x = round(key(t, (0, -.02), (c-.05, .36))/.03)*.03; gone = t >= c; do = 'bald' if gone else (x, x+.32, -.42) if x < .30 else (x, x+.01, -9)
+    if do != G['key']: m.haircut(do, .66); G['key'] = do
+    sh = math.sin(t*55)*(t < c)
+    if t < c+.33: m.pose('scream', turn=12+sh*1.2, nod=-9+sh*.5, tilt=3, look=(-.75+1.1*ease(.1, c, t), 1.15), face=dict(hairup=0, sweat=0, jaw=.55+.10*math.sin(t*30)*(t < c)), t=t)
+    else: k = ease(c+.33, c+.53, t); m.pose('sad', turn=12-10*k, nod=-9-3*k, tilt=3, look=(-.15, .85), face=dict(up=(.08, .08), upt=(-8, -8), pup=.86), blink=float(2.72 < t < 2.84), t=t)
+    under(m); up = ease(c+.06, c+.45, t); buzz = A(0, 0, .012*math.sin(t*190)) if t < c else 0; g.at(A(.10+(x+.02), -.50, 1.17-.20*max(0, x-.05)**1.2)+A(-.9, .4, 1.7)*up+buzz, (.86, .02, -.40))
+    q = t-c; o = G['fall']; o.hide_render = o.children[0].hide_render = not gone
+    if gone: bpy.context.view_layer.update(); M = m.H.matrix_world.copy(); o.matrix_world = Matrix.Translation((2.7*q, -.9*q, 1.5*q-5.6*q*q))@M@Matrix.Translation((.6, -.4, 1.1))@Euler((0, 3.4*q, .4*q)).to_matrix().to_4x4()@Matrix.Translation((-.6, .4, -1.1))
+    for i, (p, v, r) in enumerate((((-1.42, -1.0, 5.2), -.10, 1.0), ((1.62, -.9, 5.35), .10, -.9), ((-.80, -1.34, 4.0), .05, .2), ((.62, -1.42, 3.72), -.05, -.4), ((1.5, -1.2, 7.4), .12, -.2), ((-1.5, -1.1, 9.6), .02, .5), ((1.45, -1.0, 10.4), .03, -.7))): z = p[2]-.75-1.45*t-.25*math.sin(t*3+i); tuft('tuft%d' % i, (p[0]+v*t+.10*math.sin(t*5+i), p[1], z), (0, r+.9*math.sin(t*4+i*2), 0), .27, m.hairm)
+    glint((-.52, -1.55, 6.02), t, at(1, 'bald')-.03, .5); camera((0, -13.2, 7.6), (0, 0, 4.92), 72+9*ease(0, .5, t)+3*ease(.5, 2.9, t))   # quick push in: hook.js asks for motion in the first half second
+
+def peek_make(): bath(); m = Mau(); return dict(m=m, w=Wax(par=m.H, limbs=False))
+def peek(G, t):   # 2. You didn't want the barber to see what's in there.   In front of the mirror he pulls his ear, and the wax looks out
+    m, w = G['m'], G['w']; k = ease(.06, .40, t)+.10*math.sin(t*8)*(t > .4); o = ease(at(2, "what's")-.05, at(2, 'in')+.06, t); m.pose('nervous' if t < at(2, 'in') else 'disgust', turn=-36-3*k, nod=-2, tilt=-3*k, look=(.95, .05), blink=float(.62 < t < .74), t=t, r=dict(on='head', p=(1.74+.10*k, .16, -.80), hand='pinch', fwd=(-.52, .04, .85), palm=(-.80, -.55, 0), elbow=(1, .1, -.7), reach=1.3))
+    c = Matrix.Translation(V(EH-EW*.05)); bpy.data.objects['mau.ear1'].matrix_local = c@Matrix.Scale(1+.20*k, 4)@c.inverted(); plug(w, lerp(-.20, .10, o), .17, expr='innocent', look=(-.5+1.2*ease(at(2, 'there'), at(2, 'there')+.15, t), .3), blink=float(at(2, 'there')+.18 < t < at(2, 'there')+.28)); camera((.34, -13.2, 6.0), (.34, 0, 5.02), 90+6*ease(0, 2, t))
+
+def sword_make(): bath(); counter(); return dict(m=Mau(), s=swab(L=2.5))
+def sword(G, t):   # 3. So you grabbed a cotton swab.   Out of the jar, like a sword
+    m, a = G['m'], at(3, 'grabbed'); k = ease(a-.10, a+.34, t); up = n1(A(.04-.26*k, 0, 1)); q = key(t, (a-.10, (1.30, -1.74, 3.30)), (a+.34, (1.30, -1.32, 4.02))); m.pose('smug' if t < a+.10 else 'evil', turn=12+4*k, nod=-9+9*k, tilt=-4, look=(.7, -.75+1.3*k), t=t, r=grab(q, up, reach=1.2)); tip = q+up*1.72; aim(G['s'], tip, up, .92); glint(tip+A(.02, -.5, .02), t, at(3, 'swab')-.04, .40, .60); camera((0, -13.2, 6.7), (0, 0, 4.46), 66+3*ease(0, 1.3, t))
+
+def yellow_make(): bath(); return dict(m=Mau(), s=swab(wax=.95, L=2.6))
+def yellow(G, t):   # 4. It came out yellow.   Out of the ear and in front of his nose
+    m = G['m']; o = ease(.08, .46, t); tn = lerp(-24, 12, o); M = headM(tn, -3, 2); h, n = world_(M, EH), world_(M, EW, 0); tip = lerp(h-n*.20, A(.60, -2.7, 5.12), o)+A(0, -.9, 0)*math.sin(o*math.pi); d = n1(lerp(-n, A(-.12, 0, 1), o)); m.pose('pain' if t < .20 else 'wow', turn=tn, nod=-3, tilt=2, look=(.75*o, -.05), t=t, r=grab(tip-d*1.75, d, reach=1.7)); aim(G['s'], tip, d, 1+.45*o); glint(tip+A(-.12, -.6, -.2), t, at(4, 'yellow')+.02, .40, .5); FRONT(92, 5.0, 5.9)
+
+def perfect_make(): bath(); return dict(m=Mau())
+def perfect(G, t):   # 5. Perfect.
+    k = spring(t-.01, 3.2, 8); G['m'].pose('happy', turn=6, nod=-2-3*k, tilt=-7*k, t=t, r=grab((1.12, -1.35, 3.92+.32*k), (.05, 0, 1), (-1, -.30, 0), hand='thumb', reach=1.2)); glint((.10, -1.75, 4.62), t, .22, .42, .6); FRONT(84, 4.9, 6.2)
+
+def crumbs_make(): bath(); m = Mau(); one = put('crumb', *ball((0, 0, 0), (.045, .04, .038), 14, 10), mat('waxlump', WAX, .30, .4, coat=.45), ink=.010); return dict(m=m, s=swab(wax=.42, crumbs=7, L=2.6), one=one)
+def crumbs(G, t):   # 6. But that was just the crumbs.   Three bits on the cotton; one falls, and we go into the ear
+    M = headM(-52, 0, 0); G['m'].pose('calm', turn=-52, t=t); h, n = world_(M, EH), world_(M, EW, 0); dn = ease(at(6, 'crumbs')+.10, at(6, 'crumbs')+.42, t); q = h+n*1.75+A(-.02, 0, .24+.02*math.sin(t*7)-1.5*dn); aim(G['s'], q, (.10, 0, 1), .85, 25*math.sin(t*2.2)); f = t-at(6, 'just'); place(G['one'], q+A(.10, -.20, -.18-(0 if f < 0 else 3.2*f*f))); k = ease(at(6, 'crumbs')+.16, 1.40, t); d = 3.6*(.16/3.6)**k; camera(h+n*d+A(0, 0, .16*(1-k)), h+A(0, 0, .04*(1-k)), 50); bpy.context.scene.camera.data.clip_start = .01
+
+def canal_make(*k): canal(); hairs(); drum(); G = dict(w=Wax(), lit=earlight); G.update({q: {'s': swab, 'bag': suitcase, 'hat': bowler, 'sign': deadend}[q]() for q in k}); return G
+FLOOR = -1.55
+def stand(s): return FLOOR+1.72*s   # height of the ball's middle when it stands
+def rest(G, t):   # 7. The rest went the other way.   The swab pushes the ball in, and it brakes with its heels
+    k = ease(-.10, 1.25, t); y = lerp(-2.6, 3.7, k); s = .72; p = A(.05*math.sin(t*23), y, stand(s)+.12+.05*abs(math.sin(t*19))); f = math.sin(t*26); G['w'].at(p, s, rot=(-14, 0, 5*math.sin(t*21)), expr='scream', face=dict(sweat=1), t=t, arms=((-1.35, -.45, .55+.25*f), (1.35, -.35, .55-.25*f)), legs=((-.55, -.75, -1.22), (.55, -.75, -1.22))); d = n1(A(-.34, 1, .36)); aim(G['s'], p+A(.42, -1.02, -.40)*s*1.05, d, 1.75, t*300); camera((0, -7.6, .55), (0, 4, -.25), 57)
+
+def dead(G, t):   # 8. Your ear is a dead end.   It rolls to the bottom, bumps into the eardrum and reads the sign
+    b = .50; s = .66; dr = knock(t-b, 6, 4.5)
+    if t < b+.06: y = key(t, (-.2, -1.6), (b, 6.35)); G['w'].at((0, y, FLOOR+1.13*s+.10), s, rot=(-R(1)**-1*(y-6.35)/(1.13*s), 0, 0), limbs=False, expr='scream', t=t, sq=(1+.2*(t > b), 1-.3*(t > b), 1+.1*(t > b)))
+    else: u = ease(b+.06, b+.26, t); L = ease(at(8, 'dead')-.10, at(8, 'dead')+.12, t)*(1-ease(at(8, 'end')+.02, at(8, 'end')+.18, t)); e = ease(at(8, 'end')+.02, at(8, 'end')+.18, t); G['w'].at((-.38*u, lerp(6.2, 5.0, u), stand(s)), s, rot=(0, 0, 42*L), expr='dizzy' if t < at(8, 'dead')-.06 else 'huh' if e < .5 else 'oops', look=(.8*L, .5*L), t=t, arms=None if e < .3 else ((-1.55, -.3, .10), (1.55, -.3, .10)))
+    drum(wob=dr, t=t); place(G['sign'], (.92, 6.0, FLOOR+.12), np.array(Matrix.Rotation(R(4+7*dr), 3, 'Y')), 1.12); camera((0, -4.4, .55), (0, 6, -.12), 62+3*ease(0, 1.5, t))
+
+def pack(G, t):   # 9. Every twist packed the wax in…   Three blows, one on each word
+    H = [at(9, x)+.04 for x in ('twist', 'packed', 'in')]; P = pulse(t, H, .075); s = .92; pre = max((ease(h-.24, h-.10, t)*(1-ease(h-.10, h, t)) for h in H)); q = A(0, 5.75+.30*P, stand(s)*.0-.28); G['w'].at(q, s, sq=(1+.20*P, 1-.34*P, 1+.16*P), expr='pain' if P > .15 else 'oops', t=t, arms=((-1.22, -.2, .45+.3*P), (1.22, -.2, .45+.3*P)), legs=((-.5, -.55, -1.15), (.5, -.55, -1.15))); d = n1(A(-.30, 1, .30)); aim(G['s'], q+A(.30, -1.0, -.30)*s*(1-.30*P)-d*(.95*(1-P)*.55+.5*pre), d, 2.1, t*430); drum(wob=sum(knock(t-h, 6, 6) for h in H), t=t); camera((0, -4.4, .55), (0, 6, -.12), 65)
+
+def boom_make(): cyc('#58B7F0', 6, 0); e, b = cannon(); b.rotation_mode = 'XYZ'; b.rotation_euler = (0, R(-50), 0); return dict(e=e, w=Wax(), s=swab(L=3.6))
+def boom(G, t):   # 9. …like loading a cannon.   The same swab, now as the rod of a cannon
+    H = [at(9, 'loading')+.10, at(9, 'cannon')+.02, at(9, 'cannon')+.42]; P = pulse(t, H, .08); d = A(-math.sin(R(50)), 0, math.cos(R(50))); G['e'].location = (.62+.12*P, 0, 0); G['e'].rotation_mode = 'XYZ'; G['e'].rotation_euler = (0, R(3.5*P), 0); o = A(.62+.12*P, 0, 1.15); u = key(t, (0, 2.35), (H[0], 1.62), (H[1], 1.40), (H[2], 1.30)); q = o+d*u; G['w'].at(q, .41, rot=(0, 0, -34), limbs=False, sq=(1+.10*P, 1+.10*P, 1-.16*P), expr='pain' if P > .3 else 'oops', t=t, look=(-.6, .7)); aim(G['s'], q+d*(.50+.85*(1-P)*(1 if t > H[0]-.2 else .3))+A(0, .12, 0), -d, 1.75, t*200); camera((-.55, -14, 4.4), (-.55, 0, 2.55), 62+3*ease(0, 1.2, t))
+
+def hear_make(): m = salon(); return dict(m=m, w=Wax(par=m.H, limbs=False))
+def hear(G, t):   # 10. You could still hear…   Two notes still get past the wax
+    m = G['m']; b = math.sin(t*2*math.pi*2.0); k = dict(turn=-16, nod=-3-4*abs(b), tilt=5*b); m.pose('happy', t=t, **k); under(m); plug(G['w'], -.02, .105, expr='smug', look=(.3, .2)); tunes(t, headM(**k)); FRONT(74, 5.0)
+
+def wash_make():
+    m = salon(); g = Arm(m.H, shower); G = dict(m=m, g=g); r = np.random.default_rng(2); G['foam'] = [(x, y, z, q) for x, y, z, q in ((-.55, -.70, 1.18, .30), (-.10, -.86, 1.34, .34), (.38, -.82, 1.42, .30), (.78, -.66, 1.42, .25), (-.30, -.50, 1.52, .34), (.18, -.48, 1.66, .38), (.60, -.40, 1.66, .30), (-.78, -.40, 1.05, .26), (1.08, -.52, 1.32, .20), (.02, -.10, 1.72, .36), (-.42, -.95, 1.06, .20), (.14, -1.05, 1.18, .20), (.62, -.98, 1.22, .18), (-.86, -.12, 1.10, .28))]; return G
+def wash(G, t):   # 10. …until he washed your hair.
+    m = G['m']; a = ease(-.10, .24, t); k = dict(turn=6, nod=-10+2*math.sin(t*9), tilt=3*math.sin(t*7)); m.pose('pain', t=t, face=dict(eyes=['squeeze', 'squeeze'], sweat=0), **k); under(m); c = A(-.42, -.62, 2.42)+A(-1.5, .3, 1.1)*(1-a)+A(.18*math.sin(t*8), 0, .05*math.sin(t*11)); G['g'].at(c, (.90, .02, -.28)); g = clamp(ease(.10, .75, t)); foam(m.H, [(x, y, z, q*(.25+.75*g)*(1+.05*math.sin(t*9+i))) for i, (x, y, z, q) in enumerate(G['foam'])]); M = headM(**k); P, S_ = [], []
+    for j in range(11):
+        an = j*2.4; o = c+A(.10+.24*math.cos(an)*math.sqrt(j/11), -.18, -.20+.16*math.sin(an)*math.sqrt(j/11)); e = A(-.05+.95*math.cos(an)*math.sqrt(j/11)+.28, -.78-.12*math.sin(an), 1.30)
+        for i in range(5): u = (i/5+t*3.1+j*.13) % 1; P.append(world_(M, lerp(o, e, u)+A(0, -.16*math.sin(u*math.pi), 0))); S_.append((.034, .034, .115))
+    for j, (x, w0) in enumerate(((-1.02, .0), (-.62, .35), (1.05, .6), (.72, .2), (-.90, .8), (.96, .9))):   # it runs down his face
+        for i in range(3): u = (i/3+t*1.5+w0) % 1; P.append(world_(M, A(x*(1+.10*u), -.72-.2*math.sin(u*3), .95-2.0*u))); S_.append((.05, .045, .085))
+    drops('drops', P, S_); FRONT(72, 5.0)
+
+def swell_make(): G = canal_make(); G['pool'] = True; return G
+def swell(G, t):   # 11. The wax drank the water, swelled, and plugged your ear.
+    a, b, c = at(11, 'drank'), at(11, 'swelled'), at(11, 'plugged'); fill_, sip = ease(-.25, .30, t), ease(a, b-.10, t); pool(lerp(-1.62, -.62, fill_)-1.0*sip, t); s = .60+.12*sip+.36*spring(t-b, 2.6, 6)+.32*spring(t-c, 2.8, 6.5); k = clamp((s-.72)/.66); drink = t < b-.04; q = A(0, 2.5, lerp(stand(s), 0, k)); v = .02*math.sin(t*34)*(a < t < b)
+    G['w'].at(q, s, sq=(1+v+.05*knock(t-b, 3, 4), 1, 1-v-.05*knock(t-b, 3, 4)), limbs=k < .75, expr='wow' if drink else 'shock' if t < c else 'oops', face=dict(eyes=['arc', 'arc']) if a < t < b-.04 else {}, t=t, arms=((-.52, -1.28, -.34), (.62, -1.26, -.42)) if drink else ((-1.45, -.2, .25), (1.45, -.2, .25)))
+    if drink: m0 = q+A(.02, -1.13*s, -.20*s); put('straw', *tube(cr([m0+A(0, .08, 0), m0+A(.03, -.32, .02), m0+A(.10, -.62, -.40), m0+A(.14, -.70, -1.0)], 7), .055, 14), mat('straw', '#FF4F6D', .35, .45, coat=.4), None, ink=.016)
+    elif bpy.data.objects.get('straw'): show(bpy.data.objects['straw'], False)
+    camera((0, -7.0, .75), (0, 4, -.30), 60+4*ease(b, c+.3, t))
+
+def ask_make(): cyc(YELLOW, 6, 0); b = barber(); return dict(b=b, c=clippers('clip'))
+def ask(G, t):   # 12. Right then, he asked you a question.   Very close: only his moustache moves, and nothing is heard
+    b = G['b']; a = at(12, 'he')-.10; say = (.15+.85*abs(math.sin((t-a)*8.2)))*ease(a, a+.12, t); up = n1(A(.10, -.15, 1)); g = A(.86, -1.75, 3.22+.05*math.sin(t*5)); b.pose('talk', turn=-4+3*math.sin(t*2.6), nod=-9+3*math.sin(t*4.1), tilt=5*math.sin(t*2.2+.6), look=(.0, -.15), t=t, blink=float(.42 < t < .54 or 1.62 < t < 1.74), face=dict(bot=lip(FACES['talk'], .4+.9*say), brow=[[.10, .16, .06], [.10, .16, .06]]), r=grab(g, up, (-.35, -1, 0), reach=1.2)); moustache(b, 1+.07*say); place(G['c'], g+up*.15, frame(up, (0, 1, 0))@turn_z(180), .95); camera((0, -13, 3.5), (0, 0, 4.20), 142-6*ease(0, 2, t))
+
+def huh_make(): return hear_make()
+def huh(G, t):   # 13. So you did what everybody does.   A blank stare, eyes to one side, eyes to the other
+    m = G['m']; a, b = at(13, 'what'), at(13, 'everybody'); m.pose('huh', turn=-13+4*ease(a, b, t), nod=-3, tilt=5*ease(.05, .30, t), look=key(t, (.0, (0, .1)), (.14, (0, .1)), (.26, (-.95, .35)), (b-.02, (-.95, .35)), (b+.12, (.95, .2)), (at(13, 'does')+.0, (.95, .2)), (at(13, 'does')+.12, (0, .05))), blink=float(.10 < t < .20 or at(13, 'does')+.16 < t < at(13, 'does')+.27), t=t); under(m); plug(G['w'], .07, .165, expr='smug', look=(.3, .1)); FRONT(82+5*ease(0, 1.4, t), 5.0)
+
+def smile_make(): m = salon(); return dict(m=m, w=Wax(par=m.H, limbs=False), g=Arm(m.H))
+def smile(G, t):   # 14. You smiled... and you nodded.   …and the clippers wake up. The last shot is this one again
+    m = G['m']; a, b = at(14, 'smiled'), at(14, 'nodded'); q = ease(b-.16, b-.04, t)*math.sin((t-b+.10)*2*math.pi*2.0); m.pose('huh' if t < a-.03 else 'happy', turn=-6 if t < a else lerp(-6, 12, ease(a, a+.2, t)), nod=-4-11*q, tilt=3, look=(0, .05), t=t); under(m); plug(G['w'], .06, .15, expr='smug'); k = ease(1.12, 1.62, t); G['g'].at(A(-.95, -.62, 1.35)*k+A(-2.5, .2, 3.1)*(1-k)+A(0, 0, .012*math.sin(t*190)), (.86, .02, -.40)); FRONT(72)
+
+def home_make(): bath(); m = Mau(); m.haircut('bald', .66); return dict(m=m, w=Wax(par=m.H, limbs=False))
+def home(G, t):   # 15. Now you're home, bald, still plugged…   A hand over the bald head, and the ear in the mirror
+    m = G['m']; a, b = at(15, 'bald'), at(15, 'still'); h = ease(a-.34, a-.04, t)*(1-ease(b-.10, b+.16, t)); k = ease(b-.02, b+.30, t); sl = .30*math.sin((t-a)*9)*h; m.pose('sad', turn=lerp(3, -36, k), nod=-5-6*h, tilt=3*(1-k), look=(.9*k, .55*(1-k)), blink=float(.24 < t < .36 or 1.92 < t < 2.03), face=dict(up=(.08, .08), upt=(-8, -8)), t=t, l=dict(on='head', p=lerp(A(-1.05, -.30, -2.2), A(-.95+sl, -.62, 1.22), h), hand='relax', fwd=(.80, .20, .45*h-.55), palm=(.25, .45, -1), elbow=(-1, -.2, .1), reach=1.5) if h > .02 else None)
+    plug(G['w'], .08, .165, expr='smug' if t < b+.4 else 'laugh', look=(.2, .1)); glint((.30, -1.35, 6.12), t, a, .45, .6); camera((.30*k, -13.2, 7.0-.8*k), (.30*k, 0, 4.92+.08*k), 74+14*k)
+
+def reach_make(): bath(); counter(); m = Mau(); m.haircut('bald', .66); return dict(m=m, w=Wax(par=m.H, limbs=False), s=swab(L=2.5))
+def reach(G, t):   # 15. …reaching for another swab.
+    m = G['m']; a, b = at(15, 'another'), at(15, 'swab'); q = key(t, (0, (2.35, -1.2, 4.25)), (a+.02, (1.36, -1.72, 3.62)), (b+.02, (1.36, -1.72, 3.50)), (b+.40, (1.42, -1.50, 4.10))); k = ease(b, b+.35, t); wig = .05*math.sin(t*30)*(1-ease(a-.1, a, t)); m.pose('determined' if t < b else 'evil', turn=14, nod=-10+5*k, tilt=-3, look=(.85, -.95+.7*k), t=t, r=dict(p=q+A(wig, 0, .42), hand='claw' if t < b-.02 else 'pinch', fwd=(-.10, -.12, -1), palm=(-.35, -.95, 0) if t < b-.02 else (-.5, -.85, 0), elbow=(1, .3, .1), reach=1.45)); plug(G['w'], .06, .15, expr='oops'); show(G['s'], t > b-.02); aim(G['s'], q+A(-.02, -.22, .32), (-.10, -.10, 1), .60); camera((.62, -13.2, 6.3), (.62, 0, 4.06), 82+5*ease(0, 1.5, t))
+
+def dont_make(): bath(); m = Mau(); m.haircut('bald', .66); return dict(m=m, w=Wax(par=m.H), s=swab(L=2.6))
+def dont(G, t):   # 16. Don't.   It stops a finger away from the ear
+    M = headM(-52); G['m'].pose('calm', turn=-52, t=t); h, n = world_(M, EH), world_(M, EW, 0); G['w'].at(EH+EW*.14, .175, rot=(0, 0, 52), expr='scream', t=t, arms=((-1.35, -.55, .55+.08*math.sin(t*40)), (1.35, -.55, .55-.08*math.sin(t*40)))); d = n1(A(-.62, .55, .42)); q = h+n*.42+A(.30, -.10, -.16)-d*.55*(1-ease(-.08, .06, t))+A(.006, 0, .004)*math.sin(t*60); aim(G['s'], q, d, .72); k = ease(0, .16, t); camera(h+n*(3.9-1.0*k)+A(.10, 0, .10), h+A(.08, 0, .02), 50)
+
+SIDE = lambda y, z=0., d=13.5, lens=62, dy=-.5, h=.8: camera((d, y+dy, z+h), (0, y, z), lens)
+def sidelight(k=1.): world('#FFF0E8', .60*k); light('key', (9, -1, 7), (0, 5.5, 0), 950*k, 3, '#FFF8EC'); light('fill', (9, 11, -3), (0, 7, 0), 330*k, 4, '#FFE8E0'); light('room', (1.6, YD+1.6, 1.2), (-1, YD+1.2, 0), 26*k, 1., '#FFC9A8')
+def behind_make(): canal(half=True); cutaway(); drum(); bones(); return dict(w=Wax(), lit=sidelight)
+def behind(G, t):   # 17. Behind that plug is your eardrum.   The ear cut in two: the plug and, right behind it, the eardrum
+    a = at(17, 'eardrum'); k = ease(at(17, 'plug')+.10, a+.02, t); G['w'].at((-.15, 5.50, 0), 1.36, rot=(0, 0, lerp(58, 74, k)), limbs=False, expr='oops', look=(lerp(-.2, .95, k), 0), blink=float(.30 < t < .40), t=t); drum(wob=.55*knock(t-a-.02, 6, 4), t=t); glint((1.0, YD+.1, .95), t, a+.04, .45, .7); SIDE(lerp(4.9, 6.9, k), 0, lens=66+6*k)
+def paper_make(): G = behind_make(); G['w'].limbs = True; return G
+def paper(G, t):   # 18. Thin as paper.   One touch and it flaps
+    a = at(18, 'paper'); q = pulse(t, (at(18, 'thin')+.10, a+.02), .08); G['w'].at((-.35, 4.55, -.35), .78, rot=(0, 0, 100), expr='wow' if t < a else 'oops', look=(-.6, .3), t=t, arms=((-1.05, -.6, -.5), (.0, -2.35-.30*q, .52)), legs=((-.40, -.10, -1.42), (.40, -.10, -1.42))); drum(wob=.9*knock(t-at(18, 'thin')-.10, 5, 3.2)+1.5*knock(t-a-.02, 5, 2.6), t=t); camera((9.5, 1.4, 1.5), (-.1, 6.35, .05), 72)
+
+def walk(G, y, t, s=.62, wave=0., expr='happy', step=True, **k):   # the wax with its hat and its suitcase
+    a = t*2*math.pi*1.9*step; f = lambda q: (.16*math.sin(a+q), max(0, math.cos(a+q))*.22); (l1, h1), (l2, h2) = f(0), f(math.pi); bob = .06*abs(math.sin(a)); w = G['w']; w.at((.05*math.sin(a), y, stand(s)+bob), s, rot=(0, 4*math.sin(a), 0), expr=expr, t=t, arms=((-1.25, -.35, .62+.10*math.sin(t*15)) if wave else (-1.36, -.2-l1, -.42), (1.40, -.25, -.55+.05*math.sin(a))), legs=((-.40, -.10-2*l1, -1.42+h1), (.40, -.10-2*l2, -1.42+h2)), **k); G['bag'].parent = G['hat'].parent = w.m.H; place(G['bag'], (1.40, -.27, -.72+.05*math.sin(a)), np.array(Matrix.Rotation(R(5*math.sin(a)), 3, 'Y')), 1.05); place(G['hat'], (.05, .02, .97), np.array(Matrix.Rotation(R(-7), 3, 'Y')), 1.05)
+def leaving(G, t):   # 19. And that wax was already leaving.   With a hat and a suitcase, on its own two feet
+    walk(G, lerp(4.4, .9, t/1.68), t, wave=t > at(19, 'already')-.05); camera((0, -7.6, .55), (0, 4, -.25), 57)
+def crawl(G, t):   # 20. The skin in there crawls outward…   It stops walking: the floor takes it
+    a = at(20, 'crawls')-.12; g = .95*max(0, t-a)+.55*ease(a-.2, a, t)*0; go = ease(a, a+.25, t); y = 2.6-1.45*(max(0, t-a)); canal(crawl=1.45*max(0, t-a)); walk(G, y, t if t < a else a, expr='happy' if t < a-.1 else 'wow' if t < at(20, 'outward')+.10 else 'starstruck', step=t < a-.1, look=(0, -.95) if a-.1 < t < at(20, 'outward')+.10 else None); camera((0, -7.4, .75), (0, 3.6, -.40), 57)
+def nails_make(): cyc('#8C7BF2', 6, 0); e = empty('hh'); put('hh.h', *cached('hand.open', lambda: hand('open')), mat('neck', SKIN, .42, .35, coat=.12), e, ink=.018); put('hh.s', *tube([(0, 0, -1.3), (0, 0, -.6), (0, 0, -.10)], [.235, .215, .20], 26), mat('jacket', GREEN, .72, .25, sheen=.25), e, ink=.020); put('hh.c', *tube([(0, 0, -.14), (0, 0, -.06), (0, 0, .02)], [.212, .222, .212], 26, cap=3), mat('jacketd', GREEND, .72, .25, sheen=.2), e, ink=.014); return dict(e=e)
+def nails_(G, t):   # 20. …as fast as your nails grow…
+    a = at(20, 'nails')-.12; g = .46*ease(a, at(20, 'grow')+.12, t)+.02*math.sin(t*30)*(a < t < at(20, 'grow')); nails(g, par=G['e']); place(G['e'], (.10, 0, 2.62), np.array(Euler((0, R(5+3*math.sin(t*5)), R(180-8))).to_matrix()), 3.9); camera((0, -14, 4.6), (0, 0, 4.42), 66)
+def along(G, t):   # 20. …taking it along.   Sitting on its suitcase, almost out
+    y = -.4-1.05*t; canal(crawl=2+1.05*t); s = .66; w = G['w']; w.at((0, y, FLOOR+1.72*s-.02), s, expr='calm', face=dict(eyes=['arc', 'arc']), t=t, rot=(6, 3*math.sin(t*6), 0), arms=((-.95, .15, .80), (.95, .15, .80)), legs=((-.42, -1.05, -1.02), (.42, -1.05, -1.02+.05*math.sin(t*9)))); G['bag'].parent = G['hat'].parent = w.m.H; place(G['bag'], (0, .05, -.98), None, 1.5); place(G['hat'], (.05, -.18, .92), np.array(Euler((R(24), 0, 0)).to_matrix()), 1.05); camera((0, -7.6, .55), (0, 4, -.25), 57)
+def push(G, t):   # 21. You kept pushing it back.   The swab again
+    h = at(21, 'pushing')-.10; k = ease(h, at(21, 'back')+.10, t); s = .66; y = lerp(-1.3, 4.6, k); f = math.sin(t*26); w = G['w']; hit = pulse(t, (h+.02,), .07); w.at((0, y, stand(s)+.10*(k > 0)), s, sq=(1+.15*hit, 1-.25*hit, 1+.1*hit), rot=(-16*ease(h, h+.1, t), 0, 4*f*(k > 0)), expr='calm' if t < h-.12 else 'shock' if t < h+.04 else 'scream', t=t, arms=((-1.35, -.45, .55+.2*f), (1.35, -.35, .55-.2*f)) if t > h else None, legs=((-.55, -.75, -1.22), (.55, -.75, -1.22)) if t > h else None)
+    p = A(0, y, stand(s)); d = n1(A(-.34, 1, .36)); come = ease(h-.30, h, t); aim(G['s'], p+A(.42, -1.02, -.35)*s*1.05-d*2.6*(1-come), d, 1.75, t*300); u = max(0, t-h); G['hat'].parent = None; place(G['hat'], (-.35*u*2, lerp(-1.3, 1.2, ease(h, h+.7, t)), stand(s)+.72+1.9*u-3.4*u*u), np.array(Euler((R(-160*u), R(200*u), 0)).to_matrix()), .74); G['bag'].parent = None; z = max(FLOOR+.62, stand(s)-.40+1.2*u-3.6*u*u); place(G['bag'], (.86+.35*u, -1.35+.9*u, z), np.array(Matrix.Rotation(R(-60*min(u, .7)), 3, 'Y')), .72); camera((0, -7.6, .55), (0, 4, -.25), 57)
+
+OFFICE = '#BCD3FA'
+def office(): cyc(OFFICE, 6, 0); m = Mau(); m.haircut('bald', .66); return m
+def doc_make():
+    m = office(); d = doctor(); f = put('cross', *join(box(.62, .06, .20, 9, .03), box(.20, .062, .62, 9, .03)), mat('cross', '#F2554A', .5, .3), ink=.03); f.location = (0, 5.6, 9.3); return dict(m=m, d=d, w=Wax(par=m.H, limbs=False), v=vacuum())
+def doc(G, t):   # 22. So a doctor vacuums it out.
+    m, d = G['m'], G['d']; a = at(22, 'vacuums'); on_ = ease(a-.08, a+.06, t); j = .02*math.sin(t*70)*on_; X, Y = -1.36, 1.42; m.root.location = (X, 0, 0); d.root.location = (Y, .1, 0); m.pose('nervous' if t < a else 'pain', turn=-14, tilt=-4+3*j, look=(.95, 0), t=t); M = headM(-14, 0, -4+3*j, X); h, n = world_(M, EH), world_(M, EW, 0); pull = ease(a, at(22, 'out')+.15, t); q = h+n*(.34-.05*on_)+A(j, 0, j); dr = n1(-n+A(0, .10, .10)); G['v'].rotation_mode = 'QUATERNION'; aim(G['v'], q, dr, 1.05); g = q-dr*1.25*1.05-A(Y, .1, 0); d.pose('determined' if t < a else 'smug', turn=-30, nod=-4, tilt=4, look=(-.95, -.05), t=t, l=grab(g, dr, (-.2, .4, -1), sd='l', reach=1.1)); G['w'].at(EH+EW*(.06+.10*pull), .16, rot=(0, 0, 52), limbs=False, sq=(1-.10*pull+j, 1+.45*pull, 1-.10*pull-j), expr='smug' if t < a-.05 else 'scream', t=t); camera((0, -15.4, 6.0), (0, 0, 4.72), 66+3*ease(0, 1.5, t))
+def pop_make(): m = office(); return dict(m=m, w=Wax(par=None))
+def pop(G, t):   # 23. Pop.   It shoots out of the ear
+    M = headM(-52); G['m'].pose('calm', turn=-52, t=t); h, n = world_(M, EH), world_(M, EW, 0); a = .07; u = clamp((t-a)/.42); s = .17 if t < a else lerp(.19, .46, u); q = h+n*(.16+.05*(t/a)) if t < a else h+n*(.3+1.75*u)+A(.10*u, 0, .62*u-.75*u*u); f = math.sin(t*40); G['w'].at(q, s, rot=(0, 0, 0) if t < a else (18*u, 150*u*0+14*f*u, 0), limbs=t >= a, sq=(.86, 1.3, .86) if t < a else (1, 1, 1), expr='pain' if t < a else 'wow' if u < .35 else 'starstruck', t=t, arms=((-1.35, -.2, .75), (1.35, -.2, .75)), legs=((-.62, -.35, -1.25), (.62, -.35, -1.25))); camera(h+n*4.4+A(0, 0, .15), h+A(0, 0, .10), 50)
+def again_make(): m = office(); return dict(m=m)
+def again(G, t):   # 24. You can hear again.
+    m = G['m']; a = at(24, 'hear'); k = dict(turn=-16, nod=-3-4*abs(math.sin(t*13))*(t > a), tilt=4*math.sin(t*13)*(t > a)); m.pose('wow' if t < a-.04 else 'starstruck', look=(.6, .3), t=t, **k); tunes(t, headM(**k), speed=1.2); FRONT(78, 5.0, 6.6)
+
+def march_make(): cyc(YELLOW, 6, 0); m = Mau(); m.haircut('bald', .66); b = barber(); b.root.location = (3.75, -.6, 0); return dict(m=m, b=b, c=clippers('clip'))
+def march(G, t):   # 25. You march back, and ask the barber why.   Of the barber, only his arm with the clippers
+    m, b = G['m'], G['b']; a = at(25, 'ask'); stop = at(25, 'and')+.10; k = min(t, stop); go = ease(0, 1, t/stop); x = lerp(-3.4, -1.05, clamp(t/stop)); w = 1-ease(stop-.10, stop+.06, t); p = 2*math.pi*2.1*k; m.root.location = (x, 0, .07*abs(math.sin(p))*w); stride(m, p) if w > .02 else stride(m, 0); q = ease(a-.10, a+.12, t); talk = ease(a, a+.1, t)*(.25+.75*abs(math.sin((t-a)*11))); s = math.sin(p)*w
+    m.pose('angry' if t < a else 'rage', turn=38, twist=16, nod=2+3*q, lean=5*w, look=(.6, .5), t=t, r=dict(p=lerp(A(1.02, -.35-.75*s, 2.15), A(1.55, -1.25, 3.95+.10*math.sin(t*12)), q), hand='fist' if q < .4 else 'point', fwd=lerp(A(.1, -.4, -1), A(.92, -.25, .35), q), palm=(-.9, -.2, -.1) if q < .4 else (0, .2, -1), elbow=(1, .4, -.4)), l=dict(p=(-1.02, -.35+.75*s, 2.15), hand='fist', fwd=(-.1, -.4, -1), palm=(.9, -.2, 0), elbow=(-1, .4, -.3))); up = n1(A(-.12, -.10, 1)); g = A(-1.72, -.85, 3.62); b.pose('neutral', turn=-30, l=grab(g, up, (-.9, -.5, 0), sd='l', reach=1.05)); place(G['c'], g+A(3.75, -.6, 0)+up*.15, frame(up, (0, 1, 0))@turn_z(160), .95); camera((0, -17, 5.4), (0, 0, 3.55), 68)
+
+def tapping(b, t, laugh=0., say=1., up=1., tap=0.):   # the barber with a finger on his bald head; up = how far the arm is there
+    b.pose('happy', turn=10, nod=-3+3*laugh, tilt=-9*up-2*laugh, t=t, face=dict(bot=lip(FACES['happy'], say)), lean=1.2*laugh, r=dict(p=lerp(A(1.35, -.95, 3.2), A(1.42+.09*tap, -.62, 5.98+.05*tap), up), hand='point', fwd=lerp(A(-.35, -.25, 1), A(-.95, .18, -.02), up), palm=lerp(A(-.3, -.95, 0), A(0, -.9, -.45), up), elbow=(1, .1, -.2), reach=1.5), l=dict(p=(-.95, -.55, 2.35), hand='fist', fwd=(.7, -.6, .2), palm=(0, .4, -1), elbow=(-1, .5, 0))); moustache(b, 1+.05*say)
+def points_make(): cyc(YELLOW, 6, 0); return dict(b=barber())
+def points(G, t):   # 26. He points at his own bald head.   From the moustache up: there is no hair there
+    a, c = at(26, 'points'), at(26, 'bald'); up = ease(a-.05, c-.10, t); tapping(G['b'], t, say=.35, up=up, tap=max(0, math.sin((t-c)*2*math.pi*2.2))*(t > c)); k = ease(at(26, 'his')-.10, c+.02, t); glint((-.62, -1.35, 6.30), t, c+.02, .5, .75); camera((0, -13-.2*k, lerp(3.5, 6.4, k)), (0, 0, lerp(4.16, 4.55, k)), lerp(138, 76, k))
+def same_make(): return points_make()
+def same(G, t):   # 27. "I asked: same as mine?"   He taps his head, says it and laughs
+    e = end(27, 'mine'); say = .25+.75*abs(math.sin(t*10.5)) if t < e else 1.; tapping(G['b'], t, laugh=math.sin(t*2*math.pi*5)*ease(e, e+.12, t), say=say, tap=max(0, math.sin(t*2*math.pi*2.2))*(t < e)); camera((0, -13.2, 6.4), (0, 0, 4.55), 76+3*ease(0, 1.6, t))
+def nod_make(): m = salon(); return dict(m=m, g=Arm(m.H), w=Wax(par=m.H, limbs=False))
 def nod(G, t):   # 28. And you nodded... because this morning...   He says yes to something he did not hear; the clippers come in; cut to frame 0
     m, g = G['m'], G['g']; k = ease(1.05, 1.3, t); q = (1-k)*math.sin(t*2*math.pi*1.9); see = ease(1.25, 1.45, t)
     if t < 1.12: m.pose('happy', turn=12, nod=-4-11*q, tilt=3, t=t)
     else: m.pose('nervous', turn=12-8*see, nod=-4-3*see, tilt=3, look=(-.9*see, 1.0*see), face=dict(sweat=0), t=t)
-    under(m); a = ease(.95, 1.65, t); g.at(A(-.62, -.62, 1.10)*a+A(-2.3, .2, 3.0)*(1-a)+A(0, 0, .012*math.sin(t*190)), (.86, .02, -.40)); camera((0, -13.2, 7.6), (0, 0, 4.92), 72)
-SHOTS = {'bald': (2.3, bald_make, bald), 'same': (1.6, same_make, same), 'nod': (1.8, nod_make, nod)}
+    under(m); plug(G['w'], .06, .15, expr='smug'); a = ease(.95, 1.65, t); g.at(A(-.62, -.62, 1.10)*a+A(-2.3, .2, 3.0)*(1-a)+A(0, 0, .012*math.sin(t*190)), (.86, .02, -.40)); FRONT(72)
+
+cut = lambda n, x=None: round((on(n, x) if x else T0(n))-.04, 3)
+LIST = [('bald', 0, bald_make, bald), ('peek', cut(2), peek_make, peek), ('sword', cut(3), sword_make, sword), ('yellow', cut(4), yellow_make, yellow), ('perfect', cut(5), perfect_make, perfect), ('crumbs', cut(6), crumbs_make, crumbs), ('rest', cut(7), lambda: canal_make('s'), rest), ('dead', cut(8), lambda: canal_make('sign'), dead),
+  ('pack', cut(9), lambda: canal_make('s'), pack), ('boom', cut(9, 'like'), boom_make, boom), ('hear', cut(10), hear_make, hear), ('wash', cut(10, 'until'), wash_make, wash), ('swell', cut(11), swell_make, swell), ('ask', cut(12), ask_make, ask), ('huh', cut(13), huh_make, huh), ('smile', cut(14), smile_make, smile), ('home', cut(15), home_make, home), ('reach', cut(15, 'reaching'), reach_make, reach),
+  ('dont', cut(16), dont_make, dont), ('behind', cut(17), behind_make, behind), ('paper', cut(18), paper_make, paper), ('leaving', cut(19), lambda: canal_make('bag', 'hat'), leaving), ('crawl', cut(20), lambda: canal_make('bag', 'hat'), crawl), ('nails', cut(20, 'as'), nails_make, nails_), ('along', cut(20, 'taking'), lambda: canal_make('bag', 'hat'), along), ('push', cut(21), lambda: canal_make('s', 'bag', 'hat'), push),
+  ('doc', cut(22), doc_make, doc), ('pop', cut(23), pop_make, pop), ('again', cut(24), again_make, again), ('march', cut(25), march_make, march), ('points', cut(26), points_make, points), ('same', cut(27), same_make, same), ('nod', cut(28), nod_make, nod)]
+TOTAL = 49.9; SHOTS = {n: (s, (LIST[i+1][1] if i+1 < len(LIST) else TOTAL)-s, m, p) for i, (n, s, m, p) in enumerate(LIST)}
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; opt = lambda k, d: a[a.index(k)+1] if k in a else d; name, out = a[0], a[1]; w, h = map(int, opt('--size', '720x1280').split('x')); fps = float(opt('--fps', '15')); i, n = map(int, opt('--part', '0/1').split('/')); D, make, pose = SHOTS[name]
-    os.makedirs(out, exist_ok=True); S = reset('CYCLES', w, h, int(opt('--spp', '8'))); S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 96; S.render.threads_mode = 'FIXED'; S.render.threads = max(1, 4//n); G = make(); T = [(round(float(x)*fps), float(x)) for x in opt('--at', '').split(',') if x] or [(k, k/fps) for k in range(math.ceil(D*fps-1e-6))]
-    for k, t in T[i::n]: q = time.time(); pose(G, t); r = render(os.path.join(out, '%s_%04d.jpg' % (name, k))); print('%s %.2f  %.1f s (render %.1f)' % (name, t, time.time()-q, r), flush=True)
+    a = sys.argv[1:]; opt = lambda k, d: a[a.index(k)+1] if k in a else d; fps = float(opt('--fps', '15')); count = lambda D: math.ceil(D*fps-1e-6)
+    if '--list' in a: [print('%-8s %6.2f  %4.2f s  %3d' % (n, s, D, count(D))) for n, (s, D, _, _) in SHOTS.items()]; print('total %.2f s, %d pictures' % (TOTAL, sum(count(q[1]) for q in SHOTS.values()))); sys.exit()
+    name, out = a[0], a[1]; w, h = map(int, opt('--size', '720x1280').split('x')); i, n = map(int, opt('--part', '0/1').split('/')); NOW[0], D, make, pose = SHOTS[name]
+    os.makedirs(out, exist_ok=True); T = [(round(float(x)*fps), float(x)) for x in opt('--at', '').split(',') if x] or [(k, k/fps) for k in range(count(D))]; T = [q for q in T[i::n] if '--at' in a or not os.path.exists(os.path.join(out, '%s_%04d.jpg' % (name, q[0])))]
+    if not T: sys.exit()
+    S = reset('CYCLES', w, h, int(opt('--spp', '8'))); S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 96; S.render.threads_mode = 'FIXED'; S.render.threads = int(opt('--threads', max(1, 4//n))); G = make()
+    for t in (D*.98, D*.5, D*.25, 0): pose(G, t)   # so every thing exists before the lights are told what to light
+    G.get('lit', lights)()
+    for k, t in T: q = time.time(); pose(G, t); f = os.path.join(out, '%s_%04d' % (name, k)); r = render(f+'.part.jpg'); os.replace(f+'.part.jpg', f+'.jpg'); print('%s %.2f  %.1f s (render %.1f)' % (name, t, time.time()-q, r), flush=True)
