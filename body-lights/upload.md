@@ -52,13 +52,7 @@ Ahora sí hay con qué comparar: `../eight-bugs-night/` (los mismos ocho minutos
 
 ## Los archivos
 
-- **El que se sube es el que tiene música**, tal como se mandó por el chat (`body-lights_with_music.mp4`).
-- En `out/` está el mismo video partido en dos mitades (`..._part1.mp4` y `..._part2.mp4`), porque GitHub no acepta archivos de más de 100 MB. Es una copia de seguridad: no se pierde nada al juntarlas. Desde `out/`:
-
-```bash
-printf "file '%s'\n" "$PWD"/body-lights_with_music_part1.mp4 "$PWD"/body-lights_with_music_part2.mp4 > parts.txt && ffmpeg -f concat -safe 0 -i parts.txt -c copy body-lights_with_music.mp4
-```
-
+- **El que se sube es `out/body-lights_with_music.mp4`** (88 MB, entero, con la música). Es el mismo que se mandó por el chat.
 - La música es nuestra (`tools/music.py`, a partir de `music.json`), así que no hay reclamo de derechos.
 
 ## Fuentes
