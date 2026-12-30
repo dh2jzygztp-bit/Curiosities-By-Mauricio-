@@ -77,7 +77,7 @@ A shot looks like this:
 - `FX.vhsRewind(c, t, k)` draws a VHS rewind (sliding torn bands, tracking lines, scanlines and a ◄◄ sign) over what is already drawn, for openings that show the last shot first and rewind it. Used in `dunk-art.js` (`sOpen`).
 - `bg`: `'sunburst'` or `{type:'dots', color:'#C92A2A'}`. Types: `sunburst dots paper night ocean alarm dark blur wall sky solid gradient image` (`{type:'image', src:'pics/x.jpg', blur:8}`), plus `sub` (inside a submarine: pipes, gauges, porthole; add `alarm:true` for red alert or `hot:true` for heat) and `deep` (underwater with light rays and bubbles).
 
-## The 15 templates
+## The 16 templates
 
 | template | what it is | main parameters |
 |---|---|---|
@@ -95,6 +95,7 @@ A shot looks like this:
 | `year` | a big number rolls up (year, count, death toll) | `from`, `to`, `label`, `icon`, `prefix`, `suffix`, `plain` |
 | `frame` | a framed painting/photo on a wall, Mauricio reacts | `img` (your picture), `icon`, `label` |
 | `outro` | question to the audience with answer buttons | `question`, `options:[['YES','#2FB344'],['NO','#E03131']]`, `cta` |
+| `seq` | pictures drawn elsewhere (Blender), one after another; the last one stays | `pics` (`'frames/bald_'`, the start of the file names), `n` (how many), `fps` (15), `from`, `ext`. For the whole video: `vignette:.1, grain:0`, because 3D pictures bring their own light |
 | `scene` | a story stage: other characters, moving props, name banner, stamp, with Mauricio narrating from a corner badge | `cast`, `props`, `name`, `word`, `stamp`, `tint`, `narrator:false` |
 
 Most templates also take `mau:false` (hide Mauricio), `scale`, `headY` and `mauX`. Sticker icons in `talk` take `iconScale`.
@@ -201,7 +202,7 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up; `hem: 520` ends the jacket there, for a seated body), `mauFull` (full body), `mauHead`, `hand`, `hairPath` (his hair, to put it on another head), plus the `EXPR`, `POSES` and `GEST` tables.
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
 - `cast.js`: the story characters (Arkhipov, captain, commissar, sailors) used by `scene`.
-- `templates.js`: the 15 shot templates. Add your own here: each one is a single `draw(c, lt, s, X)` function.
+- `templates.js`: the 16 shot templates (`seq` shows pictures drawn elsewhere, one after another: that is how the Blender shots get into a video). Add your own here: each one is a single `draw(c, lt, s, X)` function.
 - `player.html`: the timeline, transitions and caption timing, plus the preview player.
 - `low3d.js`: a small 3D renderer on the 2D canvas in the "toon 3D" look of @CapaOcultaYT: meshes with two flat tones, a dark outline, halftone dots in the shadows and blue depth fog, a sea drawn row by row (water, sea floor, far ridges, optional surface), caustic lines, camera keys with cuts (`L3.cam`, `L3.keys`, `L3.render`, `L3.sea`). Use it for a video with real cameras (close-ups, low angles, push-ins) instead of flat 2D drawings.
 - `dunk3d-art.js`: 3D fish built with `low3d.js` (goldfish, Dunkleosteus, shark, minnow, armoured fish; one builder with an opening jaw, armour plates, blades, eyes and fins, and a goldfish → Dunkleosteus morph), a Devonian reef, bubbles, light rays and the green "ghost" of the final form. `dunk3d-scenes.js`: the scenes of `../goldfish-dunkleosteus/` v2 (`d3Open` … `d3Loop`, `d3Thumb`), with punch zooms, shakes, measuring lines and number labels in Baloo 2.

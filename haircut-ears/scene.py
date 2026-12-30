@@ -3,7 +3,7 @@
 
     python3 scene.py SHOT OUT_DIR [--size 720x1280] [--spp 8] [--fps 15] [--part 0/2] [--at 0,1.2]
 
-It writes OUT_DIR/SHOT_0000.png, … (--at: only those seconds). --part i/n makes every n-th frame, so several can run at once.
+It writes OUT_DIR/SHOT_0000.jpg, … (--at: only those seconds), which video.js shows with {tpl:'seq', pics:'frames/SHOT_', n:…}. --part i/n makes every n-th frame, so several can run at once.
 """
 import sys, os, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'Mauricio-New-Plantels', 'blender3d'))
@@ -85,5 +85,5 @@ SHOTS = {'bald': (2.3, bald_make, bald), 'same': (1.6, same_make, same), 'nod': 
 
 if __name__ == '__main__':
     a = sys.argv[1:]; opt = lambda k, d: a[a.index(k)+1] if k in a else d; name, out = a[0], a[1]; w, h = map(int, opt('--size', '720x1280').split('x')); fps = float(opt('--fps', '15')); i, n = map(int, opt('--part', '0/1').split('/')); D, make, pose = SHOTS[name]
-    os.makedirs(out, exist_ok=True); S = reset('CYCLES', w, h, int(opt('--spp', '8'))); S.render.threads_mode = 'FIXED'; S.render.threads = max(1, 4//n); G = make(); T = [(round(float(x)*fps), float(x)) for x in opt('--at', '').split(',') if x] or [(k, k/fps) for k in range(math.ceil(D*fps-1e-6))]
-    for k, t in T[i::n]: q = time.time(); pose(G, t); r = render(os.path.join(out, '%s_%04d.png' % (name, k))); print('%s %.2f  %.1f s (render %.1f)' % (name, t, time.time()-q, r), flush=True)
+    os.makedirs(out, exist_ok=True); S = reset('CYCLES', w, h, int(opt('--spp', '8'))); S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 96; S.render.threads_mode = 'FIXED'; S.render.threads = max(1, 4//n); G = make(); T = [(round(float(x)*fps), float(x)) for x in opt('--at', '').split(',') if x] or [(k, k/fps) for k in range(math.ceil(D*fps-1e-6))]
+    for k, t in T[i::n]: q = time.time(); pose(G, t); r = render(os.path.join(out, '%s_%04d.jpg' % (name, k))); print('%s %.2f  %.1f s (render %.1f)' % (name, t, time.time()-q, r), flush=True)

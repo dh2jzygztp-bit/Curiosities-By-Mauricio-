@@ -412,6 +412,17 @@ TPL.scene = {dur:3, draw(c, lt, s, X){
   if (s.narrator !== false) narrator(c, lt, s, X);
 }};
 
+// ---------------------------------------------------------------- 16. SEQ: pictures drawn elsewhere (Blender, see blender3d/README.md)
+//   {tpl:'seq', pics:'frames/bald_', n:35, fps:15, dur:2.33}: frames/bald_0000.jpg, _0001.jpg … one every 1/fps s; the last one stays.
+//   from: first picture · ext: 'png'. The player waits for each picture before it draws, so window.renderAt gives back a promise.
+const PICS = new Map();   // the last ones used
+function pic(lt, s){
+  const src = s.pics + String(Math.max(0, Math.min(s.n - 1, Math.floor(Math.max(0, lt)*(s.fps || 15) + 1e-3) + (s.from || 0)))).padStart(4, '0') + '.' + (s.ext || 'jpg');
+  if (!PICS.has(src)){ const i = new Image(); i.src = src; i.ready = i.decode().catch(() => console.error('seq: could not load ' + src)); PICS.set(src, i); if (PICS.size > 24) PICS.delete(PICS.keys().next().value); }
+  return PICS.get(src);
+}
+TPL.seq = {dur:2, need:(lt, s) => pic(lt, s).ready, draw(c, lt, s){ const i = pic(lt, s); if (i.complete && i.naturalWidth){ c.imageSmoothingQuality = 'high'; c.drawImage(i, 0, 0, W, H); } }};
+
 window.TPL = TPL;
 window.TPLX = {mau, camera, wrap, para, sticker, img, cloud};
 })();

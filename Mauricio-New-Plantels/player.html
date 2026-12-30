@@ -183,7 +183,7 @@ function renderAt(t){
   t = clamp(t, 0, TOTAL - 1e-4);
   composite(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
-  vignette(ctx, .35); grain(ctx, t, .045);
+  vignette(ctx, CFG.vignette ?? .35); grain(ctx, t, CFG.grain ?? .045);   // 3D pictures bring their own light: vignette:.1, grain:0
   if (CFG.overlay) ANI.scenes[CFG.overlay](ctx, t);   // a drawing over every shot, under the captions (night2d-kit.js: the clock and the counter)
   if (CFG.captions !== false){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; drawCaptions(ctx, t, CAPS, {...(CFG.captionStyle || {}), ...(sh.capY ? {y:sh.capY} : {})}); }
   if (CFG.labels){ const sh = SHOTS.find(s => t >= s.s && t < s.e) || SHOTS[SHOTS.length - 1]; const lbl = 'TEMPLATE · ' + sh.tpl_name.toUpperCase(); ctx.save(); ctx.font = '900 34px "Inter Display"'; const w = ctx.measureText(lbl).width + 44; ctx.fillStyle = 'rgba(23,18,15,.82)'; ctx.beginPath(); ctx.roundRect(W/2 - w/2, 40, w, 62, 31); ctx.fill(); ctx.fillStyle = '#A3E635'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, W/2, 72); ctx.restore(); }
@@ -307,7 +307,7 @@ const BASE = vsrc.includes('/') ? vsrc.slice(0, vsrc.lastIndexOf('/') + 1) : '';
 const rel = p => (!p || /^(https?:|file:|data:|\/)/.test(p)) ? p : BASE + p;
 function rebase(cfg){
   for (const k of ['voice', 'env', 'preview']) if (cfg[k]) cfg[k] = rel(cfg[k]);
-  const fix = o => { if (!o) return; if (o.img) o.img = rel(o.img); if (o.src) o.src = rel(o.src); };
+  const fix = o => { if (!o) return; if (o.img) o.img = rel(o.img); if (o.src) o.src = rel(o.src); if (o.pics) o.pics = rel(o.pics); };
   cfg.shots.forEach(s => { fix(s); fix(s.a); fix(s.b); fix(s.bg); fix(s.innerBg); });
 }
 sc.onload = () => {
@@ -318,7 +318,9 @@ sc.onload = () => {
   const imgP = imgs.map(src => new Promise(r => { const im = FX.IMG(src); if (im.complete) r(); else { im.addEventListener('load', r); im.addEventListener('error', r); } }));
   Promise.all([loadEnv, ...imgP, document.fonts.load('900 40px "Inter Display"'), document.fonts.load('40px Anton'), document.fonts.load('800 40px "Baloo 2"')]).then(() => {
     layout();
-    window.renderAt = renderAt; window.TOTAL = TOTAL; window.FPS = FPS; window.SFX_EVENTS = sfxEvents(); window.CFG = CFG;
+    // a shot made of pictures (tpl 'seq') has to load them first: then renderAt gives back a promise
+    const paint = renderAt; window.renderAt = t => { const N = SHOTS.filter(s => s.tpl.need && t > s.s - .3 && t < s.e + .3).map(s => s.tpl.need(t - s.s, s)); return N.length ? Promise.all(N).then(() => paint(t)) : paint(t); };
+    window.TOTAL = TOTAL; window.FPS = FPS; window.SFX_EVENTS = sfxEvents(); window.CFG = CFG;
     window.ready = true;
     if (!params.has('render')) startPreview();
   });
