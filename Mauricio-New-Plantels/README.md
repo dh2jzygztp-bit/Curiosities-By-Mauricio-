@@ -193,7 +193,19 @@ node tools/build.js ../haircut-ears/video.js --music ../haircut-ears/music.wav -
 
 - **Style** (what the big 3D curiosity channels use, 30 Dec 2026): short plucked notes, about 3 per second, that die in 0.1–0.2 s; minor, with a bass that goes down one step per bar; nothing long in the middle, where the voice is. `--music-vol 0.5` leaves it about 14 dB under the voice.
 - **The end asks for the beginning:** the last bar leaves a famous tag unfinished ("shave and a haircut…") and its answer ("two bits") is on frame 0.
-- **"Royalty free" is not "free":** Epidemic Sound's songs (the ones Zack D. Films uses, such as "Hide and Sneak") need a subscription or a licence. Do not download them: the user adds them in Shorts, or sends the file with their own licence.
+- **"Royalty free" is not "free":** Epidemic Sound's songs (the ones Zack D. Films uses, such as "Hide and Sneak") need a subscription. Since 30 Dec 2026 the user has one, with its connector: search and download there, only what the user asks for. The song, and any video that carries it, stay out of this repository, which is public. The channel has to be connected in Epidemic before publishing.
+
+### A finished song, cut to follow the video (`cut()` in `tools/band.py`)
+
+```bash
+python3 tools/look_song.py SONG.wav /tmp/song.png            # the whole song: its tempo, its rests, and where it comes in big
+python3 tools/look_song.py SONG.wav /tmp/zoom.png 80-85      # the exact second of every hit
+python3 ../haircut-ears/song.py SONG.wav /tmp/song_cut.wav   # the example: pieces, silences, a filter, the hand on the volume
+```
+
+- **Put the song's own rest just before the surprise, and its biggest entry on the surprise.** Join two pieces only inside a silence of the video, and start each one on a hit.
+- **To stop it dead, stop one beat early:** play whole bars and cut where the next one had to start. The silence lands on the word.
+- **The first three seconds are for the voice and the song** (the user, 30 Dec: "quita el sonido inicial, quiero que esa música se escuche desde el principio"): no effect over them, and the song about 11 dB under the voice there, 14–15 in the rest. `bright=4` lifts the tune for phones, which do not play the bass.
 
 To change the music at the twist (rule 6 of `../RETENCION.md`), add a second song and the second of the video where it comes in. The first song fades out just before that second, and the second song fades in from there. `--music-end` stops the first song earlier, to leave a hit with no music between the two:
 

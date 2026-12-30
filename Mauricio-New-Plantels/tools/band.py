@@ -60,14 +60,16 @@ def finish(x, total, out, ear=(), stops=(), ride=(), soft=1.35):   # the filter,
     with wave.open(out, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes())
     return x
 
-def cut(song, total, parts, out, **k):
+def cut(song, total, parts, out, bright=0, **k):
     """A finished song (one the user has a licence for) cut to follow the video. parts = [(from, to, second of the song), …], in seconds of the video;
-    ear, stops and ride as in save(). Choose the seconds with tools/look_song.py. Example: ../haircut-ears/song.py"""
+    ear, stops and ride as in save(); bright = dB more above 350 Hz, so that a phone plays the tune and not only the bass.
+    Choose the seconds with tools/look_song.py. Example: ../haircut-ears/song.py"""
     s = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', song, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4').astype('f8'); x = np.zeros(int(total * SR))
     for a, b, p in parts:
         i, n = int(a * SR), int((min(b, total) - a) * SR); q = s[int(p * SR):int(p * SR) + n].copy(); n = len(q); f = min(n // 2, int(.012 * SR)); q[-f:] *= np.linspace(1, 0, f)
         if p > 0: q[:f // 4] *= np.linspace(0, 1, f // 4)
         x[i:i + n] += q
+    if bright: X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR) + 1e-9; x = np.fft.irfft(X * 10 ** (bright / 20 / (1 + (350 / f) ** 3)), len(x))
     return finish(x, total, out, soft=0, **k)
 
 

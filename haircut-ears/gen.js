@@ -14,8 +14,8 @@ const W = words.map(([a, b, w]) => [a, b, w]), caps = [], hot = q => HOT.has(nor
 for (let i = 0; i < caps.length; i++){ const nx = caps[i + 1] ? caps[i + 1][0] : TOTAL; caps[i][1] = Math.min(nx, caps[i][1] + .3); if (nx - caps[i][1] < .12) caps[i][1] = nx; } caps[0][0] = 0; caps[caps.length - 1][1] = TOTAL;
 // ---------------------------------------------------------------- sound effects [t, kind, gain, length]: few on purpose, always the thing that is seen
 const F = [], add = (t, k, g, l) => F.push(l == null ? [+Math.max(0, t).toFixed(2), k, g] : [+Math.max(0, t).toFixed(2), k, g, l]), dur = (x, y) => +Math.max(.12, y - x).toFixed(2);
-// 1. the clippers and the bald head · 2. the wax looks out · 3. the sword · 4. yellow · 5. perfect
-add(0, 'clippers', .5, dur(0, A(1, 'now') + .42)); add(1.05, 'pop', .4); add(A(1, 'now') + .12, 'whoosh', .45, .4); add(A(1, 'bald') - .02, 'shing', .34);
+// 1. the bald head · 2. the wax looks out · 3. the sword · 4. yellow · 5. perfect
+add(A(1, 'bald') - .02, 'shing', .3);      // nothing before this one: the user wants the song to be heard from the first instant (30 Dec)
 add(A(2, 'in') - .02, 'pop', .55); add(A(3, 'grabbed') + .12, 'shing', .45); add(T0(4) + .04, 'squish', .35, .22); add(A(4, 'yellow') + .02, 'ding', .25); add(T0(5) + .20, 'ding', .35);
 // 6. a crumb falls, and into the ear · 7. pushed in · 8. the dead end · 9. three blows, and the cannon
 add(A(6, 'just'), 'plip', .5); add(A(6, 'crumbs') + .14, 'whoosh', .5, .42); add(A(7, 'went') - .1, 'fall', .28, .9); add(C('dead') + .48, 'hit', .6); add(C('dead') + .54, 'boing', .3); add(E(8, 'end') + .02, 'ding', .25);
@@ -29,7 +29,7 @@ for (let t = C('leaving') + .13; t < A(20, 'crawls') - .2; t += .5 / 1.9) add(t,
 // 22. the tiny vacuum · 23. pop · 24. music again · 25. he marches in · 26–27. his own bald head · 28. you nod, and the clippers are back
 add(A(22, 'vacuums') - .08, 'dryer', .4, dur(A(22, 'vacuums') - .08, C('pop') + .05)); add(T0(23), 'pop', 1.2); add(A(24, 'hear'), 'ding', .3); for (let t = C('march') + .12; t < A(25, 'and') + .05; t += .5 / 2.1) add(t, 'kick', .3);
 add(A(26, 'points') - .05, 'whoosh', .3, .25); add(A(26, 'bald') + .02, 'shing', .5); for (const x of [.11, .57, 1.02]) add(C('same') + x, 'tick', .4); add(E(27, 'mine') + .04, 'boing', .25);
-add(C('nod') + .13, 'whoosh', .25, .25); add(C('nod') + .66, 'whoosh', .25, .25); add(C('nod') + .95, 'clippers', .36, dur(C('nod') + .95, TOTAL));
+add(C('nod') + .13, 'whoosh', .25, .25); add(C('nod') + .66, 'whoosh', .25, .25); add(C('nod') + .95, 'clippers', .2, dur(C('nod') + .95, TOTAL - .12));
 F.sort((p, q) => p[0] - q[0]);
 const S2 = shots.map(([name, t, n], i) => ({tpl: 'seq', pics: PICS + name + '_', n, fps, dur: +((shots[i + 1] ? shots[i + 1][1] : TOTAL) - t).toFixed(3)}));
 fs.writeFileSync(path.join(__dirname, 'video.js'), `// Built by gen.js from words.json and shots.json. Do not edit by hand.\nVIDEO(${JSON.stringify({voice: '../haircut-ears/voice.mp3', env: '../haircut-ears/voice_env.js', title: 'Never Clean Your Ears Before a Haircut', total: TOTAL, fadeIn: false, fadeOut: false, noCutSfx: true, vignette: .1, grain: 0, progressBar: true, captionStyle: {one: true, y: 1400, size: 96, hot: '#FFC72C'}, captions: caps.map(([a, b, t]) => [+a.toFixed(2), +b.toFixed(2), t]), sfx: F, shots: S2}, null, 1)});\n`);
