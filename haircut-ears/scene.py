@@ -28,6 +28,7 @@ for a, b, x in json.load(open(os.path.join(HERE, 'words.json'), encoding='utf8')
 SEN = [q for q in SEN if q]; assert len(SEN) == 28, len(SEN)
 word = lambda n, x: next(q for q in SEN[n-1] if q[2] == x)
 on, off, T0 = (lambda n, x: word(n, x)[0]), (lambda n, x: word(n, x)[1]), (lambda n: SEN[n-1][0][0])
+def wink(t, *k): return float(max(min(ss(a-.045, a+.005, t), 1-ss(b-.01, b+.07, t)) for a, b in k))   # a blink: from … to; the lid falls in .05 s and rises in .08
 NOW = [0.]; at = lambda n, x: on(n, x)-NOW[0]; end = lambda n, x: off(n, x)-NOW[0]
 
 # ---------------------------------------------------------------- the barbershop
@@ -107,7 +108,7 @@ def bald(G, t):   # 1. You cleaned your ears... and now you're bald.   On "ears"
     if do != G['key']: m.haircut(do, .66); G['key'] = do
     inn = ease(.80, 1.12, t)*(1-ease(c-.22, c+.06, t)); sh = math.sin(t*55)*(t < c)*(1-.75*inn)
     if t < c+.33: m.pose('scream', turn=12+sh*1.6-7*ease(.62, .82, t)-11*ease(1.02, 1.24, t), nod=-9+sh*.6, tilt=3, look=key(t, (.0, (-.75, 1.15)), (.60, (-.45, 1.15)), (.74, (.05, -.05)), (1.10, (.05, -.05)), (1.20, (.95, -.05)), (c-.28, (.95, -.05)), (c-.14, (.30, 1.15))), face=dict(hairup=0, sweat=0, jaw=.55+.10*math.sin(t*30)*(t < c)), t=t)
-    else: k = ease(c+.33, c+.53, t); m.pose('sad', turn=-6+4*k, nod=-9-3*k, tilt=3, look=(-.15, .85), face=dict(up=(.08, .08), upt=(-8, -8), pup=.86), blink=float(2.96 < t < 3.08), t=t)
+    else: k = ease(c+.33, c+.53, t); m.pose('sad', turn=-6+4*k, nod=-9-3*k, tilt=3, look=(-.15, .85), face=dict(up=(.08, .08), upt=(-8, -8), pup=.86), blink=wink(t, (2.96, 3.08)), t=t)
     u = spring(t-WAXED, 2.6, 6.5); G['w'].at(EH+EW*lerp(-.16, .17, u)+A(0, -.06*u, 0) if t > WAXED else A(0, 0, -60), lerp(.14, .235, u), rot=(0, 5*math.sin(t*21), 24), limbs=False, expr='laugh', t=t)
     under(m); up = ease(c+.06, c+.45, t); buzz = A(0, 0, .012*math.sin(t*190)) if t < c else 0; g.at(A(.10+(x+.02), -.50, 1.17-.20*max(0, x-.05)**1.2)+A(-.9, .4, 1.7)*up+buzz, (.86, .02, -.40))
     q = t-c; o = G['fall']; o.hide_render = o.children[0].hide_render = not gone
@@ -117,7 +118,7 @@ def bald(G, t):   # 1. You cleaned your ears... and now you're bald.   On "ears"
 
 def peek_make(): bath(); m = Mau(); hole(m); return dict(m=m, w=Wax(par=m.H, limbs=False))
 def peek(G, t):   # 2. You didn't want the barber to see what's in there.   In front of the mirror he pulls his ear, and the wax looks out
-    m, w = G['m'], G['w']; k = ease(.06, .40, t)+.10*math.sin(t*8)*(t > .4); o = ease(at(2, "what's")-.05, at(2, 'in')+.06, t); m.pose('nervous' if t < at(2, 'in') else 'disgust', turn=-36-3*k, nod=-2, tilt=-3*k, look=(.95, .05), blink=float(.62 < t < .74), t=t, r=dict(on='head', p=(1.40+.12*k, .56, -.62), hand='pinch', fwd=(-.36, -.16, .92), palm=(-.86, -.50, 0), elbow=(1, .1, -.7), reach=1.3))
+    m, w = G['m'], G['w']; k = ease(.06, .40, t)+.10*math.sin(t*8)*(t > .4); o = ease(at(2, "what's")-.05, at(2, 'in')+.06, t); m.pose('nervous' if t < at(2, 'in') else 'disgust', turn=-36-3*k, nod=-2, tilt=-3*k, look=(.95, .05), blink=wink(t, (.62, .74)), t=t, r=dict(on='head', p=(1.40+.12*k, .56, -.62), hand='pinch', fwd=(-.36, -.16, .92), palm=(-.86, -.50, 0), elbow=(1, .1, -.7), reach=1.3))
     c = Matrix.Translation(V(EH-EW*.05)); bpy.data.objects['mau.ear1'].matrix_local = c@Matrix.Scale(1+.20*k, 4)@c.inverted(); plug(w, lerp(-.22, .10, o), .18, expr='innocent', look=(-.5+1.2*ease(at(2, 'there'), at(2, 'there')+.15, t), .3)); camera((.34, -13.2, 6.0), (.34, 0, 5.02), 90+3*ease(0, 1.2, t)); zoom(ease(at(2, 'see')-.06, at(2, 'there')+.02, t), 2.0, EAR(m, .1), (.52, .43))
 
 def sword_make(): bath(); counter(); return dict(m=Mau(), s=swab(L=2.5))
@@ -184,11 +185,11 @@ def swell(G, t):   # 11. The wax drank the water, swelled, and plugged your ear.
 def ask_make():   # so close, a varnished chin would mirror his own collar
     cyc(YELLOW, 6, 0); b = barber(); k = b.skin.node_tree.nodes['Principled BSDF'].inputs; k['Coat Weight'].default_value = 0; k['Roughness'].default_value = .5; k['Specular IOR Level'].default_value = .2; return dict(b=b, c=clippers('clip'))
 def ask(G, t):   # 12. Right then, he asked you a question.   Very close: only his moustache moves, and nothing is heard
-    b = G['b']; a = at(12, 'he')-.10; say = (.15+.85*abs(math.sin((t-a)*8.2)))*ease(a, a+.12, t); up = n1(A(.10, -.15, 1)); g = A(.86, -1.75, 3.22+.05*math.sin(t*5)); b.pose('talk', turn=-4+3*math.sin(t*2.6), nod=-9+3*math.sin(t*4.1), tilt=5*math.sin(t*2.2+.6), look=(.0, -.15), t=t, blink=float(.42 < t < .54 or 1.62 < t < 1.74), face=dict(bot=lip(FACES['talk'], .4+.9*say), brow=[[.10, .16, .06], [.10, .16, .06]]), r=grab(g, up, (-.35, -1, 0), reach=1.2)); moustache(b, 1+.07*say); place(G['c'], g+up*.15, frame(up, (0, 1, 0))@turn_z(180), .95); camera((0, -13, 3.5), (0, 0, 4.16), 168+8*ease(0, 2.1, t)); zoom(ease(a, at(12, 'question')+.10, t), 1.24, (0, -1, 4.22), (.5, .45))
+    b = G['b']; a = at(12, 'he')-.10; say = (.15+.85*abs(math.sin((t-a)*8.2)))*ease(a, a+.12, t); up = n1(A(.10, -.15, 1)); g = A(.86, -1.75, 3.22+.05*math.sin(t*5)); b.pose('talk', turn=-4+3*math.sin(t*2.6), nod=-9+3*math.sin(t*4.1), tilt=5*math.sin(t*2.2+.6), look=(.0, -.15), t=t, blink=wink(t, (.42, .54), (1.62, 1.74)), face=dict(bot=lip(FACES['talk'], .4+.9*say), brow=[[.10, .16, .06], [.10, .16, .06]]), r=grab(g, up, (-.35, -1, 0), reach=1.2)); moustache(b, 1+.07*say); place(G['c'], g+up*.15, frame(up, (0, 1, 0))@turn_z(180), .95); camera((0, -13, 3.5), (0, 0, 4.16), 168+8*ease(0, 2.1, t)); zoom(ease(a, at(12, 'question')+.10, t), 1.24, (0, -1, 4.22), (.5, .45))
 
 def huh_make(): return hear_make()
 def huh(G, t):   # 13. So you did what everybody does.   A blank stare, eyes to one side, eyes to the other
-    m = G['m']; a, b = at(13, 'what'), at(13, 'everybody'); m.pose('huh', turn=-13+4*ease(a, b, t), nod=-3, tilt=5*ease(.05, .30, t), look=key(t, (.0, (0, .1)), (.14, (0, .1)), (.26, (-.95, .35)), (b-.02, (-.95, .35)), (b+.12, (.95, .2)), (at(13, 'does')+.0, (.95, .2)), (at(13, 'does')+.12, (0, .05))), blink=float(.10 < t < .20 or at(13, 'does')+.16 < t < at(13, 'does')+.27), t=t); under(m); plug(G['w'], .07, .165, expr='smug', look=(.3, .1)); FRONT(80+3*ease(0, 1.4, t), 5.0); zoom(ease(at(13, 'what')-.04, at(13, 'does'), t), 1.32, (0, -1, 5.12), (.5, .42))
+    m = G['m']; a, b = at(13, 'what'), at(13, 'everybody'); m.pose('huh', turn=-13+4*ease(a, b, t), nod=-3, tilt=5*ease(.05, .30, t), look=key(t, (.0, (0, .1)), (.14, (0, .1)), (.26, (-.95, .35)), (b-.02, (-.95, .35)), (b+.12, (.95, .2)), (at(13, 'does')+.0, (.95, .2)), (at(13, 'does')+.12, (0, .05))), blink=wink(t, (.10, .20), (at(13, 'does')+.16, at(13, 'does')+.27)), t=t); under(m); plug(G['w'], .07, .165, expr='smug', look=(.3, .1)); FRONT(80+3*ease(0, 1.4, t), 5.0); zoom(ease(at(13, 'what')-.04, at(13, 'does'), t), 1.32, (0, -1, 5.12), (.5, .42))
 
 def smile_make(): m = salon(); return dict(m=m, w=Wax(par=m.H, limbs=False), g=Arm(m.H))
 def smile(G, t):   # 14. You smiled... and you nodded.   Close on the smile; it opens, he nods, the wax laughs and the clippers come in. The last shot is this one again
@@ -196,7 +197,7 @@ def smile(G, t):   # 14. You smiled... and you nodded.   Close on the smile; it 
 
 def home_make(): bath(); m = Mau(); m.haircut('bald', .66); return dict(m=m, w=Wax(par=m.H, limbs=False))
 def home(G, t):   # 15. Now you're home, bald, still plugged…   A hand over the bald head, and the ear in the mirror
-    m = G['m']; a, b = at(15, 'bald'), at(15, 'still'); h = ease(a-.34, a-.04, t)*(1-ease(b-.10, b+.16, t)); k = ease(b-.02, b+.30, t); sl = .30*math.sin((t-a)*9)*h; m.pose('sad', turn=lerp(3+9*math.sin(t*8.5)*(1-h), -36, k), nod=-5-6*h, tilt=3*(1-k), look=(.9*k, .55*(1-k)), blink=float(.24 < t < .36 or 1.92 < t < 2.03), face=dict(up=(.08, .08), upt=(-8, -8)), t=t, l=dict(on='head', p=lerp(A(-1.05, -.30, -2.2), A(-.95+sl, -.62, 1.22), h), hand='relax', fwd=(.80, .20, .45*h-.55), palm=(.25, .45, -1), elbow=(-1, -.2, .1), reach=1.5) if h > .02 else None)
+    m = G['m']; a, b = at(15, 'bald'), at(15, 'still'); h = ease(a-.34, a-.04, t)*(1-ease(b-.10, b+.16, t)); k = ease(b-.02, b+.30, t); sl = .30*math.sin((t-a)*9)*h; m.pose('sad', turn=lerp(3+9*math.sin(t*8.5)*(1-h), -36, k), nod=-5-6*h, tilt=3*(1-k), look=(.9*k, .55*(1-k)), blink=wink(t, (.24, .36), (1.92, 2.03)), face=dict(up=(.08, .08), upt=(-8, -8)), t=t, l=dict(on='head', p=lerp(A(-1.05, -.30, -2.2), A(-.95+sl, -.62, 1.22), h), hand='relax', fwd=(.80, .20, .45*h-.55), palm=(.25, .45, -1), elbow=(-1, -.2, .1), reach=1.5) if h > .02 else None)
     plug(G['w'], .08, .165, expr='smug' if t < b+.4 else 'laugh', look=(.2, .1)); glint((.30, -1.35, 6.12), t, a, .45, .6); camera((0, -13.2, 7.0), (0, 0, 4.92), 72+2*ease(0, .9, t)); zoom(ease(a-.16, a+.14, t)*(1-ease(b-.02, b+.32, t)), 1.34, (0, -1, 5.75), (.5, .38)); zoom(ease(b+.02, b+.42, t), 1.95, EAR(m, .14), (.52, .43))
 
 def reach_make(): bath(); counter(); m = Mau(); m.haircut('bald', .66); return dict(m=m, w=Wax(par=m.H, limbs=False), s=swab(L=2.5))
@@ -211,7 +212,7 @@ SIDE = lambda y, z=0., d=13.5, lens=62, dy=-.5, h=.8: camera((d, y+dy, z+h), (0,
 def sidelight(k=1.): world('#FFF0E8', .60*k); light('key', (9, -1, 7), (0, 5.5, 0), 950*k, 3, '#FFF8EC'); light('fill', (9, 11, -3), (0, 7, 0), 330*k, 4, '#FFE8E0'); light('room', (1.6, YD+1.6, 1.2), (-1, YD+1.2, 0), 26*k, 1., '#FFC9A8')
 def behind_make(): canal(half=True); cutaway(); drum(half=True); bones(); return dict(w=Wax(), lit=sidelight)
 def behind(G, t):   # 17. Behind that plug is your eardrum.   The ear cut in two: the plug and, right behind it, the eardrum
-    a = at(17, 'eardrum'); k = ease(at(17, 'plug')+.10, a+.02, t); G['w'].at((-.15, 5.50, 0), 1.36, rot=(0, 0, lerp(58, 74, k)), limbs=False, expr='oops', look=(lerp(-.2, .95, k), 0), blink=float(.30 < t < .40), t=t); drum(wob=.7*knock(t-a-.02, 6, 4), t=t, half=True); glint((1.0, YD+.30, .95), t, a+.04, .45, .8, side=True); SIDE(lerp(4.9, 6.75, k), 0, lens=64); zoom(ease(a-.12, a+.24, t), 1.55, (.2, YD-.15, .06), (.52, .43))
+    a = at(17, 'eardrum'); k = ease(at(17, 'plug')+.10, a+.02, t); G['w'].at((-.15, 5.50, 0), 1.36, rot=(0, 0, lerp(58, 74, k)), limbs=False, expr='oops', look=(lerp(-.2, .95, k), 0), blink=wink(t, (.30, .40)), t=t); drum(wob=.7*knock(t-a-.02, 6, 4), t=t, half=True); glint((1.0, YD+.30, .95), t, a+.04, .45, .8, side=True); SIDE(lerp(4.9, 6.75, k), 0, lens=64); zoom(ease(a-.12, a+.24, t), 1.55, (.2, YD-.15, .06), (.52, .43))
 def paper_make(): canal(half=True); cutaway(); drum(); bones(); return dict(w=Wax(), lit=sidelight)
 def paper(G, t):   # 18. Thin as paper.   One touch and it flaps
     a = at(18, 'paper'); q = pulse(t, (at(18, 'thin')+.10, a+.02), .08); G['w'].at((-.35, 5.45, -.35), .78, rot=(0, 0, 100), expr='wow' if t < a else 'oops', look=(-.6, .3), t=t, arms=((-1.05, -.6, -.5), (.0, -2.62-.30*q, .52)), legs=((-.40, -.10, -1.42), (.40, -.10, -1.42))); drum(wob=1.5*math.exp(-3.*max(0, t-at(18, 'thin')-.10))*(t > at(18, 'thin')+.10)+1.9*math.exp(-2.4*max(0, t-a-.02))*(t > a+.02), t=t); camera((10.2, 1.7, 1.5), (-.1, 6.30, .05), 62+2*ease(0, 1.2, t)); zoom(ease(a-.14, a+.16, t), 1.5, (0, YD-.62, .08), (.5, .43))
