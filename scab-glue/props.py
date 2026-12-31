@@ -85,6 +85,7 @@ class Sitter:
             for s in (-1, 1): show(bpy.data.objects[n+k+str(s)], False)
         for k in ('.band', '.pocket', '.pocket.line'):
             if bpy.data.objects.get(n+k): show(bpy.data.objects[n+k], False)
+        put(n+'.nape', *loft([sq(.30, .325, 3.80, 2.3), sq(.283, .288, 3.862, 2.1), sq(.270, .272, 3.93, 2.)]), mat('neck'+m.K, m.pal['skin'], .42, .35, coat=.12), m.torso, None)   # bare neck down to the pyjamas
         P = m.pants; put('hipsm', *ball((0, .02, 1.70), (.70, .53, .36), 56, 34), P, m.root, ink=.022); self.e = {}
         if other is None: put('leg-1.s', *tube(cr([(-.34, .0, 1.80), (-.52, -.75, 1.86), (-.68, -1.6, 1.84)], 8), [.36]*17, 48), P, m.root, ink=.022)   # the other leg goes under the sheet
         for s, l in ((1, self.L), (-1, other)):
@@ -170,7 +171,7 @@ def soil(name='soil', dent=1., R1=12., raw=1., pink=0., shiny=0., glue=0.):   # 
     k = np.linspace(0, 1, 110); r = np.concatenate([[.02], np.interp(k, [0, .55, 1], [.12, RH*1.35, R1])]); a = np.arange(168)*2*math.pi/168; X, Y = np.outer(r, np.cos(a)), np.outer(r, np.sin(a)); w = r[:, None]+(.10*np.sin(5*a+.6)+.07*np.sin(8*a+2.1))[None]*ss(.2, 1.5, r)[:, None]; Z = hill(X, Y, dent)+.02*np.sin(3.1*X+Y)*np.sin(2.7*Y-.6*X)*ss(RH, RH*1.5, r)[:, None]
     c = np.tile(C0('#F6D3C6'), (*X.shape, 1)); lay = lambda h, m: c*(1-m[..., None])+C0(h)*m[..., None]; c = lay('#F2A091', .85*(1-ss(RH*.98, RH*1.42, w))); c = lay('#C8262C', raw*(1-ss(RH*.86, RH*.98, w))); c = lay('#8A121B', raw*.8*(1-ss(.2, RH*.75, w)))
     if pink: c = lay('#FF9DB4', ss(RH*(1-pink)-.12, RH*(1-pink)+.12, w)*(1-ss(RH*.96, RH*1.10, w)))
-    n = X.size; I = np.arange(n).reshape(X.shape); J = np.roll(I, -1, 1); V_ = np.stack([X, Y, Z], -1).reshape(-1, 3); f = np.stack([I[:-1], I[1:], J[1:], J[:-1]], -1).reshape(-1, 4); return put(name, V_, f, mat('soil'+('w' if shiny else ''), '#FFFFFF', .12 if shiny else .62, .4, coat=.9 if shiny else .10, attr='Col'), None, col=c.reshape(-1, 3))
+    n = X.size; I = np.arange(n).reshape(X.shape); J = np.roll(I, -1, 1); V_ = np.stack([X, Y, Z], -1).reshape(-1, 3); f = np.stack([I[:-1], I[1:], J[1:], J[:-1]], -1).reshape(-1, 4); return put(name, V_, f, mat('soil'+('w' if shiny else ''), '#FFFFFF', .12 if shiny else .62, .4, coat=.9 if shiny else 0., attr='Col'), None, col=c.reshape(-1, 3))
 def leghairs(P=((-3.9, 2.6, 2.6, .5), (4.3, 3.2, 3.0, -.6), (-5.6, 6.0, 3.6, .8), (6.4, 7.0, 3.8, -.7), (1.2, 7.6, 3.2, .4), (-1.9, 5.4, 2.3, -.35)), sway=0.):   # bent like trees: x, y, height, lean
     G, H_ = [], []
     for x, y, h, l in P: z = float(hill(x, y)); G.append(tube(cr([(x, y, z-.3), (x+l*.12*h, y, z+h*.42), (x+l*(.42+sway)*h, y-.1, z+h*.80), (x+l*(.80+sway*2)*h, y-.2, z+h*.98)], 9), np.interp(np.arange(28), [0, 27], [.15, .03]), 14)); H_.append(lathe([(.16, z-.12), (.44, z-.02), (.36, z+.10), (.19, z+.13), (.16, z-.1)], 28)); H_[-1] = (H_[-1][0]+A(x, y, 0), H_[-1][1])
@@ -204,16 +205,16 @@ def steam(name, p, t, k=1., n=3, s=1.):   # three soft curls that rise
 
 # ---------------------------------------------------------------- things of the night shift
 def pot(name='pot', par=None):   # middle of its base at the origin; radius 1, height 1.25
-    e = empty(name, par); k = mat('iron', '#3E4456', .35, .6, coat=.4); put(name+'.b', *lathe(corners([(.02, .0), (.55, .0), (.92, .30), (1.0, .66), (.88, 1.04), (.86, 1.14), (1.0, 1.18), (1.0, 1.27), (.80, 1.27), (.78, 1.06), (.86, .7), (.02, .5)], .06), 80), k, e, ink=.030)
+    e = empty(name, par); k = mat('iron', '#3E4456', .35, .6, coat=.4); put(name+'.b', *lathe([(.02, .0), (.42, .0)]+[(.42+.58*math.sin(u), .62-.62*math.cos(u)) for u in np.linspace(.08, math.pi/2, 16)]+[tuple(q) for q in corners([(1.0, .66), (.97, .86), (.885, 1.04), (.86, 1.14), (1.0, 1.18), (1.0, 1.27), (.80, 1.27), (.78, 1.06), (.86, .7), (.02, .5)], .06)], 96), k, e, ink=.030)
     put(name+'.g', *lathe([(.02, .90), (.835, .90), (.83, .96), (.50, .99), (.01, 1.0)], 64), amber(), e); [put(name+'.r%d' % s, *tube(np.stack([s*(.93+.15*np.sin(q)), .16*np.cos(q), .86+.0*q], 1), .05, 12, cap=3), k, e, ink=.018) for s in (-1, 1) for q in [np.linspace(-.35, math.pi+.35, 16)]]; return e
 def bubbles(name, p, R0, t, n=5, r=.13):   # they rise in the pot and burst
     g = np.random.default_rng(3); a, d, f = g.uniform(0, 6.28, n), g.uniform(.1, .75, n)*R0, np.arange(n)/n; u = (t*1.7+f) % 1; drops(name, np.stack([p[0]+np.cos(a)*d, p[1]+np.sin(a)*d, np.full(n, p[2])], 1), np.stack([r*u**.7*(u < .9)+1e-4]*3, 1), amber(), ink=.012)
-def lake(): return mat('lake', AMBER, .30, .5, coat=.35, emit=.10, coatr=.25)
+def lake(): return mat('lake', AMBER, .42, .35, coat=.10, emit=.10, coatr=.25)
 def fluid(name, z, t, R0=RH*1.10, m=None):   # what has been poured into the hole, up to the height z
     k = np.linspace(0, 1, 26); a = np.arange(96)*2*math.pi/96; r = k*R0; X, Y = np.outer(r, np.cos(a)), np.outer(r, np.sin(a)); Z = z+.035*np.sin(2.6*X+t*5)*np.cos(2.2*Y-t*4)*(1-k[:, None])+.05*(1-k[:, None]**2); P = [np.stack([X[i], Y[i], Z[i]], 1) for i in range(25, -1, -1)]; B = [np.stack([X[25]*q, Y[25]*q, np.full(96, z-.5)], 1) for q in (.05, 1.)]; return put(name, *loft(B+P), m or lake(), None)
 def bottle(name='bottle', par=None):   # white glue, as at school: middle of its base at the origin, 4.1 high
     e = empty(name, par); w, o = mat('white', '#FFFFFF', .30, .5, coat=.5), mat('nozzle', '#FF8A1E', .28, .5, coat=.7); n = 96
-    body = [sq(1.02*k, .62*k, z, 3.0, n) for k, z in ((.90, .0), (.97, .03), (1.0, .10), (1.0, 2.35), (.97, 2.50), (.86, 2.68), (.66, 2.80), (.44, 2.86), (.42, 3.02))]; put(name+'.b', *loft(body), w, e, ink=.030); lab = [sq(1.02*1.012, .62*1.02, z, 3.0, n) for z in (.62, .64, 1.94, 1.96)]; put(name+'.l', *loft(lab), mat('label', '#2F7DE1', .45, .3, coat=.3), e); v, f = lathe(corners([(.02, 2.94), (.50, 2.94), (.50, 3.22), (.40, 3.28), (.30, 3.46), (.16, 3.98), (.10, 4.06), (.02, 4.07)], .04), 60); put(name+'.n', v, f, o, e, ink=.026); a = np.arange(20)*2*math.pi/20
+    body = [sq(1.02*k, .62*k, z, 3.0, n) for k, z in [(.90, .0), (.955, .02), (.985, .055), (1.0, .11)]+[(.44+.56*math.cos(u), 2.26+.60*math.sin(u)) for u in np.linspace(0, math.pi/2, 15)]+[(.42, 3.02)]]; put(name+'.b', *loft(body), w, e, ink=.030); lab = [sq(1.02*1.012, .62*1.02, z, 3.0, n) for z in (.62, .64, 1.94, 1.96)]; put(name+'.l', *loft(lab), mat('label', '#2F7DE1', .45, .3, coat=.3), e); v, f = lathe(corners([(.02, 2.94), (.50, 2.94), (.50, 3.22), (.40, 3.28), (.30, 3.46), (.16, 3.98), (.10, 4.06), (.02, 4.07)], .04), 60); put(name+'.n', v, f, o, e, ink=.026); a = np.arange(20)*2*math.pi/20
     put(name+'.k', *join(*[tube([(.495*math.cos(q), .495*math.sin(q), 2.98), (.495*math.cos(q), .495*math.sin(q), 3.18)], .022, 8) for q in a]), o, e); text(name+'.t', 'GLUE', (0, -.655, 1.29), .74, (90, 0, 0), e, flat('white1', '#FFFFFF'), extrude=.008); return e
 
 def lady(name='lady'):   # a grandmother with a bun

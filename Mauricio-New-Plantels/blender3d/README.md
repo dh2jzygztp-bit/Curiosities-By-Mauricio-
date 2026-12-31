@@ -1,6 +1,6 @@
 # Mauricio en 3D, con Blender
 
-El Mauricio de siempre (la misma cara, el mismo traje verde, el mismo tupé), modelado con código en Blender, con luz de verdad y contorno de tinta. Es el estilo de los cinco Shorts en 3D que eligió el usuario el 30 dic 2026. El primero es `../../haircut-ears/`: su `scene.py` es el modelo para los siguientes.
+El Mauricio de siempre (la misma cara, el mismo traje verde, el mismo tupé), modelado con código en Blender, con luz de verdad y contorno de tinta. Es el estilo de los cinco Shorts en 3D que eligió el usuario el 30 dic 2026. El primero es `../../haircut-ears/` y el segundo `../../scab-glue/`, que ya usa las piezas comunes de `stage.py`: es el modelo para los siguientes.
 
 - **Las caras:** `../docs/sheet_expr_3d.jpg` (32). Salen de `../faces.js`, **la misma tabla que usa el Mauricio dibujado**: si se retoca una cara ahí, cambia en los dos.
 - `mau3d.py`: el muñeco. `m = Mau()` lo crea y `m.pose('scream', turn=12, nod=-9, look=(-.7, 1.1), l={…}, r={…})` lo pone en cada fotograma.
@@ -8,6 +8,12 @@ El Mauricio de siempre (la misma cara, el mismo traje verde, el mismo tupé), mo
   - `m.haircut('bald')` lo deja calvo; `m.haircut((x0, x1, yc))`, a medio rapar.
   - La marca de enojo sale en su sien izquierda; si la cara mira a la derecha queda tapada: `face=dict(vein='l')` la pasa a la otra.
   - Cada brazo: `dict(p=(x, y, z) de la muñeca, hand='open' | 'relax' | 'fist' | 'point' | 'pinch' | 'cup' | 'claw' | 'thumb' | 'peace', fwd=hacia dónde van los dedos, palm=hacia dónde mira la palma, elbow=hacia dónde se dobla, reach=1.5 si el brazo tiene que llegar más lejos)`.
+- `stage.py`: **lo que comparte el `scene.py` de todos los Shorts en 3D** (el modelo es `../../scab-glue/scene.py`). Con él, un video nuevo solo tiene que escribir sus planos.
+  - `words(HERE, 28)` lee `words.json`; `at(5, 'perfect')` es el segundo del plano en que la frase 5 dice "perfect".
+  - `Blob('drop', '#E0182D', foot='#FFF')`: una bolita con brazos, piernas y las 32 caras (gotas de sangre, piel nueva, costra, pegamento). `B.at(p, s, rot, sq=(aplastar), arms=(…), legs=(…), expr='scream', look=(0, .3))` la pone en su sitio; `facing(n)` la hace mirar hacia `n` y `ground=` apoya sus pies en un suelo que no es plano.
+  - `grab` (un puño que agarra algo), `hinge`, `poke`, `drops` (gotitas), `lathe`, `box`, `corners` (formas), `spring` (rebote), `zoom`, `snap`.
+  - `run([(nombre, segundo, NOMBRE_make, NOMBRE), …], total, luces, here=HERE)`: la línea de comandos de siempre (`--list`, `--fast`, `--at`, `--only`). `G['lit']` cambia las luces en un solo plano.
+- `cloth.py`: **tela de verdad** (sábanas, capas, banderas). `sim(nombre, X0, pins, hits, T)` calcula cómo cae, se dobla y se deja tirar: `pins(t)` son los puntos agarrados y `hits(t)` lo que no puede atravesar (piernas, manos, colchón). `cloth(P[k])` da la pieza de ese cuadro. Unos 3 s de cálculo por segundo de video; queda guardado en `$B3_CACHE`, y **calcularlo antes de lanzar varios procesos a la vez**.
 - `b3.py`: las piezas para construir cualquier cosa. `put` crea un objeto con su contorno (`ink=.022`); `tube`, `ball`, `loft` y `slab` hacen las formas; `field` funde varias en una sola, como plastilina; `light`, `cyc` (fondo liso), `camera`, `render`.
   - `dense` + `piping`: la línea de tinta, del mismo grosor, alrededor de una pieza plana (solapas, cuello de la camisa, un cartel).
 - `fast.py` y `fast3d/`: **nuestro dibujante rápido** (ver más abajo). Hace los fotogramas definitivos: 1080×1920 a 60 por segundo.

@@ -1,6 +1,6 @@
 # How Picking A Scab Glued You To Your Bed 😨 (Short en 3D, con Blender)
 
-**Estado (31 dic 2026): guion escrito; falta la voz del usuario.** Segundo de los cinco Shorts en 3D con contorno, el mismo estilo de `../haircut-ears/`.
+**Estado:** voz del usuario (31 dic) y los 31 planos hechos; saliendo los dibujos definitivos. Segundo de los cinco Shorts en 3D con contorno, el mismo estilo de `../haircut-ears/`.
 
 **Duración: 46 segundos, pedido del usuario** ("lo quiero de 46 segundos"): 150 palabras a la velocidad de voz del corte de pelo (177 palabras = 54,1 s).
 
@@ -22,7 +22,7 @@ cd Mauricio-New-Plantels && python3 tools/script.py ../scab-glue/narration.txt -
 
 | Regla | Cómo la cumple |
 |---|---|
-| 1. El fotograma 0 ya es el desastre | Estás sentado en la cama tirando de la sábana con las dos manos; la sábana no se suelta y la piel de la rodilla se estira como un chicle |
+| 1. El fotograma 0 ya es el desastre | Estás sentado en la cama tirando de la sábana con las dos manos; la sábana no se suelta y el pegamento se estira en hilos hasta la rodilla |
 | 2. La primera frase habla de ti y te pasa algo | "You picked your scab... and now you're glued to your bed." |
 | 3. Un plano por frase, sin pregunta final | 28 frases cortas; acaba en bucle |
 | 4. El tema | Arrancarse una costra: lo hace casi todo el mundo |
@@ -31,40 +31,45 @@ cd Mauricio-New-Plantels && python3 tools/script.py ../scab-glue/narration.txt -
 
 **El bucle:** te saltas la vaselina porque llegas tarde → vuelve la costra → vuelve a picar → levantas una esquina → "You picked your scab... and now you're glued to your bed."
 
-## Borrador de los planos (28 frases, estilo tranquilo: una acción por plano)
+## Los planos (31, con los tiempos de la voz)
 
-| Frase | Qué pasa en pantalla |
-|---|---|
-| You picked your scab... / and now you're glued to your bed. | Tiras de la sábana y la rodilla se estira; en "bed" se te escapa, ¡plas!, y te tumba de espaldas |
-| Last night, your knee itched. | De noche; la costra (un personaje con cara, duro y gruñón) te da golpecitos en la rodilla |
-| So you lifted one corner. | La uña levanta la esquina; la costra abre un ojo |
-| Just one. | Nos miras con el dedo en alto, muy serio |
-| It all came off. | La costra sale volando con cara de susto |
-| It bled a little. | Una gota se asoma por el hueco |
-| You fell asleep. | Roncas |
-| Your blood didn't. | La gota abre los ojos y se pone un casco |
-| It stayed up all night, making glue to plug the hole. | Turno de noche dentro de la rodilla: las gotas remueven un caldero de pegamento |
-| Real glue. | El bote de pegamento, enorme |
-| Surgeons use the same stuff in face-lifts. | Un cirujano le estira la cara a una señora y la deja pegada |
-| Yours is holding a bed sheet. | El pegamento abraza la rodilla con un brazo y la sábana con el otro |
-| And you're late. | El despertador salta delante de tu cara |
-| So you grab it, and pull... | Las dos manos, el tirón, la piel que se estira |
-| Stop! | Todo se congela; una voz sale de la rodilla |
-| Something else is stuck in there. | La cámara entra por debajo de la sábana |
-| While you snored, new skin was tiptoeing across the hole. | Las células nuevas, rosadas, cruzan de puntillas en calcetines |
-| Now it's glued to the sheet, too. | Las mismas, colgando de la sábana por las manos |
-| Rip it, and you start over. | La sábana sube con todas ellas; el hueco se queda vacío |
-| So soak it. | La rodilla entra en un cubo de agua |
-| Warm water softens the glue... and you're free. | El pegamento se relaja como en un jacuzzi y suelta la sábana |
-| Now grease it with petroleum jelly. | Un pegote brillante y una venda por encima |
-| Skin heals faster without a crust. | Carrera: las células rosadas patinan sobre la vaselina; las otras chocan con la costra |
-| But you're late. | El despertador otra vez |
-| You skip that part. | Sales corriendo y el bote se queda en la mesa |
-| Tonight, the crust is back... and it itches. | La costra se asoma y te saluda |
-| That's your skin healing. | Debajo, las células rosadas le hacen cosquillas a la rodilla |
-| So you lift... just one corner... | El dedo se acerca; corte al fotograma 0 |
+Estilo tranquilo: cada plano sigue su frase con una sola acción, lo principal grande y delante, el fondo con detalles pero quieto. El nombre es el de `scene.py`.
 
-Poca sangre y de dibujos: gotas redondas con cara, nada de herida realista.
+| Segundo | Plano | Frase | Qué pasa en pantalla |
+|---|---|---|---|
+| 0,0 | `hook` | You picked your scab... and now you're glued to your bed. | Fotograma 0: gritas y tiras de la sábana con las dos manos; entre la sábana y la rodilla se estiran hilos de pegamento. La cámara se mete en los hilos; en "bed" se te escapa y vuelas contra el cabecero |
+| 3,4 | `itch` | Last night, your knee itched. | De noche, dando cabezadas; la costra (un personaje con cara) abre los ojos, te hace cosquillas y se ríe |
+| 5,2 | `lift` | So you lifted one corner. | Tu uña le levanta la esquina; la costra abre un ojo y se espanta |
+| 6,7 | `one` | Just one. | Nos lo juras con un dedo en alto; la costra no te cree |
+| 7,5 | `off` | It all came off. | La costra sale volando hacia la cámara |
+| 8,8 | `bled` | It bled a little. | Una gota se asoma por el hueco y saluda |
+| 9,8 | `asleep` | You fell asleep. | Te subes la sábana y te duermes |
+| 11,0 | `awake` | Your blood didn't. | Dos ojos en la oscuridad; clic: la lámpara del casco |
+| 12,1 | `stir` | It stayed up all night, … | La gota remueve un caldero mientras vuelan las agujas del reloj |
+| 13,4 | `pour` | … making glue to plug the hole. | Vuelca el caldero y el hueco se llena |
+| 14,9 | `real` | Real glue. | Un bote de pegamento más grande que ella cae a su lado |
+| 16,0 | `lifted` | Surgeons use the same stuff in face-lifts. | Dos toques de pegamento en las sienes y, ¡zas!, la cara de la señora para arriba |
+| 18,4 | `holds` | Yours is holding a bed sheet. | Tu pegamento, con cara de pocos amigos, agarrando la sábana |
+| 19,9 | `late` | And you're late. | El despertador salta delante de ti y se te ponen los pelos de punta |
+| 20,8 | `pull` | So you grab it, and pull... | De lado: tres tirones y los hilos cada vez más largos |
+| 22,3 | `stop` | Stop! | Todo se congela; del pegamento sale un piececito con calcetín |
+| 23,2 | `eyes` | Something else is stuck in there. | Ojos que se abren en la oscuridad, de dos en dos |
+| 24,6 | `snore` | While you snored, … | Roncando bajo la sábana |
+| 25,5 | `tiptoe` | … new skin was tiptoeing across the hole. | Las células nuevas cruzan de puntillas, en calcetines, y una pide silencio |
+| 27,9 | `stuck` | Now it's glued to the sheet, too. | Cuelgan de la sábana por la cabeza |
+| 29,6 | `rip` | Rip it, and you start over. | La sábana se las lleva; el hueco queda vacío y la gota vuelve a ponerse el casco, agotada |
+| 31,1 | `soak` | So soak it. | Una jarra de agua tibia encima |
+| 31,9 | `soften` | Warm water softens the glue… | Al pegamento se le va el enfado, como en un jacuzzi |
+| 33,5 | `free` | … and you're free. | La sábana sale volando |
+| 34,3 | `grease` | Now grease it with petroleum jelly. | Un dedo de vaselina sobre la rodilla, y brilla |
+| 36,0 | `race` | Skin heals faster without a crust. | Las células patinan por la vaselina y sacan a la costra de un empujón |
+| 37,9 | `late2` | But you're late. | El despertador te cae en la cabeza |
+| 38,8 | `skip` | You skip that part. | Sales corriendo; el bote se queda en la mesa |
+| 39,8 | `back` | Tonight, the crust is back... and it itches. | La costra asoma por detrás de la rodilla, se acuesta y vuelve a las cosquillas |
+| 42,4 | `under` | That's your skin healing. | Debajo, las dos orillas de piel se encuentran y se enamoran |
+| 43,7 | `again` | So you lift... just one corner... | El dedo se acerca, la esquina se levanta; corte al fotograma 0 |
+
+Poca sangre y de dibujos: gotas redondas con cara, nada de herida realista. **La piel de la rodilla no se estira** (la primera idea del gancho): en 3D no se entendía y parecía otra cosa; lo que se estira es el pegamento.
 
 ## Lo que cuentan los demás, y qué hacemos nosotros
 
@@ -95,3 +100,31 @@ Leídos en los extractos del buscador, no en las páginas completas.
 | La picazón es parte de la curación | [Cleveland Clinic](https://my.clevelandclinic.org/health/body/scab) |
 
 **Cuidado al dibujar y al hablar:** "softens", no "dissolves" (el agua no disuelve la fibrina). La piel nueva también sale de los folículos del pelo; por eso no decimos "only from the edges".
+
+## Cómo se hizo en 3D
+
+- **Voz:** la segunda de las dos tomas (`voice_raw.mp3`), con `python3 tools/take.py ../scab-glue/voice_raw.mp3 ../scab-glue --level 5 --comma .15 --stop .27 --tempo 1.01` y las pausas de `pauses.json`. 46,08 s.
+- **Planos:** `scene.py` los 31, uno por nombre, cada uno con un zoom claro en la palabra fuerte; `props.py`, las cosas y los personajes. Los momentos salen de `words.json`. Lo que sirve para otros videos está en el kit: `blender3d/stage.py` (personajes bolita, zoom, tiempos) y `blender3d/cloth.py` (la sábana, calculada como tela de verdad: se dobla, cae y no se atraviesa a sí misma).
+- **Montaje:** `gen.js` escribe `video.js` (planos, subtítulos y sonidos).
+
+```bash
+cd Mauricio-New-Plantels
+python3 blender3d/render.py ../scab-glue/scene.py ../scab-glue/frames --fast
+python3 ../scab-glue/scene.py --list --fps 60
+node ../scab-glue/gen.js
+python3 ../scab-glue/song.py "ES_Hide and Sneak - The Fly Guy Five.wav" /tmp/song_cut.wav
+node tools/build.js ../scab-glue/video.js --name scab-glue --best --crf 16 --music /tmp/song_cut.wav --music-vol 0.95 --music-fade 0,0 --out /tmp/scab
+```
+
+**Antes de los dibujos definitivos, el video entero en chiquito** (270×480, 15 por segundo, unos 25 minutos): en movimiento aparecieron fallos que no se ven en imágenes sueltas (una cara que se estiraba sin parar, un trozo de boca que se quedaba en el cuello, la costra que faltaba en "Just one").
+
+**Música:** "Hide and Sneak" (The Fly Guy Five, Epidemic Sound), la misma del corte de pelo, para que la serie se reconozca. **Es de pago: ni la canción ni un video que la lleve se suben al repositorio, que es público.** `song.py` la corta para que cada momento caiga en su sitio (va un 2 % más rápida, que no se nota):
+
+- Suena desde el primer instante, empezando por su entrada más fuerte, y sin ningún efecto encima en el primer medio segundo.
+- Donde tenía que venir el siguiente golpe viene "Stop!" (22,3), y calla hasta los ojos en la oscuridad.
+- De puntillas, su principio, que es lo más callado que tiene.
+- Su momento más grande (1:22,7) cae en "and you're free!" (33,5).
+- Calla con el despertador, y de noche suena apagada, como de lejos.
+- Acaba justo donde empieza el primer trozo: al repetirse el video, la canción sigue como si nada.
+
+**Miniatura:** `cover` en `scene.py` y las palabras en `cover.js` ("JUST A SCAB", como el "JUST A TRIM" del corte de pelo).

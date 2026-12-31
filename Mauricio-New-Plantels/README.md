@@ -226,7 +226,7 @@ Node with Playwright (Chromium), ffmpeg, and Python 3 with numpy. A 45 s short t
 ## Files
 
 - `faces.js`: **one table with Mauricio's 32 faces**, used by the drawn Mauricio (`mauricio.js`) and by the Blender one (`blender3d/mau3d.py`). Change a face there and it changes in both. A page that draws him has to load it before `mauricio.js`; without it he keeps his old faces. A face added in a video (`MAU.EXPR.name = {eyes, brow, mouth…}`) still works.
-- `blender3d/`: **Mauricio in real 3D, made with Blender** (its own `README.md`: how to install it, how to pose him, how long it takes). `../haircut-ears/scene.py` is the first video made with it.
+- `blender3d/`: **Mauricio in real 3D, made with Blender** (its own `README.md`: how to install it, how to pose him, how long it takes). `stage.py` is what every 3D Short shares (word times, ball characters with all the faces, zoom, command line) and `cloth.py` makes real cloth. `../haircut-ears/` is the first video made with it; `../scab-glue/scene.py` is the one to copy for the next.
 - `mauricio.js`: Mauricio (new style). `mauBust` (close-up; `hem: 520` ends the jacket there, for a seated body), `mauFull` (full body), `mauHead`, `hand`, `hairPath` (his hair, to put it on another head), plus the `EXPR`, `POSES` and `GEST` tables.
 - `fx.js`: backgrounds, camera helpers, overlays (speed lines, burst, stamp, banner, big word, arrow, menacing symbols), icons and captions.
 - `cast.js`: the story characters (Arkhipov, captain, commissar, sailors) used by `scene`.

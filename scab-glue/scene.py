@@ -70,10 +70,10 @@ REST_L = dict(p=(-1.08, -.42, 2.05), hand='relax', fwd=(.1, -.9, -.45), palm=(.3
 KNEE = lambda k=0.: camera((-.25, -5.1+.5*k, 3.35-.10*k), (.06, -.4, 2.42), 31)   # near and wide: the knee big, his face behind it
 
 def itch_make(): G = dict(R=Room(), b=scab()); return G
-def itch(G, t):   # 2. Last night, your knee itched.   The scab tickles the knee and laughs
-    Q = G['R']; a = at(2, 'knee'); w = ease(a-.05, a+.25, t); j = math.sin(t*44)*w; k = math.sin(t*31); Q.sit(lift=1+1.6*j, turn=-6+1.5*j, bend=2-6*w, lean=1.5*j)
-    Q.face(t, REST_L, REST_R, 'glue', expr='tired' if t < a-.02 else 'oops', turn=3, nod=2+5*w, tilt=-3+2*j, look=(.05, -.2-.55*w), blink=wink(t, (.30, .36))); q = A(.20*k, 0, .14*k)
-    Q.stick(G['b'], roll=5*k, arms=((-1.25, -.05, -1.05)+q, (1.25, -.05, -1.05)-q), legs=0, expr='evil' if t < a else 'laugh', look=(.1, .6) if t < a else (0, 0), t=t); KNEE(ease(0, 1.6, t)); zoom(ease(at(2, 'itched')-.14, at(2, 'itched')+.18, t), 2.05, Q.g+A(0, 0, .12), (.5, .44))
+def itch(G, t):   # 2. Last night, your knee itched.   He nods off; the scab wakes up, tickles the knee and laughs
+    Q = G['R']; a = at(2, 'knee'); w = ease(a-.05, a+.25, t); j = math.sin(t*44)*w; u = ease(.42, .62, t); k = math.sin(t*31)*u; d = ease(.10, .80, t)*(1-ease(a-.04, a+.06, t)); Q.sit(lift=1+1.6*j, turn=-6+1.5*j, bend=2-6*w-3*d, lean=1.5*j)
+    Q.face(t, REST_L, REST_R, 'glue', expr='tired' if t < .40 else 'sleep' if t < a-.02 else 'oops', turn=3-5*d, nod=2+5*w+13*d, tilt=-3+2*j+9*d, look=(.05, -.2-.55*w)); q = A(.20*k, 0, .14*k)
+    Q.stick(G['b'], s=.185*(1+.12*spring(t-.40, 3, 8)*(t > .40)), roll=5*k+9*(1-u), arms=((-1.25, -.05, -1.05)+q, (1.25, -.05, -1.05)-q), legs=0, expr='sleep' if t < .40 else 'evil' if t < a else 'laugh', look=(.1, .6) if t < a else (0, 0), t=t); KNEE(ease(0, 1.6, t)); zoom(ease(at(2, 'itched')-.14, at(2, 'itched')+.18, t), 2.05, Q.g+A(0, 0, .12), (.5, .44))
 def finger_in(Q, k, push=0., far=(-1.5, -1.0, .9), j=0.):   # his index finger comes to the corner of the scab: k = 0 outside, 1 there
     e = facing(Q.n); c = Q.g+Q.n*(.085+.02*push)+e@A(-.285+.07*push, 0, .02+j); tip = lerp(c+A(*far), c, k); return Q.S.poke(tip, lerp(A(.75, -.10, -.75), A(.96, .16, -.22), k), A(-.1, -.95, -.35), 'l', reach=1.12, elbow=(-1, .1, -.25))
 def lift_make(): Q = Room(); G = dict(R=Q, b=scab()); nail(Q.S.m.arms['l']); return G
@@ -81,9 +81,9 @@ def lift(G, t):   # 3. So you lifted one corner.
     Q = G['R']; a, c = at(3, 'lifted'), at(3, 'one'); k = ease(0, a+.10, t); up = ease(a+.05, c+.30, t); Q.sit(lift=1, bend=-4, lean=1); pe = 6*ease(a+.02, a+.22, t)+27*ease(c-.05, c+.32, t)+1.5*math.sin(t*50)*up
     Q.face(t, finger_in(Q, k, up), REST_R, 'raw', expr='smug' if t < a else 'think', turn=2, nod=9, tilt=5, look=(-.05, -.72))
     Q.stick(G['b'], peel=pe, legs=0, arms=((-1.2, -.35, -.55), (1.2, -.3, -.5)), expr='sleep' if t < a+.06 else 'suspicious' if t < c else 'shock', look=(-.8, .25), t=t); KNEE(.5+.5*ease(0, 1.4, t)); zoom(ease(c-.12, c+.22, t), 2.15, Q.g+A(-.10, 0, .05), (.5, .45))
-def one_make(): return dict(R=Room())
-def one(G, t):   # 4. Just one.   He swears it with one finger up
-    Q = G['R']; a = at(4, 'one'); k = snap(t, .0); S = Q.sit(lift=1, bend=-3); h = lerp(A(-.95, -1.05, 2.4), A(-1.02, -1.45, 3.12), k); Q.face(t, S.wrist(h+A(0, 0, .05*knock(t-a, 5, 9)), (.05, -.05, 1), (.35, -1, 0), 'point', elbow=(-1, .1, -.8), reach=1.1), REST_R, 'raw', expr='determined', turn=-2, nod=-2+5*knock(t-a, 4, 8), tilt=-3, look=(0, 0)); camera((-.15, -7.4, 3.9), (-.22, 0, 2.95), 47); zoom(snap(t, a-.05), 1.30, (-.42, 0, 3.45), (.5, .44))
+def one_make(): return dict(R=Room(), b=scab())
+def one(G, t):   # 4. Just one.   He swears it with one finger up; the scab, with its corner open, does not believe him
+    Q = G['R']; a = at(4, 'one'); k = snap(t, .0); S = Q.sit(lift=1, bend=-3); h = lerp(A(-.95, -1.05, 2.4), A(-1.02, -1.45, 3.12), k); Q.face(t, S.wrist(h+A(0, 0, .05*knock(t-a, 5, 9)), (.05, -.05, 1), (.35, -1, 0), 'point', elbow=(-1, .1, -.8), reach=1.1), REST_R, 'raw', expr='determined', turn=-2, nod=-2+5*knock(t-a, 4, 8), tilt=-3, look=(0, 0)); Q.stick(G['b'], peel=31+4*knock(t-a, 4, 7), legs=0, arms=((-1.2, -.35, -.55), (1.2, -.3, -.5)), expr='shock' if t < a-.05 else 'suspicious', look=(-.75, .75), t=t); camera((-.15, -7.4, 3.9), (-.22, 0, 2.95), 47); zoom(snap(t, a-.05), 1.20, (-.25, -1.2, 2.55), (.5, .45))
 def off_make(): G = dict(R=Room(), b=scab()); return G
 def off(G, t):   # 5. It all came off.   It jumps off the knee, straight at us
     Q = G['R']; a, c = at(5, 'all'), at(5, 'off'); k = clamp((t-a)/(c+.10-a)); f = t-a; Q.sit(lift=1+5*knock(f, 4, 7), bend=-3+7*spring(f, 3, 8), lean=2)
@@ -109,7 +109,7 @@ class Bedtime:
     def hits(self, t): S = self.R; B = np.array((Euler((0, 0, R(-6))).to_matrix()@Euler((R(-1), 0, 0)).to_matrix())); w = lambda x: S.HIP+B@x; L = S.S.L; be = self.pose(max(t, 0))['bend']; return [('floor', 0.), ('capsule', A(-.42, -.1, .36), A(-.75, -3.3, .26), .33), ('capsule', S.HIP, w(L.K), .34), ('capsule', w(L.K), w(L.F), .27), ('ball', w(L.K), .30), ('capsule', w(L.F), w(L.F+A(0, -.55, -.06)), .15), ('capsule', A(0, 0, .4), A(0, 1.55*math.sin(R(be)), .3+1.55*math.cos(R(be))), .64)]
     def sheet(self): x = np.stack([self.a-self.W/2+.05, -self.b-2.70, 0*self.a+.72], -1); return sim('bedtime', x, self.pins, self.hits, T=self.T, settle=.8, sub=12, drag=3.2, key=inspect.getsource(Bedtime))
     def show(self, t, **face):
-        Q = self.R; S = Q.sit(lift=1, bend=self.pose(t)['bend']); L_, R_ = self.grip(t); sheet(self.P[min(len(self.P)-1, round(t*60))], self.W, self.H); up, F = A(1, 0, 0), A(0, .55, -.55); Q.face(t, S.hand(L_, up, F, 'l', reach=1.15), S.hand(R_, up, F, 'r', reach=1.15), 'raw', **face); return Q
+        Q = self.R; S = Q.sit(lift=1, bend=self.pose(t)['bend']); L_, R_ = self.grip(t); sheet(self.P[min(len(self.P)-1, round(t*60))], self.W, self.H); up, F = A(1, 0, 0), A(0, -.75, -.30); Q.face(t, S.hand(L_, up, F, 'l', reach=1.15), S.hand(R_, up, F, 'r', reach=1.15), 'raw', **face); show(bpy.data.objects['leg-1.s'], t < .80); return Q
 def zzz(name, p, k, s=.30): o = text(name, 'Z', p, s*(.6+.6*k), (90, 0, -12), None, flat('zz', '#FFFFFF')); o.hide_render = not 0 < k < 1
 def asleep_make(): return dict(B=Bedtime())
 def asleep(G, t):   # 7. You fell asleep.
@@ -169,7 +169,7 @@ def soak(G, t):   # 20. So soak it.
     still(G, t, dict(expr='determined' if t < a else 'calm', turn=4, nod=8, tilt=-3, look=(.1, -.7)), body=dict(bend=-2, lean=2), arms=lambda S, p: dict(l=REST_L, r=S.hand(h, B@A(0, 0, 1), A(-.9, -.35, 0), 'r', reach=1.25))); pour(t, tip, end, a, .62); KNEE(.2); zoom(ease(at(20, 'it')-.12, at(20, 'it')+.2, t), 1.65, p['g0']+A(.05, 0, .25), (.5, .45))
 def soften_make(): return dict(T=Tug(pull1, SLIP, REST+.05, 'hook').make(), g=glueman())
 def soften(G, t):   # 21a. Warm water softens the glue   … and it lets go
-    T = G['T']; a, c = at(21, 'softens'), at(21, 'glue'); k = ease(a-.05, c+.05, t); f = ease(c-.05, c+.40, t); p = still(G, t, dict(expr='wow', turn=3, nod=8, look=(.05, -.7)), strings=False, body=dict(bend=-1), arms=dict(l=REST_L, r=REST_R)); m = p['g0']+A(.02, -.10, .10-.06*k); glueblob(G, m, .235, (.10*math.sin(t*5), 0, 1), t, p['g0']+A(-.24-.10*f, -.16, .10-.12*k-.25*f) if f < .5 else None, sq=(1+.16*k, 1, 1-.26*k), expr='rage' if t < .22 else 'shock' if t < .42 else 'calm' if t < c else 'love' if t < 0 else 'innocent', look=(0, .3))
+    T = G['T']; a, c = at(21, 'softens'), at(21, 'glue'); k = ease(a-.05, c+.05, t); f = ease(c-.05, c+.40, t); p = still(G, t, dict(expr='wow', turn=3, nod=8, look=(.05, -.7)), strings=False, body=dict(bend=-1, lean=-8), arms=dict(l=REST_L, r=REST_R)); m = p['g0']+A(.02, -.10, .10-.06*k); glueblob(G, m, .235, (.10*math.sin(t*5), 0, 1), t, p['g0']+A(-.24-.10*f, -.16, .10-.12*k-.25*f) if f < .5 else None, sq=(1+.16*k, 1, 1-.26*k), expr='rage' if t < .22 else 'shock' if t < .42 else 'calm' if t < c else 'love' if t < 0 else 'innocent', look=(0, .3))
     e = m+A(.03, 0, .26-.08*k); tip = m+A(.12, 0, 1.6); stream('stream', [tip, lerp(tip, e, .4)+A(-.02, 0, 0), e], .085, .075, t); splash('splash', e, t, r=.035, v=1.3, up=1.9); steam('steam', m+A(0, .12, .30), t, k, s=.62); camera((-.05, -5.0, 3.2), (.06, -.4, 2.36), 31); zoom(ease(a-.10, a+.30, t), 1.9, m+A(0, 0, .10), (.5, .46))
 class Flag(Tug):   # the corner comes off the knee and he waves the sheet
     def __init__(self): super().__init__(pull1, SLIP, REST+.05, 'hook'); self.T2 = .90
@@ -205,12 +205,12 @@ def feet(p, s): return A(p[0], p[1], hill(p[0], p[1])+1.72*s)   # where the midd
 def awake_make(): soil(); leghairs(); sky(); return dict(b=drop(hat=True), lit=awakelight, was=[None])
 def awakelight(): macronight(); light('lamp', (0, -2.2, 2.9), (0, -9, 2.4), 260, .5, '#FFF0B0')
 def awake(G, t):   # 8. Your blood didn't.   Two eyes in the dark; click: the lamp of the helmet
-    a = at(8, "didn't"); on_ = t >= a; p = feet((0, -.9), 1.02)+A(0, 0, .22+.10*spring(t-a, 3, 9)); G['b'].at(p, 1.02, (0, 0, 3*knock(t-a, 4, 8)), arms=((-1.35, -.3, -.5), (1.35, -.3, -.5)) if not on_ else ((-1.2, -.55, -.35), (1.05, -.70, .78-.55*ease(a+.12, a+.34, t))), expr='wow' if t < a+.10 else 'determined', look=(.75*math.sin((t-.2)*9), 0) if not on_ else (0, 0), t=t)
+    a = at(8, "didn't"); on_ = t >= a; p = feet((0, -.9), 1.02)+A(0, 0, .22+.10*spring(t-a, 3, 9)); G['b'].at(p, 1.02, (0, 0, 3*knock(t-a, 4, 8)), arms=((-1.35, -.3, -.5), (1.35, -.3, -.5)) if not on_ else ((-1.2, -.55, -.35), (1.05, -.70, .78-.55*ease(a+.12, a+.34, t))), expr='sleep' if not on_ else 'wow' if t < a+.10 else 'determined', t=t)
     S = 1.02*1.13; k = snap(t, .14)*(1-wink(t, (.42, .47)))
     for i, s in enumerate((-1, 1)):   # in the dark only the eyes can be seen
-        e = p+A(s*.352*S, -1.06*S, .10*S); o = put('eyeb%d' % i, *ball(e, (.31*S, .03, .33*S*max(k, .02)), 40, 24), flat('eyew', '#FFFFFF', 1.), None); q = put('eyep%d' % i, *ball(e+A(.10*S*math.sin((t-.2)*9), -.04, 0), (.12*S, .02, .12*S*max(k, .02)), 30, 18), flat('ink1', INK), None); show(o, not on_); show(q, not on_)
+        e = p+A(s*.352*S, -1.06*S, .10*S); o = put('eyeb%d' % i, *ball(e, (.31*S, .03, .33*S*max(k, .02)), 40, 24), flat('eyew', '#FFFFFF', 1.), None); q = put('eyep%d' % i, *ball(e+A(.10*S*math.sin((t-.2)*9), -.04, 0), (.12*S, .02, .12*S*max(k, .02)), 30, 18), flat('ink1', INK), None); show(o, not on_ and k > .06); show(q, not on_ and k > .06)
     for n, e in (('key', 520), ('fill', 330), ('back', 520), ('lamp', 260)):
-        if n in bpy.data.objects: bpy.data.objects[n].data.energy = e if on_ else .6
+        if n in bpy.data.objects: bpy.data.objects[n].data.energy = e if on_ else .6 if n != 'lamp' else 1e-4
     world('#5C7BE0', .42 if on_ else .012); show(bpy.data.objects['drop.helmet.g'], on_)
     if G['was'][0] not in (None, on_): import fast; fast.forget()   # the light changes all at once
     G['was'][0] = on_; camera((0, -11.2, 3.2), (0, 0, 1.55), 45+4*ease(0, .5, t)); zoom(snap(t, a-.02), 1.45, p+A(0, -.6, .35), (.5, .43))
@@ -220,7 +220,7 @@ def stir(G, t):   # 9a. It stayed up all night   … stirring, while the hands o
     p = feet((1.22, -3.2), .80); s = .80*1.13; h = lambda q: (q-p)/s; G['b'].at(p+A(.05*math.cos(w), 0, 0), .80, (0, 4*math.cos(w), -8), arms=(h(g), h(g-u*.42)), ground=FLOOR, expr='determined' if t < a else 'tired' if t < a+.35 else 'deadpan', look=(-.6, -.1), t=t); ring('clock', A(-.15, -2.2, 5.05), rot(6, 0, 0), 1.75, t, 0., 11+t*5.6, 60*t*5.6); camera((.18, -12.4, 4.3), (.24, 0, 2.05), 44); zoom(ease(at(9, 'night')-.14, at(9, 'night')+.2, t), 1.38, A(.62, -3, 2.55), (.5, .44))
 def pour_make(): soil(); leghairs(); sky(9.); pot(); return dict(b=drop(hat=True), lit=lambda: (macronight(1.15), light('glow', (0, -3.6, 3.2), (0, 0, 0), 70, 1.2, '#FFB84A')))
 def pourglue(G, t):   # 9b. making glue to plug the hole.
-    a, c = at(9, 'glue'), at(9, 'hole'); k = ease(a-.28, a+.05, t); o = A(-2.05, .35, hill(-2.05, .35)+.42); B = rot(0, 8+82*k, 0); place(bpy.data.objects['pot'], o, B, .92); lipp = o+B@A(.98, 0, 1.24)*.92; f = ease(a-.05, a+.12, t); lv = lerp(-1.05, .02, ease(a+.05, c+.10, t)); end = A(-.35, .10, lv); bot = lerp(lipp, end, f); run_ = 1-ease(c-.02, c+.22, t); show(bpy.data.objects['pot.g'], k < .5)
+    a, c = at(9, 'glue'), at(9, 'hole'); k = ease(a-.28, a+.05, t); o = A(-2.15, .35, hill(-2.15, .35)+.42+.95*ease(a-.36, a-.05, t)); B = rot(0, 8+82*k, 0); place(bpy.data.objects['pot'], o, B, .92); lipp = o+B@A(.98, 0, 1.24)*.92; f = ease(a-.05, a+.12, t); lv = lerp(-1.75, .02, ease(a+.05, c+.10, t)); end = A(-.35, .10, lv); bot = lerp(lipp, end, f); run_ = 1-ease(c-.02, c+.22, t); show(bpy.data.objects['pot.g'], k < .5)
     stream('stream', [lipp-A(.10, 0, .05), lerp(lipp, bot, .22)+A(.16, 0, .10), lerp(lipp, bot, .6)+A(.12, 0, .05), bot], max(.24*f*run_, .004), max(.17*f*run_, .004), t, amber()); fluid('lake', lv, t); p = feet((-3.15, .75), .82)+A(.10*k, 0, .06*math.sin(t*20)*k); s = .82*1.13; h = lambda q: (q-p)/s; G['b'].at(p, .82, (0, 14*k, 16), arms=(h(o+B@A(-.95, -.35, .75)*.92), h(o+B@A(-.80, -.60, .35)*.92)), ground=FLOOR, expr='determined' if t < c-.05 else 'happy', look=(.7, -.4), t=t)
     camera((-.80, -10.8, 6.6), (-1.0, .3, .62), 44); zoom(ease(c-.14, c+.22, t), 1.45, A(-.35, -.2, .35), (.5, .44)); glint(A(.75, -1.6, .45), t, c+.10, .32, .75)
 def eyes_make(): cyc('#0C1236', 6, -6); return dict(lit=lambda: world('#26337A', .8))
@@ -241,23 +241,23 @@ def tiptoe(G, t):   # 17b. new skin was tiptoeing across the hole.
 def stuck_make(): soil(raw=.9, pink=.25); leghairs(); return dict(c=[Cell('c%d' % i, sock=SOCKS[i]) for i in range(3)], lit=macroday)
 HANG = [(-1.18, -.9, .70), (.30, -1.3, .86), (1.55, -.5, .66)]
 def hang(G, t, up, faces, swing=1., glue=True):   # the new skin hangs from the sheet by its hair; up: how high the sheet is
-    zs = 4.55+up; sky(zs/1.10, 9., sag=0., t=0.)
+    zs = 4.55+up; o = sky(zs/1.10, 9., sag=0., t=0.); W = np.zeros(len(o.data.vertices)*3); o.data.vertices.foreach_get('co', W); W = W.reshape(-1, 3); W = W[W[:, 2] > zs-1.2]
     for i, (c, (x, y, s)) in enumerate(zip(G['c'], HANG)):
-        w = math.sin(t*9+i*2.1)*swing; top = A(x, y, zs+.10*math.sin(x*.92+.5+2.2*.55)); p = A(x+.10*w, y, zs-1.25-1.13*s-.10*(i % 2)); f = math.sin(t*26+i*2); c.at(p, s, (0, 7*w, -4*w), sq=(.96, .96, 1.08), legs=((-.42, -.15-.25*f, -1.50+.12*f), (.42, -.15+.25*f, -1.50-.12*f)), arms=((-1.30, -.25, .55+.25*f), (1.30, -.25, .55-.25*f)), t=t, **faces[i])
-        if glue: goo('goo%d' % i, p+A(0, 0, 1.13*s*1.02), top, (0, 0, 1), (0, 0, -1), ra=.42*s, rb=.55*s, n=7, thick=.17*s, thin=.07*s, sag=.0, seed=i+2, t=t)
+        w = math.sin(t*9+i*2.1)*swing; d2 = (W[:, 0]-x)**2+(W[:, 1]-y)**2; q4 = np.argsort(d2)[:4]; top = A(x, y, np.average(W[q4, 2], weights=1/(d2[q4]+1e-4))-.015); p = A(x+.10*w, y, zs-1.25-1.13*s-.10*(i % 2)); f = math.sin(t*26+i*2); c.at(p, s, (0, 7*w, -4*w), sq=(.96, .96, 1.08), legs=((-.42, -.15-.25*f, -1.50+.12*f), (.42, -.15+.25*f, -1.50-.12*f)), arms=((-1.30, -.25, .55+.25*f), (1.30, -.25, .55-.25*f)), t=t, **faces[i])
+        if glue: goo('goo%d' % i, p+A(0, 0, 1.13*s*1.02), top, (0, 0, 1), (0, 0, -1), ra=.34*s, rb=.50*s, n=4, thick=.30*s, thin=.11*s, sag=.0, seed=i+2, t=t)
 def stuck(G, t):   # 18. Now it's glued to the sheet too.   The sheet goes up a little and the new skin hangs from it
     a, c = at(18, 'glued'), at(18, 'too'); up = -1.15*(1-snap(t, a-.05))+.10*math.sin(t*8); F = [dict(expr='nervous' if t < a else e, look=l) for e, l in (('oops', (.6, -.2)), ('shock' if t < c else 'cry', (0, -.6) if t < c else (0, 0)), ('scream', (-.5, -.3)))]; hang(G, t, up, F); camera((0, -11.6, 2.6), (.15, 0, 2.05), 45); zoom(ease(c-.12, c+.22, t), 1.62, A(.30, -1.3, 2.85), (.5, .44))
 def rip_make(): soil(); leghairs(); return dict(c=[Cell('c%d' % i, sock=SOCKS[i]) for i in range(3)], b=drop(hat=True), lit=macroday)
 def rip(G, t):   # 19. Rip it and you start over.   All of them fly away with the sheet; the drop looks out of the empty hole
-    a, b, c = at(19, 'rip'), at(19, 'start'), at(19, 'over'); f = clamp((t-a-.10)/.42); up = 16*f**2.2; hang(G, t, .10*math.sin(t*8)*(1-f)-.12*math.sin(math.pi*clamp((t-a+.02)/.12))+up, [dict(expr='scream', look=(0, -.4))]*3); k = snap(t, b-.22); s = 1.0; p = A(0, -.6, hill(0, -.6)+1.72*s+.28-2.7*(1-k)); sg = ease(c+.02, c+.24, t)
+    a, b, c = at(19, 'rip'), at(19, 'start'), at(19, 'over'); f = clamp((t-a-.10)/.42); up = 16*f**2.2; hang(G, t, .10*math.sin(t*8)*(1-f)-.12*math.sin(math.pi*clamp((t-a+.02)/.12))+up, [dict(expr='scream', look=(0, -.4))]*3); k = snap(t, b-.22); s = 1.0; p = A(0, -.6, hill(0, -.6)+1.72*s+.28-3.7*(1-k)); sg = ease(c+.02, c+.24, t)
     G['b'].at(p-A(0, 0, .10*sg), s, (4*sg, 0, 3*math.sin(t*3)), sq=(1+.03*sg, 1, 1-.04*sg), arms=((-1.35, -.3, -.55-.20*sg), (1.35, -.3, -.55-.20*sg)), expr='shock' if t < b+.10 else 'deadpan' if t < c else 'tired', look=(0, .8) if t < b+.10 else (0, .1), t=t); camera((0, -11.6, 3.0), (.10, 0, 1.75), 45); zoom(ease(c-.14, c+.2, t), 1.55, p+A(0, -.6, .30), (.5, .44))
 def race_make(): return dict(c=[Cell('c%d' % i, sock=SOCKS[i]) for i in range(2)], s=scab(), lit=macroday, x=(leghairs(), sky()))
 def race(G, t):   # 23. Skin heals faster without a crust.   On the jelly the new skin slides, and the crust flies out of the way
     a, b, c = at(23, 'heals'), at(23, 'without'), at(23, 'crust'); q = ease(a, c+.30, t); soil(dent=.42, raw=.75, pink=.15+.72*q, shiny=1.); hit = c-.06; u = t-hit; k = clamp((t+.05)/(hit+.05)); j = math.sin(t*30)
-    x = lerp(-5.6, -1.05, k**.9) if u < 0 else lerp(-1.05, -.72, ease(0, .25, u)); y = lambda x: float(hill(x, -1.0, .42))
-    for i, (g, sd) in enumerate(zip(G['c'], (1, -1))): X = x*sd; g.at(A(X, -1.0-.2*i, y(X)+1.56*.80), .80, (0, 15*sd*(1-ease(0, .2, u)) if u > 0 else 15*sd+2*j, 24*sd*(1-ease(0, .2, u)) if u > 0 else 24*sd), legs=((-.40, -.45, -1.32), (.40, .15, -1.32)) if u < 0 else ((-.38, -.1, -1.40), (.38, -.1, -1.40)), arms=((-1.15, -.55, .30+.1*j), (1.15, -.55, .30-.1*j)) if u < 0 else (((-1.25, -.3, -.2), (1.02, -.75, .55)) if sd > 0 else ((-1.02, -.75, .55), (1.25, -.3, -.2))), expr='happy' if u < 0 else 'laugh', look=(.4*sd, 0), t=t)
+    x = -2.75+.05*math.sin(t*19)+1.70*ease(a-.02, hit, t)**1.5 if u < 0 else lerp(-1.05, -.72, ease(0, .25, u)); y = lambda x: float(hill(x, -1.0, .42))
+    for i, (g, sd) in enumerate(zip(G['c'], (1, -1))): X = x*sd; g.at(A(X, -1.0-.2*i, y(X)+1.56*.80), .80, (0, 15*sd*(1-ease(0, .2, u)) if u > 0 else 15*sd+2*j, 24*sd*(1-ease(0, .2, u)) if u > 0 else 24*sd), legs=((-.40, -.15-.40*j, -1.36+.10*abs(j)), (.40, -.15+.40*j, -1.36+.10*abs(j))) if u < 0 else ((-.38, -.1, -1.40), (.38, -.1, -1.40)), arms=((-1.15, -.55, .30+.1*j), (1.15, -.55, .30-.1*j)) if u < 0 else (((-1.25, -.3, -.2), (1.02, -.75, .55)) if sd > 0 else ((-1.02, -.75, .55), (1.25, -.3, -.2))), expr='happy' if u < 0 else 'laugh', look=(.4*sd, 0), t=t)
     s = 1.02; p0 = A(0, .55, y(0)+1.62*s+.05)
-    if u < 0: G['s'].at(p0, s, (0, 2*math.sin(t*4), 0), arms=((-1.25, -.55, -.50), (1.25, -.55, -.50)), expr='angry' if t < b else 'suspicious' if t < c-.22 else 'shock', look=(.8*math.sin(t*5), 0) if t < c-.22 else (0, 0), t=t)
+    if u < 0: G['s'].at(p0+A(0, 0, .13*abs(math.sin(t*11))*(t < b)), s, (0, 5*math.sin(t*11), 0), arms=((-1.25, -.55, -.50), (1.25, -.55, -.50)), expr='angry' if t < b else 'suspicious' if t < c-.22 else 'shock', look=(.8*math.sin(t*5), 0) if t < c-.22 else (0, 0), t=t)
     else: G['s'].at(p0+A(1.6*u, 1.2*u, 8.6*u-4.*u*u), s, (0, 420*u, 0), arms=((-1.45, -.1, .7), (1.45, -.1, .7)), legs=((-.6, -.3, -1.35), (.6, -.3, -1.35)), expr='scream', t=t)
     camera((0, -12.0, 5.0), (0, 0, 1.30), 47); zoom(ease(c-.20, c+.12, t), 1.32, A(0, -.8, 1.75), (.5, .45))
 def under_make():
@@ -269,16 +269,16 @@ def under(G, t):   # 27. That's your skin healing.   Under the crust the new ski
 # ---------------------------------------------------------------- real glue
 def real_make(): cyc('#58C9BE', 3.2, 0); bottle(); return dict(b=drop(hat=True), lit=lambda: (world('#EAFBFF', .66), light('key', (-6, -9, 10), (0, 0, 2), 900, 4, '#FFF3E0'), light('fill', (7, -8, 5), (0, 0, 2), 420, 6, '#DCE8FF'), light('rim', (4, 2, 8), (0, 0, 2.5), 360, 2.5)))
 def real(G, t):   # 10. Real glue.   A bottle as big as a house lands next to the drop
-    a = at(10, 'glue'); h = .13; k = clamp(t/h); u = t-h; z = 7*(1-k*k); sq_ = 1-.13*knock(u, 3.6, 7) if u > 0 else 1.06; place(bpy.data.objects['bottle'], (.52, 0, z), rot(0, 3.0*knock(u, 2.6, 5), 8), (1.05/math.sqrt(sq_), 1.05/math.sqrt(sq_), 1.05*sq_)); s = .70; hop = .50*max(0, math.sin(math.pi*clamp(u/.30)))*(u > 0); p = A(-1.12, -1.15, 1.72*s+hop); up = ease(a-.05, a+.15, t)
-    G['b'].at(p, s, (0, -4*up, 14), sq=(1+.05*knock(u-.3, 4, 9), 1, 1-.05*knock(u-.3, 4, 9)), arms=((-1.25, -.45, -.30), (1.38, .10, .35+.35*up)), expr='shock' if t < a-.05 else 'smug', look=(.8, .5) if t < a-.05 else (0, 0), t=t); camera((0, -13.5, 4.2), (-.06, 0, 2.02), 53+1.5*ease(0, 1, t)); zoom(ease(a-.10, a+.22, t), 1.42, A(.18, -.6, 1.78), (.5, .45))
+    a = at(10, 'glue'); h = .13; k = clamp(t/h); u = t-h; z = 7*(1-k*k); sq_ = 1-.13*knock(u, 3.6, 7) if u > 0 else 1.06; place(bpy.data.objects['bottle'], (.52, 0, z), rot(0, 3.0*knock(u, 2.6, 5), 8), (1.05/math.sqrt(sq_), 1.05/math.sqrt(sq_), 1.05*sq_)); s = .70; hop = .50*max(0, math.sin(math.pi*clamp(u/.30)))*(u > 0); p = A(-1.04, -1.15, 1.72*s+hop); up = ease(a-.05, a+.15, t)
+    G['b'].at(p, s, (0, -4*up, 14), sq=(1+.05*knock(u-.3, 4, 9), 1, 1-.05*knock(u-.3, 4, 9)), arms=((-1.25, -.45, -.30), (1.38, .10, .35+.35*up)), expr='shock' if t < a-.05 else 'smug', look=(.8, .5) if t < a-.05 else (0, 0), t=t); camera((0, -13.5, 4.2), (-.06, 0, 2.02), 53+1.5*ease(0, 1, t)); zoom(ease(a-.10, a+.22, t), 1.26, A(-.13, -.6, 1.95), (.5, .45))
 def lifted_make():
-    cyc('#BFE6EA', 3.6, -2); L_, S_ = lady(), surgeon(); S_.m = None; return dict(l=L_, s=S_)
+    cyc('#BFE6EA', 3.6, -2); L_, S_ = lady(), surgeon(); return dict(l=L_, s=S_, H0=L_.H.matrix_local.copy())
 def lifted(G, t):   # 11. Surgeons use the same stuff in face-lifts.   Two dabs of glue, and up goes her face
-    L_, S_ = G['l'], G['s']; a, b, c = at(11, 'use'), at(11, 'stuff'), at(11, 'facelifts'); k = snap(t, c-.02) if t > c-.02 else 0.; Zl = -1.0; L_.m = None; S_.root.location = (0, .95, -.10); L_.root.location = (0, -.55, Zl)
-    face = dict(expr='sad' if t < a else 'suspicious' if t < c-.03 else 'shock' if t < c+.30 else 'starstruck', look=(0, .1) if t < c-.03 else (0, 0), face=dict(sweat=0)); HL, HR = [dict(p=(s*.62, -.70, 1.72), hand='relax', fwd=(-s*.7, -.7, 0), palm=(0, .2, -1)) for s in (-1, 1)]; L_.pose(t=t, nod=2-4*k, l=HL, r=HR, **face); L_.H.matrix_local = L_.H.matrix_local@Matrix.Translation((0, 0, -.55))@Matrix.Diagonal((1-.10*k, 1, 1+.34*k, 1))@Matrix.Translation((0, 0, .55)) if 'H0' not in G else L_.H.matrix_local
-    M = np.array(L_.headM()); tp = [(M@np.append(A(s*.80, -.62, .28), 1))[:3]+A(0, -.55, Zl) for s in (-1, 1)]; d1, d2 = ease(a-.05, a+.12, t), ease(b-.30, b-.12, t)
+    L_, S_ = G['l'], G['s']; a, b, c = at(11, 'use'), at(11, 'stuff'), at(11, 'facelifts'); k = snap(t, c-.02) if t > c-.02 else 0.; Zl = -1.0; S_.root.location = (0, .95, -.10); L_.root.location = (0, -.55, Zl)
+    face = dict(expr='sad' if t < a else 'suspicious' if k < .6 and t < c+.2 else 'shock' if t < c+.30 else 'starstruck', look=(0, .1) if t < c-.03 else (0, 0), face=dict(sweat=0)); HL, HR = [dict(p=(s*.62, -.70, 1.72), hand='relax', fwd=(-s*.7, -.7, 0), palm=(0, .2, -1)) for s in (-1, 1)]; L_.pose(t=t, nod=2-4*k, bend=7*ease(c-.14, c, t), l=HL, r=HR, **face); [show(o, face['expr'] != 'shock') for o in bpy.data.objects if o.name.startswith((L_.n+'.lapel', L_.n+'.collar', L_.n+'.vee'))]; UP = Matrix.Translation((0, -.10*k, -1.7))@Matrix.Diagonal((1-.10*k, 1, 1+.32*k, 1))@Matrix.Translation((0, 0, 1.7)); L_.H.matrix_local = G['H0']@UP   # her chin stays where it is
+    M = np.array(L_.headM()@UP); tp = [(M@np.append(A(s*.80, -.62, .28), 1))[:3]+A(0, -.55, Zl) for s in (-1, 1)]; d1, d2 = ease(a-.05, a+.12, t), ease(b-.30, b-.12, t)
     for i, (s, q, d) in enumerate(zip((-1, 1), tp, (d1, d2))): n_ = n1(A(s*.8, -.62, .28)); o = put('dab%d' % i, *spot(q, n_, .17*d+.001, .07, 3+i), amber(), None, ink=.012); show(o, d > .02)
-    lift_ = A(0, 0, .62)*k; tgt = [q+n1(A(s*.8, -.5, .28))*.10+lift_*.55 for s, q in zip((-1, 1), tp)]; far = [A(-1.55, -.75, 3.4), A(1.55, -.75, 3.4)]; ks = (ease(.05, a, t), ease(.30, b-.18, t)); arm = lambda i, s: poke(lerp(far[i], tgt[i], ks[i])-A(0, .95, -.10), A(-s*.72, -.45, -.52), A(-s*.3, .3, -.9), 'lr'[i], reach=1.25, elbow=(s*1, .1, .1)); S_.pose('determined' if t < c else 'happy', t=t, nod=13, look=(0, -.6), l=arm(0, -1), r=arm(1, 1))
+    tgt = [q+n1(A(s*.8, -.5, .28))*.10 for s, q in zip((-1, 1), tp)]; far = [A(-1.55, -.75, 3.4), A(1.55, -.75, 3.4)]; ks = (ease(.05, a, t), ease(.30, b-.18, t)); arm = lambda i, s: poke(lerp(far[i], tgt[i], ks[i])-A(0, .95, -.10), A(-s*.72, -.45, -.52), A(-s*.3, .3, -.9), 'lr'[i], reach=1.25+.5*k, elbow=(s*1, .1, .1)); S_.pose('determined' if t < c else 'happy', t=t, nod=13, look=(0, -.6), l=arm(0, -1), r=arm(1, 1))
     camera((0, -10.4, 4.5), (0, 0, 3.95), 46); zoom(ease(c-.12, c+.2, t), 1.30, A(0, -.6, 3.75), (.5, .44))
 LIST = [('hook', 0, hook_make, hook), ('itch', cut(2), itch_make, itch), ('lift', cut(3), lift_make, lift), ('one', cut(4), one_make, one), ('off', cut(5), off_make, off), ('bled', cut(6), bled_make, bled), ('asleep', cut(7), asleep_make, asleep), ('awake', cut(8), awake_make, awake),
         ('stir', cut(9), stir_make, stir), ('pour', cut(9, 'making'), pour_make, pourglue), ('real', cut(10), real_make, real), ('lifted', cut(11), lifted_make, lifted), ('holds', cut(12), holds_make, holds), ('late', cut(13), late_make, late), ('pull', cut(14), pull_make, pull), ('stop', cut(15), stop_make, stop),
@@ -287,4 +287,6 @@ LIST = [('hook', 0, hook_make, hook), ('itch', cut(2), itch_make, itch), ('lift'
 TOTAL = 46.08
 NIGHT = {'itch', 'lift', 'one', 'off', 'bled', 'asleep', 'snore', 'back', 'again'}
 def lights(): night() if sys.argv[1] in NIGHT else day()
-if __name__ == '__main__': run(LIST, TOTAL, lights, here=HERE)
+def cover(G, t):   # the cover: the first picture, lower down, with room for the words (python3 scene.py cover cover3d --fast --size 1080x1920 --spp 24 --at 0)
+    hook(G, .60); camera(A(-.12, -9.0, 4.6), A(-.30, 0, 3.36), 44)
+if __name__ == '__main__': run(LIST, TOTAL, lights, extra=[('cover', 0., .06, hook_make, cover)], here=HERE)
