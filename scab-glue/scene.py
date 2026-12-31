@@ -16,6 +16,18 @@ W, H, NW, NH, GA, GB = 3.7, 4.6, 62, 76, 3.42, .28   # the sheet, its points, an
 _a, _b = np.meshgrid(np.linspace(0, W, NW), np.linspace(0, H, NH), indexing='ij')
 def patch(ca, cb, r): i, j = np.nonzero((_a-ca)**2+(_b-cb)**2 < r*r); return i, j, (_a[i, j]-ca)[:, None], (_b[i, j]-cb)[:, None]
 PG, PR, PL = patch(GA, GB, .20), patch(GA-.58, .16, .11), patch(GA-1.16, .20, .15)
+def over_wrists(X, m, hands):   # where a wrist came through the sheet, the sheet goes in front of it and the cloth around follows
+    from scipy.spatial import cKDTree
+    bpy.context.view_layer.update(); X = X.astype('f8'); x, y, z = X[..., 0], X[..., 1].copy(), X[..., 2]; need = 0*y; free = np.ones(z.shape, bool)
+    for s, h in zip('rl', hands):
+        P = []
+        for k in ('cuff'+s, 'sleeve'+s, 'h%s.fist' % s): o = bpy.data.objects[m.n+'.'+k]; v = np.empty(len(o.data.vertices)*3, 'f4'); o.data.vertices.foreach_get('co', v); M = np.array(o.matrix_world); P.append(v.reshape(-1, 3)@M[:3, :3].T+M[:3, 3])
+        P = np.concatenate(P); P = P[P[:, 2] < h[2]-.10]; free &= ~((abs(x-h[0]) < .40) & (z > h[2]-.05))
+        d, i = cKDTree(P[:, [0, 2]]).query(np.stack([x, z], -1).reshape(-1, 2), k=16, distance_upper_bound=.085); g = y-np.where(np.isfinite(d), P[np.minimum(i, len(P)-1), 1], np.inf).min(1).reshape(y.shape); need = np.maximum(need, np.where(g > 0, g+.06*ss(0, .05, g), 0))
+    if not (need*free).any(): return X
+    need *= free; q = need.copy()
+    for _ in range(90): e = np.pad(q, 1, mode='edge'); q = np.maximum(need, .985*(e[:-2, 1:-1]+e[2:, 1:-1]+e[1:-1, :-2]+e[1:-1, 2:])/4)*free
+    X[..., 1] = y-q; return X
 class Tug:
     """pull(t): 0 = the glue touches the knee, 1 = a strong pull. slip: the second at which the sheet gets out of his hands"""
     LEG = (48, 8, 1.62, 1.50)
@@ -33,13 +45,13 @@ class Tug:
     def make(self, night=False):
         bed(night); pillows(); s = self.S = Sitter(self.L); self.P = self.sheet(); self.T0 = self.T; return self
     def show(self, t, face, bare='glue', arms=None, body=None, strings=True, **k):   # face: what goes to Mau.pose; arms, body: others than those of the pull
-        S, p = self.S, self.pose(t); S.body(**(body or p['body'])); S.legat(1, tuple(p['hip']), -6, p['lift']); n = p['n']; d = self.d; wound(self.L, 'wound', S.e[1], D=S.local(d)*.10*p['s']*(p['f'] > 0), kind=bare, lam=.22); g = p['g0']+d*.10*p['f']; sheet(self.P[min(len(self.P)-1, round(t*60))], W, H)
+        S, p = self.S, self.pose(t); S.body(**(body or p['body'])); S.legat(1, tuple(p['hip']), -6, p['lift']); n = p['n']; d = self.d; wound(self.L, 'wound', S.e[1], D=S.local(d)*.10*p['s']*(p['f'] > 0), kind=bare, lam=.22); g = p['g0']+d*.10*p['f']; X = self.P[min(len(self.P)-1, round(t*60))]
         if strings: goo('goo', g+n*.01, p['G']+p['m']*.02, n+d*.8 if p['l'] > .2 else n, p['m'], t=t, **k)
         R_, L_ = self.hands(p); up = A(-.9, .1, .25); F = A(-.2, .5, .8)
         if arms: arms = arms(S, p) if callable(arms) else arms
         elif t < self.slip: arms = dict(l=S.hand(L_, up, F, 'l', reach=1.1), r=S.hand(R_, up, F, 'r', reach=1.1))
         else: q = p['back']; arms = dict(l=dict(p=lerp(A(-1.25, -1.35, 2.9), A(-1.75, -.3, 4.2), q), hand='open', fwd=(-.3, -.1, 1), palm=(.2, -1, 0), elbow=(-1, .2, -.4)), r=dict(p=lerp(A(.35, -1.55, 2.55), A(1.75, -.3, 4.2), q), hand='open', fwd=(.3, -.1, 1), palm=(-.2, -1, 0), elbow=(1, .2, -.4)))
-        S.m.pose(t=t, **dict(arms, **S.k, **face)); return p
+        S.m.pose(t=t, **dict(arms, **S.k, **face)); sheet(over_wrists(X, S.m, self.hands(p)) if t < self.slip and self.T0 else X, W, H); return p
 
 # ---------------------------------------------------------------- shots: make() builds, pose(G, t) places everything for second t of the shot
 SLIP = on(1, 'bed')-.02
