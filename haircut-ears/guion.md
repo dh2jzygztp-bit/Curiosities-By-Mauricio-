@@ -4,7 +4,7 @@
 
 **Es el primero de los cinco Shorts en 3D con contorno** (el usuario eligió "Hisopo en 3D" el 30 dic y pidió hacerlo con Blender). Si ninguno de los cinco pasa de 5.000 vistas a los tres días, la idea era mala y se cambia.
 
-**Estado (30 dic, 22:20 UTC):** voz a la velocidad de Zack D. Films, los 33 planos con su zoom y la canción cortada; se está dibujando a 60 por segundo.
+**Estado (31 dic, 03:00 UTC):** terminado: voz a la velocidad de Zack D. Films, los 33 planos con su zoom, la canción cortada y todo a 60 cuadros por segundo. Se entrega por el chat; falta subirlo.
 
 **La historia en una frase:** te limpias los oídos para que el barbero no vea la cera, el hisopo la empuja, el agua del lavado la hincha, te quedas sordo justo cuando te pregunta algo, dices que sí con la cabeza… y sales calvo.
 
@@ -121,7 +121,9 @@ python3 ../haircut-ears/song.py "ES_Hide and Sneak - The Fly Guy Five.wav" /tmp/
 node tools/build.js ../haircut-ears/video.js --name haircut-ears --best --crf 16 --music /tmp/song_cut.wav --music-vol 0.95 --music-fade 0,0 --out /tmp/haircut
 ```
 
-Son 3.262 dibujos (60 por segundo, 1080×1920) con nuestro dibujante rápido (`blender3d/fast.py`): algo menos de dos horas. El video con la canción se guarda fuera del repositorio.
+Son 3.262 dibujos (60 por segundo, 1080×1920) con nuestro dibujante rápido (`blender3d/fast.py`): entre 0,3 y 0,5 dibujos por segundo con los cuatro procesadores, o sea de dos a tres horas de una vez (con las correcciones fueron cuatro).
+
+**Revisión a tamaño real (31 dic):** se abrieron imágenes de los 33 planos casi a su tamaño y se corrigió lo que se veía mal: contornos que faltaban, gotas y cañón con esquinas, pies hundidos en la piel, y dos momentos de medio segundo casi quietos ("plugged" y "Behind that plug"), que ahora se ríen y tiemblan. `tools/pace.py` marca esos momentos con "still": conviene pasarlo antes de dar un video por terminado. El video con la canción se guarda fuera del repositorio.
 
 **Dos músicas (30 dic):** el usuario pidió "una música interesante, así como de dato que no sabías" y luego "usa hide and sneak".
 
