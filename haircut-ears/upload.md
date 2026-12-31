@@ -8,11 +8,14 @@
 
 54,1 s, vertical 1080 × 1920, 60 fps, −14 LUFS. **Video relacionado** (en Studio): "The 5 Levels of Body Warning Signs…", que es el largo que más se le parece.
 
-## Título (38 caracteres)
+**Publicado el 31 dic de 2026 a las 03:19 UTC:** `6caFB-SlUoA`.
 
-Never Clean Your Ears Before a Haircut
+## Título: el que se publicó
 
-- Al estilo de Zack D. Films (31 dic, falta que el usuario elija): `How A Q-Tip Got You Shaved Bald 😨`.
+How A Q-Tip Got You Shaved Bald 😨
+
+Al estilo de Zack D. Films; lo eligió el usuario. El de antes: `Never Clean Your Ears Before a Haircut`.
+
 - De reserva, por si se queda pegado unas horas: `Stop Cleaning Your Ears Before a Haircut` ("stop cleaning your ears" es la forma que mejor va en los demás: 3 de 5 canales chicos pasaron de 10.000). Anotar la hora y las vistas antes y después del cambio.
 
 ## Descripción (pegar tal cual, sin hashtags)
