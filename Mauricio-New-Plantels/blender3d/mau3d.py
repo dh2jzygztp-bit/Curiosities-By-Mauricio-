@@ -203,10 +203,10 @@ class Mau:
                     if f['cheek'][i] > .15: p = e[i]; self.line('dim%d' % i, [(p[0]-.035, p[1]+.03), (p[0]+s*.008, p[1]+.004), (p[0]+.03, p[1]-.035)] if s > 0 else [(p[0]+.035, p[1]+.03), (p[0]+s*.008, p[1]+.004), (p[0]-.03, p[1]-.035)], .018)
             if f.get('lip'): m = lin[len(lin)//2]; self.line('chin', [(-.07, m[1]-.13), (0, m[1]-.11), (.07, m[1]-.13)], .016)
         else:
-            P = np.concatenate([top, bot[::-1][1:-1]]); n = len(P); q = self.S(P[:, 0], P[:, 1]); c = q.mean(0); back = c+(q-c)*A(.86, 1, .86); a, b = q-A(0, .30, 0), back+A(0, .46, 0); mid = q+A(0, .03, 0); v = np.concatenate([a, mid, b, [a.mean(0)], [b.mean(0)]]); j = np.arange(n); k = (j+1) % n; F = [np.stack([j, k, n+k, n+j], 1), np.stack([n+j, n+k, 2*n+k, 2*n+j], 1), np.stack([np.full(n, 3*n), k, j], 1), np.stack([np.full(n, 3*n+1), 2*n+j, 2*n+k], 1)]
+            P = np.concatenate([top, bot[::-1][1:-1]]); n = len(P); q = self.S(P[:, 0], P[:, 1]); c = q.mean(0); back = c+(q-c)*A(.86, 1, .86); a, b = q-A(0, .30, 0), back*A(1, 0, 1)+A(0, min(q[:, 1].mean()+.46, -.40), 0); mid = q+A(0, .03, 0); v = np.concatenate([a, mid, b, [a.mean(0)], [b.mean(0)]]); j = np.arange(n); k = (j+1) % n; F = [np.stack([j, k, n+k, n+j], 1), np.stack([n+j, n+k, 2*n+k, 2*n+j], 1), np.stack([np.full(n, 3*n), k, j], 1), np.stack([np.full(n, 3*n+1), 2*n+j, 2*n+k], 1)]
             tri = np.concatenate([F[0][:, [0, 1, 2]], F[0][:, [0, 2, 3]], F[1][:, [0, 1, 2]], F[1][:, [0, 2, 3]], F[2], F[3]]); F = [x[:, ::-1] for x in F] if vol(v, tri) < 0 else F; col = np.concatenate([np.tile(rgb(MOUTH)[:3], (2*n, 1)), np.tile(rgb(MOUTHD)[:3], (n, 1)), [rgb(MOUTH)[:3]], [rgb(MOUTHD)[:3]]])
             put(self.n+'.cut', v, F, self.black, self.H, col=col); self.cut.hide_render = True; self.open = True; L = soft(P); self.part('lip', *tube(self.S(L[:, 0], L[:, 1], .011), .027, 14, closed=True), self.black)
-            u0, u1 = top[0, 0], top[-1, 0]; vt = lambda u: np.interp(u, top[:, 0], top[:, 1]); vb = lambda u: np.interp(u, bot[:, 0], bot[:, 1])
+            g_ = b.mean(0); self.part('gorge', np.concatenate([g_+(b-g_)*.99-A(0, .012, 0), [g_-A(0, .012, 0)]]), np.stack([j, k, np.full(n, n)], 1), flat('gorge', '#2B070D')); u0, u1 = top[0, 0], top[-1, 0]; vt = lambda u: np.interp(u, top[:, 0], top[:, 1]); vb = lambda u: np.interp(u, bot[:, 0], bot[:, 1])
             def row(name, us, a, b, dy, hy=.05):   # one tooth per gap of us, from height a(u) to b(u)
                 G = []
                 for x0, x1 in zip(us[:-1], us[1:]):
