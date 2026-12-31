@@ -125,10 +125,10 @@ class Bedtime:
 def zzz(name, p, k, s=.30): o = text(name, 'Z', p, s*(.6+.6*k), (90, 0, -12), None, flat('zz', '#FFFFFF')); o.hide_render = not 0 < k < 1
 def asleep_make(): return dict(B=Bedtime())
 def asleep(G, t):   # 7. You fell asleep.
-    a = at(7, 'asleep'); k = ease(0, .5, t); Q = G['B'].show(t, expr='tired' if t < a-.10 else 'sleep', turn=-4*k, nod=2-13*k, tilt=11*k, look=(0, -.3)); camera((-.05, -7.0, 4.2), (.05, -.2, 2.2), 40); zoom(ease(a+.02, a+.40, t), 1.75, Q.g+A(0, 0, .15), (.5, .47))
+    a = at(7, 'asleep'); k = ease(0, .5, t); Q = G['B'].show(t, expr='tired' if t < a-.10 else 'sleep', face=dict(zzz=0), turn=-4*k, nod=2-13*k, tilt=11*k, look=(0, -.3)); camera((-.05, -7.0, 4.2), (.05, -.2, 2.2), 40); zoom(ease(a+.02, a+.40, t), 1.75, Q.g+A(0, 0, .15), (.5, .47))
 def snore_make(): G = dict(B=Bedtime()); return G
 def snore(G, t):   # 17a. While you snored,   the sheet lies on the wound
-    u = 1.0+t; Q = G['B'].show(u, expr='sleep', turn=-4, nod=-11-3*math.sin(u*4.2), tilt=11, talk=.4+.4*math.sin(u*4.2)); [zzz('z%d' % i, A(-1.0-.16*i-.25*k, -.7, 4.45+.45*i+.35*k), k, .34+.12*i) for i in range(3) for k in [clamp((t-.05-.16*i)/.95)]]; camera((-.05, -7.0, 4.2), (.05, -.2, 2.35), 41+2*ease(0, .9, t)); zoom(ease(at(17, 'snored')+.15, at(17, 'snored')+.5, t), 1.6, Q.g+A(0, 0, .15), (.5, .47))
+    u = 1.0+t; Q = G['B'].show(u, expr='sleep', face=dict(zzz=0), turn=-4, nod=-11-3*math.sin(u*4.2), tilt=11, talk=.4+.4*math.sin(u*4.2)); [zzz('z%d' % i, A(-1.0-.16*i-.25*k, -.7, 4.45+.45*i+.35*k), k, .34+.12*i) for i in range(3) for k in [clamp((t-.05-.16*i)/.95)]]; camera((-.05, -7.0, 4.2), (.05, -.2, 2.35), 41+2*ease(0, .9, t)); zoom(ease(at(17, 'snored')+.15, at(17, 'snored')+.5, t), 1.6, Q.g+A(0, 0, .15), (.5, .47))
 def back_make(): return dict(R=Room(), b=scab())
 def back(G, t):   # 26. Tonight the crust is back and it itches.   It comes up behind the knee like the sun, lies down on the wound and starts again
     Q = G['R']; a, b, c = at(26, 'crust'), at(26, 'back'), at(26, 'itches'); up = snap(t, a-.10); on_ = ease(b-.02, b+.16, t); w = ease(c-.06, c+.12, t); j = math.sin(t*44)*w; h = math.sin(t*10.5)*(1-ease(a-.24, a-.08, t)); s = math.sin(t*27)*ease(b+.14, b+.24, t)*(1-ease(c-.16, c-.05, t)); Q.sit(lift=1+1.6*j+1.2*s+4*knock(t-b-.16, 4, 8), bend=2-6*ease(b, b+.2, t), lean=1.5*j+2.2*h)

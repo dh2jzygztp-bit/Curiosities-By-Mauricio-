@@ -36,10 +36,10 @@ class Leg:
         v, _ = cached(self.key+'rings%s' % ((Rm, nr, na, None if at is None else tuple(np.round(at, 3))),)+'%.4f' % float(self.f(np.array([[.1, -.3, .2], [.2, -.9, .3], [.05, -.5, .6]], 'f4')).sum()), make); k = nr*na; return v[:k].reshape(nr, na, 3), v[k:].reshape(nr, na, 3), np.linspace(0, Rm, nr)
 
 def skinmat(): return mat('skin', SK, .42, .35, coat=.12, attr='Col')
-def wound(L, name='wound', par=None, D=None, r0=.15, lam=.15, kind='raw', dent=0., puff=0., th=.05, t=0., wob=0.):   # the skin of the knee around the wound. D: how far (a vector, in the leg's own directions) the glued spot is pulled away: the skin follows like chewing gum. kind: what is in the middle: 'raw' (a red hole), 'glue' (a dry clot), 'pink' (new skin), 'none'
+def wound(L, name='wound', par=None, D=None, r0=.15, lam=.15, kind='raw', dent=0., puff=0., th=.05, t=0., wob=0.):   # the skin of the knee around the wound. D: how far (a vector, in the leg's own directions) the glued spot is pulled away: the skin follows like chewing gum, and on the far side it slides over the knee without sinking into it (or the leg shows through, with a torn edge). kind: what is in the middle: 'raw' (a red hole), 'glue' (a dry clot), 'pink' (new skin), 'none'
     Q, N, r = L.rings(); w = np.where(r < r0, 1, np.exp(-(np.maximum(r, r0)-r0)/lam))*(1-ss(.74*r[-1], .97*r[-1], r)); a = np.arange(Q.shape[1])*2*math.pi/Q.shape[1]; P = Q.copy(); k = r[:, None]
     if D is not None:
-        D = np.asarray(D, 'f8'); l = np.linalg.norm(D); P = P+w[:, None, None]*D; fold = .018*min(1, l)*np.sin(9*a+1.3)[None]*(ss(.02, .12, r-r0)*(1-ss(.30, .52, r)))[:, None]; P = P+N*fold[..., None]
+        D = np.asarray(D, 'f8'); l = np.linalg.norm(D); go = w[:, None, None]*D; P = P+go-N*np.minimum(0, (go*N).sum(-1, keepdims=True))*ss(.22, .42, r)[:, None, None]; fold = .018*min(1, l)*np.sin(9*a+1.3)[None]*(ss(.02, .12, r-r0)*(1-ss(.30, .52, r)))[:, None]; P = P+N*fold[..., None]
         if wob: P = P+N*(wob*np.sin(r*30-t*60)*(1-ss(.4, .6, r))*ss(.02, .1, r-r0))[:, None, None]
     P = P+N*(puff*np.exp(-((r-.19)/.055)**2)-dent*(1-ss(.10, .185, r)))[:, None, None]
     P = P-N*(.008*np.clip((r-.86*r[-1])/(.14*r[-1]), 0, 1)**3)[:, None, None]; e = .012*np.sin(5*a+.6)+.010*np.sin(8*a+2.1); q = k+e[None]; col = np.tile(C0(SK), (*Q.shape[:2], 1)); lay = lambda c, m: col*(1-m[..., None])+C0(c)*m[..., None]
