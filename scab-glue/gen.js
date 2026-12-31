@@ -21,7 +21,7 @@ add(C('itch') + .44, 'pop', .25); add(C('itch') + .60, 'skitter', .22, dur(C('it
 add(C('bled') + .05, 'plip', .6); add(A(6, 'little') - .02, 'pop', .3); add(A(7, 'asleep') + .06, 'snore', .45, .75);
 // 8. click: the lamp · 9. the pot, and the hole fills up · 10. the bottle lands · 11. two dabs of glue, and up
 add(A(8, "didn't") - .01, 'tick', .9); add(A(8, "didn't") + .03, 'shing', .22); add(C('stir') + .03, 'glug', .32, 1.15); add(A(9, 'glue') - .02, 'glug', .5, .7); add(A(9, 'hole') + .10, 'ding', .25);
-add(C('real') + .12, 'stamp', .75); add(C('real') + .15, 'hit', .4); add(A(10, 'glue') + .02, 'shing', .25); add(A(11, 'use'), 'squish', .35, .2); add(A(11, 'stuff') - .22, 'squish', .35, .2); add(A(11, 'facelifts') - .02, 'creak', .45, .3); add(A(11, 'facelifts') + .02, 'boing', .35);
+add(C('real') + .12, 'stamp', .75); add(C('real') + .15, 'hit', .4); add(A(10, 'glue') + .02, 'shing', .25); add(A(11, 'use'), 'squish', .35, .2); add(A(11, 'stuff') - .22, 'squish', .35, .2); add(A(11, 'stuff') + .06, 'creak', .20, .28); add(A(11, 'facelifts') - .02, 'creak', .45, .3); add(A(11, 'facelifts') + .02, 'boing', .35);
 // 12. it holds on · 13. the alarm clock · 14. he grabs it and pulls · 15. everything stops, and a little foot kicks · 16. eyes in the dark
 add(A(12, 'holding') - .02, 'creak', .35, .4); add(C('late') + .03, 'alarm', .30, dur(C('late') + .03, C('pull') - .06)); add(A(14, 'grab') - .02, 'squish', .25, .2); add(A(14, 'pull') - .02, 'creak', .5, .38); add(C('stop'), 'hit', .8); add(C('stop') + .38, 'skitter', .3, .4);
 add(C('eyes') + .08, 'plip', .4); add(A(16, 'else'), 'pop', .3); add(A(16, 'stuck') - .04, 'plip', .4); add(A(16, 'in') - .02, 'pop', .3); add(A(16, 'there') + .0, 'tick', .4);
@@ -31,7 +31,7 @@ add(A(17, 'snored') - .02, 'snore', .4, .5); for (let i = 0; i < 8; i++) add(C('
 add(A(20, 'soak'), 'splash', .22); add(A(20, 'soak') + .10, 'spray', .16, dur(A(20, 'soak') + .10, C('free') - .02)); add(A(21, 'softens') + .1, 'squish', .3, .5); add(C('free') + .10, 'pop', .3); add(A(21, 'free') - .02, 'tada', .30, .6); add(A(22, 'it') - .03, 'squish', .45, .4); add(A(22, 'jelly') + .02, 'shing', .3);
 add(C('race') + .08, 'skitter', .20, dur(C('race') + .08, A(23, 'heals'))); add(A(23, 'heals') - .05, 'whoosh', .35, .7); add(A(23, 'crust') - .06, 'hit', .65); add(A(23, 'crust') - .02, 'boing', .3);
 // 24. the clock again · 25. he runs · 26. it comes back, and itches · 27. they meet · 28. one corner
-add(C('late2') + .19, 'stamp', .6); add(C('late2') + .22, 'alarm', .28, dur(C('late2') + .22, C('skip') - .04)); add(C('skip') + .04, 'skitter', .45, .5); add(A(25, 'part') + .06, 'ding', .25); add(A(26, 'crust') - .05, 'pop', .32); add(A(26, 'back') + .10, 'squish', .35, .2); add(A(26, 'itches') - .06, 'skitter', .45, .5);
+add(C('late2') + .19, 'stamp', .6); add(C('late2') + .22, 'alarm', .28, dur(C('late2') + .22, C('skip') - .04)); add(C('skip') + .04, 'skitter', .45, .5); add(A(25, 'part') + .06, 'ding', .25); add(A(26, 'crust') - .05, 'pop', .32); add(A(26, 'back') + .10, 'squish', .35, .2); add(A(26, 'back') + .18, 'skitter', .16, .5); add(A(26, 'itches') - .06, 'skitter', .45, .5);
 add(A(27, 'healing') - .03, 'pop', .35); add(A(27, 'healing') + .02, 'ding', .28); add(A(28, 'lift') + .32, 'creak', .22, .4); add(A(28, 'corner') - .04, 'velcro', .55);
 F.sort((p, q) => p[0] - q[0]);
 const S2 = shots.map(([name, t, n], i) => ({tpl: 'seq', pics: PICS + name + '_', n, fps, dur: +((shots[i + 1] ? shots[i + 1][1] : TOTAL) - t).toFixed(3)}));

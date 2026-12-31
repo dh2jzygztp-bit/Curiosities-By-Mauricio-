@@ -48,7 +48,7 @@ Estilo tranquilo: cada plano sigue su frase con una sola acción, lo principal g
 | 12,1 | `stir` | It stayed up all night, … | La gota remueve un caldero mientras vuelan las agujas del reloj |
 | 13,4 | `pour` | … making glue to plug the hole. | Vuelca el caldero y el hueco se llena |
 | 14,9 | `real` | Real glue. | Un bote de pegamento más grande que ella cae a su lado |
-| 16,0 | `lifted` | Surgeons use the same stuff in face-lifts. | Dos toques de pegamento en las sienes y, ¡zas!, la cara de la señora para arriba |
+| 16,0 | `lifted` | Surgeons use the same stuff in face-lifts. | Dos toques de pegamento en las sienes (ella los sigue con la mirada), él la aplasta y, ¡zas!, la cara para arriba |
 | 18,4 | `holds` | Yours is holding a bed sheet. | Tu pegamento, con cara de pocos amigos, agarrando la sábana |
 | 19,9 | `late` | And you're late. | El despertador salta delante de ti y se te ponen los pelos de punta |
 | 20,8 | `pull` | So you grab it, and pull... | De lado: tres tirones y los hilos cada vez más largos |
@@ -65,7 +65,7 @@ Estilo tranquilo: cada plano sigue su frase con una sola acción, lo principal g
 | 36,0 | `race` | Skin heals faster without a crust. | Las células patinan por la vaselina y sacan a la costra de un empujón |
 | 37,9 | `late2` | But you're late. | El despertador te cae en la cabeza |
 | 38,8 | `skip` | You skip that part. | Sales corriendo; el bote se queda en la mesa |
-| 39,8 | `back` | Tonight, the crust is back... and it itches. | La costra asoma por detrás de la rodilla, se acuesta y vuelve a las cosquillas |
+| 39,8 | `back` | Tonight, the crust is back... and it itches. | Tarareas, tan tranquilo; la costra asoma por detrás de la rodilla, se acomoda como un gato y vuelve a las cosquillas |
 | 42,4 | `under` | That's your skin healing. | Debajo, las dos orillas de piel se encuentran y se enamoran |
 | 43,7 | `again` | So you lift... just one corner... | El dedo se acerca, la esquina se levanta; corte al fotograma 0 |
 
