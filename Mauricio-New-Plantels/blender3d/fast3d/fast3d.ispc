@@ -3,7 +3,7 @@
 #include "embree4/rtcore.isph"
 typedef float<3> f3;
 
-struct Mat { float col[3]; float rough, ior, coat, sheen, emit, bump; float bsc[3]; int flat, vcol; float Es[33]; };
+struct Mat { float col[3]; float rough, ior, coat, sheen, emit, bump, coatr; float bsc[3]; int flat, vcol; float Es[33]; };
 struct Light { float c[3], u[3], v[3], n[3], L[3]; float hu, hv, area; };
 struct Obj { float inv[12]; unsigned int skip; int col0; };
 struct Scene {
@@ -118,6 +118,7 @@ static inline f3 around(const uniform Scene &S, f3 O, f3 D, int px, int py, int 
   if (on) if (!blocked(S, O, D, 1e9f, false)) sum += thr*u3(S.world);
   return sum;
 }
+inline float across(float z, uniform float h, float w) { return max(0.f, min(h, z+.5f*w)-max(-h, z-.5f*w))/w; }   // how much of a lamp (from -h to h) a mirror sees that blurs it over the width w
 export void shade(const uniform Scene &S, uniform int n, const uniform int pix[], const uniform int smp[], const uniform unsigned int prim[], const uniform float U[], const uniform float V[], uniform float out[], uniform int stride) {
   foreach (i = 0 ... n) {
     int tri = (int)prim[i], px = pix[i]%S.W, py = pix[i]/S.W, s = smp[i]; f3 D0 = {0, 0, 1};
@@ -141,7 +142,7 @@ export void shade(const uniform Scene &S, uniform int n, const uniform int pix[]
           if (max(mx(c), mx(cd*dif)) > 3e-4f && dot(w, h.Ng) > -.2f) if (!blocked(S, h.O, w, di*.999f, true)) { col += c; E3 += cd; }
         }
         // the lamp mirrored in the shine and in the coat
-        for (uniform int g = 0; g < 2; g++) { f3 r = g ? Rc : R; float ww = g ? Fc : wr; float dn = dot(r, ln); if (ww > 0 && dn < -1e-3f && dot(r, h.Ng) > 0) { f3 o = u3(L.c)-h.O; float tt = dot(o, ln)/dn; if (tt > 0) { f3 z = r*tt-o; if (abs(dot(z, u3(L.u))) < L.hu && abs(dot(z, u3(L.v))) < L.hv) { float mw = 1; if (!g) { float pl = tt*tt/(-dn*L.area); mw = pb*pb/(pb*pb+pl*pl); } if (!blocked(S, h.O, r, tt*.999f, true)) col += E0*(ww*mw); } } } }
+        for (uniform int g = 0; g < 2; g++) { f3 r = g ? Rc : R; float ww = g ? Fc : wr; float dn = dot(r, ln); if (ww > 0 && dn < -1e-3f && dot(r, h.Ng) > 0) { f3 o = u3(L.c)-h.O; float tt = dot(o, ln)/dn; if (tt > 0) { f3 z = r*tt-o; float bl = g ? max(1e-3f, 3*M[m].coatr*M[m].coatr*tt) : 1e-3f, mw = across(dot(z, u3(L.u)), L.hu, bl)*across(dot(z, u3(L.v)), L.hv, bl); if (mw > 1e-3f) { if (!g) { float pl = tt*tt/(-dn*L.area); mw *= pb*pb/(pb*pb+pl*pl); } if (!blocked(S, h.O, r, tt*.999f, true)) col += E0*(ww*mw); } } } }
       }
     }
     // one ray for everything that is not a lamp: the world and the light other things give back

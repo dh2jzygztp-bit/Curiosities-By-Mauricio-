@@ -10,7 +10,7 @@ Needs: apt-get install -y ispc libembree-dev patchelf g++   (it builds itself th
 """
 import bpy, numpy as np, ctypes as C, os, sys, time, math, glob, subprocess, hashlib, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.environ.get('B3_CACHE', '/tmp/b3-cache'); P = C.c_void_p
-class Mat(C.Structure): _fields_ = [('col', C.c_float*3)]+[(k, C.c_float) for k in ('rough', 'ior', 'coat', 'sheen', 'emit', 'bump')]+[('bsc', C.c_float*3), ('flat', C.c_int), ('vcol', C.c_int), ('Es', C.c_float*33)]
+class Mat(C.Structure): _fields_ = [('col', C.c_float*3)]+[(k, C.c_float) for k in ('rough', 'ior', 'coat', 'sheen', 'emit', 'bump', 'coatr')]+[('bsc', C.c_float*3), ('flat', C.c_int), ('vcol', C.c_int), ('Es', C.c_float*33)]
 class Light(C.Structure): _fields_ = [(k, C.c_float*3) for k in 'cuvnL']+[(k, C.c_float) for k in ('hu', 'hv', 'area')]
 class Obj(C.Structure): _fields_ = [('inv', C.c_float*12), ('skip', C.c_uint), ('col0', C.c_int)]
 class In(C.Structure): _fields_ = [(k, C.c_int) for k in 'W H L bounces seed nv nt nvi nti nm nl no quality denoise'.split()]+[(k, P) for k in 'V T TN TC TO TM VI TI mats lights objs bn'.split()]+[(k, C.c_float*3) for k in ('cam', 'cx', 'cy', 'cz', 'world', 'ink')]+[('foot', C.c_float), ('frame', C.c_int), ('keep', C.c_int), ('VP', P), ('gid', P), ('BX', P), ('nb', C.c_int), ('react', C.c_int)]
@@ -54,7 +54,7 @@ def material(m):   # Blender material → Mat (read once: the numbers do not cha
     q = Mat(); n = m.node_tree.nodes; b = n.get('Principled BSDF')
     if b is None: e = next(x for x in n if x.type == 'EMISSION'); c = e.inputs['Color'].default_value; s = e.inputs['Strength'].default_value; q.col[:] = [c[i]*s for i in range(3)]; q.flat = 1
     else:
-        g = lambda s: b.inputs[s].default_value; c = g('Base Color'); q.col[:] = c[:3]; q.rough = g('Roughness'); f0 = min(.99, .04*2*g('Specular IOR Level')); r = math.sqrt(f0); q.ior = (1+r)/(1-r); q.coat = g('Coat Weight'); q.sheen = g('Sheen Weight'); q.emit = g('Emission Strength') if max(g('Emission Color')[:3]) > 0 else 0; q.vcol = int(b.inputs['Base Color'].is_linked)
+        g = lambda s: b.inputs[s].default_value; c = g('Base Color'); q.col[:] = c[:3]; q.rough = g('Roughness'); f0 = min(.99, .04*2*g('Specular IOR Level')); r = math.sqrt(f0); q.ior = (1+r)/(1-r); q.coat = g('Coat Weight'); q.coatr = g('Coat Roughness'); q.sheen = g('Sheen Weight'); q.emit = g('Emission Strength') if max(g('Emission Color')[:3]) > 0 else 0; q.vcol = int(b.inputs['Base Color'].is_linked)
         if b.inputs['Normal'].is_linked: u = b.inputs['Normal'].links[0].from_node; q.bump = u.inputs['Strength'].default_value; q.bsc[:] = [x for x in next(x for x in n if x.type == 'MAPPING').inputs['Scale'].default_value]
         so.fr_lut(C.byref(q))
     MT[k] = q; return q

@@ -24,10 +24,10 @@ def reset(engine='CYCLES', w=720, h=1280, spp=8, soft_bounces=2):
     MATS.clear(); return S
 def rgb(h, k=1.): return tuple((lambda c: (c/12.92 if c <= .04045 else ((c+.055)/1.055)**2.4)*k)(int(h[i:i+2], 16)/255) for i in (1, 3, 5))+(1.,)
 MATS = {}
-def mat(name, col='#FFFFFF', rough=.5, spec=.5, coat=0., sss=0., sheen=0., attr=None, emit=0., bump=0., bscale=(8, 8, 8)):
+def mat(name, col='#FFFFFF', rough=.5, spec=.5, coat=0., sss=0., sheen=0., attr=None, emit=0., bump=0., bscale=(8, 8, 8), coatr=.03):   # coatr: how blurred the lamps are in the coat (.03 = like in a mirror, .2 = soft)
     if name in MATS: return MATS[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree; b = n.nodes['Principled BSDF']; s = lambda k, v: setattr(b.inputs[k], 'default_value', v)
-    s('Base Color', rgb(col)); s('Roughness', rough); s('Specular IOR Level', spec); s('Coat Weight', coat); s('Sheen Weight', sheen)
+    s('Base Color', rgb(col)); s('Roughness', rough); s('Specular IOR Level', spec); s('Coat Weight', coat); s('Coat Roughness', coatr); s('Sheen Weight', sheen)
     if sss: s('Subsurface Weight', sss); s('Subsurface Radius', (1, .45, .35)); s('Subsurface Scale', .12)
     if emit: s('Emission Color', rgb(col)); s('Emission Strength', emit)
     if attr: a = n.nodes.new('ShaderNodeAttribute'); a.attribute_name = attr; n.links.new(a.outputs['Color'], b.inputs['Base Color'])

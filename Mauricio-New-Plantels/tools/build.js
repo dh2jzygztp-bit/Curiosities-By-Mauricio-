@@ -32,12 +32,14 @@ const name = opt('name') || (base === 'video' ? path.basename(path.dirname(absVi
 const OUT = opt('out') ? path.resolve(opt('out')) : (inKit ? path.join(ROOT, 'out') : path.join(path.dirname(absVideo), 'out'));
 fs.mkdirSync(OUT, { recursive: true });
 const WORKERS = +opt('workers', 4), BEST = has('best');
+const HD = BEST ? ['-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'] : [];   // the colour standard of HD video, so that every player shows the same colours (the screenshots come in the one of photos)
 const { size, query } = require('./size')(absVideo);
 const url = 'file://' + path.join(ROOT, 'player.html') + '?render=1&v=' + encodeURIComponent(relVideo) + query;
 
 async function openPage(browser) {
   const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('PAGEERROR:', e.message));
+  page.on('console', m => { if (m.type() === 'error' && m.text().startsWith('seq:')) { console.error(m.text()); process.exit(1); } });   // a picture that is not there would come out black
   await page.goto(url);
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
   return page;
@@ -45,7 +47,7 @@ async function openPage(browser) {
 // pieces are temporary: a light, almost lossless encode (the real one happens once, at the end)
 async function renderRange(page, a, b, file, fps) {
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'superfast', '-crf', BEST ? '5' : '12', '-pix_fmt', 'yuv420p', '-r', String(fps), file], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264', '-preset', 'superfast', '-crf', BEST ? '5' : '12', ...(BEST ? ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int'] : []), '-pix_fmt', 'yuv420p', ...HD, '-r', String(fps), file], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = a; f < b; f++) {
     await page.evaluate(t => window.renderAt(t), f / fps);
     const buf = await page.screenshot({ type: 'jpeg', quality: BEST ? 100 : 94 });
@@ -101,7 +103,7 @@ async function renderRange(page, a, b, file, fps) {
   // the picture is encoded once; then each mix is brought to -14 LUFS (measured, corrected, limited) and joined to it
   const pic = path.join(OUT, `${name}_picture.mp4`);
   const long = info.total > 180;   // a long video is packed tighter: 8 minutes with the settings of a Short weigh 250 MB, and like this about 110, with the same look
-  const H264 = ['-c:v', 'libx264', ...(long || BEST ? ['-preset', 'slow', '-tune', 'animation'] : ['-preset', 'medium']), '-crf', opt('crf', long ? '26' : '23'), '-pix_fmt', 'yuv420p', '-an'];
+  const H264 = ['-c:v', 'libx264', ...(long || BEST ? ['-preset', 'slow', '-tune', 'animation'] : ['-preset', 'medium']), '-crf', opt('crf', long ? '26' : '23'), '-pix_fmt', 'yuv420p', ...HD, '-an'];
   const ff = (...a) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...a.flat()], { stdio: 'inherit' }), list = (f, files) => { fs.writeFileSync(f, files.map(x => `file '${x}'`).join('\n')); return ['-f', 'concat', '-safe', '0', '-i', f]; };
   const packets = f => execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time,flags', '-of', 'csv=p=0', f], { encoding: 'utf8', maxBuffer: 1 << 28 }).trim().split('\n').map(l => [Math.round(l.split(',')[0] * info.fps), /K/.test(l.split(',')[1])]);
   const old = opt('patch');
