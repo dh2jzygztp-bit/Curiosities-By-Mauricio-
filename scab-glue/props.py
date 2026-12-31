@@ -86,6 +86,7 @@ class Sitter:
         for k in ('.band', '.pocket', '.pocket.line'):
             if bpy.data.objects.get(n+k): show(bpy.data.objects[n+k], False)
         put(n+'.nape', *loft([sq(.30, .325, 3.80, 2.3), sq(.283, .288, 3.862, 2.1), sq(.270, .272, 3.93, 2.)]), mat('neck'+m.K, m.pal['skin'], .42, .35, coat=.12), m.torso, None)   # bare neck down to the pyjamas
+        put(n+'.bib', *slab(dense([(-.275, 3.862), (0, 3.862), (.275, 3.862), (.20, 3.56), (-.20, 3.56)]), lambda x, z: m.front(x, min(z, 3.80))-.008, .012, .05), m.shirt, m.torso, None)   # skin under the points of the collar, where a bit of green showed
         P = m.pants; put('hipsm', *ball((0, .02, 1.70), (.70, .53, .36), 56, 34), P, m.root, ink=.022); self.e = {}
         if other is None: put('leg-1.s', *tube(cr([(-.34, .0, 1.80), (-.52, -.75, 1.86), (-.68, -1.6, 1.84)], 8), [.36]*17, 48), P, m.root, ink=.022)   # the other leg goes under the sheet
         for s, l in ((1, self.L), (-1, other)):
@@ -168,7 +169,7 @@ class Cell(Blob):   # new skin: soft, pink, in striped socks so as not to wake y
 RH = 2.35   # the hole
 def hill(x, y, dent=1.): r = math.hypot(x, y) if np.isscalar(x) else np.hypot(x, y); return -.020*r*r+.20*np.exp(-((r-RH-.10)/.42)**2)-dent*1.05*(1-ss(.62*RH, RH, r))
 def soil(name='soil', dent=1., R1=12., raw=1., pink=0., shiny=0., glue=0.):   # dent: how deep the hole is; raw: how red; pink: how far the new skin has grown (0…1); shiny: jelly on it
-    k = np.linspace(0, 1, 110); r = np.concatenate([[.02], np.interp(k, [0, .55, 1], [.12, RH*1.35, R1])]); a = np.arange(168)*2*math.pi/168; X, Y = np.outer(r, np.cos(a)), np.outer(r, np.sin(a)); w = r[:, None]+(.10*np.sin(5*a+.6)+.07*np.sin(8*a+2.1))[None]*ss(.2, 1.5, r)[:, None]; Z = hill(X, Y, dent)+.02*np.sin(3.1*X+Y)*np.sin(2.7*Y-.6*X)*ss(RH, RH*1.5, r)[:, None]
+    k = np.linspace(0, 1, 110); r = np.concatenate([[.0005], np.interp(k, [0, .55, 1], [.12, RH*1.35, R1])]); a = np.arange(168)*2*math.pi/168; X, Y = np.outer(r, np.cos(a)), np.outer(r, np.sin(a)); w = r[:, None]+(.10*np.sin(5*a+.6)+.07*np.sin(8*a+2.1))[None]*ss(.2, 1.5, r)[:, None]; Z = hill(X, Y, dent)+.02*np.sin(3.1*X+Y)*np.sin(2.7*Y-.6*X)*ss(RH, RH*1.5, r)[:, None]
     c = np.tile(C0('#F6D3C6'), (*X.shape, 1)); lay = lambda h, m: c*(1-m[..., None])+C0(h)*m[..., None]; c = lay('#F2A091', .85*(1-ss(RH*.98, RH*1.42, w))); c = lay('#C8262C', raw*(1-ss(RH*.86, RH*.98, w))); c = lay('#8A121B', raw*.8*(1-ss(.2, RH*.75, w)))
     if pink: c = lay('#FF9DB4', ss(RH*(1-pink)-.12, RH*(1-pink)+.12, w)*(1-ss(RH*.96, RH*1.10, w)))
     n = X.size; I = np.arange(n).reshape(X.shape); J = np.roll(I, -1, 1); V_ = np.stack([X, Y, Z], -1).reshape(-1, 3); f = np.stack([I[:-1], I[1:], J[1:], J[:-1]], -1).reshape(-1, 4); return put(name, V_, f, mat('soil'+('w' if shiny else ''), '#FFFFFF', .12 if shiny else .62, .4, coat=.9 if shiny else 0., attr='Col'), None, col=c.reshape(-1, 3))

@@ -265,7 +265,7 @@ def race(G, t):   # 23. Skin heals faster without a crust.   On the jelly the ne
 def under_make():
     cyc('#5B1712', 5.5, -3); s = mat('lid', '#8A2C1F', .85, .2, bump=.25, bscale=(3, 3, 3)); v, f = cached('crust3', crust); put('lid', v@rot(90, 0, 0).T*A(3.6, 3.0, 1.5)+A(0, .2, 4.15), f, s, None, ink=.05); return dict(c=[Cell('c%d' % i, sock=SOCKS[i]) for i in range(4)], x=soil(dent=.30, raw=.7, pink=.88), lit=lambda: (world('#FFD0C8', .50), light('key', (-4, -10, 3.6), (0, 0, 1.4), 640, 4, '#FFE9DC'), light('fill', (6, -9, 3.2), (0, 0, 1.4), 330, 5, '#FFD0DA'), light('glow', (0, 2.0, 2.4), (0, -1, 1), 90, 1.6, '#FFB0A0')))
 def under(G, t):   # 27. That's your skin healing.   Under the crust the new skin meets in the middle
-    c = at(27, 'healing'); k = ease(.0, c-.04, t); h = snap(t, c-.04)
+    c = at(27, 'healing'); k = ease(.0, c-.04, t); h = snap(t, c-.04); soil(dent=.30, raw=.7, pink=.72+.38*k)   # the last bit of the hole closes as they meet
     for i, (g, sd, off, q) in enumerate(zip(G['c'], (-1, 1, -1, 1), (0, 0, 1.55, 1.62), (-1.35, -1.45, -.9, -1.0))): x = sd*(lerp(2.2, .72, k)+off); s = .70; w = abs(math.sin(t*15+i))*(1-k); inn = i < 2; g.at(A(x, q, float(hill(x, q, .30))+1.70*s+.08*w), s*(1+.05*h*inn), (0, sd*(-9*h*inn+3*math.sin(t*15+i)*(1-k)), -sd*16*(1-h*inn*.5)), arms=(((-1.2, -.5, -.1), (1.25, -.65, .15)) if sd < 0 else ((-1.25, -.65, .15), (1.2, -.5, -.1))) if inn else ((-1.1, -.6, .45*k), (1.1, -.6, .45*k)), expr=('happy', 'laugh')[i % 2] if t < c-.05 else ('love' if inn else 'happy'), look=(-sd*.5, 0), t=t)
     camera((0, -11.0, 2.9), (0, 0, 1.75), 45); zoom(ease(c-.14, c+.2, t), 1.45, A(0, -1.4, 1.55), (.5, .45))
 # ---------------------------------------------------------------- real glue

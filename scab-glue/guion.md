@@ -66,7 +66,7 @@ Estilo tranquilo: cada plano sigue su frase con una sola acción, lo principal g
 | 37,9 | `late2` | But you're late. | El despertador te cae en la cabeza |
 | 38,8 | `skip` | You skip that part. | Sales corriendo; el bote se queda en la mesa |
 | 39,8 | `back` | Tonight, the crust is back... and it itches. | Tarareas, tan tranquilo; la costra asoma por detrás de la rodilla, se acomoda como un gato y vuelve a las cosquillas |
-| 42,4 | `under` | That's your skin healing. | Debajo, las dos orillas de piel se encuentran y se enamoran |
+| 42,4 | `under` | That's your skin healing. | Debajo, el hueco se va cerrando mientras las dos orillas de piel se acercan; se encuentran y se enamoran |
 | 43,7 | `again` | So you lift... just one corner... | El dedo se acerca, la esquina se levanta; corte al fotograma 0 |
 
 Poca sangre y de dibujos: gotas redondas con cara, nada de herida realista. **La piel de la rodilla no se estira** (la primera idea del gancho): en 3D no se entendía y parecía otra cosa; lo que se estira es el pegamento.
