@@ -12,6 +12,7 @@
 
 Never Clean Your Ears Before a Haircut
 
+- Al estilo de Zack D. Films (31 dic, falta que el usuario elija): `How A Q-Tip Got You Shaved Bald 😨`.
 - De reserva, por si se queda pegado unas horas: `Stop Cleaning Your Ears Before a Haircut` ("stop cleaning your ears" es la forma que mejor va en los demás: 3 de 5 canales chicos pasaron de 10.000). Anotar la hora y las vistas antes y después del cambio.
 
 ## Descripción (pegar tal cual, sin hashtags)
