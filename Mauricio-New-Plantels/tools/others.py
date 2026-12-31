@@ -8,7 +8,8 @@ written: with --script it counts the runs of 4 or more words in a row that our s
 descriptions. Runs of 5 or more: rewrite that sentence.
 
 --words keeps only the titles that contain one of those words (a search always brings strangers).
---save FILE.json keeps everything it read. It reads titles and descriptions; it cannot hear the voices.
+--save FILE.json keeps everything it read. --load A.json,B.json compares with what was saved instead of downloading it
+again: a corrected sentence is checked in a second (no topics needed). It reads titles and descriptions; it cannot hear the voices.
 """
 import argparse, json, re, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -56,9 +57,11 @@ def read(row):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('topics', nargs='+'); ap.add_argument('--script'); ap.add_argument('--words', default='')
+    ap.add_argument('topics', nargs='*'); ap.add_argument('--script'); ap.add_argument('--words', default='')
     ap.add_argument('--days', type=float, default=120); ap.add_argument('--top', type=int, default=30); ap.add_argument('--save')
-    a = ap.parse_args()
+    ap.add_argument('--load', default=''); a = ap.parse_args()
+    if not a.topics and not a.load:
+        ap.error('write the topics, or --load what was saved')
     keep = re.compile('|'.join(re.escape(w.strip()) for w in a.words.split(',') if w.strip()) or '.', re.I)
     with ThreadPoolExecutor(WORKERS) as ex:
         url, seen = 'https://www.youtube.com/results?search_query=', {}
@@ -68,8 +71,11 @@ def main():
                 print(f'{topic}: NO DATA (YouTube did not serve the page; try later)')
             for video, label in rows or []:
                 seen.setdefault(video, (*parse(label), video))
-        pick = sorted((r for r in seen.values() if r[1] <= a.days and keep.search(r[2])), reverse=True)[:a.top]
+        pick = [] if a.load else sorted((r for r in seen.values() if r[1] <= a.days and keep.search(r[2])), reverse=True)[:a.top]
         videos = list(ex.map(read, pick))
+    if a.load:
+        saved = {v['id']: v for f in a.load.split(',') for v in json.load(open(f.strip(), encoding='utf8'))}
+        videos = sorted(saved.values(), key=lambda v: -v['views'])
     ours, shared = tokens(open(a.script, encoding='utf8').read()) if a.script else [], []
     for v in videos:
         same = runs(ours, tokens(v['title'] + ' . ' + v['text']))

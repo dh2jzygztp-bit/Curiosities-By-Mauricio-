@@ -1,0 +1,10 @@
+# La cadena de preguntas: frase que la abre, frase que la responde, pregunta (las frases, como las numera tools/script.py)
+1   12  ¿Cómo te puede pegar a la cama una costra?
+2   27  ¿Por qué te picaba tanto?
+8   9   ¿Qué hizo tu sangre mientras dormías?
+14  19  ¿Qué pasa si tiras de la sábana?
+16  18  ¿Qué más hay pegado ahí?
+19  21  ¿Cómo te sueltas sin arrancarte la piel nueva?
+22  25  ¿Te lo vas a poner?
+25  26  ¿Qué pasa si te lo saltas?
+26  28  ¿La vas a dejar en paz esta vez?

@@ -3,6 +3,8 @@
 
     python3 tools/script.py ../VIDEO/narration.txt [--story N]
     python3 tools/script.py ../VIDEO/narration.txt --long        a long video (8 to 9 minutes) instead of a Short
+    python3 tools/script.py ../VIDEO/narration.txt --seconds 46  the length the user asked for (within 1.5 s), at the voice speed we use since
+                                                                 the haircut Short (177 words = 54.1 s, close to Zack D. Films)
 
 --story N  the number of the last sentence in which something still happens (see the printed list). What comes after it is
            the "tail": the sentences that only explain.
@@ -16,15 +18,16 @@ It cannot tell a good story from a bad one: it only catches what is easy to forg
 """
 import os, sys, re
 
-args = [a for k, a in enumerate(sys.argv) if k and not a.startswith('--') and sys.argv[k-1] != '--story']
+args = [a for k, a in enumerate(sys.argv) if k and not a.startswith('--') and sys.argv[k-1] not in ('--story', '--seconds')]
 story = int(sys.argv[sys.argv.index('--story') + 1]) if '--story' in sys.argv else None
+want = float(sys.argv[sys.argv.index('--seconds') + 1]) if '--seconds' in sys.argv else None
 raw = open(args[0]).read(); tags = re.findall(r'\[([^\]]+)\]', raw)
 text = re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', ' ', raw).replace('…', '... ')).strip()
 S = [s for s in re.split(r'(?:(?<=[.?!])|(?<=[.?!]"))\s+(?="?[A-Z])', text) if s]
 wc = lambda s: len([q for q in s.split() if re.search(r'\w', q)])
 YOU = re.compile(r"\b(you|your|yours|yourself|you're|you've|you'll)\b", re.I)
 LONG = '--long' in sys.argv; args = [a for a in args if a != '--long']
-RATE = 3.1 if LONG else 3.47                                  # Shorts: the finished voices (170 words = 49 s). Long: the raw takes, with room to breathe
+RATE = 3.1 if LONG else 3.27 if want else 3.47                                  # Shorts: the finished voices (170 words = 49 s). Long: the raw takes, with room to breathe
 total = sum(map(wc, S)); sec = total/RATE
 clock = lambda t: f'{int(t//60)}:{t%60:04.1f}' if LONG else f'{t:4.1f} s'
 bad = 0
@@ -34,6 +37,7 @@ print(f'{total} palabras, unos {sec:.0f} s' + (f' ({int(sec//60)}:{sec%60:02.0f}
 for i, s in enumerate(S): print(f'{i+1:2d}  {clock(t/RATE)}  {s}'); t += wc(s)
 print()
 if LONG: say(480 <= sec <= 545, f'duración: {int(sec//60)}:{sec%60:02.0f} (de 8:00 a 9:00)')
+elif want: say(abs(sec - want) <= 1.5, f'duración: {sec:.1f} s (se pidieron {want:g}: unas {want*RATE:.0f} palabras)')
 else: say(sec <= 51.5, f'duración: {sec:.0f} s (hasta 51 s)')
 first = S[0]; say(bool(YOU.search(first)), 'la primera frase habla del espectador (you / your)' + ('' if re.match(r"\W*you\b", first, re.I) else ': mejor todavía si empieza por "You…" y le pasa algo a él'))
 say(wc(first) <= 14, f'la primera frase es corta: {wc(first)} palabras (hasta 14)')

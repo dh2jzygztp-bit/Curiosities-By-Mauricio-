@@ -30,12 +30,14 @@ Curiosities-By-Mauricio-/
    ```bash
    python3 tools/others.py "tick on your skin" "how to remove a tick" --words tick
    ```
-   Once the script is written, run it again with `--script ../my-new-video/narration.txt`: it lists the sentences that sound like theirs. No run of 5 words or more may be the same.
+   Once the script is written, run it again with `--script ../my-new-video/narration.txt`: it lists the sentences that sound like theirs. No run of 5 words or more may be the same. With `--save FILE.json` the first time, every correction is checked in a second with `--load FILE.json`.
 
    Then check the script before recording the voice (rules in `../RETENCION.md`, section 8). `N` is the last sentence in which something still happens:
    ```bash
    python3 tools/script.py ../my-new-video/narration.txt --story N      # also needs questions.txt: the chain of questions (fixed rule 5 in ../CLAUDE.md)
    ```
+   When the user asks for a length, add `--seconds 46` (within 1.5 s, at the voice speed used since the haircut Short: 150 words = 46 s).
+
    For a long video (8 to 9 minutes) use `--long` instead of `--story N`. Example: `../eight-bugs-night/`.
 1. Make the folder and copy `videos/_template.js` into it as `video.js`. Edit the shots.
 2. Preview: open `player.html?v=../my-new-video/video.js` in Chrome. Click or press Space to play/pause, use ←/→ to jump, or drag across the frame to scrub.
