@@ -44,12 +44,12 @@ class Tug:
         x = np.stack([_a-GA, -(_b-GB)-.9, 0*_a+.75], -1); k = inspect.getsource(Tug)+inspect.getsource(self.pull)+repr((self.slip, SEN[0], [round(float(self.pull(q)), 3) for q in np.linspace(0, self.T, 24)])); return sim(self.name, x, self.pins, self.hits, T=self.T, settle=1.5, sub=12, key=k)
     def make(self, night=False):
         bed(night); pillows(); s = self.S = Sitter(self.L); self.P = self.sheet(); self.T0 = self.T; return self
-    def show(self, t, face, bare='glue', arms=None, body=None, strings=True, **k):   # face: what goes to Mau.pose; arms, body: others than those of the pull
+    def show(self, t, face, bare='glue', arms=None, body=None, strings=True, stretch=False, **k):   # face: what goes to Mau.pose; arms, body: others than those of the pull; stretch: his arms give like rubber
         S, p = self.S, self.pose(t); S.body(**(body or p['body'])); S.legat(1, tuple(p['hip']), -6, p['lift']); n = p['n']; d = self.d; wound(self.L, 'wound', S.e[1], D=S.local(d)*.10*p['s']*(p['f'] > 0), kind=bare, lam=.22); g = p['g0']+d*.10*p['f']; X = self.P[min(len(self.P)-1, round(t*60))]
         if strings: goo('goo', g+n*.01, p['G']+p['m']*.02, n+d*.8 if p['l'] > .2 else n, p['m'], t=t, **k)
         R_, L_ = self.hands(p); up = A(-.9, .1, .25); F = A(-.2, .5, .8)
         if arms: arms = arms(S, p) if callable(arms) else arms
-        elif t < self.slip: arms = dict(l=S.hand(L_, up, F, 'l', reach=1.1), r=S.hand(R_, up, F, 'r', reach=1.1))
+        elif t < self.slip: arms = dict(l=S.hand(L_, up, F, 'l', reach=1.1, stretch=stretch), r=S.hand(R_, up, F, 'r', reach=1.1, stretch=stretch))
         else: q = p['back']; arms = dict(l=dict(p=lerp(A(-1.25, -1.35, 2.9), A(-1.75, -.3, 4.2), q), hand='open', fwd=(-.3, -.1, 1), palm=(.2, -1, 0), elbow=(-1, .2, -.4)), r=dict(p=lerp(A(.35, -1.55, 2.55), A(1.75, -.3, 4.2), q), hand='open', fwd=(.3, -.1, 1), palm=(-.2, -1, 0), elbow=(1, .2, -.4)))
         S.m.pose(t=t, **dict(arms, **S.k, **face)); sheet(over_wrists(X, S.m, self.hands(p)) if t < self.slip and self.T0 else X, W, H); return p
 
@@ -161,15 +161,15 @@ def pull_make(): return dict(T=Tug(pull2, 99., 1.55, 'pull').make())
 def pull(G, t):   # 14. So you grab it and pull...   Seen from the other side of the leg
     T = G['T']; a, c = at(14, 'grab'), at(14, 'pull'); k = ease(a-.18, a+.02, t); p = T.pose(t); R_, L_ = T.hands(p); up, F = A(-.9, .1, .25), A(-.2, .5, .8)
     def arms(S, p):
-        h = [S.hand(L_, up, F, 'l', reach=1.15), S.hand(R_, up, F, 'r', reach=1.15)]
-        if k < 1: o = [S.hand(L_+A(-.5, -.1, .9)*(1-k), up, F, 'l', reach=1.15), S.hand(R_+A(.2, -.1, 1.0)*(1-k), up, F, 'r', reach=1.15)]; h = [{**q, 'hand': 'claw' if k < .7 else 'fist'} for q in o]
+        h = [S.hand(L_, up, F, 'l', reach=1.15, stretch=True), S.hand(R_, up, F, 'r', reach=1.15, stretch=True)]
+        if k < 1: o = [S.hand(L_+A(-.5, -.1, .9)*(1-k), up, F, 'l', reach=1.15, stretch=True), S.hand(R_+A(.2, -.1, 1.0)*(1-k), up, F, 'r', reach=1.15, stretch=True)]; h = [{**q, 'hand': 'claw' if k < .7 else 'fist'} for q in o]
         return dict(l=h[0], r=h[1])
     T.show(t, dict(expr='determined' if t < a+.1 else 'pain' if t < c else 'scream', turn=6, nod=-4 if t < c else -9, tilt=3, look=(-.1, -.6), face=dict(hairup=0, sweat=1)), arms=arms); camera((4.9, -6.6, 3.5), (-.12, -.35, 2.25), 45); zoom(ease(c-.10, c+.24, t), 1.24, lerp(p['g0'], p['G'], .5)+A(.45, 0, .55), (.5, .43))
 def footie(name, p, d, s, k, wag=0.):   # a little foot in a striped sock that comes out of the glue; the toes look to the viewer's right
     F = frame(n1(np.asarray(d, 'f8')), (0, -1, 0)); F = np.stack([F[:, 0]*np.sign(F[0, 0] or 1), F[:, 1]*np.sign(F[0, 0] or 1), F[:, 2]], 1); P = cr([(0, 0, -.3), (0, 0, .35*k), (.06*wag, 0, .95*k)], 14); v, f = tube(P, .20, 24, cap=4); u = np.linalg.norm(v[:, None]-P[None], axis=2).argmin(1)/(len(P)-1); col = np.where((((u*6.4) % 1) > .5)[:, None], C0('#4FA8F0'), C0('#FFFFFF')); put(name+'.s', v*s@F.T+np.asarray(p), f, mat('sock', '#FFFFFF', .8, .2, sheen=.3, attr='Col'), None, ink=.010, col=col); v, f = ball((0, 0, 0), (.44, .25, .22), 30, 20); put(name+'.f', (v@np.array(Matrix.Rotation(R(16*wag), 3, 'Y')).T+A(.20+.06*wag, -.02, 1.05*k))*s@F.T+np.asarray(p), f, mat('sockf', '#FFFFFF', .7, .2, sheen=.3), None, ink=.010)
 def stop_make(): return dict(T=Tug(pull2, 99., 1.55, 'pull').make())
 def stop(G, t):   # 15. Stop!   Everything freezes, and a foot kicks inside the glue
-    T = G['T']; p = T.show(1.45, dict(expr='shock', turn=4, nod=-7, look=(.05, -.7)), body=dict(bend=11, lean=-5)); k = snap(t, .34); m = p['g0']+T.d*.08+p['n']*.05+A(0, 0, -.06); footie('foot', m, A(.16, -.72, -.60), .30, max(.02, k), .9*math.sin(t*34)*k); camera((-.05, -7.4, 4.0), (-.10, 0, 2.1), 40); zoom(snap(t, -.01), 3.3, m+A(-.10, 0, .06), (.5, .45))
+    T = G['T']; p = T.show(1.45, dict(expr='shock', turn=4, nod=-7, look=(.05, -.7)), body=dict(bend=11, lean=-5), stretch=True); k = snap(t, .34); m = p['g0']+T.d*.08+p['n']*.05+A(0, 0, -.06); footie('foot', m, A(.16, -.72, -.60), .30, max(.02, k), .9*math.sin(t*34)*k); camera((-.05, -7.4, 4.0), (-.10, 0, 2.1), 40); zoom(snap(t, -.01), 3.3, m+A(-.10, 0, .06), (.5, .45))
 def still(G, t, face, **k): return G['T'].show(REST, face, **k)   # the sheet hangs from his knee
 def soak_make(): jug(); return dict(T=Tug(pull1, SLIP, REST+.05, 'hook').make())
 def pour(t, tip, end, a, k=1.):   # the jug tilts and the water falls from its spout on `end`

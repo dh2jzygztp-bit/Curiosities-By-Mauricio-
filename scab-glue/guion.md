@@ -118,13 +118,15 @@ node tools/build.js ../scab-glue/video.js --name scab-glue --best --crf 16 --mus
 
 **Antes de los dibujos definitivos, el video entero en chiquito** (270×480, 15 por segundo, unos 25 minutos): en movimiento aparecieron fallos que no se ven en imágenes sueltas (una cara que se estiraba sin parar, un trozo de boca que se quedaba en el cuello, la costra que faltaba en "Just one").
 
-**Música:** "Hide and Sneak" (The Fly Guy Five, Epidemic Sound), la misma del corte de pelo, para que la serie se reconozca. **Es de pago: ni la canción ni un video que la lleve se suben al repositorio, que es público.** `song.py` la corta para que cada momento caiga en su sitio (va un 2 % más rápida, que no se nota):
+**Música:** "Hide and Sneak" (The Fly Guy Five, Epidemic Sound), **la misma del corte de pelo y cortada igual** (el usuario, 31 dic: "recordemos usar la misma musica", "inicia con otros tonos, usa epidemic sound lo mismo que hicimos"). **Es de pago: ni la canción ni un video que la lleve se suben al repositorio, que es público.** `song.py` usa los mismos trozos, en el mismo orden, a su velocidad y con el mismo volumen al principio; solo los silencios son de este video:
 
-- Suena desde el primer instante, empezando por su entrada más fuerte, y sin ningún efecto encima en el primer medio segundo.
+- Suena desde el primer instante y desde su primera nota. Los primeros 22 segundos son idénticos a los del corte de pelo. Hasta "bed" solo se oyen la voz y la canción, sin ningún efecto.
 - Donde tenía que venir el siguiente golpe viene "Stop!" (22,3), y calla hasta los ojos en la oscuridad.
-- De puntillas, su principio, que es lo más callado que tiene.
+- De puntillas, seis golpes desde 1:03,6, un poco apagados. Donde tocaba el séptimo viene "Rip it".
 - Su momento más grande (1:22,7) cae en "and you're free!" (33,5).
 - Calla con el despertador, y de noche suena apagada, como de lejos.
-- Acaba justo donde empieza el primer trozo: al repetirse el video, la canción sigue como si nada.
+- Acaba con los últimos compases antes de que vuelva su tema: al repetirse el video entra el tema, a tiempo.
+
+La primera versión empezaba en 0:56,7 (su entrada más fuerte) e iba un 2 % más rápida para que un golpe cayera en "Stop!". **El usuario lo notó en cuanto oyó los tres primeros segundos.** Cuando un video repite canción, se repite también el corte.
 
 **Miniatura:** `cover` en `scene.py` y las palabras en `cover.js` ("JUST A SCAB", como el "JUST A TRIM" del corte de pelo).

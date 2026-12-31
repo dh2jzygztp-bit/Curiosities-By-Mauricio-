@@ -208,6 +208,7 @@ python3 ../haircut-ears/song.py SONG.wav /tmp/song_cut.wav   # the example: piec
 - **Put the song's own rest just before the surprise, and its biggest entry on the surprise.** Join two pieces only inside a silence of the video, and start each one on a hit.
 - **To stop it dead, stop one beat early:** play whole bars and cut where the next one had to start. The silence lands on the word.
 - **The first three seconds are for the voice and the song** (the user, 30 Dec: "quita el sonido inicial, quiero que esa música se escuche desde el principio"): no effect over them, and the song about 11 dB under the voice there, 14–15 in the rest. `bright=4` lifts the tune for phones, which do not play the bass.
+- **A song that another video already uses is cut the same way:** from the same note, at its own speed, with the same volume in the opening. In `../scab-glue/` it first came in at its theme (0:56.7) and ran 2 % faster, and the user heard it in three seconds (31 Dec: "es la misma? porque se escucha diferente").
 
 To change the music at the twist (rule 6 of `../RETENCION.md`), add a second song and the second of the video where it comes in. The first song fades out just before that second, and the second song fades in from there. `--music-end` stops the first song earlier, to leave a hit with no music between the two:
 

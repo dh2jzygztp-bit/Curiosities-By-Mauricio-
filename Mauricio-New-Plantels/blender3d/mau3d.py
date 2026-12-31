@@ -126,11 +126,11 @@ class Mau:
             self.arms[sd] = empty(n+'.hold%s' % sd, T)
     def headM(self):   # head → body coordinates for the current pose
         return Matrix.Translation(self.neck.location)@self.neck.rotation_quaternion.to_matrix().to_4x4()@Matrix.Scale(self.neck.scale[0], 4)@Matrix.Translation(self.H.location)
-    def arm(self, sd, p, hand='relax', fwd=(0, 0, 1), palm=(0, -1, 0), elbow=None, on=None, size=1., reach=1.):
-        """p = wrist. on='head': p, fwd and palm are given in the head's own coordinates (0,0,0 = middle of the head), so the hand moves with it. reach > 1 = a longer arm"""
+    def arm(self, sd, p, hand='relax', fwd=(0, 0, 1), palm=(0, -1, 0), elbow=None, on=None, size=1., reach=1., stretch=False):
+        """p = wrist. on='head': p, fwd and palm are given in the head's own coordinates (0,0,0 = middle of the head), so the hand moves with it. reach > 1 = a longer arm; stretch = it gives like rubber until the hand gets to p"""
         s = -1 if sd == 'l' else 1; p, F, N = (np.asarray(k, 'f8') for k in (p, fwd, palm))
         if on == 'head': M = self.headM(); q = M.to_3x3(); p = np.array(M@V(p)); F = np.array(q@V(F)); N = np.array(q@V(N))
-        sh = A(s*.78, .02, 3.40); hint = A(s*.75, .25, -.70) if elbow is None else np.asarray(elbow, 'f8'); e, w = ik(sh, p, .92*reach, .86*reach, hint); F = n1(F); N = n1(N-F*(N@F)); X = np.cross(-N, F)   # columns x (thumb side for l), y = -palm, z = fingers. A bent wrist goes a little forward: its end would come out of the cuff
+        sh = A(s*.78, .02, 3.40); hint = A(s*.75, .25, -.70) if elbow is None else np.asarray(elbow, 'f8'); reach = max(reach, np.linalg.norm(p-sh)/1.77) if stretch else reach; e, w = ik(sh, p, .92*reach, .86*reach, hint); F = n1(F); N = n1(N-F*(N@F)); X = np.cross(-N, F)   # columns x (thumb side for l), y = -palm, z = fingers. A bent wrist goes a little forward: its end would come out of the cuff
         c = cr([sh-n1(e-sh)*.12, sh+(e-sh)*.18, sh+(e-sh)*.72, e+(w-e)*.02+n1((sh+w)/2-e)*.02, e+(w-e)*.32, w-n1(w-e)*.02], 14); t = np.linspace(0, 1, len(c)); s = tube(c, np.interp(t, [0, .2, .55, 1], [.225, .235, .205, .195]), 60, cap=8, tidy=True); put(self.n+'.sleeve'+sd, *s, self.green, self.torso, ink=crease(*s, .022, .06))
         d = n1(w-e); put(self.n+'.cuff'+sd, *tube([w-d*.10, w-d*.02, w+d*.055], [.204, .212, .204], 60, cap=5), self.greend, self.torso, ink=.016); Mx = Matrix(np.stack([X, -N, F], 1).tolist()).to_4x4(); Mx.translation = V(w+d*.09+F*.085*(1-d@F)); k = size*1.02; self.wrist = w
         for h in HANDS: o = bpy.data.objects[self.n+'.h%s.%s' % (sd, h)]; show(o, h == hand); o.matrix_local = Mx@Matrix.Scale(k, 4)

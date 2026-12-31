@@ -14,8 +14,8 @@ const W = words.map(([a, b, w]) => [a, b, w]), caps = [], hot = q => HOT.has(nor
 for (let i = 0; i < caps.length; i++){ const nx = caps[i + 1] ? caps[i + 1][0] : TOTAL; caps[i][1] = Math.min(nx, caps[i][1] + .3); if (nx - caps[i][1] < .12) caps[i][1] = nx; } caps[0][0] = 0; caps[caps.length - 1][1] = TOTAL;
 // ---------------------------------------------------------------- sound effects [t, kind, gain, length]: few on purpose, always the thing that is seen
 const F = [], add = (t, k, g, l) => F.push(l == null ? [+Math.max(0, t).toFixed(2), k, g] : [+Math.max(0, t).toFixed(2), k, g, l]), dur = (x, y) => +Math.max(.12, y - x).toFixed(2), slip = A(1, 'bed') - .02;
-// 1. the glue stretches with every pull; two strings break; it slips, and the headboard. Nothing in the first half second: the song has to be heard from the first instant
-add(.46, 'creak', .30, .30); add(1.09, 'plip', .35); add(1.31, 'plip', .35); add(A(1, "you're") - .02, 'creak', .32, .28); add(A(1, 'glued') + .02, 'creak', .38, .30); add(slip, 'whoosh', .45, .25); add(slip + .12, 'hit', .55); add(slip + .16, 'boing', .3); add(slip + .30, 'squish', .28, .25);
+// 1. it slips, and the headboard. Nothing before that, only the voice and the song: the user wants to hear it from the first instant, as in the haircut (31 Dec)
+add(slip, 'whoosh', .45, .25); add(slip + .12, 'hit', .55); add(slip + .16, 'boing', .3); add(slip + .30, 'squish', .28, .25);
 // 2. he nods off, the scab wakes up and tickles · 3. the corner · 4. just one · 5. off it goes · 6. a drop looks out · 7. he sleeps
 add(C('itch') + .44, 'pop', .25); add(C('itch') + .60, 'skitter', .22, dur(C('itch') + .60, A(2, 'itched') - .10)); add(A(2, 'itched') - .08, 'skitter', .45, .45); add(A(3, 'lifted') + .02, 'creak', .22, .3); add(A(3, 'corner') - .02, 'velcro', .40); add(T0(4) - .01, 'pop', .35); add(A(5, 'all') - .03, 'velcro', .75); add(A(5, 'all') + .04, 'whoosh', .45, .4); add(A(5, 'off') - .02, 'gasp', .3);
 add(C('bled') + .05, 'plip', .6); add(A(6, 'little') - .02, 'pop', .3); add(A(7, 'asleep') + .06, 'snore', .45, .75);
