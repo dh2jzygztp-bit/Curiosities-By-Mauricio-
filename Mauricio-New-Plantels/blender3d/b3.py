@@ -63,8 +63,11 @@ def normals(v, f):
         q = np.cross(v[k[:, 2]]-v[k[:, 0]], (v[k[:, 3]] if k.shape[1] == 4 else v[k[:, 1]])-(v[k[:, 1]] if k.shape[1] == 4 else v[k[:, 0]])); q = q if k.shape[1] == 4 else -q
         for i in range(k.shape[1]): np.add.at(n, k[:, i], q)
     return n/(np.linalg.norm(n, axis=1, keepdims=True)+1e-12)
-def outward(v, f):   # every face of a closed shape looks out (the outline needs it)
-    f = [np.asarray(k) for k in f if len(k)]; t = np.concatenate([k if k.shape[1] == 3 else np.concatenate([k[:, [0, 1, 2]], k[:, [0, 2, 3]]]) for k in f]); return [k[:, ::-1] for k in f] if vol(v-v.mean(0), t) < 0 else f
+def outward(v, f):   # every face of every closed piece of a shape looks out (the outline needs it; join() may mix pieces that look in and pieces that look out)
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    f = [np.asarray(k) for k in f if len(k)]; e = np.concatenate([k[:, [i, i+1]] for k in f for i in range(k.shape[1]-1)]); n, l = connected_components(coo_matrix((np.ones(len(e), 'i1'), (e[:, 0], e[:, 1])), (len(v),)*2), directed=False)
+    t = np.concatenate([k if k.shape[1] == 3 else np.concatenate([k[:, [0, 1, 2]], k[:, [0, 2, 3]]]) for k in f]); c = np.stack([np.bincount(l, v[:, i], n) for i in range(3)], 1)/np.bincount(l, minlength=n)[:, None]; w = v-c[l]
+    flip = np.bincount(l[t[:, 0]], np.einsum('ij,ij->i', w[t[:, 0]], np.cross(w[t[:, 1]], w[t[:, 2]])), n) < 0; return [np.where(flip[l[k[:, 0]]][:, None], k[:, ::-1], k) for k in f]
 def crease(v, f, w, r):   # widths for put(…, ink=…): w where the shape is open, nothing where two parts of it face each other closer than r (a pit in the palm, the inside of an elbow); there the outline would come out as a black speck
     from scipy.spatial import cKDTree
     v = np.asarray(v, 'f8'); n = normals(v, outward(v, f if isinstance(f, list) else [f])); T = cKDTree(v); q = np.min([T.query(v+n*k)[0]/k for k in np.linspace(.3, 1, 4)*r], 0); return list(w*ss(.35, .92, q))
