@@ -105,6 +105,7 @@ def zoom(k, z, p=None, at=(.5, .43)):   # goes at the end of a pose, after camer
     if p is None: return
     q = o.rotation_quaternion; F, U_, X = (np.array(q@V(v)) for v in ((0, 0, -1), (0, 1, 0), (1, 0, 0))); c = np.array(o.location); p = np.asarray(p, 'f8'); d = (p-c)@F; h = 36/(L0*z)*d; end = p-X*((at[0]-.5)*h*9/16)+U_*((at[1]-.5)*h); w = (1-z**-k)/(1-1/z)   # one point of the picture stays still, as with a real lens
     o.rotation_quaternion = V(lerp(c+F*d, end, w)-c).to_track_quat('-Z', 'Y')
+def creep(t, t1, main, k=.24): q = k*min(1, max(0, t/t1)); return q+(1-q)*main   # for the k of zoom(): a slow approach from the first picture up to the second t1, and then the strong zoom `main` takes over
 def world_(M, p, w=1): q = np.array(M)@np.append(np.asarray(p, 'f8'), w); return q[:3] if w else n1(q[:3])
 def grab(grip, up=(0, 0, 1), F=(-.15, -1, 0), sd='r', hand='fist', **k):   # a fist round a stick that points to `up` (or a thumb up)
     up, F = n1(np.asarray(up, 'f8')), n1(np.asarray(F, 'f8')); F = n1(F-up*(F@up)); N = np.cross(F, up) if sd == 'r' else np.cross(up, F); return dict(p=np.asarray(grip, 'f8')-F*.42-N*.14, hand=hand, fwd=F, palm=N, **k)

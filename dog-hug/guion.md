@@ -1,6 +1,6 @@
 # How A Hug Left Your Dog Hanging From Your Lip 😨 (Short en 3D, con Blender)
 
-**Estado (1 ene 2027, 05:25 UTC):** guion listo y comprobado; falta la voz. Tercero de los cinco Shorts en 3D con contorno, el mismo estilo de `../haircut-ears/` y `../scab-glue/`. El usuario lo pidió ("Guion del abrazo"), lo paró un rato para ver cómo iba la costra y lo volvió a pedir en cuanto pasó de 7.000 ("dale si hazlo").
+**Estado (1 ene 2027, 09:30 UTC):** terminado; falta que el usuario lo publique. Tercero de los cinco Shorts en 3D con contorno, el mismo estilo de `../haircut-ears/` y `../scab-glue/`. El usuario lo pidió ("Guion del abrazo"), lo paró un rato para ver cómo iba la costra y lo volvió a pedir en cuanto pasó de 7.000 ("dale si hazlo").
 
 **Título de reserva:** `Why Your Dog Hates Your Hugs 😬`
 
@@ -138,6 +138,10 @@ node tools/build.js ../dog-hug/video.js --name dog-hug --best --crf 16 --music /
 - El calendario enseñaba dos números a la vez.
 - El perro visto de espaldas era una bola marrón: le cuelgan las orejas.
 - "He means scratches" se quedaba quieto: asiente dos veces señalándose el pecho.
+
+**Y ya montado, el comprobador de ritmo todavía encontró tres arranques casi quietos** ("So this time…", "To a dog…", "In dog language…"): la cámara esperaba a la palabra fuerte. Ahora se acerca despacio desde la primera imagen (`creep`, en `stage.py`) y el zoom fuerte sigue cayendo en su palabra. Solo se volvieron a dibujar esas 263 imágenes (`redo.py`, 15 minutos).
+
+**Comprobaciones del video final:** gancho OK (luz 138, contraste 53, movimiento 36); movimiento medio 14,8 y ningún medio segundo quieto en las 23 frases; −14,0 LUFS, pico −1,5 dBFS; se oyen las 150 palabras con la canción puesta; los primeros 17,7 segundos de música, idénticos a los del corte de pelo; la copia del repositorio (`out/dog-hug.mp4`) no lleva la canción.
 
 **Música:** "Hide and Sneak" (The Fly Guy Five, Epidemic Sound), **cortada igual que en el corte de pelo y la costra** (`song.py`): los primeros 17,7 segundos son idénticos. **Es de pago: ni la canción ni un video que la lleve se suben al repositorio, que es público.**
 

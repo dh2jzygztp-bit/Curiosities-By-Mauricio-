@@ -52,7 +52,7 @@ Cada plano es una función que coloca todo para el segundo `t` (mirar `bald` en 
 python3 scene.py bald /tmp/prueba --fast --size 270x480 --at 0,.4,.8,1.2
 ```
 
-**Un zoom claro por plano, en la palabra fuerte** (el usuario pidió "más zooms" el 30 dic 2026): `zoom(k, z, p, at)` va al final de la función del plano, después de `camera()`. `k` va de 0 a 1 (cuánto lleva hecho), `z` es cuántas veces más grande, `p` el punto del espacio que se acerca y `at` dónde queda en la pantalla (.43 de alto, para no tapar los subtítulos). `ease(at(8, 'dead')-.12, at(8, 'dead')+.20, t)` es un zoom suave; `snap(t, at(8, 'dead'))`, uno con rebote.
+**Un zoom claro por plano, en la palabra fuerte** (el usuario pidió "más zooms" el 30 dic 2026): `zoom(k, z, p, at)` va al final de la función del plano, después de `camera()`. `k` va de 0 a 1 (cuánto lleva hecho), `z` es cuántas veces más grande, `p` el punto del espacio que se acerca y `at` dónde queda en la pantalla (.43 de alto, para no tapar los subtítulos). `ease(at(8, 'dead')-.12, at(8, 'dead')+.20, t)` es un zoom suave; `snap(t, at(8, 'dead'))`, uno con rebote. Si la palabra fuerte llega tarde, `creep(t, segundo, zoom)` acerca la cámara despacio desde la primera imagen hasta ese segundo y ahí entra el zoom fuerte: sin eso, el arranque del plano se queda quieto.
 
 Para ver varios planos de una vez, tres momentos de cada uno en una lámina (o los segundos que se digan):
 
