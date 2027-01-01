@@ -110,7 +110,41 @@ Leídos en los extractos del buscador, no en las páginas completas.
 - Lo de "I'm the boss" es la lectura de una especialista, no una ley. Algunos perros sí disfrutan los abrazos: decirlo en la descripción.
 - Los 80 videos son los más vistos, no una muestra de todos los perros.
 
-## Textos (borrador)
+## Textos
 
 - **Descripción:** Your dog says "let go" long before he bites. In 80 popular hug videos, two out of three dogs nipped or bit. / One scratch on the chest, then stop: if he nudges your hand, he wants more. Some dogs do like hugs, so let yours choose. And never punish a growl. / Sources: Applied Animal Behaviour Science (2024), Scientific Reports (2018), AKC, VCA
 - **Comentario fijado:** be honest, has your dog ever given you the side eye mid hug 😭
+
+## Cómo se hizo en 3D
+
+- **Voz:** las dos tomas del usuario, frase a frase la que mejor se oye (`voice_raw.mp3`), con las pausas de `pauses.json`. 46,17 s.
+- **Planos:** `scene.py` los 33, uno por nombre, cada uno con un zoom claro en la palabra fuerte; `props.py`, los lugares y las cosas (el labio que se estira, la cremallera, el calendario, los monos, la corona). Los momentos salen de `words.json`. El perro está en el kit, para otros videos: `blender3d/dog3d.py`.
+- **Montaje:** `gen.js` escribe `video.js` (planos, subtítulos y sonidos).
+
+```bash
+cd Mauricio-New-Plantels
+python3 blender3d/render.py ../dog-hug/scene.py ../dog-hug/frames --fast
+python3 ../dog-hug/scene.py --list --fps 60
+node ../dog-hug/gen.js
+python3 ../dog-hug/song.py "ES_Hide and Sneak - The Fly Guy Five.wav" /tmp/song_cut.wav
+node tools/build.js ../dog-hug/video.js --name dog-hug --best --crf 16 --music /tmp/song_cut.wav --music-vol 0.95 --music-fade 0,0 --out /tmp/hug
+```
+
+**Antes de los dibujos definitivos, el video entero en chiquito** (360×640, 15 por segundo, 7 minutos). En movimiento salieron fallos que no se ven en imágenes sueltas:
+
+- El gruñido no se veía: se mira desde su lado, para que se vean los dientes.
+- Los parpadeos parecían ojos cerrados: cerrado .03 s y abierto el doble.
+- El beso no se entendía: los labios salen hacia él y se ve su cara entera.
+- El calendario enseñaba dos números a la vez.
+- El perro visto de espaldas era una bola marrón: le cuelgan las orejas.
+- "He means scratches" se quedaba quieto: asiente dos veces señalándose el pecho.
+
+**Música:** "Hide and Sneak" (The Fly Guy Five, Epidemic Sound), **cortada igual que en el corte de pelo y la costra** (`song.py`): los primeros 17,7 segundos son idénticos. **Es de pago: ni la canción ni un video que la lleve se suben al repositorio, que es público.**
+
+- Suena desde el primer instante y desde su primera nota. Los primeros tres segundos son solo la voz y la canción.
+- Se calla cuando el perro se queda tieso ("He stops moving"): es su último aviso.
+- Su gruñido ("He did") la corta, y la semana pasada se cuenta en silencio.
+- Su momento más grande (1:22,7) cae en "one scratch". Cuando te para la patita ("Scratches. He means scratches"), calla otra vez.
+- Acaba con los últimos compases antes de que vuelva su tema: al repetirse el video entra el tema, a tiempo.
+
+**Miniatura:** `cover` en `scene.py` y las palabras en `cover.js` ("JUST A HUG", como "JUST A TRIM" y "JUST A SCAB").
