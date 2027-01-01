@@ -121,7 +121,8 @@ def spot(p, n, r, h=.04, seed=1, seg=48):   # a flat drop on a surface, with an 
 # ---------------------------------------------------------------- the sheet
 def stripes(uv, W, H):   # its colours: blue with pairs of white lines
     x, y = uv[:, 0]*W, uv[:, 1]*H; k = np.maximum(*[np.exp(-((((x+o) % .62)-.31)/.034)**4) for o in (0, .13)]); hem = ss(.13, .11, np.minimum(y, H-y)); return mix(mix(np.tile(C0(SHEET), (len(uv), 1)), C0('#FFFFFF'), k[:, None]*.92), C0('#FFFFFF'), hem[:, None])
-def sheet(X, W, H, name='sheet', up=3, th=.034, ink=.018, flip=False): v, f = cloth(X, th, up, flip); n, m = X.shape[:2]; return put(name, v, f, mat('sheet', SHEET, .82, .15, sheen=.35, attr='Col'), None, ink=ink, col=stripes(cloth_uv(n, m, up), W, H))
+def sheet(X, W, H, name='sheet', up=3, th=.034, ink=.018, flip=False, hush=None):   # hush: (point, radius) where the cloth has a tiny fold: no outline there
+    v, f = cloth(X, th, up, flip); n, m = X.shape[:2]; ink = ink if hush is None else list(ink*ss(.7*hush[1], hush[1], np.linalg.norm(v-A(*hush[0]), axis=1))); return put(name, v, f, mat('sheet', SHEET, .82, .15, sheen=.35, attr='Col'), None, ink=ink, col=stripes(cloth_uv(n, m, up), W, H))
 
 # ---------------------------------------------------------------- the characters: little balls with all the faces
 def poly(n, r0, r1, seed): g = np.random.default_rng(seed); a = (np.arange(n)+g.uniform(-.28, .28, n))*2*math.pi/n; r = g.uniform(r0, r1, n); return np.stack([r*np.cos(a), r*np.sin(a)], 1)

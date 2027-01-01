@@ -76,6 +76,20 @@ python3 look.py --strip ../../haircut-ears/frames /tmp/tira.png bald nod
 
 **Piezas ya hechas que sirven para otros videos** (`../../haircut-ears/props.py`): la bola de cera (`Wax`: cualquier bola con las 32 caras, brazos y piernas), el oído por dentro (`canal`, `drum`, `cutaway` para verlo de lado), hisopo, baño, frasco, ducha, espuma, agua, notas musicales, cañón, maleta, sombrero, doctora, aspiradora y manguera, uñas que crecen. En `scene.py`: silla, capa, máquina de cortar, barbero, brillos (`glint`), un puño que agarra un palo (`grab`), andar enfadado (`stride`).
 
+**Repetir solo unos dibujos** de un plano ya terminado (los cambia cuando están todos; cada trozo, en un proceso):
+
+```bash
+python3 redo.py ../../scab-glue/scene.py ../../scab-glue/frames "stop 0-26" "stop 27-53" pull
+```
+
+**Lo que hay que mirar a tamaño real antes de dar un plano por bueno** (fallos que en las tiras pequeñas no se veían; costra, 31 dic 2026):
+
+- **Las manos tocan lo que agarran.** Si el brazo no llega, la mano se queda flotando detrás: `stretch=True` en `Mau.arm`, y el brazo da de sí como goma.
+- **Lo que entra de un salto pasa por delante de la tela**, no a través de ella: que venga del lado de la cámara (`late`, el despertador).
+- **La piel que se estira hacia un lado se hunde por el otro**, y asoma lo de abajo con el borde roto: que resbale sobre la forma (`wound` en `scab-glue/props.py`).
+- **Los bordes de la pantalla:** los signos que la cara lleva puestos (las "Z" de dormir) pueden asomar cortados. Se quitan con `face=dict(zzz=0)`.
+- **Los primeros cinco dibujos y los últimos cinco de cada plano:** ahí aparece y desaparece casi todo.
+
 ## Meterlo en el video
 
 `scene.py` guarda un JPG por dibujo (`frames/bald_0000.jpg`, `_0001.jpg`…; la carpeta `frames/` no se sube al repositorio). En `video.js`, la plantilla `seq` los pone uno detrás de otro, y encima van los subtítulos, la barra y los sonidos de siempre:
@@ -108,4 +122,4 @@ Un Short a 60 por segundo son más de 3.200 dibujos: con Cycles, unas 18 horas a
 | 720×1280 | | 9,4 s (cuatro procesos de un hilo a la vez, 37 s cada uno) |
 | 1080×1920 | 8 s | 20 s |
 
-Un Short de 54 segundos a 60 dibujos por segundo son 3.262 fotogramas: **algo menos de dos horas a 1080×1920** en segundo plano. Mirar cada plano al terminar.
+Un Short de 54 segundos a 60 dibujos por segundo son 3.262 fotogramas: **algo menos de dos horas a 1080×1920** en segundo plano (el de 46 segundos con tela, 2.781 en unas dos horas). Mirar cada plano al terminar.

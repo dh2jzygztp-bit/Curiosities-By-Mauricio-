@@ -44,14 +44,14 @@ class Tug:
         x = np.stack([_a-GA, -(_b-GB)-.9, 0*_a+.75], -1); k = inspect.getsource(Tug)+inspect.getsource(self.pull)+repr((self.slip, SEN[0], [round(float(self.pull(q)), 3) for q in np.linspace(0, self.T, 24)])); return sim(self.name, x, self.pins, self.hits, T=self.T, settle=1.5, sub=12, key=k)
     def make(self, night=False):
         bed(night); pillows(); s = self.S = Sitter(self.L); self.P = self.sheet(); self.T0 = self.T; return self
-    def show(self, t, face, bare='glue', arms=None, body=None, strings=True, stretch=False, **k):   # face: what goes to Mau.pose; arms, body: others than those of the pull; stretch: his arms give like rubber
+    def show(self, t, face, bare='glue', arms=None, body=None, strings=True, stretch=False, hush=None, **k):   # face: what goes to Mau.pose; arms, body: others than those of the pull; stretch: his arms give like rubber
         S, p = self.S, self.pose(t); S.body(**(body or p['body'])); S.legat(1, tuple(p['hip']), -6, p['lift']); n = p['n']; d = self.d; wound(self.L, 'wound', S.e[1], D=S.local(d)*.10*p['s']*(p['f'] > 0), kind=bare, lam=.22); g = p['g0']+d*.10*p['f']; X = self.P[min(len(self.P)-1, round(t*60))]
         if strings: goo('goo', g+n*.01, p['G']+p['m']*.02, n+d*.8 if p['l'] > .2 else n, p['m'], t=t, **k)
         R_, L_ = self.hands(p); up = A(-.9, .1, .25); F = A(-.2, .5, .8)
         if arms: arms = arms(S, p) if callable(arms) else arms
         elif t < self.slip: arms = dict(l=S.hand(L_, up, F, 'l', reach=1.1, stretch=stretch), r=S.hand(R_, up, F, 'r', reach=1.1, stretch=stretch))
         else: q = p['back']; arms = dict(l=dict(p=lerp(A(-1.25, -1.35, 2.9), A(-1.75, -.3, 4.2), q), hand='open', fwd=(-.3, -.1, 1), palm=(.2, -1, 0), elbow=(-1, .2, -.4)), r=dict(p=lerp(A(.35, -1.55, 2.55), A(1.75, -.3, 4.2), q), hand='open', fwd=(.3, -.1, 1), palm=(-.2, -1, 0), elbow=(1, .2, -.4)))
-        S.m.pose(t=t, **dict(arms, **S.k, **face)); sheet(over_wrists(X, S.m, self.hands(p)) if t < self.slip and self.T0 else X, W, H); return p
+        S.m.pose(t=t, **dict(arms, **S.k, **face)); sheet(over_wrists(X, S.m, self.hands(p)) if t < self.slip and self.T0 else X, W, H, hush=hush); return p
 
 # ---------------------------------------------------------------- shots: make() builds, pose(G, t) places everything for second t of the shot
 SLIP = on(1, 'bed')-.02
@@ -155,7 +155,7 @@ def ring(name, p, B, k=1., t=0., on=1., hh=8.0, mm=12.):   # hh, mm: hours, minu
     j = on*math.sin(t*88); place(bpy.data.objects[name], np.asarray(p, 'f8')+A(.025*on*math.sin(t*71), 0, .02*on*math.sin(t*97))*k, B@rot(0, 5*j, 0), k); E = bpy.data.objects; E[name+'.ham'].rotation_mode = E[name+'.hh'].rotation_mode = E[name+'.mm'].rotation_mode = 'XYZ'; E[name+'.ham'].rotation_euler = (0, R(24*j), 0); E[name+'.hh'].rotation_euler = (0, R(hh*30+mm*.5), 0); E[name+'.mm'].rotation_euler = (0, R(mm*6), 0)
 def late_make(): clock(); return dict(T=Tug(pull1, SLIP, REST+.05, 'hook').make())
 def late(G, t):   # 13. And you're late.   The alarm clock jumps in front of his nose
-    a = at(13, 'late'); k = snap(t, .02); p = G['T'].show(REST, dict(expr='wow' if t < a-.04 else 'scream', turn=3*math.sin(t*50)*(t > a), nod=2, look=(.25, -.25), face=dict(sweat=0)), body=dict(bend=2), arms=dict(l=dict(p=(-1.25, -.75, 3.35), hand='open', fwd=(-.25, -.2, 1), palm=(.1, -1, 0), elbow=(-1, .2, -.5)), r=dict(p=(1.35, -.75, 3.35), hand='open', fwd=(.25, -.2, 1), palm=(-.1, -1, 0), elbow=(1, .2, -.5)))); c = lerp(A(.30, -2.6, .9), A(.34, -2.35, 2.50), k)+A(0, 0, .10*abs(math.sin(t*19))*(t > .3)); ring('clock', c, rot(0, 0, 0), .80, t, 1., 8, 47); camera((0, -7.6, 3.6), (.05, 0, 2.62), 42); zoom(snap(t, a-.05), 1.45, lerp(c, A(0, -.8, 3.4), .45), (.5, .42))
+    a = at(13, 'late'); k = snap(t, .02); p = G['T'].show(REST, dict(expr='wow' if t < a-.04 else 'scream', turn=3*math.sin(t*50)*(t > a), nod=2, look=(.25, -.25), face=dict(sweat=0)), body=dict(bend=2), arms=dict(l=dict(p=(-1.25, -.75, 3.35), hand='open', fwd=(-.25, -.2, 1), palm=(.1, -1, 0), elbow=(-1, .2, -.5)), r=dict(p=(1.35, -.75, 3.35), hand='open', fwd=(.25, -.2, 1), palm=(-.1, -1, 0), elbow=(1, .2, -.5)))); c = lerp(A(.30, -2.6, .9), A(.34, -2.35, 2.50), k)+A(0, 0, .10*abs(math.sin(t*19))*(t > .3))+A(-.05, -1.8, .30)*(1-ease(.02, .20, t)); ring('clock', c, rot(0, 0, 0), .80, t, 1., 8, 47); camera((0, -7.6, 3.6), (.05, 0, 2.62), 42); zoom(snap(t, a-.05), 1.45, lerp(c, A(0, -.8, 3.4), .45), (.5, .42))
 def pull2(t): return key(t, (0, -.12), (.30, -.10), (.48, .30), (.80, .25), (1.02, .80), (1.12, .72), (1.45, 1.62))+.02*math.sin(t*55)*(t > .4)
 def pull_make(): return dict(T=Tug(pull2, 99., 1.55, 'pull').make())
 def pull(G, t):   # 14. So you grab it and pull...   Seen from the other side of the leg
@@ -178,7 +178,7 @@ def pour(t, tip, end, a, k=1.):   # the jug tilts and the water falls from its s
     e = lerp(tip, end, f); stream(o, [tip, lerp(tip, e, .3)+A(-.06, 0, .06), lerp(tip, e, .7)+A(-.05, 0, .06), e], .085*k*2, .075*k*2, t); splash('splash', end if f > .95 else end+A(0, 0, -9), t, r=.045)
 def soak(G, t):   # 20. So soak it.
     a = at(20, 'soak'); p = G['T'].pose(REST); end = p['g0']+A(.0, -.10, .10); tip = p['g0']+A(.10, -.12, 1.15); B = rot(0, -8-68*ease(a-.22, a, t), -14); h = tip-B@A(-1.55, 0, .70)*.62
-    still(G, t, dict(expr='determined' if t < a else 'calm', turn=4, nod=8, tilt=-3, look=(.1, -.7)), body=dict(bend=-2, lean=2), arms=lambda S, p: dict(l=REST_L, r=S.hand(h, B@A(0, 0, 1), A(-.9, -.35, 0), 'r', reach=1.25))); pour(t, tip, end, a, .62); KNEE(.2); zoom(ease(at(20, 'it')-.12, at(20, 'it')+.2, t), 1.65, p['g0']+A(.05, 0, .25), (.5, .45))
+    still(G, t, dict(expr='determined' if t < a else 'calm', turn=4, nod=8, tilt=-3, look=(.1, -.7)), hush=((.445, -1.435, 1.965), .085), body=dict(bend=-2, lean=2), arms=lambda S, p: dict(l=REST_L, r=S.hand(h, B@A(0, 0, 1), A(-.9, -.35, 0), 'r', reach=1.25))); pour(t, tip, end, a, .62); KNEE(.2); zoom(ease(at(20, 'it')-.12, at(20, 'it')+.2, t), 1.65, p['g0']+A(.05, 0, .25), (.5, .45))
 def soften_make(): jug(); return dict(T=Tug(pull1, SLIP, REST+.05, 'hook').make(), g=glueman())
 def soften(G, t):   # 21a. Warm water softens the glue   … and it lets go
     T = G['T']; a, c = at(21, 'softens'), at(21, 'glue'); k = ease(a-.05, c+.05, t); f = ease(c-.05, c+.40, t); p = T.pose(REST); m = p['g0']+A(.02, -.10, .10-.06*k); e = m+A(.03, 0, .26-.08*k); tip = p['g0']+A(.12+.03*math.sin(t*9), -.12, 1.17+.02*math.sin(t*13)); B = rot(0, -76, -14); h = tip-B@A(-1.55, 0, .70)*.62
