@@ -1,0 +1,12 @@
+# La cadena de preguntas: frase que la abre, frase que la responde, pregunta (las frases, como las numera tools/script.py)
+1   19  ¿Cómo acabó tu perro colgado de tu labio?
+2   24  ¿Por qué no gruñó antes?
+3   14  ¿Qué pasó en esos veinte segundos?
+5   6   ¿Por qué se pone a parpadear?
+10  11  ¿Le vas a hacer caso?
+12  14  ¿Por qué se queda quieto?
+15  18  ¿Qué tiene de malo un abrazo?
+18  26  Entonces, ¿cómo se le da cariño?
+22  23  ¿Qué pasó la semana pasada?
+25  31  Ahora que lo sabes, ¿vas a dejar de abrazarlo?
+26  28  ¿Le gustó?

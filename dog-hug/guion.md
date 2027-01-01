@@ -1,0 +1,114 @@
+# How A Hug Left Your Dog Hanging From Your Lip 😨 (Short en 3D, con Blender)
+
+**Estado (1 ene 2027, 05:25 UTC):** guion listo y comprobado; falta la voz. Tercero de los cinco Shorts en 3D con contorno, el mismo estilo de `../haircut-ears/` y `../scab-glue/`. El usuario lo pidió ("Guion del abrazo"), lo paró un rato para ver cómo iba la costra y lo volvió a pedir en cuanto pasó de 7.000 ("dale si hazlo").
+
+**Título de reserva:** `Why Your Dog Hates Your Hugs 😬`
+
+**Duración:** 46 segundos, como la costra (150 palabras).
+
+**Por qué este tema** (1 ene): esta semana pegan dos cosas por separado. El abrazo: "NEVER Hug Your Dog", 587.000 en 6 días. El gruñido: "Never punish your dog for growling", 654.000 en 6 días, y "NEVER yell at your older dog for growling at the puppy", 217.000 en 8. **De los 82 videos mirados, ninguno junta las dos:** el perro que muerde en el abrazo sin gruñir porque tú le quitaste el gruñido. Es lo mismo que se hizo con la costra (la costra y lo pegado a la herida).
+
+**La historia en una frase:** abrazas a tu perro y te acaba colgado del labio; rebobinamos veinte segundos y te lo había pedido tres veces en su idioma… y la semana pasada, gruñendo.
+
+## Guion para ElevenLabs
+
+En `narration.txt`. Se comprueba con:
+
+```bash
+cd Mauricio-New-Plantels && python3 tools/script.py ../dog-hug/narration.txt --story 31 --seconds 46
+```
+
+## Las reglas
+
+| Regla | Cómo la cumple |
+|---|---|
+| 1. El fotograma 0 ya es el desastre | Un perro salchicha cuelga de tu labio como una corbata; el labio, estirado como un chicle, y tus brazos todavía en posición de abrazo |
+| 2. La primera frase habla de ti y te pasa algo | "You hugged your dog... and now he's hanging from your lip." |
+| 3. Un plano por frase, sin pregunta final | 31 frases cortas; acaba en bucle |
+| 4. El tema | Abrazar a tu perro: lo hace casi todo el que tiene uno |
+| 5. La cadena de preguntas | Once (`questions.txt`); la del gruñido se abre en la segunda frase y se responde en la 24 |
+| El inicio más simple | Tú, el perro colgado y una pared lisa |
+
+**"Now you know."** La frase es idea del usuario, para que se acuerden del canal. Va justo cuando se resuelve el misterio y antes de la última escena, no al final: el final tiene que volver a empezar el video. Se repite en los siguientes.
+
+**El bucle:** ya sabes cómo se hace, el perro te pide más caricias, tú entiendes "abrazo" y abres los brazos → "You hugged your dog... and now he's hanging from your lip."
+
+## Los planos (31, tiempos provisionales)
+
+Estilo tranquilo: una sola acción por frase, lo principal grande y delante, el fondo quieto. El perro es un salchicha: cuerpo largo, patas cortas, orejas grandes. Cuelga, se estira y se balancea mejor que ningún otro, y el del éxito es un corgi.
+
+| Segundo | Frase | Qué pasa en pantalla |
+|---|---|---|
+| 0,0 | You hugged your dog... and now he's hanging from your lip. | Fotograma 0: el perro cuelga de tu labio y se balancea. Zoom al labio |
+| 3,4 | He didn't even growl. | El perro, con la boca llena de labio, niega con la cabeza |
+| 4,6 | Rewind twenty seconds. | Todo va hacia atrás: el labio vuelve a su sitio y el perro, a tus brazos |
+| 5,5 | You squeeze him tight. | Lo aprietas como un tubo de pasta: se le saltan los ojos |
+| 6,7 | He starts blinking. | Su cara por encima de tu hombro: parpadea, parpadea, parpadea |
+| 7,6 | In dog language, that's "excuse me." | El mismo perro con pajarita, levantando una patita muy educado |
+| 9,5 | His ears go flat. | Las orejas se le van para atrás de golpe |
+| 10,7 | "Please let go." | Patitas juntas, ojos de súplica |
+| 11,6 | He looks the other way. | Te gira la cara; tú, con los labios de beso |
+| 13,1 | "LET GO!" | Dentro de su cabeza: el perro gritando a pleno pulmón |
+| 13,8 | So you turn his face back... and kiss his nose. | Dos dedos le giran el hocico y, ¡muac! |
+| 16,8 | He stops moving. | Se queda tieso como una tabla; le das un toquecito y suena a madera |
+| 17,7 | Aww, he loves it! | Mejilla con mejilla, tú derretido |
+| 19,0 | That was his last warning. | Zoom lento a su ojo |
+| 20,5 | All that... over a hug? | Tú, en el presente, con el perro colgado, sin entender nada |
+| 22,0 | Well, you're an ape. | Clic: eres un gorila con tu mismo tupé |
+| 23,2 | Apes hug their friends. | Dos gorilas abrazándose, palmaditas en la espalda |
+| 24,5 | To a dog, an arm over his shoulders means "I'm the boss." | Desde abajo: tu brazo le cae encima y tú creces como un jefe enorme |
+| 28,1 | And your lip was the closest thing to his teeth. | Primerísimo plano: un labio gigante al lado de sus dientes |
+| 31,2 | But why didn't he growl first? | Se lo preguntas; el perro levanta las cejas |
+| 33,0 | He did. | El perro, gruñendo |
+| 33,6 | Last week. | El calendario pasa siete hojas hacia atrás |
+| 34,3 | You told him to shut up. | Tú, dedo en alto, mandándolo callar |
+| 36,1 | So he did. | El perro se cierra la boca con cremallera |
+| 37,0 | Now you know. | Tú y el perro miráis a la cámara a la vez |
+| 37,9 | So this time, one scratch... and hands off. | Una caricia en el pecho y manos arriba, como en un atraco |
+| 40,4 | He bumps your hand. | Te da con el hocico en la mano |
+| 41,6 | "More, please." | Ojos enormes |
+| 42,2 | Scratches. | Se señala el pecho con la patita |
+| 42,5 | He means scratches. | Se lo señala otra vez, insistiendo |
+| 43,4 | But he's so soft... you open your arms... | Tus brazos se abren hacia la cámara; al perro se le cae la cara; corte al fotograma 0 |
+
+Sin sangre ni herida: el labio es de goma.
+
+## Lo que cuentan los demás, y qué hacemos nosotros
+
+Leídos títulos y descripciones de 82 videos (las voces no se oyen desde aquí).
+
+| Idea | En el nuestro |
+|---|---|
+| El éxito (587.000): cinco abrazos en un día; bosteza, se lame la nariz, aparta la cara, se pone tieso y por la noche gruñe | Un solo abrazo, rebobinado, y el perro no gruñe: ahí está el misterio |
+| Bosteza, se lame los labios, el blanco del ojo | Fuera. Las tres señales más comunes del estudio de 2024: parpadeo, orejas planas, cara hacia otro lado |
+| "Se siente atrapado" | Fuera. Un brazo por los hombros es "aquí mando yo" |
+| Las 250 fotos y el 81 % | Fuera |
+| El gruñido es la alarma de incendios y le quitas las pilas | Fuera. "You told him to shut up. So he did." |
+| Tres segundos de caricia y parar; si se apoya en tus piernas, ese es su abrazo | Una frase: una caricia y manos fuera. Y la malinterpretas |
+
+**Comprobación (1 ene):** ninguna frase de cuatro palabras seguidas en común con esos videos, ni con nuestros guiones anteriores.
+
+## Los datos y sus fuentes
+
+Leídos en los extractos del buscador, no en las páginas completas.
+
+| Dato | Fuente |
+|---|---|
+| Parpadeo (81 %), cara hacia otro lado (68 %), orejas planas (60 %): las señales más comunes en los 80 videos de abrazos más vistos. Dos de cada tres perros dieron un mordisco o lo intentaron | Walsh y otros, Applied Animal Behaviour Science, 2024 ([ficha](https://research.unipd.it/handle/11577/3512184)); cifras en [Hola](https://www.hola.com/us/lifestyle/20250709843315/your-dog-probably-doesnt-like-being-hugged-science-says) y [Kinship](https://www.kinship.com/dog-behavior/dogs-dont-like-being-hugged-study-news) |
+| Las señales empiezan unos 20 segundos antes de la mordida | [Scientific Reports, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5940802), 143 videos de mordidas |
+| Quedarse quieto es un aviso de mordida | [VCA](https://vcahospitals.com/brentwood/know-your-pet/fear-vs-aggression), [escalera de la agresión](https://www.dvm360.com/view/handout-canine-ladder-aggression) |
+| Los simios se abrazan; para un perro, una pata por encima de los hombros suele ser una muestra de rango | [Patricia McConnell](https://www.patriciamcconnell.com/?p=744), especialista en conducta animal; [Live Science](https://www.livescience.com/do-other-animals-hug.html) |
+| Más de la mitad de las mordidas en la cara van a la nariz y los labios, casi siempre después de inclinarse sobre el perro o acercarle la cara | [Rezac, 2015](https://read.qxmd.com/read/26598785/human-behavior-preceding-dog-bites-to-the-face) |
+| Si castigas el gruñido, el perro deja de avisar | [AKC](https://www.akc.org/expert-advice/training/why-dogs-growl-and-how-to-handle-it/), [Whole Dog Journal](https://www.whole-dog-journal.com/behavior/understand-why-your-dog-growls/) |
+| Acariciar un momento, parar y ver si pide más (te busca la mano) | [Preventive Vet](https://www.preventivevet.com/dogs/does-your-dog-want-to-be-petted) |
+
+**Cuidado al dibujar y al hablar:**
+
+- No decir que los perros se regañan mordiéndose el hocico y que por eso va al labio: se buscó y no hay una fuente buena. Va al labio porque lo tenía delante.
+- Lo de "I'm the boss" es la lectura de una especialista, no una ley. Algunos perros sí disfrutan los abrazos: decirlo en la descripción.
+- Los 80 videos son los más vistos, no una muestra de todos los perros.
+
+## Textos (borrador)
+
+- **Descripción:** Your dog says "let go" long before he bites. In 80 popular hug videos, two out of three dogs nipped or bit. / One scratch on the chest, then stop: if he nudges your hand, he wants more. Some dogs do like hugs, so let yours choose. And never punish a growl. / Sources: Applied Animal Behaviour Science (2024), Scientific Reports (2018), AKC, VCA
+- **Comentario fijado:** be honest, has your dog ever given you the side eye mid hug 😭
