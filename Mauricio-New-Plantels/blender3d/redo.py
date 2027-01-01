@@ -14,7 +14,7 @@ N = {q[0]: int(q[-1]) for q in (l.split() for l in subprocess.run([sys.executabl
 if old: os.makedirs(old, exist_ok=True)
 def run(p):
     s, _, r = p.partition(' '); i, j = map(int, r.split('-')) if r else (0, N[s]-1); D = tempfile.mkdtemp(prefix='redo-'); P = ['%s_%04d.jpg' % (s, k) for k in range(i, j+1)]
-    q = subprocess.run([sys.executable, scene, s, D, '--fast', '--fps', str(fps), '--size', opt('--size', '1080x1920'), '--spp', '1', '--threads', '1', '--only', '%.5f,%.5f' % (i/fps, j/fps+1e-4)], capture_output=True, text=True, env=env); miss = [f for f in P if not os.path.exists(os.path.join(D, f))]
+    q = subprocess.run([sys.executable, scene, s, D, '--fast', '--fps', str(fps), '--size', opt('--size', '1080x1920'), '--spp', '1', '--threads', '1', '--only', '%.5f,%.5f' % (max(0, i/fps-1e-4), j/fps+1e-4)], capture_output=True, text=True, env=env); miss = [f for f in P if not os.path.exists(os.path.join(D, f))]
     if miss: print('ERROR %s: %d pictures missing (%s)' % (p, len(miss), ' | '.join((q.stdout+q.stderr).strip().splitlines()[-2:])), flush=True)
     else:
         for f in P:
