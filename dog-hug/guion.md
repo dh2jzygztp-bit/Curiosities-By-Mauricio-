@@ -33,43 +33,45 @@ cd Mauricio-New-Plantels && python3 tools/script.py ../dog-hug/narration.txt --s
 
 **El bucle:** ya sabes cómo se hace, el perro te pide más caricias, tú entiendes "abrazo" y abres los brazos → "You hugged your dog... and now he's hanging from your lip."
 
-## Los planos (31, tiempos provisionales)
+## Los planos (33, con los tiempos de la voz)
 
-Estilo tranquilo: una sola acción por frase, lo principal grande y delante, el fondo quieto. El perro es un salchicha: cuerpo largo, patas cortas, orejas grandes. Cuelga, se estira y se balancea mejor que ningún otro, y el del éxito es un corgi.
+Estilo tranquilo: una sola acción por frase, lo principal grande y delante, el fondo quieto, y **un zoom en la palabra fuerte**. El perro es un salchicha: cuerpo largo, patas cortas, orejas grandes. Cuelga, se estira y se balancea mejor que ningún otro, y el del éxito es un corgi.
 
-| Segundo | Frase | Qué pasa en pantalla |
-|---|---|---|
-| 0,0 | You hugged your dog... and now he's hanging from your lip. | Fotograma 0: el perro cuelga de tu labio y se balancea. Zoom al labio |
-| 3,4 | He didn't even growl. | El perro, con la boca llena de labio, niega con la cabeza |
-| 4,6 | Rewind twenty seconds. | Todo va hacia atrás: el labio vuelve a su sitio y el perro, a tus brazos |
-| 5,5 | You squeeze him tight. | Lo aprietas como un tubo de pasta: se le saltan los ojos |
-| 6,7 | He starts blinking. | Su cara por encima de tu hombro: parpadea, parpadea, parpadea |
-| 7,6 | In dog language, that's "excuse me." | El mismo perro con pajarita, levantando una patita muy educado |
-| 9,5 | His ears go flat. | Las orejas se le van para atrás de golpe |
-| 10,7 | "Please let go." | Patitas juntas, ojos de súplica |
-| 11,6 | He looks the other way. | Te gira la cara; tú, con los labios de beso |
-| 13,1 | "LET GO!" | Dentro de su cabeza: el perro gritando a pleno pulmón |
-| 13,8 | So you turn his face back... and kiss his nose. | Dos dedos le giran el hocico y, ¡muac! |
-| 16,8 | He stops moving. | Se queda tieso como una tabla; le das un toquecito y suena a madera |
-| 17,7 | Aww, he loves it! | Mejilla con mejilla, tú derretido |
-| 19,0 | That was his last warning. | Zoom lento a su ojo |
-| 20,5 | All that... over a hug? | Tú, en el presente, con el perro colgado, sin entender nada |
-| 22,0 | Well, you're an ape. | Clic: eres un gorila con tu mismo tupé |
-| 23,2 | Apes hug their friends. | Dos gorilas abrazándose, palmaditas en la espalda |
-| 24,5 | To a dog, an arm over his shoulders means "I'm the boss." | Desde abajo: tu brazo le cae encima y tú creces como un jefe enorme |
-| 28,1 | And your lip was the closest thing to his teeth. | Primerísimo plano: un labio gigante al lado de sus dientes |
-| 31,2 | But why didn't he growl first? | Se lo preguntas; el perro levanta las cejas |
-| 33,0 | He did. | El perro, gruñendo |
-| 33,6 | Last week. | El calendario pasa siete hojas hacia atrás |
-| 34,3 | You told him to shut up. | Tú, dedo en alto, mandándolo callar |
-| 36,1 | So he did. | El perro se cierra la boca con cremallera |
-| 37,0 | Now you know. | Tú y el perro miráis a la cámara a la vez |
-| 37,9 | So this time, one scratch... and hands off. | Una caricia en el pecho y manos arriba, como en un atraco |
-| 40,4 | He bumps your hand. | Te da con el hocico en la mano |
-| 41,6 | "More, please." | Ojos enormes |
-| 42,2 | Scratches. | Se señala el pecho con la patita |
-| 42,5 | He means scratches. | Se lo señala otra vez, insistiendo |
-| 43,4 | But he's so soft... you open your arms... | Tus brazos se abren hacia la cámara; al perro se le cae la cara; corte al fotograma 0 |
+| Segundo | Nombre en `scene.py` | Frase | Qué pasa en pantalla |
+|---|---|---|---|
+| 0,00 | `hook` | You hugged your dog... and now he's hanging from your lip. | Fotograma 0: el perro cuelga de tu labio y se balancea. Zoom al labio |
+| 3,28 | `growl0` | He didn't even growl. | Desde su lado: dice que no con la cabeza, el labio se mueve con él, y te mira tan tranquilo |
+| 4,59 | `rewind` | Rewind twenty seconds. | Todo va hacia atrás: el labio vuelve a su sitio y el perro, a tus brazos |
+| 5,86 | `squeeze` | You squeeze him tight. | Lo aprietas como un muñeco de goma: se le saltan los ojos |
+| 7,14 | `blink` | He starts blinking. | Parpadea cuatro veces, de frente |
+| 8,36 | `excuse` | In dog language, that's "excuse me." | El mismo perro con pajarita, levantando una patita muy educado |
+| 10,38 | `ears` | His ears go flat. | Las orejas suben y se aplastan hacia atrás de golpe |
+| 11,66 | `beg` | "Please let go." | Patitas juntas, ojos de súplica |
+| 12,71 | `away` | He looks the other way. | Te gira la cara; tú, con los labios de beso |
+| 13,83 | `letgo` | "LET GO!" | Lo que diría si pudiera: a pleno pulmón, fondo rojo |
+| 14,99 | `kiss` | So you turn his face back... and kiss his nose. | Dos dedos le giran el hocico y, ¡muac! |
+| 17,59 | `stiff` | He stops moving. | Se queda tieso como una tabla. La canción se calla |
+| 19,01 | `aww` | Aww, he loves it! | Mejilla con mejilla, tú con corazones en los ojos |
+| 20,29 | `warning` | That was his last warning. | Zoom lento a su cara. Solo un corazón |
+| 21,79 | `over` | All that... over a hug? | Tú, sin entender nada |
+| 23,36 | `ape` | Well, you're an ape. | Clic: eres un mono con tu mismo tupé |
+| 24,50 | `apes` | Apes hug their friends. | Dos monos abrazándose, con palmaditas |
+| 25,77 | `arm` | To a dog, an arm over his shoulders | Tu brazo sube y le cae encima |
+| 27,62 | `boss` | means "I'm the boss." | Tú, de rey: corona, capa y un pie… sobre nadie |
+| 29,02 | `close` | And your lip was the closest thing to his teeth. | De perfil: tus labios dando besos al lado de sus dientes |
+| 31,11 | `why` | But why didn't he growl first? | Con el labio hinchado y una tirita, se lo preguntas |
+| 32,84 | `did` | He did. | El perro, gruñendo |
+| 33,48 | `week` | Last week. | El calendario vuelve del 14 al 7 |
+| 34,27 | `shut` | You told him to shut up. | Tú, enfadado, con el dedo en su nariz |
+| 35,40 | `zip` | So he did. | El perro se cierra la boca con cremallera |
+| 36,21 | `know` | Now you know. | Te tocas la sien con un dedo; el perro asiente |
+| 37,08 | `scratch` | So this time, one scratch... and hands off. | Un dedo en alto ("una"), la caricia en el pecho y manos arriba, como en un atraco |
+| 39,62 | `bump` | He bumps your hand. | Te levanta la mano con el hocico, dos veces |
+| 40,51 | `more` | "More, please." | Lo que diría: con el plato en las patas |
+| 41,47 | `point` | Scratches. | Te lanzas a abrazarlo y te para con la pata en la boca |
+| 42,31 | `means` | He means scratches. | Se señala el pecho, toc, toc |
+| 43,54 | `soft` | But he's so soft... | Le acaricias la cabeza y se te ponen los ojos de corazón; él ya sospecha |
+| 44,85 | `arms` | you open your arms... | Tus brazos se abren y acaban en la misma postura del fotograma 0 |
 
 Sin sangre ni herida: el labio es de goma.
 

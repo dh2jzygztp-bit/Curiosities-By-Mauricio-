@@ -51,10 +51,10 @@ def plant(p, y=2.7, n=9, s=1.):   # p = (x, distance from the wall)
     for i in range(n): a = 2*math.pi*i/n+g.uniform(-.2, .2); L = (.95+.50*g.random())*s; u = .30+.35*g.random(); d = A(math.cos(a)*u, math.sin(a)*u*.7, 1); P = cr([(0, 0, .60), A(0, 0, .62)+d*L*.45, A(0, 0, .62)+d*L*.85+A(math.cos(a), math.sin(a)*.7, 0)*.12, A(0, 0, .55)+d*L*.98+A(math.cos(a), math.sin(a)*.7, 0)*.34], 7); G.append(tube(P, np.interp(np.linspace(0, 1, len(P)), [0, .3, .6, .85, 1], [.03, .09, .16, .11, .01]), 16, flat=.16, up=n1(A(-math.cos(a), -math.sin(a), .8)), cap=4))
     put('leaves', *join(*G), mat('leafm', '#3FA65E', .55, .3, coat=.1), o, ink=.018)
 # ---------------------------------------------------------------- lips that reach out to kiss, like a plunger
-def kisser(m, tip, k=1., r=.16, name='kiss', dr=None):
-    """from his mouth to the point `tip` (head coordinates). Call it after m.pose(face=dict(NOMOUTH)); k: how puckered"""
-    a = m.S(0, -.47, -.10); tip = np.asarray(tip, 'f8'); d = n1(tip-a) if dr is None else n1(np.asarray(dr, 'f8')); L = np.linalg.norm(tip-a); show(bpy.data.objects[m.n+'.lip'], False); P = cr([a-n1(a)*.05, a+n1(a*A(1, 1, .4))*min(.16, L*.3), tip-d*min(.26, L*.4), tip-d*.10], 9); u = np.linspace(0, 1, len(P)); o = put(name, *tube(P, np.interp(u, [0, .2, .55, .85, 1], [.27, .19, .125, .115, .135])*r/.16, 36, cap=5), m.skin, m.H, ink=.022, col=mix(np.tile(C0(SKIN), ((len(P)+10)*36, 1)), C0('#F9A3A0'), np.repeat(ss(.55, 1.05, np.concatenate([np.zeros(5), u, np.ones(5)])), 36)[:, None]))
-    B = frame(d, (0, 0, 1)); w = np.arange(96)*2*math.pi/96; c, q = np.cos(w), np.sin(w); g = abs(q)**.7; bow = np.exp(-(c/.26)**2)*(q > 0); ring = np.stack([r*.72*c, r*(.55*q-.07*bow), r*(.14*g-.04*bow)], 1)@B.T+tip+d*.01; put(name+'.ring', *tube(ring, r*(.20+.25*g-.04*bow), 26, closed=True, up=d), mat('kissm', '#F4707F', .22, .5, coat=.5, coatr=.08), m.H, ink=.020); v, f = ball((0, 0, 0), A(r*.52, r*.30, r*.16), 24, 12); put(name+'.hole', v@B.T+tip+d*r*.16, f, mat('kissh', '#7A1C2A', .5, .3), m.H); return o
+def kisser(m, tip, k=1., r=.21, name='kiss', dr=None):
+    """two big lips ready for a kiss, on a short and wide snout that grows from his mouth to the point `tip` (head coordinates; keep it near: under .45). Call it after m.pose(face=dict(NOMOUTH)); k: how puckered"""
+    a = m.S(0, -.47, -.10); tip = np.asarray(tip, 'f8'); d = n1(tip-a) if dr is None else n1(np.asarray(dr, 'f8')); L = np.linalg.norm(tip-a); show(bpy.data.objects[m.n+'.lip'], False); P = cr([a-n1(a)*.05, a+n1(a*A(1, 1, .4))*min(.14, L*.3), tip-d*min(.20, L*.4), tip-d*.08], 9); u = np.linspace(0, 1, len(P)); o = put(name, *tube(P, np.interp(u, [0, .3, .7, 1], [1.75, 1.25, .92, .86])*r, 40, cap=5), m.skin, m.H, ink=np.repeat(.022*ss(.16, .42, np.concatenate([np.zeros(5), u, np.ones(5)])), 40).tolist(), col=mix(np.tile(C0(SKIN), ((len(P)+10)*40, 1)), C0('#F9A3A0'), np.repeat(ss(.45, 1.05, np.concatenate([np.zeros(5), u, np.ones(5)])), 40)[:, None]))
+    B = frame(d, (0, 0, 1)); w = np.arange(96)*2*math.pi/96; c, q = np.cos(w), np.sin(w); g = abs(q)**.7; bow = np.exp(-(c/.26)**2)*(q > 0); ring = np.stack([r*.78*c*(.9+.1*k), r*(.50*q-.07*bow), r*(.26*g-.04*bow)], 1)@B.T+tip+d*.01; put(name+'.ring', *tube(ring, r*(.22+.24*g-.04*bow), 26, closed=True, up=d), mat('kissm', '#F4707F', .22, .5, coat=.5, coatr=.08), m.H, ink=.020); v, f = ball((0, 0, 0), A(r*.56, r*.28, r*.16), 24, 12); put(name+'.hole', v@B.T+tip+d*r*.20, f, mat('kissh', '#7A1C2A', .5, .3), m.H); return o
 NOMOUTH = dict(top=None, bot=None, line=[(-.02, -.47), (0, -.47), (.02, -.47)], cheek=[1, 1], teeth=0, tongue=0, low=0, jaw=0)
 def nokiss(on=False, name='kiss'): [show(bpy.data.objects[q], on) for q in (name, name+'.ring', name+'.hole') if q in bpy.data.objects]
 # ---------------------------------------------------------------- the dog inside: what he would say if he could, with a bow tie
@@ -76,6 +76,10 @@ def hood():   # the fur of his head: a thick skin all around it with a hole like
 class Ape(Mau):
     def __init__(self, n='ape', **pal): v, f = cached('hood4', hood); self.hr = np.linalg.norm(v, axis=1); self.hn, self.hf = v/self.hr[:, None], f; self.bald = pal.pop('bald', False); super().__init__(n, **dict(dict(skin=FACE, blush='#E0775F', brow='#1D1310'), **pal))
     def deform(self, p): q = super().deform(p); w = np.exp(-((abs(p[..., 0])/.64)**2+((p[..., 2]+.50)/.42)**2)**1.7)*(p[..., 1] < 0); return q+w[..., None]*A(0, -.30, 0)   # the muzzle
+    def pose(self, *a, **k):
+        o = super().pose(*a, **k)
+        for i in (0, 1): bpy.data.objects[self.n+'.brow%d' % i].location = (0, -.115, .02)   # on top of the fur
+        return o
     def extras(self, f):
         super().extras(f); put(self.n+'.hood', super().deform(self.hn)*self.hr[:, None], self.hf, mat('furm', FUR, .8, .15, sheen=.5), self.H, ink=.024)
         for s in (-1, 1): self.part('nos%d' % s, *ball(self.S(s*.095, -.235, .0), A(.042, .030, .034), 20, 12), self.black)
@@ -103,7 +107,7 @@ def robe(m):   # a red cape with a collar of white fur
 def fatlip(m, k=1., open_=0., px=-.07):   # call it after m.pose with a mouth of one line
     show(bpy.data.objects[m.n+'.lip'], False); G = [[(-.26, -.45), (-.13, -.43-.01*k), (0, -.44), (.13, -.43-.01*k), (.26, -.45)], [(-.25, -.50-.03*k-open_), (-.13, -.54-.06*k-open_), (0, -.55-.07*k-open_), (.13, -.54-.06*k-open_), (.25, -.50-.03*k-open_)]]; M = mat('kissm', '#F4707F', .22, .5, coat=.5, coatr=.08)
     for nm, c, w in (('up', G[0], .075), ('lo', G[1], .075+.085*k)): c = cr(c, 8); q = m.S(c[:, 0], c[:, 1], .05+.05*k*(nm == 'lo')); u = np.linspace(0, 1, len(q)); put('fat.'+nm, *tube(q, w*np.interp(u, [0, .18, .5, .82, 1], [.45, .85, 1, .85, .45]), 26, cap=7), M, m.H, ink=.024)
-    v0 = -.55-.07*k-open_; n_ = n1(np.array(m.S(px, v0, .5))-np.array(m.S(px, v0, 0.))); q = np.array(m.S(px, v0, .05+.05*k))+n_*(.075+.085*k); P = mat('plaster', '#F0C08E', .7, .2)   # the plaster, like a cross on the fat part
+    v0 = -.515-.06*k-open_; n_ = n1(np.array(m.S(px, v0, .5))-np.array(m.S(px, v0, 0.))); q = np.array(m.S(px, v0, .05+.05*k))+n_*(.095+.095*k); P = mat('plaster', '#F0C08E', .7, .2)   # the plaster, like a cross on the fat part
     for i, w in enumerate((38, -38)): B = frame(n_, (math.sin(R(w)), 0, math.cos(R(w)))); x = np.linspace(-.17, .17, 15); c = q+np.outer(x, B[:, 1])-np.outer(x*x*1.9, n_)+n_*(.010+.014*i); put('fat.pl%d' % i, *tube(c, .060, 16, flat=.28, up=n_, cap=4), P, m.H, ink=.014)
 # ---------------------------------------------------------------- you on your knees, and the dog sitting
 DOWN = -1.42   # how much lower you are on your knees
@@ -115,12 +119,15 @@ def sit(d, at=(0, 0), yaw=0., hc=(0, -.62, 2.20), nose=(0, -1, -.04), up=(0, 0, 
     T = turn_z(yaw); W = lambda *p: T@A(*p)+A(at[0], at[1], 0); z = -low; d.head(W(hc[0]+lean, hc[1], hc[2]+z), nose_to(T@n1(A(*nose)), T@A(*up), roll), **dict(dict(expr='neutral'), **dog)); a = d.hp((0, .30, -.35)); N = T.T@(a-A(at[0], at[1], 0)); d.body([a, W(N[0]*.9, N[1]*.55-.20, N[2]-.34), W(lean*.6, -.36, 1.34+z*.75), W(lean*.3, -.16, .93+z*.4), W(0, .22, .56), W(0, .58, .42)], belly=[T@n1(A(*q)) for q in ((0, -1, -.1), (0, -1, -.1), (0, -1, -.2), (0, -.85, -.5), (0, -.45, -.9), (0, -.2, -1))], collar=collar, squeeze=squeeze)
     d.legs([W(*p) if p is not None else None for p in paws]+[W(-.52, -.44, .13), W(.52+.12*kick, -.44-.12*kick, .13+.34*kick)], toes=[T@A(*q) for q in toes]+[T@n1(A(-.25, -1, 0)), T@n1(A(.25, -1, 0))], bend=[T@A(*q) if q is not None else None for q in pbend]+[T@A(-.30, -.10, .34), T@A(.30, -.10, .34)]); d.tail(T@A(*tail), wag=wag); return d
 # ---------------------------------------------------------------- the calendar, and the zip on his mouth
-def calendar(k, y=2.7, p=(0, 4.4)):   # k: 0 the page of today … 1 the one of a week ago has come down over it
-    O = empty_('cal', None); O.location = (p[0], y-.08, p[1]); W, H = .86, 1.10
-    if 'cal.back' not in bpy.data.objects:
-        pap, red = mat('calpap', '#FFFDF5', .7, .2), mat('calred', '#E5342B', .5, .3); F = lambda n_, sx, sz, d, m, par, z=0., yy=0., ink=.020: [setattr(o, 'rotation_euler', (R(90), 0, 0)) or setattr(o, 'location', (0, yy, z)) for o in [put(n_, *box(sx, sz, d, 20, .02, 2, 6), m, par, ink=ink)]]; F('cal.back', W+.10, H+.20, .03, mat('calb', '#8A5A3C', .6, .3), O, .02, .03); F('cal.p0', W, H, .012, pap, O, 0, -.02); F('cal.h0', W, .24, .010, red, O, H-.24, -.036, .0); text('cal.t0', '14', (0, -.055, -.22), 1.35, par=O, extrude=.004); Q = empty_('cal.hinge', O); Q.location = (0, -.05, H); Q.rotation_mode = 'XYZ'; F('cal.p1', W, H, .012, pap, Q, -H, -.02); F('cal.h1', W, .24, .010, red, Q, -.24, -.036, .0); text('cal.t1', '7', (0, -.055, -H-.22), 1.35, par=Q, extrude=.004)
-        put('cal.rings', *join(*[tube([(x+.02*math.cos(a), -.05+.09*math.sin(a), H+.02+.09*math.cos(a)) for a in np.linspace(0, 2*math.pi, 20)[:-1]], .020, 8, closed=True) for x in np.linspace(-W+.14, W-.14, 9)]), mat('steel', '#C9CED6', .25, .6, coat=.3), O, ink=.010)
-    bpy.data.objects['cal.hinge'].rotation_euler = (R(-178*(1-k)), 0, 0); show(bpy.data.objects['cal.hinge'], k > .0); return O
+def calendar(t, a=0., y=2.7, p=(0, 4.4), step=.05, fall=.13):   # at second a seven leaves start to come down, one after another: 14 → 7
+    O = empty_('cal', None); O.location = (p[0], y-.08, p[1]); W, H = .86, 1.10; new = 'cal.back' not in bpy.data.objects
+    if new:
+        pap, red = mat('calpap', '#FFFDF5', .7, .2), mat('calred', '#E5342B', .5, .3); F = lambda n_, sx, sz, d, m, par, z=0., yy=0., ink=.020: [setattr(o, 'rotation_euler', (R(90), 0, 0)) or setattr(o, 'location', (0, yy, z)) for o in [put(n_, *box(sx, sz, d, 20, .02, 2, 6), m, par, ink=ink)]]; F('cal.back', W+.10, H+.20, .03, mat('calb', '#8A5A3C', .6, .3), O, .02, .03)
+        for i in range(8): Q = empty_('cal.q%d' % i, O); Q.location = (0, -.02-.012*i, H); Q.rotation_mode = 'XYZ'; F('cal.p%d' % i, W, H, .006, pap, Q, -H, -.02, ink=.020); F('cal.h%d' % i, W, .24, .005, red, Q, -.24, -.030, .0); text('cal.t%d' % i, str(14-i), (0, -.040, -H-.22), 1.35, par=Q, extrude=.003)
+        put('cal.rings', *join(*[tube([(x+.02*math.cos(w), -.07+.13*math.sin(w), H+.02+.11*math.cos(w)) for w in np.linspace(0, 2*math.pi, 20)[:-1]], .020, 8, closed=True) for x in np.linspace(-W+.14, W-.14, 9)]), mat('steel', '#C9CED6', .25, .6, coat=.3), O, ink=.010)
+    k = [1.]+[clamp((t-a-step*i)/fall) for i in range(7)]
+    for i in range(8): Q = bpy.data.objects['cal.q%d' % i]; Q.rotation_euler = (R(-176*(1-k[i]**1.5)-9*math.sin(math.pi*clamp((t-a-step*(i-1)-fall)/.16))*(i == 7)), 0, 0); show(Q, k[i] > 0 and not any(q >= 1 for q in k[i+1:]))
+    return O
 MOUTHLINE = [(.0, -2.16, -.42), (.0, -2.13, -.50), (.07, -2.10, -.565), (.17, -2.02, -.585), (.26, -1.84, -.565), (.33, -1.52, -.585), (.40, -1.16, -.600), (.50, -.90, -.545), (.60, -.74, -.455)]
 def zipper(d, k, n=32):   # along the line of his mouth, closed up to k (0 … 1); gives the point where the slider is (in the world)
     c = cr([(-x, y, z) for x, y, z in MOUTHLINE[2:]][::-1]+[(0, -2.14, -.560)]+[(x, y, z) for x, y, z in MOUTHLINE[2:]], 10); l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]; at_ = lambda u: np.array([np.interp(u*l[-1], l, c[:, j]) for j in range(3)]); G, W, N = [], [], d.m.sn; g = mat('zipm', '#FFC93A', .22, .6, coat=.6)

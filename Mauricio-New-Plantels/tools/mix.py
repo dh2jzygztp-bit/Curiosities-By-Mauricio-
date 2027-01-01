@@ -483,17 +483,43 @@ def mumble(length=1.3):
     ph = 2 * np.pi * np.cumsum(f) / SR; s = sum(np.sin(k * ph) / k ** .9 for k in range(1, 16)); x = filt(s, lo=90, hi=300, order=2) * (.35 + .65 * o) + .9 * filt(s, lo=300, hi=620, order=2) * o ** 2
     return norm(filt(x, hi=700, order=2)) * _swell(t, length, 0.03, 0.08) * 0.6
 
+def squeak(length=0.34):
+    """a rubber toy when it is squeezed: the squeak going in and, lower and with more air, coming out"""
+    t = T(length); u = t / length; r = np.random.default_rng(61); inn = u < .58; f = np.where(inn, np.interp(u, [0, .10, .30, .58], [620, 1500, 1680, 1560]), np.interp(u, [.58, .70, 1], [1050, 1180, 820])) * (1 + .012 * np.sin(2 * np.pi * 38 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR; s = sum(np.sin(k * ph + k) / k ** .8 for k in range(1, 7)); a = np.interp(u, [0, .05, .45, .56, .60, .68, .92, 1], [0, 1, .9, 0, 0, .55, .25, 0]); air = filt(r.standard_normal(len(t)), lo=1500, hi=8000)
+    return norm(norm(filt(s, lo=500, hi=9000, order=2)) + .25 * norm(air) * np.where(inn, .6, 1.3)) * a * 0.5
+
+def kiss():
+    """a big wet kiss: the lips hold on, squeak as they let go, and the pop"""
+    d, r = .36, np.random.default_rng(62); t = T(d); a = .17; f = np.interp(t, [0, a * .6, a], [520, 1150, 2500]) * (1 + .05 * np.sin(2 * np.pi * 47 * t)); ph = 2 * np.pi * np.cumsum(f) / SR
+    suck = (np.sin(ph) + .5 * np.sin(2 * ph + 1) + .3 * np.sin(3 * ph)) * np.interp(t, [0, .03, a - .01, a + .004], [0, .35, .8, 0]) * (.65 + .35 * np.sin(2 * np.pi * 61 * t) ** 2); wet = filt(r.standard_normal(len(t)), lo=900, hi=5200) * np.interp(t, [0, .04, a, a + .01], [0, .25, .45, 0])
+    q = np.maximum(0, t - a); p = np.sin(2 * np.pi * np.cumsum(np.interp(q, [0, .05], [900, 260])) / SR) * np.exp(-q / .022) * (t >= a); cl = filt(r.standard_normal(len(t)), lo=1200, hi=7000) * np.exp(-q / .006) * (t >= a)
+    return norm(.55 * suck + .6 * wet + 1.1 * p + .7 * cl) * 0.6
+
+def zipper(length=0.4):
+    """a zip that closes: its teeth, one after another, faster and higher, and the little stop at the end"""
+    t = T(length + .08); x = np.zeros(len(t)); r = np.random.default_rng(63); n = max(12, int(length * 105))
+    for i in range(n):
+        u = (i / n) ** .82; j = int(u * length * SR); g = T(.014); f = 1500 + 2300 * u; x[j:j + len(g)] += ((np.sin(2 * np.pi * f * g) + .6 * np.sin(2 * np.pi * f * 2.3 * g + 1)) * np.exp(-g / .0032) + r.standard_normal(len(g)) * .5 * np.exp(-g / .002))[:len(x) - j] * (.55 + .45 * u) * r.uniform(.8, 1)
+    j = int(length * SR); g = T(.07); x[j:j + len(g)] += (np.sin(2 * np.pi * 2100 * g) * np.exp(-g / .012) + r.standard_normal(len(g)) * np.exp(-g / .004))[:len(x) - j] * 1.5
+    return norm(filt(x, lo=900, hi=11000, order=2)) * 0.5
+
+def scratch(length=0.5):
+    """nails scratching fur: short soft strokes, there and back"""
+    t = T(length); r = np.random.default_rng(64); n = max(2, round(length * 10.8)); k = np.floor(t / length * n); o = np.sin(np.pi * ((t / length * n) % 1)) ** .8; gr = (r.random(len(t)) < .05) * r.standard_normal(len(t)); a = filt(r.standard_normal(len(t)) + 6 * gr, lo=1700, hi=8200, order=2); b = filt(r.standard_normal(len(t)) + 6 * gr, lo=900, hi=4200, order=2)
+    return norm(norm(a) * (k % 2 == 0) + norm(b) * .85 * (k % 2 == 1)) * o * _swell(t, length, .01, .04) * 0.5
+
 SFX = {'rewind': rewind, 'whoosh': whoosh, 'pop': pop, 'tick': tick, 'hit': hit, 'boom': boom, 'stamp': stamp, 'ding': ding, 'alarm': alarm, 'rumble': rumble, 'intro': intro,
        'fall': fall, 'buzz': buzz, 'sting': sting, 'heart': heart, 'crunch': crunch, 'squish': squish, 'splash': splash, 'scrape': scrape, 'kick': kick,
        'creep': creep, 'night': night, 'drone': drone, 'drop': drop,
        'skitter': skitter, 'drums': drums, 'dryer': dryer, 'sizzle': sizzle, 'glug': glug, 'plip': plip, 'spray': spray, 'snore': snore, 'shing': shing, 'horn': horn,
        'whine': whine, 'boing': boing, 'moles': moles, 'musicbox': musicbox, 'shutter': shutter, 'tada': tada, 'toot': toot, 'fart': fart, 'gasp': gasp,
        'roar': roar, 'growl': growl, 'cluck': cluck, 'bagawk': bagawk, 'peep': peep, 'velcro': velcro, 'coin': coin, 'kaching': kaching, 'applause': applause,
-       'howl': howl, 'awoo': awoo, 'yap': yap, 'beep': beep, 'sniff': sniff, 'lick': lick, 'glass': glass, 'moo': moo, 'creak': creak, 'clippers': clippers, 'mumble': mumble}
+       'howl': howl, 'awoo': awoo, 'yap': yap, 'beep': beep, 'sniff': sniff, 'lick': lick, 'glass': glass, 'moo': moo, 'creak': creak, 'clippers': clippers, 'mumble': mumble, 'squeak': squeak, 'kiss': kiss, 'zip': zipper, 'scratch': scratch}
 NODUCK = {'intro', 'drop'}   # sounds that must cut through the voice
 LENGTHED = {'drop', 'whoosh', 'alarm', 'rumble', 'fall', 'buzz', 'heart', 'squish', 'scrape', 'creep', 'night', 'drone', 'rewind',
             'skitter', 'dryer', 'sizzle', 'glug', 'spray', 'snore', 'horn', 'whine', 'moles', 'musicbox', 'tada', 'toot', 'fart', 'gasp',
-            'roar', 'growl', 'bagawk', 'velcro', 'applause', 'howl', 'awoo', 'sniff', 'lick', 'moo', 'creak', 'clippers', 'mumble'}
+            'roar', 'growl', 'bagawk', 'velcro', 'applause', 'howl', 'awoo', 'sniff', 'lick', 'moo', 'creak', 'clippers', 'mumble', 'squeak', 'zip', 'scratch'}
 
 
 def decode(path, start=0.0, length=None):
