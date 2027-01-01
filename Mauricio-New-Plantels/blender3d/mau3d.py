@@ -158,16 +158,16 @@ class Mau:
         a = np.arange(96)*2*math.pi/96; dr = np.outer(np.cos(a), W)+np.outer(np.sin(a), U); rr = R0*np.linspace(1.14, .60, 28)[:, None]; E = c+e*np.sqrt(re*re-rr*rr)[..., None]+dr*rr[..., None]; l = np.linalg.norm(E, axis=-1, keepdims=True); g = l[..., 0]-np.linalg.norm(self.deform(E/l), axis=-1)
         k = np.maximum(1, (g > 0).argmax(0)); j = np.arange(96); g0, g1 = g[k-1, j], g[k, j]; r = rr[k-1, 0]+(rr[k, 0]-rr[k-1, 0])*np.clip(-g0/(g1-g0+1e-9), 0, 1); p = e*h+dr*(r*1.035)[:, None]; l = np.linalg.norm(p, axis=1, keepdims=True); return self.deform(p/l)*l
     def eye(self, i, s, f, blink):
-        kind = f['eyes'][i]; R0 = .272*f['ring'][i]; re = R0*1.27; e = n1(A(s*(.352+.10*max(0, f['ring'][i]-1.1)), -.925, .085+f.get('eyez', 0))); h = math.sqrt(1-R0*R0); c = e*(h-math.sqrt(re*re-R0*R0)); W = n1(np.cross(A(0, 0, 1), e)); U = np.cross(e, W); on = lambda a, b, r: c+(lambda d: d/np.linalg.norm(d, axis=-1, keepdims=True))(e+np.multiply.outer(np.asarray(a, 'f8'), W)+np.multiply.outer(np.asarray(b, 'f8'), U))*r
-        T = lambda k: 'eye%d.%s' % (i, k)
+        kind = f['eyes'][i]; R0 = .272*f['ring'][i]; re = R0*1.27; e = n1(A(s*(.352+f.get('eyex', 0)+.10*max(0, f['ring'][i]-1.1)), -.925, .085+f.get('eyez', 0))); h = math.sqrt(1-R0*R0); c = e*(h-math.sqrt(re*re-R0*R0)); W = n1(np.cross(A(0, 0, 1), e)); U = np.cross(e, W); on = lambda a, b, r: c+(lambda d: d/np.linalg.norm(d, axis=-1, keepdims=True))(e+np.multiply.outer(np.asarray(a, 'f8'), W)+np.multiply.outer(np.asarray(b, 'f8'), U))*r
+        T = lambda k: 'eye%d.%s' % (i, k); lw = getattr(self, 'lw', 1.)   # lw: how much thicker its lines are (a small head next to a big one)
         if kind in SHUT:
-            t = np.linspace(-1, 1, 17); x0, z0 = s*.352, .085+f.get('eyez', 0); ln = lambda nm, a, b, w: self.part(T(nm), *tube(self.S(x0+np.asarray(a), z0+np.asarray(b), .008), w, 12), self.black)
-            if kind == 'arc': ln('l1', t*.20, .125*(1-t*t)-.05, .034*(1-.5*abs(t)**5))
-            elif kind == 'x': [ln('l%d' % k, t*.13, k*t*.13, .034) for k in (-1, 1)]
-            elif kind == 'squeeze': [ln('l%d' % k, s*(-.12+.28*np.linspace(0, 1, 9)), k*np.linspace(0, 1, 9)*.14, .034) for k in (-1, 1)]
-            else: ln('l1', t*.21, -.075*(1-t*t)+.02, .032*(1-.5*abs(t)**5))
+            t = np.linspace(-1, 1, 17); x0, z0 = s*(.352+f.get('eyex', 0)), .085+f.get('eyez', 0); ln = lambda nm, a, b, w: self.part(T(nm), *tube(self.S(x0+np.asarray(a), z0+np.asarray(b), .008), w, 12), self.black)
+            if kind == 'arc': ln('l1', t*.20, .125*(1-t*t)-.05, .034*lw*(1-.5*abs(t)**5))
+            elif kind == 'x': [ln('l%d' % k, t*.13, k*t*.13, .034*lw) for k in (-1, 1)]
+            elif kind == 'squeeze': [ln('l%d' % k, s*(-.12+.28*np.linspace(0, 1, 9)), k*np.linspace(0, 1, 9)*.14, .034*lw) for k in (-1, 1)]
+            else: ln('l1', t*.21, -.075*(1-t*t)+.02, .032*lw*(1-.5*abs(t)**5))
             return
-        self.part(T('ball'), *ball(c, re, 72, 48), self.white); self.part(T('ring'), *tube(self.rim(c, re, R0, e, W, U, h), .024, 14, closed=True, up=e), self.black)
+        self.part(T('ball'), *ball(c, re, 72, 48), self.white); self.part(T('ring'), *tube(self.rim(c, re, R0, e, W, U, h), .024*lw, 14, closed=True, up=e), self.black)
         g = n1(e*.62+A(0, -1, 0)*.38+W*f['look'][0]*.50+U*f['look'][1]*.46); gw = n1(np.cross(A(0, 0, 1), g)); gu = np.cross(g, gw); at = lambda a, b, r: c+(lambda d: d/np.linalg.norm(d, axis=-1, keepdims=True))(g+np.multiply.outer(np.asarray(a, 'f8'), gw)+np.multiply.outer(np.asarray(b, 'f8'), gu))*r
         def disc(o, rad, r, seg=36, rings=5): th = np.arange(seg)*2*math.pi/seg; k = np.linspace(0, 1, rings+1)[1:]; v = np.concatenate([at(o[0], o[1], r)[None]]+[at(o[0]+rad*q*np.cos(th), o[1]+rad*q*np.sin(th), r) for q in k]); j = np.arange(seg); l = (j+1) % seg; return v, [np.stack([np.zeros(seg, int), 1+j, 1+l], 1)]+[np.stack([1+m*seg+j, 1+(m+1)*seg+j, 1+(m+1)*seg+l, 1+m*seg+l], 1) for m in range(rings-1)]
         def shape(o, P, r):   # a filled outline on the eye
@@ -187,7 +187,7 @@ class Mau:
             rg = [np.array([c+(ax*math.cos(k)+(ed*math.cos(b)+sd*math.sin(b))*math.sin(k))*rl for b in be]) for k in al[1:]]+[np.array([c+(ed*math.cos(b)+sd*math.sin(b))*re*.97 for b in be])]; v = np.concatenate([[c+ax*rl]]+rg); j = np.arange(nb); l = (j+1) % nb; F = [np.stack([np.zeros(nb, int), 1+j, 1+l], 1)]+[np.stack([1+m*nb+j, 1+(m+1)*nb+j, 1+(m+1)*nb+l, 1+m*nb+l], 1) for m in range(len(rg)-1)]
             self.part(T(nm), v, F, self.lid0)
             if sg < 0 and under: continue
-            bm = math.acos(clamp(math.cos(math.asin(min(1, R0*1.00/re)))/max(.05, math.cos(th)), .02, .999)); b = np.linspace(-bm, bm, 41); self.part(T(nm+'e'), *tube(np.array([c+(ed*math.cos(k)+sd*math.sin(k))*rl*1.004 for k in b]), (.024 if sg > 0 else .013)*(1-.45*abs(b/bm)**4), 10), self.black)
+            bm = math.acos(clamp(math.cos(math.asin(min(1, R0*1.00/re)))/max(.05, math.cos(th)), .02, .999)); b = np.linspace(-bm, bm, 41); self.part(T(nm+'e'), *tube(np.array([c+(ed*math.cos(k)+sd*math.sin(k))*rl*1.004 for k in b]), (.024 if sg > 0 else .013)*lw*(1-.45*abs(b/bm)**4), 10), self.black)
     # ---- mouth
     def mouth(self, f, talk):
         lin, top, bot = f.get('line'), f.get('top'), f.get('bot'); T = FACES['talk']
