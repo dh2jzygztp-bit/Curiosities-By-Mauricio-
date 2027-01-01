@@ -24,6 +24,6 @@ TOTAL, FREEZE, AWW, LAST, HUG, DID, KNOW, SCRATCH, PAW, SOFT = 46.17, 17.77, 19.
 PARTS = [(0, LAST + .02, 0), (HUG, DID + .02, 63.61), (KNOW, PAW + .02, 82.755 - (SCRATCH - KNOW)), (SOFT, TOTAL, 56.955 - (TOTAL + .41 - SOFT))]
 STOPS = [(FREEZE, AWW), (LAST, HUG + .01), (DID, KNOW + .01), (PAW, SOFT + .01)]
 OPEN = [(0, 11), (3.15, 11), (3.69, 7), (4.74, 7), (4.84, 4), (5.13, 4), (5.31, 7), (8.77, 6), (16.65, 5), (16.90, 3)]   # the haircut's
-RIDE = OPEN + [(LAST, 3), (HUG, 3), (22.7, 2), (DID, 2), (KNOW, 1), (37.3, 0), (38.05, -1), (SCRATCH - .01, -1), (SCRATCH, 4), (39.0, 3), (PAW, 3), (SOFT, 1), (44.7, 2), (45.5, 5), (TOTAL, 5)]
+RIDE = OPEN + [(LAST, 3), (HUG, 3), (22.7, 2), (DID, 2), (KNOW, 1), (37.3, 0), (38.05, -1), (SCRATCH - .01, -1), (SCRATCH, 2.5), (38.5, 2), (38.62, 0), (PAW, 0), (SOFT, 1), (44.7, 2), (45.5, 5), (TOTAL, 5)]
 if __name__ == '__main__':
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'song_cut.wav'); cut(sys.argv[1], TOTAL, PARTS, out, bright=4, stops=STOPS, ride=RIDE); print(out)

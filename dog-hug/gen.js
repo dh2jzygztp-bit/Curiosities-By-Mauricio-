@@ -30,7 +30,7 @@ add(A(15, 'over') - .04, 'pop', .25); add(A(16, 'ape') - .03, 'pop', .55); add(A
 add(A(18, 'arm') - .04, 'whoosh', .25, .2); add(A(18, 'arm') + .09, 'hit', .55); add(C('boss') + .03, 'horn', .26, .5); add(A(18, 'boss') - .02, 'stamp', .50);
 // 19. the teeth · 21. the growl that you heard last week · 22. the calendar goes back · 23. your finger on his nose · 24. the zip
 add(A(19, 'lip') - .08, 'creak', .16, .3); add(A(19, 'teeth') + .02, 'shing', .38); add(A(21, 'did') - .17, 'growl', .85, .62); for (let i = 0; i < 7; i++) add(A(22, 'last') + .11 + i * .05, 'tick', .34); add(A(22, 'last') + .43, 'stamp', .42);
-add(C('shut') + .02, 'growl', .34, dur(C('shut') + .02, A(23, 'shut') - .03)); add(A(23, 'shut') - .01, 'squeak', .30, .2); add(A(24, 'so') + .0, 'zip', .85, dur(A(24, 'so'), A(24, 'did') + .09)); add(A(24, 'did') + .10, 'shing', .22);
+add(C('shut') + .12, 'growl', .18, dur(C('shut') + .12, A(23, 'shut') - .03)); add(A(23, 'shut') - .01, 'squeak', .30, .2); add(A(24, 'so') + .0, 'zip', .85, dur(A(24, 'so'), A(24, 'did') + .09)); add(A(24, 'did') + .10, 'shing', .22);
 // 25. two taps on your head · 26. one scratch, and hands up · 27. his nose, twice · 28. the bowl
 add(A(25, 'know') + .05, 'tick', .30); add(A(25, 'know') + .21, 'tick', .30); add(A(26, 'scratch') - .02, 'scratch', .95, .50); add(A(26, 'hands') - .06, 'whoosh', .30, .25); add(A(27, 'bumps') + .0, 'boing', .34); add(A(27, 'bumps') + .47, 'boing', .22); add(A(28, 'more') - .02, 'ding', .22);
 // 29. his paw stops you · 30. tap, tap on his chest · 31. so soft · and your arms open again
