@@ -8,6 +8,8 @@
 
 46,1 s, vertical 1080 × 1920, 60 fps, −14 LUFS. **Video relacionado** (en Studio): "The 5 Levels of Body Warning Signs…", que es el largo que más se le parece.
 
+**Publicado el 1 ene de 2027 a las 00:44 UTC:** `gtj52XEm8jo`, con el título de abajo.
+
 ## Título
 
 How Picking A Scab Glued You To Your Bed 😨
