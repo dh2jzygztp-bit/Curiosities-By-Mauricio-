@@ -1,6 +1,6 @@
 # How Picking A Scab Glued You To Your Bed 😨 (Short en 3D, con Blender)
 
-**Estado:** voz del usuario (31 dic) y los 31 planos hechos; saliendo los dibujos definitivos. Segundo de los cinco Shorts en 3D con contorno, el mismo estilo de `../haircut-ears/`.
+**Estado:** terminado y entregado el 1 ene 2027, 00:40 UTC. Gancho OK (luz 160, contraste 65, movimiento 36), movimiento 17,3 y ningún medio segundo quieto y el transcriptor oye todas las palabras. Segundo de los cinco Shorts en 3D con contorno, el mismo estilo de `../haircut-ears/`.
 
 **Duración: 46 segundos, pedido del usuario** ("lo quiero de 46 segundos"): 150 palabras a la velocidad de voz del corte de pelo (177 palabras = 54,1 s).
 

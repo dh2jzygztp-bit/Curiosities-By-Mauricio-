@@ -84,7 +84,7 @@ KNEE = lambda k=0.: camera((-.25, -5.1+.5*k, 3.35-.10*k), (.06, -.4, 2.42), 31) 
 def itch_make(): G = dict(R=Room(), b=scab()); return G
 def itch(G, t):   # 2. Last night, your knee itched.   He nods off; the scab wakes up, tickles the knee and laughs
     Q = G['R']; a = at(2, 'knee'); w = ease(a-.05, a+.25, t); j = math.sin(t*44)*w; u = ease(.42, .62, t); k = math.sin(t*31)*u; d = ease(.10, .80, t)*(1-ease(a-.04, a+.06, t)); Q.sit(lift=1+1.6*j, turn=-6+1.5*j, bend=2-6*w-3*d, lean=1.5*j)
-    Q.face(t, REST_L, REST_R, 'glue', expr='tired' if t < .40 else 'sleep' if t < a-.02 else 'oops', turn=3-5*d, nod=2+5*w+13*d, tilt=-3+2*j+9*d, look=(.05, -.2-.55*w)); q = A(.20*k, 0, .14*k)
+    Q.face(t, REST_L, REST_R, 'glue', expr='tired' if t < .40 else 'sleep' if t < a-.02 else 'oops', face=dict(zzz=0), turn=3-5*d, nod=2+5*w+13*d, tilt=-3+2*j+9*d, look=(.05, -.2-.55*w)); q = A(.20*k, 0, .14*k)
     Q.stick(G['b'], s=.185*(1+.12*spring(t-.40, 3, 8)*(t > .40)), roll=5*k+9*(1-u), arms=((-1.25, -.05, -1.05)+q, (1.25, -.05, -1.05)-q), legs=0, expr='sleep' if t < .40 else 'evil' if t < a else 'laugh', look=(.1, .6) if t < a else (0, 0), t=t); KNEE(ease(0, 1.6, t)); zoom(ease(at(2, 'itched')-.14, at(2, 'itched')+.18, t), 2.05, Q.g+A(0, 0, .12), (.5, .44))
 def finger_in(Q, k, push=0., far=(-1.5, -1.0, .9), j=0.):   # his index finger comes to the corner of the scab: k = 0 outside, 1 there
     e = facing(Q.n); c = Q.g+Q.n*(.085+.02*push)+e@A(-.285+.07*push, 0, .02+j); tip = lerp(c+A(*far), c, k); return Q.S.poke(tip, lerp(A(.75, -.10, -.75), A(.96, .16, -.22), k), A(-.1, -.95, -.35), 'l', reach=1.12, elbow=(-1, .1, -.25))
